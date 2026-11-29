@@ -70,7 +70,7 @@ nonisolated struct StageCard: Hashable, Decodable {
 /// pure preference (a bag or not) has more than one that fits.
 nonisolated struct StageReply: Hashable, Decodable, Identifiable {
     let id: String
-    let ja: String
+    let text: String
     let meaning: LocalizedText
     let fits: Bool
     /// What the traveller sees happen.
@@ -85,10 +85,10 @@ nonisolated struct StageReply: Hashable, Decodable, Identifiable {
         self.says ?? true
     }
 
-    /// Its clip's file name, named by the Japanese so every scene that uses
+    /// Its clip's file name, named by what it says so every scene that uses
     /// the same reply shares one (`generate-scene-audio.mjs` names it alike).
     var clip: String {
-        let digest = SHA256.hash(data: Data(self.ja.utf8)).map { String(format: "%02x", $0) }.joined()
+        let digest = SHA256.hash(data: Data(self.text.utf8)).map { String(format: "%02x", $0) }.joined()
         return "reply-\(digest.prefix(12)).mp3"
     }
 }

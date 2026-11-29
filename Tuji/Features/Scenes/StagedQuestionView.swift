@@ -121,7 +121,7 @@ struct StagedQuestionView: View {
 
     private func play(_ line: SpokenLine, rate: Float = 1) {
         self.line = line
-        SceneAudio.play(line, rate: rate)
+        SceneAudio.play(line, in: self.session.scene, rate: rate)
     }
 
     // MARK: - Panel
@@ -224,12 +224,12 @@ struct StagedQuestionView: View {
                 let missed = tried.contains("reply:" + reply.id)
                 Button {
                     self.chosen = reply
-                    if reply.isSpoken { SceneAudio.say(reply) }
+                    if reply.isSpoken { SceneAudio.say(reply, in: self.session.scene) }
                     self.session.reply(reply)
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         if reply.isSpoken {
-                            Text(verbatim: reply.ja)
+                            Text(verbatim: reply.text)
                                 .font(.tujiH3)
                                 .foregroundStyle(missed ? .tujiInk3 : .tujiInk)
                             Text(verbatim: reply.meaning.resolved(self.language))
@@ -332,7 +332,11 @@ struct StagedQuestionView: View {
                 .font(.scene(13, bold: false))
                 .foregroundStyle(.tujiInk2)
                 .fixedSize(horizontal: false, vertical: true)
-            let related = self.question.relatedWords(in: self.words, direction: self.settings.current.learningDirection)
+            let related = self.question.relatedWords(
+                of: self.session.scene,
+                in: self.words,
+                learner: self.settings.current.learningDirection.destination
+            )
             if !related.isEmpty {
                 SceneWordList(words: related, opening: .present(self.openWord))
             }

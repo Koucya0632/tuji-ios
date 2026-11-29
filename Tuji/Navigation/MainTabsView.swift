@@ -237,7 +237,7 @@ struct MainTabsView: View {
     /// here is the animation, the two beats, and the anchor resolution that
     /// cannot live anywhere else.
     private var tour: FeatureTourFlow {
-        FeatureTourFlow.forDirection(hasScenes: self.settings.current.learningDirection.hasScenes)
+        FeatureTourFlow.forDestination(self.settings.current.learningDirection.destination)
     }
 
     private var tourSteps: [TourStep] {

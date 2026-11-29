@@ -1,5 +1,6 @@
-// Holds the bundled 場面 to scene-contract.md. The audio pipeline writes its
-// script from the same files, so a scene that breaks the contract breaks both.
+// Holds the bundled 場面 to their contract (scripts/scenes/README.md; the
+// validator there mirrors these checks). The audio pipeline writes its script
+// from the same files, so a scene that breaks the contract breaks both.
 
 import Foundation
 import Testing
@@ -21,7 +22,7 @@ struct SceneContentTests {
         let ids = try SceneCatalog.ids(bundle: .main)
         #expect(!ids.isEmpty)
         #expect(catalog.scenes.map(\.id) == ids)
-        #expect(catalog.scenes.allSatisfy { $0.schemaVersion == 2 })
+        #expect(catalog.scenes.allSatisfy { $0.schemaVersion == 3 })
         #expect(catalog.scenes.allSatisfy { (5...7).contains($0.questions.count) })
         #expect(SceneCatalog.bundled.scenes.count == ids.count)
     }
@@ -120,23 +121,30 @@ struct SceneContentTests {
                 #expect(Set(buttonIds) == choiceIds, "\(phrasing.id.rawValue)")
                 #expect(!screen.heading.isEmpty, "\(phrasing.id.rawValue)")
                 #expect(screen.detail?.isEmpty != true, "\(phrasing.id.rawValue)")
-                #expect(screen.buttons.allSatisfy { !$0.ja.isEmpty }, "\(phrasing.id.rawValue)")
+                #expect(screen.buttons.allSatisfy { !$0.text.isEmpty }, "\(phrasing.id.rawValue)")
             }
         }
     }
 
+    /// Japanese 場面 are explained in 繁中, 簡中 and English; Australian ones
+    /// in 繁中 and 簡中, English optional.
     @Test
-    func everyLocalizedTextIsFilledInAllThreeLanguages() throws {
+    func everyLocalizedTextIsFilledInItsDestinationsLanguages() throws {
         for scene in try self.catalog().scenes {
+            let needsEnglish = switch scene.destination {
+            case .japan: true
+            case .australia: false
+            }
             var texts = [scene.title, scene.summary]
             for question in scene.questions {
                 texts.append(question.goal)
                 texts.append(question.explanation)
                 texts.append(contentsOf: question.choices.map(\.text))
-                #expect(!question.response.ja.isEmpty, "\(question.id.rawValue)")
+                #expect(!question.response.text.isEmpty, "\(question.id.rawValue)")
             }
             for text in texts {
                 #expect(text.all.allSatisfy { !$0.trimmingCharacters(in: .whitespaces).isEmpty }, "\(text)")
+                #expect(!needsEnglish || text.en != nil, "\(scene.id.rawValue): \(text.zhHant) has no English")
             }
         }
     }
@@ -152,12 +160,31 @@ struct SceneContentTests {
     }
 
     @Test
-    func registerAnnouncementsUseOneVoice() throws {
-        let voices = try self.allQuestions()
-            .flatMap(\.1.phrasings)
-            .filter { $0.speaker == .register }
-            .compactMap { $0.spoken?.voice }
-        #expect(Set(voices).count <= 1)
+    func registerAnnouncementsUseOneVoiceInEachDestination() throws {
+        for destination in Destination.allCases {
+            let voices = try self.allQuestions()
+                .filter { $0.0.destination == destination }
+                .flatMap(\.1.phrasings)
+                .filter { $0.speaker == .register }
+                .compactMap { $0.spoken?.voice }
+            #expect(Set(voices).count <= 1, "\(destination)")
+        }
+    }
+
+    /// The scene list filters groups by 地區, so a group is one 地區's.
+    @Test
+    func theScenesOfAGroupShareADestination() throws {
+        for group in try self.catalog().groups {
+            #expect(Set(group.scenes.map(\.destination)).count == 1, "\(group.id)")
+        }
+    }
+
+    @Test
+    func aSceneIsAlsoForOtherAudiencesOnlyOnceAndNotItsOwn() throws {
+        for scene in try self.catalog().scenes {
+            #expect(Set(scene.audience.also).count == scene.audience.also.count, "\(scene.id.rawValue)")
+            #expect(!scene.audience.also.contains(scene.audience.primary), "\(scene.id.rawValue)")
+        }
     }
 
     /// The audio arrives in a later step. Until the folder has any clip in it the
@@ -235,24 +262,24 @@ struct SceneContentTests {
 
     // MARK: - Gloss
 
-    /// Every scene has 點詞翻譯 for every Japanese line it says, and each
-    /// line's words add up to the line.
+    /// Every Japanese scene has 點詞翻譯 for every line it says, and each
+    /// line's words add up to the line. Australian scenes have none yet.
     @Test
     func aGlossedSceneGlossesEveryLineItSays() throws {
         for scene in try self.catalog().scenes where scene.gloss != nil {
             var lines = Set<String>()
             for question in scene.questions {
                 lines.formUnion(question.phrasings.compactMap(\.spoken?.text))
-                lines.insert(question.response.ja)
+                lines.insert(question.response.text)
             }
             for step in scene.stage?.steps.values.map(\.self) ?? [] {
-                lines.formUnion((step.replies ?? []).filter(\.isSpoken).map(\.ja))
+                lines.formUnion((step.replies ?? []).filter(\.isSpoken).map(\.text))
             }
             for line in lines {
                 #expect(scene.gloss(line) != nil, "\(scene.id.rawValue): \(line)")
             }
         }
-        #expect(try self.catalog().scenes.allSatisfy { $0.gloss != nil })
+        #expect(try self.catalog().scenes.filter { $0.destination == .japan }.allSatisfy { $0.gloss != nil })
     }
 
     // MARK: - Stage
@@ -262,7 +289,7 @@ struct SceneContentTests {
         for scene in try self.catalog().scenes {
             for step in scene.stage?.steps.values.map(\.self) ?? [] {
                 for reply in step.replies ?? [] where reply.isSpoken {
-                    #expect(SceneCatalog.audioURL(reply.clip) != nil, "\(reply.ja) has no \(reply.clip)")
+                    #expect(SceneCatalog.audioURL(reply.clip) != nil, "\(reply.text) has no \(reply.clip)")
                 }
             }
         }
@@ -310,7 +337,7 @@ struct SceneContentTests {
                 #expect(Set(replies.map(\.id)).count == replies.count, "\(question.id.rawValue)")
                 #expect(step.machine == nil, "\(question.id.rawValue)")
                 for reply in replies {
-                    #expect(!reply.ja.isEmpty)
+                    #expect(!reply.text.isEmpty)
                     #expect((reply.meaning.all + reply.result.all).allSatisfy { !$0.isEmpty }, "\(reply.id)")
                 }
             case .screen:
@@ -329,6 +356,33 @@ struct SceneContentTests {
                 }
             }
         }
+    }
+
+    /// An Australian scene explained in Chinese only reads its 繁中 in an
+    /// English or Japanese interface.
+    @Test
+    func copyWithoutEnglishReadsTraditionalChinese() {
+        let text = LocalizedText(zhHant: "加熱", zhHans: "加热", en: nil)
+        #expect(text.resolved(.zhHans) == "加热")
+        #expect(text.resolved(.en) == "加熱")
+        #expect(text.resolved(.ja) == "加熱")
+        #expect(text.all == ["加熱", "加热"])
+    }
+
+    @Test
+    func aSceneOutsideTheKnownDestinationsDoesNotDecode() throws {
+        let scene = try #require(self.catalog().scenes.first)
+        let url = try #require(Bundle.main.url(forResource: scene.id.rawValue, withExtension: "json"))
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        json["destination"] = "korea"
+        let data = try JSONSerialization.data(withJSONObject: json)
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: data) }
+        json["destination"] = "australia"
+        let australian = try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        )
+        #expect(australian.destination == .australia)
     }
 
     @Test

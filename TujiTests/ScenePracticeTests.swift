@@ -39,7 +39,7 @@ private nonisolated enum Fixture {
            {"id":"b","text":{"zh-Hant":"b","zh-Hans":"b","en":"b"},"correct":false},
            {"id":"c","text":{"zh-Hant":"c","zh-Hans":"c","en":"c"},"correct":false}
          ],
-         "response":{"ja":"お願いします","audio":null,"voice":null},
+         "response":{"text":"お願いします","audio":null,"voice":null},
          "explanation":{"zh-Hant":"e","zh-Hans":"e","en":"e"},
          "wordIds":[]}
         """
@@ -47,7 +47,8 @@ private nonisolated enum Fixture {
 
     static let scene: PracticeScene = {
         let json = """
-        {"schemaVersion":2,"id":"s","revision":1,"access":"free",
+        {"schemaVersion":3,"id":"s","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"free",
          "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
          "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
          "questions":[\(["s.q0", "s.q1", "s.q2"].map(question).joined(separator: ","))]}
@@ -404,7 +405,7 @@ struct StagedAnswerTests {
 
     private func reply(_ id: String, fits: Bool) -> StageReply {
         let text = LocalizedText(zhHant: id, zhHans: id, en: id)
-        return StageReply(id: id, ja: id, meaning: text, fits: fits, result: text, show: nil, says: nil)
+        return StageReply(id: id, text: id, meaning: text, fits: fits, result: text, show: nil, says: nil)
     }
 
     @Test
@@ -498,7 +499,8 @@ struct SceneRouteTests {
                 + "\"questions\":[\(list)],\"optional\":\(optional)}"
         }
         let json = """
-        {"schemaVersion":2,"id":"s","revision":1,"access":"free",
+        {"schemaVersion":3,"id":"s","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"free",
          "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
          "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
          "questions":[\(["s.q0", "s.q1", "s.q2"].map(Fixture.question).joined(separator: ","))],

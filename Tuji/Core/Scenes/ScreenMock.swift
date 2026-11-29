@@ -12,10 +12,10 @@ nonisolated struct ScreenMock: Hashable, Decodable {
     struct Button: Hashable, Decodable {
         /// The `SceneChoice.id` this button answers.
         let choiceId: String
-        let ja: String
+        let text: String
     }
 
-    /// What the screen says across its top, in Japanese as the machine would.
+    /// What the screen says across its top, in the place's language as the machine would.
     let heading: String
     /// A line under the heading, such as the total.
     let detail: String?
@@ -23,6 +23,6 @@ nonisolated struct ScreenMock: Hashable, Decodable {
     let buttons: [Button]
 
     func label(for choiceId: String) -> String? {
-        self.buttons.first { $0.choiceId == choiceId }?.ja
+        self.buttons.first { $0.choiceId == choiceId }?.text
     }
 }

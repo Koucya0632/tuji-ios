@@ -12,8 +12,13 @@ struct SceneListView: View {
     @State private var filter: String?
     private let store = SceneProgressStore.shared
 
+    /// Only the scenes of the learner's 地區.
+    private var shown: SceneCatalog {
+        self.catalog.scenes(in: self.settings.current.learningDirection.destination)
+    }
+
     private var grouped: Bool {
-        self.catalog.scenes.count > 6
+        self.shown.scenes.count > 6
     }
 
     var body: some View {
@@ -33,7 +38,7 @@ struct SceneListView: View {
                 .padding(.top, 12)
                 if self.grouped {
                     self.chips
-                    ForEach(self.catalog.groups.filter { self.filter == nil || $0.id == self.filter }) { group in
+                    ForEach(self.shown.groups.filter { self.filter == nil || $0.id == self.filter }) { group in
                         Text(verbatim: group.title.resolved(self.language))
                             .font(.tujiLabel)
                             .tracking(1)
@@ -45,7 +50,7 @@ struct SceneListView: View {
                         self.rows(group.scenes, compact: true)
                     }
                 } else {
-                    self.rows(self.catalog.scenes, compact: false).padding(.top, Space.s4)
+                    self.rows(self.shown.scenes, compact: false).padding(.top, Space.s4)
                 }
                 Label("不用網路也能看、能播。", systemImage: "airplane")
                     .font(.tujiLabel)
@@ -74,7 +79,7 @@ struct SceneListView: View {
                 HStack(spacing: Space.s2) {
                     self.chip(Text("全部"), selected: self.filter == nil) { self.filter = nil }
                         .id("all")
-                    ForEach(self.catalog.groups) { group in
+                    ForEach(self.shown.groups) { group in
                         self.chip(
                             Text(verbatim: group.title.resolved(self.language)),
                             selected: self.filter == group.id

@@ -34,16 +34,28 @@ const files = fs
   .sort();
 if (!files.length) fail([`no scene JSON files in ${scenesDir}`]);
 
-const url = `${base}/api/words?lang=zh-Hant&learning=zh-ja`;
-const response = await fetch(url);
-if (!response.ok) fail([`GET ${url} -> ${response.status}`]);
-const { words } = await response.json();
-const byId = new Map(words.map((w) => [w.id, w]));
-console.log(`${url}: ${words.length} words`);
+// A scene's `wordIds` name its 地區's 圖鑑. The API still scopes the 圖鑑 by
+// learning direction (parent repo docs/DESTINATION_ENGINEERING_PLAN.md, 2A).
+const LEARNING = { japan: "zh-ja", australia: "zh-en" };
+const catalogues = new Map();
+async function catalogue(destination) {
+  if (!catalogues.has(destination)) {
+    const learning = LEARNING[destination];
+    if (!learning) fail([`unknown destination ${JSON.stringify(destination)}`]);
+    const url = `${base}/api/words?lang=zh-Hant&learning=${learning}`;
+    const response = await fetch(url);
+    if (!response.ok) fail([`GET ${url} -> ${response.status}`]);
+    const { words } = await response.json();
+    console.log(`${url}: ${words.length} words`);
+    catalogues.set(destination, new Map(words.map((w) => [w.id, w])));
+  }
+  return catalogues.get(destination);
+}
 
 const missing = [];
 for (const file of files) {
   const scene = JSON.parse(fs.readFileSync(path.join(scenesDir, file), "utf8"));
+  const byId = await catalogue(scene.destination);
   for (const question of scene.questions) {
     for (const id of question.wordIds) {
       const word = byId.get(id);

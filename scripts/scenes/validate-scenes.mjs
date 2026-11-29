@@ -22,7 +22,14 @@ const { values: args } = parseArgs({
 });
 const dir = path.resolve(args.dir);
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
+// 地區 (parent repo ADR 0004) and the copy languages each one's 場面 are
+// explained in: Australian 場面 are explained in Chinese only.
+const DESTINATIONS = {
+  japan: { copy: ["zh-Hant", "zh-Hans", "en"] },
+  australia: { copy: ["zh-Hant", "zh-Hans"] },
+};
+const AUDIENCES = ["student", "working-holiday", "travel"];
 const QUESTIONS_PER_SCENE = { min: 5, max: 7 };
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const BLANK = /^[\t\p{Zs}]*$/u;
@@ -37,9 +44,12 @@ function checkEnum(where, field, value, allowed) {
   if (!allowed.includes(value)) problem(where, `${field} must be one of ${allowed.join(" | ")}, got ${JSON.stringify(value)}`);
 }
 
-function checkLocalized(where, field, value) {
-  if (typeof value !== "object" || value === null) return problem(where, `${field} must be { zh-Hant, zh-Hans, en }`);
+// `copy` is the languages that must be written. One left out is fine; one
+// written must not be blank.
+function checkLocalized(where, field, value, copy = ["zh-Hant", "zh-Hans", "en"]) {
+  if (typeof value !== "object" || value === null) return problem(where, `${field} must be { ${copy.join(", ")} }`);
   for (const key of ["zh-Hant", "zh-Hans", "en"]) {
+    if (isAbsent(value[key]) && !copy.includes(key)) continue;
     if (!isString(value[key])) problem(where, `${field}.${key} missing`);
     else if (BLANK.test(value[key])) problem(where, `${field}.${key} is empty`);
   }
@@ -56,7 +66,7 @@ function checkScreen(where, screen, question) {
   if (!Array.isArray(screen.buttons)) return problem(where, "screen.buttons must be an array");
   for (const [i, b] of screen.buttons.entries()) {
     if (!isString(b?.choiceId)) problem(where, `screen.buttons[${i}].choiceId missing`);
-    if (!isString(b?.ja) || b.ja === "") problem(where, `screen.buttons[${i}].ja missing or empty`);
+    if (!isString(b?.text) || b.text === "") problem(where, `screen.buttons[${i}].text missing or empty`);
   }
   if (!Array.isArray(question.choices)) return;
   const choiceIds = new Set(question.choices.map((c) => c?.id));
@@ -93,15 +103,15 @@ function checkPhrasing(question, p) {
   if (isSpoken && p.audio !== `${p.id}.mp3`) problem(where, `audio must be ${p.id}.mp3, got ${p.audio}`);
 }
 
-function checkQuestion(scene, q, ids) {
+function checkQuestion(scene, q, ids, copy) {
   const where = q?.id ?? `${scene.id}.questions[?]`;
   if (!isString(q?.id)) return problem(where, "question id missing");
   if (!q.id.startsWith(`${scene.id}.`)) problem(where, `question id must start with ${scene.id}.`);
   if (ids.questions.has(q.id)) problem(where, "duplicate question id");
   ids.questions.add(q.id);
   checkEnum(where, "kind", q.kind, ["listening", "screen"]);
-  checkLocalized(where, "goal", q.goal);
-  checkLocalized(where, "explanation", q.explanation);
+  checkLocalized(where, "goal", q.goal, copy);
+  checkLocalized(where, "explanation", q.explanation, copy);
 
   const phrasings = Array.isArray(q.phrasings) ? q.phrasings : (problem(where, "phrasings must be an array"), []);
   for (const p of phrasings) {
@@ -111,7 +121,10 @@ function checkQuestion(scene, q, ids) {
       ids.phrasings.add(p.id);
     }
     checkPhrasing(q, p);
-    if (p?.speaker === "register" && isString(p.voice)) ids.registerVoices.add(p.voice);
+    if (p?.speaker === "register" && isString(p.voice)) {
+      if (!ids.registerVoices.has(scene.destination)) ids.registerVoices.set(scene.destination, new Set());
+      ids.registerVoices.get(scene.destination).add(p.voice);
+    }
   }
   const firsts = phrasings.filter((p) => p?.role === "first");
   const reviews = phrasings.filter((p) => p?.role === "review");
@@ -136,12 +149,12 @@ function checkQuestion(scene, q, ids) {
   for (const [i, c] of choices.entries()) {
     if (!isString(c?.id)) problem(where, `choices[${i}].id missing`);
     if (typeof c?.correct !== "boolean") problem(where, `choices[${i}].correct must be true or false`);
-    checkLocalized(where, `choices[${i}].text`, c?.text);
+    checkLocalized(where, `choices[${i}].text`, c?.text, copy);
   }
 
   const r = q.response;
-  if (!isString(r?.ja)) problem(where, "response.ja missing");
-  else if (r.ja === "") problem(where, "response.ja is empty");
+  if (!isString(r?.text)) problem(where, "response.text missing");
+  else if (r.text === "") problem(where, "response.text is empty");
   if (isAbsent(r?.audio) !== isAbsent(r?.voice)) problem(where, "response audio and voice must be both set or both null");
   if (!isAbsent(r?.audio) && r.audio !== `${q.id}.response.mp3`) {
     problem(where, `response audio must be ${q.id}.response.mp3, got ${r.audio}`);
@@ -161,14 +174,27 @@ function checkScene(file, scene, ids) {
   if (scene.schemaVersion !== SCHEMA_VERSION) problem(where, `schemaVersion must be ${SCHEMA_VERSION}, got ${scene.schemaVersion}`);
   if (scene.id !== path.basename(file, ".json")) problem(where, `id ${JSON.stringify(scene.id)} must match the file name`);
   if (!Number.isInteger(scene.revision)) problem(where, "revision must be an integer");
+  checkEnum(where, "destination", scene.destination, Object.keys(DESTINATIONS));
+  const copy = DESTINATIONS[scene.destination]?.copy;
+  checkAudience(where, scene.audience);
   checkEnum(where, "access", scene.access, ["free", "lifetime"]);
-  checkLocalized(where, "title", scene.title);
-  checkLocalized(where, "summary", scene.summary);
+  checkLocalized(where, "title", scene.title, copy);
+  checkLocalized(where, "summary", scene.summary, copy);
   if (!Array.isArray(scene.questions)) return problem(where, "questions must be an array");
   if (scene.questions.length < QUESTIONS_PER_SCENE.min || scene.questions.length > QUESTIONS_PER_SCENE.max) {
     problem(where, `needs ${QUESTIONS_PER_SCENE.min}-${QUESTIONS_PER_SCENE.max} questions, has ${scene.questions.length}`);
   }
-  for (const q of scene.questions) checkQuestion(scene, q, ids);
+  for (const q of scene.questions) checkQuestion(scene, q, ids, copy);
+}
+
+function checkAudience(where, audience) {
+  if (typeof audience !== "object" || audience === null) return problem(where, "audience must be { primary, also? }");
+  checkEnum(where, "audience.primary", audience.primary, AUDIENCES);
+  if (isAbsent(audience.also)) return;
+  if (!Array.isArray(audience.also)) return problem(where, "audience.also must be an array");
+  for (const a of audience.also) checkEnum(where, "audience.also[]", a, AUDIENCES);
+  if (new Set(audience.also).size !== audience.also.length) problem(where, "audience.also repeats");
+  if (audience.also.includes(audience.primary)) problem(where, "audience.also repeats the primary audience");
 }
 
 function readJSON(file) {
@@ -188,12 +214,13 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "in
 if (!files.length) problem(dir, "no scene JSON files");
 
 const indexFile = path.join(dir, "index.json");
+let indexGroups = [];
 if (fs.existsSync(indexFile)) {
   const index = readJSON(indexFile);
   const groups = index?.groups;
   const groupsOk = Array.isArray(groups) && groups.every((g) => isString(g?.id) && Array.isArray(g?.scenes) && g.scenes.every(isString));
   if (!groupsOk) problem("index.json", "groups must be an array of { id, title, scenes: [scene id] }");
-  for (const g of groupsOk ? groups : []) checkLocalized(`index.json ${g.id}`, "title", g.title);
+  if (groupsOk) indexGroups = groups;
   const listed = groupsOk ? groups.flatMap((g) => g.scenes) : null;
   const released = index?.released;
   if (!Array.isArray(released) || !released.every(isString)) problem("index.json", "released must be an array of scene ids");
@@ -207,7 +234,7 @@ if (fs.existsSync(indexFile)) {
   problem("index.json", "missing");
 }
 
-const ids = { questions: new Set(), phrasings: new Set(), registerVoices: new Set() };
+const ids = { questions: new Set(), phrasings: new Set(), registerVoices: new Map() };
 const scenes = [];
 for (const file of files) {
   const scene = readJSON(path.join(dir, file));
@@ -215,7 +242,17 @@ for (const file of files) {
   scenes.push(scene);
   checkScene(file, scene, ids);
 }
-if (ids.registerVoices.size > 1) problem("register", `announcements must use one voice, found ${[...ids.registerVoices].join(", ")}`);
+for (const [destination, voices] of ids.registerVoices) {
+  if (voices.size > 1) problem("register", `${destination} announcements must use one voice, found ${[...voices].join(", ")}`);
+}
+const destinationOf = new Map(scenes.map((s) => [s.id, s.destination]));
+for (const g of indexGroups) {
+  const found = new Set(g.scenes.map((id) => destinationOf.get(id)).filter(isString));
+  if (found.size > 1) problem(`index.json ${g.id}`, `a group mixes destinations: ${[...found].join(", ")}`);
+  // A group's title is read in its scenes' languages.
+  const copy = found.size === 1 ? DESTINATIONS[[...found][0]]?.copy : undefined;
+  checkLocalized(`index.json ${g.id}`, "title", g.title, copy);
+}
 
 const questions = scenes.flatMap((s) => (Array.isArray(s.questions) ? s.questions : []));
 
