@@ -1,6 +1,6 @@
 // 場面練習's content, decoded from the bundled `Resources/Scenes/<id>.json`.
 //
-// The JSON is shared with the audio pipeline (scene-contract.md), so its shape is
+// The JSON is shared with the audio pipeline (scripts/scenes/README.md), so its shape is
 // flat: a phrasing carries `text`, `voice` and `audio` side by side, each nullable.
 // Decoding folds those three into one optional `SpokenLine`, so "a voice with no
 // text" fails to load instead of reaching a screen that would have to guess.
@@ -22,12 +22,14 @@ nonisolated struct PhrasingID: RawRepresentable, Hashable, Codable, CodingKeyRep
     let rawValue: String
 }
 
-/// Copy written for the three content languages. A Japanese interface reads the
-/// English: nobody using Tuji in Japanese is learning to understand a Japanese clerk.
+/// Copy written for the content languages. A Japanese interface reads the
+/// English: nobody using Tuji in Japanese is learning to understand a Japanese
+/// clerk. Australian 場面 are explained in Chinese only, so an English or
+/// Japanese interface reads their 繁中.
 nonisolated struct LocalizedText: Hashable, Decodable {
     let zhHant: String
     let zhHans: String
-    let en: String
+    let en: String?
 
     private enum CodingKeys: String, CodingKey {
         case zhHant = "zh-Hant"
@@ -39,12 +41,36 @@ nonisolated struct LocalizedText: Hashable, Decodable {
         switch language {
         case .zhHant: self.zhHant
         case .zhHans: self.zhHans
-        case .en, .ja: self.en
+        case .en, .ja: self.en ?? self.zhHant
         }
     }
 
+    /// Every language written.
     var all: [String] {
-        [self.zhHant, self.zhHans, self.en]
+        [self.zhHant, self.zhHans] + [self.en].compactMap(\.self)
+    }
+}
+
+/// 客群: who a 場面 is for, by the ids the 主題組合 use.
+nonisolated enum SceneAudience: String, Decodable, CaseIterable {
+    case student
+    case workingHoliday = "working-holiday"
+    case travel
+}
+
+/// Each 場面 is made once for one 客群 and may be tagged as also useful to others.
+nonisolated struct SceneAudiences: Hashable, Decodable {
+    let primary: SceneAudience
+    let also: [SceneAudience]
+
+    private enum CodingKeys: String, CodingKey {
+        case primary, also
+    }
+
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.primary = try c.decode(SceneAudience.self, forKey: .primary)
+        self.also = try c.decodeIfPresent([SceneAudience].self, forKey: .also) ?? []
     }
 }
 
@@ -57,6 +83,10 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     let schemaVersion: Int
     let id: SceneID
     let revision: Int
+    /// The 地區 it happens in. Its lines are in that 地區's language and its
+    /// `wordIds` name that 地區's 圖鑑, so only a learner there is offered it.
+    let destination: Destination
+    let audience: SceneAudiences
     let access: SceneAccess
     let title: LocalizedText
     let summary: LocalizedText
@@ -64,8 +94,8 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     /// The immersive staging: where the traveller stands and what they can
     /// do at each 問句. A scene without one keeps the plain practice screen.
     let stage: SceneStage?
-    /// Every Japanese line this scene says, split into words, keyed by the
-    /// line's exact text so a phrasing, a 回應 and a reply share one entry.
+    /// Every line this scene says, split into words, keyed by the line's exact
+    /// text so a phrasing, a 回應 and a reply share one entry.
     let gloss: [String: [GlossToken]]?
 
     func stageStep(_ question: SceneQuestionID) -> StageStep? {
@@ -195,7 +225,7 @@ nonisolated struct SceneChoice: Identifiable, Hashable, Decodable {
 
 nonisolated struct SceneResponse: Hashable, Decodable {
     /// What to say, or the label of the button to press.
-    let ja: String
+    let text: String
     /// Nil when the answer is a button press with nothing to say.
     let clip: Clip?
 
@@ -205,12 +235,12 @@ nonisolated struct SceneResponse: Hashable, Decodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case ja, audio, voice
+        case text, audio, voice
     }
 
     init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.ja = try c.decode(String.self, forKey: .ja)
+        self.text = try c.decode(String.self, forKey: .text)
         let audio = try c.decodeIfPresent(String.self, forKey: .audio)
         let voice = try c.decodeIfPresent(String.self, forKey: .voice)
         switch (audio, voice) {

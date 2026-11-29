@@ -8,12 +8,13 @@ import SwiftUI
 extension SceneQuestion {
     /// Reading `LiveEffectiveEntitlement` and the store from a view body keeps
     /// the locks and rows current as either loads.
-    func relatedWords(in store: WordsStore, direction: LearningDirection) -> [SceneWord] {
+    func relatedWords(of scene: PracticeScene, in store: WordsStore, learner: Destination) -> [SceneWord] {
         SceneWords.resolve(
             ids: self.wordIds,
             in: store.words,
             studyable: LiveEffectiveEntitlement.shared.membership?.studyableCategories,
-            direction: direction
+            scene: scene.destination,
+            learner: learner
         )
     }
 }

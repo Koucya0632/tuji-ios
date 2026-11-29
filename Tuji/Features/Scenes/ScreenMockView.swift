@@ -47,7 +47,7 @@ struct ScreenMockView: View {
         return Button {
             self.onTap?(button.choiceId)
         } label: {
-            Text(verbatim: button.ja)
+            Text(verbatim: button.text)
                 .font(.tujiBody(.strong))
                 .foregroundStyle(isCorrect ? .tujiPaper : .tujiMachineBezel)
                 .multilineTextAlignment(.center)
@@ -62,7 +62,7 @@ struct ScreenMockView: View {
         }
         .buttonStyle(.plain)
         .allowsHitTesting(self.onTap != nil && !isTried && self.correctId == nil)
-        .accessibilityLabel(Text(verbatim: button.ja))
+        .accessibilityLabel(Text(verbatim: button.text))
         .accessibilityValue(isTried ? Text("答錯") : isCorrect ? Text("正確") : Text(verbatim: ""))
     }
 }
@@ -91,7 +91,7 @@ struct ScreenMockThumbnail: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
                     ForEach(self.screen.buttons, id: \.choiceId) { button in
                         let isCorrect = button.choiceId == self.correctId
-                        Text(verbatim: button.ja)
+                        Text(verbatim: button.text)
                             .font(.scene(12))
                             .foregroundStyle(isCorrect ? .tujiInk : .tujiMachineBar)
                             .lineLimit(1)

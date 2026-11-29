@@ -41,17 +41,21 @@ def lines_of(scene):
     lines = []
     for q in scene['questions']:
         lines += [p['text'] for p in q['phrasings'] if p.get('text')]
-        lines.append(q['response']['ja'])
+        lines.append(q['response']['text'])
     for step in (scene.get('stage') or {}).get('steps', {}).values():
-        lines += [r['ja'] for r in step.get('replies', []) if r.get('says', True)]
+        lines += [r['text'] for r in step.get('replies', []) if r.get('says', True)]
     return list(dict.fromkeys(lines))
 
 
 wanted = {}
 for f in sorted(glob.glob(os.path.join(SCENES, '*.json'))):
     sid = os.path.basename(f)[:-5]
-    if sid not in ('index', 'konbini-checkout'):
-        wanted[sid] = lines_of(json.load(open(f)))
+    if sid in ('index', 'konbini-checkout'):
+        continue
+    scene = json.load(open(f))
+    # The segmentation and dictionary here are Japanese.
+    if scene['destination'] == 'japan':
+        wanted[sid] = lines_of(scene)
 problems, glue = [], {}
 write = '--write' in sys.argv
 for scene, lines in wanted.items():

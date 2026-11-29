@@ -479,9 +479,9 @@ struct TodayView: View {
     /// 說明還在 `AssistantHomeFeature.detail`，給 VoiceOver 唸。
     private var moiraSection: some View {
         VStack(spacing: Space.s3) {
-            // 學日文的人，貓往右讓出左邊給場面卡（場面練習方案 §3）。貓和四格的
-            // 位置不動，只是貓旁多一張卡。
-            if self.settings.current.learningDirection.hasScenes {
+            // 這個地區有場面時，貓往右讓出左邊給場面卡（場面練習方案 §3）。貓和
+            // 四格的位置不動，只是貓旁多一張卡。
+            if !SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination).isEmpty {
                 HStack(alignment: .top, spacing: Space.s2) {
                     SceneTodayCard()
                         .tourAnchor(.scene)

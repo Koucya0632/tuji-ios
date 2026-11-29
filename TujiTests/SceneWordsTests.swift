@@ -27,11 +27,11 @@ struct SceneWordsTests {
     private func resolve(
         _ ids: [String],
         studyable: [String]?,
-        direction: LearningDirection = .zhJa
+        learner: Destination = .japan
     )
         -> [SceneWord]
     {
-        SceneWords.resolve(ids: ids, in: self.words, studyable: studyable, direction: direction)
+        SceneWords.resolve(ids: ids, in: self.words, studyable: studyable, scene: .japan, learner: learner)
     }
 
     @Test
@@ -42,7 +42,7 @@ struct SceneWordsTests {
     @Test
     func dropsIdsTheDictionaryHasNotLoaded() {
         #expect(self.resolve(["microwave-station", "menu"], studyable: nil).map(\.id) == ["menu"])
-        #expect(SceneWords.resolve(ids: ["menu"], in: [], studyable: nil, direction: .zhJa).isEmpty)
+        #expect(SceneWords.resolve(ids: ["menu"], in: [], studyable: nil, scene: .japan, learner: .japan).isEmpty)
     }
 
     @Test
@@ -57,8 +57,9 @@ struct SceneWordsTests {
         #expect(rows.map(\.isLocked) == [true, false])
     }
 
+    /// The ids name the Japanese 圖鑑; the same ids in another 地區's would be other cards.
     @Test
-    func anEnglishLearnerGetsNoWords() {
-        #expect(self.resolve(["menu"], studyable: nil, direction: .zhEn).isEmpty)
+    func aLearnerInAnotherDestinationGetsNoWords() {
+        #expect(self.resolve(["menu"], studyable: nil, learner: .australia).isEmpty)
     }
 }

@@ -49,9 +49,15 @@ function fail(lines) {
 }
 
 const sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
-// The voice every 回應 uses, so the traveller sounds the same throughout.
-const TRAVELLER_VOICE = "Orus";
-const replyClip = (ja) => `reply-${sha256(ja).slice(0, 12)}.mp3`;
+// Per 地區 (a scene's `destination`): the language its lines are read in, and
+// the voice every staged reply uses so the traveller sounds the same
+// throughout. Australia has no traveller voice yet; pick one from the en-AU
+// Chirp3-HD voices before its first staged scene.
+const DESTINATIONS = {
+  japan: { locale: "ja-JP", traveller: "Orus" },
+  australia: { locale: "en-AU", traveller: null },
+};
+const replyClip = (text) => `reply-${sha256(text).slice(0, 12)}.mp3`;
 
 function loadJobs() {
   const files = fs.existsSync(scenesDir)
@@ -65,7 +71,7 @@ function loadJobs() {
   const jobs = new Map();
   const errors = [];
 
-  const add = (source, { audio, text, voice, speed, ambience }) => {
+  const add = (source, locale, { audio, text, voice, speed, ambience }) => {
     if (typeof audio !== "string" || !audio.endsWith(".mp3") || audio.includes("/")) {
       return errors.push(`${source}: audio must be a bare .mp3 filename, got ${JSON.stringify(audio)}`);
     }
@@ -76,7 +82,8 @@ function loadJobs() {
     const job = {
       audio,
       text,
-      voice: `ja-JP-Chirp3-HD-${voice}`,
+      locale,
+      voice: `${locale}-Chirp3-HD-${voice}`,
       rate: RATES[speed],
       ambience: Boolean(ambience),
     };
@@ -99,16 +106,22 @@ function loadJobs() {
       errors.push(`${file}: ${error.message}`);
       continue;
     }
+    const destination = DESTINATIONS[scene.destination];
+    if (!destination) {
+      errors.push(`${file}: unknown destination ${JSON.stringify(scene.destination)}`);
+      continue;
+    }
+    const { locale } = destination;
     for (const question of scene.questions ?? []) {
       for (const p of question.phrasings ?? []) {
         if (p.text == null && p.audio == null) continue;
-        add(`${file}:${p.id}`, p);
+        add(`${file}:${p.id}`, locale, p);
       }
       const r = question.response;
       if (r?.audio != null) {
-        add(`${file}:${question.id}.response`, {
+        add(`${file}:${question.id}.response`, locale, {
           audio: r.audio,
-          text: r.ja,
+          text: r.text,
           voice: r.voice,
           speed: "normal",
           ambience: false,
@@ -120,10 +133,14 @@ function loadJobs() {
     for (const [qid, step] of Object.entries(scene.stage?.steps ?? {})) {
       for (const reply of step.replies ?? []) {
         if (reply.says === false) continue;
-        add(`${file}:${qid}.${reply.id}`, {
-          audio: replyClip(reply.ja),
-          text: reply.ja,
-          voice: TRAVELLER_VOICE,
+        if (!destination.traveller) {
+          errors.push(`${file}:${qid}.${reply.id}: no traveller voice for ${scene.destination}`);
+          continue;
+        }
+        add(`${file}:${qid}.${reply.id}`, locale, {
+          audio: replyClip(reply.text),
+          text: reply.text,
+          voice: destination.traveller,
           speed: "normal",
           ambience: false,
         });
@@ -168,7 +185,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function synthesize(job, apiKey) {
   const body = {
     input: { text: job.text },
-    voice: { languageCode: "ja-JP", name: job.voice },
+    voice: { languageCode: job.locale, name: job.voice },
     audioConfig: { audioEncoding: "MP3", speakingRate: job.rate },
   };
   for (let attempt = 1; ; attempt++) {

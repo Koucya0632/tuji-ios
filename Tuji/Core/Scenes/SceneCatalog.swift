@@ -26,6 +26,10 @@ nonisolated struct SceneCatalog {
         self.groups.flatMap(\.scenes)
     }
 
+    var isEmpty: Bool {
+        self.groups.isEmpty
+    }
+
     init(groups: [SceneGroup]) {
         self.groups = groups.filter { !$0.scenes.isEmpty }
     }
@@ -33,6 +37,14 @@ nonisolated struct SceneCatalog {
     /// One unnamed group, for tests and previews.
     init(scenes: [PracticeScene]) {
         self.init(groups: [SceneGroup(id: "all", title: LocalizedText(zhHant: "", zhHans: "", en: ""), scenes: scenes)])
+    }
+
+    /// The scenes of one 地區, its groups in the same order. A group with none
+    /// of them is left out.
+    func scenes(in destination: Destination) -> SceneCatalog {
+        SceneCatalog(groups: self.groups.map { group in
+            SceneGroup(id: group.id, title: group.title, scenes: group.scenes.filter { $0.destination == destination })
+        })
     }
 
     struct Index: Decodable {

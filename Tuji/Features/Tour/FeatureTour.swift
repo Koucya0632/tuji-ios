@@ -203,17 +203,24 @@ struct FeatureTourFlow {
         self.routeAfterFinishing = routeAfterFinishing
     }
 
-    /// The tour for a learning direction. One with 場面練習 tries a scene first.
-    static func forDirection(hasScenes: Bool) -> FeatureTourFlow {
-        guard hasScenes else { return FeatureTourFlow() }
+    /// The tour for a 地區. One with a 場面 to try opens on the scene card and
+    /// ends in that scene.
+    static func forDestination(_ destination: Destination) -> FeatureTourFlow {
+        guard let trial = self.trialScene(destination) else { return FeatureTourFlow() }
         return FeatureTourFlow(
             steps: TourStep.sceneSteps,
-            routeAfterFinishing: .scenePractice(id: trialScene, route: nil)
+            routeAfterFinishing: .scenePractice(id: trial, route: nil)
         )
     }
 
-    /// The scene the tour opens: free, and the one every trip starts with.
-    static let trialScene = SceneID(rawValue: "konbini-checkout")
+    /// The scene the tour opens: free, and the one every trip starts with. None
+    /// is picked for Australia yet, so its tour leaves 場面 out.
+    static func trialScene(_ destination: Destination) -> SceneID? {
+        switch destination {
+        case .japan: SceneID(rawValue: "konbini-checkout")
+        case .australia: nil
+        }
+    }
 
     /// May the tour open at all?
     ///

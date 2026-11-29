@@ -85,7 +85,8 @@ struct ScenePracticeView: View {
     }
 
     private func play(_ line: SpokenLine, rate: Float = 1) {
-        SceneAudio.play(line, rate: rate)
+        guard let scene = self.session?.scene else { return }
+        SceneAudio.play(line, in: scene, rate: rate)
     }
 
     // MARK: - Staged
@@ -167,7 +168,7 @@ struct ScenePracticeView: View {
                     switch question.kind {
                     case .listening:
                         if revealed {
-                            self.revealPanel(question, step: step)
+                            self.revealPanel(question, step: step, scene: session.scene)
                         } else if let line = step.phrasing.spoken {
                             self.listenPanel(line, step: step)
                         }
@@ -406,7 +407,7 @@ extension ScenePracticeView {
                 .padding(.horizontal, Space.s2)
                 .padding(.top, 12)
             if revealed {
-                self.revealPanel(question, step: step)
+                self.revealPanel(question, step: step, scene: session.scene)
                     .padding(.top, Space.s3)
             }
         }
@@ -414,7 +415,7 @@ extension ScenePracticeView {
 
     // MARK: - Reveal
 
-    private func revealPanel(_ question: SceneQuestion, step: PracticeStep) -> some View {
+    private func revealPanel(_ question: SceneQuestion, step: PracticeStep, scene: PracticeScene) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             if question.kind == .listening, let line = step.phrasing.spoken {
                 HStack(spacing: 6) {
@@ -426,7 +427,7 @@ extension ScenePracticeView {
                 }
                 .foregroundStyle(.tujiInk2)
                 HStack(spacing: Space.s1) {
-                    GlossedLine(text: line.text, tokens: self.session?.scene.gloss(line.text), picked: self.$glossed)
+                    GlossedLine(text: line.text, tokens: scene.gloss(line.text), picked: self.$glossed)
                         .font(.scene(19))
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -462,19 +463,23 @@ extension ScenePracticeView {
                 .foregroundStyle(.tujiInk3)
             HStack(spacing: Space.s2) {
                 GlossedLine(
-                    text: question.response.ja,
-                    tokens: self.session?.scene.gloss(question.response.ja),
+                    text: question.response.text,
+                    tokens: scene.gloss(question.response.text),
                     picked: self.$glossed
                 )
                 .font(.tujiBody(.strong))
                 .foregroundStyle(.tujiInk)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if question.response.clip != nil {
-                    ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response) }
+                    ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
                 }
             }
             .frame(minHeight: 44)
-            let words = question.relatedWords(in: self.words, direction: self.settings.current.learningDirection)
+            let words = question.relatedWords(
+                of: scene,
+                in: self.words,
+                learner: self.settings.current.learningDirection.destination
+            )
             if !words.isEmpty {
                 self.rule
                 SceneWordList(words: words, opening: .present { self.openWord = $0 })
