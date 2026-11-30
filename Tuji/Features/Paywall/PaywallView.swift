@@ -212,7 +212,6 @@ struct PaywallView: View {
         .disabled(self.store.purchasing != nil)
     }
 
-
     private var restoreButton: some View {
         Button {
             Task { await self.restore() }

@@ -6,7 +6,9 @@ import Testing
 @testable import Tuji
 
 struct MembershipBenefitsTests {
-    private var keys: [String] { MembershipBenefits.lifetime.map(\.key) }
+    private var keys: [String] {
+        MembershipBenefits.lifetime.map(\.key)
+    }
 
     @Test
     func atlasAndScenesComeFirst() {
