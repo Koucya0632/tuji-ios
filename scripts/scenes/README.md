@@ -1,6 +1,6 @@
 # 場面練習 audio
 
-`generate-scene-audio.mjs` reads every `Tuji/Resources/Scenes/*.json` and writes one MP3 per 問法 with text and one per 回應 with audio into `Tuji/Resources/Scenes/audio/`. The file name is the `audio` field. All audio is Google Chirp3-HD TTS.
+`generate-scene-audio.mjs` reads every `Tuji/Resources/Scenes/*.json` and writes one MP3 per 問法 with text and one per 回應 with audio into `Tuji/Resources/Scenes/audio/`. The file name is the `audio` field. All audio is Google Chirp3-HD TTS, in the language of the scene's `destination` (`japan` is `ja-JP`, `australia` is `en-AU`); a `voice` field names the voice only, such as `Aoede`. Australia has no voice yet for the traveller's staged replies: add one to `DESTINATIONS` in the script before its first staged scene.
 
 ```sh
 node scripts/scenes/generate-scene-audio.mjs --dry-run   # list jobs as new / changed / unchanged
@@ -21,21 +21,28 @@ Needs Node 20 or later, plus `ffmpeg` and `ffprobe` on `PATH`. The key comes fro
 
 ## Word ids
 
-`node scripts/scenes/check-word-ids.mjs` checks every 問句's `wordIds` against the production 日文圖鑑 (`/api/words`, host from `Config/Release.xcconfig`). It prints each id with its topic and exits non-zero listing any id that does not exist. Run it after editing `wordIds`. Options: `--scenes <dir>`, `--base <url>`.
+`node scripts/scenes/check-word-ids.mjs` checks every 問句's `wordIds` against the production 圖鑑 of the scene's `destination` (`/api/words`, host from `Config/Release.xcconfig`): a Japanese scene against the 日文圖鑑, an Australian one against the 英文圖鑑. It prints each id with its topic and exits non-zero listing any id that does not exist. Run it after editing `wordIds`. Options: `--scenes <dir>`, `--base <url>`.
 
 ## Checking a scene
 
 `node scripts/scenes/validate-scenes.mjs` checks every scene JSON against the same rules as `TujiTests/SceneContentTests.swift`, in about a second and without Xcode. It prints one line per problem and exits 1, or prints `ok N scenes, M questions`. Use `--dir <path>` for a folder of drafts and `--words <tsv>` (one word id per line in the first tab-separated column) to check `wordIds` against a word list. The Swift tests stay the authority. When one changes, change the matching check in the script.
 
-A new scene is `<id>.json` in `Tuji/Resources/Scenes/` plus its id in `index.json`, which sets the order the app lists scenes in. A screen 問法 writes its screen out in full. Each button's `choiceId` is one of the question's choice ids, one button per choice:
+A new scene is `<id>.json` in `Tuji/Resources/Scenes/` plus its id in `index.json`, which sets the order the app lists scenes in. Schema 3 names where the scene happens and who it is for; the app offers a scene only to a learner in its `destination`, and the scenes of one `index.json` group share one:
+
+```json
+"destination": "australia",
+"audience": { "primary": "student", "also": ["working-holiday"] }
+```
+
+`audience` uses the 主題組合 ids `student`, `working-holiday` and `travel`; `also` may be left out. A Japanese scene's copy is written in `zh-Hant`, `zh-Hans` and `en`. An Australian scene's copy may leave out `en`, and an English or Japanese interface then reads its `zh-Hant`. What is said or pressed is `text` in the scene's language: a phrasing, a 回應, a staged reply, a screen button. A screen 問法 writes its screen out in full. Each button's `choiceId` is one of the question's choice ids, one button per choice:
 
 ```json
 "screen": {
   "heading": "お支払い方法を選択してください",
   "detail": "合計 ¥1,280",
   "buttons": [
-    { "choiceId": "cash", "ja": "現金" },
-    { "choiceId": "credit", "ja": "クレジット" }
+    { "choiceId": "cash", "text": "現金" },
+    { "choiceId": "credit", "text": "クレジット" }
   ]
 }
 ```

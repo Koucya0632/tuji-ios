@@ -181,7 +181,7 @@ struct SceneDetailView: View {
                             .font(.tujiH3)
                             .foregroundStyle(.tujiInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        ScenePlayButton(label: "播放") { SceneAudio.play(line) }
+                        ScenePlayButton(label: "播放") { SceneAudio.play(line, in: scene) }
                     }
                 } else if let screen = question.firstPhrasing?.screen {
                     ScreenMockThumbnail(screen: screen, correctId: question.correctChoice?.id)
@@ -193,15 +193,15 @@ struct SceneDetailView: View {
                         .foregroundStyle(.tujiInk3)
                         .frame(width: 28, alignment: .leading)
                     GlossedLine(
-                        text: question.response.ja,
-                        tokens: scene.gloss(question.response.ja),
+                        text: question.response.text,
+                        tokens: scene.gloss(question.response.text),
                         picked: self.$glossed
                     )
                     .font(.scene(15))
                     .foregroundStyle(.tujiInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if question.response.clip != nil {
-                        ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response) }
+                        ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
                     }
                 }
                 .frame(minHeight: 44)
@@ -211,7 +211,11 @@ struct SceneDetailView: View {
                         .font(.tujiLabel)
                         .foregroundStyle(.tujiInk3)
                 }
-                let words = question.relatedWords(in: self.words, direction: self.settings.current.learningDirection)
+                let words = question.relatedWords(
+                    of: scene,
+                    in: self.words,
+                    learner: self.settings.current.learningDirection.destination
+                )
                 if !words.isEmpty {
                     SceneWordList(words: words, opening: .push(from: scene.id))
                         .padding(.top, Space.s2)

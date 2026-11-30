@@ -1,14 +1,8 @@
 // The ways into 場面練習 from elsewhere: 今天's card beside Moira, a topic
-// page's row under 用這個主題聊聊, and a word page's 場面 section. Scenes
-// reference the Japanese 圖鑑 only, so all three show for zh-ja learners alone.
+// page's row under 用這個主題聊聊, and a word page's 場面 section. A scene's
+// lines and words belong to its 地區, so each offers only the learner's.
 
 import SwiftUI
-
-extension LearningDirection {
-    var hasScenes: Bool {
-        self == .zhJa
-    }
-}
 
 /// The way into one 場面's page. A locked 場面 is the paid content itself —
 /// its lines, replies and audio — so for an account that cannot practise it
@@ -39,7 +33,7 @@ struct SceneTodayCard: View {
         let today = LocalDay(Date(), calendar: .current)
         let tier = LiveEffectiveEntitlement.shared.tier
         if let pick = SceneCards.pick(
-            SceneCatalog.bundled.scenes,
+            SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination).scenes,
             book: self.store.book,
             today: today,
             canPractise: { $0.canPractise(tier) }
@@ -160,41 +154,39 @@ struct SceneTopicEntries: View {
     @Environment(WordsStore.self) private var words
 
     var body: some View {
-        if self.settings.current.learningDirection.hasScenes {
-            let topicOf = Dictionary(
-                self.words.words.map { ($0.id, $0.category) },
-                uniquingKeysWith: { first, _ in first }
-            )
-            let scenes = SceneLinks.scenes(forTopic: self.topic, topicOf: topicOf, in: .bundled)
-            ForEach(scenes) { scene in
-                SceneLink(scene: scene) {
-                    HStack(spacing: Space.s3) {
-                        Image(systemName: "bubble.left.and.text.bubble.right")
-                            .font(.tujiIcon(16, weight: .semibold))
-                            .foregroundStyle(.tujiPaper)
-                            .frame(width: 36, height: 36)
-                            .background(.tujiInk)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("場面練習：\(scene.title.resolved(self.settings.current.uiLanguage))")
-                                .font(.tujiBody(.strong))
-                                .foregroundStyle(.tujiInk)
-                            Text(verbatim: scene.summary.resolved(self.settings.current.uiLanguage))
-                                .font(.tujiBodySm)
-                                .foregroundStyle(.tujiInk3)
-                                .lineLimit(2)
-                        }
-                        Spacer(minLength: Space.s2)
-                        TujiRowAccessory()
+        let topicOf = Dictionary(
+            self.words.words.map { ($0.id, $0.category) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let catalog = SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination)
+        ForEach(SceneLinks.scenes(forTopic: self.topic, topicOf: topicOf, in: catalog)) { scene in
+            SceneLink(scene: scene) {
+                HStack(spacing: Space.s3) {
+                    Image(systemName: "bubble.left.and.text.bubble.right")
+                        .font(.tujiIcon(16, weight: .semibold))
+                        .foregroundStyle(.tujiPaper)
+                        .frame(width: 36, height: 36)
+                        .background(.tujiInk)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("場面練習：\(scene.title.resolved(self.settings.current.uiLanguage))")
+                            .font(.tujiBody(.strong))
+                            .foregroundStyle(.tujiInk)
+                        Text(verbatim: scene.summary.resolved(self.settings.current.uiLanguage))
+                            .font(.tujiBodySm)
+                            .foregroundStyle(.tujiInk3)
+                            .lineLimit(2)
                     }
-                    .padding(.horizontal, Space.s3)
-                    .padding(.vertical, Space.s2)
-                    .frame(minHeight: 56)
-                    .background(.tujiPaper2)
-                    .contentShape(.rect)
+                    Spacer(minLength: Space.s2)
+                    TujiRowAccessory()
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("category-scene-\(scene.id.rawValue)")
+                .padding(.horizontal, Space.s3)
+                .padding(.vertical, Space.s2)
+                .frame(minHeight: 56)
+                .background(.tujiPaper2)
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("category-scene-\(scene.id.rawValue)")
         }
     }
 }
@@ -208,9 +200,11 @@ struct WordSceneSection: View {
     @Environment(SettingsStore.self) private var settings
 
     var body: some View {
-        let mentions = self.settings.current.learningDirection.hasScenes
-            ? SceneLinks.mentions(of: self.wordId, in: .bundled, excluding: self.excluding)
-            : []
+        let mentions = SceneLinks.mentions(
+            of: self.wordId,
+            in: SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination),
+            excluding: self.excluding
+        )
         if !mentions.isEmpty {
             VStack(alignment: .leading, spacing: Space.s3) {
                 Text("場面 · SCENE")
@@ -247,7 +241,7 @@ struct WordSceneSection: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if let line = question.lookLine {
-                        ScenePlayButton(label: "播放") { SceneAudio.play(line) }
+                        ScenePlayButton(label: "播放") { SceneAudio.play(line, in: mention.scene) }
                     }
                 }
                 .padding(.top, 18)

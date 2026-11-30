@@ -22,17 +22,19 @@ enum SceneWords {
     ///
     /// - Parameter studyable: `Membership.studyableCategories`. nil = no gate,
     ///   so nothing is locked.
-    /// - Parameter direction: the ids name 日文圖鑑 words, so a zh-en learner
-    ///   gets none.
+    /// - Parameter scene: the 地區 the scene happens in. Its ids name words of
+    ///   that 地區's 圖鑑, and `words` is the learner's, so a learner in
+    ///   another 地區 gets none.
     static func resolve(
         ids: [String],
         in words: [CardWord],
         studyable: [String]?,
-        direction: LearningDirection
+        scene: Destination,
+        learner: Destination
     )
         -> [SceneWord]
     {
-        guard direction == .zhJa else { return [] }
+        guard scene == learner else { return [] }
         let allowed = studyable.map(Set.init)
         return ids.compactMap { id in
             guard let word = words.first(where: { $0.id == id }) else { return nil }

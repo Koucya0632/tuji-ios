@@ -72,32 +72,40 @@ extension SceneQuestion {
 enum SceneAudio {
     /// A bundled clip, or on-device synthesis while the clip does not exist yet.
     @discardableResult
-    static func play(_ line: SpokenLine, rate: Float = 1) -> Int {
+    static func play(_ line: SpokenLine, in scene: PracticeScene, rate: Float = 1) -> Int {
         SpeechService.shared.play(
             bundledFile: SceneCatalog.audioURL(line.audio),
             fallbackText: line.text,
-            voice: .japanese,
+            voice: self.voice(scene),
             rate: rate
         )
     }
 
     /// A reply the traveller says on a staged 問句, from its bundled clip when
     /// there is one and read by the device otherwise.
-    static func say(_ reply: StageReply) {
+    static func say(_ reply: StageReply, in scene: PracticeScene) {
         SpeechService.shared.play(
             bundledFile: SceneCatalog.audioURL(reply.clip),
-            fallbackText: reply.ja,
-            voice: .japanese
+            fallbackText: reply.text,
+            voice: self.voice(scene)
         )
     }
 
-    static func play(_ response: SceneResponse) {
+    static func play(_ response: SceneResponse, in scene: PracticeScene) {
         guard let clip = response.clip else { return }
         SpeechService.shared.play(
             bundledFile: SceneCatalog.audioURL(clip.audio),
-            fallbackText: response.ja,
-            voice: .japanese
+            fallbackText: response.text,
+            voice: self.voice(scene)
         )
+    }
+
+    /// Who reads a line on the device: someone from where the scene happens.
+    private static func voice(_ scene: PracticeScene) -> SpeechService.Voice {
+        switch scene.destination {
+        case .japan: .japanese
+        case .australia: .australian
+        }
     }
 }
 

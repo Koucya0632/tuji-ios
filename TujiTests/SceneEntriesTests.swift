@@ -23,17 +23,25 @@ private nonisolated enum Build {
          "choices":[{"id":"a","text":{"zh-Hant":"a","zh-Hans":"a","en":"a"},"correct":true},
                     {"id":"b","text":{"zh-Hant":"b","zh-Hans":"b","en":"b"},"correct":false},
                     {"id":"c","text":{"zh-Hant":"c","zh-Hans":"c","en":"c"},"correct":false}],
-         "response":{"ja":"はい","audio":null,"voice":null},
+         "response":{"text":"はい","audio":null,"voice":null},
          "explanation":{"zh-Hant":"e","zh-Hans":"e","en":"e"},
          "wordIds":[\(ids)]}
         """
     }
 
     /// `words[i]` are the word ids question `i` references.
-    static func scene(_ id: String, access: String = "free", words: [[String]] = [[], []]) -> PracticeScene {
+    static func scene(
+        _ id: String,
+        access: String = "free",
+        words: [[String]] = [[], []],
+        destination: Destination = .japan
+    )
+        -> PracticeScene
+    {
         let questions = words.enumerated().map { self.question("\(id).q\($0.offset)", words: $0.element) }
         let json = """
-        {"schemaVersion":2,"id":"\(id)","revision":1,"access":"\(access)",
+        {"schemaVersion":3,"id":"\(id)","revision":1,"destination":"\(destination.rawValue)",
+         "audience":{"primary":"travel"},"access":"\(access)",
          "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
          "questions":[\(questions.joined(separator: ","))]}
         """
@@ -149,6 +157,42 @@ struct SceneLinksTests {
         #expect(SceneLinks.scenes(forTopic: "restaurant", topicOf: topicOf, in: self.catalog)
             .map(\.id.rawValue) == ["restaurant"])
         #expect(SceneLinks.scenes(forTopic: "fruits", topicOf: topicOf, in: self.catalog).isEmpty)
+    }
+}
+
+/// A learner is offered the scenes of their own 地區 only, in catalog order.
+struct SceneDestinationTests {
+    private let catalog = SceneCatalog(groups: [
+        SceneGroup(id: "shops", title: LocalizedText(zhHant: "", zhHans: "", en: nil), scenes: [
+            Build.scene("konbini", words: [["receipt"], []]),
+            Build.scene("cafe", words: [["receipt"], []])
+        ]),
+        SceneGroup(id: "campus", title: LocalizedText(zhHant: "", zhHans: "", en: nil), scenes: [
+            Build.scene("au-tutorial", words: [["receipt"], []], destination: .australia)
+        ])
+    ])
+
+    @Test
+    func eachDestinationGetsItsOwnScenesAndGroupsWithNoneAreLeftOut() {
+        let japan = self.catalog.scenes(in: .japan)
+        #expect(japan.scenes.map(\.id.rawValue) == ["konbini", "cafe"])
+        #expect(japan.groups.map(\.id) == ["shops"])
+        let australia = self.catalog.scenes(in: .australia)
+        #expect(australia.scenes.map(\.id.rawValue) == ["au-tutorial"])
+        #expect(australia.groups.map(\.id) == ["campus"])
+    }
+
+    @Test
+    func aWordPageNamesOnlyTheScenesOfItsLearnersDestination() {
+        let mentions = SceneLinks.mentions(of: "receipt", in: self.catalog.scenes(in: .australia), excluding: nil)
+        #expect(mentions.map(\.scene.id.rawValue) == ["au-tutorial"])
+    }
+
+    /// Until there are Australian scenes in the app, an Australian learner has none.
+    @Test
+    func theBundledScenesAreAllJapaneseForNow() {
+        #expect(!SceneCatalog.bundled.scenes(in: .japan).isEmpty)
+        #expect(SceneCatalog.bundled.scenes(in: .australia).isEmpty)
     }
 }
 
