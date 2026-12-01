@@ -162,7 +162,24 @@ struct ReviewFlowCoordinatorTests {
         // Requeued to the tail exactly once; not counted as passed yet.
         #expect(c.queue.map(\.word.id) == ["w-fork", "w-cup", "w-fork"])
         #expect(c.retriedIds.contains("w-fork"))
+        #expect(c.missedIds.contains("w-fork"))
         #expect(c.passedCount == 0)
+    }
+
+    /// 困難 on a miss says 按錯了，其實記得. It used to send the word to the
+    /// tail anyway, so the two buttons did the same thing.
+    @Test
+    func aMissRatedHardDoesNotComeBack() async throws {
+        let queue = try self.makeQueue()
+        let c = ReviewFlowCoordinator(queue: queue, writer: SpyAnswerWriter(), beat: { _ in })
+        c.pick("spoon")
+        c.pick("fork")
+        try await self.awaitReveal(c)
+        c.rate(.hard)
+        #expect(c.queue.map(\.word.id) == ["w-fork", "w-cup"])
+        #expect(c.retriedIds.isEmpty)
+        #expect(c.passedCount == 1, "nothing will ask it again, so the bar counts it")
+        #expect(c.missedIds == ["w-fork"], "CompleteView still says 答錯過")
     }
 
     @Test
@@ -343,19 +360,23 @@ struct ReviewFlowCoordinatorTests {
         #expect(c.question?.availableRatings == [.again, .hard])
     }
 
+    /// The rating decides here too. A hint alone never brings the word back.
     @Test
-    func hintedCorrectDoesNotRequeue() async throws {
-        let queue = try self.makeQueue()
-        let c = ReviewFlowCoordinator(queue: queue, writer: SpyAnswerWriter(), beat: { _ in })
-        c.toggleHint()
-        c.pick("fork")
-        try await self.awaitReveal(c)
-        // 重來 is offered on a hinted answer, but requeueing still keys off
-        // "did they pick the wrong option", which they did not.
-        c.rate(.again)
-        #expect(c.queue.map(\.word.id) == ["w-fork", "w-cup"])
-        #expect(c.retriedIds.isEmpty)
-        #expect(c.passedCount == 1)
+    func hintedCorrectComesBackOnlyWhenRatedAgain() async throws {
+        for rating in [SRSRating.again, .hard] {
+            let c = try ReviewFlowCoordinator(
+                queue: self.makeQueue(), writer: SpyAnswerWriter(), beat: { _ in }
+            )
+            c.toggleHint()
+            c.pick("fork")
+            try await self.awaitReveal(c)
+            c.rate(rating)
+            let comesBack = rating == .again
+            #expect(c.queue.map(\.word.id) == ["w-fork", "w-cup"] + (comesBack ? ["w-fork"] : []))
+            #expect(c.retriedIds == (comesBack ? ["w-fork"] : []))
+            #expect(c.passedCount == (comesBack ? 0 : 1))
+            #expect(c.missedIds.isEmpty, "they never picked a wrong option")
+        }
     }
 
     @Test

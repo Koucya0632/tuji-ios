@@ -254,8 +254,8 @@ App 啟動
 | 中途選錯過 | Reveal sheet,只有 重來/困難(困難=「按錯了其實記得」;更高評分會讓漏掉的字跳過重學) |
 
 - **建議評分 `computeSuggestion`**:答錯=重來;<3 秒且熟練度 ≥50 → 熟練,否則穩定;3–7 秒 → 穩定;>7 秒 → 困難。(低熟練度的字快答只算正常回想,不給長間隔跳升。)
-- **答錯 requeue**:第一次答錯的字 append 到佇列尾端,session 內再測一次;**retest 絕不寫第二次 SRS**(第一次的 重來 已重排;retest 答對閃過、答錯只給「下一題」純講解)。每字最多 requeue 一次。
-- **求救提示**:點 hero 翻面只顯示中文釋義,不顯示 reading / pronunciation。提示在本次呈現中是 sticky(翻回去也算用過),並把可選 rating 限制成答錯表 `[重來,困難]`;正確與否仍決定 suggestion 和是否 requeue。寫入時帶 `hinted: true`,後端保存到 `study_logs.metadata`。
+- **重來 requeue**:自評按「重來」的字 append 到佇列尾端,session 內再測一次;按「困難」(即使答錯)不會再出現。**retest 絕不寫第二次 SRS**(第一次的 重來 已重排;retest 答對閃過、答錯只給「下一題」純講解)。每字最多 requeue 一次。
+- **求救提示**:點 hero 翻面只顯示中文釋義,不顯示 reading / pronunciation。提示在本次呈現中是 sticky(翻回去也算用過),並把可選 rating 限制成答錯表 `[重來,困難]`;正確與否仍決定 suggestion;是否 requeue 看評分,不看對錯。寫入時帶 `hinted: true`,後端保存到 `study_logs.metadata`。
 - 每次字離開畫面 `presentedCounts+1` 折入選項 seed,re-test 一定重新洗牌。
 - **樂觀寫入 `persist()`**:UI 立即前進,背景重試 3 次(退避 400ms×n);全部失敗 → 存入持久 `StudyAnswerOutbox` 並累加 `unsyncedCount`。回應中的 mastery before/after 合併進 `masteryByWord`(同字二測保留最早 before、最新 after);伺服器帶 `milestone` 就記錄。
 - 進度條以「不同字完成數」計,reveal 中加 0.5 半步。
