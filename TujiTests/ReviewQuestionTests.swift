@@ -188,10 +188,10 @@ struct ReviewQuestionTests {
         }
     }
 
-    /// Anything else waits for the rating, and only a correct one clears the
-    /// word — a wrong one goes back on the tail.
+    /// Anything else waits for the rating, and 重來 is the one that does not
+    /// clear the word — it goes back on the tail.
     @Test
-    func aRatedAnswerSettlesOnlyWhenItWasCorrect() throws {
+    func aRatedAnswerSettlesUnlessItWasRatedAgain() throws {
         var slow = try self.makeQuestion()
         _ = slow.pick("fork", now: self.start.addingTimeInterval(10))
         #expect(!slow.settled, "correct-but-slow is not done until it is rated")
@@ -202,7 +202,16 @@ struct ReviewQuestionTests {
         _ = missed.pick("spoon", now: self.start)
         _ = missed.pick("fork", now: self.start)
         _ = missed.applyRating(.again)
-        #expect(!missed.settled, "a wrong answer is requeued, so nothing is cleared")
+        #expect(missed.needsRetest)
+        #expect(!missed.settled, "重來 is requeued, so nothing is cleared")
+
+        var misclicked = try self.makeQuestion()
+        _ = misclicked.pick("spoon", now: self.start)
+        _ = misclicked.pick("fork", now: self.start)
+        #expect(!misclicked.settled, "a miss is not done until it is rated")
+        _ = misclicked.applyRating(.hard)
+        #expect(!misclicked.needsRetest)
+        #expect(misclicked.settled, "困難 does not come back, even on a miss")
     }
 
     /// The auto-rate path applies its rating immediately, which is what makes
