@@ -14,6 +14,14 @@ extension SceneStatus {
     }
 }
 
+extension LocalDay {
+    /// When a review due on this day is, as the list and 今天's card say it.
+    func reviewLabel(today: LocalDay = LocalDay(Date(), calendar: .current)) -> LocalizedStringKey {
+        let days = today.days(until: self, calendar: .current)
+        return days <= 1 ? "明天複習" : "\(days) 天後複習"
+    }
+}
+
 extension Phrasing.Speaker {
     var label: LocalizedStringKey {
         switch self {

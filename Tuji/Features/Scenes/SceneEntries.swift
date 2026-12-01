@@ -130,7 +130,7 @@ struct SceneTodayCard: View {
                 Text("今天複習").font(.tujiLabel).foregroundStyle(.tujiInk)
             }
         case let .allDone(status):
-            Text(status == .complete ? "複習完了" : "明天複習")
+            SceneStatusText(scene: pick.scene, status: status, book: SceneProgressStore.shared.book)
                 .font(.scene(13, bold: false))
                 .foregroundStyle(.tujiInk2)
         }

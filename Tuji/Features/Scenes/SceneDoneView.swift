@@ -107,6 +107,14 @@ struct SceneDoneView: View {
                 .frame(minHeight: 36)
                 Rectangle().fill(.tujiRule).frame(height: 1)
             }
+            let back = self.summary.results.count(where: \.comesBack)
+            if back > 0 {
+                Text("\(back) 句明天再複習")
+                    .font(.tujiLabel)
+                    .foregroundStyle(.tujiInk2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, Space.s2)
+            }
         }
     }
 

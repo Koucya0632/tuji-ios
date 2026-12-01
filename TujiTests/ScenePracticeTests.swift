@@ -78,20 +78,22 @@ struct ScenePhrasingSelectionTests {
     }
 
     @Test
-    func aReviewTakesTheFastAmbiencePhrasingFirst() {
-        let progress = QuestionProgress(
+    func theFirstReviewIsClearAndTheLastIsFastWithAmbience() {
+        var progress = QuestionProgress(
             stage: .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 9)),
             usedPhrasingIds: [PhrasingID(rawValue: "s.q0.p1")]
         )
-        let picked = ScenePractice.phrasing(for: self.question, progress: progress, mode: .review)
-        #expect(picked?.id.rawValue == "s.q0.p3")
+        #expect(ScenePractice.phrasing(for: self.question, progress: progress, mode: .review)?.id.rawValue == "s.q0.p2")
+        progress.passes = 1
+        #expect(ScenePractice.phrasing(for: self.question, progress: progress, mode: .review)?.id.rawValue == "s.q0.p3")
     }
 
     @Test
-    func aReviewNeverRepeatsAPhrasingThisAccountHasHeard() {
-        let used: Set<PhrasingID> = ["s.q0.p1", "s.q0.p3"].map(PhrasingID.init(rawValue:))
-            .reduce(into: []) { $0.insert($1) }
-        let progress = QuestionProgress(stage: .reviewed, usedPhrasingIds: used)
+    func aReviewPrefersAnUnheardPhrasingButNeverSpendsTheHardestEarly() {
+        var progress = QuestionProgress(stage: .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 9)))
+        progress.usedPhrasingIds = Set(["s.q0.p1", "s.q0.p2"].map(PhrasingID.init(rawValue:)))
+        #expect(ScenePractice.phrasing(for: self.question, progress: progress, mode: .review)?.id.rawValue == "s.q0.p4")
+        progress.usedPhrasingIds.insert(PhrasingID(rawValue: "s.q0.p4"))
         #expect(ScenePractice.phrasing(for: self.question, progress: progress, mode: .review)?.id.rawValue == "s.q0.p2")
     }
 
@@ -112,7 +114,13 @@ struct SceneSchedulingTests {
         let today = LocalDay(lateNight, calendar: self.calendar)
         let step = try #require(ScenePractice.plan(Fixture.scene, book: SceneProgressBook(), today: today).first)
 
-        let after = ScenePractice.completing(QuestionProgress(), step: step, today: today, calendar: self.calendar)
+        let after = ScenePractice.completing(
+            QuestionProgress(),
+            step: step,
+            understood: false,
+            today: today,
+            calendar: self.calendar
+        )
 
         #expect(after.stage == .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 9)))
         #expect(after.usedPhrasingIds == [step.phrasing.id])
@@ -142,23 +150,37 @@ struct SceneSchedulingTests {
     }
 
     @Test
-    func aReviewMovesTheQuestionToReviewed() throws {
-        let progress = QuestionProgress(
-            stage: .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 9)),
-            usedPhrasingIds: [PhrasingID(rawValue: "s.q0.p1")]
-        )
-        let phrasing = try #require(Fixture.scene.questions[0].phrasing(PhrasingID(rawValue: "s.q0.p3")))
+    func twoReviewsUnderstoodInARowFinishAQuestionAndAMissStartsOver() throws {
+        let nov9 = LocalDay(year: 2026, month: 11, day: 9)
+        let phrasing = try #require(Fixture.scene.questions[0].phrasing(PhrasingID(rawValue: "s.q0.p2")))
         let step = PracticeStep(questionIndex: 0, mode: .review, phrasing: phrasing)
+        func review(_ progress: QuestionProgress, understood: Bool) -> QuestionProgress {
+            ScenePractice.completing(
+                progress,
+                step: step,
+                understood: understood,
+                today: nov9,
+                calendar: self.calendar
+            )
+        }
+        let due = QuestionProgress(stage: .awaitingReview(due: nov9))
 
-        let after = ScenePractice.completing(
-            progress,
-            step: step,
-            today: LocalDay(year: 2026, month: 11, day: 9),
-            calendar: self.calendar
-        )
+        let once = review(due, understood: true)
+        #expect(once.stage == .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 12)))
+        #expect(once.passes == 1)
+        #expect(review(once, understood: true).stage == .reviewed)
 
-        #expect(after.stage == .reviewed)
-        #expect(after.usedPhrasingIds.count == 2)
+        let missed = review(once, understood: false)
+        #expect(missed.stage == .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 10)))
+        #expect(missed.passes == 0)
+        #expect(review(missed, understood: true).stage != .reviewed)
+    }
+
+    @Test
+    func daysUntilCountsCalendarDays() {
+        let dec30 = LocalDay(year: 2026, month: 12, day: 30)
+        #expect(dec30.days(until: LocalDay(year: 2027, month: 1, day: 2), calendar: self.calendar) == 3)
+        #expect(dec30.days(until: dec30, calendar: self.calendar) == 0)
     }
 
     @Test
@@ -236,6 +258,19 @@ struct SceneProgressStoreTests {
 
         #expect(relaunched.book.progress(SceneQuestionID(rawValue: "s.q0")) == progress)
         #expect(relaunched.book.cursors[SceneID(rawValue: "s")] == 1)
+    }
+
+    @Test
+    func aFileFromBeforePassesStillReads() throws {
+        let id = SceneQuestionID(rawValue: "s.q0")
+        var book = SceneProgressBook()
+        book.questions[id] = QuestionProgress(stage: .reviewed, usedPhrasingIds: [PhrasingID(rawValue: "s.q0.p1")])
+        let written = try #require(String(bytes: JSONEncoder().encode(book), encoding: .utf8))
+        let old = written.replacing(/,?"passes":0,?/) { match in
+            match.output.hasPrefix(",") && match.output.hasSuffix(",") ? "," : ""
+        }
+        #expect(!old.contains("passes"))
+        #expect(try JSONDecoder().decode(SceneProgressBook.self, from: Data(old.utf8)) == book)
     }
 
     @Test
@@ -356,7 +391,7 @@ struct ScenePracticeSessionTests {
 
         #expect(nextDay.steps.map(\.questionIndex) == [1, 2, 0])
         #expect(nextDay.steps.map(\.mode) == [.first, .first, .review])
-        #expect(nextDay.steps[2].phrasing.id.rawValue == "s.q0.p3")
+        #expect(nextDay.steps[2].phrasing.id.rawValue == "s.q0.p2")
     }
 
     @Test
@@ -467,43 +502,77 @@ struct StagedAnswerTests {
     }
 
     @Test
-    func aReviewAfterRepeatsStillPlaysAnUnheardPhrasing() {
+    func theLastReviewStillHasTheHardestPhrasingUnheard() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
         for _ in 0..<4 {
             _ = session.askAgain()
         }
         session.reply(self.reply("ok", fits: true))
-        let tomorrow = ScenePracticeSession(
-            scene: Fixture.scene,
-            store: store,
-            now: { Fixture.date(2026, 11, 9, 9) },
-            calendar: Fixture.calendar
-        )
-        let review = tomorrow.steps.first { $0.questionIndex == 0 }
-        #expect(review?.mode == .review)
-        #expect(review?.phrasing.id.rawValue == "s.q0.p3")
+
+        let first = self.review(store, day: 9)
+        #expect(first.currentStep?.mode == .review)
+        #expect(first.currentStep?.phrasing.id.rawValue == "s.q0.p2")
+        for _ in 0..<4 {
+            _ = first.askAgain()
+        }
+        #expect(!store.book.progress(Self.q0).usedPhrasingIds.contains(PhrasingID(rawValue: "s.q0.p3")))
+        // Asking again does not make it a miss.
+        first.reply(self.reply("ok", fits: true))
+        #expect(store.book.progress(Self.q0).passes == 1)
+
+        let last = self.review(store, day: 12)
+        #expect(last.currentStep?.phrasing.id.rawValue == "s.q0.p3")
+        last.reply(self.reply("ok", fits: true))
+        #expect(store.book.progress(Self.q0).stage == .reviewed)
     }
 
     @Test
-    func aReviewMayAskForEveryPhrasingLeft() {
-        let (first, store, directory) = self.session()
+    func theLastReviewMayAskForEveryPhrasingLeft() {
+        let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        first.reply(self.reply("ok", fits: true))
-        let review = ScenePracticeSession(
+        session.reply(self.reply("ok", fits: true))
+        self.review(store, day: 9).reply(self.reply("ok", fits: true))
+        let last = self.review(store, day: 12)
+        #expect(last.askAgain()?.audio == "s.q0.p4.mp3")
+    }
+
+    @Test(arguments: [true, false])
+    func aReviewWithHelpOrAWrongTryComesBackTomorrow(helped: Bool) {
+        let (session, store, directory) = self.session()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        session.reply(self.reply("ok", fits: true))
+        let review = self.review(store, day: 9)
+        if helped {
+            review.noteHint()
+        } else {
+            review.reply(self.reply("no", fits: false))
+        }
+        review.reply(self.reply("ok", fits: true))
+        // A hint after the answer changes nothing.
+        review.noteHint()
+        let progress = store.book.progress(Self.q0)
+        #expect(progress.passes == 0)
+        #expect(progress.stage == .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 10)))
+        while case .practising = review.phase {
+            review.next()
+            review.reply(self.reply("ok", fits: true))
+        }
+        guard case let .finished(summary) = review.phase else { return }
+        #expect(summary.results.filter(\.comesBack).map(\.question.id) == [Self.q0])
+    }
+
+    private static let q0 = SceneQuestionID(rawValue: "s.q0")
+
+    /// A pass on that day of November, on `s.q0`.
+    private func review(_ store: SceneProgressStore, day: Int) -> ScenePracticeSession {
+        store.update { $0.cursors = [:] }
+        return ScenePracticeSession(
             scene: Fixture.scene,
             store: store,
-            now: { Fixture.date(2026, 11, 9, 9) },
+            now: { Fixture.date(2026, 11, day, 9) },
             calendar: Fixture.calendar
         )
-        while review.currentQuestion?.id.rawValue != "s.q0" {
-            review.reply(self.reply("ok", fits: true))
-            review.next()
-        }
-        #expect(review.currentStep?.phrasing.id.rawValue == "s.q0.p3")
-        #expect(review.askAgain()?.audio == "s.q0.p2.mp3")
-        #expect(review.askAgain()?.audio == "s.q0.p4.mp3")
-        #expect(review.askAgain()?.audio == "s.q0.p1.mp3")
     }
 }
 
