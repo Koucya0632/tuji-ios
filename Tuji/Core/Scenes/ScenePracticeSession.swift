@@ -120,12 +120,18 @@ final class ScenePracticeSession {
     }
 
     /// 「請再說一次」: another phrasing of the 問句 on screen, said the way
-    /// staff would repeat it. It is marked heard, so tomorrow's review picks
-    /// one not yet played. Nil when every other phrasing has been heard.
+    /// staff would repeat it. A new one is marked heard. While a review is
+    /// still ahead, the last unheard phrasing (the hardest, when it is unheard)
+    /// is kept for it, and asking further repeats one already heard. Nil when
+    /// there is nothing else to say.
     func askAgain() -> SpokenLine? {
         guard let step = self.currentStep, let question = self.currentQuestion else { return nil }
         let heard = self.store.book.progress(question.id).usedPhrasingIds.union([step.phrasing.id])
-        guard let phrasing = question.phrasings.first(where: { $0.spoken != nil && !heard.contains($0.id) }),
+        let others = question.phrasings.filter { $0.spoken != nil && $0.id != step.phrasing.id }
+        let ordered = others.filter { !$0.isHardest } + others.filter(\.isHardest)
+        let unheard = ordered.filter { !heard.contains($0.id) }
+        let spendable = self.reviewAhead(step, question: question) ? Array(unheard.dropLast()) : unheard
+        guard let phrasing = spendable.first ?? ordered.first(where: { heard.contains($0.id) }),
               let line = phrasing.spoken
         else { return nil }
         self.noteHint()
@@ -133,6 +139,12 @@ final class ScenePracticeSession {
             book.questions[question.id, default: QuestionProgress()].usedPhrasingIds.insert(phrasing.id)
         }
         return line
+    }
+
+    /// A review of `question` comes after this step: it is neither the review
+    /// itself nor a rehearsal of one already reviewed.
+    private func reviewAhead(_ step: PracticeStep, question: SceneQuestion) -> Bool {
+        step.mode != .review && self.store.book.progress(question.id).stage != .reviewed
     }
 
     private func settle(tried key: String, correct: Bool) {
