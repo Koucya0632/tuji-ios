@@ -21,13 +21,14 @@
 //     • wrong         → reveal sheet with 重來/困難 (困難 = "按錯了，其實記得";
 //       anything higher would let a missed word skip its relearn). "Wrong"
 //       means anything was ruled out first, not that the final tap missed.
+//       Only 重來 brings the word back this session.
 //   Either sheet arrives a beat (`revealDelay`) after the options resolve, so
 //   the result is readable before a modal covers it.
 //
 //   A hinted item takes the wrong-answer rating table either way — see
 //   `ReviewQuestion.toggleHint` and docs/adr/0007-review-hint-costs-a-downgrade.md.
 //
-//   Retests (a word requeued after a wrong first answer) NEVER write SRS —
+//   Retests (a word requeued because it was rated 重來) NEVER write SRS —
 //   the first attempt's 重來 already rescheduled the word, and rating a
 //   just-revealed answer again would stretch the relearn interval. Correct
 //   retests flash-advance; wrong ones show the sheet as study material with
@@ -65,8 +66,8 @@ enum ReviewFlash: Hashable {
 @Observable
 final class ReviewFlowCoordinator: StudySession {
     @ObservationIgnored let choiceSession = StudyChoiceSession()
-    /// Mutable so a wrong first answer can requeue the word once (appended to
-    /// the tail for an in-session re-test, mirroring NewFlow).
+    /// Mutable so a 重來 can requeue the word once (appended to the tail for
+    /// an in-session re-test, mirroring NewFlow).
     private(set) var queue: [StudyQueueItem]
     /// Distinct word count at start — the stable progress denominator so
     /// requeued re-tests don't inflate it.
@@ -84,8 +85,11 @@ final class ReviewFlowCoordinator: StudySession {
     /// "今天複習" tile row on CompleteView.
     private(set) var answered: [StudyQueueItem] = []
     /// Words already requeued once — enforces "one extra re-test per word".
-    /// Also CompleteView's 答錯過 marker.
     private(set) var retriedIds: Set<String> = []
+    /// Words answered wrong, whatever they were rated — CompleteView's 答錯過
+    /// marker. Not `retriedIds`: a miss rated 困難 does not come back, and a
+    /// hinted hit rated 重來 does.
+    private(set) var missedIds: Set<String> = []
     /// Distinct words fully done (won't reappear). Drives the progress bar.
     private(set) var passedCount: Int = 0
     /// Times each word has been presented *and left* — becomes the next
@@ -118,6 +122,10 @@ final class ReviewFlowCoordinator: StudySession {
     /// handed it. 選字 keeps no voice on the question, and a correct answer of
     /// either kind reads the word.
     private var wordVoice: SpeechService.Voice?
+    /// The headword being read after a right answer, until its audio ends.
+    private var wordReading: UUID?
+    /// The presentation whose advance is waiting for `wordReading`.
+    private var heldAdvance: UUID?
 
     /// Held and primed rather than built at the tap — see `StudyHaptics`.
     @ObservationIgnored private let haptics = StudyHaptics()
@@ -414,6 +422,7 @@ final class ReviewFlowCoordinator: StudySession {
             self.haptics.firm()
         }
         self.recordAnswered(q.item)
+        if !q.wasCorrect { self.missedIds.insert(q.item.word.id) }
         switch resolution {
         case .flashRetestPassed:
             self.countSettledWord()
@@ -427,21 +436,28 @@ final class ReviewFlowCoordinator: StudySession {
         case let .reveal(mode):
             // A retest is done either way — nothing rates it, so this is the
             // only moment it can be counted. Everything else waits for the
-            // rating, because a wrong one puts the word back on the tail.
+            // rating, because 重來 puts the word back on the tail.
             self.countSettledWord()
             self.scheduleReveal(mode)
         }
     }
 
     /// Read the headword once, as the right answer lands. In 聽句 it cuts the
-    /// sentence off, which is fine: the question is answered. `leave()` and
-    /// the next card's sentence both stop it, so the untracked task only ever
-    /// waits on audio someone can cut.
+    /// sentence off, which is fine: the question is answered. The other way
+    /// round is not — see `scheduleAdvance`. `leave()` stops it, so the
+    /// untracked task only ever waits on audio someone can cut.
     private func sayWord(_ word: StudyQueueWord) {
         guard let voice = self.wordVoice else { return }
         let spoken = SpokenWord(word)
         let clip = spoken.clip(voice: voice, catalogue: self.catalogue)
-        Task { _ = await self.audio.play(clip, text: spoken.text, voice: voice, rate: 1, onStart: {}) }
+        let reading = UUID()
+        self.wordReading = reading
+        Task {
+            _ = await self.audio.play(clip, text: spoken.text, voice: voice, rate: 1, onStart: {})
+            guard self.wordReading == reading else { return }
+            self.wordReading = nil
+            self.releaseHeldAdvance()
+        }
     }
 
     /// How long the answered options stay uncovered before the sheet rises.
@@ -469,14 +485,13 @@ final class ReviewFlowCoordinator: StudySession {
               self.revealMode == .rate, q.rated == nil
         else { return }
         self.haptics.soft()
-        // Wrong first attempt → requeue the word once for an in-session
-        // re-test (appended to the tail). The re-test itself never requeues
-        // again, and a correct first answer passes straight through.
-        if !q.wasCorrect {
+        self.applyRating(r)
+        // 重來 → requeue the word once for an in-session re-test (appended to
+        // the tail). The re-test itself is never rated, so it never requeues.
+        if self.question?.needsRetest == true {
             self.retriedIds.insert(q.item.word.id)
             self.queue.append(q.item)
         }
-        self.applyRating(r)
         self.countSettledWord()
         // Fixed, network-independent beat so the button fill registers.
         self.scheduleAdvance(after: .milliseconds(300))
@@ -522,8 +537,56 @@ final class ReviewFlowCoordinator: StudySession {
         )
     }
 
+    /// How long past its beat an advance will wait for the headword. A clip
+    /// still downloading must not hold the session up.
+    static let wordReadingLimit: Duration = .seconds(2)
+
+    /// Move on after `delay` — later if the headword is still being read and
+    /// the next card would talk over it.
+    ///
+    /// The app has one speaker and 聽句 plays its sentence unasked, so a 700 ms
+    /// flash followed by a listening card used to cut the word off halfway.
+    /// The wait is on the *answered* card: heard over the next one's two
+    /// pictures, the word would read as a clue. 選字 starts no audio, so the
+    /// word plays on over it and nothing waits.
     private func scheduleAdvance(after delay: Duration) {
-        self.beats.schedule(after: delay) { self.advance() }
+        guard let leaving = self.question?.presentationId else { return }
+        self.beats.schedule(after: delay) {
+            // Whatever else moved the session on has already done this.
+            guard self.question?.presentationId == leaving else { return }
+            guard self.wordReading != nil, self.nextCardMayListen else {
+                self.advance()
+                return
+            }
+            self.heldAdvance = leaving
+            self.beats.schedule(after: Self.wordReadingLimit) {
+                guard self.heldAdvance == leaving else { return }
+                self.releaseHeldAdvance()
+            }
+        }
+    }
+
+    private func releaseHeldAdvance() {
+        guard let held = self.heldAdvance else { return }
+        self.heldAdvance = nil
+        guard self.question?.presentationId == held else { return }
+        self.advance()
+    }
+
+    /// Whether the next card may be 聽句. `prepareQuestion` has the last word —
+    /// it has the catalogue and the network, and can still fall back to 選字 —
+    /// so this only has to never say no to a card that will play.
+    private var nextCardMayListen: Bool {
+        guard self.index + 1 < self.queue.count else { return false }
+        let next = self.queue[self.index + 1]
+        let kind = ListeningQuestion.kind(
+            wordId: next.word.id,
+            canHear: !self.listeningOptedOut
+                && (next.examples ?? []).contains { $0.audioUrls?.isEmpty == false },
+            previous: self.question?.kind,
+            alreadyHeard: self.heardWordIds.contains(next.word.id)
+        )
+        return kind == .hearSentence
     }
 
     /// Drops everything this session still has in flight, and is what leaving
@@ -536,6 +599,7 @@ final class ReviewFlowCoordinator: StudySession {
     /// the audio. It has to be told.
     func leave() {
         self.beats.cancelAll()
+        self.heldAdvance = nil
         self.audio.stop()
     }
 

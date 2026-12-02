@@ -41,7 +41,7 @@ struct ReviewFlowView: View {
                         CompleteView(
                             answered: self.coord.answered,
                             masteryByWord: self.coord.writes.masteryByWord,
-                            wrongIds: self.coord.retriedIds,
+                            wrongIds: self.coord.missedIds,
                             unsyncedCount: self.coord.writes.parkedCount,
                             onFinish: { self.dismiss() },
                             onAnotherRound: self.anotherRound,

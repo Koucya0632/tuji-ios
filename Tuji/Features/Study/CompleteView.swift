@@ -17,7 +17,7 @@ import SwiftUI
 struct CompleteView: View {
     let answered: [StudyQueueItem]
     let masteryByWord: [String: MasteryDelta]
-    /// Words missed (and re-tested) this session — marked 答錯過 in the list.
+    /// Words missed this session — marked 答錯過 in the list.
     var wrongIds: Set<String> = []
     /// Ratings whose SRS write never reached the server (e.g. offline). Parked
     /// in StudyAnswerOutbox for auto-replay; shown as a gentle notice so the

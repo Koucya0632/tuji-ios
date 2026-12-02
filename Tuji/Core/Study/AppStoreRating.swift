@@ -14,7 +14,7 @@ import Foundation
 nonisolated struct StudyRoundOutcome: Equatable {
     /// 這一輪答了幾個字。
     let answered: Int
-    /// 其中答錯過（被重考）的字數。
+    /// 其中答錯過的字數。
     let missed: Int
     /// 沒送到伺服器、停在離線佇列裡的答案數。
     let unsynced: Int

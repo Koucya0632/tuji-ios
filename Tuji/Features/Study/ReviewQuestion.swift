@@ -71,7 +71,7 @@ struct ReviewQuestion {
     /// This presentation, and no other. A re-test shares the card id, so an
     /// audio outcome or a timeout keyed on the card could land on the retest.
     let presentationId = UUID()
-    /// A re-test of a word missed earlier this session. Re-tests never write
+    /// A re-test of a word rated 重來 earlier this session. Re-tests never write
     /// SRS and never requeue again, which is why so many rules read it.
     let isRetest: Bool
     /// How many times this word has already been presented and left. Seeds the
@@ -111,7 +111,7 @@ struct ReviewQuestion {
     /// Options ruled out on this presentation. 看圖選字 marks a wrong pick and
     /// leaves the question open instead of ending it, so the user finds the
     /// word themselves. Only the pick that lands resolves, and it is graded as
-    /// a miss — the rating table, the requeue and the write are untouched.
+    /// a miss — the rating table and the write are untouched.
     private(set) var wrongPicks: Set<String> = []
     /// The user asked to see the gloss. Sticky — flipping back does not un-see
     /// it — and it makes the item take the wrong-answer rating table either
@@ -390,8 +390,8 @@ struct ReviewQuestion {
     ///
     /// What it hands `resolve` is **whether they got it first try**, not
     /// whether this tap was right: everything downstream reads `wasCorrect` and
-    /// none of it counts taps, so the rating table, the requeue and the payload
-    /// stay exactly the wrong-answer path they have always been.
+    /// none of it counts taps, so the rating table and the payload stay exactly
+    /// the wrong-answer path they have always been.
     ///
     /// 聽句 is not on this path. Ruling out one of *two* pictures is the same
     /// act as answering, so `pickImage` resolves on the first tap — the same
@@ -492,12 +492,20 @@ struct ReviewQuestion {
     /// One rule for what used to be three `passedCount += 1` sites under three
     /// different conditions. A re-test settles the moment it resolves (it never
     /// requeues and is never rated); anything else settles when a rating lands,
-    /// and only if it was right — a wrong one goes back on the tail.
+    /// and only if that rating does not put it back on the tail.
     var settled: Bool {
         guard self.phase == .review else { return false }
         if self.isRetest { return true }
-        guard self.rated != nil else { return false }
-        return self.wasCorrect
+        return self.rated != nil && !self.needsRetest
+    }
+
+    /// Whether this word comes back once more this session.
+    ///
+    /// **The rating decides, not the pick.** It was `!wasCorrect`, so a miss
+    /// rated 困難 — the button that says 按錯了，其實記得 — came back exactly
+    /// as 重來 did and the two did the same thing (ADR-0007, 2026-12-01).
+    var needsRetest: Bool {
+        !self.isRetest && self.rated == .again
     }
 
     mutating func markCounted() {

@@ -826,8 +826,13 @@ domain modeling. Names for the good seams. Keep terms sharp; add lazily as they 
   - **`settled`** — whether nothing will ask this word again, so the progress bar may
     count it. One rule for three `passedCount += 1` sites under three conditions: a
     re-test settles on resolve (it never requeues and is never rated), everything else
-    when a rating lands and only if it was right. `counted` keeps one rule from becoming
-    two counters; the *timing* of the count is deliberately unchanged.
+    when a rating lands, unless that rating was 重來 (`needsRetest`). `counted` keeps one
+    rule from becoming two counters; the *timing* of the count is deliberately unchanged.
+  - **`needsRetest`：評分決定要不要再考，不是對錯。** 答錯選困難（按錯了，其實記得）不再
+    出現；重來才排到隊尾。因此「答錯過」的標記另外記在 `missedIds`，不能再借用 `retriedIds`。
+  - **下一張可能是聽句時，換題等單詞讀完。** 聽句會自己播句子，App 只有一個播放器，700ms 的
+    閃現比多數單詞短，所以單詞會被截斷。等在**答完的那張卡**上（在下一張的兩張圖上面聽到上一個
+    字，會被當成線索），最多等 `wordReadingLimit`。下一張是選字就不等。
   - **沒有句子就不是聽句題** — `present` demotes to `.pickWord` itself rather than
     trusting the caller's eligibility arithmetic to have ruled the combination out.
   - **The cards read this, not the coordinator.** The coordinator forwarded 23 of its
@@ -1116,9 +1121,8 @@ domain modeling. Names for the good seams. Keep terms sharp; add lazily as they 
   word, so it is **sticky within the presentation** (flipping back does not un-see it) and it
   makes the item take the **wrong-answer rating table** `[重來, 困難]`, correct or not; only
   the *suggestion* still tracks correctness ([ADR-0007](docs/adr/0007-review-hint-costs-a-downgrade.md)).
-  Three things it deliberately does **not** touch: the requeue rule (still "did they pick the
-  wrong option" — 重來 on a hinted *correct* answer reschedules but does not re-ask this round),
-  a retest (which writes no SRS at all, so there is nothing for the hint to cost), and `showZh`
+  Three things it deliberately does **not** touch: the requeue rule (the rating decides — a
+  hint on its own never re-asks the word, and 重來 does whether or not it was hinted), a retest (which writes no SRS at all, so there is nothing for the hint to cost), and `showZh`
   — that switch governs the *always-on* gloss 學新字 prints on the picture, and a deliberate
   tap is not that. It is also the one rule in `pick()` that is stated nowhere in `pick()`:
   capping the suggestion at 困難 is what switches the auto-rate path off, because that path
