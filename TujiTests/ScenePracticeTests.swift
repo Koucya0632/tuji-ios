@@ -454,25 +454,25 @@ struct StagedAnswerTests {
     }
 
     @Test
-    func askingAgainPlaysUnheardPhrasingsAndTomorrowsReviewSkipsThem() {
+    func askingAgainKeepsTheHardestPhrasingForTheReview() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
         #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
-        #expect(session.askAgain()?.audio == "s.q0.p3.mp3")
         #expect(session.askAgain()?.audio == "s.q0.p4.mp3")
-        #expect(session.askAgain() == nil)
+        #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
         let id = SceneQuestionID(rawValue: "s.q0")
-        #expect(store.book.progress(id).usedPhrasingIds.count == 3)
+        #expect(store.book.progress(id).usedPhrasingIds.map(\.rawValue).sorted() == ["s.q0.p2", "s.q0.p4"])
         session.reply(self.reply("ok", fits: true))
-        #expect(store.book.progress(id).usedPhrasingIds.count == 4)
+        #expect(store.book.progress(id).usedPhrasingIds.count == 3)
     }
 
     @Test
-    func aReviewAfterOneRepeatPicksTheOtherUnheardPhrasing() {
+    func aReviewAfterRepeatsStillPlaysAnUnheardPhrasing() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        _ = session.askAgain()
-        _ = session.askAgain()
+        for _ in 0..<4 {
+            _ = session.askAgain()
+        }
         session.reply(self.reply("ok", fits: true))
         let tomorrow = ScenePracticeSession(
             scene: Fixture.scene,
@@ -482,7 +482,28 @@ struct StagedAnswerTests {
         )
         let review = tomorrow.steps.first { $0.questionIndex == 0 }
         #expect(review?.mode == .review)
-        #expect(review?.phrasing.id.rawValue == "s.q0.p4")
+        #expect(review?.phrasing.id.rawValue == "s.q0.p3")
+    }
+
+    @Test
+    func aReviewMayAskForEveryPhrasingLeft() {
+        let (first, store, directory) = self.session()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        first.reply(self.reply("ok", fits: true))
+        let review = ScenePracticeSession(
+            scene: Fixture.scene,
+            store: store,
+            now: { Fixture.date(2026, 11, 9, 9) },
+            calendar: Fixture.calendar
+        )
+        while review.currentQuestion?.id.rawValue != "s.q0" {
+            review.reply(self.reply("ok", fits: true))
+            review.next()
+        }
+        #expect(review.currentStep?.phrasing.id.rawValue == "s.q0.p3")
+        #expect(review.askAgain()?.audio == "s.q0.p2.mp3")
+        #expect(review.askAgain()?.audio == "s.q0.p4.mp3")
+        #expect(review.askAgain()?.audio == "s.q0.p1.mp3")
     }
 }
 
