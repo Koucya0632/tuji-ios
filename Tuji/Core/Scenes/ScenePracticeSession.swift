@@ -27,6 +27,8 @@ final class ScenePracticeSession {
         let question: SceneQuestion
         let wrongTries: Int
         var usedHint = false
+        /// A review not understood: it comes back tomorrow.
+        var comesBack = false
 
         /// Worth another look on the summary: missed, or got with help.
         var needsAnotherLook: Bool {
@@ -57,6 +59,8 @@ final class ScenePracticeSession {
     @ObservationIgnored private let calendar: Calendar
     @ObservationIgnored private var wrongTries: [Int: Int] = [:]
     @ObservationIgnored private var hinted: Set<Int> = []
+    /// Steps where the subtitle or slow playback was used: not understood.
+    @ObservationIgnored private var helped: Set<Int> = []
 
     init(
         scene: PracticeScene,
@@ -111,12 +115,19 @@ final class ScenePracticeSession {
         self.settle(tried: "machine:\(outcome)", correct: fits)
     }
 
-    /// Slow playback, the subtitle, or 「請再說一次」 on the 問句 on screen.
+    /// Slow playback or the subtitle on the 問句 on screen. A review answered
+    /// with either is not understood.
     func noteHint() {
+        self.note { self.helped.insert($0) }
+    }
+
+    /// Marks the 問句 on screen as hinted, unless it is already answered.
+    private func note(_ also: (Int) -> Void = { _ in }) {
         guard case let .practising(index, phase) = self.phase, phase != .revealed(firstTry: true),
               phase != .revealed(firstTry: false)
         else { return }
         self.hinted.insert(index)
+        also(index)
     }
 
     /// 「請再說一次」: another phrasing of the 問句 on screen, said the way
@@ -134,17 +145,24 @@ final class ScenePracticeSession {
         guard let phrasing = spendable.first ?? ordered.first(where: { heard.contains($0.id) }),
               let line = phrasing.spoken
         else { return nil }
-        self.noteHint()
+        // Asking again is what one does in the shop: a hint, not a miss.
+        self.note()
         self.store.update { book in
             book.questions[question.id, default: QuestionProgress()].usedPhrasingIds.insert(phrasing.id)
         }
         return line
     }
 
-    /// A review of `question` comes after this step: it is neither the review
-    /// itself nor a rehearsal of one already reviewed.
+    /// A harder review of `question` comes after this step: it is neither the
+    /// last review nor a rehearsal of one already reviewed.
     private func reviewAhead(_ step: PracticeStep, question: SceneQuestion) -> Bool {
-        step.mode != .review && self.store.book.progress(question.id).stage != .reviewed
+        let progress = self.store.book.progress(question.id)
+        if progress.stage == .reviewed { return false }
+        return step.mode != .review || progress.passes + 1 < ScenePractice.passesNeeded
+    }
+
+    private func understood(_ index: Int) -> Bool {
+        self.wrongTries[index, default: 0] == 0 && !self.helped.contains(index)
     }
 
     private func settle(tried key: String, correct: Bool) {
@@ -179,7 +197,8 @@ final class ScenePracticeSession {
                         QuestionResult(
                             question: self.scene.questions[self.steps[index].questionIndex],
                             wrongTries: self.wrongTries[index] ?? 0,
-                            usedHint: self.hinted.contains(index)
+                            usedHint: self.hinted.contains(index),
+                            comesBack: self.steps[index].mode == .review && !self.understood(index)
                         )
                     }
                     return all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook }
@@ -202,6 +221,7 @@ final class ScenePracticeSession {
             book.questions[question.id] = ScenePractice.completing(
                 book.progress(question.id),
                 step: step,
+                understood: self.understood(nextStep - 1),
                 today: today,
                 calendar: self.calendar
             )

@@ -1,6 +1,8 @@
 // Where one account stands on each 問句, and what to practise next.
 //
-// A 問句 goes new → awaiting review (due the next local day) → reviewed, once.
+// A 問句 goes new → awaiting review (due the next local day) → reviewed, after
+// two reviews understood in a row: the next day, then three days on. One not
+// understood starts the two over, due the next day.
 // It is kept apart from the word SRS on purpose (場面練習方案 §5): a 問句 is
 // learnt when you understand it in the shop, not when a forgetting curve says so.
 //
@@ -31,6 +33,14 @@ nonisolated struct LocalDay: Hashable, Comparable, Codable, CustomStringConverti
         let start = calendar
             .date(from: DateComponents(year: self.year, month: self.month, day: self.day)) ?? .distantPast
         return LocalDay(calendar.date(byAdding: .day, value: days, to: start) ?? start, calendar: calendar)
+    }
+
+    /// Whole days from this day to `later`.
+    func days(until later: LocalDay, calendar: Calendar) -> Int {
+        func start(_ day: LocalDay) -> Date {
+            calendar.date(from: DateComponents(year: day.year, month: day.month, day: day.day)) ?? .distantPast
+        }
+        return calendar.dateComponents([.day], from: start(self), to: start(later)).day ?? 0
     }
 
     static func < (lhs: LocalDay, rhs: LocalDay) -> Bool {
@@ -64,8 +74,22 @@ nonisolated enum QuestionStage: Hashable, Codable {
 
 nonisolated struct QuestionProgress: Hashable, Codable {
     var stage: QuestionStage = .new
-    /// Every phrasing this account has practised, so a review never repeats one.
+    /// Every phrasing this account has practised, so a review prefers one not heard.
     var usedPhrasingIds: Set<PhrasingID> = []
+    /// Reviews understood in a row.
+    var passes = 0
+}
+
+extension QuestionProgress {
+    /// A file from before `passes` has none: its reviews start from zero.
+    nonisolated init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            stage: c.decode(QuestionStage.self, forKey: .stage),
+            usedPhrasingIds: c.decode(Set<PhrasingID>.self, forKey: .usedPhrasingIds),
+            passes: c.decodeIfPresent(Int.self, forKey: .passes) ?? 0
+        )
+    }
 }
 
 /// One account's whole 場面練習 record: the file `SceneProgressStore` keeps.
@@ -85,7 +109,7 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
 nonisolated enum PracticeMode: Hashable {
     /// Never practised. The clear phrasing, with slow playback and a transcript.
     case first
-    /// Due today. A phrasing this account has not heard.
+    /// Due today. Another phrasing: a clear one first, the hardest last.
     case review
     /// Nothing owed today; practised again without moving its stage.
     case rehearsal
@@ -108,6 +132,11 @@ nonisolated enum SceneStatus: Hashable {
 }
 
 nonisolated enum ScenePractice {
+    /// Reviews understood in a row that finish a 問句.
+    static let passesNeeded = 2
+    /// Days from a review understood to the next one.
+    static let daysAfterPass = 3
+
     static func mode(for progress: QuestionProgress, today: LocalDay) -> PracticeMode {
         switch progress.stage {
         case .new: .first
@@ -116,16 +145,23 @@ nonisolated enum ScenePractice {
         }
     }
 
-    /// First practice takes the `first` phrasing. A review takes a review
-    /// phrasing this account has not used, the fast one with ambience first. A
-    /// rehearsal before the review is due repeats the first phrasing, so it does
-    /// not spend tomorrow's.
+    /// First practice takes the `first` phrasing. The first review
+    /// takes a clear review phrasing and the last one the fast phrasing with
+    /// ambience; each prefers one this account has not heard, and repeats one
+    /// rather than spend the other's. A rehearsal before the review is due
+    /// repeats the first phrasing, so it does not spend tomorrow's.
     static func phrasing(for question: SceneQuestion, progress: QuestionProgress, mode: PracticeMode) -> Phrasing? {
         let first = question.firstPhrasing
         switch (mode, progress.stage) {
         case (.first, _), (.rehearsal, .new), (.rehearsal, .awaitingReview):
             return first
-        case (.review, _), (.rehearsal, .reviewed):
+        case (.review, _):
+            let reviews = question.phrasings.filter { $0.role == .review }
+            let last = progress.passes + 1 >= self.passesNeeded
+            let level = reviews.filter { $0.isHardest == last }
+            let pool = level.isEmpty ? reviews : level
+            return pool.first { !progress.usedPhrasingIds.contains($0.id) } ?? pool.first ?? first
+        case (.rehearsal, .reviewed):
             let reviews = question.phrasings
                 .filter { $0.role == .review }
                 .enumerated()
@@ -169,10 +205,12 @@ nonisolated enum ScenePractice {
         return Array(steps[start...] + steps[..<start])
     }
 
-    /// The progress after `step` is answered.
+    /// The progress after `step` is answered. `understood`: right the first
+    /// time, without the subtitle or slow playback. Only a review asks for it.
     static func completing(
         _ progress: QuestionProgress,
         step: PracticeStep,
+        understood: Bool,
         today: LocalDay,
         calendar: Calendar
     )
@@ -182,7 +220,14 @@ nonisolated enum ScenePractice {
         next.usedPhrasingIds.insert(step.phrasing.id)
         switch step.mode {
         case .first: next.stage = .awaitingReview(due: today.adding(days: 1, calendar: calendar))
-        case .review: next.stage = .reviewed
+        case .review:
+            next.passes = understood ? progress.passes + 1 : 0
+            next.stage = next.passes >= self.passesNeeded
+                ? .reviewed
+                : .awaitingReview(due: today.adding(
+                    days: understood ? self.daysAfterPass : 1,
+                    calendar: calendar
+                ))
         case .rehearsal: break
         }
         return next

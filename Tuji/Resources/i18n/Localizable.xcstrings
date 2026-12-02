@@ -27977,6 +27977,54 @@
         }
       }
     },
+    "%lld 天後複習" : {
+      "comment" : "Scene status: all practised, review is due in this many days (2 or more).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review in %lld days"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日後に復習"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 天后复习"
+          }
+        }
+      }
+    },
+    "%lld 句明天再複習" : {
+      "comment" : "場面練習: Finished screen: how many reviewed questions were not understood and come back tomorrow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back tomorrow: %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 問は明日もう一度"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 句明天再复习"
+          }
+        }
+      }
+    },
     "明天複習" : {
       "comment" : "Scene status: all practised, review is due tomorrow.",
       "extractionState" : "manual",

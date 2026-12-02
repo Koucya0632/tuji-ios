@@ -228,8 +228,8 @@ struct SceneStatusText: View {
             Text("練到第 \(self.scene.resumeNumber(in: self.book)) 句")
         case .reviewDue:
             Text("今天複習")
-        case .reviewLater:
-            Text("明天複習")
+        case let .reviewLater(due):
+            Text(due.reviewLabel())
         case .complete:
             Text("複習完了")
         }
