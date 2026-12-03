@@ -199,4 +199,24 @@ struct StorySuggestionTests {
         model.pick(ids: ["pen"])
         #expect(model.picked.map(\.id) == ["pen"])
     }
+
+    @Test(arguments: ["3–10 點", "3〜10ポイント", "3–10 pts"])
+    func thePriceReadsTheSameButCannotBreak(price: String) {
+        let kept = StorySuggestion.unbreakable(price)
+        #expect(!kept.contains(" "))
+        #expect(Self.shown(kept) == price)
+        #expect(kept.count == price.count * 2 - 1)
+    }
+
+    @Test
+    func theLineCanOnlyWrapBetweenTheWords() {
+        let line = StorySuggestion.detail(words: "With street sign", price: "3–10 pts")
+        #expect(Self.shown(line) == "With street sign · 3–10 pts")
+        // The only ordinary spaces left are the words' own.
+        #expect(line.count(where: { $0 == " " }) == 2)
+    }
+
+    private static func shown(_ text: String) -> String {
+        text.replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{00A0}", with: " ")
+    }
 }
