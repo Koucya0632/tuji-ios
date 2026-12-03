@@ -31182,6 +31182,30 @@
           }
         }
       }
+    },
+    "%lld–%lld 點" : {
+      "comment" : "故事推薦 on a study completion page: the usual price range of one story, in points.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld pts"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld〜%2$lldポイント"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld 点"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

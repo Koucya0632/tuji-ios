@@ -37,6 +37,8 @@ struct CompleteView: View {
     @Environment(SettingsStore.self) private var settings
     @Environment(\.requestReview) private var requestReview
     @State private var startingNextRound = false
+    /// 故事推薦, once it is known a story can be started now.
+    @State private var storyOffer: StorySuggestion.Offer?
 
     private var done: Int {
         self.answered.count
@@ -54,6 +56,14 @@ struct CompleteView: View {
         self.remainingDue > 0 && self.onAnotherRound != nil
     }
 
+    /// 故事推薦 waits for the refresh, like the title does: only a cleared
+    /// queue gets it. While words are still due the next step is 再來一輪,
+    /// and the row would compete with it.
+    private var shownStoryOffer: StorySuggestion.Offer? {
+        guard self.refreshed, !self.hasMoreDue else { return nil }
+        return self.storyOffer
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
@@ -63,6 +73,9 @@ struct CompleteView: View {
                         .padding(.horizontal, Space.s4)
                     self.unsyncedNotice
                         .padding(.horizontal, Space.s4)
+                    if let storyOffer = self.shownStoryOffer {
+                        StorySuggestionRow(offer: storyOffer, words: self.answered.map(\.word))
+                    }
                     self.changeSection
                 }
                 .padding(.top, Space.s5)
@@ -75,6 +88,14 @@ struct CompleteView: View {
         // Keyed on the refresh: whether the queue is cleared is only known
         // once the post-session round-trip has landed.
         .task(id: self.refreshed) { await self.settleAppStoreRating() }
+        .task {
+            // 複習 knows only whether a word was missed, not how often.
+            self.storyOffer = await StorySuggestion.offer(
+                order: self.answered.map(\.word.id),
+                misses: Dictionary(uniqueKeysWithValues: self.wrongIds.map { ($0, 1) }),
+                uiLanguage: UILanguage(code: self.settings.uiLang).rawValue
+            )
+        }
     }
 
     /// Counts this round and, when it was a good one, asks for an App Store
