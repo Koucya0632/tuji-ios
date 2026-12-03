@@ -47,6 +47,21 @@ enum StorySuggestion {
         return Array((missed + rest).prefix(limit))
     }
 
+    /// The row's second line: the words, then the price, 「用 sidewalk · 3–10 點」.
+    ///
+    /// The price and the dot before it never break apart: wrapped, it read as
+    /// 「3–」 ending one line and 「10 點」 starting the next, or as a line
+    /// opening with 「·」. A long line wraps between the words instead.
+    static func detail(words: String, price: String) -> String {
+        words + "\u{00A0}·\u{00A0}" + self.unbreakable(price)
+    }
+
+    /// `text` kept on one line: a word joiner between every character and
+    /// no-break spaces.
+    static func unbreakable(_ text: String) -> String {
+        text.replacingOccurrences(of: " ", with: "\u{00A0}").map(String.init).joined(separator: "\u{2060}")
+    }
+
     /// Whether a story can be started now, judged by the offer kept for this
     /// launch. One remembered from an earlier launch may be another account's
     /// balance, so it does not count.
@@ -77,11 +92,11 @@ enum StorySuggestion {
     }
 }
 
-/// The row itself: the feature's name, the picked words, the price range.
+/// The row itself: Moira asking, then the picked words and the price range.
 ///
-/// A plain row between two rules: no cat, no card. It appears after every
-/// finished session that qualifies, so it has to sit in the page like
-/// the rest of the page rather than ask for attention.
+/// It is where the page goes next, so it sits on the current colour's tint.
+/// A plain row between two rules read as part of the word list and was passed
+/// over (2026-12-04). Still no cat and no card.
 struct StorySuggestionRow: View {
     let offer: StorySuggestion.Offer
     /// The session's words, to print the picked ones as they were studied.
@@ -98,40 +113,47 @@ struct StorySuggestionRow: View {
         return self.offer.wordIds.compactMap { byId[$0] }.joined(separator: separator)
     }
 
+    /// The words, then what a story costs: 「用 sidewalk、crosswalk · 3–10 點」.
+    private var detail: String {
+        StorySuggestion.detail(
+            words: tujiLocalized("用 \(self.headwords)"),
+            price: tujiLocalized("\(self.offer.minPoints)–\(self.offer.maxPoints) 點")
+        )
+    }
+
     var body: some View {
         Button {
             self.openStory(self.offer.wordIds)
         } label: {
             HStack(spacing: Space.s3) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("情境故事")
-                        .font(.tujiLabel)
-                        .tracking(0.5)
-                        .foregroundStyle(.tujiInk3)
-                    Text(verbatim: self.headwords)
+                    Text("要不要跟 Moira 來一段故事？")
                         .font(.tujiH3)
                         .foregroundStyle(.tujiInk)
+                        .multilineTextAlignment(.leading)
+                    Text(verbatim: self.detail)
+                        .font(.tujiBodySm)
+                        .foregroundStyle(.tujiInk2)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
                 }
-                Spacer(minLength: Space.s2)
-                Text(verbatim: tujiLocalized("\(self.offer.minPoints)–\(self.offer.maxPoints) 點"))
-                    .font(.tujiBodySm)
-                    .foregroundStyle(.tujiInk3)
-                    .fixedSize()
-                Image(systemName: "chevron.right")
+                // The words take the width up to the arrow. A spacer here took
+                // half of it, and the line wrapped well short of the arrow.
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "arrow.right")
                     .font(.tujiIcon(13, weight: .semibold))
-                    .foregroundStyle(.tujiInk3)
+                    .foregroundStyle(.tujiPaper)
+                    .frame(width: 28, height: 28)
+                    .background(.tujiInk, in: .circle)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, Space.s4)
             .padding(.vertical, Space.s3)
             .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .background(Color.tujiCurrent.opacity(0.2))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .overlay(alignment: .top) { Rectangle().fill(.tujiRule).frame(height: Border.bw1) }
-        .overlay(alignment: .bottom) { Rectangle().fill(.tujiRule).frame(height: Border.bw1) }
         .accessibilityIdentifier("study.storySuggestion")
     }
 }

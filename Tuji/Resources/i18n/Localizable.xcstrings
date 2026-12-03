@@ -31183,6 +31183,54 @@
         }
       }
     },
+    "要不要跟 Moira 來一段故事？" : {
+      "comment" : "故事推薦 on a study completion page: Moira offers to write a story with the words just studied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Story time with Moira?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moiraとストーリーをつくってみる？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要不要跟 Moira 来一段故事？"
+          }
+        }
+      }
+    },
+    "用 %@" : {
+      "comment" : "故事推薦 on a study completion page, under Moira's question: the picked words, which a story will use. The price follows after a dot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@で"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 %@"
+          }
+        }
+      }
+    },
     "%lld–%lld 點" : {
       "comment" : "故事推薦 on a study completion page: the usual price range of one story, in points.",
       "extractionState" : "manual",
