@@ -24,7 +24,7 @@ struct StudyLauncherView: View {
     /// whose summary would otherwise count every due word, not the list's.
     var allowsAnotherRound = true
 
-    @State private var pushQueue: QueuePush?
+    @State private var pushed: Pushed?
     @State private var queueFailure: QueueFailure?
 
     /// Why the launcher could not start a session.
@@ -103,20 +103,30 @@ struct StudyLauncherView: View {
                 self.dismiss()
             }
         )
-        .navigationDestination(item: self.$pushQueue) { wrap in
-            switch wrap.mode {
-            case .new:
-                NewFlowView(queue: wrap.queue)
-            case .review:
-                ReviewFlowView(queue: wrap.queue, allowsAnotherRound: self.allowsAnotherRound)
+        .navigationDestination(item: self.$pushed) { pushed in
+            switch pushed {
+            case let .session(wrap):
+                Group {
+                    switch wrap.mode {
+                    case .new:
+                        NewFlowView(queue: wrap.queue)
+                    case .review:
+                        ReviewFlowView(queue: wrap.queue, allowsAnotherRound: self.allowsAnotherRound)
+                    }
+                }
+                .environment(\.openSuggestedStory, SuggestedStoryAction { picked in
+                    self.pushed = .story(picked: picked)
+                })
+            case let .story(picked):
+                StoryBuilderView(picked: picked)
             }
         }
         // The launcher exists only to fetch a queue and forward to the
-        // flow. When the user dismisses the flow (X → 離開練習), SwiftUI
-        // resets pushQueue to nil — but the launcher would otherwise sit
-        // on its loading spinner forever. Pop it too so the user lands
-        // back on Today.
-        .onChange(of: self.pushQueue) { old, new in
+        // flow. When the user dismisses the flow (X → 離開練習), or backs out
+        // of the 情境故事 that took its place, SwiftUI resets `pushed` to nil —
+        // but the launcher would otherwise sit on its loading spinner
+        // forever. Pop it too so the user lands back on Today.
+        .onChange(of: self.pushed) { old, new in
             if old != nil, new == nil { self.dismiss() }
         }
     }
@@ -137,11 +147,25 @@ struct StudyLauncherView: View {
                 return
             }
             self.hasLaunched = true
-            self.pushQueue = QueuePush(mode: self.mode, queue: queue)
+            self.pushed = .session(QueuePush(mode: self.mode, queue: queue))
         } catch {
             self.log
                 .error("queue load failed: \(error.localizedDescription, privacy: .public)")
             self.queueFailure = .transport(tujiUserMessage(for: error))
+        }
+    }
+
+    /// What the launcher has on top of it: the session, then 情境故事 in the
+    /// session's place once 故事推薦 is tapped on its 完成頁.
+    private enum Pushed: Hashable, Identifiable {
+        case session(QueuePush)
+        case story(picked: [String])
+
+        var id: String {
+            switch self {
+            case let .session(push): push.id
+            case let .story(picked): "story-" + picked.joined(separator: ",")
+            }
         }
     }
 

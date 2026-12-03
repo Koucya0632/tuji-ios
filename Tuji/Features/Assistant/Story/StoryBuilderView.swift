@@ -14,7 +14,9 @@ struct StoryBuilderView: View {
     @State private var model: StoryBuilderModel
     @State private var picking = false
 
-    init(model: StoryBuilderModel = StoryBuilderModel()) {
+    /// `picked` arrives from 故事推薦: the finished session's words, already chosen.
+    init(model: StoryBuilderModel = StoryBuilderModel(), picked: [String] = []) {
+        model.pick(ids: picked)
         _model = State(initialValue: model)
     }
 

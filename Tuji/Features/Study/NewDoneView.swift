@@ -13,6 +13,10 @@ struct NewDoneView: View {
     var refreshed = false
     let onFinish: () -> Void
 
+    @Environment(SettingsStore.self) private var settings
+    /// 故事推薦, once it is known a story can be started now; nil hides it.
+    @State private var storyOffer: StorySuggestion.Offer?
+
     var body: some View {
         ScrollView {
             VStack(spacing: Space.s4) {
@@ -21,6 +25,9 @@ struct NewDoneView: View {
                     .padding(.horizontal, Space.s4)
                 UnsyncedAnswersNotice(unsyncedCount: self.coord.writes.parkedCount)
                     .padding(.horizontal, Space.s4)
+                if let storyOffer {
+                    StorySuggestionRow(offer: storyOffer, words: self.queue.map(\.word))
+                }
                 StudyWordGrid(items: self.queue, mistakeCounts: self.coord.mistakeCounts)
             }
             .padding(.bottom, Space.s5)
@@ -40,6 +47,13 @@ struct NewDoneView: View {
         // A round of new words counts toward "has used the app for a while",
         // but the ask itself waits for a review round (CompleteView).
         .task { AppStoreRatingRecord.shared.countRound() }
+        .task {
+            self.storyOffer = await StorySuggestion.offer(
+                order: self.queue.map(\.word.id),
+                misses: self.coord.mistakeCounts,
+                uiLanguage: UILanguage(code: self.settings.uiLang).rawValue
+            )
+        }
     }
 
     private var hero: some View {

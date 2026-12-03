@@ -118,8 +118,23 @@ final class StoryBuilderModel {
     /// taken-down card never reaches the dictionary at all; the server checks
     /// both again, so a stale block list only costs a refused request.
     var candidates: [CardWord] {
-        self.dictionary.words.filter {
-            $0.id.savedCommunitySlug == nil || !self.isBlocked($0.authorHandle)
+        Self.candidates(in: self.dictionary.words, isBlocked: self.isBlocked)
+    }
+
+    /// The same rule for anyone offering words to a story before it opens
+    /// (故事推薦), so what it offers is what this page will take.
+    static func candidates(in words: [CardWord], isBlocked: @MainActor (String?) -> Bool) -> [CardWord] {
+        words.filter { $0.id.savedCommunitySlug == nil || !isBlocked($0.authorHandle) }
+    }
+
+    /// Picks these ids in order, as the page opens: 故事推薦 arrives with the
+    /// words of the session it came from. An id that is not a candidate is left
+    /// out, and nothing beyond the limit is taken.
+    func pick(ids: [String]) {
+        let candidates = self.candidates
+        for id in ids where self.canPickMore {
+            guard let word = candidates.first(where: { $0.id == id }), !self.isPicked(word) else { continue }
+            self.picked.append(word)
         }
     }
 
