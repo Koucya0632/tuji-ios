@@ -6,7 +6,7 @@
 // draft kept from the topic before. Every action ends by drawing the state the
 // server sent back, so nothing here has to guess whether a reply landed.
 //
-// Product rules this keeps (docs/ATLAS_AI_CONVERSATION_DESIGN.md):
+// Product rules this keeps (tuji@1b8fac93:docs/ATLAS_AI_CONVERSATION_DESIGN.md):
 // - Nothing is ever sent for the person: options and the example only fill
 //   the draft, and a draft that already holds something asks first.
 // - One answer at a time. While it is written the draft stays editable and

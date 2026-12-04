@@ -110,7 +110,7 @@ trailing_whitespace:
   ignores_comments: true
 
 # ---------- Tuji 自家紀律規則 ----------
-# 對應 iOS_DESIGN_BOOK.md §V.11 review checklist 的紀律項
+# 對應 tuji@1b8fac93:docs/ios/iOS_DESIGN_BOOK.md §V.11 review checklist 的紀律項（文件已刪）
 custom_rules:
 
   # 1. 顏色：禁止在 Theme 之外用 Color(hex:)

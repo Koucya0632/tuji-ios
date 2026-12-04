@@ -1,5 +1,5 @@
 // The four machines, against the handoff's acceptance list
-// (docs/SCENE_PRACTICE_DEV_HANDOFF.md, 交付驗收).
+// (tuji@1b8fac93:docs/SCENE_PRACTICE_DEV_HANDOFF.md, 交付驗收).
 
 import Testing
 @testable import Tuji

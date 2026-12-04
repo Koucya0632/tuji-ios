@@ -1,6 +1,6 @@
 # =============================================================================
 # CODEOWNERS — Tuji iOS
-# 對應 iOS_DESIGN_BOOK.md §V.14（多人擴增）
+# 對應 tuji@1b8fac93:docs/ios/iOS_DESIGN_BOOK.md §V.14（多人擴增；文件已刪，用 git show 讀）
 #
 # 規則：誰擁有某路徑，GitHub PR 自動把那個人加進 reviewers。
 # 越下方的規則覆蓋越上方。

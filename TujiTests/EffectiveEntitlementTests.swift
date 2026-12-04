@@ -83,7 +83,7 @@ struct EffectiveEntitlementTests {
     }
 }
 
-// MARK: - Three tiers (tuji monorepo docs/MEMBERSHIP_SERVER_DESIGN.md §6)
+// MARK: - Three tiers (tuji@1b8fac93:docs/MEMBERSHIP_SERVER_DESIGN.md §6, removed)
 
 extension EffectiveEntitlementTests {
     private func snapshot(json: String) throws -> AtlasEntitlement {

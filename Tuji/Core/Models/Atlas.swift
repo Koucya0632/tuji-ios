@@ -192,7 +192,7 @@ struct AtlasSyncResponse: Decodable {
 // MARK: - Entitlement / quota (GET /api/atlas/entitlement)
 
 /// Free/Pro plan, its limits, and the user's current usage. Mirrors the server
-/// (docs/ATLAS_PRICING_PLAN.md); used to gate capture UI and show remaining
+/// (tuji@1b8fac93:docs/ATLAS_PRICING_PLAN.md, removed); used to gate capture UI and show remaining
 /// quota. Ordinary AI is a per-tier monthly soft limit; precision (高精度) is
 /// Pro-only (Free limit 0).
 struct AtlasEntitlement: Decodable, Hashable {

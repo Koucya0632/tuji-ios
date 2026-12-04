@@ -1,4 +1,4 @@
-// The immersive staging of a 場面 (SCENE_PRACTICE_IMMERSIVE_DESIGN.md): a
+// The immersive staging of a 場面 (tuji@1b8fac93:docs/SCENE_PRACTICE_IMMERSIVE_DESIGN.md): a
 // photo background says where the traveller is, props sit on the counter,
 // and each 問句 is answered by doing something. A listening 問句 offers short
 // replies to say; a screen 問句 hands over a working machine.
