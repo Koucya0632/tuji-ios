@@ -100,7 +100,7 @@ Archive 前用 Release/TestFlight scheme 再跑一次。
 - 作者主頁 -> 封鎖，確認物見列表排除該作者；再從設定的封鎖清單解除封鎖。
 - 封鎖後確認既有收藏、圖鑑內容與學習進度仍保留。
 
-詳見 umbrella repo 的 `../docs/ios/MANUAL_TEST.md`。
+在模擬器上實際驗證，用 umbrella repo 的 `verify-tuji-ios` skill（`.claude/skills/verify-tuji-ios/`）。舊的手工測試腳本已刪除，要看用 `git show 1b8fac93:docs/ios/MANUAL_TEST.md` 在 umbrella repo 讀。
 
 ## 8. App Store Review Notes
 

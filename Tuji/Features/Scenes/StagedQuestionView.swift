@@ -1,4 +1,4 @@
-// One 問句 on a staged 場面 (SCENE_PRACTICE_IMMERSIVE_DESIGN.md): the photo
+// One 問句 on a staged 場面 (tuji@1b8fac93:docs/SCENE_PRACTICE_IMMERSIVE_DESIGN.md): the photo
 // says where the traveller stands, props sit on the counter, and the panel
 // at the bottom is where they listen and act. A listening 問句 is answered
 // by picking what to say back; a screen 問句 by working the machine.
