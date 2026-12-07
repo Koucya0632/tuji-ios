@@ -42,6 +42,20 @@ struct SceneWalkUserLine: Codable, Equatable {
     let support: [WalkSupport]
 }
 
+extension SceneWalkUserLine {
+    private enum CodingKeys: String, CodingKey {
+        case text, support
+    }
+
+    /// A support this app does not know (the server is newer) is left out, so
+    /// the walk still reads, as an unknown partner reads as the clerk.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.text = try container.decode(String.self, forKey: .text)
+        self.support = try container.decode([String].self, forKey: .support).compactMap(WalkSupport.init(rawValue:))
+    }
+}
+
 struct SceneWalkMessage: Codable, Equatable, Identifiable {
     let id: String
     /// "ai" or "user".

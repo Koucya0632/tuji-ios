@@ -65,6 +65,18 @@ struct SceneWalkWireTests {
         #expect(try self.decode(manager).partner == .manager)
     }
 
+    @Test("a support this app does not know is left out, and the walk still reads")
+    func unknownSupport() throws {
+        let json = Self.replyJSON.replacingOccurrences(
+            of: "\"support\": [\"subtitles\", \"again\"]",
+            with: "\"support\": [\"subtitles\", \"translate\", \"again\"]"
+        )
+        #expect(json != Self.replyJSON)
+        let state = try self.decode(json)
+        #expect(state.messages[1].user?.support == [.subtitles, .again])
+        #expect(state.messages[1].user?.text == "はい")
+    }
+
     @Test("reply body encodes the server's keys")
     func replyBody() throws {
         let body = SceneWalkReplyBody(
