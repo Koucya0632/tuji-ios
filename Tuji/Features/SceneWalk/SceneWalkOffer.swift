@@ -176,8 +176,9 @@ struct SceneWalkRow: View {
         switch self.page {
         case .done:
             AnalyticsService.shared.track(.sceneWalkDoneTapped, category: self.scene.id.rawValue)
-            // The walk takes the practice's place, so back goes to the 場面頁.
-            self.navigator.replaceTop(with: open)
+            // The walk takes the practice's place, so back goes to the 場面頁 —
+            // put under it when the practice was not opened from there (the tour).
+            self.navigator.replaceTop(with: open, over: .sceneDetail(id: self.scene.id))
         case .detail, .again:
             AnalyticsService.shared.track(.sceneWalkDetailTapped, category: self.scene.id.rawValue)
             self.navigator.push(open)
