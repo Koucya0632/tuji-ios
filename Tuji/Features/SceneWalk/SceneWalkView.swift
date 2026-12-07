@@ -70,8 +70,13 @@ struct SceneWalkView: View {
             if phase == .active { Task { await self.model.refresh() } }
         }
         .onChange(of: self.model.latestTurn?.id) {
-            // A new line: 跟讀 on the last one is over.
+            // A new line: 跟讀 on the last one is over, and so is a 結束 that did not go through.
             self.recorder.cancel()
+            self.endFailure = nil
+        }
+        .onChange(of: self.model.isWriting) { _, writing in
+            // Answering instead of ending: the failed 結束 is no longer the last thing.
+            if writing { self.endFailure = nil }
         }
         .onChange(of: self.fieldFocused) { _, focused in
             // Typing takes the field over from the mic.
@@ -682,7 +687,7 @@ private struct SceneWalkAnswerBar: View {
         }
         if let endFailure, self.model.work == nil {
             self.notice(SceneWalkView.sentence(for: endFailure)) {
-                Button("再試一次") { Task { await self.end() } }
+                Button("結束") { Task { await self.end() } }
             }
         }
     }
