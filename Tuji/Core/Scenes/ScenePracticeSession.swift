@@ -80,7 +80,11 @@ final class ScenePracticeSession {
             results: [],
             status: ScenePractice.status(scene, book: store.book, today: today)
         ))
-        if !self.steps.isEmpty { self.show(0) }
+        if self.steps.isEmpty {
+            self.store.update { $0.finishedScenes.insert(scene.id) }
+        } else {
+            self.show(0)
+        }
     }
 
     var currentStep: PracticeStep? {
@@ -189,7 +193,10 @@ final class ScenePracticeSession {
         if index + 1 < self.steps.count {
             self.show(index + 1)
         } else {
-            self.store.update { $0.cursors[self.scene.id] = nil }
+            self.store.update {
+                $0.cursors[self.scene.id] = nil
+                $0.finishedScenes.insert(self.scene.id)
+            }
             let today = LocalDay(self.now(), calendar: self.calendar)
             self.phase = .finished(Summary(
                 results: {
