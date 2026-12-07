@@ -50,7 +50,10 @@ struct SceneWalkView: View {
         }
         .background(Color.tujiPaper.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { self.studyFocus.enter() }
+        .onAppear {
+            self.studyFocus.enter()
+            self.model.appear()
+        }
         .onDisappear {
             self.studyFocus.exit()
             self.stopDictation()

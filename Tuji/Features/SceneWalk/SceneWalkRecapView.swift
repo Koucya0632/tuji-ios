@@ -51,10 +51,11 @@ struct SceneWalkRecapView: View {
             language: self.settings.current.uiLanguage,
             busy: self.model.work == .starting,
             failure: self.triedAgain ? self.model.actionFailure : nil,
-            again: {
+            // Without points for an answer, only 回場面: nothing to buy here.
+            again: self.model.canWalkAgain ? {
                 self.triedAgain = true
                 Task { await self.model.walkAgain() }
-            },
+            } : nil,
             back: self.back
         )
         .task(id: self.model.state?.walk.id) {
@@ -70,7 +71,8 @@ struct SceneWalkRecapContent: View {
     let language: UILanguage
     let busy: Bool
     let failure: SceneWalkModel.Failure?
-    let again: () -> Void
+    /// 再走一遍, when it is offered.
+    let again: (() -> Void)?
     let back: () -> Void
 
     var body: some View {
@@ -154,8 +156,10 @@ struct SceneWalkRecapContent: View {
             HStack(spacing: Space.s3) {
                 BBtn(title: "回場面", bg: .tujiPaper2, fullWidth: true, action: self.back)
                     .disabled(self.busy)
-                BBtn(title: "再走一遍", fullWidth: true, action: self.again)
-                    .disabled(self.busy)
+                if let again {
+                    BBtn(title: "再走一遍", fullWidth: true, action: again)
+                        .disabled(self.busy)
+                }
             }
         }
         .padding(Space.s4)
@@ -177,6 +181,7 @@ private func previewQuestion(_ id: String, _ zh: String, _ kind: String = "liste
 
 private struct SceneWalkRecapPreview: View {
     var failure: SceneWalkModel.Failure?
+    var walksAgain = true
 
     var body: some View {
         SceneWalkRecapContent(
@@ -190,7 +195,7 @@ private struct SceneWalkRecapPreview: View {
                 (previewQuestion("s1", "在點餐機選內用", "screen"), asked: true),
                 (previewQuestion("s2", "在螢幕上選付款方式", "screen"), asked: false)
             ],
-            language: .zhHant, busy: false, failure: self.failure, again: {}, back: {}
+            language: .zhHant, busy: false, failure: self.failure, again: self.walksAgain ? {} : nil, back: {}
         )
         .background(Color.tujiPaper)
     }
@@ -198,4 +203,5 @@ private struct SceneWalkRecapPreview: View {
 
 #Preview("回顧") { SceneWalkRecapPreview() }
 #Preview("再走一遍失敗") { SceneWalkRecapPreview(failure: .unavailable) }
+#Preview("沒有點數") { SceneWalkRecapPreview(walksAgain: false) }
 #endif

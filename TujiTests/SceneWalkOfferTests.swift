@@ -63,6 +63,13 @@ struct SceneWalkOfferTests {
     }
 
     @Test
+    func aReplyIsCoveredFromItsCeilingUp() {
+        // The entry rows and the recap's 再走一遍 both go by this.
+        #expect(!SceneWalkOffer.coversAReply(TopicChatOffer(minPoints: 1, maxPoints: 5, available: 4)))
+        #expect(SceneWalkOffer.coversAReply(TopicChatOffer(minPoints: 1, maxPoints: 5, available: 5)))
+    }
+
+    @Test
     func shownOnTheDonePageWithFivePoints() {
         #expect(SceneWalkOffer.canOffer(
             Self.entry(available: 5), scene: self.konbini, hasLifetime: false, on: .done, finished: []

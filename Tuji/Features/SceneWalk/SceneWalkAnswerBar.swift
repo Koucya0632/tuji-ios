@@ -137,6 +137,8 @@ struct SceneWalkAnswerBar: View {
                     EmptyView()
                 case .stopped:
                     self.notice(tujiLocalized("已停止，這則沒有送到 Moira。")) { self.retryButton }
+                case .unsent:
+                    self.notice(tujiLocalized("這則沒有送到 Moira，沒有扣點。")) { self.retryButton }
                 case .failed(.notEnoughPoints):
                     self.notice(tujiLocalized("點數不夠了")) { self.endButton }
                 case let .failed(failure):

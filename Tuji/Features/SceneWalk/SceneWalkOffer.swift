@@ -46,10 +46,17 @@ enum SceneWalkOffer {
     )
         -> Bool
     {
-        guard let entry, entry.current, entry.offer.available >= entry.offer.maxPoints else { return false }
+        guard let entry, entry.current, self.coversAReply(entry.offer) else { return false }
         if scene.access == .lifetime, !hasLifetime { return false }
         if page == .detail, !finished.contains(scene.id) { return false }
         return true
+    }
+
+    /// The balance covers the dearest reply. A walk is offered only then: its
+    /// start costs nothing, so without this the first answer would be the one
+    /// to say 點數不夠了.
+    static func coversAReply(_ offer: TopicChatOffer) -> Bool {
+        offer.available >= offer.maxPoints
     }
 
     /// Whether the account counts as 永久會員 for a walk. Only `.lifetime`: the

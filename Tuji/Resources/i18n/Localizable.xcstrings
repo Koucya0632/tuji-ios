@@ -31183,6 +31183,30 @@
         }
       }
     },
+    "這則沒有送到 Moira，沒有扣點。" : {
+      "comment" : "場面走一遍: an answer that did not reach Moira although the person did not stop it (something else was being written, or the request lapsed). A 再試一次 button sits beside it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This didn't reach Moira. Nothing was charged."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この返事は Moira に届いていません。ポイントは使われていません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这则没有送到 Moira，没有扣点。"
+          }
+        }
+      }
+    },
     "要不要跟 Moira 走一遍？" : {
       "comment" : "場面走一遍 entry on a scene's 完成頁 and 場面頁: Moira offers to play the other person in the scene.",
       "extractionState" : "manual",

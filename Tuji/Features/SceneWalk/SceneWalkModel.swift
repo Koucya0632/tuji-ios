@@ -37,17 +37,28 @@ final class SceneWalkModel {
     }
 
     /// The answer on its way, kept until the server's state shows it landed.
+    /// One the server was writing when the screen opened is kept here too.
     struct Outgoing: Equatable {
         enum Status: Equatable {
-            case sending, stopped
+            case sending
+            /// The person pressed 停止.
+            case stopped
+            /// It did not land and nobody stopped it: something else was being
+            /// written, or the server let the request go.
+            case unsent
             case failed(Failure)
         }
 
         let requestId: String
         let text: String
-        let support: [WalkSupport]
+        var support: [WalkSupport]
         let replyTo: String
         var status: Status
+
+        /// Written in the field, not a tapped 回應 or 請再說一次.
+        var typed: Bool {
+            !self.support.contains(.option) && !self.support.contains(.again)
+        }
     }
 
     /// What is being asked for besides an answer.
@@ -59,6 +70,10 @@ final class SceneWalkModel {
     static let againText = "すみません、もう一度お願いします"
     /// 慢速, against normal speed.
     static let slowRate: Float = 0.6
+    /// How long something being written is waited for. A run that crashed
+    /// leaves its request pending until the server lets it go after 150 s
+    /// (tuji-web `PENDING_EXPIRY_SECONDS`), so the wait outlasts that.
+    static let pollLimit: Duration = .seconds(180)
 
     private(set) var phase: Phase = .idle
     private(set) var state: SceneWalkState?
@@ -81,6 +96,13 @@ final class SceneWalkModel {
     private let makeRequestId: @MainActor () -> String
     private let pollInterval: Duration
     private var replyTask: Task<Void, Never>?
+    /// Something here is already waiting out what is being written.
+    private var polling = false
+    /// What a button started besides an answer (再走一遍, the opening, loading
+    /// again), so leaving the screen calls it off.
+    private var actionTask: Task<Void, Never>?
+    /// Off the screen: Moira says nothing and nothing is waited for until it is back.
+    private var left = false
     /// The line `used` and the two toggles belong to, which was also the last read out.
     private var lineId: String?
     /// 再走一遍's request id until it lands: a lost answer asked again must not
@@ -170,6 +192,11 @@ final class SceneWalkModel {
             }
             self.phase = .ready
         } catch {
+            // Left before it answered: nothing failed, and the way back loads again.
+            if Task.isCancelled {
+                self.phase = .idle
+                return
+            }
             let starting = if case .scene = self.open { true } else { false }
             self.phase = .failed(Self.failure(for: error, starting: starting))
             return
@@ -177,8 +204,14 @@ final class SceneWalkModel {
         await self.pollWhilePending()
     }
 
-    /// Re-reads the walk, e.g. after a stop or on coming back to the screen.
+    /// Re-reads the walk, e.g. after a stop or on coming back to the screen,
+    /// and waits out whatever is still being written, unless that is waited for already.
     func refresh() async {
+        await self.reread()
+        await self.pollWhilePending()
+    }
+
+    private func reread() async {
         guard let walkId = self.state?.walk.id else { return }
         do {
             try await self.apply(self.repository.read(id: walkId, uiLanguage: self.uiLanguage))
@@ -190,12 +223,16 @@ final class SceneWalkModel {
     /// Something is being written that this screen did not start (the app was
     /// closed mid-answer), or whose answer was lost: ask again until it lands or stops.
     private func pollWhilePending() async {
+        guard !self.polling else { return }
+        self.polling = true
+        defer { self.polling = false }
         var tries = 0
-        while self.state?.pending != nil, tries < 60, !Task.isCancelled {
+        let limit = Self.pollTries(every: self.pollInterval)
+        while self.state?.pending != nil, tries < limit, !Task.isCancelled, !self.left {
             tries += 1
             try? await Task.sleep(for: self.pollInterval)
-            if Task.isCancelled { return }
-            await self.refresh()
+            if Task.isCancelled || self.left { return }
+            await self.reread()
         }
         self.settleOutgoing()
     }
@@ -235,14 +272,22 @@ final class SceneWalkModel {
     /// Moira's opening asks for it.
     func retry() async {
         if self.isFailed {
-            await self.load()
+            await self.own { await self.load() }
         } else if var outgoing, outgoing.status != .sending {
             guard !self.isEnded, self.state?.pending == nil, self.work == nil else { return }
+            // A failed or stopped request is written again from the body sent
+            // now, and its answer tagged with this support; one that already
+            // landed ignores the body. So it carries what the line used before
+            // and since, and the same request id keeps it to one charge.
+            if outgoing.replyTo == self.lineId {
+                let support = self.used.union(outgoing.support)
+                outgoing.support = WalkSupport.allCases.filter(support.contains)
+            }
             outgoing.status = .sending
             self.outgoing = outgoing
             await self.runOutgoing()
         } else if self.state?.needsOpening == true {
-            await self.reopen()
+            await self.own { await self.reopen() }
         }
     }
 
@@ -270,15 +315,15 @@ final class SceneWalkModel {
             case "message_outdated", "request_stale", "chat_ended":
                 // Moira's line moved on, or the walk ended, before this landed.
                 // Nothing was charged; the walk as it now is says what to answer.
+                // A typed answer goes back to the field rather than nowhere.
+                if outgoing.typed, self.draft.isEmpty { self.draft = outgoing.text }
                 self.outgoing = nil
                 await self.refresh()
-                await self.pollWhilePending()
             case "chat_busy":
                 // Something else is being written on this walk. Wait for it; if
                 // it was not an answer to this line, this one stays, to send again.
                 await self.refresh()
-                await self.pollWhilePending()
-                self.markOutgoing(.stopped)
+                self.markOutgoing(.unsent)
             default:
                 let failure = Self.failure(for: error)
                 // The kept balance is behind: the entry row must read it again.
@@ -301,8 +346,21 @@ final class SceneWalkModel {
         if let turn = self.latestTurn, turn.id != outgoing.replyTo {
             self.outgoing = nil
         } else if self.state?.pending?.requestId != outgoing.requestId, outgoing.status == .sending {
-            self.markOutgoing(.stopped)
+            self.markOutgoing(.unsent)
         }
+    }
+
+    /// A reply being written that this screen did not send (the app was closed,
+    /// or the screen left, mid-answer) waits here as if sent from here: 停止
+    /// reaches it, and one that does not land goes again under its own request
+    /// id. What it leaned on stayed with the screen that sent it.
+    private func adoptPending() {
+        guard self.outgoing == nil, !self.isEnded, let pending = self.state?.pending,
+              pending.kind == "reply", let text = pending.text, let turn = self.latestTurn
+        else { return }
+        self.outgoing = Outgoing(
+            requestId: pending.requestId, text: text, support: [], replyTo: turn.id, status: .sending
+        )
     }
 
     /// 停止. Whichever the server sees first wins: a reply that already landed stays.
@@ -410,8 +468,20 @@ final class SceneWalkModel {
         }
     }
 
+    /// Whether the recap offers 再走一遍: as the entry rows, only while the
+    /// balance covers the dearest reply. The server starts a walk whatever the
+    /// balance, and its first answer would only say 點數不夠了 again.
+    var canWalkAgain: Bool {
+        self.state.map { SceneWalkOffer.coversAReply($0.offer) } ?? false
+    }
+
     /// The recap's 再走一遍: a new walk on the same 場面, which ends any other.
     func walkAgain() async {
+        guard self.canWalkAgain else { return }
+        await self.own { await self.startAgain() }
+    }
+
+    private func startAgain() async {
         guard let sceneId = self.sceneId, self.work == nil else { return }
         self.cancelReply()
         self.outgoing = nil
@@ -431,31 +501,53 @@ final class SceneWalkModel {
             self.phase = .ready
         } catch {
             self.work = nil
+            // Left before it answered: not a failure. The request id stays, so
+            // the next 再走一遍 lands on any walk this one made.
+            if Task.isCancelled { return }
             self.actionFailure = Self.failure(for: error, starting: true)
             return
         }
         await self.pollWhilePending()
     }
 
-    /// Leaving the screen: Moira stops talking, and the answer being written is
-    /// not waited for. It lands or not on the server, and is there on the way back.
+    /// Leaving the screen: Moira stops talking and says nothing new, and what a
+    /// button started here is called off. The answer being written is not
+    /// waited for: it lands or not on the server, and is there on the way back.
     func leave() {
+        self.left = true
         self.cancelReply()
+        self.actionTask?.cancel()
+        self.actionTask = nil
         self.speech.stop()
     }
 
+    /// Back on the screen: a line that came while it was away is said now.
+    func appear() {
+        self.left = false
+        self.syncLine()
+    }
+
     // MARK: - Bits
+
+    /// Runs what a button started as this screen's own work, so `leave` can call it off.
+    private func own(_ work: @escaping @MainActor () async -> Void) async {
+        let task = Task { await work() }
+        self.actionTask = task
+        await task.value
+    }
 
     private func apply(_ state: SceneWalkState) {
         self.state = state
         self.syncLine()
         self.settleOutgoing()
+        self.adoptPending()
     }
 
     /// A new line from Moira: what was used for the last one is let go, 字幕
     /// and 示範 close, and she says it — once, however often the walk is read.
     private func syncLine() {
-        guard let latest = self.latestTurn, latest.id != self.lineId else { return }
+        // Off the screen, a new line waits for it: `appear` says it.
+        guard !self.left, let latest = self.latestTurn, latest.id != self.lineId else { return }
         let opened = self.lineId == nil
         self.lineId = latest.id
         self.used = []
@@ -468,8 +560,19 @@ final class SceneWalkModel {
 
     private func say(_ text: String, rate: Float) {
         Task {
+            // The screen may have gone before this ran.
+            guard !self.left else { return }
             _ = await self.speech.play(nil, text: text, voice: .japanese, rate: rate, onStart: {})
         }
+    }
+}
+
+// MARK: - Static
+
+extension SceneWalkModel {
+    /// How many reads, `interval` apart, make up `pollLimit`.
+    static func pollTries(every interval: Duration) -> Int {
+        max(1, Int((self.pollLimit / interval).rounded(.up)))
     }
 
     private static func reason(_ error: Error) -> String? {
