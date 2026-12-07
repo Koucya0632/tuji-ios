@@ -20,6 +20,9 @@ struct StageBackdrop {
     /// Where a paper slip (`StageCard`) sits.
     var cardSpot = UnitPoint(x: 0.5, y: 0.72)
 
+    /// How far down the photo the counter's top edge is, as a fraction of its height.
+    var counterLine: CGFloat { self.spots.first?.y ?? 0.8 }
+
     static func named(_ name: String) -> StageBackdrop {
         self.table[name] ?? StageBackdrop(focus: .center, spots: [UnitPoint(x: 0.5, y: 0.8)], propWidth: 0.25)
     }
