@@ -58,7 +58,10 @@ struct SceneWalkWireTests {
     func unknownPartner() throws {
         let json = Self.replyJSON.replacingOccurrences(of: "\"partner\": \"clerk\"", with: "\"partner\": \"pilot\"")
         #expect(try self.decode(json).partner == .clerk)
-        let manager = Self.replyJSON.replacingOccurrences(of: "\"partner\": \"clerk\"", with: "\"partner\": \"manager\"")
+        let manager = Self.replyJSON.replacingOccurrences(
+            of: "\"partner\": \"clerk\"",
+            with: "\"partner\": \"manager\""
+        )
         #expect(try self.decode(manager).partner == .manager)
     }
 

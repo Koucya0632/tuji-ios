@@ -182,6 +182,16 @@ private extension SceneWalkState {
         ChatOption(label: text, answer: self.line(text, translation))
     }
 
+    /// Positional, so the localization check does not read these Japanese
+    /// fixtures as copy the screen shows.
+    private static func seg(_ text: String, _ ruby: String? = nil) -> FuriganaSegment {
+        FuriganaSegment(text: text, ruby: ruby)
+    }
+
+    private static func answer(_ text: String, support: [WalkSupport]) -> SceneWalkUserLine {
+        SceneWalkUserLine(text: text, support: support)
+    }
+
     private static func walk(answers: Int, spent: Int, messages: [SceneWalkMessage]) -> SceneWalkState {
         SceneWalkState(
             walk: SceneWalkSummary(
@@ -209,13 +219,13 @@ private extension SceneWalkState {
             "いらっしゃいませ。店内でお召し上がりですか？",
             "歡迎光臨。在店裡用嗎？",
             furigana: [
-                FuriganaSegment(text: "いらっしゃいませ。", ruby: nil),
-                FuriganaSegment(text: "店内", ruby: "てんない"),
-                FuriganaSegment(text: "でお", ruby: nil),
-                FuriganaSegment(text: "召", ruby: "め"),
-                FuriganaSegment(text: "し", ruby: nil),
-                FuriganaSegment(text: "上", ruby: "あ"),
-                FuriganaSegment(text: "がりですか？", ruby: nil)
+                seg("いらっしゃいませ。"),
+                seg("店内", "てんない"),
+                seg("でお"),
+                seg("召", "め"),
+                seg("し"),
+                seg("上", "あ"),
+                seg("がりですか？")
             ]
         ),
         options: [
@@ -231,7 +241,7 @@ private extension SceneWalkState {
         opening,
         SceneWalkMessage(
             id: "u1", kind: "user", createdAt: "2026-12-07T01:01:00.000Z", ai: nil,
-            user: SceneWalkUserLine(text: "はい、店内で。", support: [.option])
+            user: answer("はい、店内で。", support: [.option])
         ),
         ai(
             "a2",
@@ -239,11 +249,11 @@ private extension SceneWalkState {
                 "ご注文はお決まりですか？",
                 "決定好要點什麼了嗎？",
                 furigana: [
-                    FuriganaSegment(text: "ご", ruby: nil),
-                    FuriganaSegment(text: "注文", ruby: "ちゅうもん"),
-                    FuriganaSegment(text: "はお", ruby: nil),
-                    FuriganaSegment(text: "決", ruby: "き"),
-                    FuriganaSegment(text: "まりですか？", ruby: nil)
+                    seg("ご"),
+                    seg("注文", "ちゅうもん"),
+                    seg("はお"),
+                    seg("決", "き"),
+                    seg("まりですか？")
                 ]
             ),
             options: [

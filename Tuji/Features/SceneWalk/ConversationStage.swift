@@ -127,8 +127,8 @@ struct ConversationStage<Line: View>: View {
             .scrollBounceBehavior(.basedOnSize)
             .frame(height: min(self.lineHeight, max(1, maxHeight - self.tagHeight - Space.s3 * 2)))
             .padding(Space.s3)
-                .background(Color.tujiPaper)
-                .overlay(Rectangle().stroke(.tujiInk, lineWidth: Border.bw1))
+            .background(Color.tujiPaper)
+            .overlay(Rectangle().stroke(.tujiInk, lineWidth: Border.bw1))
         }
     }
 }

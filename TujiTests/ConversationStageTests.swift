@@ -5,14 +5,16 @@ import Testing
 struct ConversationStageTests {
     private let stage = CGSize(width: 390, height: 360)
 
-    @Test func behindCounterVisibleHeightEndsAtCounter() {
+    @Test
+    func behindCounterVisibleHeightEndsAtCounter() {
         let counterY: CGFloat = 250
         let frame = ConversationStageLayout.spriteFrame(stage: self.stage, counterY: counterY, behindCounter: true)
         #expect(abs(frame.height - (counterY - frame.minY)) < 0.001)
         #expect(frame.maxY <= counterY + 0.001)
     }
 
-    @Test func spriteWidthNeverExceedsSixtyPercentOfStage() {
+    @Test
+    func spriteWidthNeverExceedsSixtyPercentOfStage() {
         for behind in [true, false] {
             for counterY in [120, 250, 340] as [CGFloat] {
                 let frame = ConversationStageLayout.spriteFrame(
@@ -23,19 +25,23 @@ struct ConversationStageTests {
         }
     }
 
-    @Test func standingInFrontKeepsFeetInsideStage() {
+    @Test
+    func standingInFrontKeepsFeetInsideStage() {
         let frame = ConversationStageLayout.spriteFrame(stage: self.stage, counterY: 250, behindCounter: false)
         #expect(frame.maxY <= self.stage.height)
         #expect(frame.minX >= 0 && frame.maxX <= self.stage.width)
     }
 
-    @Test func headTopLineIsTheSameForEveryPose() {
+    @Test
+    func headTopLineIsTheSameForEveryPose() {
         let frame = ConversationStageLayout.spriteFrame(stage: self.stage, counterY: 250, behindCounter: true)
         let tops = StoryStagePresentation.Action.allCases.map {
             ConversationStageLayout.canvas(for: $0, in: frame).minY
                 + StorySpriteMetrics.bounds(for: $0).top * ConversationStageLayout.canvas(for: $0, in: frame).height
         }
-        for top in tops { #expect(abs(top - frame.minY) < 0.001) }
+        for top in tops {
+            #expect(abs(top - frame.minY) < 0.001)
+        }
     }
 }
 
@@ -50,12 +56,15 @@ struct ConversationStageBackdropTests {
         var names = Set<String>()
         for id in try SceneCatalog.index(bundle: .main).released {
             let scene = try SceneCatalog.decode(id, bundle: .main)
-            for step in scene.stage?.steps.values ?? [:].values { names.insert(step.background) }
+            for step in scene.stage?.steps.values ?? [:].values {
+                names.insert(step.background)
+            }
         }
         return names
     }
 
-    @Test func everyReleasedBackdropHasACounterEdgeOrIsKnownToHaveNone() throws {
+    @Test
+    func everyReleasedBackdropHasACounterEdgeOrIsKnownToHaveNone() throws {
         let names = try self.releasedBackgrounds()
         #expect(names.count > 15)
         for name in names {
@@ -69,7 +78,8 @@ struct ConversationStageBackdropTests {
         }
     }
 
-    @Test func unknownBackdropIsNotCropped() {
+    @Test
+    func unknownBackdropIsNotCropped() {
         #expect(StageBackdrop.named("no-such-photo").counterEdge == nil)
     }
 }
