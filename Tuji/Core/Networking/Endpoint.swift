@@ -159,6 +159,14 @@ enum Endpoint {
     case topicChat(id: String, uiLanguage: String?)
     /// topic · opening · reply · assist · stop · end (POST).
     case topicChatAction(id: String, action: String)
+    /// 場面走一遍: the person's walks (GET).
+    case sceneWalks(uiLanguage: String)
+    /// A new walk (POST).
+    case sceneWalkStart
+    /// One walk (GET reads, DELETE removes). `uiLanguage` titles its scene.
+    case sceneWalk(id: String, uiLanguage: String?)
+    /// opening · reply · express · stop · end (POST).
+    case sceneWalkAction(id: String, action: String)
     case aiOperations
     case aiOperation(id: String)
     case aiOperationCancel(id: String)
@@ -284,6 +292,8 @@ enum Endpoint {
             self.wordListDescriptor
         case .travel, .studySpotQueue, .travelSpotPhotos:
             self.travelDescriptor
+        case .sceneWalks, .sceneWalkStart, .sceneWalk, .sceneWalkAction:
+            self.sceneWalkDescriptor
         case .wordInsights:
             self.wordInsightsDescriptor
         case .usersWordNotes:
