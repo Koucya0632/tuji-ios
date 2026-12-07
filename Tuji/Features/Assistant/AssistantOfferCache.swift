@@ -178,5 +178,6 @@ enum AssistantOfferCaches {
         self.vocabulary.balanceChanged()
         self.grammar.balanceChanged()
         StoryOfferCache.shared.balanceChanged()
+        SceneWalkOfferCache.shared.balanceChanged()
     }
 }

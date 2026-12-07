@@ -1,0 +1,105 @@
+// 走一遍's entry row: when it shows, who Moira plays, and the line under it.
+//
+// Assertions are on decisions, never on a sentence that follows the language.
+
+import Foundation
+import Testing
+@testable import Tuji
+
+@MainActor
+struct SceneWalkOfferTests {
+    private typealias Entry = AssistantOfferCache<TopicChatOffer>.Entry
+
+    private static func entry(available: Int, current: Bool = true) -> Entry {
+        Entry(offer: TopicChatOffer(minPoints: 1, maxPoints: 5, available: available), current: current)
+    }
+
+    private static func scene(_ id: String, access: String = "free", speakers: [String]) -> PracticeScene {
+        let phrasing = { (n: Int, speaker: String) in
+            """
+            {"id":"\(id).p\(n)","role":"\(n == 0 ? "first" : "review")","speaker":"\(speaker)","text":"いらっしゃいませ",
+             "voice":"Aoede","speed":"normal","ambience":false,"screen":null,"audio":"\(id).p\(n).mp3"}
+            """
+        }
+        let question = """
+        {"id":"\(id).q","kind":"listening","goal":{"zh-Hant":"g","zh-Hans":"g","en":"g"},
+         "phrasings":[\(speakers.enumerated().map { phrasing($0.offset, $0.element) }.joined(separator: ","))],
+         "choices":[{"id":"a","text":{"zh-Hant":"a","zh-Hans":"a","en":"a"},"correct":true},
+                    {"id":"b","text":{"zh-Hant":"b","zh-Hans":"b","en":"b"},"correct":false},
+                    {"id":"c","text":{"zh-Hant":"c","zh-Hans":"c","en":"c"},"correct":false}],
+         "response":{"text":"はい","audio":null,"voice":null},
+         "explanation":{"zh-Hant":"e","zh-Hans":"e","en":"e"},"wordIds":[]}
+        """
+        let json = """
+        {"schemaVersion":3,"id":"\(id)","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"\(access)",
+         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
+         "questions":[\(question)]}
+        """
+        do {
+            return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        } catch {
+            fatalError("scene fixture: \(error)")
+        }
+    }
+
+    private let konbini = SceneWalkOfferTests.scene("konbini", speakers: ["clerk", "clerk"])
+
+    @Test
+    func hiddenWithoutACurrentOffer() {
+        let args = (scene: self.konbini, finished: Set<SceneID>())
+        #expect(!SceneWalkOffer.canOffer(nil, scene: args.scene, hasLifetime: true, on: .done, finished: args.finished))
+        let remembered = Self.entry(available: 500, current: false)
+        #expect(!SceneWalkOffer.canOffer(
+            remembered, scene: args.scene, hasLifetime: true, on: .done, finished: args.finished
+        ))
+    }
+
+    @Test
+    func hiddenBelowOneReplysCeiling() {
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 4), scene: self.konbini, hasLifetime: true, on: .done, finished: []
+        ))
+    }
+
+    @Test
+    func shownOnTheDonePageWithFivePoints() {
+        #expect(SceneWalkOffer.canOffer(
+            Self.entry(available: 5), scene: self.konbini, hasLifetime: false, on: .done, finished: []
+        ))
+    }
+
+    @Test
+    func detailPageNeedsTheSceneFinishedOnce() {
+        let entry = Self.entry(available: 50)
+        #expect(!SceneWalkOffer.canOffer(
+            entry, scene: self.konbini, hasLifetime: false, on: .detail, finished: []
+        ))
+        #expect(SceneWalkOffer.canOffer(
+            entry, scene: self.konbini, hasLifetime: false, on: .detail, finished: [self.konbini.id]
+        ))
+    }
+
+    @Test
+    func lifetimeSceneNeedsLifetime() {
+        let locked = Self.scene("onsen", access: "lifetime", speakers: ["clerk"])
+        let entry = Self.entry(available: 50)
+        #expect(!SceneWalkOffer.canOffer(entry, scene: locked, hasLifetime: false, on: .done, finished: []))
+        #expect(SceneWalkOffer.canOffer(entry, scene: locked, hasLifetime: true, on: .done, finished: []))
+    }
+
+    @Test
+    func partnerIsTheClerkAtTheKonbiniAndStaffAtThePostOffice() {
+        #expect(SceneWalkOffer.partner(of: self.konbini) == .clerk)
+        let post = Self.scene("post", speakers: ["screen", "register", "staff", "clerk"])
+        #expect(SceneWalkOffer.partner(of: post) == .staff)
+    }
+
+    @Test
+    func detailKeepsThePriceOnOneLine() {
+        #expect(
+            SceneWalkOffer.detail(partner: "店員", minPoints: 1, maxPoints: 5)
+                == "她演店員，換個問法問你" + "\u{00A0}·\u{00A0}" + StorySuggestion.unbreakable("每回 1–5 點")
+        )
+    }
+}

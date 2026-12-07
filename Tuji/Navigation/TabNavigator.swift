@@ -75,6 +75,25 @@ final class TabNavigator {
         }
     }
 
+    /// Takes the top screen of the selected tab's path out for `route`, so back
+    /// from it goes where the screen it replaced would have gone.
+    func replaceTop(with route: NavRoute) {
+        switch self.selected {
+        case .today:
+            if !self.todayPath.isEmpty { self.todayPath.removeLast() }
+            self.todayPath.append(route)
+        case .cards:
+            if !self.cardsPath.isEmpty { self.cardsPath.removeLast() }
+            self.cardsPath.append(route)
+        case .community:
+            if !self.communityPath.isEmpty { self.communityPath.removeLast() }
+            self.communityPath.append(route)
+        case .me:
+            if !self.mePath.isEmpty { self.mePath.removeLast() }
+            self.mePath.append(route)
+        }
+    }
+
     func depth(of tab: MainTab) -> Int {
         switch tab {
         case .today: self.todayPath.count

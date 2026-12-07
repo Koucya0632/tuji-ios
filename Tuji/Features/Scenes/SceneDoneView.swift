@@ -40,6 +40,7 @@ struct SceneDoneView: View {
                     if LiveEffectiveEntitlement.shared.tier == .free {
                         self.memberOffer.padding(.top, 12)
                     }
+                    SceneWalkSlot(scene: self.scene, page: .done).padding(.top, Space.s3)
                 }
                 .padding(.horizontal, Space.s4)
                 .padding(.bottom, Space.s4)

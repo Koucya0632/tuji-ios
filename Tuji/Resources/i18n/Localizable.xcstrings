@@ -31183,6 +31183,126 @@
         }
       }
     },
+    "要不要跟 Moira 走一遍？" : {
+      "comment" : "場面走一遍 entry on a scene's 完成頁 and 場面頁: Moira offers to play the other person in the scene.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk through it with Moira?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moiraと一通りやってみる？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要不要跟 Moira 走一遍？"
+          }
+        }
+      }
+    },
+    "她演%@，換個問法問你" : {
+      "comment" : "場面走一遍 entry, under Moira's question: who she plays (店員, 職員, 客人 or 主管) and that she asks in other words. The price follows after a dot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "She plays the %@ and asks it a new way"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moiraは%@役。言い方を変えて聞きます"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "她演%@，换个问法问你"
+          }
+        }
+      }
+    },
+    "每回 %lld–%lld 點" : {
+      "comment" : "場面走一遍 entry: the usual price range of one reply, in points.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld pts per reply"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回%1$lld〜%2$lldポイント"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每回 %1$lld–%2$lld 点"
+          }
+        }
+      }
+    },
+    "客人" : {
+      "comment" : "場面走一遍: the person Moira plays, a customer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "customer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お客さん"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "客人"
+          }
+        }
+      }
+    },
+    "主管" : {
+      "comment" : "場面走一遍: the person Moira plays, a manager.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "manager"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上司"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主管"
+          }
+        }
+      }
+    },
     "要不要跟 Moira 來一段故事？" : {
       "comment" : "故事推薦 on a study completion page: Moira offers to write a story with the words just studied.",
       "extractionState" : "manual",

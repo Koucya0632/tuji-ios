@@ -27,6 +27,10 @@ enum AnalyticsEvent: String, CaseIterable {
     case atlasPublicItemViewed = "atlas_public_item_viewed"
     case atlasPublicSaved = "atlas_public_saved"
     case authorProfileViewed = "author_profile_viewed"
+    case sceneWalkDoneShown = "scene_walk_done_shown"
+    case sceneWalkDoneTapped = "scene_walk_done_tapped"
+    case sceneWalkDetailShown = "scene_walk_detail_shown"
+    case sceneWalkDetailTapped = "scene_walk_detail_tapped"
 }
 
 @MainActor

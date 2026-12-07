@@ -66,4 +66,6 @@ enum NavRoute: Hashable {
     /// A word page opened from a scene, which leaves that scene out of its
     /// 場面 section.
     case sceneWord(id: String, from: SceneID)
+    /// 場面走一遍 — Moira plays the other person in a 場面.
+    case sceneWalk(SceneWalkOpen)
 }
