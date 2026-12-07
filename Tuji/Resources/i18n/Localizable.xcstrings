@@ -31207,6 +31207,30 @@
         }
       }
     },
+    "走一遍 · %@" : {
+      "comment" : "對話紀錄: a 走一遍 row's subtitle, under the scene name. %@ is the route.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk-through · %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一通りやってみる · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "走一遍 · %@"
+          }
+        }
+      }
+    },
     "她演%@，換個問法問你" : {
       "comment" : "場面走一遍 entry, under Moira's question: who she plays (店員, 職員, 客人 or 主管) and that she asks in other words. The price follows after a dot.",
       "extractionState" : "manual",
