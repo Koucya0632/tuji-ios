@@ -473,7 +473,9 @@ struct SceneWalkView: View {
             .padding(.horizontal, 10)
             .frame(height: 36)
             .background(pressed ? Color.tujiInk : Color.tujiPaper2, in: .capsule)
-            .contentShape(.capsule)
+            // 36 pt to look at, 44 pt to tap, as 履歷.
+            .frame(minHeight: 44)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
