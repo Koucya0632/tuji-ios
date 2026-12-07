@@ -38,3 +38,38 @@ struct ConversationStageTests {
         for top in tops { #expect(abs(top - frame.minY) < 0.001) }
     }
 }
+
+struct ConversationStageBackdropTests {
+    /// Photos with no counter to stand behind (a kiosk, a table, a fitting room).
+    private static let noCounter: Set<String> = [
+        "scene-bg-fast-food", "scene-bg-ramen-shop", "scene-bg-taxi", "scene-bg-clothing-store",
+        "story-restaurant-entrance", "story-restaurant-checkout", "story-restaurant-dining"
+    ]
+
+    private func releasedBackgrounds() throws -> Set<String> {
+        var names = Set<String>()
+        for id in try SceneCatalog.index(bundle: .main).released {
+            let scene = try SceneCatalog.decode(id, bundle: .main)
+            for step in scene.stage?.steps.values ?? [:].values { names.insert(step.background) }
+        }
+        return names
+    }
+
+    @Test func everyReleasedBackdropHasACounterEdgeOrIsKnownToHaveNone() throws {
+        let names = try self.releasedBackgrounds()
+        #expect(names.count > 15)
+        for name in names {
+            let edge = StageBackdrop.named(name).counterEdge
+            if Self.noCounter.contains(name) {
+                #expect(edge == nil, "\(name) should not crop")
+            } else {
+                #expect(edge != nil, "\(name) needs an explicit counterEdge")
+                if let edge { #expect((0.35...0.8).contains(edge), "\(name) edge \(edge) out of range") }
+            }
+        }
+    }
+
+    @Test func unknownBackdropIsNotCropped() {
+        #expect(StageBackdrop.named("no-such-photo").counterEdge == nil)
+    }
+}
