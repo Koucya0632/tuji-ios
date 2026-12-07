@@ -89,6 +89,13 @@ struct SceneWalkOfferTests {
     }
 
     @Test
+    func onlyALifetimePurchaseCountsAsLifetime() {
+        #expect(SceneWalkOffer.hasLifetime(.lifetime))
+        #expect(!SceneWalkOffer.hasLifetime(.pro))
+        #expect(!SceneWalkOffer.hasLifetime(.free))
+    }
+
+    @Test
     func partnerIsTheClerkAtTheKonbiniAndStaffAtThePostOffice() {
         #expect(SceneWalkOffer.partner(of: self.konbini) == .clerk)
         let post = Self.scene("post", speakers: ["screen", "register", "staff", "clerk"])

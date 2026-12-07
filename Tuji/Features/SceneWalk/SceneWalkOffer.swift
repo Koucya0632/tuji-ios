@@ -52,6 +52,13 @@ enum SceneWalkOffer {
         return true
     }
 
+    /// Whether the account counts as 永久會員 for a walk. Only `.lifetime`: the
+    /// server checks a lifetime purchase, which a legacy `.pro` does not have,
+    /// though `.pro` can practise the 場面 itself.
+    static func hasLifetime(_ tier: MembershipTier) -> Bool {
+        tier == .lifetime
+    }
+
     /// 「她演店員」 in the interface language, `partner` being 店員／職員／客人／主管.
     static func partnerName(_ partner: WalkPartner, lang: String = "zh-Hant") -> String {
         switch partner {
@@ -187,7 +194,7 @@ struct SceneWalkSlot: View {
     @State private var entry: AssistantOfferCache<TopicChatOffer>.Entry?
 
     private var hasLifetime: Bool {
-        LiveEffectiveEntitlement.shared.tier != .free
+        SceneWalkOffer.hasLifetime(LiveEffectiveEntitlement.shared.tier)
     }
 
     var body: some View {
