@@ -29,7 +29,7 @@ extension View {
                 case let .categoryDetail(id): CategoryView(id: id)
                 case .sceneList, .sceneDetail, .scenePractice, .sceneWord:
                     SceneDestination(route: route, user: user)
-                case let .sceneWalk(open): SceneWalkPlaceholderView(open: open)
+                case let .sceneWalk(open): SceneWalkView(open: open)
                 }
             }
     }

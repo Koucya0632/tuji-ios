@@ -213,17 +213,3 @@ struct SceneWalkSlot: View {
         }
     }
 }
-
-/// Stands in until the walk's own screen lands.
-struct SceneWalkPlaceholderView: View {
-    let open: SceneWalkOpen
-
-    var body: some View {
-        VStack(spacing: 0) {
-            TujiNavBar(leading: .back)
-            Spacer()
-        }
-        .background(.tujiPaper)
-        .toolbar(.hidden, for: .navigationBar)
-    }
-}

@@ -31303,6 +31303,462 @@
         }
       }
     },
+    "要結束這一趟嗎？" : {
+      "comment" : "場面走一遍: asked when closing a walk that has not ended.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End this walk-through?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここで終わりにする？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要结束这一趟吗？"
+          }
+        }
+      }
+    },
+    "先離開的話，下次可以接著走。" : {
+      "comment" : "場面走一遍: under 要結束這一趟嗎？ — leaving keeps the walk to carry on later.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you leave for now, you can pick it up next time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いま抜けても、次は続きからできます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先离开的话，下次可以接着走。"
+          }
+        }
+      }
+    },
+    "已用 %lld 點" : {
+      "comment" : "場面走一遍 top bar: points this walk has taken so far.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pts used"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldポイント使用"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用 %lld 点"
+          }
+        }
+      }
+    },
+    "正在說…" : {
+      "comment" : "場面走一遍: Moira is saying her line aloud (subtitles closed).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speaking…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "話しています…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在说…"
+          }
+        }
+      }
+    },
+    "你想要：%@" : {
+      "comment" : "場面走一遍: before the first answer, what the person is here to do in this scene.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your goal: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やりたいこと：%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你想要：%@"
+          }
+        }
+      }
+    },
+    "自己回…" : {
+      "comment" : "場面走一遍: placeholder of the field where the person answers in their own words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer in your own words…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分で答える…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自己回…"
+          }
+        }
+      }
+    },
+    "幫我表達" : {
+      "comment" : "場面走一遍, 幫我接話 sheet: turn what the person typed into a Japanese sentence in the answer field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say it for me"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "言い方を手伝って"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帮我表达"
+          }
+        }
+      }
+    },
+    "看示範回答" : {
+      "comment" : "場面走一遍, 幫我接話 sheet: show an example answer to Moira's line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See an example answer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "答えのお手本を見る"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看示范回答"
+          }
+        }
+      }
+    },
+    "剩 %lld 次" : {
+      "comment" : "場面走一遍, 幫我接話 sheet: how many free 幫我表達 are left before the next answer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld left"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あと%lld回"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩 %lld 次"
+          }
+        }
+      }
+    },
+    "點數不夠了" : {
+      "comment" : "場面走一遍: the account ran out of points mid-walk. No purchase link follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Out of points"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ポイントが足りません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点数不够了"
+          }
+        }
+      }
+    },
+    "結束並看回顧" : {
+      "comment" : "場面走一遍: end the walk and read its recap (shown when out of points).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End and see the recap"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終わって振り返りを見る"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "结束并看回顾"
+          }
+        }
+      }
+    },
+    "這個場面現在不能走。" : {
+      "comment" : "場面走一遍: the server will not walk this scene for this account.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can't walk through this scene right now."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この場面はいまは練習できません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个场面现在不能走。"
+          }
+        }
+      }
+    },
+    "連不上網路，等一下再試。" : {
+      "comment" : "場面走一遍: offline when starting, opening or ending a walk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't connect. Try again in a moment."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ネットにつながりません。少ししてからもう一度。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连不上网络，等一下再试。"
+          }
+        }
+      }
+    },
+    "現在走不了，等一下再試。" : {
+      "comment" : "場面走一遍: the server could not start, open or end the walk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't walk through it right now. Try again in a moment."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いまは練習できません。少ししてからもう一度。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在走不了，等一下再试。"
+          }
+        }
+      }
+    },
+    "開場沒有出現。" : {
+      "comment" : "場面走一遍: Moira's first line did not arrive; a retry button follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The opening didn't come through."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初のひと言が届きませんでした。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开场没有出现。"
+          }
+        }
+      }
+    },
+    "這一趟走完了。" : {
+      "comment" : "場面走一遍: the walk has ended.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This walk-through is done."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひと通り終わりました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这一趟走完了。"
+          }
+        }
+      }
+    },
+    "用中文打想說的，Moira 幫你說成日文。" : {
+      "comment" : "場面走一遍, 幫我接話 sheet: what 幫我表達 does.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type what you want to say. Moira puts it in Japanese."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "言いたいことを打てば、Moiraが日本語にします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用中文打想说的，Moira 帮你说成日文。"
+          }
+        }
+      }
+    },
+    "想說什麼？" : {
+      "comment" : "場面走一遍, 幫我接話 sheet: placeholder of the 幫我表達 field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What do you want to say?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何と言いたい？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想说什么？"
+          }
+        }
+      }
+    },
+    "填進輸入框" : {
+      "comment" : "場面走一遍: put the example answer into the answer field (not sent).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put it in the box"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力欄に入れる"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "填进输入框"
+          }
+        }
+      }
+    },
     "要不要跟 Moira 來一段故事？" : {
       "comment" : "故事推薦 on a study completion page: Moira offers to write a story with the words just studied.",
       "extractionState" : "manual",
