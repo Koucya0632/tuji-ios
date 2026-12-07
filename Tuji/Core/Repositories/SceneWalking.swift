@@ -10,7 +10,7 @@
 import Foundation
 
 /// What the person leaned on for one line, in the server's order.
-enum WalkSupport: String, Codable, Hashable {
+enum WalkSupport: String, Codable, Hashable, CaseIterable {
     case subtitles, slow, example, express, option, again
 }
 
@@ -141,11 +141,27 @@ struct SceneWalkExpressBody: Encodable, Equatable {
 @MainActor
 protocol SceneWalking {
     func list(uiLanguage: String) async throws -> SceneWalkList
-    func start(requestId: String, uiLanguage: String, sceneId: SceneID, sceneRevision: Int, entry: SceneWalkEntry, fresh: Bool) async throws -> SceneWalkState
+    func start(
+        requestId: String,
+        uiLanguage: String,
+        sceneId: SceneID,
+        sceneRevision: Int,
+        entry: SceneWalkEntry,
+        fresh: Bool
+    ) async throws
+        -> SceneWalkState
     func read(id: String, uiLanguage: String) async throws -> SceneWalkState
     func delete(id: String) async throws
     func opening(id: String, requestId: String, uiLanguage: String) async throws -> SceneWalkState
-    func reply(id: String, requestId: String, uiLanguage: String, text: String, replyTo: String, support: [WalkSupport]) async throws -> SceneWalkState
+    func reply(
+        id: String,
+        requestId: String,
+        uiLanguage: String,
+        text: String,
+        replyTo: String,
+        support: [WalkSupport]
+    ) async throws
+        -> SceneWalkState
     func express(id: String, requestId: String, uiLanguage: String, idea: String) async throws -> SceneWalkState
     /// True when the server stopped it; false when it had already landed or failed.
     func stop(id: String, requestId: String) async throws -> Bool
