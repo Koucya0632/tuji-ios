@@ -219,15 +219,15 @@ struct SceneWalkView: View {
         if case let .failed(failure) = self.model.phase {
             self.failedState(failure)
         } else {
-            // The keyboard leaves no room for the stage: while typing, only her line stays.
-            if self.fieldFocused {
-                self.compactLine
-            } else {
-                self.stage
-            }
             if self.model.isEnded {
-                self.ended
+                SceneWalkRecapView(model: self.model, scene: self.scene) { self.dismiss() }
             } else {
+                // The keyboard leaves no room for the stage: while typing, only her line stays.
+                if self.fieldFocused {
+                    self.compactLine
+                } else {
+                    self.stage
+                }
                 self.answers
                 SceneWalkAnswerBar(
                     model: self.model,
@@ -265,18 +265,6 @@ struct SceneWalkView: View {
             }
         }
         .padding(Space.s5)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    /// Stands in until the recap lands.
-    private var ended: some View {
-        VStack(spacing: Space.s3) {
-            Text("這一趟走完了。")
-                .font(.tujiBody)
-                .foregroundStyle(.tujiInk2)
-            BBtn(title: "關閉") { self.dismiss() }
-        }
-        .padding(Space.s4)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
