@@ -732,7 +732,7 @@ struct TopicChatView: View {
         case .outdated: tujiLocalized("對話已經往前了，請回答最新的問題。")
         case .assistLimit: tujiLocalized("這一題不能再換或簡化了，直接回答看看吧。")
         case .ended: tujiLocalized("這段對話已經結束。")
-        case .failed: tujiLocalized("Moira 這次沒有回好，再試一次。沒有扣點。")
+        case .failed: tujiLocalized("Moira 這次沒有回好，再試一次。不會重複扣點。")
         }
     }
 }
