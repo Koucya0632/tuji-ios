@@ -1952,6 +1952,28 @@
         }
       }
     },
+    "Moira 這次沒有回好，再試一次。不會重複扣點。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moira couldn't reply this time. Try again. You won't be charged twice."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moira がうまく返事できませんでした。もう一度試してね。ポイントは二重に使われません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moira 这次没有回好，再试一次。不会重复扣点。"
+          }
+        }
+      }
+    },
     "Moira 還在回覆上一則，等她說完再送。" : {
       "localizations" : {
         "en" : {
@@ -31183,26 +31205,26 @@
         }
       }
     },
-    "這則沒有送到 Moira，沒有扣點。" : {
+    "這則沒有送到 Moira。" : {
       "comment" : "場面走一遍: an answer that did not reach Moira although the person did not stop it (something else was being written, or the request lapsed). A 再試一次 button sits beside it.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This didn't reach Moira. Nothing was charged."
+            "value" : "This didn't reach Moira."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この返事は Moira に届いていません。ポイントは使われていません。"
+            "value" : "この返事は Moira に届いていません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这则没有送到 Moira，没有扣点。"
+            "value" : "这则没有送到 Moira。"
           }
         }
       }
@@ -31683,6 +31705,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "现在走不了，等一下再试。"
+          }
+        }
+      }
+    },
+    "這句的兩次用完了，回答之後又有兩次。" : {
+      "comment" : "場面走一遍: 幫我表達 or 示範回答 has no use left on this line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've used both for this line. You get two more after you answer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この一言では2回とも使いました。返事をすると、また2回使えます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这句的两次用完了，回答之后又有两次。"
           }
         }
       }

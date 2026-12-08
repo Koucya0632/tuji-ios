@@ -372,6 +372,82 @@ struct SceneWalkModelTests {
     }
 
     @Test
+    func aResentAnswerNeverGoesBackToTheField() async {
+        let model = await self.readyModel()
+        // A resend may have landed between the server's two reads: its text in
+        // the field would be sent, and charged, a second time.
+        self.fake.replyErrors = [URLError(.networkConnectionLost)]
+        model.draft = "はい"
+        await model.send()
+        #expect(model.outgoing?.status == .failed(.offline))
+        self.fake.replyErrors = [APIError.conflict(reason: "message_outdated", message: nil)]
+        await model.retry()
+        #expect(model.outgoing == nil)
+        #expect(model.draft.isEmpty)
+    }
+
+    @Test
+    func anAdoptedReplyIsAResendSoItNeverGoesBackToTheField() async {
+        self.fake.state = Self.waiting
+        let model = self.makeModel(open: .scene(Self.konbini, entry: .detail), pollInterval: .milliseconds(5))
+        let loading = Task { await model.load() }
+        await self.until { model.outgoing != nil }
+        await model.stop()
+        await loading.value
+        self.fake.replyErrors = [APIError.conflict(reason: "message_outdated", message: nil)]
+        await model.retry()
+        #expect(model.outgoing == nil)
+        #expect(model.draft.isEmpty)
+    }
+
+    /// Opened onto `text` being written, stopped, and sent again: what the resend carried.
+    private func adoptedThenResent(_ text: String) async -> [WalkSupport]? {
+        self.fake.state = SceneWalkFake.state(
+            messages: [SceneWalkFake.ai("a1", "温めますか？")],
+            pending: TopicChatPending(requestId: "earlier", kind: "reply", text: text)
+        )
+        let model = self.makeModel(open: .scene(Self.konbini, entry: .detail), pollInterval: .milliseconds(5))
+        let loading = Task { await model.load() }
+        await self.until { model.outgoing != nil }
+        await model.stop()
+        await loading.value
+        await model.retry()
+        return self.fake.replies.first?.support
+    }
+
+    @Test
+    func anAdoptedAskAgainGoesAgainWithAgain() async {
+        #expect(await self.adoptedThenResent(SceneWalkModel.againText) == [.again])
+    }
+
+    @Test
+    func anAdoptedOptionGoesAgainWithOption() async {
+        #expect(await self.adoptedThenResent("はい、お願いします。") == [.option])
+    }
+
+    @Test
+    func anAdoptedTypedAnswerCarriesNoSupport() async {
+        #expect(await self.adoptedThenResent("はい") == [])
+    }
+
+    @Test
+    func theAnswerFailureSentencesDoNotClaimNothingWasCharged() {
+        for failure in [SceneWalkModel.Failure.unavailable, .offline, .assistLimit] {
+            #expect(!SceneWalkView.answerSentence(for: failure).contains("沒有扣點"))
+        }
+        #expect(SceneWalkView.answerSentence(for: .unavailable) == "Moira 這次沒有回好，再試一次。不會重複扣點。")
+        #expect(SceneWalkView.sentence(for: .assistLimit) == "這句的兩次用完了，回答之後又有兩次。")
+    }
+
+    @Test
+    func anAssistLimitIsItsOwnFailure() async {
+        let model = await self.readyModel()
+        #expect(SceneWalkModel.failure(for: APIError.conflict(reason: "assist_limit", message: nil)) == .assistLimit)
+        #expect(SceneWalkModel.failure(for: APIError.conflict(reason: "other", message: nil)) == .unavailable)
+        _ = model
+    }
+
+    @Test
     func aResentAnswerCarriesWhatTheLineUsedSince() async {
         let model = await self.readyModel()
         self.fake.replyErrors = [URLError(.networkConnectionLost)]

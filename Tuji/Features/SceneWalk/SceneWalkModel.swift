@@ -29,6 +29,8 @@ final class SceneWalkModel {
         case notEnoughPoints
         /// The server will not walk this 場面 for this account.
         case sceneUnavailable
+        /// 幫我表達 or 示範回答 has no use left on this line.
+        case assistLimit
     }
 
     enum Phase: Equatable {
@@ -54,6 +56,11 @@ final class SceneWalkModel {
         var support: [WalkSupport]
         let replyTo: String
         var status: Status
+        /// Sent before under this request id: a 再試一次, or a reply found being
+        /// written. It may have landed between the server's two reads and still
+        /// be refused as outdated, so its text never goes back to the field —
+        /// sent again, it would be a second answer, charged again.
+        var resent = false
 
         /// Written in the field, not a tapped 回應 or 請再說一次.
         var typed: Bool {
@@ -284,6 +291,7 @@ final class SceneWalkModel {
                 outgoing.support = WalkSupport.allCases.filter(support.contains)
             }
             outgoing.status = .sending
+            outgoing.resent = true
             self.outgoing = outgoing
             await self.runOutgoing()
         } else if self.state?.needsOpening == true {
@@ -314,9 +322,11 @@ final class SceneWalkModel {
             switch Self.reason(error) {
             case "message_outdated", "request_stale", "chat_ended":
                 // Moira's line moved on, or the walk ended, before this landed.
-                // Nothing was charged; the walk as it now is says what to answer.
-                // A typed answer goes back to the field rather than nowhere.
-                if outgoing.typed, self.draft.isEmpty { self.draft = outgoing.text }
+                // On its first send nothing under this request id can have landed,
+                // so a typed answer goes back to the field rather than nowhere. A
+                // resend may have landed between the server's two reads: its text
+                // stays out. The walk as it now is says what to answer.
+                if outgoing.typed, !outgoing.resent, self.draft.isEmpty { self.draft = outgoing.text }
                 self.outgoing = nil
                 await self.refresh()
             case "chat_busy":
@@ -353,13 +363,19 @@ final class SceneWalkModel {
     /// A reply being written that this screen did not send (the app was closed,
     /// or the screen left, mid-answer) waits here as if sent from here: 停止
     /// reaches it, and one that does not land goes again under its own request
-    /// id. What it leaned on stayed with the screen that sent it.
+    /// id. What it leaned on was not kept, so a resend carries what is used from
+    /// now on, plus what its words show: 請再說一次's sentence is `again`, and
+    /// one of the line's 回應 is `option`.
     private func adoptPending() {
         guard self.outgoing == nil, !self.isEnded, let pending = self.state?.pending,
               pending.kind == "reply", let text = pending.text, let turn = self.latestTurn
         else { return }
+        var support: Set<WalkSupport> = []
+        if text == Self.againText { support.insert(.again) }
+        if turn.turn.options.contains(where: { $0.answer.text == text }) { support.insert(.option) }
         self.outgoing = Outgoing(
-            requestId: pending.requestId, text: text, support: [], replyTo: turn.id, status: .sending
+            requestId: pending.requestId, text: text, support: WalkSupport.allCases.filter(support.contains),
+            replyTo: turn.id, status: .sending, resent: true
         )
     }
 
@@ -589,6 +605,7 @@ extension SceneWalkModel {
             switch reason {
             case "insufficient_credits": .notEnoughPoints
             case "scene_unavailable": .sceneUnavailable
+            case "assist_limit": .assistLimit
             default: .unavailable
             }
         case APIError.notFound:

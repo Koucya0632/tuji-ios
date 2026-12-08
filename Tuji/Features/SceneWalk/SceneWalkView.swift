@@ -516,17 +516,19 @@ struct SceneWalkView: View {
         switch failure {
         case .offline: tujiLocalized("連不上網路，等一下再試。")
         case .unavailable: tujiLocalized("現在走不了，等一下再試。")
+        case .assistLimit: tujiLocalized("這句的兩次用完了，回答之後又有兩次。")
         case .notEnoughPoints: tujiLocalized("點數不夠了")
         case .sceneUnavailable: tujiLocalized("這個場面現在不能走。")
         }
     }
 
-    /// Why an answer did not get there. It is still here to send again, uncharged.
+    /// Why an answer did not get there. It is still here to send again, and a
+    /// resend under the same request id is never charged twice.
     static func answerSentence(for failure: SceneWalkModel.Failure) -> String {
         switch failure {
         case .offline: tujiLocalized("連不上網路。你的回答還在，可以再送一次。")
-        case .unavailable: tujiLocalized("Moira 這次沒有回好，再試一次。沒有扣點。")
-        case .notEnoughPoints, .sceneUnavailable: self.sentence(for: failure)
+        case .unavailable: tujiLocalized("Moira 這次沒有回好，再試一次。不會重複扣點。")
+        case .notEnoughPoints, .sceneUnavailable, .assistLimit: self.sentence(for: failure)
         }
     }
 }
