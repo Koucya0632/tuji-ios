@@ -23895,24 +23895,24 @@
         }
       }
     },
-    "這次沒寫好，再試一次。沒有扣點。" : {
+    "這次沒寫好，再試一次。不會重複扣點。" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That story didn't work out. Try again. Nothing was charged."
+            "value" : "That story didn't work out. Try again. You won't be charged twice."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "うまく作れませんでした。もう一度お試しください。ポイントは使われていません。"
+            "value" : "うまく作れませんでした。もう一度お試しください。ポイントは二重に使われません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这次没写好，再试一次。没有扣点。"
+            "value" : "这次没写好，再试一次。不会重复扣点。"
           }
         }
       }
@@ -24138,24 +24138,24 @@
         }
       }
     },
-    "連不上網路，寫不了故事。沒有扣點。" : {
+    "連不上網路，寫不了故事。不會重複扣點。" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No connection, so the story couldn't be written. Nothing was charged."
+            "value" : "No connection, so the story couldn't be written. You won't be charged twice."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ネットにつながらないため、ストーリーを作れませんでした。ポイントは使われていません。"
+            "value" : "ネットにつながらないため、ストーリーを作れませんでした。ポイントは二重に使われません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "连不上网络，写不了故事。没有扣点。"
+            "value" : "连不上网络，写不了故事。不会重复扣点。"
           }
         }
       }

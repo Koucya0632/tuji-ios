@@ -207,10 +207,10 @@ struct StoryBuilderView: View {
         switch failure {
         case .insufficientPoints: tujiLocalized("罐頭點數不夠寫這個故事。沒有扣點。")
         case .busy: tujiLocalized("寫得有點快，等一下再試。沒有扣點。")
-        case .offline: tujiLocalized("連不上網路，寫不了故事。沒有扣點。")
+        case .offline: tujiLocalized("連不上網路，寫不了故事。不會重複扣點。")
         case .unavailable: tujiLocalized("現在不能寫故事。沒有扣點。")
         case .itemsChanged: tujiLocalized("選的單字有變動，請重新選一次。沒有扣點。")
-        case .failed: tujiLocalized("這次沒寫好，再試一次。沒有扣點。")
+        case .failed: tujiLocalized("這次沒寫好，再試一次。不會重複扣點。")
         }
     }
 

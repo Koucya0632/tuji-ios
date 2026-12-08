@@ -10,7 +10,8 @@
 // The story arrives in pieces: the page is the story's from the tap, `story`
 // fills in once its title and intro exist, and `writing` stays `.writing`
 // while the segments come in. A failure leaves what arrived on the page —
-// or, when nothing did, the choices with the reason — charged nothing.
+// or, when nothing did, the choices with the reason. A retry with the same
+// choices reuses the request id, so it is charged once.
 
 import Foundation
 import Observation
@@ -21,7 +22,9 @@ final class StoryBuilderModel {
     /// The server's limit.
     static let maxItems = 3
 
-    /// Why the last attempt did not produce a story. Every case charged nothing.
+    /// Why the last attempt did not produce a story. `.offline` and `.failed`
+    /// can come after the server charged: it finishes and charges a story whose
+    /// reader has gone. The others are refused before anything runs.
     enum Failure: Equatable {
         case insufficientPoints
         case busy
