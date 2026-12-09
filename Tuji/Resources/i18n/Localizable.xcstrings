@@ -1952,28 +1952,6 @@
         }
       }
     },
-    "Moira 這次沒有回好，再試一次。不會重複扣點。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moira couldn't reply this time. Try again. You won't be charged twice."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moira がうまく返事できませんでした。もう一度試してね。ポイントは二重に使われません。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moira 这次没有回好，再试一次。不会重复扣点。"
-          }
-        }
-      }
-    },
     "Moira 還在回覆上一則，等她說完再送。" : {
       "localizations" : {
         "en" : {
