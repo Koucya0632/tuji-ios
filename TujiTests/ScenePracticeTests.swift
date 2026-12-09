@@ -261,6 +261,19 @@ struct SceneProgressStoreTests {
     }
 
     @Test
+    func oldBookWithoutFinishedScenesDecodes() throws {
+        let data = Data(#"{"questions":{},"cursors":{}}"#.utf8)
+        #expect(try JSONDecoder().decode(SceneProgressBook.self, from: data).finishedScenes.isEmpty)
+    }
+
+    @Test
+    func finishedScenesSurviveAnEncodeAndDecode() throws {
+        var book = SceneProgressBook()
+        book.finishedScenes = [SceneID(rawValue: "s")]
+        #expect(try JSONDecoder().decode(SceneProgressBook.self, from: JSONEncoder().encode(book)) == book)
+    }
+
+    @Test
     func aFileFromBeforePassesStillReads() throws {
         let id = SceneQuestionID(rawValue: "s.q0")
         var book = SceneProgressBook()
@@ -392,6 +405,38 @@ struct ScenePracticeSessionTests {
         #expect(nextDay.steps.map(\.questionIndex) == [1, 2, 0])
         #expect(nextDay.steps.map(\.mode) == [.first, .first, .review])
         #expect(nextDay.steps[2].phrasing.id.rawValue == "s.q0.p2")
+    }
+
+    @Test
+    func reachingTheDonePageMarksTheSceneFinished() {
+        let (store, directory) = self.store()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = ScenePracticeSession(
+            scene: Fixture.scene,
+            store: store,
+            now: self.evening,
+            calendar: Fixture.calendar
+        )
+        for _ in Fixture.scene.questions {
+            session.answer("a")
+            session.next()
+        }
+        #expect(store.book.finishedScenes.contains(SceneID(rawValue: "s")))
+    }
+
+    @Test
+    func quittingMidwayDoesNotMarkIt() {
+        let (store, directory) = self.store()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = ScenePracticeSession(
+            scene: Fixture.scene,
+            store: store,
+            now: self.evening,
+            calendar: Fixture.calendar
+        )
+        session.answer("a")
+        session.next()
+        #expect(store.book.finishedScenes.isEmpty)
     }
 
     @Test

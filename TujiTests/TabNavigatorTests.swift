@@ -8,6 +8,7 @@
 // still the same route.
 
 import Foundation
+import SwiftUI
 import Testing
 @testable import Tuji
 
@@ -112,5 +113,32 @@ struct TabNavigatorTests {
         #expect(!nav.currentTabAtRoot)
         nav.select(.today)
         #expect(nav.currentTabAtRoot, "a push on 物見 must not silence 今天's tab bar")
+    }
+
+    @Test("a walk from the tour's 完成頁 goes back to the 場面頁, not 今天")
+    func walkFromTheTourHasTheScenePageUnderIt() {
+        // The tour opens the practice straight on 今天, with no 場面頁 under it.
+        let scene = SceneID(rawValue: "konbini-checkout")
+        let walk = NavRoute.sceneWalk(.scene(scene, entry: .done))
+        let nav = TabNavigator()
+        nav.push(.scenePractice(id: scene, route: nil))
+
+        nav.replaceTop(with: walk, over: .sceneDetail(id: scene))
+
+        #expect(nav.todayPath == NavigationPath([NavRoute.sceneDetail(id: scene), walk]))
+    }
+
+    @Test("a walk from a practice opened on its 場面頁 keeps that one 場面頁")
+    func walkFromTheScenePageIsNotGivenASecond() {
+        let scene = SceneID(rawValue: "konbini-checkout")
+        let walk = NavRoute.sceneWalk(.scene(scene, entry: .done))
+        let nav = TabNavigator()
+        nav.push(.sceneList)
+        nav.push(.sceneDetail(id: scene))
+        nav.push(.scenePractice(id: scene, route: nil))
+
+        nav.replaceTop(with: walk, over: .sceneDetail(id: scene))
+
+        #expect(nav.todayPath == NavigationPath([NavRoute.sceneList, .sceneDetail(id: scene), walk]))
     }
 }

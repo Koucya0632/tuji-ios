@@ -17,9 +17,9 @@ import Testing
 @MainActor
 struct AccountScopedStoreTests {
     @Test
-    func theRosterIsExactlyTheTwentyOneAccountScopedStores() {
+    func theRosterIsExactlyTheTwentyTwoAccountScopedStores() {
         let roster = AccountScopedStores.all
-        #expect(roster.count == 21)
+        #expect(roster.count == 22)
 
         // Named rather than counted: a swap that kept the count would pass a
         // count assertion, and each of these is on the list for its own reason
@@ -44,6 +44,7 @@ struct AccountScopedStoreTests {
         #expect(roster.contains { $0 is StoryOfferCache })
         #expect(roster.contains { $0 is AssistantOfferCache<VocabularyOffer> })
         #expect(roster.contains { $0 is AssistantOfferCache<GrammarOffer> })
+        #expect(roster.contains { $0 is AssistantOfferCache<TopicChatOffer> }) // SceneWalkOfferCache.shared
         #expect(roster.contains { $0 is AssistantHistoryCache<VocabularyRecord> })
         #expect(roster.contains { $0 is AssistantHistoryCache<GrammarRecord> })
         #expect(roster.contains { $0 is SceneProgressStore })

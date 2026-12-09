@@ -22,6 +22,9 @@ struct SceneDetailView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         self.header(scene)
+                        if self.user != nil {
+                            SceneWalkSlot(scene: scene, page: .detail)
+                        }
                         // A locked 場面's lines are what 永久會員 buys; reached
                         // anyway (a downgrade, a link), the page is its header.
                         if scene.canPractise(LiveEffectiveEntitlement.shared.tier) {

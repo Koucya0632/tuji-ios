@@ -79,6 +79,7 @@ enum AccountScopedStores {
     /// - `WordInsightsStore` — cached per tier, and the tier is this account's.
     /// - `StoryOfferCache` — the offer carries this account's 罐頭點數 balance.
     /// - `AssistantOfferCaches` — the same, for AI 查詞 and AI 語法.
+    /// - `SceneWalkOfferCache` — the same, for 場面走一遍.
     /// - `AssistantHistoryCaches` — 查詞紀錄 and 語法紀錄 are this account's cards.
     /// - `SceneProgressStore` — the 場面練習 progress in memory is this account's;
     ///   its file is per account and stays for when they sign back in.
@@ -102,6 +103,7 @@ enum AccountScopedStores {
             StoryOfferCache.shared,
             AssistantOfferCaches.vocabulary,
             AssistantOfferCaches.grammar,
+            SceneWalkOfferCache.shared,
             AssistantHistoryCaches.vocabulary,
             AssistantHistoryCaches.grammar,
             SceneProgressStore.shared

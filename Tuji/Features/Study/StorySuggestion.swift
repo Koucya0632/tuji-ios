@@ -93,10 +93,7 @@ enum StorySuggestion {
 }
 
 /// The row itself: Moira asking, then the picked words and the price range.
-///
-/// It is where the page goes next, so it sits on the current colour's tint.
-/// A plain row between two rules read as part of the word list and was passed
-/// over (2026-12-04). Still no cat and no card.
+/// Its frame is `NextStepRow`'s. Still no cat and no card.
 struct StorySuggestionRow: View {
     let offer: StorySuggestion.Offer
     /// The session's words, to print the picked ones as they were studied.
@@ -122,38 +119,9 @@ struct StorySuggestionRow: View {
     }
 
     var body: some View {
-        Button {
+        NextStepRow(title: "要不要跟 Moira 來一段故事？", detail: self.detail) {
             self.openStory(self.offer.wordIds)
-        } label: {
-            HStack(spacing: Space.s3) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("要不要跟 Moira 來一段故事？")
-                        .font(.tujiH3)
-                        .foregroundStyle(.tujiInk)
-                        .multilineTextAlignment(.leading)
-                    Text(verbatim: self.detail)
-                        .font(.tujiBodySm)
-                        .foregroundStyle(.tujiInk2)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
-                }
-                // The words take the width up to the arrow. A spacer here took
-                // half of it, and the line wrapped well short of the arrow.
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "arrow.right")
-                    .font(.tujiIcon(13, weight: .semibold))
-                    .foregroundStyle(.tujiPaper)
-                    .frame(width: 28, height: 28)
-                    .background(.tujiInk, in: .circle)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, Space.s4)
-            .padding(.vertical, Space.s3)
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-            .background(Color.tujiCurrent.opacity(0.2))
-            .contentShape(.rect)
         }
-        .buttonStyle(.plain)
         .accessibilityIdentifier("study.storySuggestion")
     }
 }

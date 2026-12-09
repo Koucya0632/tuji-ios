@@ -309,40 +309,87 @@ enum AnswerTypeName: String {
 /// are for reading; deleting one deletes its review and anything still being written.
 struct TopicChatHistoryView: View {
     @State private var model = TopicChatModel(entry: .saved(chatId: ""))
+    @State private var walks: [SceneWalkSummary] = []
+    private let walkRepository: SceneWalking
+    private let language: LanguageContext
+
+    init(
+        walkRepository: SceneWalking = LiveSceneWalkRepository(),
+        language: LanguageContext = SettingsStore.shared
+    ) {
+        self.walkRepository = walkRepository
+        self.language = language
+    }
+
+    private var items: [ChatHistoryItem] {
+        ChatHistoryItem.merged(topics: self.model.history, walks: self.walks)
+    }
+
+    private func load() async {
+        // The walks load here on the main actor, not in an `async let`: the
+        // repository and language context are main-actor types, and a child
+        // task would carry them off it.
+        let uiLanguage = UILanguage(code: self.language.uiLang).rawValue
+        async let topics: Void = self.model.loadHistory()
+        let loaded = await ChatHistoryWalks(repository: self.walkRepository).load(uiLanguage: uiLanguage)
+        _ = await topics
+        if let loaded { self.walks = loaded }
+    }
+
+    private func delete(_ item: ChatHistoryItem) async {
+        switch item {
+        case let .topic(chat):
+            _ = await self.model.delete(chatId: chat.id)
+        case let .walk(walk):
+            do {
+                try await self.walkRepository.delete(id: walk.id)
+                self.walks.removeAll { $0.id == walk.id }
+            } catch {
+                // The row stays.
+            }
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             TujiNavBar(leading: .back, compactTitle: Text("對話紀錄"), showsRule: true) {}
             List {
-                if self.model.history.isEmpty {
+                if self.items.isEmpty {
                     Text("還沒有保存的對話。")
                         .font(.tujiBodySm)
                         .foregroundStyle(.tujiInk3)
                         .listRowBackground(Color.tujiPaper)
                 }
-                ForEach(self.model.history) { chat in
-                    NavigationLink(value: NavRoute.topicChat(.saved(chatId: chat.id))) {
+                ForEach(self.items) { item in
+                    NavigationLink(value: Self.route(item)) {
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: Space.s2) {
-                                Text(verbatim: chat.topicName)
+                                Text(verbatim: item.title)
                                     .font(.tujiBody(.strong))
                                     .foregroundStyle(.tujiInk)
-                                if chat.isActive {
+                                if item.isActive {
                                     Text("進行中")
                                         .font(.tujiLabel)
                                         .foregroundStyle(.tujiBrandSecondary)
                                 }
                             }
-                            Text("回答 \(chat.answers) 次")
-                                .font(.tujiBodySm)
-                                .foregroundStyle(.tujiInk3)
+                            switch item {
+                            case let .topic(chat):
+                                Text("回答 \(chat.answers) 次")
+                                    .font(.tujiBodySm)
+                                    .foregroundStyle(.tujiInk3)
+                            case let .walk(walk):
+                                Text("走一遍 · \(walk.routeTitle)")
+                                    .font(.tujiBodySm)
+                                    .foregroundStyle(.tujiInk3)
+                            }
                         }
                         .frame(minHeight: 52, alignment: .leading)
                     }
                     .listRowBackground(Color.tujiPaper)
                     .swipeActions {
                         Button(role: .destructive) {
-                            Task { _ = await self.model.delete(chatId: chat.id) }
+                            Task { await self.delete(item) }
                         } label: {
                             Label("刪除", systemImage: "trash")
                         }
@@ -351,10 +398,17 @@ struct TopicChatHistoryView: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            .refreshable { await self.model.loadHistory() }
+            .refreshable { await self.load() }
         }
         .background(Color.tujiPaper.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
-        .task { await self.model.loadHistory() }
+        .task { await self.load() }
+    }
+
+    private static func route(_ item: ChatHistoryItem) -> NavRoute {
+        switch item {
+        case let .topic(chat): .topicChat(.saved(chatId: chat.id))
+        case let .walk(walk): .sceneWalk(.saved(walkId: walk.id))
+        }
     }
 }

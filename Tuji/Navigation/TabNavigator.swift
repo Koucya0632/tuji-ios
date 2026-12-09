@@ -75,6 +75,34 @@ final class TabNavigator {
         }
     }
 
+    /// Takes the top screen of the selected tab's path out for `route`, with
+    /// `below` under it, so back from it goes to `below` however the replaced
+    /// screen was reached. `below` is added only when it is not there already.
+    func replaceTop(with route: NavRoute, over below: NavRoute) {
+        switch self.selected {
+        case .today: Self.replaceTop(of: &self.todayPath, with: route, over: below)
+        case .cards: Self.replaceTop(of: &self.cardsPath, with: route, over: below)
+        case .community: Self.replaceTop(of: &self.communityPath, with: route, over: below)
+        case .me: Self.replaceTop(of: &self.mePath, with: route, over: below)
+        }
+    }
+
+    private static func replaceTop(of path: inout NavigationPath, with route: NavRoute, over below: NavRoute) {
+        if !path.isEmpty { path.removeLast() }
+        if !self.ends(path, with: below) { path.append(below) }
+        path.append(route)
+    }
+
+    /// A path's elements cannot be read, but paths compare: swapping the last
+    /// one for `route` leaves the path equal only if it was `route`.
+    private static func ends(_ path: NavigationPath, with route: NavRoute) -> Bool {
+        guard !path.isEmpty else { return false }
+        var swapped = path
+        swapped.removeLast()
+        swapped.append(route)
+        return swapped == path
+    }
+
     func depth(of tab: MainTab) -> Int {
         switch tab {
         case .today: self.todayPath.count

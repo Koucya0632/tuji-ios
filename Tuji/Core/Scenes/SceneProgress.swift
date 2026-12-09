@@ -100,9 +100,25 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
     var cursors: [SceneID: Int] = [:]
     /// The scene last answered in, for 今天's card once every scene is done.
     var lastSceneId: SceneID?
+    /// Scenes whose practice reached the done page at least once. 走一遍 opens
+    /// from the scene page only for these; it never changes the rest of the book.
+    var finishedScenes: Set<SceneID> = []
 
     func progress(_ id: SceneQuestionID) -> QuestionProgress {
         self.questions[id] ?? QuestionProgress()
+    }
+}
+
+extension SceneProgressBook {
+    /// A file from before `finishedScenes` has none: no scene counts as finished.
+    nonisolated init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            questions: c.decode([SceneQuestionID: QuestionProgress].self, forKey: .questions),
+            cursors: c.decode([SceneID: Int].self, forKey: .cursors),
+            lastSceneId: c.decodeIfPresent(SceneID.self, forKey: .lastSceneId),
+            finishedScenes: c.decodeIfPresent(Set<SceneID>.self, forKey: .finishedScenes) ?? []
+        )
     }
 }
 
