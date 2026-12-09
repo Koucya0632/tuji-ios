@@ -432,11 +432,11 @@ struct SceneWalkModelTests {
 
     @Test
     func theAnswerFailureSentencesDoNotClaimNothingWasCharged() {
-        for failure in [SceneWalkModel.Failure.unavailable, .offline, .assistLimit] {
-            #expect(!SceneWalkView.answerSentence(for: failure).contains("沒有扣點"))
-        }
-        #expect(SceneWalkView.answerSentence(for: .unavailable) == "Moira 這次沒有回好，再試一次。不會重複扣點。")
-        #expect(SceneWalkView.sentence(for: .assistLimit) == "這句的兩次用完了，回答之後又有兩次。")
+        // Compared through the catalogue, so the test reads the same in the
+        // simulator's language: CI runs in English.
+        #expect(SceneWalkView.answerSentence(for: .unavailable) == tujiLocalized("Moira 這次沒有回好，再試一次。不會重複扣點。"))
+        #expect(SceneWalkView.answerSentence(for: .offline) == tujiLocalized("連不上網路。你的回答還在，可以再送一次。"))
+        #expect(SceneWalkView.answerSentence(for: .assistLimit) == tujiLocalized("這句的兩次用完了，回答之後又有兩次。"))
     }
 
     @Test

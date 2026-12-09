@@ -326,11 +326,14 @@ struct TopicChatHistoryView: View {
     }
 
     private func load() async {
+        // The walks load here on the main actor, not in an `async let`: the
+        // repository and language context are main-actor types, and a child
+        // task would carry them off it.
+        let uiLanguage = UILanguage(code: self.language.uiLang).rawValue
         async let topics: Void = self.model.loadHistory()
-        async let walks = ChatHistoryWalks(repository: self.walkRepository)
-            .load(uiLanguage: UILanguage(code: self.language.uiLang).rawValue)
+        let loaded = await ChatHistoryWalks(repository: self.walkRepository).load(uiLanguage: uiLanguage)
         _ = await topics
-        if let loaded = await walks { self.walks = loaded }
+        if let loaded { self.walks = loaded }
     }
 
     private func delete(_ item: ChatHistoryItem) async {
