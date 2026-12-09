@@ -206,7 +206,9 @@ struct SceneWalkSlot: View {
     }
 
     var body: some View {
-        Group {
+        // A VStack, not a Group: a Group with nothing in it runs no `.task`, so
+        // the offer the row waits for would never be read.
+        VStack(spacing: 0) {
             if let entry, SceneWalkOffer.canOffer(
                 entry, scene: self.scene, hasLifetime: self.hasLifetime,
                 on: self.page, finished: SceneProgressStore.shared.book.finishedScenes
