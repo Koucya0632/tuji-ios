@@ -95,9 +95,12 @@ extension QuestionProgress {
 /// One account's whole 場面練習 record: the file `SceneProgressStore` keeps.
 nonisolated struct SceneProgressBook: Hashable, Codable {
     var questions: [SceneQuestionID: QuestionProgress] = [:]
-    /// Index into the scene's questions of the one to open next. Set as a
-    /// question is shown, so quitting mid-scene comes back to that question.
-    var cursors: [SceneID: Int] = [:]
+    /// The question to open next. Set as a question is shown, so quitting
+    /// mid-scene comes back to it, also after the scene is revised.
+    var cursors: [SceneID: SceneQuestionID] = [:]
+    /// The same from a file that still counted questions, until
+    /// `adoptLegacyCursors`. Never written back.
+    private(set) var legacyCursors: [SceneID: Int] = [:]
     /// The scene last answered in, for 今天's card once every scene is done.
     var lastSceneId: SceneID?
     /// Scenes whose practice reached the done page at least once. 走一遍 opens
@@ -110,15 +113,42 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
 }
 
 extension SceneProgressBook {
-    /// A file from before `finishedScenes` has none: no scene counts as finished.
+    private nonisolated enum CodingKeys: String, CodingKey {
+        case questions, lastSceneId, finishedScenes
+        case cursors = "resumeAt"
+        case legacyCursors = "cursors"
+    }
+
+    /// A file from before `finishedScenes` has none: no scene counts as
+    /// finished. One from before `resumeAt` has numbers under `cursors`.
     nonisolated init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(
             questions: c.decode([SceneQuestionID: QuestionProgress].self, forKey: .questions),
-            cursors: c.decode([SceneID: Int].self, forKey: .cursors),
+            cursors: c.decodeIfPresent([SceneID: SceneQuestionID].self, forKey: .cursors) ?? [:],
+            legacyCursors: c.decodeIfPresent([SceneID: Int].self, forKey: .legacyCursors) ?? [:],
             lastSceneId: c.decodeIfPresent(SceneID.self, forKey: .lastSceneId),
             finishedScenes: c.decodeIfPresent(Set<SceneID>.self, forKey: .finishedScenes) ?? []
         )
+    }
+
+    nonisolated func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(self.questions, forKey: .questions)
+        try c.encode(self.cursors, forKey: .cursors)
+        // An older build reads a file without `cursors` as no progress at all.
+        try c.encode([SceneID: Int](), forKey: .legacyCursors)
+        try c.encodeIfPresent(self.lastSceneId, forKey: .lastSceneId)
+        try c.encode(self.finishedScenes, forKey: .finishedScenes)
+    }
+
+    /// Turn numbered cursors into the questions they pointed at. One with no
+    /// question is dropped, and one saved by id since then wins.
+    nonisolated mutating func adoptLegacyCursors(_ question: (SceneID, Int) -> SceneQuestionID?) {
+        for (scene, index) in self.legacyCursors where self.cursors[scene] == nil {
+            self.cursors[scene] = question(scene, index)
+        }
+        self.legacyCursors = [:]
     }
 }
 
@@ -210,7 +240,7 @@ nonisolated enum ScenePractice {
         }
         let owed = all.filter { $0.mode != .rehearsal }
         let steps = owed.isEmpty ? all : owed
-        let cursor = book.cursors[scene.id]
+        let cursor = book.cursors[scene.id].flatMap { id in scene.questions.firstIndex { $0.id == id } }
         let start: Int = if let cursor {
             route == nil
                 ? steps.firstIndex { $0.questionIndex >= cursor } ?? 0

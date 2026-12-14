@@ -45,20 +45,22 @@ private nonisolated enum Fixture {
         """
     }
 
-    static let scene: PracticeScene = {
+    static let scene = scene(["s.q0", "s.q1", "s.q2"])
+
+    static func scene(_ questions: [String], revision: Int = 1) -> PracticeScene {
         let json = """
-        {"schemaVersion":3,"id":"s","revision":1,"destination":"japan",
+        {"schemaVersion":3,"id":"s","revision":\(revision),"destination":"japan",
          "audience":{"primary":"travel"},"access":"free",
-         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
+         "title":{"zh-Hant":"t\(revision)","zh-Hans":"t","en":"t"},
          "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
-         "questions":[\(["s.q0", "s.q1", "s.q2"].map(question).joined(separator: ","))]}
+         "questions":[\(questions.map(self.question).joined(separator: ","))]}
         """
         do {
             return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
         } catch {
             preconditionFailure("fixture scene does not decode: \(error)")
         }
-    }()
+    }
 
     static func temporaryDirectory() -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent(
@@ -192,12 +194,53 @@ struct SceneSchedulingTests {
             month: 11,
             day: 10
         )))
-        book.cursors[SceneID(rawValue: "s")] = 2
+        book.cursors[SceneID(rawValue: "s")] = SceneQuestionID(rawValue: "s.q2")
 
         let plan = ScenePractice.plan(Fixture.scene, book: book, today: today)
 
         #expect(plan.map(\.questionIndex) == [2, 1])
         #expect(plan.allSatisfy { $0.mode == .first })
+    }
+
+    @Test
+    func aQuestionInsertedBeforeTheCursorDoesNotMoveIt() {
+        var book = SceneProgressBook()
+        book.questions[SceneQuestionID(rawValue: "s.q0")] = QuestionProgress(stage: .reviewed)
+        book.cursors[SceneID(rawValue: "s")] = SceneQuestionID(rawValue: "s.q1")
+        let revised = Fixture.scene(["s.new", "s.q0", "s.q1", "s.q2"], revision: 2)
+
+        let plan = ScenePractice.plan(revised, book: book, today: LocalDay(year: 2026, month: 11, day: 9))
+
+        #expect(plan.map { revised.questions[$0.questionIndex].id.rawValue } == ["s.q1", "s.q2", "s.new"])
+        #expect(revised.resumeNumber(in: book) == 3)
+    }
+
+    @Test
+    func aCursorOnARemovedQuestionStartsFromTheFirstOwed() {
+        var book = SceneProgressBook()
+        book.questions[SceneQuestionID(rawValue: "s.q0")] = QuestionProgress(stage: .reviewed)
+        book.cursors[SceneID(rawValue: "s")] = SceneQuestionID(rawValue: "s.q1")
+        let revised = Fixture.scene(["s.q0", "s.q2", "s.q3"], revision: 2)
+
+        let plan = ScenePractice.plan(revised, book: book, today: LocalDay(year: 2026, month: 11, day: 9))
+
+        #expect(plan.map { revised.questions[$0.questionIndex].id.rawValue } == ["s.q2", "s.q3"])
+        #expect(revised.resumeNumber(in: book) == 2)
+    }
+
+    @Test
+    func revisingASceneKeepsProgressAndOnlyNewQuestionsAreUnpractised() {
+        let today = LocalDay(year: 2026, month: 11, day: 9)
+        var book = SceneProgressBook()
+        for question in Fixture.scene.questions {
+            book.questions[question.id] = QuestionProgress(stage: .reviewed)
+        }
+        let revised = Fixture.scene(["s.q0", "s.new", "s.q1", "s.q2"], revision: 2)
+
+        #expect(ScenePractice.status(revised, book: book, today: today) == .inProgress(practised: 3, total: 4))
+        let plan = ScenePractice.plan(revised, book: book, today: today)
+        #expect(plan.map { revised.questions[$0.questionIndex].id.rawValue } == ["s.new"])
+        #expect(plan.map(\.mode) == [.first])
     }
 
     @Test
@@ -250,14 +293,61 @@ struct SceneProgressStoreTests {
         )
         store.update {
             $0.questions[SceneQuestionID(rawValue: "s.q0")] = progress
-            $0.cursors[SceneID(rawValue: "s")] = 1
+            $0.cursors[SceneID(rawValue: "s")] = SceneQuestionID(rawValue: "s.q1")
         }
 
         let relaunched = SceneProgressStore(directory: directory)
         relaunched.use(account: self.alice)
 
         #expect(relaunched.book.progress(SceneQuestionID(rawValue: "s.q0")) == progress)
-        #expect(relaunched.book.cursors[SceneID(rawValue: "s")] == 1)
+        #expect(relaunched.book.cursors[SceneID(rawValue: "s")] == SceneQuestionID(rawValue: "s.q1"))
+    }
+
+    /// `file` as `account`'s book, the way an app from before wrote it.
+    private func write(_ file: String, to directory: URL) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data(file.utf8).write(to: directory.appendingPathComponent(self.alice.uuidString.lowercased() + ".json"))
+    }
+
+    @Test
+    func anOldIndexCursorBecomesTheQuestionItPointedAt() throws {
+        let directory = Fixture.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try self.write(#"{"questions":{},"cursors":{"konbini-checkout":2}}"#, to: directory)
+        let konbini = SceneID(rawValue: "konbini-checkout")
+        let third = try #require(SceneCatalog.bundled.scene(konbini)).questions[2].id
+
+        let store = SceneProgressStore(directory: directory)
+        store.use(account: self.alice)
+        #expect(store.book.cursors == [konbini: third])
+        store.update { $0.lastSceneId = konbini }
+
+        let relaunched = SceneProgressStore(directory: directory)
+        relaunched.use(account: self.alice)
+        #expect(relaunched.book == store.book)
+        #expect(relaunched.book.cursors == [konbini: third])
+    }
+
+    @Test
+    func anOldCursorPastTheEndIsDropped() throws {
+        let directory = Fixture.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try self.write(
+            #"{"questions":{},"cursors":{"konbini-checkout":99,"never-heard-of-it":0}}"#,
+            to: directory
+        )
+        let store = SceneProgressStore(directory: directory)
+        store.use(account: self.alice)
+        #expect(store.book.cursors.isEmpty)
+    }
+
+    @Test
+    func anAppFromBeforeCanStillReadTheBook() throws {
+        var book = SceneProgressBook()
+        book.cursors[SceneID(rawValue: "s")] = SceneQuestionID(rawValue: "s.q1")
+        let written = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(book)) as? [String: Any])
+        // It throws the whole book away when `cursors` is missing or is not numbers.
+        #expect((written["cursors"] as? [String: Int]) == [:])
     }
 
     @Test
@@ -300,7 +390,7 @@ struct SceneProgressStoreTests {
 
         store.use(account: self.bob)
         #expect(store.book.progress(question).stage == .new)
-        store.update { $0.cursors[SceneID(rawValue: "s")] = 2 }
+        store.update { $0.cursors[SceneID(rawValue: "s")] = question }
         store.reset()
 
         store.use(account: self.alice)
@@ -313,7 +403,7 @@ struct SceneProgressStoreTests {
         let directory = Fixture.temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SceneProgressStore(directory: directory)
-        store.update { $0.cursors[SceneID(rawValue: "s")] = 1 }
+        store.update { $0.cursors[SceneID(rawValue: "s")] = SceneQuestionID(rawValue: "s.q1") }
         #expect(store.book.cursors.isEmpty)
         #expect(!FileManager.default.fileExists(atPath: directory.path))
     }

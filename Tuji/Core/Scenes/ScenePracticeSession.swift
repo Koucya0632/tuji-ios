@@ -217,13 +217,13 @@ final class ScenePracticeSession {
 
     private func show(_ index: Int) {
         self.phase = .practising(step: index, .presenting)
-        let questionIndex = self.steps[index].questionIndex
-        self.store.update { $0.cursors[self.scene.id] = questionIndex }
+        let question = self.scene.questions[self.steps[index].questionIndex].id
+        self.store.update { $0.cursors[self.scene.id] = question }
     }
 
     private func record(_ step: PracticeStep, question: SceneQuestion, nextStep: Int) {
         let today = LocalDay(self.now(), calendar: self.calendar)
-        let following = nextStep < self.steps.count ? self.steps[nextStep].questionIndex : nil
+        let following = nextStep < self.steps.count ? self.scene.questions[self.steps[nextStep].questionIndex].id : nil
         self.store.update { book in
             book.questions[question.id] = ScenePractice.completing(
                 book.progress(question.id),

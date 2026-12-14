@@ -101,7 +101,7 @@ struct SceneCardPickTests {
             days: 1,
             calendar: .current
         )))
-        book.cursors[self.restaurant.id] = 1
+        book.cursors[self.restaurant.id] = self.id("restaurant.q1")
         let pick = self.pick(book)
         #expect(pick?.scene.id == self.restaurant.id)
         #expect(pick?.state == .inProgress(at: 2))
