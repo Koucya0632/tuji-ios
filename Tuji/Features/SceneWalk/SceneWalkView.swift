@@ -275,7 +275,8 @@ struct SceneWalkView: View {
 
     private var stage: some View {
         ConversationStage(
-            background: self.background, pose: self.pose, nameTag: self.nameTag, behindCounter: true
+            background: self.background, pose: self.pose, nameTag: self.nameTag, behindCounter: true,
+            media: self.scene?.media ?? .bundled
         ) {
             self.line
         }

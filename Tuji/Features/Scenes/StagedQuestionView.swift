@@ -42,7 +42,12 @@ struct StagedQuestionView: View {
         GeometryReader { geo in
             VStack(spacing: 0) {
                 ZStack(alignment: .topLeading) {
-                    StageBackdropView(background: self.stage.background, props: self.shownProps, card: self.stage.card)
+                    StageBackdropView(
+                        background: self.stage.background,
+                        props: self.shownProps,
+                        card: self.stage.card,
+                        media: self.session.scene.media
+                    )
                     if self.entered, let note = self.stage.note {
                         Text(verbatim: note.resolved(self.language))
                             .font(.tujiBodySm(.strong))
