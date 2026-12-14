@@ -350,7 +350,7 @@ struct APIClientTests {
 
 // MARK: - Stubs
 
-private struct StubResponse {
+struct StubResponse {
     let status: Int
     let body: String
 }
@@ -431,7 +431,7 @@ private final class RequestRecorder: @unchecked Sendable {
 /// retry passed here while re-sending the refused token on devices whose clock
 /// ran behind.
 @MainActor
-private final class FakeAuth: AccessTokenProviding {
+final class FakeAuth: AccessTokenProviding {
     private var tokens: [String]
     let isSignedIn: Bool
     private(set) var refused: [String?] = []
@@ -456,7 +456,7 @@ private final class FakeAuth: AccessTokenProviding {
 
 /// Handlers keyed by a per-client id carried on a request header, so suites
 /// running in parallel cannot see each other's stub.
-private enum StubRegistry {
+enum StubRegistry {
     private nonisolated(unsafe) static var handlers: [String: @Sendable (URLRequest) -> StubResponse] = [:]
     private static let lock = NSLock()
 
@@ -471,7 +471,7 @@ private enum StubRegistry {
     }
 }
 
-private final class StubURLProtocol: URLProtocol, @unchecked Sendable {
+final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     static let headerKey = "X-Tuji-Stub"
 
     override class func canInit(with request: URLRequest) -> Bool {
