@@ -26,7 +26,7 @@ nonisolated struct PhrasingID: RawRepresentable, Hashable, Codable, CodingKeyRep
 /// English: nobody using Tuji in Japanese is learning to understand a Japanese
 /// clerk. Australian 場面 are explained in Chinese only, so an English or
 /// Japanese interface reads their 繁中.
-nonisolated struct LocalizedText: Hashable, Decodable {
+nonisolated struct LocalizedText: Hashable, Codable {
     let zhHant: String
     let zhHans: String
     let en: String?

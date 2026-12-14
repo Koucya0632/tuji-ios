@@ -20,6 +20,23 @@ nonisolated struct SceneMediaFile: Hashable, Decodable {
     let label: LocalizedText?
 }
 
+extension SceneMediaFile {
+    private nonisolated enum CodingKeys: String, CodingKey {
+        case name, file, bytes, backdrop, label
+    }
+
+    nonisolated init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            name: c.decode(String.self, forKey: .name),
+            file: SceneFileName.decode(from: c, forKey: .file),
+            bytes: c.decode(Int.self, forKey: .bytes),
+            backdrop: c.decodeIfPresent(StageBackdrop.self, forKey: .backdrop),
+            label: c.decodeIfPresent(LocalizedText.self, forKey: .label)
+        )
+    }
+}
+
 nonisolated struct SceneMedia: Hashable {
     /// Everything is in the app.
     static let bundled = SceneMedia()
