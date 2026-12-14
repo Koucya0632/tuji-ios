@@ -21,7 +21,7 @@ function releaseBaseURL() {
 
 const { values: args } = parseArgs({
   options: {
-    scenes: { type: "string", default: path.join(repoRoot, "Tuji/Resources/Scenes") },
+    scenes: { type: "string", default: path.join(repoRoot, "scenes") },
     base: { type: "string" },
   },
 });

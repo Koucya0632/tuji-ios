@@ -16,7 +16,7 @@ const repoRoot = path.resolve(scriptDir, "../..");
 
 const { values: args } = parseArgs({
   options: {
-    dir: { type: "string", default: path.join(repoRoot, "Tuji/Resources/Scenes") },
+    dir: { type: "string", default: path.join(repoRoot, "scenes") },
     words: { type: "string" },
   },
 });
@@ -230,7 +230,7 @@ if (fs.existsSync(indexFile)) {
     for (const id of listed) if (!files.includes(`${id}.json`)) problem("index.json", `${id} is listed but ${id}.json is missing`);
     for (const f of files) if (!listed.includes(path.basename(f, ".json"))) problem("index.json", `${f} is not listed`);
   }
-} else if (path.resolve(dir) === path.join(repoRoot, "Tuji/Resources/Scenes")) {
+} else if (path.resolve(dir) === path.join(repoRoot, "scenes")) {
   problem("index.json", "missing");
 }
 
