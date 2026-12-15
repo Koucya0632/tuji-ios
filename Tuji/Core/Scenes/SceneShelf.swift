@@ -52,6 +52,8 @@ nonisolated enum SceneShelf {
 
     struct Contents {
         let catalog: SceneCatalog
+        /// The 場面檔 each downloaded 場面 on show comes from.
+        let onShow: [SceneID: String]
         /// The 場面檔 not to delete: those on show and those on their way.
         let keep: Set<String>
     }
@@ -82,11 +84,13 @@ nonisolated enum SceneShelf {
                 here: { files.contains($0.file) || bundle.has($0) }
             )
         }
-        let onShow = shown.compactMapValues { $0.scene(files: files, url: url) }
+        let scenes = shown.compactMapValues { $0.scene(files: files, url: url) }
+        let onShow = shown.compactMapValues(\.file)
         let pointedAt = Set(index?.scenes.map(\.package) ?? [])
         return Contents(
-            catalog: SceneCatalog(groups: self.groups(onShow, index: index, bundle: bundle.catalog)),
-            keep: Set(shown.values.compactMap(\.file)).union(packages.map(\.file).filter(pointedAt.contains))
+            catalog: SceneCatalog(groups: self.groups(scenes, index: index, bundle: bundle.catalog)),
+            onShow: onShow,
+            keep: Set(onShow.values).union(packages.map(\.file).filter(pointedAt.contains))
         )
     }
 

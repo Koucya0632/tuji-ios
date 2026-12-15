@@ -98,7 +98,11 @@ nonisolated struct SceneStore {
 
     /// Delete everything but these 場面檔 and the files they name.
     func prune(keeping packages: Set<String>) {
-        let kept = self.packages().filter { packages.contains($0.file) }
+        self.prune(keeping: self.packages().filter { packages.contains($0.file) })
+    }
+
+    /// The same, for 場面檔 already read.
+    func prune(keeping kept: [StoredScenePackage]) {
         self.delete(in: self.packagesFolder, except: Set(kept.map(\.file)))
         self.delete(in: self.filesFolder, except: Set(kept.flatMap { $0.package.media.map(\.file) }))
     }

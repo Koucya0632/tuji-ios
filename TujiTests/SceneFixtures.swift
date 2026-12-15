@@ -57,7 +57,7 @@ nonisolated enum SceneFixture {
     }
 
     /// The bytes of a 場面檔, and its name. `media` is name → contents.
-    static func package(_ scene: String, media: KeyValuePairs<String, String>) -> (data: Data, file: String) {
+    static func package(_ scene: String, media: some Sequence<(String, String)>) -> (data: Data, file: String) {
         let files = media.map { name, contents in
             let file = self.file(contents, name.hasSuffix(".mp3") ? "mp3" : "jpg")
             return #"{"name":"\#(name)","file":"\#(file)","bytes":\#(contents.utf8.count)}"#
@@ -67,6 +67,10 @@ nonisolated enum SceneFixture {
     }
 
     static func stored(_ scene: String, media: KeyValuePairs<String, String>) -> StoredScenePackage {
+        self.stored(scene, media: media.map { ($0.key, $0.value) })
+    }
+
+    static func stored(_ scene: String, media: some Sequence<(String, String)>) -> StoredScenePackage {
         let package = self.package(scene, media: media)
         do {
             return try StoredScenePackage(
@@ -92,6 +96,10 @@ nonisolated enum SceneFixture {
     )
         -> RemoteSceneIndex
     {
+        self.index(entries, groups: groups.map { ($0.key, $0.value) })
+    }
+
+    static func index(_ entries: [RemoteSceneIndex.Entry], groups: [(String, [String])]) -> RemoteSceneIndex {
         RemoteSceneIndex(
             filesBase: URL(string: "https://files.example.com/scene-media/files")!,
             groups: groups.map { id, scenes in
