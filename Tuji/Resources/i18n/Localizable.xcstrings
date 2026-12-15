@@ -28889,6 +28889,150 @@
         }
       }
     },
+    "還沒下載" : {
+      "comment" : "場面練習: Scene list row, a scene whose audio and photos are not on the phone yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not downloaded"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未ダウンロード"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没下载"
+          }
+        }
+      }
+    },
+    "下載中" : {
+      "comment" : "場面練習: Scene list row, a scene being downloaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロード中"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载中"
+          }
+        }
+      }
+    },
+    "下載中 %lld%%" : {
+      "comment" : "場面練習: Scene page start button while the scene downloads; the number is percent done.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading %lld%%"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロード中 %lld%%"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载中 %lld%%"
+          }
+        }
+      }
+    },
+    "沒下載完，再試一次" : {
+      "comment" : "場面練習: Scene page start button after a download failed; tapping retries.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't finish. Try again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードできませんでした。もう一度"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没下载完，再试一次"
+          }
+        }
+      }
+    },
+    "沒有網路，還不能下載" : {
+      "comment" : "場面練習: Scene page start button, offline and the scene is not downloaded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline. Can't download yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフラインのためダウンロードできません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有网络，还不能下载"
+          }
+        }
+      }
+    },
+    "已下載的場面，不用網路也能看、能播。" : {
+      "comment" : "場面練習: Under the scene list when some scenes are not downloaded yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded scenes work offline, audio too."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロード済みの場面は、オフラインでも見られて、再生できます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已下载的场景，不用网络也能看、能播。"
+          }
+        }
+      }
+    },
     "這個場面需要永久會員。" : {
       "comment" : "場面練習: Scene page, non-member on a members' scene.",
       "extractionState" : "manual",

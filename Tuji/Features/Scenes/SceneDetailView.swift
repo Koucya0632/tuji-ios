@@ -1,15 +1,19 @@
 // One 場面's page, which is also 進店前看一眼: every 問句 with its Japanese, what
-// it means and the shortest 回應, each playable. It reads only bundled files, so
-// it works offline and before any practice.
+// it means and the shortest 回應, each playable. It reads only files on the
+// phone, so it works offline and before any practice. Opening it fetches a
+// downloaded 場面's clips and photos, on any network; until they are all here
+// the lines show without sound and the button says how far it has got.
 
 import SwiftUI
 
 struct SceneDetailView: View {
     let sceneId: SceneID
     let user: SessionUser?
-    var catalog: SceneCatalog = .bundled
+    /// Nil reads `SceneLibrary`, so a newer version shows once it is all here.
+    var catalog: SceneCatalog?
 
     @Environment(SettingsStore.self) private var settings
+    @Environment(NetworkMonitor.self) private var network
     @Environment(WordsStore.self) private var words
     @Environment(\.presentPaywall) private var presentPaywall
     private let store = SceneProgressStore.shared
@@ -18,11 +22,11 @@ struct SceneDetailView: View {
     var body: some View {
         VStack(spacing: 0) {
             TujiNavBar(leading: .back)
-            if let scene = self.catalog.scene(self.sceneId) {
+            if let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         self.header(scene)
-                        if self.user != nil {
+                        if self.user != nil, scene.media.isReady {
                             SceneWalkSlot(scene: scene, page: .detail)
                         }
                         // A locked 場面's lines are what 永久會員 buys; reached
@@ -32,9 +36,11 @@ struct SceneDetailView: View {
                                 Text("進店前看一眼")
                                     .font(.tujiH3)
                                     .foregroundStyle(.tujiInk)
-                                Text("不用網路也能看、能播。")
-                                    .font(.tujiLabel)
-                                    .foregroundStyle(.tujiInk2)
+                                if scene.media.isReady {
+                                    Text("不用網路也能看、能播。")
+                                        .font(.tujiLabel)
+                                        .foregroundStyle(.tujiInk2)
+                                }
                             }
                             .padding(.horizontal, Space.s4)
                             .padding(.top, 32)
@@ -59,11 +65,19 @@ struct SceneDetailView: View {
         .task {
             if let user { self.store.use(account: user.id) }
         }
+        // Again when the network comes back, for one that could not start.
+        .task(id: self.network.isConnected) { await self.fetch() }
         .onDisappear { SpeechService.shared.stop() }
     }
 
     private var language: UILanguage {
         self.settings.current.uiLanguage
+    }
+
+    private func fetch() async {
+        let tier = LiveEffectiveEntitlement.shared.tier
+        guard let scene = SceneLibrary.shared.catalog.scene(self.sceneId), scene.canPractise(tier) else { return }
+        await SceneLibrary.shared.open(self.sceneId, tier: tier)
     }
 
     // MARK: - Header
@@ -82,6 +96,13 @@ struct SceneDetailView: View {
                 Text(verbatim: scene.title.resolved(self.language))
                     .font(.tujiH2)
                     .foregroundStyle(.tujiPaper)
+                #if DEBUG
+                if let draft = SceneLibrary.shared.draftLabel(scene.id) {
+                    Text(verbatim: draft)
+                        .font(.tujiLabel)
+                        .foregroundStyle(.tujiCurrent)
+                }
+                #endif
                 Text(verbatim: scene.summary.resolved(self.language))
                     .font(.tujiBodySm)
                     .foregroundStyle(.tujiPaper.opacity(0.85))
@@ -96,7 +117,11 @@ struct SceneDetailView: View {
                 }
             }
             if self.user != nil {
-                if canPractise {
+                if canPractise, case let call = SceneDownloadLook.call(SceneLibrary.shared.download(of: scene)),
+                   call != .practise
+                {
+                    self.downloadCall(call)
+                } else if canPractise {
                     NavigationLink(value: NavRoute.scenePractice(id: scene.id, route: nil)) {
                         self.callLabel(status.startTitle, trailing: self.callTrailing(scene, status: status))
                     }
@@ -130,6 +155,27 @@ struct SceneDetailView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.tujiInk)
         .padding(.top, Space.s2)
+    }
+
+    /// The start button while the 場面's files are on their way.
+    @ViewBuilder
+    private func downloadCall(_ call: SceneDownloadLook.Call) -> some View {
+        switch call {
+        case .practise:
+            EmptyView()
+        case let .busy(percent):
+            self.callLabel("下載中 \(percent)%", trailing: nil)
+                .opacity(0.6)
+                .accessibilityAddTraits(.updatesFrequently)
+        case .retry:
+            Button { Task { await self.fetch() } } label: {
+                self.callLabel("沒下載完，再試一次", trailing: nil)
+            }
+            .buttonStyle(.plain)
+        case .offline:
+            self.callLabel("沒有網路，還不能下載", trailing: nil)
+                .opacity(0.6)
+        }
     }
 
     private func callTrailing(_ scene: PracticeScene, status: SceneStatus) -> LocalizedStringKey? {
@@ -184,7 +230,9 @@ struct SceneDetailView: View {
                             .font(.tujiH3)
                             .foregroundStyle(.tujiInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        ScenePlayButton(label: "播放") { SceneAudio.play(line, in: scene) }
+                        if scene.media.isReady {
+                            ScenePlayButton(label: "播放") { SceneAudio.play(line, in: scene) }
+                        }
                     }
                 } else if let screen = question.firstPhrasing?.screen {
                     ScreenMockThumbnail(screen: screen, correctId: question.correctChoice?.id)
@@ -203,7 +251,7 @@ struct SceneDetailView: View {
                     .font(.scene(15))
                     .foregroundStyle(.tujiInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    if question.response.clip != nil {
+                    if question.response.clip != nil, scene.media.isReady {
                         ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
                     }
                 }

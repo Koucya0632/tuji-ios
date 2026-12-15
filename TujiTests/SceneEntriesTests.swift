@@ -109,6 +109,24 @@ struct SceneCardPickTests {
     }
 
     @Test
+    func theTodayCardOffersOnlyWhatIsHereWhenOffline() {
+        var konbini = self.konbini
+        konbini.media = SceneMedia(missing: [SceneMediaFile(
+            name: "konbini.q0.p1.mp3", file: SceneFixture.file("clip", "mp3"), bytes: 4, backdrop: nil, label: nil
+        )])
+        let pick = { (connected: Bool) in
+            SceneCards.pick(
+                [konbini, self.restaurant],
+                book: SceneProgressBook(),
+                today: Build.today,
+                canPractise: { SceneCards.canOpen($0, tier: .free, isConnected: connected) }
+            )?.scene.id
+        }
+        #expect(pick(true) == self.konbini.id)
+        #expect(pick(false) == self.restaurant.id)
+    }
+
+    @Test
     func aNonMemberIsNeverOfferedAMembersScene() {
         var book = SceneProgressBook()
         for scene in [self.konbini, self.restaurant] {

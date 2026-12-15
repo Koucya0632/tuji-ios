@@ -5,7 +5,8 @@ import SwiftUI
 
 struct SceneListView: View {
     let user: SessionUser?
-    var catalog: SceneCatalog = .bundled
+    /// Nil reads `SceneLibrary`, so a 場面 that arrives shows up here.
+    var catalog: SceneCatalog?
 
     @Environment(SettingsStore.self) private var settings
     /// The group the tags filter to; nil is 全部.
@@ -14,7 +15,7 @@ struct SceneListView: View {
 
     /// Only the scenes of the learner's 地區.
     private var shown: SceneCatalog {
-        self.catalog.scenes(in: self.settings.current.learningDirection.destination)
+        (self.catalog ?? SceneLibrary.shared.catalog).scenes(in: self.settings.current.learningDirection.destination)
     }
 
     private var grouped: Bool {
@@ -52,12 +53,17 @@ struct SceneListView: View {
                 } else {
                     self.rows(self.shown.scenes, compact: false).padding(.top, Space.s4)
                 }
-                Label("不用網路也能看、能播。", systemImage: "airplane")
-                    .font(.tujiLabel)
-                    .foregroundStyle(.tujiInk2)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, Space.s4)
-                    .padding(.vertical, Space.s4)
+                Label(
+                    SceneDownloadLook.listNote(self.shown.scenes) {
+                        $0.canPractise(LiveEffectiveEntitlement.shared.tier)
+                    },
+                    systemImage: "airplane"
+                )
+                .font(.tujiLabel)
+                .foregroundStyle(.tujiInk2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, Space.s4)
+                .padding(.vertical, Space.s4)
             }
         }
         .background(.tujiPaper)
@@ -137,9 +143,12 @@ struct SceneListView: View {
                     .font(.tujiBody(.strong))
                     .foregroundStyle(.tujiInk)
                 if status == .notStarted {
-                    Text("\(scene.practiceCount) 句")
-                        .font(.scene(13, bold: false))
-                        .foregroundStyle(.tujiInk3)
+                    HStack(spacing: Space.s2) {
+                        Text("\(scene.practiceCount) 句")
+                        SceneDownloadTag(scene: scene)
+                    }
+                    .font(.scene(13, bold: false))
+                    .foregroundStyle(.tujiInk3)
                 } else {
                     HStack(spacing: 10) {
                         SceneSegments(practised: scene.practised(in: self.store.book), height: 3, spacing: 2)
@@ -191,6 +200,9 @@ struct SceneListView: View {
                     SceneStatusText(scene: scene, status: status, book: self.store.book)
                         .font(.tujiLabel)
                         .foregroundStyle(.tujiInk2)
+                    SceneDownloadTag(scene: scene)
+                        .font(.tujiLabel)
+                        .foregroundStyle(.tujiInk3)
                 }
                 .padding(.top, 6)
             }

@@ -20,6 +20,12 @@ nonisolated struct SceneCardPick: Equatable {
 }
 
 nonisolated enum SceneCards {
+    /// What 今天's card may offer: one this account can practise and, with no
+    /// network, one that is all on the phone, since the card leads straight in.
+    static func canOpen(_ scene: PracticeScene, tier: MembershipTier, isConnected: Bool) -> Bool {
+        scene.canPractise(tier) && (scene.media.isReady || isConnected)
+    }
+
     /// `canPractise` leaves out scenes this account cannot open, so the card
     /// never leads to a lock.
     static func pick(

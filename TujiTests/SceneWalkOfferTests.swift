@@ -56,6 +56,18 @@ struct SceneWalkOfferTests {
     }
 
     @Test
+    func onlyAJapaneseSceneThatIsAllHereIsWalked() {
+        let offer = Self.entry(available: 5)
+        var notHere = self.konbini
+        notHere.media = SceneMedia(missing: [SceneMediaFile(
+            name: "konbini.p0.mp3", file: SceneFixture.file("clip", "mp3"), bytes: 4, backdrop: nil, label: nil
+        )])
+        #expect(!SceneWalkOffer.canOffer(offer, scene: notHere, hasLifetime: true, on: .done, finished: []))
+        let sydney = SceneFixture.scene(SceneFixture.sceneJSON("post", destination: "australia"))
+        #expect(!SceneWalkOffer.canOffer(offer, scene: sydney, hasLifetime: true, on: .done, finished: []))
+    }
+
+    @Test
     func hiddenBelowOneReplysCeiling() {
         #expect(!SceneWalkOffer.canOffer(
             Self.entry(available: 4), scene: self.konbini, hasLifetime: true, on: .done, finished: []

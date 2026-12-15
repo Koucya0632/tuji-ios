@@ -6,8 +6,8 @@
 // flat into the bundle, where a scene file is one JSON among any others. Adding
 // a scene is a JSON file plus a line in the index, with no Swift.
 //
-// `released` names the scenes a Release build shows. The rest are drafts that
-// still wait for native review, so only Debug builds list them.
+// `released` names the scenes the app shows. Drafts reach the Debug app from
+// the server instead (docs/SCENES_RELEASE.md in tuji-web).
 
 import Foundation
 import OSLog
@@ -62,12 +62,6 @@ nonisolated struct SceneCatalog {
         }
     }
 
-    #if DEBUG
-    static let showsDrafts = true
-    #else
-    static let showsDrafts = false
-    #endif
-
     /// What the screens read. A scene that fails to decode is left out and
     /// logged; `SceneContentTests` decodes them strictly so that never ships.
     static let bundled: SceneCatalog = {
@@ -79,7 +73,7 @@ nonisolated struct SceneCatalog {
             log.error("scene index failed to load: \(error, privacy: .public)")
             return SceneCatalog(groups: [])
         }
-        let shown = Set(Self.showsDrafts ? index.ids : index.released)
+        let shown = Set(index.released)
         return SceneCatalog(groups: index.groups.map { group in
             SceneGroup(id: group.id, title: group.title, scenes: group.scenes.filter(shown.contains).compactMap { id in
                 do {

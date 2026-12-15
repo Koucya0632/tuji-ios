@@ -11,7 +11,7 @@ import Observation
 import OSLog
 
 /// Why a 場面 cannot be practised yet. None of these when it can.
-enum SceneDownload: Equatable {
+nonisolated enum SceneDownload: Equatable {
     /// Not asked for yet: waiting for Wi-Fi, or for someone to open it.
     case waiting
     /// From 0 to 1.

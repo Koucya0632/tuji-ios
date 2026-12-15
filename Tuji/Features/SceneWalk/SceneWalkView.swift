@@ -29,16 +29,21 @@ struct SceneWalkView: View {
     @State private var endFailure: SceneWalkModel.Failure?
     @FocusState private var fieldFocused: Bool
 
-    private let catalog: SceneCatalog
+    /// Nil reads `SceneLibrary`.
+    private let catalog: SceneCatalog?
     private var speech: SpeechService = .shared
 
-    init(open: SceneWalkOpen, catalog: SceneCatalog = .bundled) {
-        let scene: PracticeScene? = if case let .scene(id, _) = open { catalog.scene(id) } else { nil }
+    init(open: SceneWalkOpen, catalog: SceneCatalog? = nil) {
+        let scene: PracticeScene? = if case let .scene(id, _) = open {
+            (catalog ?? SceneLibrary.shared.catalog).scene(id)
+        } else {
+            nil
+        }
         _model = State(initialValue: SceneWalkModel(open: open, scene: scene))
         self.catalog = catalog
     }
 
-    init(model: SceneWalkModel, catalog: SceneCatalog = .bundled) {
+    init(model: SceneWalkModel, catalog: SceneCatalog? = nil) {
         _model = State(initialValue: model)
         self.catalog = catalog
     }
@@ -71,6 +76,11 @@ struct SceneWalkView: View {
         }
         .onChange(of: self.scenePhase) { _, phase in
             if phase == .active { Task { await self.model.refresh() } }
+        }
+        // A saved walk on a 場面 not downloaded yet: fetch it, as its page would.
+        .task(id: self.model.state?.walk.sceneId) {
+            guard self.model.scene == nil, let id = self.model.state?.walk.sceneId, self.scene == nil else { return }
+            await SceneLibrary.shared.open(SceneID(rawValue: id), tier: LiveEffectiveEntitlement.shared.tier)
         }
         .onChange(of: self.model.latestTurn?.id) {
             // A new line: 跟讀 on the last one is over, and so is a 結束 that did not go through.
@@ -105,8 +115,14 @@ struct SceneWalkView: View {
     // MARK: - 讀
 
     /// The 場面 this walk is on: the one it was opened with, or a saved walk's.
+    /// One whose photos are not on the phone yet counts as not found.
     private var scene: PracticeScene? {
-        self.model.scene ?? self.model.state.flatMap { self.catalog.scene(SceneID(rawValue: $0.walk.sceneId)) }
+        self.model.scene ?? self.savedScene.flatMap { $0.media.isReady ? $0 : nil }
+    }
+
+    private var savedScene: PracticeScene? {
+        self.model.state
+            .flatMap { (self.catalog ?? SceneLibrary.shared.catalog).scene(SceneID(rawValue: $0.walk.sceneId)) }
     }
 
     private var language: TargetLanguage {
