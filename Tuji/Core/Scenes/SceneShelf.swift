@@ -192,7 +192,8 @@ nonisolated enum SceneShelf {
         -> Choice?
     {
         let candidates = self.candidates(bundled: bundled, stored: stored, current: current, here: here)
-        return Choice.best(candidates, readyOnly: true) ?? Choice.best(candidates, readyOnly: false)
+        // Not all here: only the catalogue's own revision, the one that will be fetched.
+        return Choice.best(candidates, readyOnly: true) ?? candidates.first { $0.isCurrent }
     }
 
     private static func candidates(

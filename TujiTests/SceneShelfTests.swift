@@ -171,6 +171,31 @@ struct SceneShelfTests {
     }
 
     @Test
+    func aHalfDownloadedSceneTheCatalogueNoLongerPointsAtIsHidden() {
+        // bank r1's text came; before its files did, the server moved it to a format this app does not play.
+        let future = RemoteSceneIndex.Entry(
+            id: SceneID(rawValue: "bank"), revision: 2, schemaVersion: 99, destination: "japan",
+            package: SceneFixture.file("bank r2", "json"), draft: nil
+        )
+        let moved = SceneFixture.index([future], groups: self.both)
+        #expect(self.shown(self.contents(moved, [self.bank])) == ["cafe r1", "taxi r1"])
+        #expect(self.missing("bank", moved, [self.bank], files: []).isEmpty)
+        // Once all of it is here it plays.
+        #expect(self.shown(self.contents(moved, [self.bank], files: self.bankFiles)) == [
+            "cafe r1",
+            "taxi r1",
+            "bank r1"
+        ])
+        // The same for a stale catalogue that points below it.
+        let bank2 = SceneFixture.stored(
+            SceneFixture.sceneJSON("bank", revision: 2),
+            media: ["bank.q0.p1.mp3": "bank clip 2"]
+        )
+        let stale = SceneFixture.index([SceneFixture.entry(self.bank)], groups: self.both)
+        #expect(self.shown(self.contents(stale, [bank2])) == ["cafe r1", "taxi r1"])
+    }
+
+    @Test
     func aNewerBundleWinsOverAnOlderDownload() {
         let newer = SceneBundle(
             catalog: SceneCatalog(scenes: [SceneFixture.scene(SceneFixture.sceneJSON("cafe", revision: 5))]),
