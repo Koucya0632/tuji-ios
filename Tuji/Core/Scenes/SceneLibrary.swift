@@ -103,12 +103,16 @@ final class SceneLibrary {
         return self.states[scene.id] ?? .waiting
     }
 
-    /// Which draft is on show, for whoever checks it before it is published.
-    func draftLabel(_ id: SceneID) -> String? {
-        guard let entry = self.index?.entry(id), entry.draft == true, self.onShow[id] == entry.package else {
-            return nil
+    /// The draft catalogue's code, for whoever approves it before it is
+    /// published: every version, group and order (docs/adr/0006 in the parent
+    /// repo). Until every draft of `destination` is on show, what is on
+    /// screen is not yet what the code says.
+    func catalogLabel(in destination: Destination) -> String? {
+        guard let index = self.index, index.channel == .draft, let code = index.code else { return nil }
+        let waiting = index.scenes.contains { entry in
+            entry.draft == true && entry.destination == destination.rawValue && self.onShow[entry.id] != entry.package
         }
-        return "草稿 r\(entry.revision) · \(entry.package.prefix(8))"
+        return "草稿目錄 r\(index.catalogRevision) · \(waiting ? "下載中" : code)"
     }
 
     // MARK: - Fetching

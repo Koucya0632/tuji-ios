@@ -27,6 +27,17 @@ struct SceneListView: View {
             TujiNavBar(leading: .back)
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s1) {
+                    #if DEBUG
+                    // What is approved before `npm run scenes -- publish` (tuji-web docs/SCENES_RELEASE.md).
+                    if self.catalog == nil,
+                       let label = SceneLibrary.shared
+                       .catalogLabel(in: self.settings.current.learningDirection.destination)
+                    {
+                        Text(verbatim: label)
+                            .font(.tujiLabel)
+                            .foregroundStyle(.tujiCurrent)
+                    }
+                    #endif
                     Text("場面練習")
                         .font(.tujiH2)
                         .foregroundStyle(.tujiInk)

@@ -413,17 +413,22 @@ struct SceneLibraryTests {
     }
 
     @Test
-    func aDraftOnShowSaysWhichOneItIs() async {
+    func theDraftCatalogueCodeShowsOnceEveryDraftOfThePlaceIsOnShow() async {
         defer { self.cleanUp() }
         let draft = self.bank(2, clips: 1)
-        self.remote.publish([draft], draft: true)
+        self.remote.publish([draft], draft: true, number: 12, code: "1a2b3c4d")
+        // Its text cannot be had yet: what is on show is not what the code says.
+        self.remote.lose(draft.package.file)
         self.network.allowsAutoDownload = false
         let library = self.library()
         await library.refresh(destination: .japan, tier: .free)
-        #expect(library.draftLabel(.bank) == "草稿 r2 · \(draft.package.file.prefix(8))")
-        #expect(library.draftLabel(.taxi) == nil)
-        self.remote.publish([draft])
+        #expect(library.catalogLabel(in: .japan) == "草稿目錄 r12 · 下載中")
+        self.remote.publish([draft], draft: true, code: "1a2b3c4d")
         await library.refresh(destination: .japan, tier: .free)
-        #expect(library.draftLabel(.bank) == nil)
+        #expect(library.catalogLabel(in: .japan) == "草稿目錄 r13 · 1a2b3c4d")
+        // The published catalogue has nothing to approve.
+        self.remote.publish([draft], number: 1)
+        await library.refresh(destination: .japan, tier: .free)
+        #expect(library.catalogLabel(in: .japan) == nil)
     }
 }

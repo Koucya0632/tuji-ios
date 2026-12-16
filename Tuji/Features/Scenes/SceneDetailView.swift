@@ -96,13 +96,6 @@ struct SceneDetailView: View {
                 Text(verbatim: scene.title.resolved(self.language))
                     .font(.tujiH2)
                     .foregroundStyle(.tujiPaper)
-                #if DEBUG
-                if let draft = SceneLibrary.shared.draftLabel(scene.id) {
-                    Text(verbatim: draft)
-                        .font(.tujiLabel)
-                        .foregroundStyle(.tujiCurrent)
-                }
-                #endif
                 Text(verbatim: scene.summary.resolved(self.language))
                     .font(.tujiBodySm)
                     .foregroundStyle(.tujiPaper.opacity(0.85))
