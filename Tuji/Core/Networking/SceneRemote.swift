@@ -5,9 +5,14 @@ import Foundation
 
 protocol SceneRemote: Sendable {
     func index() async throws -> RemoteSceneIndex
-    /// The bytes at `<base>/<name>`. Anything but a 200 throws.
-    func file(_ name: String, base: URL) async throws -> Data
+    /// The bytes at `<base>/<name>`. Anything but a 200 throws. Not
+    /// `onAnyNetwork`, it never goes over mobile data or Low Data Mode, even
+    /// when the phone leaves Wi-Fi halfway: it throws `SceneNetworkRefused`.
+    func file(_ name: String, base: URL, onAnyNetwork: Bool) async throws -> Data
 }
+
+/// The system would not send a file the app may not fetch on this network.
+nonisolated struct SceneNetworkRefused: Error {}
 
 struct LiveSceneRemote: SceneRemote {
     private let api: APIClient
@@ -45,13 +50,34 @@ struct LiveSceneRemote: SceneRemote {
         }
     }
 
-    func file(_ name: String, base: URL) async throws -> Data {
+    func file(_ name: String, base: URL, onAnyNetwork: Bool) async throws -> Data {
+        let (data, response): (Data, URLResponse)
+        do {
+            (data, response) = try await self.urlSession.data(for: Self.request(
+                for: name,
+                base: base,
+                onAnyNetwork: onAnyNetwork
+            ))
+        } catch {
+            throw Self.refusal(error)
+        }
+        try APIError.check(response, data: data)
+        return data
+    }
+
+    static func request(for name: String, base: URL, onAnyNetwork: Bool) -> URLRequest {
         var request = URLRequest(url: base.appendingPathComponent(name))
         // `SceneStore` keeps what is downloaded; a second copy in the cache is waste.
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.timeoutInterval = 30
-        let (data, response) = try await self.urlSession.data(for: request)
-        try APIError.check(response, data: data)
-        return data
+        request.allowsExpensiveNetworkAccess = onAnyNetwork
+        request.allowsConstrainedNetworkAccess = onAnyNetwork
+        return request
+    }
+
+    /// `SceneNetworkRefused` for a request the system held back because of
+    /// the network it is on; anything else as it is.
+    static func refusal(_ error: any Error) -> any Error {
+        (error as? URLError)?.networkUnavailableReason == nil ? error : SceneNetworkRefused()
     }
 }

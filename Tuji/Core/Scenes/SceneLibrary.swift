@@ -262,6 +262,8 @@ final class SceneLibrary {
         /// Someone is waiting for it, so leaving Wi-Fi does not stop it.
         var asked: Bool
         var failed = false
+        /// Not asked for, and cut off by leaving Wi-Fi: it waits for the next.
+        var stopped = false
         /// Files already taken on, by name in storage.
         var taken: Set<String> = []
         let total: Int
@@ -292,7 +294,7 @@ final class SceneLibrary {
         self.states[id] = .downloading(0)
         let task = Task {
             // Again when the last few arrived after it was asked for.
-            while !fetch.failed, self.mayGoOn(fetch), !self.missing(id).isEmpty {
+            while !fetch.failed, !fetch.stopped, self.mayGoOn(fetch), !self.missing(id).isEmpty {
                 fetch.taken = []
                 await Self.inParallel {
                     while let file = self.take(id, fetch) {
@@ -315,7 +317,7 @@ final class SceneLibrary {
 
     /// The next file of `id` nobody is on yet, if it may still be fetched.
     private func take(_ id: SceneID, _ fetch: Fetch) -> SceneMediaFile? {
-        guard !fetch.failed, self.mayGoOn(fetch),
+        guard !fetch.failed, !fetch.stopped, self.mayGoOn(fetch),
               let file = self.missing(id).first(where: { !fetch.taken.contains($0.file) })
         else { return nil }
         fetch.taken.insert(file.file)
@@ -324,21 +326,27 @@ final class SceneLibrary {
 
     private func get(_ file: SceneMediaFile, for id: SceneID, _ fetch: Fetch) async {
         do {
-            try await self.fetchFile(file.file)
+            try await self.fetchFile(file.file, onAnyNetwork: fetch.asked)
             fetch.done += file.bytes
             self.states[id] = .downloading(fetch.progress)
+        } catch is SceneNetworkRefused where fetch.asked {
+            // Opened while it was on its way off Wi-Fi: the next round asks again, on any network.
         } catch {
-            fetch.failed = true
+            if !fetch.asked, error is SceneNetworkRefused || !self.network.allowsAutoDownload {
+                fetch.stopped = true
+            } else {
+                fetch.failed = true
+            }
             self.log.error("scene file \(file.name, privacy: .public) not fetched: \(error, privacy: .public)")
         }
     }
 
-    private func fetchFile(_ file: String) async throws {
+    private func fetchFile(_ file: String, onAnyNetwork: Bool) async throws {
         if let running = self.inFlight[file] { return try await running.value }
         guard !self.files.contains(file), let base = self.index?.filesBase else { return }
         let task = Task {
             defer { self.inFlight[file] = nil }
-            try await Self.file(file, base: base, remote: self.remote, store: self.store)
+            try await Self.file(file, base: base, onAnyNetwork: onAnyNetwork, remote: self.remote, store: self.store)
             self.files.insert(file)
         }
         self.inFlight[file] = task
@@ -397,7 +405,8 @@ final class SceneLibrary {
     ) async throws
         -> StoredScenePackage
     {
-        let data = try await remote.file(file, base: base)
+        // A few KB, fetched wherever there is a network.
+        let data = try await remote.file(file, base: base, onAnyNetwork: true)
         // Read before it is kept: one this app cannot read is no use on disk.
         let package = try JSONDecoder().decode(ScenePackage.self, from: data)
         try store.savePackage(data, as: file)
@@ -406,8 +415,8 @@ final class SceneLibrary {
 
     @concurrent
     private nonisolated static func file(
-        _ file: String, base: URL, remote: any SceneRemote, store: SceneStore
+        _ file: String, base: URL, onAnyNetwork: Bool, remote: any SceneRemote, store: SceneStore
     ) async throws {
-        try await store.saveFile(remote.file(file, base: base), as: file)
+        try await store.saveFile(remote.file(file, base: base, onAnyNetwork: onAnyNetwork), as: file)
     }
 }

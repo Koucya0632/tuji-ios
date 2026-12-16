@@ -118,8 +118,31 @@ struct SceneRemoteTests {
                 ? StubResponse(status: 200, body: "clip")
                 : StubResponse(status: 404, body: "not found")
         }
-        #expect(try await remote.file(name, base: base) == Data("clip".utf8))
+        #expect(try await remote.file(name, base: base, onAnyNetwork: true) == Data("clip".utf8))
         // An error page must never be taken for a clip.
-        await #expect(throws: APIError.self) { try await remote.file("other.mp3", base: base) }
+        await #expect(throws: APIError.self) { try await remote.file("other.mp3", base: base, onAnyNetwork: true) }
+    }
+
+    @Test
+    func aFileFetchedWithoutBeingAskedNeverGoesOverMobileData() throws {
+        let base = try #require(URL(string: "https://img.example.com/scene-media/files"))
+        let name = Self.hash + ".mp3"
+        let wifi = LiveSceneRemote.request(for: name, base: base, onAnyNetwork: false)
+        #expect(!wifi.allowsExpensiveNetworkAccess)
+        #expect(!wifi.allowsConstrainedNetworkAccess)
+        #expect(wifi.url?.absoluteString == "https://img.example.com/scene-media/files/\(name)")
+        let any = LiveSceneRemote.request(for: name, base: base, onAnyNetwork: true)
+        #expect(any.allowsExpensiveNetworkAccess)
+        #expect(any.allowsConstrainedNetworkAccess)
+    }
+
+    @Test
+    func theSystemRefusingMobileDataIsToldApartFromAFailure() {
+        let refused = URLError(
+            .notConnectedToInternet,
+            userInfo: [NSURLErrorNetworkUnavailableReasonKey: URLError.NetworkUnavailableReason.expensive.rawValue]
+        )
+        #expect(LiveSceneRemote.refusal(refused) is SceneNetworkRefused)
+        #expect(!(LiveSceneRemote.refusal(URLError(.timedOut)) is SceneNetworkRefused))
     }
 }

@@ -36,6 +36,10 @@ final class FakeSceneRemote: SceneRemote {
     private(set) var requested: [String] = []
     /// Called as a clip or photo is asked for, with how many have been.
     var onMedia: ((Int) -> Void)?
+    /// Whether each file was asked for on any network, by name, as last asked.
+    private(set) var onAnyNetwork: [String: Bool] = [:]
+    /// Off Wi-Fi: what may not use mobile data is refused, as the system refuses it.
+    var refusesMetered = false
 
     var mediaRequested: [String] {
         self.requested.filter { !$0.hasSuffix(".json") }
@@ -74,10 +78,12 @@ final class FakeSceneRemote: SceneRemote {
         return catalogue
     }
 
-    func file(_ name: String, base: URL) async throws -> Data {
+    func file(_ name: String, base: URL, onAnyNetwork: Bool) async throws -> Data {
         self.requested.append(name)
+        self.onAnyNetwork[name] = onAnyNetwork
         if !name.hasSuffix(".json") { self.onMedia?(self.mediaRequested.count) }
         await Task.yield()
+        if self.refusesMetered, !onAnyNetwork { throw SceneNetworkRefused() }
         guard let data = self.served[name] else { throw APIError.notFound }
         return data
     }

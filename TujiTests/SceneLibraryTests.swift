@@ -149,6 +149,43 @@ struct SceneLibraryTests {
     }
 
     @Test
+    func anAutomaticDownloadCutOffByLeavingWiFiWaitsInsteadOfFailing() async throws {
+        defer { self.cleanUp() }
+        self.remote.publish([self.bank(1, clips: 12)])
+        // The system refuses what was asked for on Wi-Fi once the phone is off it.
+        self.remote.onMedia = { count in
+            if count == 2 {
+                self.network.allowsAutoDownload = false
+                self.remote.refusesMetered = true
+            }
+        }
+        let library = self.library()
+        await library.refresh(destination: .japan, tier: .free)
+        let bank = try #require(library.catalog.scene(.bank))
+        #expect(library.download(of: bank) == .waiting)
+        // Opened on mobile data: the rest comes, the refused ones too.
+        self.remote.onMedia = nil
+        await library.open(.bank, tier: .free)
+        #expect(self.ready(library) == ["taxi r1", "bank r1"])
+    }
+
+    @Test
+    func onlySomeoneOpeningASceneLetsItsFilesUseAnyNetwork() async {
+        defer { self.cleanUp() }
+        self.publishBankAndVisa()
+        let library = self.library()
+        await library.refresh(destination: .japan, tier: .free)
+        let bankFiles = [SceneFixture.file("bank clip", "mp3"), SceneFixture.file("bank photo", "jpg")]
+        #expect(bankFiles.map { self.remote.onAnyNetwork[$0] } == [false, false])
+        // A 場面's text is a few KB, fetched wherever there is a network.
+        #expect(self.remote.requested.filter { $0.hasSuffix(".json") }
+            .allSatisfy { self.remote.onAnyNetwork[$0] == true })
+        await library.open(.visa, tier: .lifetime)
+        let visaFiles = [SceneFixture.file("visa clip", "mp3"), SceneFixture.file("visa photo", "jpg")]
+        #expect(visaFiles.map { self.remote.onAnyNetwork[$0] } == [true, true])
+    }
+
+    @Test
     func anInterruptedDownloadPicksUpWhereItStopped() async {
         defer { self.cleanUp() }
         self.remote.publish([self.bank(1, clips: 12)])
