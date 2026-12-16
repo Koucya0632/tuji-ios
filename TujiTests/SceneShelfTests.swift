@@ -61,6 +61,37 @@ struct SceneShelfTests {
         ).map(\.name)
     }
 
+    // MARK: - Which catalogue
+
+    @Test
+    func aCatalogueIsTakenOnlyWhenItIsNewerThanTheOneHere() {
+        let index = { (channel: RemoteSceneIndex.Channel, number: Int) in
+            SceneFixture.index([], groups: [("town", [])], channel: channel, number: number)
+        }
+        #expect(SceneShelf.accepts(index(.published, 1), over: nil))
+        #expect(SceneShelf.accepts(index(.published, 6), over: index(.published, 5)))
+        #expect(!SceneShelf.accepts(index(.published, 5), over: index(.published, 5)))
+        #expect(!SceneShelf.accepts(index(.published, 4), over: index(.published, 5)))
+        // Another catalogue: the Debug app signed in or out.
+        #expect(SceneShelf.accepts(index(.published, 1), over: index(.draft, 9)))
+        #expect(SceneShelf.accepts(index(.draft, 1), over: index(.published, 9)))
+    }
+
+    @Test
+    func aCatalogueWithoutANumberDoesNotDecode() throws {
+        let start = #"{"filesBase":"https://files.example.com/f","groups":[],"scenes":[],"channel":"#
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(RemoteSceneIndex.self, from: Data((start + #""published"}"#).utf8))
+        }
+        let draft = try JSONDecoder().decode(
+            RemoteSceneIndex.self,
+            from: Data((start + #""draft","catalogRevision":3,"code":"1a2b3c4d"}"#).utf8)
+        )
+        #expect(draft.channel == .draft)
+        #expect(draft.catalogRevision == 3)
+        #expect(draft.code == "1a2b3c4d")
+    }
+
     @Test
     func withoutAnIndexTheShelfIsTheBundle() {
         let contents = self.contents(nil)

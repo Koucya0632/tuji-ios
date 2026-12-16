@@ -50,6 +50,14 @@ nonisolated enum SceneShelf {
     /// The 場面 formats this app plays.
     static let supportedSchemas = 3...3
 
+    /// Whether `new` replaces `old`. One that is not newer changes nothing,
+    /// so a catalogue served late never takes down what a newer one brought.
+    /// Another channel is another catalogue: the Debug app signed in or out.
+    static func accepts(_ new: RemoteSceneIndex, over old: RemoteSceneIndex?) -> Bool {
+        guard let old, old.channel == new.channel else { return true }
+        return new.catalogRevision > old.catalogRevision
+    }
+
     struct Contents {
         let catalog: SceneCatalog
         /// The 場面檔 each downloaded 場面 on show comes from.

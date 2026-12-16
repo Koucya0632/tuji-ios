@@ -35,6 +35,11 @@ extension ScenePackage {
 
 /// `GET /api/scenes`: which revision of which 場面 to show, and where files are.
 nonisolated struct RemoteSceneIndex: Hashable, Codable {
+    /// Each catalogue counts on its own; only the Debug app reads drafts.
+    nonisolated enum Channel: String, Hashable, Codable {
+        case published, draft
+    }
+
     struct Group: Hashable, Codable {
         let id: String
         let title: LocalizedText
@@ -54,6 +59,13 @@ nonisolated struct RemoteSceneIndex: Hashable, Codable {
         let draft: Bool?
     }
 
+    let channel: Channel
+    /// One up with every change to this catalogue. Only a larger one is taken
+    /// (`SceneShelf.accepts`): a CDN or another server may answer with an older one.
+    let catalogRevision: Int
+    /// The draft catalogue only: every version, group and order in 8
+    /// characters, what is looked at before it is published.
+    let code: String?
     /// A file is at `<filesBase>/<its name>`.
     let filesBase: URL
     let groups: [Group]

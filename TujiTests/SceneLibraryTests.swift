@@ -63,6 +63,30 @@ struct SceneLibraryTests {
         try? FileManager.default.removeItem(at: self.directory)
     }
 
+    // MARK: - Which catalogue
+
+    @Test
+    func anOlderCatalogueServedAfterANewerOneChangesNothing() async {
+        defer { self.cleanUp() }
+        self.remote.publish([self.bank(1, clips: 1)], number: 5)
+        let library = self.library()
+        await library.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(library) == ["taxi r1", "bank r1"])
+        // Served late, by a CDN or another server: from before bank.
+        self.remote.publish([], number: 4)
+        await library.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(library) == ["taxi r1", "bank r1"])
+        #expect(SceneStore(directory: self.directory).index()?.catalogRevision == 5)
+        // The same number is the same catalogue.
+        self.remote.publish([], number: 5)
+        await library.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(library) == ["taxi r1", "bank r1"])
+        // A newer one without bank takes it down.
+        self.remote.publish([], number: 6)
+        await library.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(library) == ["taxi r1"])
+    }
+
     // MARK: - On Wi-Fi
 
     @Test
@@ -402,83 +426,4 @@ struct SceneLibraryTests {
         await library.refresh(destination: .japan, tier: .free)
         #expect(library.draftLabel(.bank) == nil)
     }
-}
-
-// MARK: - A server and a network
-
-/// One 場面檔 and the files it names.
-@MainActor
-struct Published {
-    let package: (data: Data, file: String)
-    let stored: StoredScenePackage
-    let files: [String: Data]
-
-    init(_ scene: String, _ media: KeyValuePairs<String, String>) {
-        self.init(scene, media: media.map { ($0.key, $0.value) })
-    }
-
-    init(_ scene: String, media: [(String, String)]) {
-        self.package = SceneFixture.package(scene, media: media)
-        self.stored = SceneFixture.stored(scene, media: media)
-        self.files = Dictionary(
-            media.map { (SceneFixture.file($1, $0.hasSuffix(".mp3") ? "mp3" : "jpg"), Data($1.utf8)) },
-            uniquingKeysWith: { first, _ in first }
-        )
-    }
-}
-
-@MainActor
-final class FakeSceneRemote: SceneRemote {
-    private var catalogue: RemoteSceneIndex?
-    private var served: [String: Data] = [:]
-    private(set) var indexRequests = 0
-    private(set) var requested: [String] = []
-    /// Called as a clip or photo is asked for, with how many have been.
-    var onMedia: ((Int) -> Void)?
-
-    var mediaRequested: [String] {
-        self.requested.filter { !$0.hasSuffix(".json") }
-    }
-
-    /// All in one group, after taxi.
-    func publish(_ scenes: [Published], draft: Bool? = nil) {
-        self.catalogue = SceneFixture.index(
-            scenes.map { SceneFixture.entry($0.stored, draft: draft) },
-            groups: [("town", ["taxi"] + scenes.map(\.stored.package.scene.id.rawValue))]
-        )
-        for scene in scenes {
-            self.served[scene.package.file] = scene.package.data
-            self.served.merge(scene.files) { _, new in new }
-        }
-    }
-
-    func lose(_ file: String) {
-        self.served[file] = nil
-    }
-
-    func forget() {
-        self.indexRequests = 0
-        self.requested = []
-    }
-
-    func index() async throws -> RemoteSceneIndex {
-        self.indexRequests += 1
-        await Task.yield()
-        guard let catalogue = self.catalogue else { throw APIError.notFound }
-        return catalogue
-    }
-
-    func file(_ name: String, base: URL) async throws -> Data {
-        self.requested.append(name)
-        if !name.hasSuffix(".json") { self.onMedia?(self.mediaRequested.count) }
-        await Task.yield()
-        guard let data = self.served[name] else { throw APIError.notFound }
-        return data
-    }
-}
-
-@MainActor
-final class FakeSceneNetwork: SceneNetwork {
-    var isConnected = true
-    var allowsAutoDownload = true
 }

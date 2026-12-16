@@ -95,7 +95,7 @@ struct SceneStoreTests {
         #expect(self.store.index() == nil)
         let hash = String(repeating: "a", count: 64)
         let json = """
-        {"filesBase":"https://img.example.com/scene-media/files",
+        {"channel":"draft","catalogRevision":12,"code":"1a2b3c4d","filesBase":"https://img.example.com/scene-media/files",
          "groups":[{"id":"town","title":{"zh-Hant":"在街上","zh-Hans":"在街上","en":"Around town"},"scenes":["cafe"]}],
          "scenes":[{"id":"cafe","revision":2,"schemaVersion":3,"destination":"japan","package":"\(
              hash
@@ -106,6 +106,7 @@ struct SceneStoreTests {
         #expect(self.store.index() == index)
         #expect(self.store.index()?.scenes.first?.draft == true)
         #expect(self.store.index()?.groups.first?.title.en == "Around town")
+        #expect(self.store.index()?.catalogRevision == 12)
     }
 
     @Test

@@ -20,11 +20,29 @@ struct LiveSceneRemote: SceneRemote {
 
     func index() async throws -> RemoteSceneIndex {
         #if DEBUG
-        // Whoever may see drafts sees them here; for everyone else, and signed
-        // out, this fails and the published ones are read.
-        if let drafts = try? await self.api.get(.sceneDrafts, as: RemoteSceneIndex.self) { return drafts }
-        #endif
+        return try await Self.pick(
+            drafts: { try await self.api.get(.sceneDrafts) },
+            published: { try await self.api.get(.scenes) }
+        )
+        #else
         return try await self.api.get(.scenes)
+        #endif
+    }
+
+    /// The draft catalogue for whoever may see it, the published one for an
+    /// account it turns away (signed out, not on the list). Any other failure
+    /// is a failure: offline is not "no drafts".
+    static func pick(
+        drafts: () async throws -> RemoteSceneIndex,
+        published: () async throws -> RemoteSceneIndex
+    ) async throws
+        -> RemoteSceneIndex
+    {
+        do {
+            return try await drafts()
+        } catch APIError.unauthorized, APIError.forbidden {
+            return try await published()
+        }
     }
 
     func file(_ name: String, base: URL) async throws -> Data {

@@ -181,6 +181,10 @@ final class SceneLibrary {
         do {
             let index = try await self.remote.index()
             self.checkedAt = self.now()
+            guard SceneShelf.accepts(index, over: self.index) else {
+                self.log.info("scene catalogue \(index.catalogRevision) is not newer than the one here")
+                return
+            }
             self.index = index
             self.showWhatIsHere()
             try await Self.save(index, in: self.store)

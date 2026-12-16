@@ -92,15 +92,29 @@ nonisolated enum SceneFixture {
 
     static func index(
         _ entries: [RemoteSceneIndex.Entry],
-        groups: KeyValuePairs<String, [String]>
+        groups: KeyValuePairs<String, [String]>,
+        channel: RemoteSceneIndex.Channel = .published,
+        number: Int = 1,
+        code: String? = nil
     )
         -> RemoteSceneIndex
     {
-        self.index(entries, groups: groups.map { ($0.key, $0.value) })
+        self.index(entries, groups: groups.map { ($0.key, $0.value) }, channel: channel, number: number, code: code)
     }
 
-    static func index(_ entries: [RemoteSceneIndex.Entry], groups: [(String, [String])]) -> RemoteSceneIndex {
+    static func index(
+        _ entries: [RemoteSceneIndex.Entry],
+        groups: [(String, [String])],
+        channel: RemoteSceneIndex.Channel = .published,
+        number: Int = 1,
+        code: String? = nil
+    )
+        -> RemoteSceneIndex
+    {
         RemoteSceneIndex(
+            channel: channel,
+            catalogRevision: number,
+            code: code,
             filesBase: URL(string: "https://files.example.com/scene-media/files")!,
             groups: groups.map { id, scenes in
                 RemoteSceneIndex.Group(

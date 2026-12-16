@@ -9,7 +9,8 @@ import Testing
 struct SceneRemoteTests {
     private nonisolated static let hash = String(repeating: "a", count: 64)
     private nonisolated static let published = """
-    {"filesBase":"https://img.example.com/scene-media/files","added_later":{"x":1},
+    {"channel":"published","catalogRevision":4,
+     "filesBase":"https://img.example.com/scene-media/files","added_later":{"x":1},
      "groups":[{"id":"town","title":{"zh-Hant":"在街上","zh-Hans":"在街上","en":"Around town"},
                 "scenes":["cafe"],"icon":"pin"}],
      "scenes":[{"id":"cafe","revision":2,"schemaVersion":3,"destination":"moon","package":"\(hash).json","size":9}]}
@@ -46,12 +47,18 @@ struct SceneRemoteTests {
         #expect(index.scenes.map(\.destination) == ["moon"])
         #expect(index.scenes.first?.package == Self.hash + ".json")
         #expect(index.scenes.first?.draft == nil)
+        #expect(index.channel == .published)
+        #expect(index.catalogRevision == 4)
+        #expect(index.code == nil)
     }
 
     @Test
     func anEmptyCatalogueIsStillACatalogue() async throws {
         let index = try await self.remote { _ in
-            StubResponse(status: 200, body: #"{"filesBase":"https://img.example.com/f","groups":[],"scenes":[]}"#)
+            StubResponse(
+                status: 200,
+                body: #"{"channel":"published","catalogRevision":0,"filesBase":"https://img.example.com/f","groups":[],"scenes":[]}"#
+            )
         }.index()
         #expect(index.scenes.isEmpty)
         #expect(index.groups.isEmpty)
@@ -60,6 +67,7 @@ struct SceneRemoteTests {
     @Test
     func aDebugBuildShowsDraftsToWhoeverMaySeeThem() async throws {
         let drafts = Self.published.replacing(#""size":9"#, with: #""draft":true"#)
+            .replacing(#""channel":"published""#, with: #""channel":"draft","code":"1a2b3c4d""#)
         let handler: @Sendable (URLRequest) -> StubResponse = { request in
             request.url?.path == "/api/scenes/draft"
                 ? StubResponse(status: 200, body: drafts)
@@ -69,6 +77,28 @@ struct SceneRemoteTests {
         // Signed out, there is nobody to ask for drafts as.
         let signedOut = self.remote(auth: FakeAuth(tokens: [], isSignedIn: false), handler: handler)
         #expect(try await signedOut.index().scenes.first?.draft == nil)
+    }
+
+    @Test
+    func theDraftCatalogueGivesWayOnlyToAnAccountItTurnsAway() async throws {
+        let published = SceneFixture.index([], groups: [("town", [])], number: 3)
+        let drafts = SceneFixture.index([], groups: [("town", [])], channel: .draft, number: 9)
+        for refusal in [APIError.unauthorized, .forbidden] {
+            let read = try await LiveSceneRemote.pick(drafts: { throw refusal }, published: { published })
+            #expect(read == published)
+        }
+        let read = try await LiveSceneRemote.pick(drafts: { drafts }, published: {
+            Issue.record("the published catalogue was asked for")
+            return published
+        })
+        #expect(read == drafts)
+        // Offline is not "no drafts": nothing is read, and the list stays as it is.
+        await #expect(throws: APIError.self) {
+            try await LiveSceneRemote.pick(
+                drafts: { throw APIError.transport(URLError(.notConnectedToInternet)) },
+                published: { published }
+            )
+        }
     }
 
     @Test
