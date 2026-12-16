@@ -142,7 +142,10 @@ struct SceneRemoteTests {
             .notConnectedToInternet,
             userInfo: [NSURLErrorNetworkUnavailableReasonKey: URLError.NetworkUnavailableReason.expensive.rawValue]
         )
-        #expect(LiveSceneRemote.refusal(refused) is SceneNetworkRefused)
-        #expect(!(LiveSceneRemote.refusal(URLError(.timedOut)) is SceneNetworkRefused))
+        #expect(LiveSceneRemote.refusal(refused, onAnyNetwork: false) is SceneNetworkRefused)
+        #expect(!(LiveSceneRemote.refusal(URLError(.timedOut), onAnyNetwork: false) is SceneNetworkRefused))
+        // Sent on any network, it was not held back for being off Wi-Fi (the app's own
+        // mobile data switched off, say): a failure like any other, never retried as a refusal.
+        #expect(LiveSceneRemote.refusal(refused, onAnyNetwork: true) is URLError)
     }
 }

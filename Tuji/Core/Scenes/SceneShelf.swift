@@ -88,7 +88,7 @@ nonisolated enum SceneShelf {
             shown[id] = self.choose(
                 bundled: bundle.catalog.scene(id),
                 stored: stored[id] ?? [],
-                current: index?.entry(id)?.package,
+                current: index?.entry(id),
                 here: { files.contains($0.file) || bundle.has($0) }
             )
         }
@@ -102,8 +102,8 @@ nonisolated enum SceneShelf {
         )
     }
 
-    /// The 場面檔 to read next: newer than what is here, in a format this app
-    /// plays, for the 地區 being learnt.
+    /// The 場面檔 to read next: the catalogue's, when not here yet, in a format
+    /// this app plays, for the 地區 being learnt, and newer than the app's own.
     static func packagesToFetch(
         bundle: SceneBundle,
         index: RemoteSceneIndex,
@@ -113,18 +113,16 @@ nonisolated enum SceneShelf {
         -> [RemoteSceneIndex.Entry]
     {
         let stored = Set(packages.map(\.file))
+        // The catalogue taken says which revision shows, even an older one than is here.
         return index.scenes.filter { entry in
-            guard entry.destination == destination.rawValue, self.supportedSchemas.contains(entry.schemaVersion),
-                  !stored.contains(entry.package)
-            else { return false }
-            if let bundled = bundle.catalog.scene(entry.id), bundled.revision >= entry.revision { return false }
-            return packages
-                .allSatisfy { $0.package.scene.id != entry.id || $0.package.scene.revision <= entry.revision }
+            entry.destination == destination.rawValue && self.supportedSchemas.contains(entry.schemaVersion)
+                && !stored.contains(entry.package)
+                && entry.revision > bundle.catalog.scene(entry.id)?.revision ?? 0
         }
     }
 
     /// The files the catalogue's revision of `id` still needs: none when it is
-    /// complete, not stored, not playable here, or older than what is on show.
+    /// complete, not stored, not playable here, or not newer than the app's own.
     static func mediaToFetch(
         _ id: SceneID,
         bundle: SceneBundle,
@@ -134,7 +132,7 @@ nonisolated enum SceneShelf {
     )
         -> [SceneMediaFile]
     {
-        guard let wanted = index.entry(id)?.package else { return [] }
+        guard let wanted = index.entry(id) else { return [] }
         let bundled = bundle.catalog.scene(id)
         let candidates = self.candidates(
             bundled: bundled,
@@ -194,7 +192,7 @@ nonisolated enum SceneShelf {
     private static func choose(
         bundled: PracticeScene?,
         stored: [StoredScenePackage],
-        current: String?,
+        current: RemoteSceneIndex.Entry?,
         here: (SceneMediaFile) -> Bool
     )
         -> Choice?
@@ -204,20 +202,25 @@ nonisolated enum SceneShelf {
         return Choice.best(candidates, readyOnly: true) ?? candidates.first { $0.isCurrent }
     }
 
+    /// What could show. Nothing newer than the catalogue's own revision: a
+    /// catalogue is taken only when it is newer than the one before
+    /// (`accepts`), so one that lists an older revision means it (a draft
+    /// discarded, the Debug app signed out).
     private static func candidates(
         bundled: PracticeScene?,
         stored: [StoredScenePackage],
-        current: String?,
+        current: RemoteSceneIndex.Entry?,
         here: (SceneMediaFile) -> Bool
     )
         -> [Choice]
     {
         let downloaded = stored
             .filter { self.supportedSchemas.contains($0.package.scene.schemaVersion) }
+            .filter { current == nil || $0.package.scene.revision <= current?.revision ?? 0 }
             .map { stored in
                 Choice(
                     revision: stored.package.scene.revision,
-                    isCurrent: stored.file == current,
+                    isCurrent: stored.file == current?.package,
                     content: .stored(stored),
                     missing: stored.package.media.filter { !here($0) }
                 )

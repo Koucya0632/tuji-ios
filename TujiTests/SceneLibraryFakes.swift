@@ -40,6 +40,22 @@ final class FakeSceneRemote: SceneRemote {
     private(set) var onAnyNetwork: [String: Bool] = [:]
     /// Off Wi-Fi: what may not use mobile data is refused, as the system refuses it.
     var refusesMetered = false
+    /// Clips and photos from this one on hang until `release()`: a fading Wi-Fi.
+    var holdFrom: Int?
+    private var held: [CheckedContinuation<Void, Never>] = []
+
+    var heldCount: Int {
+        self.held.count
+    }
+
+    func release() {
+        self.holdFrom = nil
+        let held = self.held
+        self.held = []
+        for request in held {
+            request.resume()
+        }
+    }
 
     var mediaRequested: [String] {
         self.requested.filter { !$0.hasSuffix(".json") }
@@ -47,12 +63,18 @@ final class FakeSceneRemote: SceneRemote {
 
     /// All in one group, after taxi. `number` stands for a catalogue served
     /// late, by a CDN or another server.
-    func publish(_ scenes: [Published], draft: Bool? = nil, number: Int? = nil, code: String? = nil) {
+    func publish(
+        _ scenes: [Published],
+        draft: Bool? = nil,
+        channel: RemoteSceneIndex.Channel? = nil,
+        number: Int? = nil,
+        code: String? = nil
+    ) {
         self.number = number ?? self.number + 1
         self.catalogue = SceneFixture.index(
             scenes.map { SceneFixture.entry($0.stored, draft: draft) },
             groups: [("town", ["taxi"] + scenes.map(\.stored.package.scene.id.rawValue))],
-            channel: draft == true ? .draft : .published,
+            channel: channel ?? (draft == true ? .draft : .published),
             number: self.number,
             code: code
         )
@@ -81,7 +103,13 @@ final class FakeSceneRemote: SceneRemote {
     func file(_ name: String, base: URL, onAnyNetwork: Bool) async throws -> Data {
         self.requested.append(name)
         self.onAnyNetwork[name] = onAnyNetwork
-        if !name.hasSuffix(".json") { self.onMedia?(self.mediaRequested.count) }
+        if !name.hasSuffix(".json") {
+            let number = self.mediaRequested.count
+            self.onMedia?(number)
+            if let from = self.holdFrom, number >= from {
+                await withCheckedContinuation { self.held.append($0) }
+            }
+        }
         await Task.yield()
         if self.refusesMetered, !onAnyNetwork { throw SceneNetworkRefused() }
         guard let data = self.served[name] else { throw APIError.notFound }

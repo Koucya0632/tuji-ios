@@ -22,10 +22,10 @@ struct SceneLibraryTests {
     )
     private let directory = FileManager.default.temporaryDirectory
         .appendingPathComponent("scene-library-\(UUID().uuidString)", isDirectory: true)
-    private let remote = FakeSceneRemote()
-    private let network = FakeSceneNetwork()
+    let remote = FakeSceneRemote()
+    let network = FakeSceneNetwork()
 
-    private func library(now: @escaping () -> Date = Date.init, checksEveryTime: Bool = true) -> SceneLibrary {
+    func library(now: @escaping () -> Date = Date.init, checksEveryTime: Bool = true) -> SceneLibrary {
         SceneLibrary(
             bundle: self.bundle,
             store: SceneStore(directory: self.directory),
@@ -37,7 +37,7 @@ struct SceneLibraryTests {
     }
 
     /// Bank and visa, each with one clip and one photo.
-    private func publishBankAndVisa() {
+    func publishBankAndVisa() {
         self.remote.publish([
             Published(SceneFixture.sceneJSON("bank"), ["bank.q0.p1.mp3": "bank clip", "bg-bank": "bank photo"]),
             Published(
@@ -48,18 +48,18 @@ struct SceneLibraryTests {
     }
 
     /// Bank at `revision`, with `clips` clips and a photo.
-    private func bank(_ revision: Int, clips: Int) -> Published {
+    func bank(_ revision: Int, clips: Int) -> Published {
         let names = (0..<clips).map { "bank.q\($0).p1.mp3" }
         var media = names.map { ($0, "r\(revision) \($0)") }
         media.append(("bg-bank", "bank photo"))
         return Published(SceneFixture.sceneJSON("bank", revision: revision, clips: names), media: media)
     }
 
-    private func ready(_ library: SceneLibrary) -> [String] {
+    func ready(_ library: SceneLibrary) -> [String] {
         library.catalog.scenes.filter(\.media.isReady).map { "\($0.id.rawValue) r\($0.revision)" }
     }
 
-    private func cleanUp() {
+    func cleanUp() {
         try? FileManager.default.removeItem(at: self.directory)
     }
 
@@ -166,6 +166,32 @@ struct SceneLibraryTests {
         // Opened on mobile data: the rest comes, the refused ones too.
         self.remote.onMedia = nil
         await library.open(.bank, tier: .free)
+        #expect(self.ready(library) == ["taxi r1", "bank r1"])
+    }
+
+    @Test
+    func openingASceneWhoseDownloadHasJustStoppedFetchesTheRest() async {
+        defer { self.cleanUp() }
+        self.remote.publish([self.bank(1, clips: 12)])
+        // Off Wi-Fi before this app is told: the first clip is refused, the next three hang.
+        self.remote.refusesMetered = true
+        self.remote.holdFrom = 2
+        let library = self.library()
+        let refreshing = Task { await library.refresh(destination: .japan, tier: .free) }
+        while self.remote.heldCount < 3 {
+            await Task.yield()
+        }
+        for _ in 0..<10 {
+            await Task.yield()
+        }
+        // Opened now, while the stopped round winds down.
+        let opening = Task { await library.open(.bank, tier: .free) }
+        for _ in 0..<10 {
+            await Task.yield()
+        }
+        self.remote.release()
+        await refreshing.value
+        await opening.value
         #expect(self.ready(library) == ["taxi r1", "bank r1"])
     }
 
@@ -437,35 +463,5 @@ struct SceneLibraryTests {
         now += 60
         await library.refresh(destination: .japan, tier: .free)
         #expect(self.remote.indexRequests == 3)
-    }
-
-    @Test
-    func aDebugCatalogueIsAskedForEveryTime() async {
-        defer { self.cleanUp() }
-        self.publishBankAndVisa()
-        let library = self.library(checksEveryTime: true)
-        await library.refresh(destination: .japan, tier: .free)
-        await library.refresh(destination: .japan, tier: .free)
-        #expect(self.remote.indexRequests == 2)
-    }
-
-    @Test
-    func theDraftCatalogueCodeShowsOnceEveryDraftOfThePlaceIsOnShow() async {
-        defer { self.cleanUp() }
-        let draft = self.bank(2, clips: 1)
-        self.remote.publish([draft], draft: true, number: 12, code: "1a2b3c4d")
-        // Its text cannot be had yet: what is on show is not what the code says.
-        self.remote.lose(draft.package.file)
-        self.network.allowsAutoDownload = false
-        let library = self.library()
-        await library.refresh(destination: .japan, tier: .free)
-        #expect(library.catalogLabel(in: .japan) == "草稿目錄 r12 · 下載中")
-        self.remote.publish([draft], draft: true, code: "1a2b3c4d")
-        await library.refresh(destination: .japan, tier: .free)
-        #expect(library.catalogLabel(in: .japan) == "草稿目錄 r13 · 1a2b3c4d")
-        // The published catalogue has nothing to approve.
-        self.remote.publish([draft], number: 1)
-        await library.refresh(destination: .japan, tier: .free)
-        #expect(library.catalogLabel(in: .japan) == nil)
     }
 }

@@ -146,17 +146,21 @@ struct SceneShelfTests {
     }
 
     @Test
-    func anOlderIndexDoesNotTakeANewerSceneBack() {
+    func theCatalogueTakenSaysWhichRevisionShowsEvenAnOlderOne() {
+        // A draft discarded, or the Debug app signed out: the catalogue taken
+        // lists cafe r2 while r3 is here. Older copies are kept out by number.
         let cafe3 = SceneFixture.stored(
             SceneFixture.sceneJSON("cafe", revision: 3, title: "第三版"),
             media: ["cafe.q0.p1.mp3": "bundled cafe.q0.p1.mp3", "bg-cafe": "photo"]
         )
         let older = SceneFixture.index([SceneFixture.entry(self.cafe2)], groups: self.both)
-        #expect(self.shown(self.contents(older, [cafe3])) == ["cafe r3", "taxi r1"])
-        #expect(self.toFetch(older, [cafe3]).isEmpty)
-        // Not even when the older one was stored and never finished.
-        #expect(self.missing("cafe", older, [self.cafe2, cafe3], files: []).isEmpty)
-        #expect(self.contents(older, [cafe3]).keep.contains(cafe3.file))
+        #expect(self.toFetch(older, [cafe3]) == ["cafe r2"])
+        // Until r2 is all here, the one before it.
+        #expect(self.shown(self.contents(older, [cafe3])) == ["cafe r1", "taxi r1"])
+        #expect(self.missing("cafe", older, [self.cafe2, cafe3], files: []) == ["cafe.q1.p1.mp3"])
+        let here = self.contents(older, [self.cafe2, cafe3], files: [self.newClip])
+        #expect(self.shown(here) == ["cafe r2", "taxi r1"])
+        #expect(here.keep == [self.cafe2.file])
     }
 
     @Test

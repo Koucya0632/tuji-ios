@@ -103,16 +103,26 @@ final class SceneLibrary {
         return self.states[scene.id] ?? .waiting
     }
 
+    private static let placeNames = [Destination.japan.rawValue: "日本", Destination.australia.rawValue: "澳洲"]
+
     /// The draft catalogue's code, for whoever approves it before it is
     /// published: every version, group and order (docs/adr/0006 in the parent
     /// repo). Until every draft of `destination` is on show, what is on
     /// screen is not yet what the code says.
     func catalogLabel(in destination: Destination) -> String? {
         guard let index = self.index, index.channel == .draft, let code = index.code else { return nil }
-        let waiting = index.scenes.contains { entry in
-            entry.draft == true && entry.destination == destination.rawValue && self.onShow[entry.id] != entry.package
+        let drafts = index.scenes.filter { $0.draft == true }
+        let waiting = drafts.contains { entry in
+            entry.destination == destination.rawValue && self.onShow[entry.id] != entry.package
         }
-        return "草稿目錄 r\(index.catalogRevision) · \(waiting ? "下載中" : code)"
+        var label = "草稿目錄 r\(index.catalogRevision) · \(waiting ? "下載中" : code)"
+        // The code publishes every place's drafts, not only those on show here.
+        let elsewhere = drafts.map(\.destination).filter { $0 != destination.rawValue }
+        if !elsewhere.isEmpty {
+            let names = Set(elsewhere).sorted().map { Self.placeNames[$0] ?? $0 }
+            label += " · \(names.joined(separator: "、"))也有草稿"
+        }
+        return label
     }
 
     // MARK: - Fetching
@@ -281,10 +291,13 @@ final class SceneLibrary {
     }
 
     private func fetchMedia(_ id: SceneID, asked: Bool) async {
-        if let running = self.fetches[id] {
+        while let running = self.fetches[id] {
             running.asked = running.asked || asked
+            // Someone is waiting now: leaving Wi-Fi no longer stops it.
+            if asked { running.stopped = false }
             await running.task?.value
-            return
+            // Ended before it heard: what is left is fetched below, on any network.
+            guard asked, !running.failed else { return }
         }
         let missing = self.missing(id)
         guard !missing.isEmpty else { return }

@@ -59,7 +59,7 @@ struct LiveSceneRemote: SceneRemote {
                 onAnyNetwork: onAnyNetwork
             ))
         } catch {
-            throw Self.refusal(error)
+            throw Self.refusal(error, onAnyNetwork: onAnyNetwork)
         }
         try APIError.check(response, data: data)
         return data
@@ -75,9 +75,12 @@ struct LiveSceneRemote: SceneRemote {
         return request
     }
 
-    /// `SceneNetworkRefused` for a request the system held back because of
-    /// the network it is on; anything else as it is.
-    static func refusal(_ error: any Error) -> any Error {
-        (error as? URLError)?.networkUnavailableReason == nil ? error : SceneNetworkRefused()
+    /// `SceneNetworkRefused` for a request kept off mobile data that the
+    /// system held back because of the network it is on; anything else as it
+    /// is. One sent on any network was not refused for being off Wi-Fi (the
+    /// app's own mobile data switched off, say): that is a failure, or an
+    /// opened 場面 would ask again for ever.
+    static func refusal(_ error: any Error, onAnyNetwork: Bool) -> any Error {
+        !onAnyNetwork && (error as? URLError)?.networkUnavailableReason != nil ? SceneNetworkRefused() : error
     }
 }
