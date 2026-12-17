@@ -1,0 +1,270 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "source_url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "total": 1450,
+  "scope": "公開日文學習方向 API，有界詞頭對照；非 DB、圖像或權利驗收",
+  "rows": [
+    {
+      "id": "draft-beer",
+      "word": "生ビール",
+      "chinese": "生啤酒",
+      "imageUrl": "https://img.nexflow.team/word-images/draft-beer-ai-8ee99b8143de.webp",
+      "category": "alcoholic-drinks",
+      "pronunciation": "なまビール",
+      "reading": "なまビール",
+      "readingSegments": [
+        {
+          "ruby": "なま",
+          "text": "生"
+        },
+        {
+          "ruby": null,
+          "text": "ビール"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/draft-beer/ja-JP/1a71c31896ad9c7f3812.mp3"
+      }
+    },
+    {
+      "id": "queue-ticket",
+      "word": "番号札",
+      "chinese": "號碼牌",
+      "imageUrl": "https://img.nexflow.team/word-images/bank-2026-10/queue-ticket-v1-eefde7435a1e.webp",
+      "category": "bank",
+      "pronunciation": "ばんごうふだ",
+      "reading": "ばんごうふだ",
+      "readingSegments": [
+        {
+          "ruby": "ばんごうふだ",
+          "text": "番号札"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/queue-ticket/ja-JP/a71be2f9359535ccc0f1.mp3"
+      }
+    },
+    {
+      "id": "towel",
+      "word": "タオル",
+      "chinese": "毛巾",
+      "imageUrl": "https://img.nexflow.team/word-images/towel.webp",
+      "category": "bathroom",
+      "pronunciation": "タオル",
+      "reading": "タオル",
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/towel/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "futon",
+      "word": "布団",
+      "chinese": "日式床褥",
+      "imageUrl": "https://img.nexflow.team/word-images/futon.webp",
+      "category": "bedroom",
+      "pronunciation": "ふとん",
+      "reading": "ふとん",
+      "readingSegments": [
+        {
+          "ruby": "ふとん",
+          "text": "布団"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/futon/ja-JP/36b6f50e0c694e65654c.mp3"
+      }
+    },
+    {
+      "id": "change-machine",
+      "word": "両替機",
+      "chinese": "兌幣機",
+      "imageUrl": "https://img.nexflow.team/word-images/collecting-hobbies-2026-10/change-machine-v1-4a3dacfc44c4.webp",
+      "category": "collecting-hobbies",
+      "pronunciation": "りょうがえき",
+      "reading": "りょうがえき",
+      "readingSegments": [
+        {
+          "ruby": "りょうがえき",
+          "text": "両替機"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/change-machine/ja-JP/4e3f33b78a2202ceb969.mp3"
+      }
+    },
+    {
+      "id": "plate",
+      "word": "お皿",
+      "chinese": "盤子",
+      "imageUrl": "https://img.nexflow.team/word-images/plate.webp",
+      "category": "kitchen",
+      "pronunciation": "おさら",
+      "reading": "おさら",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "お"
+        },
+        {
+          "ruby": "さら",
+          "text": "皿"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/plate/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "communal-bath",
+      "word": "大浴場",
+      "chinese": "大浴場",
+      "imageUrl": "https://img.nexflow.team/word-images/onsen-ryokan-2026-10/communal-bath-v1-1aae4a8b1187.webp",
+      "category": "onsen-ryokan",
+      "pronunciation": "だいよくじょう",
+      "reading": "だいよくじょう",
+      "readingSegments": [
+        {
+          "ruby": "だいよくじょう",
+          "text": "大浴場"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/communal-bath/ja-JP/662ba0c311f930817159.mp3"
+      }
+    },
+    {
+      "id": "restaurant-bill",
+      "word": "会計伝票",
+      "chinese": "帳單",
+      "imageUrl": "https://img.nexflow.team/word-images/restaurant-2026-10/restaurant-bill-v1-704627ddb540.webp",
+      "category": "restaurant",
+      "pronunciation": "かいけいでんぴょう",
+      "reading": "かいけいでんぴょう",
+      "readingSegments": [
+        {
+          "ruby": "かいけい",
+          "text": "会計"
+        },
+        {
+          "ruby": "でんぴょう",
+          "text": "伝票"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/restaurant-bill/ja-JP/7bd45033c4e33bdc1d34.mp3"
+      }
+    },
+    {
+      "id": "counter-seat",
+      "word": "カウンター席",
+      "chinese": "吧檯座位",
+      "imageUrl": "https://img.nexflow.team/word-images/restaurant-2026-10/counter-seat-v1-f286dc3513e4.webp",
+      "category": "restaurant",
+      "pronunciation": "カウンターせき",
+      "reading": "カウンターせき",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "カウンター"
+        },
+        {
+          "ruby": "せき",
+          "text": "席"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/counter-seat/ja-JP/af4cabd1e0c29d44cd58.mp3"
+      }
+    },
+    {
+      "id": "station-platform",
+      "word": "ホーム",
+      "chinese": "月台",
+      "imageUrl": "https://img.nexflow.team/word-images/station-commuting-2026-10/station-platform-v1-f3a9fcfeec48.webp",
+      "category": "station-commuting",
+      "pronunciation": "ホーム",
+      "reading": "ホーム",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "ホーム"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/station-platform/ja-JP/2b11a4efe789c14ef729.mp3"
+      }
+    },
+    {
+      "id": "transit-ic-card",
+      "word": "交通系ICカード",
+      "chinese": "交通IC卡",
+      "imageUrl": "https://img.nexflow.team/word-images/station-commuting-2026-10/transit-ic-card-v1-6d9539873a80.webp",
+      "category": "station-commuting",
+      "pronunciation": "こうつうけいアイシーカード",
+      "reading": "こうつうけいアイシーカード",
+      "readingSegments": [
+        {
+          "ruby": "こうつうけいアイシーカード",
+          "text": "交通系ICカード"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/transit-ic-card/ja-JP/bed0a28fc1b054da1fce.mp3"
+      }
+    },
+    {
+      "id": "bus-stop-button",
+      "word": "降車ボタン",
+      "chinese": "公車下車鈴",
+      "imageUrl": "https://img.nexflow.team/word-images/bus-stop-button.webp",
+      "category": "transportation",
+      "pronunciation": "こうしゃボタン",
+      "reading": "こうしゃボタン",
+      "readingSegments": [
+        {
+          "ruby": "こうしゃ",
+          "text": "降車"
+        },
+        {
+          "ruby": null,
+          "text": "ボタン"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/bus-stop-button/ja-JP/103812b6a4d01cc6492b.mp3"
+      }
+    },
+    {
+      "id": "ticket-gate",
+      "word": "自動改札機",
+      "chinese": "自動驗票閘門",
+      "imageUrl": "https://img.nexflow.team/word-images/ticket-gate.webp",
+      "category": "transportation",
+      "pronunciation": "じどうかいさつき",
+      "reading": "じどうかいさつき",
+      "readingSegments": [
+        {
+          "ruby": "じどうかいさつき",
+          "text": "自動改札機"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/ticket-gate/ja-JP/e9dba64fe833205dce24.mp3"
+      }
+    }
+  ]
+}
