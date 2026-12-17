@@ -10,7 +10,8 @@
 - 題前：{"en": "You are working at a fictional shop. The manager speaks.", "zh-Hans": "你在虚构店铺上班，主管开始说话。", "zh-Hant": "你在虛構店舖上班，主管開始說話。"}
 - 三語選項（受審外層優先）：["交出下週希望班表 / 交出本週希望班表 / 交出下下週希望班表", "提交下周希望班表 / 提交本周希望班表 / 提交下下周希望班表", "Submit your preferred shifts for next week / Submit your preferred shifts for this week / Submit your preferred shifts for the week after next"]
 - 答後三語解說：{"en": "Submit next week’s shift preferences", "zh-Hans": "交出下周希望班表", "zh-Hant": "交出下週希望班表"}
-- 來源內部正選 ID：底層與外層選項不同，ID 與受審選項的映射待核，不推測。
+- 歷史 stable ID 與受審外層選項的映射未證；以下為本次新賦 ID，不宣稱沿用。
+- 內容部新 ID 提案（非正式、不可題前揭露正選）：[{"new_id": "submit-next-week", "text": {"zh-Hant": "交出下週希望班表", "zh-Hans": "提交下周希望班表", "en": "Submit your preferred shifts for next week"}, "proposed_correct": true}, {"new_id": "submit-this-week", "text": {"zh-Hant": "交出本週希望班表", "zh-Hans": "提交本周希望班表", "en": "Submit your preferred shifts for this week"}, "proposed_correct": false}, {"new_id": "submit-week-after-next", "text": {"zh-Hant": "交出下下週希望班表", "zh-Hans": "提交下下周希望班表", "en": "Submit your preferred shifts for the week after next"}, "proposed_correct": false}]；依同版問句及答後語意判斷，待獨審。
 - 回應："分かりました。"
 - 答後內部狀態（非真實完成）："理解指示並按本店操作；僅示意，不執行現實操作。"
 - 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{"label": "first 来週のシフト希望を出してください。", "sha256": "da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c", "text": "来週のシフト希望を出してください。"}, {"label": "review 来週の希望シフトを提出してください。", "sha256": "1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab", "text": "来週の希望シフトを提出してください。"}, {"label": "review-fast 来週のシフト希望、出してね。", "sha256": "471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e", "text": "来週のシフト希望、出してね。"}, {"label": "回應", "sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb", "text": "分かりました。"}]
@@ -34,7 +35,8 @@
 - 題前：{"en": "You are working at a fictional shop. The manager speaks.", "zh-Hans": "你在虚构店铺上班，主管开始说话。", "zh-Hant": "你在虛構店舖上班，主管開始說話。"}
 - 三語選項（受審外層優先）：["詢問週三能否代班 / 詢問週二能否代班 / 詢問週四能否代班", "询问周三能否代班 / 询问周二能否代班 / 询问周四能否代班", "Ask whether you can cover Wednesday / Ask whether you can cover Tuesday / Ask whether you can cover Thursday"]
 - 答後三語解說：{"en": "Ask whether you can cover Wednesday", "zh-Hans": "询问周三能否代班", "zh-Hant": "詢問週三能否代班"}
-- 來源內部正選 ID：底層與外層選項不同，ID 與受審選項的映射待核，不推測。
+- 歷史 stable ID 與受審外層選項的映射未證；以下為本次新賦 ID，不宣稱沿用。
+- 內容部新 ID 提案（非正式、不可題前揭露正選）：[{"new_id": "cover-wednesday", "text": {"zh-Hant": "詢問週三能否代班", "zh-Hans": "询问周三能否代班", "en": "Ask whether you can cover Wednesday"}, "proposed_correct": true}, {"new_id": "cover-tuesday", "text": {"zh-Hant": "詢問週二能否代班", "zh-Hans": "询问周二能否代班", "en": "Ask whether you can cover Tuesday"}, "proposed_correct": false}, {"new_id": "cover-thursday", "text": {"zh-Hant": "詢問週四能否代班", "zh-Hans": "询问周四能否代班", "en": "Ask whether you can cover Thursday"}, "proposed_correct": false}]；依同版問句及答後語意判斷，待獨審。
 - 回應："水曜日、代われます。"
 - 答後內部狀態（非真實完成）："理解指示並按本店操作；僅示意，不執行現實操作。"
 - 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{"label": "first 水曜日、代わりに入れますか。", "sha256": "48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e", "text": "水曜日、代わりに入れますか。"}, {"label": "review 水曜のシフト、代わってもらえますか。", "sha256": "8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d", "text": "水曜のシフト、代わってもらえますか。"}, {"label": "review-fast 水曜日に代わりに勤務できますか。", "sha256": "73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea", "text": "水曜日に代わりに勤務できますか。"}, {"label": "回應", "sha256": "20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1", "text": "水曜日、代われます。"}]
@@ -58,7 +60,8 @@
 - 題前：{"en": "The manager explains how to report lateness or absence at this fictional shop.", "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。", "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"}
 - 三語選項（受審外層優先）：["遲到或缺勤時打電話聯絡 / 遲到或缺勤時以 app 傳訊主管 / 遲到或缺勤時以電子郵件通知主管", "迟到或缺勤时打电话联系 / 迟到或缺勤时以 app 传讯给主管 / 迟到或缺勤时以电子邮件通知主管", "Call when late or absent / Message the supervisor in the app when late or absent / Email the supervisor when late or absent"]
 - 答後三語解說：{"en": "Call if late or absent", "zh-Hans": "迟到或缺勤时打电话联络", "zh-Hant": "遲到或缺勤時打電話聯絡"}
-- 來源內部正選 ID：底層與外層選項不同，ID 與受審選項的映射待核，不推測。
+- 歷史 stable ID 與受審外層選項的映射未證；以下為本次新賦 ID，不宣稱沿用。
+- 內容部新 ID 提案（非正式、不可題前揭露正選）：[{"new_id": "call-when-late-or-absent", "text": {"zh-Hant": "遲到或缺勤時打電話聯絡", "zh-Hans": "迟到或缺勤时打电话联系", "en": "Call when late or absent"}, "proposed_correct": true}, {"new_id": "app-message-when-late-or-absent", "text": {"zh-Hant": "遲到或缺勤時以 app 傳訊主管", "zh-Hans": "迟到或缺勤时以 app 传讯给主管", "en": "Message the supervisor in the app when late or absent"}, "proposed_correct": false}, {"new_id": "email-when-late-or-absent", "text": {"zh-Hant": "遲到或缺勤時以電子郵件通知主管", "zh-Hans": "迟到或缺勤时以电子邮件通知主管", "en": "Email the supervisor when late or absent"}, "proposed_correct": false}]；依同版問句及答後語意判斷，待獨審。
 - 回應："電話で連絡します。"
 - 答後內部狀態（非真實完成）："理解指示並按本店操作；僅示意，不執行現實操作。"
 - 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{"label": "first 遅刻や欠勤のときは電話してください。", "sha256": "c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1", "text": "遅刻や欠勤のときは電話してください。"}, {"label": "review 遅れるか休むときは電話で連絡してください。", "sha256": "1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855", "text": "遅れるか休むときは電話で連絡してください。"}, {"label": "review-fast 遅刻や欠勤は電話で知らせてね。", "sha256": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5", "text": "遅刻や欠勤は電話で知らせてね。"}, {"label": "回應", "sha256": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6", "text": "電話で連絡します。"}]

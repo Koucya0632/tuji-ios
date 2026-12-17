@@ -40,7 +40,7 @@
 | [real-estate-agent](real-estate-agent-normalized-working.md) | 7 題正選 ID 已由固定內容映射；連帯保証人術語修訂待用戶決定。 | `d429da45c3c5feac12aa985465dc017bff4de7a9b4cfe88a84f80f930cae2af4` |
 | [resort-housekeeping-shift](resort-housekeeping-shift-normalized-working.md) | amenities／備品語義待審；浴場 23:00 歷史個案不可題前展示。 | `a6697c1fcf51d8c11d719659f51ec32ee7bee97c771fa7edc4e8350beab2759a` |
 | [restaurant-waitlist](restaurant-waitlist-normalized-working.md) | estimated-wait 中性題前已採用，須保留三語及原 A 音段；舊題前不可回填。 | `a565fc558af47f561a09c37abeafeec2701afcf4258884d331a55d3636ca5913` |
-| [shift-requests](shift-requests-normalized-working.md) | submit／cover／phone 新外層選項與底層 stable ID 對應未證；read-roster 為三版無聲畫面。 | `940c0fcfac56b20587efd52164cbb0cb3b00f03679c3fe73231ebd3de75d25cf` |
+| [shift-requests](shift-requests-normalized-working.md) | submit／cover／phone 外層選項與歷史 ID 對應未證，已依同版語意提出新賦 ID，待獨審；read-roster 為三版無聲畫面。 | `a628d448e19905790fc71fe10a889f857840cd489016556174a0db8094782b32` |
 | [station-transfer](station-transfer-normalized-working.md) | 站務人員方向與箭頭時序須核，不得推定實際轉乘。 | `931a2e925564ba99cc77c3a13874aba65efd6c82ec23422979ceae86ab7b4dbd` |
 | [timed-entry-tickets](timed-entry-tickets-normalized-working.md) | QR／付款及入場動作與實際完成不同；題前畫面版本待核。 | `c87dd042cc020659bd61b40048008b4e89387e3b7ba46d996e24d06e3da051b4` |
 | [university-class](university-class-normalized-working.md) | 6 題正選 ID 已由固定內容映射；課堂用語及母語待審。 | `dd27631e315ea82cf03b876469952eef18995a28e8e0eebf825d94fa65269fe5` |
@@ -62,3 +62,7 @@
 ## 診所新賦 ID 編製更新
 
 診所 form、temperature、wait 的同版三語受審選項、三問法與答後說明已有唯一意圖並經限定獨審；依[提案](jp-clinic-new-choice-ids-proposal-2026-12-17.md)人工新賦各選項 ID，原題 ID 不變。五場 32 題現為 29 題歷史 ID 可證、3 題使用新賦 ID；這是內容部編製，不宣稱用戶審過 ID 或已正式實作／發布。上文「剩餘三題」為歷史 ID 查核，並非新稿仍無 ID；schema、音畫、母語、時序與 UI 仍待驗，本次工作稿修訂待獨立複核。
+
+## 排班三題新 ID 提案
+
+submit、cover、phone 的外層選項與舊 stable ID 未綁定；依真實同版題級收件、三問法與三語答後辨認唯一意圖，提出人工新賦 ID，題目 ID 不變。詳細來源與各選項見 [提案資料](shift-requests-new-choice-ids-2026-12-17.json)，SHA `53fbc7c8262aa3d21dbeedfc35fab1c033a773efa92b3bc8e38a913c5c6f3b3a`。此為待獨審工作稿，非歷史 ID、用戶審過 ID、正式判分或發布；實作、母語、音畫和 UI 仍待核。
