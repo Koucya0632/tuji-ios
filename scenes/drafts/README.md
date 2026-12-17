@@ -16,17 +16,17 @@
 - [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](station-transfer-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
-- [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。
-- [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。
-- [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。
-- [手機 SIM 申辦（澳洲留學生）](au-phone-sim.md)：6 題；舊來源基底，後續逐題合併待核。
+- [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](timed-entry-tickets-normalized-working.md)（非正式格式；來源與待決見頁）。
+- [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-university-enrolment-normalized-working.md)（非正式格式；來源與待決見頁）。
+- [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-bank-account-normalized-working.md)（非正式格式；來源與待決見頁）。
+- [手機 SIM 申辦（澳洲留學生）](au-phone-sim.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-phone-sim-normalized-working.md)（非正式格式；來源與待決見頁）。
 - [合租看房（澳洲留學生）](au-share-house-inspection.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-share-house-inspection-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [GP 診所櫃台（澳洲留學生）](au-gp-reception.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-gp-reception-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [打工面試（澳洲打工）](au-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-job-interview-normalized-working.md)（非正式格式；時序及待決見頁）。
-- [入職文件（澳洲打工）](au-onboarding-paperwork.md)：6 題；舊來源基底，後續逐題合併待核。
-- [第一班（澳洲打工）](au-first-shift.md)：6 題；舊來源基底，後續逐題合併待核。
+- [入職文件（澳洲打工）](au-onboarding-paperwork.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-onboarding-paperwork-normalized-working.md)（非正式格式；來源與待決見頁）。
+- [第一班（澳洲打工）](au-first-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-first-shift-normalized-working.md)（非正式格式；來源與待決見頁）。
 - [餐廳外場（店員）（澳洲打工）](au-restaurant-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。
-- [飯店房務（店員）（澳洲打工）](au-hotel-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。
+- [飯店房務（店員）（澳洲打工）](au-hotel-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-hotel-housekeeping-shift-normalized-working.md)（非正式格式；來源與待決見頁）。
 - [咖啡店點餐（澳洲旅遊）](au-cafe-order.md)：6 題；舊來源基底，後續逐題合併待核。
 - [Pub 點餐（澳洲旅遊）](au-pub-order.md)：6 題；舊來源基底，後續逐題合併待核。
 - [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-supermarket-self-checkout-normalized-working.md)（非正式格式；時序及待決見頁）。
