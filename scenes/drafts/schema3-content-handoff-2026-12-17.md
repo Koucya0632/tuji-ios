@@ -28,7 +28,7 @@
 | [au-share-house-inspection](au-share-house-inspection-normalized-working.md) | 已採用四語開場須保留但 schema 不具四語場面開場；住戶人數指涉未決。 | `3c0ba67c06f7f1e3fd9c5652ea5f20d0adf5f50b6c1d994d85194516dbbede06` |
 | [au-supermarket-self-checkout](au-supermarket-self-checkout-normalized-working.md) | 原版 30 格僅限特定題／畫面／繁簡，手機新版待審；畫面 stable ID 位置與答後分離。 | `6b1864c6c8278a912a2aabd68144e82fb4e3a9e13c808449d500ab2fe98d978d` |
 | [au-tutorial](au-tutorial-normalized-working.md) | tutor 角色不在 schema3 enum；4 題無口語回應，動作與答後狀態尚無可證原生映射。 | `b615c3f7a2ad35792ea44bc450bb36a597540c55493d06b59be557e2333abd25` |
-| [au-university-enrolment](au-university-enrolment-normalized-working.md) | 8533 完整現行編纂及適用範圍未證，地址題及保險不得推個案。 | `23e3a77d3c79532ae6d2685f164ad98d93b6075a3388824173b9351c8e2e0496` |
+| [au-university-enrolment](au-university-enrolment-normalized-working.md) | 8533 完整現行編纂及適用範圍未證，地址題及保險不得推個案；此次僅加來源重核連結，題目正文未變。 | `6de039e9f05dc2de84de7fc1b6b43ddddbcd4f09caa3d84a72e584a202f91b3d` |
 | [bank-account-opening](bank-account-opening-normalized-working.md) | 6 題正選 ID 可證；card-delivery 已核 v6 原題與同版收件。日文介面新稿未採用，證件及簽名規則限定原銀行。 | `97b2bee8ac52f0ebf4a10cea07244795794b9a0a0709ff2a2631da56cf12997e` |
 | [city-bus](city-bus-normalized-working.md) | 司機與車廂廣播角色、上下車及箭頭時序須核。 | `54e80e1a3cbe5ed14b7b750b391e78782c437af8e2d61b0302ab9db10510aba5` |
 | [clinic-reception](clinic-reception-normalized-working.md) | 7 題中 4 題歷史 ID 可證；form、temperature、wait 依受審三語內容新賦 ID，非歷史 ID，正式整合待核。資格確認書及保險條件不可外推。 | `9e94aaa9147221b48e712c65a53ad6d3e90b34163052d9f78a0cc00818422390` |
