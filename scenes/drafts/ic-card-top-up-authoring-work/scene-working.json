@@ -307,5 +307,15 @@
         "en": "Use that machine to top up. Response: 隣の機械ですね。"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "交通卡加值機",
+    "zh-Hans": "交通卡充值机",
+    "en": "Travel-card top-up machine"
+  },
+  "summary": {
+    "zh-Hant": "在日本，以乘客身分練習閱讀虛構交通卡機台並聽懂站務員說明。",
+    "zh-Hans": "在日本，以乘客身份练习阅读虚构交通卡机器并听懂站务员说明。",
+    "en": "As a passenger in Japan, practise reading a fictional travel-card machine and understanding station staff."
+  }
 }

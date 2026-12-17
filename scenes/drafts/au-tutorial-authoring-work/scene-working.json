@@ -454,5 +454,13 @@
         "audio": "au-tutorial.tutorial-06.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "大學 tutorial",
+    "zh-Hans": "大学 tutorial"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨的虛構大學，以學生身分練習聽懂 tutor 的課堂指示。",
+    "zh-Hans": "在悉尼的虚构大学，以学生身份练习听懂 tutor 的课堂指示。"
+  }
 }

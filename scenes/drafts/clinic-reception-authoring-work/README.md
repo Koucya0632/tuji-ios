@@ -4,13 +4,13 @@
 
 受審資料 SHA `fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3`，12/07 原始收件 SHA `9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88`，隔離 staging SHA `a88e667bbe5a588b86dc692cc7930228592811b4ddc56fbef2cc8dd4d1cb62d6`；本包逐題核對題 ID、來源與題版，7 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。form、temperature、wait 三題選項 ID 為內容部按受審文字新賦，非歷史 ID 或用戶審過 ID；保險資格及結果不得推個人。
 
-目標格式 `schemaVersion: 3`、新場面初始 `revision: 1` 不表示可發布；目的地、客群、權益沿既有隔離 staging，待正式來源與權益核定。title、summary 尚未填；部分題目有 wordIds 工作候選，其餘未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項、正選及答後解說保留。某些無口語回應題保留空回應，不虛構回應；原題 ID 不變。題前不得展示答案及答後個案，角色、動作、畫面、制度與實際 UI 時序仍須核定。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 目標格式 `schemaVersion: 3`、新場面初始 `revision: 1` 不表示可發布；目的地、客群、權益沿既有隔離 staging，待正式來源與權益核定。title、summary 尚未填；部分題目有 wordIds 工作候選，其餘未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項、正選及答後解說保留。某些無口語回應題保留空回應，不虛構回應；原題 ID 不變。題前不得展示答案及答後個案，角色、動作、畫面、制度與實際 UI 時序仍須核定。
 
 `audio-evidence.json` 固定 27 筆同版音軌的文字、來源路徑、可得候選聲線與 SHA，複製的工作包音檔以 bytes 核對，無播放、解碼或合成。未證聲線即 null，不以雜湊冒稱已聽審、已授權或擴大免重聽。歷史內部資料、候選與使用者採用範圍不得混用。
 
 ## 隔離純資料驗證
 
-臨時目錄以 `clinic-reception.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[補錄前歷史日誌](validator.log)有 97 行問題，驗證未通過，涵蓋 title／summary／wordIds、部分問法 ID、角色／說話者／速度／音床／聲線與純動作回應等；逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 臨時目錄以 `clinic-reception.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[補錄前歷史日誌](validator.log)有 97 行問題，驗證未通過，涵蓋 title／summary／wordIds、部分問法 ID、角色／說話者／速度／音床／聲線與純動作回應等；逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
 
 ## 固定 SHA-256
 
@@ -31,7 +31,7 @@
 
 ### 原需求客群加標補齊（待獨立複核）
 
-依原需求第 138 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`，現行 `c0f32175990e5b8f22a4676ca21ba3f3115eb9d33561c59b27f98a33b79ea231`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 依原需求第 138 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`，現行 `c0f32175990e5b8f22a4676ca21ba3f3115eb9d33561c59b27f98a33b79ea231`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
 
 ### 同版題級原始收件（待獨立複核）
 

@@ -377,5 +377,15 @@
         "my-number-card"
       ]
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "東京區役所窗口",
+    "zh-Hans": "东京区政府窗口",
+    "en": "At a Tokyo ward office"
+  },
+  "summary": {
+    "zh-Hant": "在東京的虛構區役所，以辦事者身分練習聽懂窗口人員的說明。",
+    "zh-Hans": "在东京的虚构区政府，以办事者身份练习听懂窗口人员的说明。",
+    "en": "Practise understanding counter staff as a visitor at a fictional ward office in Tokyo."
+  }
 }

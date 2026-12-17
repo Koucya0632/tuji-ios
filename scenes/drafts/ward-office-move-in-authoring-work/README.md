@@ -4,13 +4,13 @@
 
 受審資料 SHA `9f7ed3338951a0bb50ac4b67657c0a2d4dc732428491228477c3c6498aee5f09`、12/07 原始收件 SHA `1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6`、隔離 staging SHA `906d589403cdca5470241659524712319e70dda7f7af4b5880b1e6c14a900865`；6 題逐題核對題 ID、題版及來源。實景外層三語選項優先，歷史正選與來源證據範圍見側車及工作稿；權益沿隔離候選，仍待正式核定。move-05 國民健康保險三語說明修訂待用戶裁決；工作稿舊文僅歷史，不推定已加入或個人資格。
 
-工作稿中的待決題欄位是具標示的歷史內容，不能作產品定案；相關決議、衝突及完整後續紀錄見側車內逐題整理稿。`schemaVersion: 3`／`revision: 1` 只是目標格式與新場初始版本。title、summary 尚未填；部分題目補入 wordIds 工作候選，其餘未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項與答後保留。無口語回應的題目保留空回應；原題 ID 不變。題前不得提前展示答後個案，角色、動作、畫面、制度與 UI 時序仍須核定。
+**以下為 12/18 回覆前歷史紀錄；現況見下方更新。** 工作稿中的待決題欄位是具標示的歷史內容，不能作產品定案；相關決議、衝突及完整後續紀錄見側車內逐題整理稿。`schemaVersion: 3`／`revision: 1` 只是目標格式與新場初始版本。title、summary 尚未填；部分題目補入 wordIds 工作候選，其餘未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項與答後保留。無口語回應的題目保留空回應；原題 ID 不變。題前不得提前展示答後個案，角色、動作、畫面、制度與 UI 時序仍須核定。
 
 `audio-evidence.json` 固定 23 筆音軌文字、來源、可得聲線與 SHA，複製的工作包音檔以 bytes 核對，無播放、解碼或合成。未證聲線記 null，不以雜湊冒稱已聽審、授權或擴大免重聽。個別音檔若不在 staging，以實際來源路徑及同 SHA 原始檔核對；不改舊素材。
 
 ## 隔離純資料驗證
 
-在臨時目錄以 `ward-office-move-in.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[補錄前歷史日誌](validator.log)有 45 行問題，驗證未通過；缺 title／summary／wordIds，以及部分問法 ID、角色／說話者／速度／音床／聲線或純動作回應等，逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
+**以下為 12/18 回覆前歷史紀錄；現況見下方更新。** 在臨時目錄以 `ward-office-move-in.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[補錄前歷史日誌](validator.log)有 45 行問題，驗證未通過；缺 title／summary／wordIds，以及部分問法 ID、角色／說話者／速度／音床／聲線或純動作回應等，逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
 
 ## 固定 SHA-256
 
@@ -31,8 +31,12 @@
 
 ### 原需求客群加標補齊（待獨立複核）
 
-依原需求第 133 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`，現行 `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+**以下為 12/18 回覆前歷史紀錄；現況見下方更新。** 依原需求第 133 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`，現行 `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
 
 ### 同版題級原始收件（待獨立複核）
 
 [依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6.json)原 bytes SHA-256 `1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-ward-realistic-v3-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。
+
+## 2026-12-18 標題摘要
+
+使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`，現行 SHA `c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `5a1e9ed109e3434e9cf07cb1db64f5a89abc5769a1eff70c1c75f395a123d902`，exit 1。不可發布，待獨立複核。

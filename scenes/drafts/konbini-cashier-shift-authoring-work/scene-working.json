@@ -497,5 +497,15 @@
         "audio": "konbini-cashier-shift.konbini-06.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "便利商店收銀（店員）",
+    "zh-Hans": "便利店收银（店员）",
+    "en": "Convenience store cashier"
+  },
+  "summary": {
+    "zh-Hant": "在日本的虛構便利商店擔任收銀店員，練習聽懂客人的需求。",
+    "zh-Hans": "在日本的虚构便利店担任收银店员，练习听懂顾客的需求。",
+    "en": "Practise understanding customers as a cashier at a fictional convenience store in Japan."
+  }
 }

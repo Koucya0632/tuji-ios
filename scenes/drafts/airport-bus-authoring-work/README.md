@@ -12,13 +12,13 @@
 
 ## 刻意保留的缺口
 
-此新場面不在目前或 origin/main 的正式索引，依現行格式及首次版本慣例填入 `schemaVersion: 3`、`revision: 1`；這只是隔離內容的目標格式與初始版本，不代表已完整實作或可發布。候選的 title／summary 和權益資料須確認實際來源及採用範圍，未證的 title／summary 未寫入；destination／audience／access 是隔離候選資料，並非正式採用證據。每題 `wordIds` 未填，條件候選見[圖鑑交接](../airport-bus-atlas-handoff-2026-12-17.md)，不以空列推定允許空圖鑑。沒有將側車的答後個案及回應翻譯塞入不支援的欄位；亦未用未採用的第五題新版英文替換已審文本。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 此新場面不在目前或 origin/main 的正式索引，依現行格式及首次版本慣例填入 `schemaVersion: 3`、`revision: 1`；這只是隔離內容的目標格式與初始版本，不代表已完整實作或可發布。候選的 title／summary 和權益資料須確認實際來源及採用範圍，未證的 title／summary 未寫入；destination／audience／access 是隔離候選資料，並非正式採用證據。每題 `wordIds` 未填，條件候選見[圖鑑交接](../airport-bus-atlas-handoff-2026-12-17.md)，不以空列推定允許空圖鑑。沒有將側車的答後個案及回應翻譯塞入不支援的欄位；亦未用未採用的第五題新版英文替換已審文本。
 
 現行格式／正式 UI 對答前、答後、角色和行李 p3 指向的完整呈現及時序未獲驗證；新圖片使用權、裁切、設備、無障礙、真人盲測與母語／內容審核仍待核。既有聲音音軌涉及使用者已確認範圍，不能以本工作另要求重聽。
 
 ## 純資料驗證
 
-在 `/tmp` 隔離目錄把 `scene-working.json` 命名為 `airport-bus.json` 並複製本工作包 audio 後，執行現有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[結果](validator.log)如實失敗：缺 title、summary、六題 wordIds，以及十二個 review 問法與 first 使用相同候選聲線。沒有自行替換已固定音軌或放寬驗證，聲線需內容與工程另行處理，逐項查找結果見[聲線來源差額](review-voice-trace.md)； [新聲音隔離候選](review-voice-candidates-2026-12-17/README.md)仍待審音及 p3 音床；validator 未證明內容、權利、UI、格式解碼或盲測。此驗證無音訊播放或解碼。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 在 `/tmp` 隔離目錄把 `scene-working.json` 命名為 `airport-bus.json` 並複製本工作包 audio 後，執行現有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[結果](validator.log)如實失敗：缺 title、summary、六題 wordIds，以及十二個 review 問法與 first 使用相同候選聲線。沒有自行替換已固定音軌或放寬驗證，聲線需內容與工程另行處理，逐項查找結果見[聲線來源差額](review-voice-trace.md)； [新聲音隔離候選](review-voice-candidates-2026-12-17/README.md)仍待審音及 p3 音床；validator 未證明內容、權利、UI、格式解碼或盲測。此驗證無音訊播放或解碼。
 
 ## 固定 SHA-256
 

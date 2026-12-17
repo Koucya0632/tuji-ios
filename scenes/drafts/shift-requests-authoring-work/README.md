@@ -4,13 +4,13 @@
 
 固定同版受審資料 SHA `d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0`；隔離來源候選 SHA `e17fa3e07def37b6c515adca26579f596d3caff7fa23139317c2621921162768`。本包有 7 題，逐題對照原收件及來源版本；便利商店以獨立校準整合 v2 和其題級受審交接對照，不混為其他 30 場收件。外層受審三語選項優先，歷史 ID 和新賦 ID 不混同，題目 ID 不變。submit、cover、phone 為內容部新賦 ID，非歷史 ID 或用戶審過 ID；read-roster 無聲畫面各版與穩定位置留側車，不假設真實提交或改班完成。
 
-`schemaVersion: 3`、`revision: 1` 僅為目標格式及新場初版，不代表可發布。未填 title、summary、wordIds 與無證據的問法 ID／role／speaker／speed／ambience／voice；無聲畫面題完整原資料及版位保留側車而不造可執行畫面。目標客群及權益沿既有隔離候選，仍須核定；畫面、回應與動作時序、素材權利、防洩答和 UI 實測未通過或未驗。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅為目標格式及新場初版，不代表可發布。未填 title、summary、wordIds 與無證據的問法 ID／role／speaker／speed／ambience／voice；無聲畫面題完整原資料及版位保留側車而不造可執行畫面。目標客群及權益沿既有隔離候選，仍須核定；畫面、回應與動作時序、素材權利、防洩答和 UI 實測未通過或未驗。
 
 `audio-evidence.json` 固定 24 筆有聲音軌的來源、文字、可得聲線與 SHA；工作檔只核對 bytes 並複製，不播放、解碼或生成。未證聲線記 null，不以雜湊冒稱已聽審、授權或擴大免重聽；無聲題不製造音檔。
 
 ## 隔離純資料驗證
 
-在臨時目錄以 `shift-requests.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[完整日誌](validator.log)有 50 行問題，未通過；包括 title／summary／wordIds，以及部分未證問法欄、無聲畫面、角色或純動作回應等。逐項依日誌，不放寬 guard；因先行欄位缺失而未觸發的檢查不等於通過。母語、權利、盲測和正式 UI 均待核。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 在臨時目錄以 `shift-requests.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[完整日誌](validator.log)有 50 行問題，未通過；包括 title／summary／wordIds，以及部分未證問法欄、無聲畫面、角色或純動作回應等。逐項依日誌，不放寬 guard；因先行欄位缺失而未觸發的檢查不等於通過。母語、權利、盲測和正式 UI 均待核。
 
 ## 固定 SHA-256
 
@@ -25,7 +25,7 @@
 
 ### 原需求客群加標補齊（待獨立複核）
 
-依原需求第 150 行補入加標 `student`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `ba446a170bdfd345a7658880beedb9309623362befbaae0caae930e462aa93a3`，現行 `c353cf5275ec89dde42ceda86d6767d133c27f8682c0bab36e943d638583194e`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `86ab54cca27db16cadcd9ba16db86a99c6ab624fc5a80d0acd2f15d49e1abe98`，exit 1，50 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 依原需求第 150 行補入加標 `student`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `ba446a170bdfd345a7658880beedb9309623362befbaae0caae930e462aa93a3`，現行 `c353cf5275ec89dde42ceda86d6767d133c27f8682c0bab36e943d638583194e`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `86ab54cca27db16cadcd9ba16db86a99c6ab624fc5a80d0acd2f15d49e1abe98`，exit 1，50 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
 
 ### 同版題級原始收件（待獨立複核）
 

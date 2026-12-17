@@ -425,5 +425,13 @@
         "audio": "au-cafe-barista-shift.cafe-06.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "咖啡店吧台（店員）",
+    "zh-Hans": "咖啡店吧台（店员）"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨的虛構咖啡店擔任吧台店員，練習聽懂客人點餐。",
+    "zh-Hans": "在悉尼的虚构咖啡店担任吧台店员，练习听懂顾客点单。"
+  }
 }
