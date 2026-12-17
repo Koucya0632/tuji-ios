@@ -12,7 +12,7 @@
 - [排班與請假（日本打工）](shift-requests.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](shift-requests-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [居酒屋外場（日本打工）](izakaya-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](izakaya-floor-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [度假村旅館房務（日本打工）](resort-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](resort-housekeeping-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
-- [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
+- [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [圖鑑逐題候選](airport-bus-atlas-handoff-2026-12-17.md)（條件候選，未綁定）。
 - [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](station-transfer-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
