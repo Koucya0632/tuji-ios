@@ -1913,5 +1913,22 @@
     "scope": "僅簡中摘要；繁中及 reservation 英文已有側車記錄；不更改 estimated-wait 已採中性題前與原 A 音段。",
     "prior_sidecar_sha256": "4de40e2f840f5336c31ba3c1640e443946f7d1eb690c7460567f285b65b6f789",
     "status": "content_recommendation_pending_independent_review_and_ui_blind_test"
+  },
+  "waitlist_party_size_english_semantic_hint_2026_12_18": {
+    "question_id": "restaurant-waitlist.party-size",
+    "language": "en",
+    "accepted_summary": "As a guest in Japan, practise understanding dialogue and prompts about party size, reservations and waiting.",
+    "summary_phrase": "party size",
+    "correct_choice": "Asks how many people",
+    "distractors": [
+      "Asks your name",
+      "Asks how you will pay"
+    ],
+    "reason": "party size 與正選所詢問的人數主題同義；不提供具體人數。",
+    "recommendation": "建議本題答前不顯示該摘要；內容建議需盲測，非用戶已決 App 時序。",
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "scene_working_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773",
+    "prior_sidecar_sha256": "357657ef0531fbae0686ffd88816db3c623b693cf812e234d7c509e0b60cc56b",
+    "status": "pending_independent_review"
   }
 }
