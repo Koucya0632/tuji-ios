@@ -3,11 +3,11 @@
 僅供審閱，不屬執行 schema、未加入 index、不可發布。下列每場保留固定來源原始文字與欄位；含答案與內部前提，非盲測。固定快照並不證明最新決定、音訊授權或 App 支援，必須逐題與後續收件核對；各場均待獨立審查、母語、時序及素材權利。
 
 - [銀行開戶（日本留學生）](bank-account-opening.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](bank-account-opening-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](bank-account-opening-authoring-work/README.md)（待獨審、不可發布）。
-- [大學留學生窗口報到（日本留學生）](university-international-office.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](university-international-office-normalized-working.md)（非正式格式；待決與版本見頁）。
+- [大學留學生窗口報到（日本留學生）](university-international-office.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](university-international-office-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](university-international-office-authoring-work/README.md)（待獨審、不可發布）。
 - [大學課堂（日本留學生）](university-class.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](university-class-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](university-class-authoring-work/README.md)（待獨審、不可發布）。
-- [real-estate-agent（日本留學生）](real-estate-agent.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](real-estate-agent-normalized-working.md)（非正式格式；待決與版本見頁）。
+- [real-estate-agent（日本留學生）](real-estate-agent.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](real-estate-agent-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](real-estate-agent-authoring-work/README.md)（待獨審、不可發布）。
 - [診所受付（日本留學生）](clinic-reception.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](clinic-reception-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](clinic-reception-authoring-work/README.md)（待獨審、不可發布）。
-- [打工面試（日本打工）](part-time-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](part-time-job-interview-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
+- [打工面試（日本打工）](part-time-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](part-time-job-interview-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](part-time-job-interview-authoring-work/README.md)（待獨審、不可發布）。
 - [上班第一天（日本打工）](first-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](first-shift-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](first-shift-authoring-work/README.md)（待獨審、不可發布）。
 - [排班與請假（日本打工）](shift-requests.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](shift-requests-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [居酒屋外場（日本打工）](izakaya-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](izakaya-floor-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
@@ -32,7 +32,7 @@
 - [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-supermarket-self-checkout-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [青年旅館入住（澳洲旅遊）](au-hostel-check-in.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-hostel-check-in-normalized-working.md)（非正式格式；版本與待決見頁）。
 - [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-beach-lifeguard-normalized-working.md)（非正式格式；時序及待決見頁）。
-- [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
+- [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ward-office-move-in-authoring-work/README.md)（待獨審、不可發布）。
 - [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](konbini-cashier-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。

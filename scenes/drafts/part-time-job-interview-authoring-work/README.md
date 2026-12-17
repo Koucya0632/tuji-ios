@@ -1,0 +1,20 @@
+# part-time-job-interview：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 工作稿；答前／答後、回應譯文、動作、畫面及完整受審資料保存在 `review-sidecar.json`，不得把側車當成題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
+
+受審資料 SHA `c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46`、12/07 原始收件 SHA `ca00ceb1bb0a2c02b8f79c4177b1b07d2fb70c56332cc71e39061cfacf5a2ead`、隔離 staging SHA `b9a791dd33c5e58c9ab33163c8f2f5bb2188278fef9f5a07be3ca6a250abf9b4`；6 題逐題核對題 ID、題版及來源。實景外層三語選項優先，歷史正選與來源證據範圍見側車及工作稿；權益沿隔離候選，仍待正式核定。residence 示在留卡時點 A/B/C 原始選擇未核到，既有來源對是否有後續裁決有衝突；工作稿只保留歷史題版、不可假定選擇或當發布定案。
+
+工作稿中的待決題欄位是具標示的歷史內容，不能作產品定案；相關決議、衝突及完整後續紀錄見側車內逐題整理稿。`schemaVersion: 3`／`revision: 1` 只是目標格式與新場初始版本。未填待核 title、summary、wordIds；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項與答後保留。無口語回應的題目保留空回應；原題 ID 不變。題前不得提前展示答後個案，角色、動作、畫面、制度與 UI 時序仍須核定。
+
+`audio-evidence.json` 固定 24 筆音軌文字、來源、可得聲線與 SHA，複製的工作包音檔以 bytes 核對，無播放、解碼或合成。未證聲線記 null，不以雜湊冒稱已聽審、授權或擴大免重聽。個別音檔若不在 staging，以實際來源路徑及同 SHA 原始檔核對；不改舊素材。
+
+## 隔離純資料驗證
+
+在臨時目錄以 `part-time-job-interview.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[完整日誌](validator.log)有 44 行問題，驗證未通過；缺 title／summary／wordIds，以及部分問法 ID、角色／說話者／速度／音床／聲線或純動作回應等，逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
+
+## 固定 SHA-256
+
+- scene-working.json `89ad9d450918f24e373b74e5e89fc20b14ec96361a86700146bcff619efa1692`
+- review-sidecar.json `fd28b9c116d8bf9d411e7660c9ea83c126b41f3e59cb89aef5c6874f73fe89be`
+- audio-evidence.json `a9ae6bb3c8eafd65d14e89ef2a332d2bb0ab4cf01033ba9bc8c170a4972d1385`
+- validator.log `cf393033954992d0c7c3d69686d4206ad990c7f408f01a473c89580bdb15668c`
