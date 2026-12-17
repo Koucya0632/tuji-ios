@@ -387,5 +387,15 @@
       },
       "kind": "listening"
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "大學留學生窗口",
+    "zh-Hans": "大学留学生窗口",
+    "en": "At the university international office"
+  },
+  "summary": {
+    "zh-Hant": "在日本以學生身分，練習理解有關報到文件與迎新安排的對話與提示。",
+    "zh-Hans": "在日本以学生身份，练习理解有关报到文件与迎新安排的对话和提示。",
+    "en": "As a student in Japan, practise understanding dialogue and prompts about enrolment documents and orientation."
+  }
 }

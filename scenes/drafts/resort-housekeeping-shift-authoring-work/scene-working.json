@@ -378,5 +378,15 @@
         "communal-bath"
       ]
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "旅館房務",
+    "zh-Hans": "旅馆客房服务",
+    "en": "Hotel housekeeping"
+  },
+  "summary": {
+    "zh-Hant": "在日本以房務員身分，練習理解有關房間打掃順序與備品的對話與提示。",
+    "zh-Hans": "在日本以客房服务员身份，练习理解有关房间打扫顺序与备品的对话和提示。",
+    "en": "As a housekeeping worker in Japan, practise understanding dialogue and prompts about room-cleaning priorities and supplies."
+  }
 }

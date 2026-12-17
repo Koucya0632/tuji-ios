@@ -496,5 +496,15 @@
         "audio": "city-bus.change-when-stopped.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "搭公車",
+    "zh-Hans": "搭公交车",
+    "en": "Taking the bus"
+  },
+  "summary": {
+    "zh-Hant": "在日本以乘客身分，練習理解有關上下車、車資與停車提示的對話與提示。",
+    "zh-Hans": "在日本以乘客身份，练习理解有关上下车、车费与停车提示的对话和提示。",
+    "en": "As a passenger in Japan, practise understanding dialogue and prompts about boarding, fares and stop requests."
+  }
 }

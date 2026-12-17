@@ -444,5 +444,13 @@
         "audio": "au-phone-sim.activation.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "電信門市",
+    "zh-Hans": "电信营业厅"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以顧客身分，練習理解有關方案、流量與啟用的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关套餐、流量与启用的对话和提示。"
+  }
 }

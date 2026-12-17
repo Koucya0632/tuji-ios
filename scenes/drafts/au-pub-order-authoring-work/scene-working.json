@@ -443,5 +443,13 @@
         "audio": "au-pub-order.deliver.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "Pub 點餐",
+    "zh-Hans": "Pub 点餐"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以客人身分，練習理解有關附加費、點餐與證件的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关附加费、点餐与证件的对话和提示。"
+  }
 }

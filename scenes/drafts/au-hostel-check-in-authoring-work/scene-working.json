@@ -446,5 +446,13 @@
         "audio": "au-hostel-check-in.kitchen.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "青年旅館入住",
+    "zh-Hans": "青年旅舍入住"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以旅客身分，練習理解有關證件、鑰匙與旅館設施的對話與提示。",
+    "zh-Hans": "在悉尼以旅客身份，练习理解有关证件、钥匙与旅舍设施的对话和提示。"
+  }
 }

@@ -513,5 +513,15 @@
         "audio": "station-transfer.direction.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "車站轉乘詢問",
+    "zh-Hans": "车站换乘询问",
+    "en": "Asking about a transfer"
+  },
+  "summary": {
+    "zh-Hant": "在日本以乘客身分，練習理解有關目的地、月台與轉乘的對話與提示。",
+    "zh-Hans": "在日本以乘客身份，练习理解有关目的地、站台与换乘的对话和提示。",
+    "en": "As a passenger in Japan, practise understanding dialogue and prompts about destinations, platforms and transfers."
+  }
 }

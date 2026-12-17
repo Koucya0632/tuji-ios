@@ -1,0 +1,36 @@
+au-gp-reception.first-visit.phrasings[?]: phrasing id missing
+au-gp-reception.first-visit.phrasings[?]: phrasing id missing
+au-gp-reception.first-visit.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.first-visit: wordIds must be an array
+au-gp-reception.insurance.phrasings[?]: phrasing id missing
+au-gp-reception.insurance.phrasings[?]: phrasing id missing
+au-gp-reception.insurance.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.insurance: wordIds must be an array
+au-gp-reception.new-patient-form.phrasings[?]: phrasing id missing
+au-gp-reception.new-patient-form.phrasings[?]: phrasing id missing
+au-gp-reception.new-patient-form.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.new-patient-form: wordIds must be an array
+au-gp-reception.delay.phrasings[?]: phrasing id missing
+au-gp-reception.delay.phrasings[?]: phrasing id missing
+au-gp-reception.delay.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.delay: wordIds must be an array
+au-gp-reception.fees.phrasings[?]: phrasing id missing
+au-gp-reception.fees.phrasings[?]: phrasing id missing
+au-gp-reception.fees.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.fees: wordIds must be an array
+au-gp-reception.wait.phrasings[?]: phrasing id missing
+au-gp-reception.wait.phrasings[?]: phrasing id missing
+au-gp-reception.wait.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.wait: wordIds must be an array

@@ -378,5 +378,15 @@
       },
       "kind": "listening"
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "大學課堂",
+    "zh-Hans": "大学课堂",
+    "en": "At a university class"
+  },
+  "summary": {
+    "zh-Hant": "在日本以學生身分，練習理解有關教材與課堂活動的對話與提示。",
+    "zh-Hans": "在日本以学生身份，练习理解有关教材与课堂活动的对话和提示。",
+    "en": "As a student in Japan, practise understanding dialogue and prompts about classroom materials and activities."
+  }
 }

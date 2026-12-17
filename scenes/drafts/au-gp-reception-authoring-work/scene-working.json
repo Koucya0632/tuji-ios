@@ -444,5 +444,13 @@
         "audio": "au-gp-reception.wait.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "GP 診所櫃台",
+    "zh-Hans": "GP 诊所柜台"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以就診者身分，練習理解有關初診、保險與等候的對話與提示。",
+    "zh-Hans": "在悉尼以就诊者身份，练习理解有关初诊、保险与等候的对话和提示。"
+  }
 }

@@ -22,3 +22,7 @@
 ### 題級原始收件（待獨立複核）
 
 [原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `3d41a00c2bc872420dde9a387efee72ed40569e6353bb0607dd25758ce103574`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-timed-entry-realistic-v2-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `e82adc98ccaf59ba98594b4698a4a7d2716b2b5a7e5711726885c6b9c7a09363`，現行 SHA `dd7c854237524978966e280a3b95c6f45f3382986953a9831469998bd512e053`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `38c1584522ae664478328d9d1c134968443a2426ac2c54fd8d642bf3aa0dd9fb`，exit 1。不可發布，仍須獨立複核。

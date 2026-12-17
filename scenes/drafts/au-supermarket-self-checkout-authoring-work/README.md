@@ -32,3 +32,7 @@
 ### 五題三版繁簡原始收件（待獨立複核）
 
 [原始匯出](supermarket-30-accepted-original.json)保留原始 bytes，SHA-256 `b17cb29f96b9daacec12135cebab4d6f6e3d43e651eea4974d33bd48d86f4576`；來源 `docs/content/scenes-three-audiences/au-supermarket-30-review-received-v2-2026-12-08/originals/supermarket-new.json`。30 個唯一題目／版本／語言組合均為 accept，限原畫面版本 `46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd`；不包含 help 題、不延伸到手機新版、App、圖片使用權或音訊審核。原件含匯出／決定時間，不含意見文字；未改原判定或場面資料。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `6dcf7c54186e83a2477496af2be08ff29f45a86f811ac467f307a9ca6fac3b55`，現行 SHA `fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `5eadec703b2966206e57293f9e21442dd92da776a7bdea4b952c18c06a47280f`，exit 1。不可發布，仍須獨立複核。

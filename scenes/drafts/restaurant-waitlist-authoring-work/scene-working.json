@@ -510,5 +510,15 @@
         "counter-seat"
       ]
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "餐廳候位",
+    "zh-Hans": "餐厅候位",
+    "en": "Waiting for a restaurant table"
+  },
+  "summary": {
+    "zh-Hant": "在日本以客人身分，練習理解有關人數、預約與候位的對話與提示。",
+    "zh-Hans": "在日本以顾客身份，练习理解有关人数、预约与候位的对话和提示。",
+    "en": "As a guest in Japan, practise understanding dialogue and prompts about party size, reservations and waiting."
+  }
 }

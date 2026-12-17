@@ -300,5 +300,13 @@
         "audio": "au-supermarket-self-checkout.help.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "超市自助結帳",
+    "zh-Hans": "超市自助结账"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以顧客身分，練習理解有關會員、裝袋與付款的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。"
+  }
 }

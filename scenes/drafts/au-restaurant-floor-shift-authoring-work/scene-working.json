@@ -497,5 +497,13 @@
         "audio": "au-restaurant-floor-shift.table-ready.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "餐廳外場",
+    "zh-Hans": "餐厅前厅"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以外場店員身分，練習理解有關帶位、點餐與客人需求的對話與提示。",
+    "zh-Hans": "在悉尼以前厅店员身份，练习理解有关带位、点餐与顾客需求的对话和提示。"
+  }
 }

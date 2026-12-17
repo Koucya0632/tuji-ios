@@ -464,5 +464,15 @@
       },
       "kind": "listening"
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "診所櫃台",
+    "zh-Hans": "诊所柜台",
+    "en": "At the clinic reception"
+  },
+  "summary": {
+    "zh-Hant": "在日本以就診者身分，練習理解有關初診、表格與等候的對話與提示。",
+    "zh-Hans": "在日本以就诊者身份，练习理解有关初诊、表格与等候的对话和提示。",
+    "en": "As a visitor in Japan, practise understanding dialogue and prompts about first visits, forms and waiting."
+  }
 }

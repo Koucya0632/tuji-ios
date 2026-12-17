@@ -34,3 +34,7 @@
 ### 題級原始收件（待獨立複核）
 
 [原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `b3238df6cc7958a72d5bd425f2f2ce6001da5725ebf409c7e15614ca2443b013`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-airport-bus-realistic-v3-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `1e145716e672b1c4d9a41db8148a2c15858f74e0a0f371ec039c33eecf0f4699`，現行 SHA `974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `db9c4be3b0e3524705e350686809a1b076646d74e6cd64fea79a23d97d191611`，exit 1。不可發布，仍須獨立複核。

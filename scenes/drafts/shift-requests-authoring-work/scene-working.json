@@ -418,5 +418,15 @@
         "en": "The Friday shift starts at 17:00."
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "排班與請假",
+    "zh-Hans": "排班与请假",
+    "en": "Rosters and leave"
+  },
+  "summary": {
+    "zh-Hant": "在日本以員工身分，練習理解有關交班表、代班與請假的對話與提示。",
+    "zh-Hans": "在日本以员工身份，练习理解有关提交班表、代班与请假的对话和提示。",
+    "en": "As an employee in Japan, practise understanding dialogue and prompts about roster submissions, shift cover and leave."
+  }
 }

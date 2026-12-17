@@ -32,3 +32,7 @@
 ### 題級原始收件（待獨立複核）
 
 [原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `15e08a459d30d518100f6cd2f5f6c3bcae4377fe8cca14b13e1915462f651457`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-city-bus-realistic-v1-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `a281b26623a39476500d5cb0c049db17cf0dd259af77bc235ef99e06a587d936`，現行 SHA `d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `c99df45036d451112cadda8d14458fa72ee9d53396905cbaf6b1b938206ce50e`，exit 1。不可發布，仍須獨立複核。

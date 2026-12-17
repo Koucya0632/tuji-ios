@@ -371,5 +371,15 @@
       },
       "kind": "listening"
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "打工面試",
+    "zh-Hans": "打工面试",
+    "en": "A part-time job interview"
+  },
+  "summary": {
+    "zh-Hant": "在日本以應徵者身分，練習理解有關到職時間、班次與經驗的對話與提示。",
+    "zh-Hans": "在日本以应聘者身份，练习理解有关入职时间、班次与经验的对话和提示。",
+    "en": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience."
+  }
 }

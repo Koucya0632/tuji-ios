@@ -428,5 +428,13 @@
         "audio": "au-onboarding-paperwork.pay-cycle.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "入職文件",
+    "zh-Hans": "入职文件"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以新員工身分，練習理解有關入職資料、薪資與聯絡人的對話與提示。",
+    "zh-Hans": "在悉尼以新员工身份，练习理解有关入职资料、薪资与联系人的对话和提示。"
+  }
 }

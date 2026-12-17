@@ -446,5 +446,13 @@
         "audio": "au-bank-account.app.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "銀行窗口",
+    "zh-Hans": "银行柜台"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以辦事者身分，練習理解有關身分文件、帳戶與寄卡的對話與提示。",
+    "zh-Hans": "在悉尼以办事者身份，练习理解有关身份证明、账户与寄卡的对话和提示。"
+  }
 }

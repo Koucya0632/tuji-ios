@@ -434,5 +434,15 @@
         "en": "Take the dish to table three"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "居酒屋外場",
+    "zh-Hans": "居酒屋前厅",
+    "en": "Izakaya floor staff"
+  },
+  "summary": {
+    "zh-Hant": "在日本以外場店員身分，練習理解有關飲品、加點與結帳的對話與提示。",
+    "zh-Hans": "在日本以前厅店员身份，练习理解有关饮品、加点与结账的对话和提示。",
+    "en": "As a floor staff member in Japan, practise understanding dialogue and prompts about drinks, additional orders and the bill."
+  }
 }

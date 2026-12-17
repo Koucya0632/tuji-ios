@@ -30,3 +30,7 @@
 ### 同版題級原始收件（待獨立複核）
 
 [依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/96eedce7cea5adb8946e9338c43387149f8cab52f08f3c79a24bfa87c7c1e324.json)原 bytes SHA-256 `96eedce7cea5adb8946e9338c43387149f8cab52f08f3c79a24bfa87c7c1e324`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-shift-requests-realistic-v1-review.json`。側車 7 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `c353cf5275ec89dde42ceda86d6767d133c27f8682c0bab36e943d638583194e`，現行 SHA `f84fd78a5686af62f36675936707273a3df58152e3c47306499fa6e0f6a7d8cb`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `f0f8adbacbd0f3e4b36936b2063c9fd7a2a19101aecd817e66fb0805e6d8c1d0`，exit 1。不可發布，仍須獨立複核。

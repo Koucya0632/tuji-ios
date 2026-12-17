@@ -426,5 +426,13 @@
         "audio": "au-hotel-housekeeping-shift.later.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "飯店房務",
+    "zh-Hans": "酒店客房服务"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以房務員身分，練習理解有關清房、備品與房務通報的對話與提示。",
+    "zh-Hans": "在悉尼以客房服务员身份，练习理解有关清房、备品与客房问题报告的对话和提示。"
+  }
 }

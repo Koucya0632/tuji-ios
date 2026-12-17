@@ -431,5 +431,15 @@
       },
       "kind": "listening"
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "上班第一天",
+    "zh-Hans": "上班第一天",
+    "en": "The first shift"
+  },
+  "summary": {
+    "zh-Hant": "在日本以新員工身分，練習理解有關打卡、制服與休息的對話與提示。",
+    "zh-Hans": "在日本以新员工身份，练习理解有关打卡、制服与休息的对话和提示。",
+    "en": "As a new employee in Japan, practise understanding dialogue and prompts about clocking in, uniforms and breaks."
+  }
 }

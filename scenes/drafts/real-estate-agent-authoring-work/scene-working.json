@@ -479,5 +479,15 @@
         "zh-Hant": "敷金是押金，礼金是禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "不動產公司",
+    "zh-Hans": "房产中介",
+    "en": "At the real estate agency"
+  },
+  "summary": {
+    "zh-Hant": "在日本以找房者身分，練習理解有關入住時間、預算與看房的對話與提示。",
+    "zh-Hans": "在日本以找房者身份，练习理解有关入住时间、预算与看房的对话和提示。",
+    "en": "As a housing seeker in Japan, practise understanding dialogue and prompts about move-in timing, budget and viewings."
+  }
 }

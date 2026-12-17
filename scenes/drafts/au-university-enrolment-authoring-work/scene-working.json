@@ -444,5 +444,13 @@
         "audio": "au-university-enrolment.orientation.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "大學報到窗口",
+    "zh-Hans": "大学报到柜台"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以學生身分，練習理解有關學號、文件與迎新的對話與提示。",
+    "zh-Hans": "在悉尼以学生身份，练习理解有关学号、文件与迎新的对话和提示。"
+  }
 }

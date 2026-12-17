@@ -507,5 +507,15 @@
         "audio": "timed-entry-tickets.large-luggage.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "景點售票窗口",
+    "zh-Hans": "景点售票窗口",
+    "en": "At an attraction ticket counter"
+  },
+  "summary": {
+    "zh-Hant": "在日本以訪客身分，練習理解有關時段、票券與入場的對話與提示。",
+    "zh-Hans": "在日本以访客身份，练习理解有关时段、票券与入场的对话和提示。",
+    "en": "As a visitor in Japan, practise understanding dialogue and prompts about entry times, tickets and admission."
+  }
 }

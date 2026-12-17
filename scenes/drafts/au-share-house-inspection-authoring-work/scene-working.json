@@ -436,5 +436,13 @@
         "audio": "au-share-house-inspection.residents.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "合租看房",
+    "zh-Hans": "合租看房"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以找房者身分，練習理解有關入住、租金與合住條件的對話與提示。",
+    "zh-Hans": "在悉尼以找房者身份，练习理解有关入住、租金与合住条件的对话和提示。"
+  }
 }

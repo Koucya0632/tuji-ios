@@ -32,3 +32,7 @@
 ### 角色文案原始收件（待獨立複核）
 
 [共用原件及四項版本對照](../role-copy-original-2026-12-17/README.md)保留附件與候選 bytes；僅限所列角色或開場文案，不擴及 speaker schema、其他題、音訊、權利或 App。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `1f9b48342852ea589db56cbdde45f4259aecf227bada591eab1548e96138e27d`，現行 SHA `4d10d4d70bdc5683c75caab340fdf271e635450a1598d59486d75485278acec3`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `68aa02d5afd00000e03f7f24a5e2f4f2910377732654b6847e327f8f96dc3f36`，exit 1。不可發布，仍須獨立複核。

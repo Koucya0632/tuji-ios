@@ -393,5 +393,15 @@
         "cash-card"
       ]
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "銀行窗口",
+    "zh-Hans": "银行柜台",
+    "en": "At the bank counter"
+  },
+  "summary": {
+    "zh-Hant": "在日本以辦事者身分，練習理解有關窗口提問、文件與卡片寄送的對話與提示。",
+    "zh-Hans": "在日本以办事者身份，练习理解有关柜台提问、文件与卡片寄送的对话和提示。",
+    "en": "As a visitor in Japan, practise understanding dialogue and prompts about counter questions, documents and card delivery."
+  }
 }

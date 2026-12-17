@@ -22,3 +22,7 @@
 ### 同版題級原始收件（待獨立複核）
 
 [依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed.json)原 bytes SHA-256 `1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed`；來源 `docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-gp-reception-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `dbabb3f50de4fa270d1f5474283c6a0fae74716aac8f0f3a22663e27c6ed0633`，現行 SHA `85ea08173906baa5f9b7cf2e1285aac261665812ef275983cb2e7d2f8401741d`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `6ac935ee888b5d7b081a398c30bdaa41efe9515c1db8d046af9e58887d4d8b72`，exit 1。不可發布，仍須獨立複核。

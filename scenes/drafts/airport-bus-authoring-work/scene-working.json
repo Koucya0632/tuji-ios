@@ -510,5 +510,15 @@
         "audio": "airport-bus.luggage.response.mp3"
       }
     }
-  ]
+  ],
+  "title": {
+    "zh-Hant": "機場巴士售票櫃台",
+    "zh-Hans": "机场巴士售票柜台",
+    "en": "At the airport bus ticket counter"
+  },
+  "summary": {
+    "zh-Hant": "在日本以乘客身分，練習理解有關目的地、車次與行李的對話與提示。",
+    "zh-Hans": "在日本以乘客身份，练习理解有关目的地、车次与行李的对话和提示。",
+    "en": "As a passenger in Japan, practise understanding dialogue and prompts about destinations, departures and luggage."
+  }
 }
