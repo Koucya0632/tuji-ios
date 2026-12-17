@@ -36,3 +36,7 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `a281b26623a39476500d5cb0c049db17cf0dd259af77bc235ef99e06a587d936`，現行 SHA `d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `c99df45036d451112cadda8d14458fa72ee9d53396905cbaf6b1b938206ce50e`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `cb98d1d44857d4daac0897bb12c7744001a59641a1c69447806b5f007980cada`、本版 SHA `baf68afe59365c8041dd95909deb22db2dfe4df661c50db9d28110d0d5e3cde8`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
+
+獨審修正：city-bus.stop-button 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `baf68afe59365c8041dd95909deb22db2dfe4df661c50db9d28110d0d5e3cde8`、現行 SHA `ca0900a278311fcd8cc7f4ed6c0c676f7e17c80383f58b6bb671cd4241c171d7`，待原審複核。

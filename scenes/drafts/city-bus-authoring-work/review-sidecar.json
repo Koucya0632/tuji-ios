@@ -1217,5 +1217,56 @@
         "driver"
       ]
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f",
+    "prior_sidecar_sha256": "cb98d1d44857d4daac0897bb12c7744001a59641a1c69447806b5f007980cada",
+    "records": [
+      {
+        "question_id": "city-bus.stop-button",
+        "language": "zh-Hant",
+        "matched_text": "下車",
+        "accepted_title": "搭公車",
+        "accepted_summary": "在日本以乘客身分，練習理解有關上下車、車資與停車提示的對話與提示。",
+        "correct_choice": "按下車按鈕通知司機",
+        "distractors": [
+          "不按按鈕，用口頭通知司機",
+          "不按按鈕，向司機出示整理券"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。 干擾項包含不按按鈕的否定，必須保留，不能將共同場景當作區分依據。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "city-bus.stop-button",
+        "language": "zh-Hans",
+        "matched_text": "下车",
+        "accepted_title": "搭公交车",
+        "accepted_summary": "在日本以乘客身份，练习理解有关上下车、车费与停车提示的对话和提示。",
+        "correct_choice": "按下车按钮通知司机",
+        "distractors": [
+          "不按按钮，用口头通知司机",
+          "不按按钮，向司机出示整理券"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。 干擾項包含不按按鈕的否定，必須保留，不能將共同場景當作區分依據。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "city-bus.stop-button",
+        "language": "en",
+        "matched_text": "request",
+        "accepted_title": "Taking the bus",
+        "accepted_summary": "As a passenger in Japan, practise understanding dialogue and prompts about boarding, fares and stop requests.",
+        "correct_choice": "Press the stop-request button to notify the driver",
+        "distractors": [
+          "Notify the driver verbally without pressing the button",
+          "Show the driver a numbered ticket without pressing the button"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。 干擾項包含不按按鈕的否定，必須保留，不能將共同場景當作區分依據。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

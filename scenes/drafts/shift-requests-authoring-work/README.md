@@ -34,3 +34,7 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `c353cf5275ec89dde42ceda86d6767d133c27f8682c0bab36e943d638583194e`，現行 SHA `f84fd78a5686af62f36675936707273a3df58152e3c47306499fa6e0f6a7d8cb`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `f0f8adbacbd0f3e4b36936b2063c9fd7a2a19101aecd817e66fb0805e6d8c1d0`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `e62e362addc09b3180798dee378dc670f0ccb71c3b24f797659c70b9e4b758ca`、本版 SHA `c29bc4aa173652026eb55d6f05a482024a7390b56fe37f10202ba5f173b8d705`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
+
+獨審修正：shift-requests.advance 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `c29bc4aa173652026eb55d6f05a482024a7390b56fe37f10202ba5f173b8d705`、現行 SHA `fa11822553eacb5746d131319364db49d72e9e3a4a52d86f8a2af08dd4d723b9`，待原審複核。

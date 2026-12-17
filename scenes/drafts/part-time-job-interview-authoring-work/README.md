@@ -46,3 +46,5 @@
 2026-12-18：使用者指示先依建議方向推進，residence 依來源建議先評估 B，逐字示意及待重製事項見[逐題工作稿](../part-time-job-interview-normalized-working.md) SHA `e34f3f668bcba4f7af3bf8486a7fe2a55bd47e246c1d5d60e24a2fcb99b75db0`；[側車](review-sidecar.json) SHA `ab92f639503605a04e1af8c5e103a6aa937942b528fe86c4eeaacd62f61d2390`。這是製作方向，不代表用戶已審新聲音、專業／母語或 App 已驗；原題及原音保留。
 
 2026-12-18 B 方向補成[完整新題候選](../jp-interview-oral-residence-question-candidate-2026-12-18.md)，SHA `418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f`；僅隔離草稿，原題及原音不改，新 ID、音訊、使用者／母語／專業及防洩答均待審。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `ab92f639503605a04e1af8c5e103a6aa937942b528fe86c4eeaacd62f61d2390`、本版 SHA `d527bbfc7fb42d6d8077a29a69d8b542d7c4063883b9713016d8ff163962c465`；待獨立審查。既有必要安全與加價顯示不變。

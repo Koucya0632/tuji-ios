@@ -1880,5 +1880,38 @@
       "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773"
     }
-  ]
+  ],
+  "waitlist_simplified_summary_visibility_recommendation_2026_12_18": {
+    "entries": [
+      {
+        "question_id": "restaurant-waitlist.party-size",
+        "language": "zh-Hans",
+        "accepted_summary": "在日本以顾客身份，练习理解有关人数、预约与候位的对话和提示。",
+        "matched_text": "人数",
+        "correct_choice": "询问人数",
+        "distractors": [
+          "询问姓名",
+          "询问付款方式"
+        ],
+        "recommendation": "建議該題答前不顯示已採用場面摘要，以免提示唯一正選主題；保留文案，答後或經盲測的受控時點可顯示。此為內容建議，非既定 App 時序。"
+      },
+      {
+        "question_id": "restaurant-waitlist.reservation",
+        "language": "zh-Hans",
+        "accepted_summary": "在日本以顾客身份，练习理解有关人数、预约与候位的对话和提示。",
+        "matched_text": "预约",
+        "correct_choice": "询问是否有预约",
+        "distractors": [
+          "询问要不要点餐",
+          "询问要不要外带"
+        ],
+        "recommendation": "建議該題答前不顯示已採用場面摘要，以免提示唯一正選主題；保留文案，答後或經盲測的受控時點可顯示。此為內容建議，非既定 App 時序。"
+      }
+    ],
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "scene_working_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773",
+    "scope": "僅簡中摘要；繁中及 reservation 英文已有側車記錄；不更改 estimated-wait 已採中性題前與原 A 音段。",
+    "prior_sidecar_sha256": "4de40e2f840f5336c31ba3c1640e443946f7d1eb690c7460567f285b65b6f789",
+    "status": "content_recommendation_pending_independent_review_and_ui_blind_test"
+  }
 }

@@ -52,3 +52,5 @@
 [側車](review-sidecar.json) 記錄摘要與選項重疊的題目及建議答前不展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `41348bbbb51b94a0f3cad3199d75f5d4daafd30d3b1921681fc11b84a1d3f294`，本版 SHA `b0b2c00c673e55dd8062e40abcdd1aa5c0bc3083cfae8846f24bd029bea5a6e6`；既有審查只適用其固定舊版本。本次待獨立複核。
 
 找房 move-in／budget 修正：摘要同時對應正選與另一干擾選項，屬可能線索，不可稱整份摘要唯一指向正選；保守題前限制及盲測待審，App 時序未決。側車前版 SHA `b0b2c00c673e55dd8062e40abcdd1aa5c0bc3083cfae8846f24bd029bea5a6e6`，現行 SHA `c8582d4a5d0833354cf05916754199cb0b2ba3454e2a4dc6bdac6c3a9bd512d5`；本版待原審複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `c8582d4a5d0833354cf05916754199cb0b2ba3454e2a4dc6bdac6c3a9bd512d5`、本版 SHA `c32c48095c283271d508935a269bb9a31d540f1bf6fe8d56c94ee86a5d38304d`；待獨立審查。既有必要安全與加價顯示不變。

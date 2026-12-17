@@ -2167,5 +2167,70 @@
     },
     "source_question_count": 6
   },
-  "candidate_evidence_sha256": "b0486e02581b88293991cdc5b86975e182cc4f08a0a7128cb1d9d7681d0f539c"
+  "candidate_evidence_sha256": "b0486e02581b88293991cdc5b86975e182cc4f08a0a7128cb1d9d7681d0f539c",
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739",
+    "prior_sidecar_sha256": "3702ca66ad3aeb9583656f9788b4514aeaa56fe56a4bff76f9fa74b0c54c727b",
+    "records": [
+      {
+        "question_id": "au-first-shift.clock-in",
+        "language": "zh-Hant",
+        "matched_text": "打卡",
+        "accepted_title": "第一班",
+        "accepted_summary": "在雪梨以新員工身分，練習理解有關打卡、班表與求助的對話與提示。",
+        "correct_choice": "開始上班時在 app 打卡",
+        "distractors": [
+          "在 app 查看班表",
+          "在 app 查看說明"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-first-shift.clock-in",
+        "language": "zh-Hans",
+        "matched_text": "打卡",
+        "accepted_title": "第一班",
+        "accepted_summary": "在悉尼以新员工身份，练习理解有关打卡、班表与求助的对话和提示。",
+        "correct_choice": "开始上班时在 app 打卡",
+        "distractors": [
+          "在 app 查看排班表",
+          "在 app 查看帮助"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-first-shift.roster",
+        "language": "zh-Hant",
+        "matched_text": "班表",
+        "accepted_title": "第一班",
+        "accepted_summary": "在雪梨以新員工身分，練習理解有關打卡、班表與求助的對話與提示。",
+        "correct_choice": "在 app 查看班表",
+        "distractors": [
+          "在 app 上班打卡",
+          "在 app 查看說明"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-first-shift.roster",
+        "language": "zh-Hans",
+        "matched_text": "班表",
+        "accepted_title": "第一班",
+        "accepted_summary": "在悉尼以新员工身份，练习理解有关打卡、班表与求助的对话和提示。",
+        "correct_choice": "在 app 查看排班表",
+        "distractors": [
+          "在 app 上班打卡",
+          "在 app 查看帮助"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

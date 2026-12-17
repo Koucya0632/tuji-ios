@@ -1041,5 +1041,40 @@
       "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "1543e581c989740215264e67a3c165d1c6c307bf12982f55efa6da680af66809"
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "1543e581c989740215264e67a3c165d1c6c307bf12982f55efa6da680af66809",
+    "prior_sidecar_sha256": "ac5e51bc413b92bf8170a006d8b390d86eb78acf9800cf29722c9782a51ea741",
+    "records": [
+      {
+        "question_id": "station-transfer.destination",
+        "language": "zh-Hant",
+        "matched_text": "目的",
+        "accepted_title": "車站轉乘詢問",
+        "accepted_summary": "在日本以乘客身分，練習理解有關目的地、月台與轉乘的對話與提示。",
+        "correct_choice": "詢問目的站",
+        "distractors": [
+          "詢問出發時間",
+          "詢問票價"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "station-transfer.destination",
+        "language": "zh-Hans",
+        "matched_text": "目的",
+        "accepted_title": "车站换乘询问",
+        "accepted_summary": "在日本以乘客身份，练习理解有关目的地、站台与换乘的对话和提示。",
+        "correct_choice": "询问目的站",
+        "distractors": [
+          "询问出发时间",
+          "询问票价"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

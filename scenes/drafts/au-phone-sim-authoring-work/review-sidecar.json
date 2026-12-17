@@ -1513,5 +1513,27 @@
         "wordIds": []
       }
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e",
+    "prior_sidecar_sha256": "73760e8edd8aa555a1673193b26213c1bbb5a5f192498666ee458bd988701320",
+    "records": [
+      {
+        "question_id": "au-phone-sim.data",
+        "language": "zh-Hans",
+        "matched_text": "流量",
+        "accepted_title": "电信营业厅",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关套餐、流量与启用的对话和提示。",
+        "correct_choice": "询问需要多少流量",
+        "distractors": [
+          "询问通话对象",
+          "询问手机品牌"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

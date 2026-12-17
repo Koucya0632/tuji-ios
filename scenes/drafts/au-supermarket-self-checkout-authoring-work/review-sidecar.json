@@ -1923,5 +1923,27 @@
       "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b"
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b",
+    "prior_sidecar_sha256": "875ab8b12bab20698c237baaff01c58ccb7ae81127556d9ae66532bbfc22387e",
+    "records": [
+      {
+        "question_id": "au-supermarket-self-checkout.bagging",
+        "language": "zh-Hans",
+        "matched_text": "装袋",
+        "accepted_title": "超市自助结账",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。",
+        "correct_choice": "把商品放到装袋区",
+        "distractors": [
+          "把商品放回货架",
+          "直接离开"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

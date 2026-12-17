@@ -2641,5 +2641,55 @@
       "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf"
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf",
+    "prior_sidecar_sha256": "bb7713c9404bd88ee6ab1024ae05506334df9900dd78bafa8e1a19e0b84e9913",
+    "records": [
+      {
+        "question_id": "au-job-interview.availability",
+        "language": "zh-Hant",
+        "matched_text": "可上班",
+        "accepted_title": "打工面試",
+        "accepted_summary": "在雪梨以應徵者身分，練習理解有關可上班時間、經驗與到職的對話與提示。",
+        "correct_choice": "哪些日子可上班",
+        "distractors": [
+          "何時領薪水",
+          "有多少工作經驗"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-job-interview.availability",
+        "language": "zh-Hans",
+        "matched_text": "可上班",
+        "accepted_title": "打工面试",
+        "accepted_summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。",
+        "correct_choice": "哪些日子可上班",
+        "distractors": [
+          "何时领工资",
+          "有多少工作经验"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-job-interview.experience",
+        "language": "zh-Hans",
+        "matched_text": "经验",
+        "accepted_title": "打工面试",
+        "accepted_summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。",
+        "correct_choice": "是否有餐厅工作经验",
+        "distractors": [
+          "是否要预订餐厅",
+          "是否喜欢餐厅食物"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

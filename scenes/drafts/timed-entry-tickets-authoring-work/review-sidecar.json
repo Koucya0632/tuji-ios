@@ -1077,5 +1077,68 @@
         }
       }
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "dd7c854237524978966e280a3b95c6f45f3382986953a9831469998bd512e053",
+    "prior_sidecar_sha256": "8ae302bf074c10da3e6c4d882e0f28eeebdafa20078e7873a1334ef8615a16f4",
+    "records": [
+      {
+        "question_id": "timed-entry-tickets.time-slot",
+        "language": "zh-Hant",
+        "matched_text": "時段",
+        "accepted_title": "景點售票窗口",
+        "accepted_summary": "在日本以訪客身分，練習理解有關時段、票券與入場的對話與提示。",
+        "correct_choice": "詢問想要哪個入場時段",
+        "distractors": [
+          "詢問要停留幾小時",
+          "詢問幾號出口"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "timed-entry-tickets.time-slot",
+        "language": "zh-Hans",
+        "matched_text": "时段",
+        "accepted_title": "景点售票窗口",
+        "accepted_summary": "在日本以访客身份，练习理解有关时段、票券与入场的对话和提示。",
+        "correct_choice": "询问想要哪个入场时段",
+        "distractors": [
+          "询问要停留几小时",
+          "询问几号出口"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "timed-entry-tickets.ticket-count",
+        "language": "zh-Hant",
+        "matched_text": "票券",
+        "accepted_title": "景點售票窗口",
+        "accepted_summary": "在日本以訪客身分，練習理解有關時段、票券與入場的對話與提示。",
+        "correct_choice": "詢問票券張數",
+        "distractors": [
+          "詢問入場時段",
+          "詢問付款金額"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "timed-entry-tickets.ticket-count",
+        "language": "zh-Hans",
+        "matched_text": "票券",
+        "accepted_title": "景点售票窗口",
+        "accepted_summary": "在日本以访客身份，练习理解有关时段、票券与入场的对话和提示。",
+        "correct_choice": "询问票券张数",
+        "distractors": [
+          "询问入场时段",
+          "询问付款金额"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

@@ -1487,5 +1487,40 @@
         "wordIds": []
       }
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "dc93124a00a8214112ceea25e2c26602ec83af35f690090b2c40a3f84d157322",
+    "prior_sidecar_sha256": "cd03865c3a3210789d823e32e9ad9d26df0c007714bf04d33b30dd21b705aa56",
+    "records": [
+      {
+        "question_id": "au-bank-account.account-type",
+        "language": "zh-Hant",
+        "matched_text": "帳戶",
+        "accepted_title": "銀行窗口",
+        "accepted_summary": "在雪梨以辦事者身分，練習理解有關身分文件、帳戶與寄卡的對話與提示。",
+        "correct_choice": "詢問想開哪類帳戶",
+        "distractors": [
+          "詢問提款卡顏色",
+          "詢問現金金額"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "au-bank-account.account-type",
+        "language": "zh-Hans",
+        "matched_text": "账户",
+        "accepted_title": "银行柜台",
+        "accepted_summary": "在悉尼以办事者身份，练习理解有关身份证明、账户与寄卡的对话和提示。",
+        "correct_choice": "询问想开哪类账户",
+        "distractors": [
+          "询问提款卡颜色",
+          "询问现金金额"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

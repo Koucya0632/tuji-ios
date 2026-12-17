@@ -36,3 +36,7 @@
 ## 已接受摘要的答前限制
 
 [側車](review-sidecar.json) 記錄同字直接指向唯一正選的題目及答前不可展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `b0eabbc1968efdbb8bf207476573b05e30223aa0e6763b577683420b885b6c9a`，本版 SHA `bb7713c9404bd88ee6ab1024ae05506334df9900dd78bafa8e1a19e0b84e9913`；既有審查只適用其固定舊版本。本次待獨立複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `bb7713c9404bd88ee6ab1024ae05506334df9900dd78bafa8e1a19e0b84e9913`、本版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
+
+獨審修正：au-job-interview.availability 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`、現行 SHA `363406c506d7e1e839056aec60359e0a9a3a55d2caa0c5d605c5d39998bad627`，待原審複核。

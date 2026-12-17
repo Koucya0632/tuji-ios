@@ -2078,5 +2078,40 @@
       "scene_working_sha256": "cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1",
       "classification": "可能線索；摘要同時涉及多個選項"
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1",
+    "prior_sidecar_sha256": "c8582d4a5d0833354cf05916754199cb0b2ba3454e2a4dc6bdac6c3a9bd512d5",
+    "records": [
+      {
+        "question_id": "real-estate-agent.viewing",
+        "language": "zh-Hant",
+        "matched_text": "看房",
+        "accepted_title": "不動產公司",
+        "accepted_summary": "在日本以找房者身分，練習理解有關入住時間、預算與看房的對話與提示。",
+        "correct_choice": "問是否要看房",
+        "distractors": [
+          "問是否簽約",
+          "問是否退房"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "real-estate-agent.viewing",
+        "language": "zh-Hans",
+        "matched_text": "看房",
+        "accepted_title": "房产中介",
+        "accepted_summary": "在日本以找房者身份，练习理解有关入住时间、预算与看房的对话和提示。",
+        "correct_choice": "问是否要看房",
+        "distractors": [
+          "问是否签约",
+          "问是否退房"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

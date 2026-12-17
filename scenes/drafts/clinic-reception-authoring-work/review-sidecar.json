@@ -2011,5 +2011,41 @@
       "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc"
     }
-  ]
+  ],
+  "title_summary_semantic_hints_2026_12_18": {
+    "records": [
+      {
+        "question_id": "clinic-reception.first-visit",
+        "language": "zh-Hant",
+        "accepted_summary": "在日本以就診者身分，練習理解有關初診、表格與等候的對話與提示。",
+        "summary_phrase": "初診",
+        "correct_phrase": "第一次來",
+        "correct_choice": "問是否第一次來",
+        "distractors": [
+          "問是否已付費",
+          "問是否要看房"
+        ],
+        "reason": "前者與唯一正選所問主題語義對應，並未給出完整個案答案；不表示已通過盲測。",
+        "recommendation": "建議本題答前不顯示該摘要，實際時序與盲測仍待驗。"
+      },
+      {
+        "question_id": "clinic-reception.first-visit",
+        "language": "zh-Hans",
+        "accepted_summary": "在日本以就诊者身份，练习理解有关初诊、表格与等候的对话和提示。",
+        "summary_phrase": "初诊",
+        "correct_phrase": "第一次来",
+        "correct_choice": "问是否第一次来",
+        "distractors": [
+          "问是否已付款",
+          "问是否要看房"
+        ],
+        "reason": "前者與唯一正選所問主題語義對應，並未給出完整個案答案；不表示已通過盲測。",
+        "recommendation": "建議本題答前不顯示該摘要，實際時序與盲測仍待驗。"
+      }
+    ],
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "scene_sha256": "2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc",
+    "prior_sidecar_sha256": "e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b",
+    "status": "pending_independent_review"
+  }
 }

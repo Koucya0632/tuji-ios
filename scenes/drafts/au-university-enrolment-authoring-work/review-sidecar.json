@@ -1563,5 +1563,27 @@
       "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "99e3cf4228ec9722ab163a66eacc14055b57d73498eb922e1493dc05a80e137f"
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "99e3cf4228ec9722ab163a66eacc14055b57d73498eb922e1493dc05a80e137f",
+    "prior_sidecar_sha256": "f64a5b0bce9be5c433611f3022c55431204a40990eb607d177eb759a9257c642",
+    "records": [
+      {
+        "question_id": "au-university-enrolment.student-number",
+        "language": "zh-Hans",
+        "matched_text": "学号",
+        "accepted_title": "大学报到柜台",
+        "accepted_summary": "在悉尼以学生身份，练习理解有关学号、文件与迎新的对话和提示。",
+        "correct_choice": "询问学号",
+        "distractors": [
+          "询问电话号码",
+          "询问班级人数"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

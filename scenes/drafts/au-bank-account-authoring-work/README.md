@@ -32,3 +32,5 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `64a15c5b104f1d7c779c1cfaa0209b60b8ad5b86a1b68632878f9e124758e06e`，現行 SHA `dc93124a00a8214112ceea25e2c26602ec83af35f690090b2c40a3f84d157322`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `c959c2d0fd4f0bc245d3a3041b4ddc7e6ccc256c8b1aeaf1a825fd0b5bef55db`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `cd03865c3a3210789d823e32e9ad9d26df0c007714bf04d33b30dd21b705aa56`、本版 SHA `195523f9273956721f456ac80d6049d140d20ffce8966e7ed2bb40ea4cdb25e1`；待獨立審查。既有必要安全與加價顯示不變。

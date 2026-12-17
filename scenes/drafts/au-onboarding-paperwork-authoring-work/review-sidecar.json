@@ -2710,5 +2710,40 @@
     },
     "summary": "new editorial, Japanese missing and pending review"
   },
-  "candidate_evidence_sha256": "2865999e201932480b1d2e1e22a4987ff91e00a51a630227f95bce7a63c5edd5"
+  "candidate_evidence_sha256": "2865999e201932480b1d2e1e22a4987ff91e00a51a630227f95bce7a63c5edd5",
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "e24355cf48578afb10fb9d97f2e80fd767ed13623b6e11a8fec303143daec1f2",
+    "prior_sidecar_sha256": "fb88ceed0fb26a5a890b294d03ae30c84ac6be05d7177d6518d0be7c1c3e767d",
+    "records": [
+      {
+        "question_id": "au-onboarding-paperwork.emergency",
+        "language": "zh-Hant",
+        "matched_text": "聯絡人",
+        "accepted_title": "入職文件",
+        "accepted_summary": "在雪梨以新員工身分，練習理解有關入職資料、薪資與聯絡人的對話與提示。",
+        "correct_choice": "提供緊急聯絡人",
+        "distractors": [
+          "提供主管姓名",
+          "提供上班地址"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "au-onboarding-paperwork.emergency",
+        "language": "zh-Hans",
+        "matched_text": "联系人",
+        "accepted_title": "入职文件",
+        "accepted_summary": "在悉尼以新员工身份，练习理解有关入职资料、薪资与联系人的对话和提示。",
+        "correct_choice": "提供紧急联系人",
+        "distractors": [
+          "提供主管姓名",
+          "提供上班地址"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

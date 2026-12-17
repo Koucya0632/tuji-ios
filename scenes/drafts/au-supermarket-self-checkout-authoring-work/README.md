@@ -40,3 +40,5 @@
 ## 已接受摘要的答前限制
 
 [側車](review-sidecar.json) 記錄同字直接指向唯一正選的題目及答前不可展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `64eec0cbdd5a949432793fc37e40e4acb5cc97d80f5fc20089c5d7f047bb9431`，本版 SHA `875ab8b12bab20698c237baaff01c58ccb7ae81127556d9ae66532bbfc22387e`；既有審查只適用其固定舊版本。本次待獨立複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `875ab8b12bab20698c237baaff01c58ccb7ae81127556d9ae66532bbfc22387e`、本版 SHA `d08d7c7bad8e14cc85c60a09c9a145e9b8deee6011a68bd0da5ef96d30fc7f62`；待獨立審查。既有必要安全與加價顯示不變。

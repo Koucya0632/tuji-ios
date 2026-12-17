@@ -2423,5 +2423,27 @@
     "direction": "B 選考面試口頭確認，不要求選考出示在留卡；新問法、新 ID、文字和語音重製與審查待完成",
     "normalized_sha256": "e34f3f668bcba4f7af3bf8486a7fe2a55bd47e246c1d5d60e24a2fcb99b75db0",
     "prior_sidecar_sha256": "602d85cd5cec1bc2305d89e3e7a0bafd097f1eedf510f6e0371507f163c5525a"
+  },
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3",
+    "prior_sidecar_sha256": "ab92f639503605a04e1af8c5e103a6aa937942b528fe86c4eeaacd62f61d2390",
+    "records": [
+      {
+        "question_id": "part-time-job-interview.experience",
+        "language": "zh-Hans",
+        "matched_text": "经验",
+        "accepted_title": "打工面试",
+        "accepted_summary": "在日本以应聘者身份，练习理解有关入职时间、班次与经验的对话和提示。",
+        "correct_choice": "询问是否有餐饮店工作经验",
+        "distractors": [
+          "询问有没有制服",
+          "询问今天是否上班"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
   }
 }

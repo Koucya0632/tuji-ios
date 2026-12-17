@@ -4329,5 +4329,28 @@
       },
       "new_choice_id_evidence": null
     }
-  ]
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "f84fd78a5686af62f36675936707273a3df58152e3c47306499fa6e0f6a7d8cb",
+    "prior_sidecar_sha256": "e62e362addc09b3180798dee378dc670f0ccb71c3b24f797659c70b9e4b758ca",
+    "records": [
+      {
+        "question_id": "shift-requests.advance",
+        "language": "en",
+        "matched_text": "leave",
+        "accepted_title": "Rosters and leave",
+        "accepted_summary": "As an employee in Japan, practise understanding dialogue and prompts about roster submissions, shift cover and leave.",
+        "correct_choice": "Tell you to give advance notice when taking leave",
+        "distractors": [
+          "Say same-day notice is sufficient",
+          "Ask a customer to notify the manager"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
 }

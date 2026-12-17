@@ -2335,5 +2335,40 @@
       "sha256": "2edadc581fc82ccc8188fe542511f419b2f524575c8559fbad58531101a95a58",
       "scope": "共用審稿頁十二題各自題級版本可採用，不代表其他圖像版、畫面工具、音訊、使用權或 App 全部獲准。"
     }
+  },
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "f4b933f69715f80dcd2b9c1f25fe33e2a9f447615ff39deafb6acd81d2c5b924",
+    "prior_sidecar_sha256": "ddb26a30c0af331de34f569a860f96144b149651a37a5c8c23a9f617176c4690",
+    "records": [
+      {
+        "question_id": "au-cafe-order.takeaway",
+        "language": "zh-Hant",
+        "matched_text": "外帶",
+        "accepted_title": "咖啡店點餐",
+        "accepted_summary": "在雪梨以客人身分，練習理解有關附加費、飲品與外帶的對話與提示。",
+        "correct_choice": "詢問內用或外帶",
+        "distractors": [
+          "詢問杯量",
+          "詢問名字"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "au-cafe-order.takeaway",
+        "language": "zh-Hans",
+        "matched_text": "外带",
+        "accepted_title": "咖啡店点餐",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关附加费、饮品与外带的对话和提示。",
+        "correct_choice": "询问堂食或外带",
+        "distractors": [
+          "询问杯量",
+          "询问名字"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
   }
 }
