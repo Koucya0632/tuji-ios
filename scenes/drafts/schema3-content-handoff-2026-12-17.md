@@ -10,7 +10,7 @@
 
 | 場面 | 本場需處理的具體內容或映射 | 來源固定 |
 | --- | --- | --- |
-| [airport-bus](airport-bus-normalized-working.md) | 候車／乘車視覺與題後目的地個案須按已審版本及時序核實。 | `a2f5a63adec544c72404b9cf52e52217bb66e60d4115939583083662020ee5da` |
+| [airport-bus](airport-bus-normalized-working.md) | 候車／乘車視覺與題後目的地個案須按已審版本及時序核實；行李題選項已依 v3 外層修正，待重新獨審。 | `f0e33f66f24bebcbb3acf396b89495ab084a7d917b21b942ba3369f602198ae1` |
 | [au-airport-train](au-airport-train-normalized-working.md) | 站務角色、06 無聲閘門 stable ID 及 02 較新同一卡首次前提／答後站費須保留。 | `189f655bf882cd6fc7276db8efb01bf68d491b13199721f24db3de8b9bc27eac` |
 | [au-bank-account](au-bank-account-normalized-working.md) | 地址題動作方案待用戶決定；TFN 與利息扣繳依銀行和個案限定。 | `26d08ba35b69c146ff6cf1ac4a6520378909ff6daf6a17e4286df3b04ed873b2` |
 | [au-beach-lifeguard](au-beach-lifeguard-normalized-working.md) | lifeguard 角色不在 schema3 enum；安全補充須答對／錯／跳立即顯示，跳過進度與跨題未決。 | `06eaefe86f068241063fe859af9754a9df3064b1612c6263d3b72e9622959a03` |

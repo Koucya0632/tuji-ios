@@ -1,0 +1,220 @@
+{
+  "clips": [
+    {
+      "id": "airport-bus.destination.p1",
+      "text": "どちらまでですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "07e25e4d2d0ef33256c6e0f05d1ec6fc2707b4a54926995695a82b145f2b349f",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.destination.p1.mp3",
+      "candidate_file": "07e25e4d2d0ef33256c6e0f05d1ec6fc2707b4a54926995695a82b145f2b349f.mp3",
+      "working_file": "airport-bus.destination.p1.mp3"
+    },
+    {
+      "id": "airport-bus.destination.p2",
+      "text": "行き先はどちらですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d631d2b235d595050f1077999b9bf88e4bd3a6a85eedbeb80b4f194f8dcbd186",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.destination.p2.mp3",
+      "candidate_file": "d631d2b235d595050f1077999b9bf88e4bd3a6a85eedbeb80b4f194f8dcbd186.mp3",
+      "working_file": "airport-bus.destination.p2.mp3"
+    },
+    {
+      "id": "airport-bus.destination.p3",
+      "text": "どちらへ行かれますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "391514c082eb40dd01f5e1274b1b49f91ec6b3ec81d5bf4b805924538937225f",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/airport-bus.destination.p3.mix.mp3",
+      "candidate_file": "391514c082eb40dd01f5e1274b1b49f91ec6b3ec81d5bf4b805924538937225f.mp3",
+      "working_file": "airport-bus.destination.p3.mp3"
+    },
+    {
+      "id": "airport-bus.destination.response",
+      "text": "中央駅までです。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "9dca2c36b6f5a3e5de1ed68474da796b7f58c13d08f7211519e8f3e6637c69c0",
+      "source": "scenes-jp-travel-01/accepted-pronunciation-2026-12-02/airport-bus.destination.response.mp3",
+      "candidate_file": "9dca2c36b6f5a3e5de1ed68474da796b7f58c13d08f7211519e8f3e6637c69c0.mp3",
+      "working_file": "airport-bus.destination.response.mp3"
+    },
+    {
+      "id": "airport-bus.departure-time.p1",
+      "text": "何時のバスになさいますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "86a08ebe89f45a0199ec6448160b98d64c3a277819d9770635d703c2440ecb35",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.departure-time.p1.mp3",
+      "candidate_file": "86a08ebe89f45a0199ec6448160b98d64c3a277819d9770635d703c2440ecb35.mp3",
+      "working_file": "airport-bus.departure-time.p1.mp3"
+    },
+    {
+      "id": "airport-bus.departure-time.p2",
+      "text": "ご希望の便は何時ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "7ffab774fbea3420ce82600f0bc7a3f8b09cc55e9b815fd726ac26b026466b8f",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.departure-time.p2.mp3",
+      "candidate_file": "7ffab774fbea3420ce82600f0bc7a3f8b09cc55e9b815fd726ac26b026466b8f.mp3",
+      "working_file": "airport-bus.departure-time.p2.mp3"
+    },
+    {
+      "id": "airport-bus.departure-time.p3",
+      "text": "何時の便をご利用ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "ac84294439c0656506d957f6d28452f9aadb54fb8e4d124dda35f2eba8c032e7",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/airport-bus.departure-time.p3.mix.mp3",
+      "candidate_file": "ac84294439c0656506d957f6d28452f9aadb54fb8e4d124dda35f2eba8c032e7.mp3",
+      "working_file": "airport-bus.departure-time.p3.mp3"
+    },
+    {
+      "id": "airport-bus.departure-time.response",
+      "text": "10時の便をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "f063a80430a96cf24a92043aeb88eb07561f580ab1a0f410de9fce1765911814",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.departure-time.response.mp3",
+      "candidate_file": "f063a80430a96cf24a92043aeb88eb07561f580ab1a0f410de9fce1765911814.mp3",
+      "working_file": "airport-bus.departure-time.response.mp3"
+    },
+    {
+      "id": "airport-bus.party-size.p1",
+      "text": "何名様ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.party-size.p1.mp3",
+      "candidate_file": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789.mp3",
+      "working_file": "airport-bus.party-size.p1.mp3"
+    },
+    {
+      "id": "airport-bus.party-size.p2",
+      "text": "ご乗車は何名様ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "bc40d55929c39d6c89355da5f739c3e5bb61118d021797b9458cc9b17cca90ba",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.party-size.p2.mp3",
+      "candidate_file": "bc40d55929c39d6c89355da5f739c3e5bb61118d021797b9458cc9b17cca90ba.mp3",
+      "working_file": "airport-bus.party-size.p2.mp3"
+    },
+    {
+      "id": "airport-bus.party-size.p3",
+      "text": "お客様は何名様でしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "9c812fdb587b9f6dfcf705ebfefa239096803caf1e8446b64b33f0c09abd0054",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/airport-bus.party-size.p3.mix.mp3",
+      "candidate_file": "9c812fdb587b9f6dfcf705ebfefa239096803caf1e8446b64b33f0c09abd0054.mp3",
+      "working_file": "airport-bus.party-size.p3.mp3"
+    },
+    {
+      "id": "airport-bus.party-size.response",
+      "text": "大人二人です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "83cb5a625d4f0da65f6809e848f12c6907c31efedf3dfa7484a375ad2f4881e2",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.party-size.response.mp3",
+      "candidate_file": "83cb5a625d4f0da65f6809e848f12c6907c31efedf3dfa7484a375ad2f4881e2.mp3",
+      "working_file": "airport-bus.party-size.response.mp3"
+    },
+    {
+      "id": "airport-bus.one-way.p1",
+      "text": "片道ですか、往復ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "851ea40bdd7e95f915b4718c708a7379dc7f5f374721422ee0aa10b9f72bbb41",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.one-way.p1.mp3",
+      "candidate_file": "851ea40bdd7e95f915b4718c708a7379dc7f5f374721422ee0aa10b9f72bbb41.mp3",
+      "working_file": "airport-bus.one-way.p1.mp3"
+    },
+    {
+      "id": "airport-bus.one-way.p2",
+      "text": "片道と往復、どちらになさいますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "5eaa64118deefd25bad577817c8dabf870210b0f030308f78f32dd723f4c0a5e",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.one-way.p2.mp3",
+      "candidate_file": "5eaa64118deefd25bad577817c8dabf870210b0f030308f78f32dd723f4c0a5e.mp3",
+      "working_file": "airport-bus.one-way.p2.mp3"
+    },
+    {
+      "id": "airport-bus.one-way.p3",
+      "text": "片道か往復か、どちらですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "161d1b71d1f9f27c63de01828e63c3731c59bfe6da6218efbc11eeb6e1b1be82",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/airport-bus.one-way.p3.mix.mp3",
+      "candidate_file": "161d1b71d1f9f27c63de01828e63c3731c59bfe6da6218efbc11eeb6e1b1be82.mp3",
+      "working_file": "airport-bus.one-way.p3.mp3"
+    },
+    {
+      "id": "airport-bus.one-way.response",
+      "text": "片道でお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "9be532aa40b85a7797c8cbf14b19d535522dca9cf31cc886d441e3d2e9fadf9c",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.one-way.response.mp3",
+      "candidate_file": "9be532aa40b85a7797c8cbf14b19d535522dca9cf31cc886d441e3d2e9fadf9c.mp3",
+      "working_file": "airport-bus.one-way.response.mp3"
+    },
+    {
+      "id": "airport-bus.boarding-point.p1",
+      "text": "バスは３番乗り場から出ます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "5fa7dffef5ea0c4314a77e562c64293d212458aac2179c4b955588e6c3db26bb",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.boarding-point.p1.mp3",
+      "candidate_file": "5fa7dffef5ea0c4314a77e562c64293d212458aac2179c4b955588e6c3db26bb.mp3",
+      "working_file": "airport-bus.boarding-point.p1.mp3"
+    },
+    {
+      "id": "airport-bus.boarding-point.p2",
+      "text": "乗り場は３番です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "04247b3b6fb19441499e152694117fbc9f254979230de5725c2a50b758209abc",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.boarding-point.p2.mp3",
+      "candidate_file": "04247b3b6fb19441499e152694117fbc9f254979230de5725c2a50b758209abc.mp3",
+      "working_file": "airport-bus.boarding-point.p2.mp3"
+    },
+    {
+      "id": "airport-bus.boarding-point.p3",
+      "text": "３番乗り場からご乗車ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "33b8d3861eb189e2ce1ac735cd0c00703f93db84653384a48204b9ade99a714c",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/airport-bus.boarding-point.p3.mix.mp3",
+      "candidate_file": "33b8d3861eb189e2ce1ac735cd0c00703f93db84653384a48204b9ade99a714c.mp3",
+      "working_file": "airport-bus.boarding-point.p3.mp3"
+    },
+    {
+      "id": "airport-bus.boarding-point.response",
+      "text": "３番ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b6e9497823d43b4b0660de401cf17f253bfd16c54c2aab8cae6b18e1d80159b4",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.boarding-point.response.mp3",
+      "candidate_file": "b6e9497823d43b4b0660de401cf17f253bfd16c54c2aab8cae6b18e1d80159b4.mp3",
+      "working_file": "airport-bus.boarding-point.response.mp3"
+    },
+    {
+      "id": "airport-bus.luggage.p1",
+      "text": "大きなお荷物はトランクにお預けください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c9f6921aaaa711bbcd10d106f9670f369bdf4280d4cbc61ba8457dc0a568940c",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.luggage.p1.mp3",
+      "candidate_file": "c9f6921aaaa711bbcd10d106f9670f369bdf4280d4cbc61ba8457dc0a568940c.mp3",
+      "working_file": "airport-bus.luggage.p1.mp3"
+    },
+    {
+      "id": "airport-bus.luggage.p2",
+      "text": "大きい荷物はトランクへお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "06943ed69ea9db33f8ac7ee554d0403f524561449756a98909ca03e169de6db6",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.luggage.p2.mp3",
+      "candidate_file": "06943ed69ea9db33f8ac7ee554d0403f524561449756a98909ca03e169de6db6.mp3",
+      "working_file": "airport-bus.luggage.p2.mp3"
+    },
+    {
+      "id": "airport-bus.luggage.p3",
+      "text": "大きなお荷物はこちらのトランクにお預けください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "855ca716d283f7e4b37963bc7c838f20d80d8d3660d65d01cf187437621bc766",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/airport-bus.luggage.p3.mix.mp3",
+      "candidate_file": "855ca716d283f7e4b37963bc7c838f20d80d8d3660d65d01cf187437621bc766.mp3",
+      "working_file": "airport-bus.luggage.p3.mp3"
+    },
+    {
+      "id": "airport-bus.luggage.response",
+      "text": "お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "859e95d7bc75c071e13b042e9248b66e8d5dadadcad4332867d81d1fb6dba7e7",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/airport-bus.luggage.response.mp3",
+      "candidate_file": "859e95d7bc75c071e13b042e9248b66e8d5dadadcad4332867d81d1fb6dba7e7.mp3",
+      "working_file": "airport-bus.luggage.response.mp3"
+    }
+  ]
+}

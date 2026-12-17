@@ -68,13 +68,14 @@
 
 - 已收題版 `a1285e6f4b0eb95123c142e20ba0d18738e9ba98db523788950184e2f9352090`；來源版 `856a8836ac1ef5bea0512dcdeb1ed20c2cffa48a77220fb8114c857630f1c2d0`；題級可採用，未記逐語審核。
 - 題前（歷史版本）：{"en": "With one large suitcase, you are speaking with staff beside the bus.", "zh-Hans": "你带着一件大行李，在巴士旁与工作人员对话。", "zh-Hant": "你帶著一件大行李，在巴士旁與工作人員對話。"}
-- 選項（繁簡英）：[{"id": "a", "text": {"en": "Give the large bag to staff for the luggage compartment", "zh-Hans": "大行李交给工作人员放进行李舱", "zh-Hant": "大行李交給工作人員放進行李艙"}}, {"id": "b", "text": {"en": "Take the bag to your seat", "zh-Hans": "把行李带上座位", "zh-Hant": "把行李帶上座位"}}, {"id": "c", "text": {"en": "Leave the bag at the ticket counter", "zh-Hans": "把行李留在售票柜台", "zh-Hant": "把行李留在售票櫃台"}}]
-- 來源內部正選 ID：`a`。
+- 受審外層選項（繁簡英；實驗性新賦 ID，非歷史 ID）：[{"correct": true, "id": "experiment-8b2f1506d7d84e76f80e4eefd8255f7217b54053d4073e99a0672bb18dcbee2d", "text": {"en": "Give the large bag to staff for the luggage compartment", "zh-Hans": "大行李交给工作人员放进行李舱", "zh-Hant": "大行李交給工作人員放進行李艙"}}, {"correct": false, "id": "experiment-40316c2be38f47b6c51cfdd5f942f89e022d222bea6334293665a2eee4f4bf9f", "text": {"en": "Retrieve the large bag from the luggage compartment", "zh-Hans": "从行李舱取出已寄放的大行李", "zh-Hant": "從行李艙取出已寄放的大行李"}}, {"correct": false, "id": "experiment-a946b2d66674ca1d327cfb4af62698707eba8de0a4fb55e77ffa29f2e36e4c0b", "text": {"en": "Give a small carry-on item to staff for the luggage compartment", "zh-Hans": "把小型随身物品交给工作人员放进行李舱", "zh-Hant": "把小型隨身物品交給工作人員放進行李艙"}}]
+- 正選文字「大行李交給工作人員放進行李艙」；受審外層未證歷史 stable ID，上列實驗性 ID 出自候選，非使用者審定 ID。內層舊選項（帶上座位／留售票櫃台）僅為歷史，不用作此版。
 - 回應：お願いします。
 - 答後三語：{"en": {"after_example": "You have one large suitcase; staff point to the luggage compartment.", "before": "With one large suitcase, you are speaking with staff beside the bus.", "correct_feedback": "トランク is the luggage compartment under the bus.", "original_context": "You have one large suitcase; staff point to the luggage compartment.", "response": "お願いします。", "response_translation": "Yes, please."}, "zh-Hans": {"after_example": "你带着一件大行李，工作人员指着巴士下方行李舱。", "before": "你带着一件大行李，在巴士旁与工作人员对话。", "correct_feedback": "トランク指车身下方的行李舱。", "original_context": "你带着一件大行李，工作人员指着巴士下方行李舱。", "response": "お願いします。", "response_translation": "麻烦您了。"}, "zh-Hant": {"after_example": "你帶著一件大行李，工作人員指著巴士下方行李艙。", "before": "你帶著一件大行李，在巴士旁與工作人員對話。", "correct_feedback": "トランク在此指車身下方的行李艙。", "original_context": "你帶著一件大行李，工作人員指著巴士下方行李艙。", "response": "お願いします。", "response_translation": "麻煩您了。"}}
 - 答後狀態（內部）：正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。
 - 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{"label": "p1 大きなお荷物はトランクにお預けください。", "sha256": "c9f6921aaaa711bbcd10d106f9670f369bdf4280d4cbc61ba8457dc0a568940c", "text": "大きなお荷物はトランクにお預けください。"}, {"label": "p2 大きい荷物はトランクへお願いします。", "sha256": "06943ed69ea9db33f8ac7ee554d0403f524561449756a98909ca03e169de6db6", "text": "大きい荷物はトランクへお願いします。"}, {"label": "p3 大きなお荷物はこちらのトランクにお預けください。", "sha256": "855ca716d283f7e4b37963bc7c838f20d80d8d3660d65d01cf187437621bc766", "text": "大きなお荷物はこちらのトランクにお預けください。"}, {"label": "response お願いします。", "sha256": "859e95d7bc75c071e13b042e9248b66e8d5dadadcad4332867d81d1fb6dba7e7", "text": "お願いします。"}]
 - 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。
+
 
 ## 尚待整合
 

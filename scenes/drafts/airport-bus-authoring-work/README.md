@@ -1,0 +1,28 @@
+# 機場巴士：結構化內容工作包
+
+**不可發布、不可載入正式 App；含答案，非盲測。待獨立審查。** `scene-working.json` 是未完成的可編輯欄位集合，不宣稱是有效 schema 3 場面。原題前／答後、內部背景、回應譯文、動作及受審資料原文保存在 `review-sidecar.json`；來源的 `原題資料` 為歷史材料，不能取代其外層已受審選項。`candidate_reviewed_context` 是後續候選，特別是第五題新英文尚未採用。工作包不在正式 index。
+
+## 來源與映射
+
+- 受審 v3 `jp-airport-bus-realistic-v3-2026-12-04/data.json` SHA `5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13`；2026-12-07 原始收件 SHA `b3238df6cc7958a72d5bd425f2f2ce6001da5725ebf409c7e15614ca2443b013`。每題 receipt 的題目及來源版本與資料相同；逐題收件及三語上下文見 sidecar。
+- 文字、正選及聲線參考已獨審隔離候選 `native-airport-bus-v5-candidate-v2-2026-12-10/DO-NOT-SHIP-candidate/DO-NOT-SHIP-airport-bus.json` SHA `55be47a29d117d2c526b221d5918d8a2bf530a11c419dbad6e37cc3bf9253f76`，不是 schema 3 接線或較新候選獲用戶採用。逐語三語選項均比對 v3 的外層 `review_text.選項`。前五題的選項 ID 對應同版內層文字及內部正選；第六題三個 `experiment-…` 是隔離候選的新賦識別，不是受審歷史 ID，正選文字仍需以內容證據獨立複核。題目 ID 沒改。
+- 第六題原整理稿誤用了舊內層兩個干擾選項；現已改為 v3 實際受審外層選項，舊版只列歷史。修正後工作稿待重新獨審，舊審查不自動涵蓋新版本。
+- `audio-evidence.json` 按每題三問法及回應保留文字、候選聲線、原資料相對路徑、原候選檔名、工作檔名與 SHA。24 檔逐 bytes 核對後複製至工作包；僅改工作包中的檔名以符合 schema 命名，內容不變，未播放／解碼。雜湊或複製均不證聽審或音訊權利。
+- 背景、指示牌、行李箱、箭頭與 12/07 收件的映射、使用權與 p3 時序見[視覺來源交接](../airport-bus-visual-provenance-2026-12-17.md)。副檔中的資料與原審稿一致，不能直接當題前畫面。
+
+## 刻意保留的缺口
+
+此新場面不在目前或 origin/main 的正式索引，依現行格式及首次版本慣例填入 `schemaVersion: 3`、`revision: 1`；這只是隔離內容的目標格式與初始版本，不代表已完整實作或可發布。候選的 title／summary 和權益資料須確認實際來源及採用範圍，未證的 title／summary 未寫入；destination／audience／access 是隔離候選資料，並非正式採用證據。每題 `wordIds` 未填，條件候選見[圖鑑交接](../airport-bus-atlas-handoff-2026-12-17.md)，不以空列推定允許空圖鑑。沒有將側車的答後個案及回應翻譯塞入不支援的欄位；亦未用未採用的第五題新版英文替換已審文本。
+
+現行格式／正式 UI 對答前、答後、角色和行李 p3 指向的完整呈現及時序未獲驗證；新圖片使用權、裁切、設備、無障礙、真人盲測與母語／內容審核仍待核。既有聲音音軌涉及使用者已確認範圍，不能以本工作另要求重聽。
+
+## 純資料驗證
+
+在 `/tmp` 隔離目錄把 `scene-working.json` 命名為 `airport-bus.json` 並複製本工作包 audio 後，執行現有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[結果](validator.log)如實失敗：缺 title、summary、六題 wordIds，以及十二個 review 問法與 first 使用相同候選聲線。沒有自行替換已固定音軌或放寬驗證，聲線需內容與工程另行處理；validator 未證明內容、權利、UI、格式解碼或盲測。此驗證無音訊播放或解碼。
+
+## 固定 SHA-256
+
+- scene-working.json `1e145716e672b1c4d9a41db8148a2c15858f74e0a0f371ec039c33eecf0f4699`
+- review-sidecar.json `ce35897297776f388031a647d5e46ff336c15729773b5f4383fb98a330553302`
+- audio-evidence.json `c81ad0dd1881138a15102e200ee1d84ea6942b3329892cf9039d833fa3d8fab5`
+- validator.log `115aa47c0badf3a6388666cc197edf03f011232bece8c9d402f54df0e47bbbb6`

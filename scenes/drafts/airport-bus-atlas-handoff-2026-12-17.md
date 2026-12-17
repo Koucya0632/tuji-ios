@@ -1,6 +1,6 @@
 # 日本機場巴士：逐題圖鑑候選
 
-此為內容提案，非正式 `wordIds`、新增詞條或發布。六題問法及題前／答後見[逐題稿](airport-bus-normalized-working.md)，SHA `a2f5a63adec544c72404b9cf52e52217bb66e60d4115939583083662020ee5da`；已受審實景 `data.json` SHA `5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13`；12/07 收件僅限其題級版本，不能推定逐語或圖鑑使用已獲批准。下表題版與舊逐題核對的本機固定證據 `DO-NOT-SHIP-atlas-review.json` SHA `034d270d6583f8367ab418eebb24ef656ab6feb99c6354171f05c057b67850a4` 一致；該舊證據產於 2026-12-08，不代表當日後所有內容未變。
+此為內容提案，非正式 `wordIds`、新增詞條或發布。六題問法及題前／答後見[逐題稿](airport-bus-normalized-working.md)，當時 SHA `a2f5a63adec544c72404b9cf52e52217bb66e60d4115939583083662020ee5da`（歷史版；行李題選項已依受審外層更正，現行 SHA `f0e33f66f24bebcbb3acf396b89495ab084a7d917b21b942ba3369f602198ae1`，待重新獨審）；已受審實景 `data.json` SHA `5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13`；12/07 收件僅限其題級版本，不能推定逐語或圖鑑使用已獲批准。下表題版與舊逐題核對的本機固定證據 `DO-NOT-SHIP-atlas-review.json` SHA `034d270d6583f8367ab418eebb24ef656ab6feb99c6354171f05c057b67850a4` 一致；該舊證據產於 2026-12-08，不代表當日後所有內容未變。
 
 2026-12-17 以既有只讀 SELECT 查詢 `bus-stop`、`suitcase` 的正式主詞資料，[查詢結果](airport-bus-atlas-published-2026-12-17.json) SHA `0681ce3244c27f5f8477760cd0c4c0b6665c087e52d17267ff673261d0aedc7e`：兩筆均 published、未刪除；分別為「バス停／公車站」及「スーツケース／行李箱」。查詢僅限兩個 ID 和其日文／中文欄位，非全部發布圖鑑、非兩地完整查重。`suitcase` 為旅行用箱形袋具，並非所有行李；`bus-stop` 為乘客上下車之指定站點，不自動等於機場乘車處標示。兩個 ID 現在的圖像實際內容／權利未在本次讀取；2026-12-08 查詢有 403，舊記錄也不證本次 HTTP 狀態。
 
