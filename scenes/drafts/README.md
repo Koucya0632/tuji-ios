@@ -12,11 +12,11 @@
 - [排班與請假（日本打工）](shift-requests.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](shift-requests-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [居酒屋外場（日本打工）](izakaya-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](izakaya-floor-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [度假村旅館房務（日本打工）](resort-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](resort-housekeeping-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
-- [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [圖鑑逐題候選](airport-bus-atlas-handoff-2026-12-17.md)（條件候選，未綁定）。 [視覺來源及權利交接](airport-bus-visual-provenance-2026-12-17.md)（待獨審、權利與時序未驗）。 [結構化內容工作包](airport-bus-authoring-work/README.md)（不可發布；待獨審）。
-- [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](station-transfer-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](station-transfer-authoring-work/README.md)（待獨審、不可發布）。
+- [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [圖鑑逐題候選](airport-bus-atlas-handoff-2026-12-17.md)（條件候選，未綁定）。 [視覺來源及權利交接](airport-bus-visual-provenance-2026-12-17.md)（待獨審、權利與時序未驗）。 [結構化內容工作包](airport-bus-authoring-work/README.md)（來源限定複核完成；不得發布）。
+- [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](station-transfer-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](station-transfer-authoring-work/README.md)（來源限定複核完成；不得發布）。
 - [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
-- [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](timed-entry-tickets-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](timed-entry-tickets-authoring-work/README.md)（待獨審、不可發布）。
+- [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](timed-entry-tickets-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](timed-entry-tickets-authoring-work/README.md)（來源限定複核完成；不得發布）。
 - [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-university-enrolment-normalized-working.md)（非正式格式；來源與待決見頁）。 [8533 限定來源重核（2026-12-17）](au-8533-recheck-2026-12-17.md)：完整現行編纂與個別適用仍待核。
 - [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-bank-account-normalized-working.md)（非正式格式；來源與待決見頁）。
 - [手機 SIM 申辦（澳洲留學生）](au-phone-sim.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-phone-sim-normalized-working.md)（非正式格式；來源與待決見頁）。
@@ -112,3 +112,5 @@ IC 04 歷史畫面已有題前線索疑慮，後續中性方案仍需確認；�
 [澳洲打工度假六場圖鑑逐題交接](au-work-atlas-handoff-2026-12-17.md)：37 題條件候選與工作權、稅務、退休金及過敏界線，未寫正式 wordIds，待獨立審查。
 
 [澳洲旅遊六場圖鑑逐題交接](au-travel-atlas-handoff-2026-12-17.md)：36 題條件候選與附加費／海灘安全時序，未寫正式 wordIds，待獨立審查。
+
+[日本三場工作包限定複核紀錄](jp-three-authoring-review-2026-12-17.md)：逐題與音檔雜湊核對範圍、驗證未通過項及未驗限制。
