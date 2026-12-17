@@ -70,7 +70,7 @@
 - 題前：{"en": "You are serving tables; a customer speaks to you.", "zh-Hans": "你是外场店员，客人向你说话。", "zh-Hant": "你是外場店員，客人向你說話。"}
 - 三語選項（受審外層優先）：["客人要求結帳 / 客人要求換座位 / 客人要求菜單", "客人要求结帐 / 客人要求换座位 / 客人要求菜单", "The customer asks for the bill / The customer asks to change seats / The customer asks for the menu"]
 - 答後三語解說：{"en": "The customer asks for the bill", "zh-Hans": "客人要求结帐", "zh-Hant": "客人要求結帳"}
-- 來源內部正選 ID：底層與外層選項不同，ID 與受審選項的映射待核，不推測。
+- **可證歷史正選 ID（僅內部）：`a`。** 受審外層選項與內層三語 stable ID 清單逐字一致；同版收件及來源 ID 證據見 `jp-bill-bath-choice-ids-2026-12-17.json`。不得題前顯示。
 - 回應："かしこまりました。"
 - 答後內部狀態（非真實完成）："理解指示並按本店操作；僅示意，不執行現實操作。"
 - 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{"label": "first お会計をお願いします。", "sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd", "text": "お会計をお願いします。"}, {"label": "review お勘定をお願いします。", "sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd", "text": "お勘定をお願いします。"}, {"label": "review-fast すみません、お会計をお願いします。", "sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed", "text": "すみません、お会計をお願いします。"}, {"label": "回應", "sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b", "text": "かしこまりました。"}]

@@ -70,7 +70,7 @@
 - 題前：{"en": "You are working at a fictional inn. A guest speaks.", "zh-Hans": "你在虚构旅馆工作，客人开始说话。", "zh-Hant": "你在虛構旅館工作，房客開始說話。"}
 - 三語選項（受審外層優先）：["房客詢問大浴場開放到何時 / 房客詢問大浴場在哪裡 / 房客詢問早餐何時開始", "房客询问大浴场开放到何时 / 房客询问大浴场在哪里 / 房客询问早餐何时开始", "The guest asks when the communal bath closes / The guest asks where the communal bath is / The guest asks when breakfast starts"]
 - 答後三語解說：{"en": "The guest asks when the communal bath closes", "zh-Hans": "房客询问大浴场开放到何时", "zh-Hant": "房客詢問大浴場開放到何時"}
-- 來源內部正選 ID：底層與外層選項不同，ID 與受審選項的映射待核，不推測。
+- **可證歷史正選 ID（僅內部）：`a`。** 受審外層選項與內層三語 stable ID 清單逐字一致；同版收件及來源 ID 證據見 `jp-bill-bath-choice-ids-2026-12-17.json`。不得題前顯示。
 - 回應："二十三時までです。"
 - 答後內部狀態（非真實完成）："理解指示並按本店操作；僅示意，不執行現實操作。"
 - 原題內層 23:00 題前為歷史案例，不是本版採用題前；此個案不得提前揭示。

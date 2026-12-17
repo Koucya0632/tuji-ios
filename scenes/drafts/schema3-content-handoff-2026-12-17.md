@@ -34,11 +34,11 @@
 | [clinic-reception](clinic-reception-normalized-working.md) | 7 題中 4 題歷史 ID 可證；form、temperature、wait 依受審三語內容新賦 ID，非歷史 ID，正式整合待核。資格確認書及保險條件不可外推。 | `9e94aaa9147221b48e712c65a53ad6d3e90b34163052d9f78a0cc00818422390` |
 | [first-shift](first-shift-normalized-working.md) | 勤務結束、休息語氣待母語；員工卡模擬與真實打卡不可混同。 | `1974906f5970482b939a5c9d2788c7f2a39d85d48d524cea48b3518ddfe493a6` |
 | [ic-card-top-up](ic-card-top-up-normalized-working.md) | topup-04 既有題前視覺線索風險未解；三版 stable ID／位置與屏幕狀態需保留。 | `fa22b264ea0dacfc0b9c3eb3f562d0d812823a244ab214f6b8f69ce5dec98178` |
-| [izakaya-floor-shift](izakaya-floor-shift-normalized-working.md) | 顧客／店員角色及答後行動時序須核，不得把回答當完成服務。 | `a2bd92cea84cf29b4b9e9265388491f684db01bc60c092d81a16033616f1fe1d` |
+| [izakaya-floor-shift](izakaya-floor-shift-normalized-working.md) | 顧客／店員角色及答後行動時序須核，不得把回答當完成服務。 | `8c8234a75f91acb0b8417955b2f5e07a32dee5b85ce4353cfd132a0064378ee5` |
 | [konbini-cashier-shift](konbini-cashier-shift-normalized-working.md) | 店員／顧客角色與答後操作時序需映射，真設備及圖片權利待核。 | `077c80f41a704f30c90602b6041139922744b2bbac92a4830facaa72d647c802` |
 | [part-time-job-interview](part-time-job-interview-normalized-working.md) | residence 示卡時序 A/B/C 原始裁決未核到；不可猜或以舊問法視為定稿。 | `75ffe959b2e8b142e5a25112d61777e32d7be1e82004b581e4a648abe7a50157` |
 | [real-estate-agent](real-estate-agent-normalized-working.md) | 7 題正選 ID 已由固定內容映射；連帯保証人術語修訂待用戶決定。 | `d429da45c3c5feac12aa985465dc017bff4de7a9b4cfe88a84f80f930cae2af4` |
-| [resort-housekeeping-shift](resort-housekeeping-shift-normalized-working.md) | amenities／備品語義待審；浴場 23:00 歷史個案不可題前展示。 | `a6697c1fcf51d8c11d719659f51ec32ee7bee97c771fa7edc4e8350beab2759a` |
+| [resort-housekeeping-shift](resort-housekeeping-shift-normalized-working.md) | amenities／備品語義待審；浴場 23:00 歷史個案不可題前展示。 | `7a60320de5cd920eeb46775642f95390b5bdf5b8595a754cda0b7fa03525a4ef` |
 | [restaurant-waitlist](restaurant-waitlist-normalized-working.md) | estimated-wait 中性題前已採用，須保留三語及原 A 音段；舊題前不可回填。 | `a565fc558af47f561a09c37abeafeec2701afcf4258884d331a55d3636ca5913` |
 | [shift-requests](shift-requests-normalized-working.md) | submit／cover／phone 外層選項與歷史 ID 對應未證，已依同版語意提出新賦 ID，待獨審；read-roster 為三版無聲畫面。 | `a628d448e19905790fc71fe10a889f857840cd489016556174a0db8094782b32` |
 | [station-transfer](station-transfer-normalized-working.md) | 站務人員方向與箭頭時序須核，不得推定實際轉乘。 | `931a2e925564ba99cc77c3a13874aba65efd6c82ec23422979ceae86ab7b4dbd` |
@@ -66,3 +66,7 @@
 ## 排班三題新 ID 提案
 
 submit、cover、phone 的外層選項與舊 stable ID 未綁定；依真實同版題級收件、三問法與三語答後辨認唯一意圖，提出人工新賦 ID，題目 ID 不變。詳細來源與各選項見 [提案資料](shift-requests-new-choice-ids-2026-12-17.json)，SHA `53fbc7c8262aa3d21dbeedfc35fab1c033a773efa92b3bc8e38a913c5c6f3b3a`。此為待獨審工作稿，非歷史 ID、用戶審過 ID、正式判分或發布；實作、母語、音畫和 UI 仍待核。
+
+## 居酒屋結帳及房務浴場 ID 追查
+
+bill、bath 的同版受審外層三語選項與內層 stable ID 清單逐字一致，且內層明示正選 `a`；已核各自真實題級收件。此為該題版歷史 ID 映射，未新賦 ID、不推其他版本，詳見[證據](jp-bill-bath-choice-ids-2026-12-17.json) SHA `3e3ae59ffa91b37ef1a63f0bd7d90e138bb4a52b90f6e9dfd5f0d2ba1679c627`。浴場 23:00 為歷史答後案例，不得題前顯示；時序、母語、權利及正式 UI 仍待驗。本次待獨立複核。
