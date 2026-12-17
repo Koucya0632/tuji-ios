@@ -14,7 +14,13 @@
 
 ## 固定 SHA-256
 
-- scene-working.json `c31335923b3d55baeff2d4b89e538081c63433b566cd59de95500286cc78c9c3`
+- scene-working.json `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`
 - review-sidecar.json `18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179`
 - audio-evidence.json `6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b`
 - validator.log `951a4f38e8c79c99494848bca2a36e6d32a73ecf4fc139bc28c494def6c3056c`
+
+## 六筆聲線來源補齊（待獨立審查）
+
+銀行 service 與 seal-signature-guidance 各三個問法，以同版使用者收件、題 ID、逐字、選定音檔 SHA 與固定製音清冊 job 對照，將清冊所記 Aoede 聲線寫入工作稿；逐筆指標、來源 SHA 與範圍見 [voice-provenance-six-2026-12-17.json](voice-provenance-six-2026-12-17.json)，SHA `5883dbbe0b50b55114fc1bc930f5b242ec6e2537a1d637c394903f5e8c0afc54`。這只表示來源清冊所記，不證明實際 TTS 帳戶、正式問法 ID、權利或聽審；未改題文、音檔或其他欄位。前次跨批複核的工作稿 SHA `c31335923b3d55baeff2d4b89e538081c63433b566cd59de95500286cc78c9c3` 是補欄前歷史版本，不能視為已核本次變更。重新執行隔離驗證仍有 63 行問題，輸出與原版相同；缺 ID 等欄位可能阻止聲線檢查繼續，並不代表已通過。未播放或解碼音訊。
+
+兩題的 p1、p2、p3 在清冊中均記為 Aoede：`bank-account-opening.service.p2`、`bank-account-opening.service.p3`、`bank-account-opening.seal-signature-guidance.p2`、`bank-account-opening.seal-signature-guidance.p3` 四段複習問法與各自首問法聲線相同，不符合現行 clerk／staff 複習問法須異聲線的規則；正式角色映射與替代方案仍待處理。由於問法 ID 等前置欄位尚缺，這次 validator 日誌**未檢出此四項**，上述是依固定來源另外確認的已知缺口，不代表驗證已通過。維持原音，未生成新聲音。

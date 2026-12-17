@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "本日はどのようなお手続きですか。"
+          "text": "本日はどのようなお手続きですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "今日はどんなお手続きでしょうか。"
+          "text": "今日はどんなお手続きでしょうか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "本日のお手続きをお伺いできますか。"
+          "text": "本日のお手続きをお伺いできますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -161,13 +164,16 @@
       ],
       "phrasings": [
         {
-          "text": "印鑑をお持ちください。サインについては確認いたします。"
+          "text": "印鑑をお持ちください。サインについては確認いたします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "印鑑をご用意ください。サインが使えるかは確認します。"
+          "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。"
+          "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
