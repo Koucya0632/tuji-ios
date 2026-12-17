@@ -12,8 +12,9 @@
 - 三語選項（來源未標穩定 ID）：["問是否第一次來 / 問是否已付費 / 問是否要看房", "问是否第一次来 / 问是否已付款 / 问是否要看房", "Ask whether this is your first visit / Ask whether you paid / Ask whether to view a room"]
 - 答後三語個案／回應：{"en": {"action": "", "after_example": "This is your first visit to this clinic.", "before": "You are at the clinic reception. A staff member speaks.", "correct_feedback": "Say this is your first visit.", "original_context": "This is your first visit to this clinic.", "response": "初めてです。"}, "zh-Hans": {"action": "", "after_example": "你是第一次到这间诊所。", "before": "你在诊所前台，工作人员开始说话。", "correct_feedback": "告知第一次来。", "original_context": "你是第一次到这间诊所。", "response": "初めてです。"}, "zh-Hant": {"action": "", "after_example": "你是第一次到這間診所。", "before": "你在診所櫃台，職員開始說話。", "correct_feedback": "告知第一次來。", "original_context": "你是第一次到這間診所。", "response": "初めてです。"}}
 - 答後解說：{"en": "Say this is your first visit.", "zh-Hans": "告知第一次来。", "zh-Hant": "告知第一次來。"}
-- 來源內部正選穩定 ID：未見明示，不推測。
+- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。
 - 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{"label": "p1 当院は初めてですか。", "sha256": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369", "text": "当院は初めてですか。"}, {"label": "p2 こちらのクリニックは初めてですか。", "sha256": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71", "text": "こちらのクリニックは初めてですか。"}, {"label": "p3 当院の受診は初めてでしょうか。", "sha256": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd", "text": "当院の受診は初めてでしょうか。"}, {"label": "response 初めてです。", "sha256": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca", "text": "初めてです。"}]
+- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。
 - 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。
 
 ## clinic-reception.insurance
@@ -25,8 +26,9 @@
 - 三語選項：["請出示資格確認書 / 請出示學生證 / 請填地址", "请出示资格确认书 / 请出示学生证 / 请填地址", "Request the qualification certificate / Request a student ID / Request an address"]
 - 回應："こちらです。並出示資格確認書"
 - 答後與解說（含回應前揭示依來源時序）：{"解說": "出示資格確認書；其他人可使用適用的マイナ保険証。／出示资格确认书；其他人可使用适用的マイナ保険証。／Show the qualification certificate; others may use an applicable My Number health insurance card.", "選擇後、口語回應前揭示（三語）": {"en": "In this example, you have a qualification certificate.", "zh-Hans": "本例你带着资格确认书。", "zh-Hant": "本例你帶著資格確認書。"}}
-- 正選穩定 ID：此收件未明示，待其他來源核對，不推測。
+- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。
 - 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{"label": "p1 資格確認書を見せてください。", "sha256": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb", "text": "資格確認書を見せてください。"}, {"label": "p2 資格確認書をお願いします。", "sha256": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a", "text": "資格確認書をお願いします。"}, {"label": "p3 資格確認書をご提示ください。", "sha256": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa", "text": "資格確認書をご提示ください。"}, {"label": "response こちらです。", "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549", "text": "こちらです。"}]
+- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。
 - 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。
 
 ## clinic-reception.form
@@ -74,8 +76,9 @@
 - 三語選項：["本例結帳一千日圓 / 一百日圓 / 一萬日圓", "本例结账一千日元 / 一百日元 / 一万日元", "The fictional charge is ¥1,000 / ¥100 / ¥10,000"]
 - 回應："千円ですね。"
 - 答後與解說（含回應前揭示依來源時序）：{"解說": "本例結帳一千日圓；不推算診療費。／本例结账一千日元；不推算诊疗费。／The fictional charge is ¥1,000; it is not an estimate of medical cost."}
-- 正選穩定 ID：此收件未明示，待其他來源核對，不推測。
+- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。
 - 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{"label": "p1 お会計は千円です。", "sha256": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc", "text": "お会計は千円です。"}, {"label": "p2 お支払いは千円になります。", "sha256": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87", "text": "お支払いは千円になります。"}, {"label": "p3 お会計、千円をお願いします。", "sha256": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574", "text": "お会計、千円をお願いします。"}, {"label": "response 千円ですね。", "sha256": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2", "text": "千円ですね。"}]
+- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。
 - 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。
 
 ## clinic-reception.next
@@ -86,8 +89,9 @@
 - 三語選項（來源未標穩定 ID）：["問是否預約下次 / 問是否第一次來 / 問是否要收據", "问是否预约下次 / 问是否第一次来 / 问是否要收据", "Ask whether to make the next appointment / Ask whether this is your first visit / Ask whether you want a receipt"]
 - 答後三語個案／回應：{"en": {"action": "", "after_example": "In this post-consultation administrative scene, you want another appointment.", "before": "At the administrative desk after the consultation, a staff member speaks.", "correct_feedback": "Ask to make the next appointment; medical decisions are out of scope.", "original_context": "In this post-consultation administrative scene, you want another appointment.", "response": "お願いします。"}, "zh-Hans": {"action": "", "after_example": "诊后行政片段；你希望预约下次。", "before": "看诊后的行政前台片段；工作人员开始说话。", "correct_feedback": "回应要预约，诊疗决定不在练习范围。", "original_context": "诊后行政片段；你希望预约下次。", "response": "お願いします。"}, "zh-Hant": {"action": "", "after_example": "診後行政片段；你希望預約下次。", "before": "診後的行政櫃台片段；職員開始說話。", "correct_feedback": "回應要預約，診療決定不在練習範圍。", "original_context": "診後行政片段；你希望預約下次。", "response": "お願いします。"}}
 - 答後解說：{"en": "Ask to make the next appointment; medical decisions are out of scope.", "zh-Hans": "回应要预约，诊疗决定不在练习范围。", "zh-Hant": "回應要預約，診療決定不在練習範圍。"}
-- 來源內部正選穩定 ID：未見明示，不推測。
+- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。
 - 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{"label": "p1 次回の予約は取りますか。", "sha256": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b", "text": "次回の予約は取りますか。"}, {"label": "p2 次のご予約をお取りしますか。", "sha256": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a", "text": "次のご予約をお取りしますか。"}, {"label": "p3 次回のご予約をなさいますか。", "sha256": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8", "text": "次回のご予約をなさいますか。"}, {"label": "response お願いします。", "sha256": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d", "text": "お願いします。"}]
+- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。
 - 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。
 
 ## 尚待整合

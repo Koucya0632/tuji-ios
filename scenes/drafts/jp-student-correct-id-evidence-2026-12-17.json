@@ -1,0 +1,741 @@
+{
+  "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+  "receipt_sha256": "d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083",
+  "learner_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+  "choices_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+  "scope": "僅當外層三語選項與原穩定ID選項逐字一致且同版使用者收件可追溯時映射；此為內部正選，不能題前顯示",
+  "scenes": {
+    "bank-account-opening": [
+      {
+        "question_id": "bank-account-opening.service",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "詢問要辦什麼 / 詢問住哪裡 / 詢問幾點離開",
+          "询问要办什么 / 询问住在哪里 / 询问几点离开",
+          "Ask what you want to do / Ask where you live / Ask when you leave"
+        ],
+        "base_options_abc": [
+          "詢問要辦什麼 / 詢問住哪裡 / 詢問幾點離開",
+          "询问要办什么 / 询问住在哪里 / 询问几点离开",
+          "Ask what you want to do / Ask where you live / Ask when you leave"
+        ],
+        "snapshot_version": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+        "review_version": "031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc",
+        "review_source_version": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+      },
+      {
+        "question_id": "bank-account-opening.documents",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "要在留卡和學生證 / 只要護照 / 要房租收據",
+          "要在留卡和学生证 / 只要护照 / 要房租收据",
+          "Request residence card and student ID / Request only a passport / Request a rent receipt"
+        ],
+        "base_options_abc": [
+          "要在留卡和學生證 / 只要護照 / 要房租收據",
+          "要在留卡和学生证 / 只要护照 / 要房租收据",
+          "Request residence card and student ID / Request only a passport / Request a rent receipt"
+        ],
+        "snapshot_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "review_version": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+        "review_source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+      },
+      {
+        "question_id": "bank-account-opening.seal-signature-guidance",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "請備印章，簽名可否待確認 / 請備印章，簽名已被拒絕 / 只要簽名，不需印章",
+          "请准备印章，签名是否可用待确认 / 请准备印章，签名已被拒绝 / 只需签名，不需印章",
+          "Bring a seal; signature use will be checked / Bring a seal; signature use has been refused / Only a signature is needed; no seal is required"
+        ],
+        "base_options_abc": [
+          "請備印章，簽名可否待確認 / 請備印章，簽名已被拒絕 / 只要簽名，不需印章",
+          "请准备印章，签名是否可用待确认 / 请准备印章，签名已被拒绝 / 只需签名，不需印章",
+          "Bring a seal; signature use will be checked / Bring a seal; signature use has been refused / Only a signature is needed; no seal is required"
+        ],
+        "snapshot_version": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+        "review_version": "f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501",
+        "review_source_version": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+      },
+      {
+        "question_id": "bank-account-opening.address",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "填住址及電話 / 填學校名稱 / 填護照號碼",
+          "填地址及电话 / 填学校名称 / 填护照号码",
+          "Write address and phone number / Write school name / Write passport number"
+        ],
+        "base_options_abc": [
+          "填住址及電話 / 填學校名稱 / 填護照號碼",
+          "填地址及电话 / 填学校名称 / 填护照号码",
+          "Write address and phone number / Write school name / Write passport number"
+        ],
+        "snapshot_version": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+        "review_version": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46",
+        "review_source_version": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+      },
+      {
+        "question_id": "bank-account-opening.purpose",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問開戶用途 / 問房間格局 / 問下課時間",
+          "问开户用途 / 问房间户型 / 问下课时间",
+          "Ask the purpose of the account / Ask the room layout / Ask when class ends"
+        ],
+        "base_options_abc": [
+          "問開戶用途 / 問房間格局 / 問下課時間",
+          "问开户用途 / 问房间户型 / 问下课时间",
+          "Ask the purpose of the account / Ask the room layout / Ask when class ends"
+        ],
+        "snapshot_version": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+        "review_version": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674",
+        "review_source_version": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+      },
+      {
+        "question_id": "bank-account-opening.card-delivery",
+        "verified_id": null,
+        "result": "待核：三語選項或版本未完整一致，不推定 ID",
+        "reviewed_options": [
+          "卡寄至登記住址 / 當場領卡 / 卡寄至學校",
+          "卡寄至登记地址 / 当场领卡 / 卡寄至学校",
+          "Card will be mailed to the registered address / Collect it immediately / Card will be mailed to school"
+        ],
+        "base_options_abc": [
+          "卡寄至登記住址 / 當場領卡 / 卡寄至學校",
+          "卡寄至登记地址 / 当场领卡 / 卡寄至学校",
+          "Card will be mailed to the registered address / Collect it immediately / Card will be mailed to school"
+        ],
+        "snapshot_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "review_version": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+        "review_source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+      }
+    ],
+    "clinic-reception": [
+      {
+        "question_id": "clinic-reception.first-visit",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問是否第一次來 / 問是否已付費 / 問是否要看房",
+          "问是否第一次来 / 问是否已付款 / 问是否要看房",
+          "Ask whether this is your first visit / Ask whether you paid / Ask whether to view a room"
+        ],
+        "base_options_abc": [
+          "問是否第一次來 / 問是否已付費 / 問是否要看房",
+          "问是否第一次来 / 问是否已付款 / 问是否要看房",
+          "Ask whether this is your first visit / Ask whether you paid / Ask whether to view a room"
+        ],
+        "snapshot_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+        "review_version": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+        "review_source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      },
+      {
+        "question_id": "clinic-reception.insurance",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "請出示資格確認書 / 請出示學生證 / 請填地址",
+          "请出示资格确认书 / 请出示学生证 / 请填地址",
+          "Request the qualification certificate / Request a student ID / Request an address"
+        ],
+        "base_options_abc": [
+          "請出示資格確認書 / 請出示學生證 / 請填地址",
+          "请出示资格确认书 / 请出示学生证 / 请填地址",
+          "Request the qualification certificate / Request a student ID / Request an address"
+        ],
+        "snapshot_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+        "review_version": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+        "review_source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      },
+      {
+        "question_id": "clinic-reception.form",
+        "verified_id": null,
+        "result": "待核：三語選項或版本未完整一致，不推定 ID",
+        "reviewed_options": [
+          "請填問診表 / 請保管空白問診表 / 請交回已填妥的問診表",
+          "请填问诊表 / 请保管空白问诊表 / 请交回已填妥的问诊表",
+          "Ask you to fill out the questionnaire / Ask you to keep the blank questionnaire / Ask you to return the completed questionnaire"
+        ],
+        "base_options_abc": [
+          "請填問診表 / 請排隊結帳 / 請出示車票",
+          "请填问诊表 / 请排队结账 / 请出示车票",
+          "Ask you to fill out the questionnaire / Ask you to queue to pay / Request a ticket"
+        ],
+        "snapshot_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+        "review_version": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+        "review_source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      },
+      {
+        "question_id": "clinic-reception.temperature",
+        "verified_id": null,
+        "result": "待核：三語選項或版本未完整一致，不推定 ID",
+        "reviewed_options": [
+          "請量體溫 / 請把體溫計交給櫃台 / 請詢問體溫計是否有電",
+          "请测量体温 / 请把体温计交给前台 / 请询问体温计是否有电",
+          "Ask you to take your temperature / Ask you to hand the thermometer to reception / Ask whether the thermometer has power"
+        ],
+        "base_options_abc": [
+          "請量體溫 / 請量身高 / 請量體重",
+          "请测体温 / 请量身高 / 请量体重",
+          "Ask you to take your temperature / Ask you to measure height / Ask you to measure weight"
+        ],
+        "snapshot_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+        "review_version": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+        "review_source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      },
+      {
+        "question_id": "clinic-reception.wait",
+        "verified_id": null,
+        "result": "待核：三語選項或版本未完整一致，不推定 ID",
+        "reviewed_options": [
+          "等工作人員叫名字 / 等工作人員叫號碼 / 等螢幕顯示號碼",
+          "等工作人员叫名字 / 等工作人员叫号码 / 等屏幕显示号码",
+          "Wait for staff to call your name / Wait for staff to call a number / Wait for a number to appear on a screen"
+        ],
+        "base_options_abc": [
+          "等叫名字 / 現在離開 / 自己直接進診間",
+          "等叫名字 / 现在离开 / 自己直接进诊室",
+          "Wait until your name is called / Leave now / Enter the consultation room yourself"
+        ],
+        "snapshot_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+        "review_version": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+        "review_source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      },
+      {
+        "question_id": "clinic-reception.payment",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "本例結帳一千日圓 / 一百日圓 / 一萬日圓",
+          "本例结账一千日元 / 一百日元 / 一万日元",
+          "The fictional charge is ¥1,000 / ¥100 / ¥10,000"
+        ],
+        "base_options_abc": [
+          "本例結帳一千日圓 / 一百日圓 / 一萬日圓",
+          "本例结账一千日元 / 一百日元 / 一万日元",
+          "The fictional charge is ¥1,000 / ¥100 / ¥10,000"
+        ],
+        "snapshot_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+        "review_version": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+        "review_source_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      },
+      {
+        "question_id": "clinic-reception.next",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問是否預約下次 / 問是否第一次來 / 問是否要收據",
+          "问是否预约下次 / 问是否第一次来 / 问是否要收据",
+          "Ask whether to make the next appointment / Ask whether this is your first visit / Ask whether you want a receipt"
+        ],
+        "base_options_abc": [
+          "問是否預約下次 / 問是否第一次來 / 問是否要收據",
+          "问是否预约下次 / 问是否第一次来 / 问是否要收据",
+          "Ask whether to make the next appointment / Ask whether this is your first visit / Ask whether you want a receipt"
+        ],
+        "snapshot_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+        "review_version": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+        "review_source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+      }
+    ],
+    "real-estate-agent": [
+      {
+        "question_id": "real-estate-agent.move-in",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問何時入住 / 問預算多少 / 問要幾間房",
+          "问何时入住 / 问预算多少 / 问要几间房",
+          "Ask when you want to move in / Ask your budget / Ask how many rooms"
+        ],
+        "base_options_abc": [
+          "問何時入住 / 問預算多少 / 問要幾間房",
+          "问何时入住 / 问预算多少 / 问要几间房",
+          "Ask when you want to move in / Ask your budget / Ask how many rooms"
+        ],
+        "snapshot_version": "729e9091dc809995d8c3d73661f2eaf53b099f3570bcff96cd2d5ee7facfe69c",
+        "review_version": "573335ed2635a5c00587997738508a644488fa21db6db5e4b6a33e9d63da3403",
+        "review_source_version": "729e9091dc809995d8c3d73661f2eaf53b099f3570bcff96cd2d5ee7facfe69c",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9"
+      },
+      {
+        "question_id": "real-estate-agent.budget",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問每月房租預算 / 問入住日期 / 問車站名稱",
+          "问每月房租预算 / 问入住日期 / 问车站名称",
+          "Ask your monthly rent budget / Ask your move-in date / Ask the station name"
+        ],
+        "base_options_abc": [
+          "問每月房租預算 / 問入住日期 / 問車站名稱",
+          "问每月房租预算 / 问入住日期 / 问车站名称",
+          "Ask your monthly rent budget / Ask your move-in date / Ask the station name"
+        ],
+        "snapshot_version": "816e0766e86c250c41a902864c5442bd3d9cc082da3a2d22580d1a638127c967",
+        "review_version": "0be1e9ebb289cd20b5b6ec8c8778ecc2655a3ad2a9d60406062be67f1c04b9ef",
+        "review_source_version": "816e0766e86c250c41a902864c5442bd3d9cc082da3a2d22580d1a638127c967",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9"
+      },
+      {
+        "question_id": "real-estate-agent.station",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問希望靠近哪一站 / 問是否有印章 / 問是否結帳",
+          "问希望靠近哪一站 / 问是否有印章 / 问是否结账",
+          "Ask which station you prefer / Ask whether you have a seal / Ask whether to pay"
+        ],
+        "base_options_abc": [
+          "問希望靠近哪一站 / 問是否有印章 / 問是否結帳",
+          "问希望靠近哪一站 / 问是否有印章 / 问是否结账",
+          "Ask which station you prefer / Ask whether you have a seal / Ask whether to pay"
+        ],
+        "snapshot_version": "aa50cdbaa4cf6abfe3b718b5a001c2ab51914e6f2215191aae47a77900c29914",
+        "review_version": "d963be95517c56e3e8fd7ce2678e3b68b5efa66ab10fb990d93bd3b88bce4949",
+        "review_source_version": "aa50cdbaa4cf6abfe3b718b5a001c2ab51914e6f2215191aae47a77900c29914",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9"
+      },
+      {
+        "question_id": "real-estate-agent.layout",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問想要的房屋格局 / 問電話號碼 / 問保險種類",
+          "问想要的房屋户型 / 问电话号码 / 问保险种类",
+          "Ask what layout you want / Ask your phone number / Ask the insurance type"
+        ],
+        "base_options_abc": [
+          "問想要的房屋格局 / 問電話號碼 / 問保險種類",
+          "问想要的房屋户型 / 问电话号码 / 问保险种类",
+          "Ask what layout you want / Ask your phone number / Ask the insurance type"
+        ],
+        "snapshot_version": "a898e60551986a2942efd4267efbd7247af344887d36fdffd12e97459cdd35b3",
+        "review_version": "036dfb940423ef5388c5857cead11a144187f2f95f9410420335b4db60ea3597",
+        "review_source_version": "a898e60551986a2942efd4267efbd7247af344887d36fdffd12e97459cdd35b3",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9"
+      },
+      {
+        "question_id": "real-estate-agent.guarantor",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問用個人保證人或保證公司 / 問是否有停車位 / 問房租是否已付",
+          "问用个人保证人或保证公司 / 问是否有停车位 / 问房租是否已付",
+          "Ask whether to use an individual guarantor or a company / Ask about parking / Ask whether rent is paid"
+        ],
+        "base_options_abc": [
+          "問用個人保證人或保證公司 / 問是否有停車位 / 問房租是否已付",
+          "问用个人保证人或保证公司 / 问是否有停车位 / 问房租是否已付",
+          "Ask whether to use an individual guarantor or a company / Ask about parking / Ask whether rent is paid"
+        ],
+        "snapshot_version": "e821f981e8d168ed3c4739b9db4b71998d1cccee14122a765434d050315611b3",
+        "review_version": "2665a24340a1d222b2be7c878c8328e6d00ee3a51aad1cbb2a51ab9054f8c2ea",
+        "review_source_version": "e821f981e8d168ed3c4739b9db4b71998d1cccee14122a765434d050315611b3",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9"
+      },
+      {
+        "question_id": "real-estate-agent.viewing",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問是否要看房 / 問是否簽約 / 問是否退房",
+          "问是否要看房 / 问是否签约 / 问是否退房",
+          "Ask whether you want to view the room / Ask whether to sign / Ask whether to move out"
+        ],
+        "base_options_abc": [
+          "問是否要看房 / 問是否簽約 / 問是否退房",
+          "问是否要看房 / 问是否签约 / 问是否退房",
+          "Ask whether you want to view the room / Ask whether to sign / Ask whether to move out"
+        ],
+        "snapshot_version": "6ebbd6367bef52abc4e13f665205aa5b2b4f64eec3920813e95de9cea432757d",
+        "review_version": "b9057c0590556ef0c268107f0dde1b1ba89c4bf1b3a01cb8b73061fdbee2323f",
+        "review_source_version": "6ebbd6367bef52abc4e13f665205aa5b2b4f64eec3920813e95de9cea432757d",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9"
+      },
+      {
+        "question_id": "real-estate-agent.initial-cost-names",
+        "verified_id": "a",
+        "result": "受審完整候選含 stable ID 與 correct_id；三語四選項逐字重建外層審稿選項並綁定題級收件",
+        "reviewed_options": [
+          "zh-Hant: a 押金、禮金、仲介手續費；b 管理費、更新費、押金；c 火災保險費、管理費、禮金；d 仲介手續費、火災保險費、更新費",
+          "zh-Hans: a 押金、礼金、中介手续费；b 管理费、更新费、押金；c 火灾保险费、管理费、礼金；d 中介手续费、火灾保险费、更新费",
+          "en: a Security deposit, key money, agency fee；b Management fee, renewal fee, security deposit；c Fire insurance premium, management fee, key money；d Agency fee, fire insurance premium, renewal fee"
+        ],
+        "base_options_abc": {
+          "correct_id": "a",
+          "display_policy": "4 stable IDs a/b/c/d, exactly a correct; shuffle; never reveal answer prior to selection. For staged route use stage.replies and fits; do not assume question.choices alone applies.",
+          "en": {
+            "a": "Security deposit, key money, agency fee",
+            "b": "Management fee, renewal fee, security deposit",
+            "c": "Fire insurance premium, management fee, key money",
+            "d": "Agency fee, fire insurance premium, renewal fee"
+          },
+          "zh-Hans": {
+            "a": "押金、礼金、中介手续费",
+            "b": "管理费、更新费、押金",
+            "c": "火灾保险费、管理费、礼金",
+            "d": "中介手续费、火灾保险费、更新费"
+          },
+          "zh-Hant": {
+            "a": "押金、禮金、仲介手續費",
+            "b": "管理費、更新費、押金",
+            "c": "火災保險費、管理費、禮金",
+            "d": "仲介手續費、火災保險費、更新費"
+          }
+        },
+        "snapshot_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+        "review_version": "454c0e7cb636637bfe8100c394dcc194084f22930dce720ca07947092dbc4a97",
+        "review_source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "431044bc122baec07c5f1a08f9929873a8599c9d5837fbb4bf39eba0483eca30",
+        "original_user_export_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9",
+        "direct_candidate_pointer": "/questions/6/review_text/審稿候選完整內容/choices"
+      }
+    ],
+    "university-class": [
+      {
+        "question_id": "university-class.roll-call",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "確認林是否在場 / 請林交作業 / 問林住哪裡",
+          "确认林是否在场 / 请林交作业 / 问林住在哪里",
+          "Check whether Lin is present / Ask Lin to submit homework / Ask where Lin lives"
+        ],
+        "base_options_abc": [
+          "確認林是否在場 / 請林交作業 / 問林住哪裡",
+          "确认林是否在场 / 请林交作业 / 问林住在哪里",
+          "Check whether Lin is present / Ask Lin to submit homework / Ask where Lin lives"
+        ],
+        "snapshot_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+        "review_version": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+        "review_source_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+        "original_user_export_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4"
+      },
+      {
+        "question_id": "university-class.handouts",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "講義往後傳 / 講義交回前面 / 把講義收進包裡",
+          "讲义往后传 / 讲义交回前面 / 把讲义收进包里",
+          "Pass the handouts back / Return them to the front / Put them in your bag"
+        ],
+        "base_options_abc": [
+          "講義往後傳 / 講義交回前面 / 把講義收進包裡",
+          "讲义往后传 / 讲义交回前面 / 把讲义收进包里",
+          "Pass the handouts back / Return them to the front / Put them in your bag"
+        ],
+        "snapshot_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+        "review_version": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+        "review_source_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+        "original_user_export_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4"
+      },
+      {
+        "question_id": "university-class.page",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "翻開第十二頁 / 翻開第二頁 / 翻開第二十頁",
+          "打开第十二页 / 打开第二页 / 打开第二十页",
+          "Open page twelve / Open page two / Open page twenty"
+        ],
+        "base_options_abc": [
+          "翻開第十二頁 / 翻開第二頁 / 翻開第二十頁",
+          "打开第十二页 / 打开第二页 / 打开第二十页",
+          "Open page twelve / Open page two / Open page twenty"
+        ],
+        "snapshot_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+        "review_version": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+        "review_source_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+        "original_user_export_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4"
+      },
+      {
+        "question_id": "university-class.pairs",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "兩人一組 / 三人一組 / 各自完成",
+          "两人一组 / 三人一组 / 各自完成",
+          "Work in pairs / Work in threes / Work alone"
+        ],
+        "base_options_abc": [
+          "兩人一組 / 三人一組 / 各自完成",
+          "两人一组 / 三人一组 / 各自完成",
+          "Work in pairs / Work in threes / Work alone"
+        ],
+        "snapshot_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+        "review_version": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+        "review_source_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+        "original_user_export_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4"
+      },
+      {
+        "question_id": "university-class.submission",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "週五下午五點前交到 portal / 週四下午五點前寄 email / 週五早上五點交紙本",
+          "周五下午五点前交到 portal / 周四下午五点前发邮件 / 周五早上五点交纸本",
+          "Submit through the portal by Friday 5 p.m. / Email by Thursday 5 p.m. / Hand in paper by Friday 5 a.m."
+        ],
+        "base_options_abc": [
+          "週五下午五點前交到 portal / 週四下午五點前寄 email / 週五早上五點交紙本",
+          "周五下午五点前交到 portal / 周四下午五点前发邮件 / 周五早上五点交纸本",
+          "Submit through the portal by Friday 5 p.m. / Email by Thursday 5 p.m. / Hand in paper by Friday 5 a.m."
+        ],
+        "snapshot_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+        "review_version": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+        "review_source_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+        "original_user_export_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4"
+      },
+      {
+        "question_id": "university-class.questions",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "課後提問 / 現在提問 / 不可提問",
+          "课后提问 / 现在提问 / 不可提问",
+          "Ask after class / Ask now / Do not ask questions"
+        ],
+        "base_options_abc": [
+          "課後提問 / 現在提問 / 不可提問",
+          "课后提问 / 现在提问 / 不可提问",
+          "Ask after class / Ask now / Do not ask questions"
+        ],
+        "snapshot_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+        "review_version": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+        "review_source_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+        "original_user_export_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4"
+      }
+    ],
+    "university-international-office": [
+      {
+        "question_id": "university-international-office.residence-copy",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "提交在留卡影本 / 提交手機號碼 / 領取學生證",
+          "提交在留卡复印件 / 提交手机号码 / 领取学生证",
+          "Submit a copy of the residence card / Submit a phone number / Collect a student ID"
+        ],
+        "base_options_abc": [
+          "提交在留卡影本 / 提交手機號碼 / 領取學生證",
+          "提交在留卡复印件 / 提交手机号码 / 领取学生证",
+          "Submit a copy of the residence card / Submit a phone number / Collect a student ID"
+        ],
+        "snapshot_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "review_version": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "review_source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "35c73a6ef4e62d0caee7296044c87473722e00bc9a472fa9b6cd1c9aff34b42b",
+        "original_user_export_sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+      },
+      {
+        "question_id": "university-international-office.photo",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "提交製作學生證用的人像照 / 提交護照影本 / 繳學費",
+          "提交制作学生证用的人像照 / 提交护照复印件 / 缴学费",
+          "Submit a portrait photo for a student ID / Submit a passport copy / Pay tuition"
+        ],
+        "base_options_abc": [
+          "提交製作學生證用的人像照 / 提交護照影本 / 繳學費",
+          "提交制作学生证用的人像照 / 提交护照复印件 / 缴学费",
+          "Submit a portrait photo for a student ID / Submit a passport copy / Pay tuition"
+        ],
+        "snapshot_version": "3df014e7c7ba39a0055c5f39fbe9491bd46faf7fcc9271684f36444aa4ebb1c4",
+        "review_version": "aefa95e8fbe6491bf13aba3228828a510320de172fd3b945d4a24e14e0d3cbcd",
+        "review_source_version": "3df014e7c7ba39a0055c5f39fbe9491bd46faf7fcc9271684f36444aa4ebb1c4",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "35c73a6ef4e62d0caee7296044c87473722e00bc9a472fa9b6cd1c9aff34b42b",
+        "original_user_export_sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+      },
+      {
+        "question_id": "university-international-office.address",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "登記在日住址 / 登記課程成績 / 登記返國班機",
+          "登记在日地址 / 登记课程成绩 / 登记回国航班",
+          "Register your address in Japan / Register course grades / Register a flight home"
+        ],
+        "base_options_abc": [
+          "登記在日住址 / 登記課程成績 / 登記返國班機",
+          "登记在日地址 / 登记课程成绩 / 登记回国航班",
+          "Register your address in Japan / Register course grades / Register a flight home"
+        ],
+        "snapshot_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "review_version": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+        "review_source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "35c73a6ef4e62d0caee7296044c87473722e00bc9a472fa9b6cd1c9aff34b42b",
+        "original_user_export_sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+      },
+      {
+        "question_id": "university-international-office.health-insurance",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問是否已加入國保 / 問是否已繳房租 / 問是否已領課本",
+          "问是否已加入国保 / 问是否已缴房租 / 问是否已领课本",
+          "Ask whether you have joined national health insurance / Ask whether you have paid rent / Ask whether you have collected textbooks"
+        ],
+        "base_options_abc": [
+          "問是否已加入國保 / 問是否已繳房租 / 問是否已領課本",
+          "问是否已加入国保 / 问是否已缴房租 / 问是否已领课本",
+          "Ask whether you have joined national health insurance / Ask whether you have paid rent / Ask whether you have collected textbooks"
+        ],
+        "snapshot_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "review_version": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+        "review_source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "35c73a6ef4e62d0caee7296044c87473722e00bc9a472fa9b6cd1c9aff34b42b",
+        "original_user_export_sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+      },
+      {
+        "question_id": "university-international-office.student-insurance",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "問要不要聽學生保險介紹 / 問是否報名課程 / 問是否要影印",
+          "问要不要听学生保险介绍 / 问是否报名课程 / 问是否要复印",
+          "Ask whether you want information about student insurance / Ask whether to enrol in a class / Ask whether to make copies"
+        ],
+        "base_options_abc": [
+          "問要不要聽學生保險介紹 / 問是否報名課程 / 問是否要影印",
+          "问要不要听学生保险介绍 / 问是否报名课程 / 问是否要复印",
+          "Ask whether you want information about student insurance / Ask whether to enrol in a class / Ask whether to make copies"
+        ],
+        "snapshot_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "review_version": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+        "review_source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "35c73a6ef4e62d0caee7296044c87473722e00bc9a472fa9b6cd1c9aff34b42b",
+        "original_user_export_sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+      },
+      {
+        "question_id": "university-international-office.orientation",
+        "verified_id": "a",
+        "result": "三語選項原文完全一致，受審版本與原基底綁定",
+        "reviewed_options": [
+          "週一上午十點說明會 / 週二上午十點 / 週一晚上十點",
+          "周一上午十点说明会 / 周二上午十点 / 周一晚上十点",
+          "Orientation is Monday at 10 a.m. / Tuesday at 10 a.m. / Monday at 10 p.m."
+        ],
+        "base_options_abc": [
+          "週一上午十點說明會 / 週二上午十點 / 週一晚上十點",
+          "周一上午十点说明会 / 周二上午十点 / 周一晚上十点",
+          "Orientation is Monday at 10 a.m. / Tuesday at 10 a.m. / Monday at 10 p.m."
+        ],
+        "snapshot_version": "5b787c71b0efb5f35bd67e5db1efa5c376ea7f50c1f2d65558bda32171470e44",
+        "review_version": "a3c01529a2fab3784267a3a7d35dbd28e6712323e922b739bf04ecf83a0b286e",
+        "review_source_version": "5b787c71b0efb5f35bd67e5db1efa5c376ea7f50c1f2d65558bda32171470e44",
+        "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "reviewed_data_sha256": "35c73a6ef4e62d0caee7296044c87473722e00bc9a472fa9b6cd1c9aff34b42b",
+        "original_user_export_sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+      }
+    ]
+  }
+}
