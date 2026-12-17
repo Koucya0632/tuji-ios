@@ -104,3 +104,5 @@ IC 04 歷史畫面已有題前線索疑慮，後續中性方案仍需確認；�
 [日本找房與打工五場圖鑑逐題交接](jp-rental-work-atlas-handoff-2026-12-17.md)：33 題條件候選與概念區別，未綁正式 wordIds，待獨立審查。
 
 [日本餐飲、房務與交通五場圖鑑逐題交接](jp-hospitality-transit-atlas-handoff-2026-12-17.md)：31 題條件候選及不等同概念，候位中性題前與交通時序保留；未寫正式 wordIds，待獨立審查。
+
+[日本 IC 加值與景點入場圖鑑逐題交接](jp-ic-entry-atlas-handoff-2026-12-17.md)：12 題、僅條件候選，保留 IC 04 畫面待決及答前限制；未寫正式 wordIds，待獨立審查。

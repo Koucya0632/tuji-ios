@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "source_url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "total": 1450,
+  "scope": "日本方向公開 API 有界詞頭；非 DB、圖像或權利驗收",
+  "rows": [
+    {
+      "id": "concert-ticket",
+      "word": "コンサートチケット",
+      "chinese": "演唱會門票",
+      "imageUrl": "https://img.nexflow.team/word-images/concert-fan-support-2026-10/concert-ticket-v1-d7e3d95a0fdc.webp",
+      "category": "concert-fan-support",
+      "pronunciation": "コンサートチケット",
+      "reading": "コンサートチケット",
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/concert-ticket/ja-JP/66a0091b1f00696ab6fd.mp3"
+      }
+    },
+    {
+      "id": "ticket-holder",
+      "word": "チケットホルダー",
+      "chinese": "票券收納套",
+      "imageUrl": "https://img.nexflow.team/word-images/concert-fan-support-2026-10/ticket-holder-v1-fffa13c44788.webp",
+      "category": "concert-fan-support",
+      "pronunciation": "チケットホルダー",
+      "reading": "チケットホルダー",
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/ticket-holder/ja-JP/0578883f584d2f8306a4.mp3"
+      }
+    },
+    {
+      "id": "coin-locker",
+      "word": "コインロッカー",
+      "chinese": "投幣式置物櫃",
+      "imageUrl": "https://img.nexflow.team/word-images/station-commuting-2026-10/coin-locker-v1-2ca834fb5b89.webp",
+      "category": "station-commuting",
+      "pronunciation": "コインロッカー",
+      "reading": "コインロッカー",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "コインロッカー"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/coin-locker/ja-JP/2f8ddd990d73791f4dc5.mp3"
+      }
+    },
+    {
+      "id": "transit-ic-card",
+      "word": "交通系ICカード",
+      "chinese": "交通IC卡",
+      "imageUrl": "https://img.nexflow.team/word-images/station-commuting-2026-10/transit-ic-card-v1-6d9539873a80.webp",
+      "category": "station-commuting",
+      "pronunciation": "こうつうけいアイシーカード",
+      "reading": "こうつうけいアイシーカード",
+      "readingSegments": [
+        {
+          "ruby": "こうつうけいアイシーカード",
+          "text": "交通系ICカード"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/transit-ic-card/ja-JP/bed0a28fc1b054da1fce.mp3"
+      }
+    },
+    {
+      "id": "ticket-machine",
+      "word": "券売機",
+      "chinese": "自動售票機",
+      "imageUrl": "https://img.nexflow.team/word-images/ticket-machine.webp",
+      "category": "transportation",
+      "pronunciation": "けんばいき",
+      "reading": "けんばいき",
+      "readingSegments": [
+        {
+          "ruby": "けんばいき",
+          "text": "券売機"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/ticket-machine/ja-JP/0de03d88b85282e866da.mp3"
+      }
+    }
+  ]
+}
