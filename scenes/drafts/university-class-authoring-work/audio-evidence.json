@@ -1,0 +1,193 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "university-class.roll-call",
+      "text": "林さん、いますか。",
+      "voice": null,
+      "sha256": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.roll-call.p1.mp3",
+      "working_file": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-class.roll-call",
+      "text": "林さん、出席していますか。",
+      "voice": null,
+      "sha256": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.roll-call.p2.mp3",
+      "working_file": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-class.roll-call",
+      "text": "林さん、来ていますか。",
+      "voice": null,
+      "sha256": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.roll-call.p3.mp3",
+      "working_file": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc.mp3"
+    },
+    {
+      "question_id": "university-class.roll-call",
+      "type": "response",
+      "text": "はい、います。",
+      "voice": null,
+      "sha256": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.roll-call.response.mp3",
+      "working_file": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-class.handouts",
+      "text": "プリントを後ろに回してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.handouts.p1.mp3",
+      "working_file": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-class.handouts",
+      "text": "このプリントを後ろの人に回してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.handouts.p2.mp3",
+      "working_file": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-class.handouts",
+      "text": "講義のプリントを後ろへ回してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.handouts.p3.mp3",
+      "working_file": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-class.page",
+      "text": "十二ページを開いてください。",
+      "voice": null,
+      "sha256": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.page.p1.mp3",
+      "working_file": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-class.page",
+      "text": "十二ページを開けてください。",
+      "voice": null,
+      "sha256": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.page.p2.mp3",
+      "working_file": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-class.page",
+      "text": "教科書の十二ページを開きましょう。",
+      "voice": null,
+      "sha256": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.page.p3.mp3",
+      "working_file": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-class.pairs",
+      "text": "二人一組になってください。",
+      "voice": null,
+      "sha256": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.pairs.p1.mp3",
+      "working_file": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-class.pairs",
+      "text": "二人ずつ組んでください。",
+      "voice": null,
+      "sha256": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.pairs.p2.mp3",
+      "working_file": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-class.pairs",
+      "text": "二人でペアを作ってください。",
+      "voice": null,
+      "sha256": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.pairs.p3.mp3",
+      "working_file": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-class.submission",
+      "text": "レポートは金曜日の午後五時までにポータルに出してください。",
+      "voice": null,
+      "sha256": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.submission.p1.mp3",
+      "working_file": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-class.submission",
+      "text": "金曜の午後五時までにポータルからレポートを提出してください。",
+      "voice": null,
+      "sha256": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.submission.p2.mp3",
+      "working_file": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-class.submission",
+      "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
+      "voice": null,
+      "sha256": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.submission.p3.mp3",
+      "working_file": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877.mp3"
+    },
+    {
+      "question_id": "university-class.submission",
+      "type": "response",
+      "text": "金曜日の午後五時までにポータルですね。",
+      "voice": null,
+      "sha256": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.submission.response.mp3",
+      "working_file": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-class.questions",
+      "text": "質問は授業の後でお願いします。",
+      "voice": null,
+      "sha256": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.questions.p1.mp3",
+      "working_file": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-class.questions",
+      "text": "質問は授業が終わってから聞いてください。",
+      "voice": null,
+      "sha256": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.questions.p2.mp3",
+      "working_file": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-class.questions",
+      "text": "質問があれば、授業後にお願いします。",
+      "voice": null,
+      "sha256": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.questions.p3.mp3",
+      "working_file": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096.mp3"
+    },
+    {
+      "question_id": "university-class.questions",
+      "type": "response",
+      "text": "わかりました。",
+      "voice": null,
+      "sha256": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+      "source": "scenes-jp-student-01/media-v1/audio/university-class.questions.response.mp3",
+      "working_file": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f.mp3"
+    }
+  ]
+}

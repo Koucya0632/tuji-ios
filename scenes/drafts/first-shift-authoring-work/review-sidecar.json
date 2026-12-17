@@ -1,0 +1,2694 @@
+{
+  "source_directory": "jp-first-shift-realistic-2026-12-04",
+  "source_data_sha256": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "c0348a828902f44e21cce339e079fedae2fed8e0726e5b132d89f2d89f559360",
+      "clockin.png": "a47e7381b23c01d4d1dfec3c90d12e73308aa50c61f60fe1ed8504e4ddcfe2f6",
+      "locker.png": "d1c1f7d8b9644d9e2801b63b00170ea1967859c04d21e8f016a8f6a71da83355",
+      "observe.png": "db1948ad2babb661c6673122582ef291d59a6b33d531cd169f1ad0c460420252",
+      "index.html": "3da22fdcc1e6943019844e1c36f9144c91dd5cd2932db9a8581dfb803c0bc872",
+      "app.js": "c47c17ac81a780596f2c9df024a079ffb6d1556ca2f93e27c3b3be4519e362ab",
+      "data.json": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470"
+    },
+    "versions": {
+      "first-shift.clockin": "7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75",
+      "first-shift.uniform": "d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b",
+      "first-shift.locker": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4",
+      "first-shift.break": "cebc31b5c7cc5f0d99f597e6f0dd06596ba8464a15b81ac162d0133eadd2a1a6",
+      "first-shift.observe": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+      "first-shift.ask": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+      "first-shift.leaving": "11dbb5605287ea0cd8c63631fe7d58f5759e725a1fb7bda087932dc46d8d2507"
+    }
+  },
+  "manifest_sha256": "fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c",
+  "source_readme": "# 日本上班第一天：隔離實景審稿候選 v1\n\n七題均在 `../review-intake-2026-12-04-0025/` 固定快照及原始匯出找到唯一同版可採用，沿用 28 段音檔。新視覺尚待獨立審查及使用者確認；此頁並列題前與答後供審稿，不是正式練習防洩答時序。localStorage 使用獨立鍵 `tuji-jp-first-shift-realistic-2026-12-04-v1`，舊頁及用戶意見、App 未修改。\n\n逐題核對：\n\n- clockin：新人持卡於可辨識感應打卡機前，未觸卡或顯示上班、下班、休息的操作與結果。\n- uniform：主管中性說話，不提前顯示制服、更衣室或打掃座位。\n- locker：主管手指指向最左邊一個關閉的櫃門；雖有其他櫃門，但指向明確，無私物與放入、取出或置旁的動作。文字前提為已換好制服。\n- break：不顯示時間或休息狀態，三十分鐘是答後資訊。\n- observe：前輩正在示範掃描商品，畫面不顯示新人正在觀看、獨立操作或指揮前輩。\n- ask：同事與主管的姓名均不顯示，避免提前洩漏詢問對象。\n- leaving：主管說話，其他同事仍在工作，無離開動作。\n\n圖片均為虛構且 transparent_background=false：\n\n- `background.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-e7e691cd-9662-44ba-8df4-efe40769ea11.png`，SHA-256 `c0348a828902f44e21cce339e079fedae2fed8e0726e5b132d89f2d89f559360`。\n- `clockin.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-90440c1b-e087-4020-a5a9-8ca4126d7b72.png`，SHA-256 `a47e7381b23c01d4d1dfec3c90d12e73308aa50c61f60fe1ed8504e4ddcfe2f6`；以初圖 `exec-02eb5225-c28f-440c-9060-6a53d404c309.png` 編輯加上無字顯示器與感應圖示。\n- `locker.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-d07e9447-19ab-4897-9cde-286c9d00f8b7.png`，SHA-256 `d1c1f7d8b9644d9e2801b63b00170ea1967859c04d21e8f016a8f6a71da83355`。\n- `observe.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-38dff73d-fe96-4272-93ce-db913842f006.png`，SHA-256 `db1948ad2babb661c6673122582ef291d59a6b33d531cd169f1ad0c460420252`；由初圖 `exec-dd5d8157-bb0a-454b-a2d4-b9efd898d127.png` 去掉正在觀看的人。\n\n`python3 test.py` 核對七題原欄位、28 音 HTTP SHA 與 manifest；隔離 Chrome 實測七題圖像與播放器載入、播放互斥及切題停播。未測正式 App 或實機。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-first-shift-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0';\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){let q=data.questions[Number($('question').value)],v=$('view');v.querySelectorAll('audio').forEach(x=>{x.pause();try{x.currentTime=0}catch(_){}});v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=type==='clockin'?'clockin.png':type==='locker'?'locker.png':type==='observe'?'observe.png':'background.png';img.alt=type==='clockin'?'手持員工卡站在打卡機前。':type==='locker'?'主管指向一個關閉的置物櫃。':type==='observe'?'前輩正在櫃台示範工作。':'虛構店舖主管與同事。';pic.append(img);let arrow=null;\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let src=rt['原題資料']||rt;let displayed={'三種問法':rt['三種問法']||(src.prompts||[]).map(x=>x.text),'選項':rt['選項']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,(src.learner_facing?.[l]?.choices||[]).map(c=>c.text)])),'答後個案與回應':rt['答後個案與回應']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,src.learner_facing?.[l]?.after_feedback||''])),'回應':src.short_response};show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));let active=null;q.audio.forEach((x,i)=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.addEventListener('play',()=>{active=el;v.querySelectorAll('audio').forEach(other=>{if(other!==el){other.pause();try{other.currentTime=0}catch(_){}}});if(arrow)arrow.hidden=i>=3});for(const event of ['pause','ended','error'])el.addEventListener(event,()=>{if(arrow&&active===el){arrow.hidden=true;active=null}});el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p',q.audio.length?'已確認的音檔不因新畫面要求重聽。':'本題為讀畫面題，不含音檔。')); v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-first-shift-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-first-shift-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-first-shift-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==7)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本上班第一天｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.bus-label{position:absolute;background:#fff;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;color:#142b2b;font-size:clamp(11px,1.5vw,15px);font-weight:700}.front-door{left:17%;top:25%;transform:translateX(-50%)}.middle-door{left:59%;top:25%;transform:translateX(-50%)}.pointer{position:absolute;left:70%;top:45%;background:#fff;border:2px solid #a71919;color:#a71919;border-radius:5px;padding:.2rem .4rem;font-weight:700;font-size:clamp(15px,2vw,22px)}.train-pointer{left:48%;top:15%}.stairs-pointer{left:80%;top:29%}.moving{position:absolute;left:3%;bottom:4%;background:white;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;font-weight:700}.screens{overflow-x:auto}.screens img{min-width:650px;max-width:none}.after-scene{padding:1rem;border:1px solid #78948a;border-radius:8px}.mock-object{display:inline-block;padding:.6rem;border:2px solid #245c54;border-radius:6px;background:#fff;color:#122b2b;font-weight:bold}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本上班第一天｜實景風格候選</h1><p>虛構日本店舖；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "1974906f5970482b939a5c9d2788c7f2a39d85d48d524cea48b3518ddfe493a6",
+  "normalized_working_text": "# first-shift：逐題內容工作稿\n\n**不可發布、非盲測。** 本稿以使用者題級可採用的固定實景版本為基底，以下是題前、選項、問法、回應與答後的審閱整理；採用不推逐語逐段聽審、更新候選、聲音權利或 App。題前與答後分開，畫面不得從內部前提揭答案。\n\n來源 `jp-first-shift-realistic-2026-12-04/data.json` SHA `818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470`；使用者匯出 SHA `38ed6c396bbafb30c5233e60a6eb7681583157f34d002e1041d441489d719f60`、題級收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`、素材清冊 SHA `fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c`。內容原件及完整素材欄位見同場原稿；版本號逐題記錄。\n\n## first-shift.clockin\n\n- 已收題版 `7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75`；來源版 `3802b5bab11e77f8133a5139f00a54fa9ad0f769cbd2f24a4603bf23f297ae83`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": \"You are holding a staff card in front of the time clock.\", \"zh-Hans\": \"你手持员工卡，站在打卡机前。\", \"zh-Hant\": \"你手持員工卡，站在打卡機前。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Tap the staff card on the machine to clock in\", \"before\": \"You are new, holding a staff card next to a time clock.\", \"choices\": [{\"id\": \"a\", \"text\": \"Tap the staff card on the machine to clock in\"}, {\"id\": \"b\", \"text\": \"Tap the staff card to clock out\"}, {\"id\": \"c\", \"text\": \"Pay with cash\"}]}, \"zh-Hans\": {\"after_feedback\": \"用员工卡感应机器打上班卡\", \"before\": \"你是新人，手上有员工卡，眼前有打卡机。\", \"choices\": [{\"id\": \"a\", \"text\": \"用员工卡感应机器打上班卡\"}, {\"id\": \"b\", \"text\": \"用员工卡感应下班\"}, {\"id\": \"c\", \"text\": \"用现金付款\"}]}, \"zh-Hant\": {\"after_feedback\": \"以員工卡感應機器打上班卡\", \"before\": \"你是新人，手上有員工卡，眼前有打卡機。\", \"choices\": [{\"id\": \"a\", \"text\": \"以員工卡感應機器打上班卡\"}, {\"id\": \"b\", \"text\": \"以員工卡感應下班\"}, {\"id\": \"c\", \"text\": \"用現金付款\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：分かりました。\n- 題後狀態（內部）：\"把虛構員工卡感應讀卡器以模擬上班打卡；不連接真實設備。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first まず、社員カードを機械にタッチして出勤を打刻してください。\", \"sha256\": \"338891c0e5c8c3b40357fc5a4d5ea3011d4c302f8703b4223531b23e7b553e7f\", \"text\": \"まず、社員カードを機械にタッチして出勤を打刻してください。\"}, {\"label\": \"review 最初に社員カードを機械にかざして、出勤を打刻してください。\", \"sha256\": \"4df2fee08d7175245f493d6e806d2cdddefbc83ca8d44edafdc2604f3917cbce\", \"text\": \"最初に社員カードを機械にかざして、出勤を打刻してください。\"}, {\"label\": \"review-fast 出勤の打刻は、まず社員カードを機械にタッチしてください。\", \"sha256\": \"0789fc4b38a42bebf1b0aadf558ef0360a6ea762cbf3df2a7a736dd9ce25f7eb\", \"text\": \"出勤の打刻は、まず社員カードを機械にタッチしてください。\"}, {\"label\": \"回應\", \"sha256\": \"d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832\", \"text\": \"分かりました。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## first-shift.uniform\n\n- 已收題版 `d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b`；來源版 `a56560a4dbb9d5aae0ca1b92d57ec227eec18193754c75117da52c48cd5a0ef3`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": \"You are new at a fictional shop. The manager speaks.\", \"zh-Hans\": \"你是虚构店铺新人，店长开始说话。\", \"zh-Hant\": \"你是虛構店舖新人，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Instruct you to change into uniform in the changing room\", \"before\": \"You are a new employee; the shop has a changing room.\", \"choices\": [{\"id\": \"a\", \"text\": \"Instruct you to change into uniform in the changing room\"}, {\"id\": \"b\", \"text\": \"Instruct you to hand a uniform to a customer\"}, {\"id\": \"c\", \"text\": \"Instruct you to clean seats first\"}]}, \"zh-Hans\": {\"after_feedback\": \"指示到更衣室换制服\", \"before\": \"你是新人，刚到店；店内有更衣室。\", \"choices\": [{\"id\": \"a\", \"text\": \"指示到更衣室换制服\"}, {\"id\": \"b\", \"text\": \"指示把制服交给客人\"}, {\"id\": \"c\", \"text\": \"指示先打扫座位\"}]}, \"zh-Hant\": {\"after_feedback\": \"指示到更衣室換制服\", \"before\": \"你是新人，剛到店；店內有更衣室。\", \"choices\": [{\"id\": \"a\", \"text\": \"指示到更衣室換制服\"}, {\"id\": \"b\", \"text\": \"指示把制服交給客人\"}, {\"id\": \"c\", \"text\": \"指示先打掃座位\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：分かりました。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 更衣室で制服に着替えてください。\", \"sha256\": \"e2a8ef482c80f3d926d0b132c40b8c1cdd0a9716adf71cbaf4049e0cccd8c0bc\", \"text\": \"更衣室で制服に着替えてください。\"}, {\"label\": \"review 制服は更衣室で着替えてくださいね。\", \"sha256\": \"ae73a2463f55494ad17bc64ae298d406d3b5a71fb73f4e43cb8311a4b1de28aa\", \"text\": \"制服は更衣室で着替えてくださいね。\"}, {\"label\": \"review-fast まず更衣室で制服に着替えましょう。\", \"sha256\": \"8b8f0eb7bab8eadef31531dbeed0fade73cfc506272476bc5e1a04ca25046aa4\", \"text\": \"まず更衣室で制服に着替えましょう。\"}, {\"label\": \"回應\", \"sha256\": \"b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb\", \"text\": \"分かりました。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## first-shift.locker\n\n- 已收題版 `115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4`；來源版 `917a0b8effafc0242e10b84e538573cc3d0e32fe9938545930bd7ff21a5d905e`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": \"You have changed into uniform; the manager points to a locker and speaks.\", \"zh-Hans\": \"你换好制服，店长指向一个置物柜并开始说话。\", \"zh-Hant\": \"你換好制服，店長指向一個置物櫃並開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Instruct you to put your belongings in the indicated locker\", \"before\": \"You have changed into your uniform. The manager speaks to you.\", \"choices\": [{\"id\": \"a\", \"text\": \"Instruct you to put your belongings in the indicated locker\"}, {\"id\": \"b\", \"text\": \"Instruct you to return stock to the shelf\"}, {\"id\": \"c\", \"text\": \"Instruct you to take the uniform home\"}]}, \"zh-Hans\": {\"after_feedback\": \"指示把私人物品放进指定置物柜\", \"before\": \"你刚换好制服，店长对你说话。\", \"choices\": [{\"id\": \"a\", \"text\": \"指示把私人物品放进指定置物柜\"}, {\"id\": \"b\", \"text\": \"指示把货品放回货架\"}, {\"id\": \"c\", \"text\": \"指示把制服带回家\"}]}, \"zh-Hant\": {\"after_feedback\": \"指示把私人物品放進指定置物櫃\", \"before\": \"你剛換好制服，店長對你說話。\", \"choices\": [{\"id\": \"a\", \"text\": \"指示把私人物品放進指定置物櫃\"}, {\"id\": \"b\", \"text\": \"指示把貨品放回貨架\"}, {\"id\": \"c\", \"text\": \"指示把制服帶回家\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：分かりました。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 荷物はこのロッカーに入れてください。\", \"sha256\": \"b3dd172190e827a4bf20bf30a0d68cf094b9bf07ad18c0d4e6364ee26d89a8f8\", \"text\": \"荷物はこのロッカーに入れてください。\"}, {\"label\": \"review 私物はこのロッカーを使ってください。\", \"sha256\": \"0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5\", \"text\": \"私物はこのロッカーを使ってください。\"}, {\"label\": \"review-fast 荷物はこちらのロッカーへお願いします。\", \"sha256\": \"48584e875f1c58aaec46ac711fe41fc1d2e009afd17992d3de38ba8150ee9560\", \"text\": \"荷物はこちらのロッカーへお願いします。\"}, {\"label\": \"回應\", \"sha256\": \"b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75\", \"text\": \"分かりました。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## first-shift.break\n\n- 已收題版 `cebc31b5c7cc5f0d99f597e6f0dd06596ba8464a15b81ac162d0133eadd2a1a6`；來源版 `10697038601e1bee3310df3dc85b75b4c2668964c8fd3b419634fe48adba9239`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"after_feedback\": \"Say the break is thirty minutes for this shift\", \"before\": \"You are a new employee; the manager explains this shift.\", \"choices\": [{\"id\": \"a\", \"text\": \"Say the break is thirty minutes for this shift\"}, {\"id\": \"b\", \"text\": \"Say the break is ten minutes\"}, {\"id\": \"c\", \"text\": \"Say there is no break\"}]}, \"zh-Hans\": {\"after_feedback\": \"说明本次休息三十分钟\", \"before\": \"你是新人，主管在说明这一班的安排。\", \"choices\": [{\"id\": \"a\", \"text\": \"说明本次休息三十分钟\"}, {\"id\": \"b\", \"text\": \"说明休息十分钟\"}, {\"id\": \"c\", \"text\": \"说明不休息\"}]}, \"zh-Hant\": {\"after_feedback\": \"說明本次休息三十分鐘\", \"before\": \"你是新人，主管在說明這一班的安排。\", \"choices\": [{\"id\": \"a\", \"text\": \"說明本次休息三十分鐘\"}, {\"id\": \"b\", \"text\": \"說明休息十分鐘\"}, {\"id\": \"c\", \"text\": \"說明不休息\"}]}}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Say the break is thirty minutes for this shift\", \"before\": \"You are a new employee; the manager explains this shift.\", \"choices\": [{\"id\": \"a\", \"text\": \"Say the break is thirty minutes for this shift\"}, {\"id\": \"b\", \"text\": \"Say the break is ten minutes\"}, {\"id\": \"c\", \"text\": \"Say there is no break\"}]}, \"zh-Hans\": {\"after_feedback\": \"说明本次休息三十分钟\", \"before\": \"你是新人，主管在说明这一班的安排。\", \"choices\": [{\"id\": \"a\", \"text\": \"说明本次休息三十分钟\"}, {\"id\": \"b\", \"text\": \"说明休息十分钟\"}, {\"id\": \"c\", \"text\": \"说明不休息\"}]}, \"zh-Hant\": {\"after_feedback\": \"說明本次休息三十分鐘\", \"before\": \"你是新人，主管在說明這一班的安排。\", \"choices\": [{\"id\": \"a\", \"text\": \"說明本次休息三十分鐘\"}, {\"id\": \"b\", \"text\": \"說明休息十分鐘\"}, {\"id\": \"c\", \"text\": \"說明不休息\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：分かりました。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 休憩は三十分です。\", \"sha256\": \"c5501678282342cb3ddbd91c5a97fe3a8dc048fad7b6148b3884bb8b2e205a1c\", \"text\": \"休憩は三十分です。\"}, {\"label\": \"review 休憩時間は三十分取ってください。\", \"sha256\": \"19756133e4fa3002d204f4f0322f1fbe0acabd8abaab50d7c16752c648e84939\", \"text\": \"休憩時間は三十分取ってください。\"}, {\"label\": \"review-fast 休憩は三十分取れます。\", \"sha256\": \"8ee0388de4505f0591e008ccd9781daa096ec7028760a53377bf38eaeb05db13\", \"text\": \"休憩は三十分取れます。\"}, {\"label\": \"回應\", \"sha256\": \"8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418\", \"text\": \"分かりました。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## first-shift.observe\n\n- 已收題版 `a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02`；來源版 `69908d6955849a6fa0ed49f8d833403695a27aa44f7704940087c12b6675a87c`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": \"You are at a fictional shop. A colleague is demonstrating a task.\", \"zh-Hans\": \"你在虚构店铺，前辈正在示范一项工作。\", \"zh-Hant\": \"你在虛構店舖，前輩正在示範一項工作。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Instruct you to observe first\", \"before\": \"You are learning checkout for the first time as a colleague demonstrates.\", \"choices\": [{\"id\": \"a\", \"text\": \"Instruct you to observe first\"}, {\"id\": \"b\", \"text\": \"Instruct you to operate checkout alone\"}, {\"id\": \"c\", \"text\": \"Instruct you to leave immediately\"}]}, \"zh-Hans\": {\"after_feedback\": \"指示先在旁观看\", \"before\": \"你第一次学收银，前辈正在示范。\", \"choices\": [{\"id\": \"a\", \"text\": \"指示先在旁观看\"}, {\"id\": \"b\", \"text\": \"指示独自完成收银\"}, {\"id\": \"c\", \"text\": \"指示立刻离开\"}]}, \"zh-Hant\": {\"after_feedback\": \"指示先在旁觀看\", \"before\": \"你第一次學收銀，前輩正在示範。\", \"choices\": [{\"id\": \"a\", \"text\": \"指示先在旁觀看\"}, {\"id\": \"b\", \"text\": \"指示獨自完成收銀\"}, {\"id\": \"c\", \"text\": \"指示立刻離開\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：分かりました。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 最初は横で見ていてください。\", \"sha256\": \"783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619\", \"text\": \"最初は横で見ていてください。\"}, {\"label\": \"review まずは隣でやり方を見てください。\", \"sha256\": \"6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206\", \"text\": \"まずは隣でやり方を見てください。\"}, {\"label\": \"review-fast 最初はそばで見ていてね。\", \"sha256\": \"3ead901320a7e5b5b5a0c32c5ddcdb2a9031bdc6d236629659df3830fe0c6324\", \"text\": \"最初はそばで見ていてね。\"}, {\"label\": \"回應\", \"sha256\": \"b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75\", \"text\": \"分かりました。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## first-shift.ask\n\n- 已收題版 `cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889`；來源版 `6d973fb91e5a028f25cd8263a61d2bfa79644275db18143b6da27738ee7aa14e`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": \"You are new; a colleague explains whom to ask for help.\", \"zh-Hans\": \"你是新人，前辈正在说明求助方式。\", \"zh-Hant\": \"你是新人，前輩正在說明求助方式。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask Tanaka if you do not understand\", \"before\": \"You are new; a colleague explains whom to ask for help.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask Tanaka if you do not understand\"}, {\"id\": \"b\", \"text\": \"Guess if you do not understand\"}, {\"id\": \"c\", \"text\": \"Ask a customer if you do not understand\"}]}, \"zh-Hans\": {\"after_feedback\": \"不懂时问田中\", \"before\": \"你是新人，前辈正在说明求助方式。\", \"choices\": [{\"id\": \"a\", \"text\": \"不懂时问田中\"}, {\"id\": \"b\", \"text\": \"不懂时自己猜\"}, {\"id\": \"c\", \"text\": \"不懂时问客人\"}]}, \"zh-Hant\": {\"after_feedback\": \"不懂時問田中\", \"before\": \"你是新人，前輩正在說明求助方式。\", \"choices\": [{\"id\": \"a\", \"text\": \"不懂時問田中\"}, {\"id\": \"b\", \"text\": \"不懂時自己猜\"}, {\"id\": \"c\", \"text\": \"不懂時問客人\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：田中さんですね。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 分からないことは田中さんに聞いてください。\", \"sha256\": \"78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f\", \"text\": \"分からないことは田中さんに聞いてください。\"}, {\"label\": \"review 分からないことは田中さんに聞いてね。\", \"sha256\": \"b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c\", \"text\": \"分からないことは田中さんに聞いてね。\"}, {\"label\": \"review-fast 分からなければ田中さんに確認してください。\", \"sha256\": \"f28482c219599fbb451e2446d9763746936ae1cdc72a6a8427e3c36eabfb0876\", \"text\": \"分からなければ田中さんに確認してください。\"}, {\"label\": \"回應\", \"sha256\": \"946dc50efeae6fc9d87c444ad0fed96fd61f82514836ea94314094bfcf1ceb33\", \"text\": \"田中さんですね。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## first-shift.leaving\n\n- 已收題版 `11dbb5605287ea0cd8c63631fe7d58f5759e725a1fb7bda087932dc46d8d2507`；來源版 `c1fcc8c9236d2cfd3e7874dbf536bfc9b8aa37b1f15392a6be80bfb930956b52`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"after_feedback\": \"The manager says you may finish your shift\", \"before\": \"You are at work and colleagues are still there.\", \"choices\": [{\"id\": \"a\", \"text\": \"The manager says you may finish your shift\"}, {\"id\": \"b\", \"text\": \"The manager asks you to start a new shift\"}, {\"id\": \"c\", \"text\": \"The manager asks you to work until tomorrow\"}]}, \"zh-Hans\": {\"after_feedback\": \"主管表示你今天可以下班\", \"before\": \"你在店里工作，同事还在店内。\", \"choices\": [{\"id\": \"a\", \"text\": \"主管表示你今天可以下班\"}, {\"id\": \"b\", \"text\": \"主管要求你立刻开始新班次\"}, {\"id\": \"c\", \"text\": \"主管要求你延长工作到明天\"}]}, \"zh-Hant\": {\"after_feedback\": \"主管表示你今天可以下班\", \"before\": \"你在店裡工作，同事還在店內。\", \"choices\": [{\"id\": \"a\", \"text\": \"主管表示你今天可以下班\"}, {\"id\": \"b\", \"text\": \"主管要求你立刻開始新班次\"}, {\"id\": \"c\", \"text\": \"主管要求你延長工作到明天\"}]}}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"The manager says you may finish your shift\", \"before\": \"You are at work and colleagues are still there.\", \"choices\": [{\"id\": \"a\", \"text\": \"The manager says you may finish your shift\"}, {\"id\": \"b\", \"text\": \"The manager asks you to start a new shift\"}, {\"id\": \"c\", \"text\": \"The manager asks you to work until tomorrow\"}]}, \"zh-Hans\": {\"after_feedback\": \"主管表示你今天可以下班\", \"before\": \"你在店里工作，同事还在店内。\", \"choices\": [{\"id\": \"a\", \"text\": \"主管表示你今天可以下班\"}, {\"id\": \"b\", \"text\": \"主管要求你立刻开始新班次\"}, {\"id\": \"c\", \"text\": \"主管要求你延长工作到明天\"}]}, \"zh-Hant\": {\"after_feedback\": \"主管表示你今天可以下班\", \"before\": \"你在店裡工作，同事還在店內。\", \"choices\": [{\"id\": \"a\", \"text\": \"主管表示你今天可以下班\"}, {\"id\": \"b\", \"text\": \"主管要求你立刻開始新班次\"}, {\"id\": \"c\", \"text\": \"主管要求你延長工作到明天\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：お先に失礼します。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 今日はもう上がって大丈夫です。\", \"sha256\": \"7f03bb7e46b147124f755d95b12e40e542cd2a5556b3f0efdf9a6edd2a5e9257\", \"text\": \"今日はもう上がって大丈夫です。\"}, {\"label\": \"review 今日はもう仕事を終えていいですよ。\", \"sha256\": \"d64662a8f000a1a5737723f62604e35ca7376b256cd57c61f0a2e0f4ef6231a3\", \"text\": \"今日はもう仕事を終えていいですよ。\"}, {\"label\": \"review-fast 今日の勤務はこれで終わりです。\", \"sha256\": \"76f4ac3c0f0be47eed3108cb52f4d73fb95c8b9cc3e923f4d3c4822d6440bcf7\", \"text\": \"今日の勤務はこれで終わりです。\"}, {\"label\": \"回應\", \"sha256\": \"4354eaabf42c1c364ae73898ba865c834cf68cab8c16d3ebb7b6648a27aebf47\", \"text\": \"お先に失礼します。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## 尚待整合\n\n- 素材 SHA 僅作來源證據，不代表圖片或聲音已複製、合法使用或正式可載入；不播放或重聽既有免重聽音。\n- 本場使用者題級收件及較新明確採用只限各自版本，不推定未匯出決定；題前、答後、UI、母語、權利及防洩答仍待獨立核對。\n- 現行 App schema 與本稿表示不等同，未更改正式 index 或 App。\n",
+  "staging_scene_sha256": "a2d6ecf9e057f35f43ec424721850df9604a9d47daeed9eaeb7b78c32ea41c51",
+  "questions": [
+    {
+      "id": "first-shift.clockin",
+      "version_sha256": "7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75",
+      "source_version": "3802b5bab11e77f8133a5139f00a54fa9ad0f769cbd2f24a4603bf23f297ae83",
+      "receipt": {
+        "question_id": "first-shift.clockin",
+        "version_sha256": "7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75",
+        "source_version": "3802b5bab11e77f8133a5139f00a54fa9ad0f769cbd2f24a4603bf23f297ae83",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:16:25.662Z"
+      },
+      "context": {
+        "en": "You are holding a staff card in front of the time clock.",
+        "zh-Hans": "你手持员工卡，站在打卡机前。",
+        "zh-Hant": "你手持員工卡，站在打卡機前。"
+      },
+      "review_text": {
+        "三種問法": [
+          "まず、社員カードを機械にタッチして出勤を打刻してください。",
+          "最初に社員カードを機械にかざして、出勤を打刻してください。",
+          "出勤の打刻は、まず社員カードを機械にタッチしてください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "把虛構員工卡感應讀卡器以模擬上班打卡；不連接真實設備。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Tap the staff card on the machine to clock in",
+              "before": "You are new, holding a staff card next to a time clock.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Tap the staff card on the machine to clock in"
+                },
+                {
+                  "id": "b",
+                  "text": "Tap the staff card to clock out"
+                },
+                {
+                  "id": "c",
+                  "text": "Pay with cash"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "用员工卡感应机器打上班卡",
+              "before": "你是新人，手上有员工卡，眼前有打卡机。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "用员工卡感应机器打上班卡"
+                },
+                {
+                  "id": "b",
+                  "text": "用员工卡感应下班"
+                },
+                {
+                  "id": "c",
+                  "text": "用现金付款"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "以員工卡感應機器打上班卡",
+              "before": "你是新人，手上有員工卡，眼前有打卡機。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "以員工卡感應機器打上班卡"
+                },
+                {
+                  "id": "b",
+                  "text": "以員工卡感應下班"
+                },
+                {
+                  "id": "c",
+                  "text": "用現金付款"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "以員工卡感應機器打上班卡",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/first-shift.clockin.p1.mp3",
+              "audio_sha256": "338891c0e5c8c3b40357fc5a4d5ea3011d4c302f8703b4223531b23e7b553e7f",
+              "id": "first-shift.clockin.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "まず、社員カードを機械にタッチして出勤を打刻してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/first-shift.clockin.p2.mp3",
+              "audio_sha256": "4df2fee08d7175245f493d6e806d2cdddefbc83ca8d44edafdc2604f3917cbce",
+              "id": "first-shift.clockin.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "最初に社員カードを機械にかざして、出勤を打刻してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/first-shift.clockin.p3.mp3",
+              "audio_sha256": "0789fc4b38a42bebf1b0aadf558ef0360a6ea762cbf3df2a7a736dd9ce25f7eb",
+              "id": "first-shift.clockin.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "first-shift.clockin",
+          "response_audio_path": "audio-draft-v1/first-shift.clockin.response.mp3",
+          "response_audio_sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "虛構店家用員工卡感應機器打上班卡；新人已持卡。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Demonstrate clocking in with a fictional staff card; no real device is connected.",
+            "after_example": "You are holding a staff card in front of the time clock.",
+            "before": "You are holding a staff card in front of the time clock.",
+            "correct_feedback": "Tap the staff card on the machine to clock in",
+            "original_context": "You are new, holding a staff card next to a time clock.",
+            "response": "分かりました。",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "action": "用虚构员工卡示意上班打卡，不连接真实设备。",
+            "after_example": "你手持员工卡，站在打卡机前。",
+            "before": "你手持员工卡，站在打卡机前。",
+            "correct_feedback": "用员工卡感应机器打上班卡",
+            "original_context": "你是新人，手上有员工卡，眼前有打卡机。",
+            "response": "分かりました。",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "action": "以虛構員工卡示意上班打卡，不連接真實設備。",
+            "after_example": "你手持員工卡，站在打卡機前。",
+            "before": "你手持員工卡，站在打卡機前。",
+            "correct_feedback": "以員工卡感應機器打上班卡",
+            "original_context": "你是新人，手上有員工卡，眼前有打卡機。",
+            "response": "分かりました。",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "Tap the staff card on the machine to clock in",
+          "zh-Hans": "用员工卡感应机器打上班卡",
+          "zh-Hant": "以員工卡感應機器打上班卡"
+        },
+        "選項": [
+          "以員工卡打上班卡 / 以員工卡打下班卡 / 以員工卡記錄休息開始",
+          "用员工卡打上班卡 / 用员工卡打下班卡 / 用员工卡记录休息开始",
+          "Tap the staff card to clock in / Tap the staff card to clock out / Tap the staff card to record the start of a break"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-615e9aeb55828c1dc90e67c4db36e629186ce21428d7ce728ee49ed3837be938",
+            "text": {
+              "en": "Tap the staff card to clock in",
+              "zh-Hans": "用员工卡打上班卡",
+              "zh-Hant": "以員工卡打上班卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-9e2f82815a45a90949cb914d5f80c1d05b7596c06e6a4444ad07082fba00beff",
+            "text": {
+              "en": "Tap the staff card to clock out",
+              "zh-Hans": "用员工卡打下班卡",
+              "zh-Hant": "以員工卡打下班卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-83e2bcffe86fafdd2d8316b995e6d956018b1cbf0ae0e18aa831732344a8aaf4",
+            "text": {
+              "en": "Tap the staff card to record the start of a break",
+              "zh-Hans": "用员工卡记录休息开始",
+              "zh-Hant": "以員工卡記錄休息開始"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Tap the staff card on the machine to clock in",
+          "zh-Hans": "用员工卡感应机器打上班卡",
+          "zh-Hant": "以員工卡感應機器打上班卡"
+        },
+        "goal": {
+          "en": "You are holding a staff card in front of the time clock.",
+          "zh-Hans": "你手持员工卡，站在打卡机前。",
+          "zh-Hant": "你手持員工卡，站在打卡機前。"
+        },
+        "id": "first-shift.clockin",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "まず、社員カードを機械にタッチして出勤を打刻してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "最初に社員カードを機械にかざして、出勤を打刻してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You are holding a staff card in front of the time clock.",
+            "zh-Hans": "你手持员工卡，站在打卡机前。",
+            "zh-Hant": "你手持員工卡，站在打卡機前。"
+          },
+          "before": {
+            "en": "You are holding a staff card in front of the time clock.",
+            "zh-Hans": "你手持员工卡，站在打卡机前。",
+            "zh-Hant": "你手持員工卡，站在打卡機前。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "first-shift.clockin",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75",
+          "visual_source": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.clockin",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "338891c0e5c8c3b40357fc5a4d5ea3011d4c302f8703b4223531b23e7b553e7f",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.clockin.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4df2fee08d7175245f493d6e806d2cdddefbc83ca8d44edafdc2604f3917cbce",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.clockin.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "0789fc4b38a42bebf1b0aadf558ef0360a6ea762cbf3df2a7a736dd9ce25f7eb",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.clockin.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.clockin.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/0/audio/3",
+              "audio_sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/0/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/data.json",
+          "data_sha256": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c",
+          "question_id": "first-shift.clockin",
+          "question_version_sha256": "7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "first-shift.uniform",
+      "version_sha256": "d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b",
+      "source_version": "a56560a4dbb9d5aae0ca1b92d57ec227eec18193754c75117da52c48cd5a0ef3",
+      "receipt": {
+        "question_id": "first-shift.uniform",
+        "version_sha256": "d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b",
+        "source_version": "a56560a4dbb9d5aae0ca1b92d57ec227eec18193754c75117da52c48cd5a0ef3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:16:37.528Z"
+      },
+      "context": {
+        "en": "You are new at a fictional shop. The manager speaks.",
+        "zh-Hans": "你是虚构店铺新人，店长开始说话。",
+        "zh-Hant": "你是虛構店舖新人，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "更衣室で制服に着替えてください。",
+          "制服は更衣室で着替えてくださいね。",
+          "まず更衣室で制服に着替えましょう。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Instruct you to change into uniform in the changing room",
+              "before": "You are a new employee; the shop has a changing room.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Instruct you to change into uniform in the changing room"
+                },
+                {
+                  "id": "b",
+                  "text": "Instruct you to hand a uniform to a customer"
+                },
+                {
+                  "id": "c",
+                  "text": "Instruct you to clean seats first"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "指示到更衣室换制服",
+              "before": "你是新人，刚到店；店内有更衣室。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "指示到更衣室换制服"
+                },
+                {
+                  "id": "b",
+                  "text": "指示把制服交给客人"
+                },
+                {
+                  "id": "c",
+                  "text": "指示先打扫座位"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "指示到更衣室換制服",
+              "before": "你是新人，剛到店；店內有更衣室。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "指示到更衣室換制服"
+                },
+                {
+                  "id": "b",
+                  "text": "指示把制服交給客人"
+                },
+                {
+                  "id": "c",
+                  "text": "指示先打掃座位"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "指示到更衣室換制服",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.uniform.p1.mp3",
+              "audio_sha256": "e2a8ef482c80f3d926d0b132c40b8c1cdd0a9716adf71cbaf4049e0cccd8c0bc",
+              "id": "first-shift.uniform.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "更衣室で制服に着替えてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.uniform.p2.mp3",
+              "audio_sha256": "ae73a2463f55494ad17bc64ae298d406d3b5a71fb73f4e43cb8311a4b1de28aa",
+              "id": "first-shift.uniform.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "制服は更衣室で着替えてくださいね。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/first-shift.uniform.p3.mp3",
+              "audio_sha256": "8b8f0eb7bab8eadef31531dbeed0fade73cfc506272476bc5e1a04ca25046aa4",
+              "id": "first-shift.uniform.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "まず更衣室で制服に着替えましょう。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "first-shift.uniform",
+          "response_audio_path": "audio-draft-v4/first-shift.uniform.response.mp3",
+          "response_audio_sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "你是新人，制服和個人物品均在更衣室。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You are a new employee; the shop has a changing room.",
+            "before": "You are new at a fictional shop. The manager speaks.",
+            "correct_feedback": "Instruct you to change into uniform in the changing room",
+            "original_context": "You are a new employee; the shop has a changing room.",
+            "response": "分かりました。"
+          },
+          "zh-Hans": {
+            "after_example": "你是新人，刚到店；店内有更衣室。",
+            "before": "你是虚构店铺新人，店长开始说话。",
+            "correct_feedback": "指示到更衣室换制服",
+            "original_context": "你是新人，刚到店；店内有更衣室。",
+            "response": "分かりました。"
+          },
+          "zh-Hant": {
+            "after_example": "你是新人，剛到店；店內有更衣室。",
+            "before": "你是虛構店舖新人，店長開始說話。",
+            "correct_feedback": "指示到更衣室換制服",
+            "original_context": "你是新人，剛到店；店內有更衣室。",
+            "response": "分かりました。"
+          }
+        },
+        "解說": {
+          "en": "Instruct you to change into uniform in the changing room",
+          "zh-Hans": "指示到更衣室换制服",
+          "zh-Hant": "指示到更衣室換制服"
+        },
+        "選項": [
+          "指示到更衣室換制服 / 指示把制服交給客人 / 指示先打掃座位",
+          "指示到更衣室换制服 / 指示把制服交给客人 / 指示先打扫座位",
+          "Instruct you to change into uniform in the changing room / Instruct you to hand a uniform to a customer / Instruct you to clean seats first"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Instruct you to change into uniform in the changing room",
+              "zh-Hans": "指示到更衣室换制服",
+              "zh-Hant": "指示到更衣室換制服"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Instruct you to hand a uniform to a customer",
+              "zh-Hans": "指示把制服交给客人",
+              "zh-Hant": "指示把制服交給客人"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Instruct you to clean seats first",
+              "zh-Hans": "指示先打扫座位",
+              "zh-Hant": "指示先打掃座位"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Instruct you to change into uniform in the changing room",
+          "zh-Hans": "指示到更衣室换制服",
+          "zh-Hant": "指示到更衣室換制服"
+        },
+        "goal": {
+          "en": "You are new at a fictional shop. The manager speaks.",
+          "zh-Hans": "你是虚构店铺新人，店长开始说话。",
+          "zh-Hant": "你是虛構店舖新人，店長開始說話。"
+        },
+        "id": "first-shift.uniform",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "更衣室で制服に着替えてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "制服は更衣室で着替えてくださいね。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "まず更衣室で制服に着替えましょう。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You are a new employee; the shop has a changing room.",
+            "zh-Hans": "你是新人，刚到店；店内有更衣室。",
+            "zh-Hant": "你是新人，剛到店；店內有更衣室。"
+          },
+          "before": {
+            "en": "You are new at a fictional shop. The manager speaks.",
+            "zh-Hans": "你是虚构店铺新人，店长开始说话。",
+            "zh-Hant": "你是虛構店舖新人，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "first-shift.uniform",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b",
+          "visual_source": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.uniform",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "e2a8ef482c80f3d926d0b132c40b8c1cdd0a9716adf71cbaf4049e0cccd8c0bc",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.uniform.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "ae73a2463f55494ad17bc64ae298d406d3b5a71fb73f4e43cb8311a4b1de28aa",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.uniform.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "8b8f0eb7bab8eadef31531dbeed0fade73cfc506272476bc5e1a04ca25046aa4",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.uniform.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.uniform.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/1/audio/3",
+              "audio_sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/1/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/data.json",
+          "data_sha256": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c",
+          "question_id": "first-shift.uniform",
+          "question_version_sha256": "d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "first-shift.locker",
+      "version_sha256": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4",
+      "source_version": "917a0b8effafc0242e10b84e538573cc3d0e32fe9938545930bd7ff21a5d905e",
+      "receipt": {
+        "question_id": "first-shift.locker",
+        "version_sha256": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4",
+        "source_version": "917a0b8effafc0242e10b84e538573cc3d0e32fe9938545930bd7ff21a5d905e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:01.711Z"
+      },
+      "context": {
+        "en": "You have changed into uniform; the manager points to a locker and speaks.",
+        "zh-Hans": "你换好制服，店长指向一个置物柜并开始说话。",
+        "zh-Hant": "你換好制服，店長指向一個置物櫃並開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "荷物はこのロッカーに入れてください。",
+          "私物はこのロッカーを使ってください。",
+          "荷物はこちらのロッカーへお願いします。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Instruct you to put your belongings in the indicated locker",
+              "before": "You have changed into your uniform. The manager speaks to you.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Instruct you to put your belongings in the indicated locker"
+                },
+                {
+                  "id": "b",
+                  "text": "Instruct you to return stock to the shelf"
+                },
+                {
+                  "id": "c",
+                  "text": "Instruct you to take the uniform home"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "指示把私人物品放进指定置物柜",
+              "before": "你刚换好制服，店长对你说话。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "指示把私人物品放进指定置物柜"
+                },
+                {
+                  "id": "b",
+                  "text": "指示把货品放回货架"
+                },
+                {
+                  "id": "c",
+                  "text": "指示把制服带回家"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "指示把私人物品放進指定置物櫃",
+              "before": "你剛換好制服，店長對你說話。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "指示把私人物品放進指定置物櫃"
+                },
+                {
+                  "id": "b",
+                  "text": "指示把貨品放回貨架"
+                },
+                {
+                  "id": "c",
+                  "text": "指示把制服帶回家"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "指示把私人物品放進指定置物櫃",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.locker.p1.mp3",
+              "audio_sha256": "b3dd172190e827a4bf20bf30a0d68cf094b9bf07ad18c0d4e6364ee26d89a8f8",
+              "id": "first-shift.locker.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "荷物はこのロッカーに入れてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.locker.p2.mp3",
+              "audio_sha256": "d894778f89a57f6fda6645f811787a469b58b6e9ea2b8cb44f3ea0426d66a2b3",
+              "id": "first-shift.locker.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "私物はこのロッカーを使ってください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/first-shift.locker.p3.mp3",
+              "audio_sha256": "48584e875f1c58aaec46ac711fe41fc1d2e009afd17992d3de38ba8150ee9560",
+              "id": "first-shift.locker.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "荷物はこちらのロッカーへお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "first-shift.locker",
+          "response_audio_path": "audio-draft-v1/first-shift.locker.response.mp3",
+          "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "新人換裝後需要放置私人物品，主管指向指定置物櫃。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You have changed into your uniform. The manager speaks to you.",
+            "before": "You have changed into uniform; the manager points to a locker and speaks.",
+            "correct_feedback": "Instruct you to put your belongings in the indicated locker",
+            "original_context": "You have changed into your uniform. The manager speaks to you.",
+            "response": "分かりました。",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "after_example": "你刚换好制服，店长对你说话。",
+            "before": "你换好制服，店长指向一个置物柜并开始说话。",
+            "correct_feedback": "指示把私人物品放进指定置物柜",
+            "original_context": "你刚换好制服，店长对你说话。",
+            "response": "分かりました。",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "after_example": "你剛換好制服，店長對你說話。",
+            "before": "你換好制服，店長指向一個置物櫃並開始說話。",
+            "correct_feedback": "指示把私人物品放進指定置物櫃",
+            "original_context": "你剛換好制服，店長對你說話。",
+            "response": "分かりました。",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "Instruct you to put your belongings in the indicated locker",
+          "zh-Hans": "指示把私人物品放进指定置物柜",
+          "zh-Hant": "指示把私人物品放進指定置物櫃"
+        },
+        "選項": [
+          "把私人物品放進這個置物櫃 / 把私人物品從這個置物櫃取出 / 把私人物品放在這個置物櫃旁邊",
+          "把私人物品放进这个置物柜 / 把私人物品从这个置物柜取出 / 把私人物品放在这个置物柜旁边",
+          "Put your belongings in this locker / Take your belongings out of this locker / Put your belongings beside this locker"
+        ]
+      },
+      "warning": "題前改為中性情境，答後呈現個案示範；此新版須重新審稿。原音保留；畫面不代表正式 App 時序。",
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-81f91942a479c0bba451b500e1ef3a23a5c5520f383b9b784b599f5d9ffdadc8",
+            "text": {
+              "en": "Put your belongings in this locker",
+              "zh-Hans": "把私人物品放进这个置物柜",
+              "zh-Hant": "把私人物品放進這個置物櫃"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-920c745c35199c45f83ed316c045ccf17915379af68ab4b8d960f905b153e4d1",
+            "text": {
+              "en": "Take your belongings out of this locker",
+              "zh-Hans": "把私人物品从这个置物柜取出",
+              "zh-Hant": "把私人物品從這個置物櫃取出"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-44dda4e70df7210f3a2ecd52a16726e55a8f6c8a35da04197cb2e4fac611bccf",
+            "text": {
+              "en": "Put your belongings beside this locker",
+              "zh-Hans": "把私人物品放在这个置物柜旁边",
+              "zh-Hant": "把私人物品放在這個置物櫃旁邊"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Instruct you to put your belongings in the indicated locker",
+          "zh-Hans": "指示把私人物品放进指定置物柜",
+          "zh-Hant": "指示把私人物品放進指定置物櫃"
+        },
+        "goal": {
+          "en": "You have changed into uniform; the manager points to a locker and speaks.",
+          "zh-Hans": "你换好制服，店长指向一个置物柜并开始说话。",
+          "zh-Hant": "你換好制服，店長指向一個置物櫃並開始說話。"
+        },
+        "id": "first-shift.locker",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "荷物はこのロッカーに入れてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "私物はこのロッカーを使ってください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "荷物はこちらのロッカーへお願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You have changed into your uniform. The manager speaks to you.",
+            "zh-Hans": "你刚换好制服，店长对你说话。",
+            "zh-Hant": "你剛換好制服，店長對你說話。"
+          },
+          "before": {
+            "en": "You have changed into uniform; the manager points to a locker and speaks.",
+            "zh-Hans": "你换好制服，店长指向一个置物柜并开始说话。",
+            "zh-Hant": "你換好制服，店長指向一個置物櫃並開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "first-shift.locker",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4",
+          "visual_source": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.locker",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "b3dd172190e827a4bf20bf30a0d68cf094b9bf07ad18c0d4e6364ee26d89a8f8",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.locker.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/first-shift.locker.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "48584e875f1c58aaec46ac711fe41fc1d2e009afd17992d3de38ba8150ee9560",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.locker.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.locker.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/2/audio/3",
+              "audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/2/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/data.json",
+          "data_sha256": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c",
+          "question_id": "first-shift.locker",
+          "question_version_sha256": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "first-shift.break",
+      "version_sha256": "cebc31b5c7cc5f0d99f597e6f0dd06596ba8464a15b81ac162d0133eadd2a1a6",
+      "source_version": "10697038601e1bee3310df3dc85b75b4c2668964c8fd3b419634fe48adba9239",
+      "receipt": {
+        "question_id": "first-shift.break",
+        "version_sha256": "cebc31b5c7cc5f0d99f597e6f0dd06596ba8464a15b81ac162d0133eadd2a1a6",
+        "source_version": "10697038601e1bee3310df3dc85b75b4c2668964c8fd3b419634fe48adba9239",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:13.143Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Say the break is thirty minutes for this shift",
+          "before": "You are a new employee; the manager explains this shift.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Say the break is thirty minutes for this shift"
+            },
+            {
+              "id": "b",
+              "text": "Say the break is ten minutes"
+            },
+            {
+              "id": "c",
+              "text": "Say there is no break"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "说明本次休息三十分钟",
+          "before": "你是新人，主管在说明这一班的安排。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "说明本次休息三十分钟"
+            },
+            {
+              "id": "b",
+              "text": "说明休息十分钟"
+            },
+            {
+              "id": "c",
+              "text": "说明不休息"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "說明本次休息三十分鐘",
+          "before": "你是新人，主管在說明這一班的安排。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "說明本次休息三十分鐘"
+            },
+            {
+              "id": "b",
+              "text": "說明休息十分鐘"
+            },
+            {
+              "id": "c",
+              "text": "說明不休息"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Say the break is thirty minutes for this shift",
+            "before": "You are a new employee; the manager explains this shift.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say the break is thirty minutes for this shift"
+              },
+              {
+                "id": "b",
+                "text": "Say the break is ten minutes"
+              },
+              {
+                "id": "c",
+                "text": "Say there is no break"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "说明本次休息三十分钟",
+            "before": "你是新人，主管在说明这一班的安排。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "说明本次休息三十分钟"
+              },
+              {
+                "id": "b",
+                "text": "说明休息十分钟"
+              },
+              {
+                "id": "c",
+                "text": "说明不休息"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "說明本次休息三十分鐘",
+            "before": "你是新人，主管在說明這一班的安排。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "說明本次休息三十分鐘"
+              },
+              {
+                "id": "b",
+                "text": "說明休息十分鐘"
+              },
+              {
+                "id": "c",
+                "text": "說明不休息"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "說明本次休息三十分鐘",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/first-shift.break.p1.mp3",
+            "audio_sha256": "c5501678282342cb3ddbd91c5a97fe3a8dc048fad7b6148b3884bb8b2e205a1c",
+            "id": "first-shift.break.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "休憩は三十分です。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/first-shift.break.p2.mp3",
+            "audio_sha256": "19756133e4fa3002d204f4f0322f1fbe0acabd8abaab50d7c16752c648e84939",
+            "id": "first-shift.break.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "休憩時間は三十分取ってください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/first-shift.break.p3.mp3",
+            "audio_sha256": "8ee0388de4505f0591e008ccd9781daa096ec7028760a53377bf38eaeb05db13",
+            "id": "first-shift.break.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "休憩は三十分取れます。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "first-shift.break",
+        "response_audio_path": "audio-draft-v1/first-shift.break.response.mp3",
+        "response_audio_sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "分かりました。",
+        "situation_internal": "本例班次主管安排休息三十分鐘；僅為虛構班次。",
+        "speaker": "店長",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Say the break is thirty minutes for this shift",
+              "zh-Hans": "说明本次休息三十分钟",
+              "zh-Hant": "說明本次休息三十分鐘"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Say the break is ten minutes",
+              "zh-Hans": "说明休息十分钟",
+              "zh-Hant": "說明休息十分鐘"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Say there is no break",
+              "zh-Hans": "说明不休息",
+              "zh-Hant": "說明不休息"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are a new employee; the manager explains this shift.",
+          "zh-Hans": "你是新人，主管在说明这一班的安排。",
+          "zh-Hant": "你是新人，主管在說明這一班的安排。"
+        },
+        "id": "first-shift.break",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "休憩は三十分です。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "休憩時間は三十分取ってください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "休憩は三十分取れます。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are a new employee; the manager explains this shift.",
+            "zh-Hans": "你是新人，主管在说明这一班的安排。",
+            "zh-Hant": "你是新人，主管在說明這一班的安排。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.break",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "c5501678282342cb3ddbd91c5a97fe3a8dc048fad7b6148b3884bb8b2e205a1c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.break.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "19756133e4fa3002d204f4f0322f1fbe0acabd8abaab50d7c16752c648e84939",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.break.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "8ee0388de4505f0591e008ccd9781daa096ec7028760a53377bf38eaeb05db13",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.break.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.break.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/3/audio/3",
+              "audio_sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/3/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "first-shift.observe",
+      "version_sha256": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+      "source_version": "69908d6955849a6fa0ed49f8d833403695a27aa44f7704940087c12b6675a87c",
+      "receipt": {
+        "question_id": "first-shift.observe",
+        "version_sha256": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+        "source_version": "69908d6955849a6fa0ed49f8d833403695a27aa44f7704940087c12b6675a87c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:19.660Z"
+      },
+      "context": {
+        "en": "You are at a fictional shop. A colleague is demonstrating a task.",
+        "zh-Hans": "你在虚构店铺，前辈正在示范一项工作。",
+        "zh-Hant": "你在虛構店舖，前輩正在示範一項工作。"
+      },
+      "review_text": {
+        "三種問法": [
+          "最初は横で見ていてください。",
+          "まずは隣でやり方を見てください。",
+          "最初はそばで見ていてね。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Instruct you to observe first",
+              "before": "You are learning checkout for the first time as a colleague demonstrates.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Instruct you to observe first"
+                },
+                {
+                  "id": "b",
+                  "text": "Instruct you to operate checkout alone"
+                },
+                {
+                  "id": "c",
+                  "text": "Instruct you to leave immediately"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "指示先在旁观看",
+              "before": "你第一次学收银，前辈正在示范。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "指示先在旁观看"
+                },
+                {
+                  "id": "b",
+                  "text": "指示独自完成收银"
+                },
+                {
+                  "id": "c",
+                  "text": "指示立刻离开"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "指示先在旁觀看",
+              "before": "你第一次學收銀，前輩正在示範。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "指示先在旁觀看"
+                },
+                {
+                  "id": "b",
+                  "text": "指示獨自完成收銀"
+                },
+                {
+                  "id": "c",
+                  "text": "指示立刻離開"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "指示先在旁觀看",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.observe.p1.mp3",
+              "audio_sha256": "783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619",
+              "id": "first-shift.observe.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "最初は横で見ていてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.observe.p2.mp3",
+              "audio_sha256": "6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206",
+              "id": "first-shift.observe.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "まずは隣でやり方を見てください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/first-shift.observe.p3.mp3",
+              "audio_sha256": "3ead901320a7e5b5b5a0c32c5ddcdb2a9031bdc6d236629659df3830fe0c6324",
+              "id": "first-shift.observe.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "最初はそばで見ていてね。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "first-shift.observe",
+          "response_audio_path": "audio-draft-v1/first-shift.observe.response.mp3",
+          "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "你第一次學收銀，前輩正在示範。",
+          "speaker": "前輩",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "In this example, the colleague demonstrates the register; watch beside them first.",
+            "before": "You are at a fictional shop. A colleague is demonstrating a task.",
+            "correct_feedback": "Instruct you to observe first",
+            "original_context": "You are learning checkout for the first time as a colleague demonstrates.",
+            "response": "分かりました。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "本例前辈示范收银；先在旁观看。",
+            "before": "你在虚构店铺，前辈正在示范一项工作。",
+            "correct_feedback": "指示先在旁观看",
+            "original_context": "你第一次学收银，前辈正在示范。",
+            "response": "分かりました。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "本例前輩示範收銀；先在旁觀看。",
+            "before": "你在虛構店舖，前輩正在示範一項工作。",
+            "correct_feedback": "指示先在旁觀看",
+            "original_context": "你第一次學收銀，前輩正在示範。",
+            "response": "分かりました。"
+          }
+        },
+        "解說": {
+          "en": "Instruct you to observe first",
+          "zh-Hans": "指示先在旁观看",
+          "zh-Hant": "指示先在旁觀看"
+        },
+        "選項": [
+          "先在旁觀看前輩操作 / 自己獨立完成工作 / 指示前輩觀看你的操作",
+          "先在旁观看前辈操作 / 自己独立完成工作 / 指示前辈观看你的操作",
+          "First watch the colleague work beside them / Work independently yourself / Tell the colleague to watch you work"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-0470ac6cba7867b1bee39602c86addb87b9e1210e95333f184f2edf79c1d3883",
+            "text": {
+              "en": "First watch the colleague work beside them",
+              "zh-Hans": "先在旁观看前辈操作",
+              "zh-Hant": "先在旁觀看前輩操作"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-2c69593c6c66c01a2479c7aa6501b7e10b266342f4f972bd1f18672d5061f09f",
+            "text": {
+              "en": "Work independently yourself",
+              "zh-Hans": "自己独立完成工作",
+              "zh-Hant": "自己獨立完成工作"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-72ee428cb5b437baec909d7ce00effb190aad19abb5a7bd40397d46be3e07b29",
+            "text": {
+              "en": "Tell the colleague to watch you work",
+              "zh-Hans": "指示前辈观看你的操作",
+              "zh-Hant": "指示前輩觀看你的操作"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Instruct you to observe first",
+          "zh-Hans": "指示先在旁观看",
+          "zh-Hant": "指示先在旁觀看"
+        },
+        "goal": {
+          "en": "You are at a fictional shop. A colleague is demonstrating a task.",
+          "zh-Hans": "你在虚构店铺，前辈正在示范一项工作。",
+          "zh-Hant": "你在虛構店舖，前輩正在示範一項工作。"
+        },
+        "id": "first-shift.observe",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "最初は横で見ていてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "まずは隣でやり方を見てください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "最初はそばで見ていてね。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "In this example, the colleague demonstrates the register; watch beside them first.",
+            "zh-Hans": "本例前辈示范收银；先在旁观看。",
+            "zh-Hant": "本例前輩示範收銀；先在旁觀看。"
+          },
+          "before": {
+            "en": "You are at a fictional shop. A colleague is demonstrating a task.",
+            "zh-Hans": "你在虚构店铺，前辈正在示范一项工作。",
+            "zh-Hant": "你在虛構店舖，前輩正在示範一項工作。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "first-shift.observe",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+          "visual_source": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.observe",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.observe.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.observe.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "3ead901320a7e5b5b5a0c32c5ddcdb2a9031bdc6d236629659df3830fe0c6324",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.observe.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.observe.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/4/audio/3",
+              "audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/4/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/data.json",
+          "data_sha256": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c",
+          "question_id": "first-shift.observe",
+          "question_version_sha256": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "first-shift.ask",
+      "version_sha256": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+      "source_version": "6d973fb91e5a028f25cd8263a61d2bfa79644275db18143b6da27738ee7aa14e",
+      "receipt": {
+        "question_id": "first-shift.ask",
+        "version_sha256": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+        "source_version": "6d973fb91e5a028f25cd8263a61d2bfa79644275db18143b6da27738ee7aa14e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:29.376Z"
+      },
+      "context": {
+        "en": "You are new; a colleague explains whom to ask for help.",
+        "zh-Hans": "你是新人，前辈正在说明求助方式。",
+        "zh-Hant": "你是新人，前輩正在說明求助方式。"
+      },
+      "review_text": {
+        "三種問法": [
+          "分からないことは田中さんに聞いてください。",
+          "分からないことは田中さんに聞いてね。",
+          "分からなければ田中さんに確認してください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask Tanaka if you do not understand",
+              "before": "You are new; a colleague explains whom to ask for help.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask Tanaka if you do not understand"
+                },
+                {
+                  "id": "b",
+                  "text": "Guess if you do not understand"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask a customer if you do not understand"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "不懂时问田中",
+              "before": "你是新人，前辈正在说明求助方式。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "不懂时问田中"
+                },
+                {
+                  "id": "b",
+                  "text": "不懂时自己猜"
+                },
+                {
+                  "id": "c",
+                  "text": "不懂时问客人"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "不懂時問田中",
+              "before": "你是新人，前輩正在說明求助方式。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "不懂時問田中"
+                },
+                {
+                  "id": "b",
+                  "text": "不懂時自己猜"
+                },
+                {
+                  "id": "c",
+                  "text": "不懂時問客人"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "不懂時問田中",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/first-shift.ask.p1.mp3",
+              "audio_sha256": "78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f",
+              "id": "first-shift.ask.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "分からないことは田中さんに聞いてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v3-overrides/first-shift.ask.p2.mp3",
+              "audio_sha256": "b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c",
+              "id": "first-shift.ask.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "分からないことは田中さんに聞いてね。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/first-shift.ask.p3.mp3",
+              "audio_sha256": "f28482c219599fbb451e2446d9763746936ae1cdc72a6a8427e3c36eabfb0876",
+              "id": "first-shift.ask.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "分からなければ田中さんに確認してください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "first-shift.ask",
+          "response_audio_path": "audio-draft-v4/first-shift.ask.response.mp3",
+          "response_audio_sha256": "946dc50efeae6fc9d87c444ad0fed96fd61f82514836ea94314094bfcf1ceb33",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "田中さんですね。",
+          "situation_internal": "前輩指向叫田中的值班主管；你不懂時需要求助。",
+          "speaker": "前輩",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You are new; a colleague explains whom to ask for help.",
+            "before": "You are new; a colleague explains whom to ask for help.",
+            "correct_feedback": "Ask Tanaka if you do not understand",
+            "original_context": "You are new; a colleague explains whom to ask for help.",
+            "response": "田中さんですね。",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "after_example": "你是新人，前辈正在说明求助方式。",
+            "before": "你是新人，前辈正在说明求助方式。",
+            "correct_feedback": "不懂时问田中",
+            "original_context": "你是新人，前辈正在说明求助方式。",
+            "response": "田中さんですね。",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "after_example": "你是新人，前輩正在說明求助方式。",
+            "before": "你是新人，前輩正在說明求助方式。",
+            "correct_feedback": "不懂時問田中",
+            "original_context": "你是新人，前輩正在說明求助方式。",
+            "response": "田中さんですね。",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "Ask Tanaka if you do not understand",
+          "zh-Hans": "不懂时问田中",
+          "zh-Hant": "不懂時問田中"
+        },
+        "選項": [
+          "不懂時問田中 / 不懂時問鈴木 / 不懂時問佐藤",
+          "不懂时问田中 / 不懂时问铃木 / 不懂时问佐藤",
+          "Ask Tanaka when unsure / Ask Suzuki when unsure / Ask Sato when unsure"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-37fa7e16ac096d12e2e4e0536a21f56d8ca88edd945b2683de4835bb359c0177",
+            "text": {
+              "en": "Ask Tanaka when unsure",
+              "zh-Hans": "不懂时问田中",
+              "zh-Hant": "不懂時問田中"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-f91752da577a25f0f7db5e2adfb845a3b8d3d8557f8ec91803e55acd6d5d9220",
+            "text": {
+              "en": "Ask Suzuki when unsure",
+              "zh-Hans": "不懂时问铃木",
+              "zh-Hant": "不懂時問鈴木"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-d154baefa48dd2684404eaed1f6b5724b0622e6e5f3ffc3f6f76eefc1b8dc202",
+            "text": {
+              "en": "Ask Sato when unsure",
+              "zh-Hans": "不懂时问佐藤",
+              "zh-Hant": "不懂時問佐藤"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask Tanaka if you do not understand",
+          "zh-Hans": "不懂时问田中",
+          "zh-Hant": "不懂時問田中"
+        },
+        "goal": {
+          "en": "You are new; a colleague explains whom to ask for help.",
+          "zh-Hans": "你是新人，前辈正在说明求助方式。",
+          "zh-Hant": "你是新人，前輩正在說明求助方式。"
+        },
+        "id": "first-shift.ask",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "分からないことは田中さんに聞いてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "分からないことは田中さんに聞いてね。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "分からなければ田中さんに確認してください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "田中さんですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You are new; a colleague explains whom to ask for help.",
+            "zh-Hans": "你是新人，前辈正在说明求助方式。",
+            "zh-Hant": "你是新人，前輩正在說明求助方式。"
+          },
+          "before": {
+            "en": "You are new; a colleague explains whom to ask for help.",
+            "zh-Hans": "你是新人，前辈正在说明求助方式。",
+            "zh-Hant": "你是新人，前輩正在說明求助方式。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "first-shift.ask",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+          "visual_source": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.ask",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/first-shift.ask.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v3-overrides/first-shift.ask.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "f28482c219599fbb451e2446d9763746936ae1cdc72a6a8427e3c36eabfb0876",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.ask.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.ask.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/5/audio/3",
+              "audio_sha256": "946dc50efeae6fc9d87c444ad0fed96fd61f82514836ea94314094bfcf1ceb33",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/5/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "田中さんですね。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/data.json",
+          "data_sha256": "818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-first-shift-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "fb60e2e47709affa7bcdfe8996d9949cf9d75e46bbc481878fd84518d215108c",
+          "question_id": "first-shift.ask",
+          "question_version_sha256": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "first-shift.leaving",
+      "version_sha256": "11dbb5605287ea0cd8c63631fe7d58f5759e725a1fb7bda087932dc46d8d2507",
+      "source_version": "c1fcc8c9236d2cfd3e7874dbf536bfc9b8aa37b1f15392a6be80bfb930956b52",
+      "receipt": {
+        "question_id": "first-shift.leaving",
+        "version_sha256": "11dbb5605287ea0cd8c63631fe7d58f5759e725a1fb7bda087932dc46d8d2507",
+        "source_version": "c1fcc8c9236d2cfd3e7874dbf536bfc9b8aa37b1f15392a6be80bfb930956b52",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:37.626Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "The manager says you may finish your shift",
+          "before": "You are at work and colleagues are still there.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The manager says you may finish your shift"
+            },
+            {
+              "id": "b",
+              "text": "The manager asks you to start a new shift"
+            },
+            {
+              "id": "c",
+              "text": "The manager asks you to work until tomorrow"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "主管表示你今天可以下班",
+          "before": "你在店里工作，同事还在店内。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "主管表示你今天可以下班"
+            },
+            {
+              "id": "b",
+              "text": "主管要求你立刻开始新班次"
+            },
+            {
+              "id": "c",
+              "text": "主管要求你延长工作到明天"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "主管表示你今天可以下班",
+          "before": "你在店裡工作，同事還在店內。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "主管表示你今天可以下班"
+            },
+            {
+              "id": "b",
+              "text": "主管要求你立刻開始新班次"
+            },
+            {
+              "id": "c",
+              "text": "主管要求你延長工作到明天"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "The manager says you may finish your shift",
+            "before": "You are at work and colleagues are still there.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The manager says you may finish your shift"
+              },
+              {
+                "id": "b",
+                "text": "The manager asks you to start a new shift"
+              },
+              {
+                "id": "c",
+                "text": "The manager asks you to work until tomorrow"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "主管表示你今天可以下班",
+            "before": "你在店里工作，同事还在店内。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "主管表示你今天可以下班"
+              },
+              {
+                "id": "b",
+                "text": "主管要求你立刻开始新班次"
+              },
+              {
+                "id": "c",
+                "text": "主管要求你延长工作到明天"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "主管表示你今天可以下班",
+            "before": "你在店裡工作，同事還在店內。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "主管表示你今天可以下班"
+              },
+              {
+                "id": "b",
+                "text": "主管要求你立刻開始新班次"
+              },
+              {
+                "id": "c",
+                "text": "主管要求你延長工作到明天"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "主管表示你今天可以下班",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/first-shift.leaving.p1.mp3",
+            "audio_sha256": "7f03bb7e46b147124f755d95b12e40e542cd2a5556b3f0efdf9a6edd2a5e9257",
+            "id": "first-shift.leaving.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "今日はもう上がって大丈夫です。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/first-shift.leaving.p2.mp3",
+            "audio_sha256": "d64662a8f000a1a5737723f62604e35ca7376b256cd57c61f0a2e0f4ef6231a3",
+            "id": "first-shift.leaving.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "今日はもう仕事を終えていいですよ。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/first-shift.leaving.p3.mp3",
+            "audio_sha256": "76f4ac3c0f0be47eed3108cb52f4d73fb95c8b9cc3e923f4d3c4822d6440bcf7",
+            "id": "first-shift.leaving.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "今日の勤務はこれで終わりです。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "first-shift.leaving",
+        "response_audio_path": "audio-draft-v4/first-shift.leaving.response.mp3",
+        "response_audio_sha256": "4354eaabf42c1c364ae73898ba865c834cf68cab8c16d3ebb7b6648a27aebf47",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "お先に失礼します。",
+        "situation_internal": "店長確認你今天班次結束；同事仍留在店內。",
+        "speaker": "店長",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The manager says you may finish your shift",
+              "zh-Hans": "主管表示你今天可以下班",
+              "zh-Hant": "主管表示你今天可以下班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "The manager asks you to start a new shift",
+              "zh-Hans": "主管要求你立刻开始新班次",
+              "zh-Hant": "主管要求你立刻開始新班次"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "The manager asks you to work until tomorrow",
+              "zh-Hans": "主管要求你延长工作到明天",
+              "zh-Hant": "主管要求你延長工作到明天"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are at work and colleagues are still there.",
+          "zh-Hans": "你在店里工作，同事还在店内。",
+          "zh-Hant": "你在店裡工作，同事還在店內。"
+        },
+        "id": "first-shift.leaving",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "今日はもう上がって大丈夫です。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "今日はもう仕事を終えていいですよ。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "今日の勤務はこれで終わりです。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "お先に失礼します。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are at work and colleagues are still there.",
+            "zh-Hans": "你在店里工作，同事还在店内。",
+            "zh-Hant": "你在店裡工作，同事還在店內。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 6,
+          "field_evidence_scene": "first-shift",
+          "join_question_id": "first-shift.leaving",
+          "join_scene": "first-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "7f03bb7e46b147124f755d95b12e40e542cd2a5556b3f0efdf9a6edd2a5e9257",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.leaving.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "d64662a8f000a1a5737723f62604e35ca7376b256cd57c61f0a2e0f4ef6231a3",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.leaving.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "76f4ac3c0f0be47eed3108cb52f4d73fb95c8b9cc3e923f4d3c4822d6440bcf7",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/first-shift.leaving.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/first-shift.leaving.response.mp3",
+              "audio_pointer": "/1/scenes/1/questions/6/audio/3",
+              "audio_sha256": "4354eaabf42c1c364ae73898ba865c834cf68cab8c16d3ebb7b6648a27aebf47",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/1/questions/6/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "お先に失礼します。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    }
+  ]
+}
