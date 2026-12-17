@@ -101,11 +101,29 @@ struct SceneCardPickTests {
             days: 1,
             calendar: .current
         )))
-        book.cursors[self.restaurant.id] = 1
+        book.cursors[self.restaurant.id] = self.id("restaurant.q1")
         let pick = self.pick(book)
         #expect(pick?.scene.id == self.restaurant.id)
         #expect(pick?.state == .inProgress(at: 2))
         #expect(pick?.practised == [true, false])
+    }
+
+    @Test
+    func theTodayCardOffersOnlyWhatIsHereWhenOffline() {
+        var konbini = self.konbini
+        konbini.media = SceneMedia(missing: [SceneMediaFile(
+            name: "konbini.q0.p1.mp3", file: SceneFixture.file("clip", "mp3"), bytes: 4, backdrop: nil, label: nil
+        )])
+        let pick = { (connected: Bool) in
+            SceneCards.pick(
+                [konbini, self.restaurant],
+                book: SceneProgressBook(),
+                today: Build.today,
+                canPractise: { SceneCards.canOpen($0, tier: .free, isConnected: connected) }
+            )?.scene.id
+        }
+        #expect(pick(true) == self.konbini.id)
+        #expect(pick(false) == self.restaurant.id)
     }
 
     @Test

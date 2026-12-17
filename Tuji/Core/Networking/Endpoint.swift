@@ -185,6 +185,12 @@ enum Endpoint {
     case travel(lang: String, learning: String)
     /// 「大家拍的」 at one 景點: 物見 cards their owners shared there.
     case travelSpotPhotos(spotId: String)
+    /// Published 場面: which revision of each, and where its files are.
+    case scenes
+    #if DEBUG
+    /// The same with drafts, for the accounts the server lists.
+    case sceneDrafts
+    #endif
 
     // MARK: - Smoke (temporary; delete with the backend endpoint)
 
@@ -292,6 +298,12 @@ enum Endpoint {
             self.wordListDescriptor
         case .travel, .studySpotQueue, .travelSpotPhotos:
             self.travelDescriptor
+        case .scenes:
+            self.scenesDescriptor
+        #if DEBUG
+        case .sceneDrafts:
+            self.scenesDescriptor
+        #endif
         case .sceneWalks, .sceneWalkStart, .sceneWalk, .sceneWalkAction:
             self.sceneWalkDescriptor
         case .wordInsights:

@@ -26,7 +26,7 @@ nonisolated struct PhrasingID: RawRepresentable, Hashable, Codable, CodingKeyRep
 /// English: nobody using Tuji in Japanese is learning to understand a Japanese
 /// clerk. Australian 場面 are explained in Chinese only, so an English or
 /// Japanese interface reads their 繁中.
-nonisolated struct LocalizedText: Hashable, Decodable {
+nonisolated struct LocalizedText: Hashable, Codable {
     let zhHant: String
     let zhHans: String
     let en: String?
@@ -97,6 +97,13 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     /// Every line this scene says, split into words, keyed by the line's exact
     /// text so a phrasing, a 回應 and a reply share one entry.
     let gloss: [String: [GlossToken]]?
+    /// Where its clips and photos are. Not in the file: whoever loads a
+    /// downloaded 場面 says so.
+    var media: SceneMedia = .bundled
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, id, revision, destination, audience, access, title, summary, questions, stage, gloss
+    }
 
     func stageStep(_ question: SceneQuestionID) -> StageStep? {
         self.stage?.steps[question.rawValue]

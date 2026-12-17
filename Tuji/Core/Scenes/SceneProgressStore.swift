@@ -18,9 +18,13 @@ final class SceneProgressStore {
     private(set) var book = SceneProgressBook()
 
     @ObservationIgnored private let directory: URL
+    @ObservationIgnored private let bundled: () -> SceneCatalog
     @ObservationIgnored private let log = Logger(subsystem: "app.tuji.ios", category: "scenes")
 
-    init(directory: URL? = nil) {
+    /// `bundled` is what a cursor saved as a number counted along: the 場面 in
+    /// the app, which never change.
+    init(directory: URL? = nil, bundled: @autoclosure @escaping () -> SceneCatalog = .bundled) {
+        self.bundled = bundled
         self.directory = directory ?? FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("scenes", isDirectory: true)
@@ -32,6 +36,15 @@ final class SceneProgressStore {
         guard account != self.accountId else { return }
         self.accountId = account
         self.book = self.read(account) ?? SceneProgressBook()
+        if !self.book.legacyCursors.isEmpty {
+            let scenes = self.bundled()
+            self.book.adoptLegacyCursors { scene, index in
+                guard let questions = scenes.scene(scene)?.questions,
+                      questions.indices.contains(index)
+                else { return nil }
+                return questions[index].id
+            }
+        }
     }
 
     func update(_ change: (inout SceneProgressBook) -> Void) {

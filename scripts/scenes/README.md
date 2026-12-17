@@ -13,10 +13,15 @@ New photos and props go in `scenes/images/<name>.jpg` or `.png`, and `scenes/ima
 
 ```json
 {
-  "bg-post-counter": { "backdrop": { "focus": [0.5, 0.45], "spots": [[0.42, 0.7]], "propWidth": 0.24, "counterEdge": 0.62 } },
-  "prop-parcel": { "label": { "zh-Hant": "包裹", "zh-Hans": "包裹", "en": "Parcel" } }
+  "bg-post-counter": {
+    "backdrop": { "focus": [0.5, 0.45], "spots": [[0.42, 0.7]], "propWidth": 0.24, "counterEdge": 0.62 },
+    "source": "自己拍的"
+  },
+  "prop-parcel": { "label": { "zh-Hant": "包裹", "zh-Hans": "包裹", "en": "Parcel" }, "source": "https://example.com/parcel (CC0)" }
 }
 ```
+
+Every new picture says in `source` where it is from and why it may be used: a URL and its licence, or 「自己拍的」. The server will not take a new picture without one; the app never reads it.
 
 A backdrop is 2:3 portrait. Positions are fractions of the photo: `focus` is the point kept in view when the photo is cropped, `spots` where props stand, in order, `propWidth` a prop's width, `cardSpot` where a paper slip sits (`[0.5, 0.72]` when left out), and `counterEdge` the height of the counter's back edge, which hides whoever stands behind it. Leave `counterEdge` out when there is no counter.
 

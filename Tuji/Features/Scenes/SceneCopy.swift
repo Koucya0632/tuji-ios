@@ -82,7 +82,7 @@ enum SceneAudio {
     @discardableResult
     static func play(_ line: SpokenLine, in scene: PracticeScene, rate: Float = 1) -> Int {
         SpeechService.shared.play(
-            bundledFile: SceneCatalog.audioURL(line.audio),
+            bundledFile: scene.media.audioURL(line.audio),
             fallbackText: line.text,
             voice: self.voice(scene),
             rate: rate
@@ -93,7 +93,7 @@ enum SceneAudio {
     /// there is one and read by the device otherwise.
     static func say(_ reply: StageReply, in scene: PracticeScene) {
         SpeechService.shared.play(
-            bundledFile: SceneCatalog.audioURL(reply.clip),
+            bundledFile: scene.media.audioURL(reply.clip),
             fallbackText: reply.text,
             voice: self.voice(scene)
         )
@@ -102,7 +102,7 @@ enum SceneAudio {
     static func play(_ response: SceneResponse, in scene: PracticeScene) {
         guard let clip = response.clip else { return }
         SpeechService.shared.play(
-            bundledFile: SceneCatalog.audioURL(clip.audio),
+            bundledFile: scene.media.audioURL(clip.audio),
             fallbackText: response.text,
             voice: self.voice(scene)
         )

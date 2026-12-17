@@ -20,6 +20,12 @@ nonisolated struct SceneCardPick: Equatable {
 }
 
 nonisolated enum SceneCards {
+    /// What 今天's card may offer: one this account can practise and, with no
+    /// network, one that is all on the phone, since the card leads straight in.
+    static func canOpen(_ scene: PracticeScene, tier: MembershipTier, isConnected: Bool) -> Bool {
+        scene.canPractise(tier) && (scene.media.isReady || isConnected)
+    }
+
     /// `canPractise` leaves out scenes this account cannot open, so the card
     /// never leads to a lock.
     static func pick(
@@ -58,8 +64,7 @@ extension PracticeScene {
     /// measure the scene: the saved cursor's, else the first unpractised.
     nonisolated func resumeNumber(in book: SceneProgressBook) -> Int {
         let counted = self.counted(in: book)
-        let cursor = book.cursors[self.id].flatMap { self.questions.indices.contains($0) ? self.questions[$0].id : nil }
-        let position = cursor.flatMap { id in counted.firstIndex { $0.id == id } }
+        let position = book.cursors[self.id].flatMap { id in counted.firstIndex { $0.id == id } }
             ?? counted.firstIndex { book.progress($0.id).stage == .new }
             ?? 0
         return position + 1

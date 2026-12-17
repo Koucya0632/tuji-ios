@@ -27,16 +27,18 @@ struct SceneLink<Label: View>: View {
 struct SceneTodayCard: View {
     @Environment(SettingsStore.self) private var settings
     @Environment(AuthService.self) private var auth
+    @Environment(NetworkMonitor.self) private var network
     private let store = SceneProgressStore.shared
 
     var body: some View {
         let today = LocalDay(Date(), calendar: .current)
         let tier = LiveEffectiveEntitlement.shared.tier
+        let connected = self.network.isConnected
         if let pick = SceneCards.pick(
-            SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination).scenes,
+            SceneLibrary.shared.catalog.scenes(in: self.settings.current.learningDirection.destination).scenes,
             book: self.store.book,
             today: today,
-            canPractise: { $0.canPractise(tier) }
+            canPractise: { SceneCards.canOpen($0, tier: tier, isConnected: connected) }
         ) {
             self.card(pick)
                 .task(id: self.auth.session.signedInUser?.id) {
@@ -158,7 +160,7 @@ struct SceneTopicEntries: View {
             self.words.words.map { ($0.id, $0.category) },
             uniquingKeysWith: { first, _ in first }
         )
-        let catalog = SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination)
+        let catalog = SceneLibrary.shared.catalog.scenes(in: self.settings.current.learningDirection.destination)
         ForEach(SceneLinks.scenes(forTopic: self.topic, topicOf: topicOf, in: catalog)) { scene in
             SceneLink(scene: scene) {
                 HStack(spacing: Space.s3) {
@@ -202,7 +204,7 @@ struct WordSceneSection: View {
     var body: some View {
         let mentions = SceneLinks.mentions(
             of: self.wordId,
-            in: SceneCatalog.bundled.scenes(in: self.settings.current.learningDirection.destination),
+            in: SceneLibrary.shared.catalog.scenes(in: self.settings.current.learningDirection.destination),
             excluding: self.excluding
         )
         if !mentions.isEmpty {
@@ -240,7 +242,7 @@ struct WordSceneSection: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    if let line = question.lookLine {
+                    if let line = question.lookLine, mention.scene.media.isReady {
                         ScenePlayButton(label: "播放") { SceneAudio.play(line, in: mention.scene) }
                     }
                 }

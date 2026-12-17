@@ -62,12 +62,13 @@ struct EndpointPolicyTests {
         .categories(lang: "zh-Hant", learning: "zh-ja"),
         .travel(lang: "zh-Hant", learning: "zh-ja"),
         .travelSpotPhotos(spotId: "asakusa"), .atlasItemSpot(id: "i1"),
+        .scenes, .sceneDrafts,
         .smokeWhoami
     ]
 
     @Test("every endpoint is accounted for")
     func sampleCoversEveryCase() {
-        #expect(Self.all.count == 68)
+        #expect(Self.all.count == 70)
         // …and no path appears twice. The count alone cannot tell a missing
         // sample from a duplicated one, and a *missing* sample is exempt from
         // every invariant below — including 「no authenticated endpoint may be
@@ -110,7 +111,7 @@ struct EndpointPolicyTests {
         }
     }
 
-    @Test("exactly the thirteen anonymous endpoints are public")
+    @Test("exactly the fourteen anonymous endpoints are public")
     func publicSetIsExact() {
         let publicPaths = Set(
             Self.all.filter { !$0.descriptor.policy.access.requiresToken }.map(\.descriptor.path)
@@ -123,6 +124,7 @@ struct EndpointPolicyTests {
             "/api/categories",
             "/api/travel",
             "/api/travel/spots/asakusa/photos",
+            "/api/scenes",
             "/api/atlas/public/by-lemma",
             "/api/atlas/public",
             "/api/atlas/public/authors/TJ1",
@@ -283,6 +285,18 @@ struct EndpointPolicyTests {
             .descriptor.queryItems.isEmpty)
         #expect(Endpoint.atlasPublicAuthor(handle: "TJ1", cacheBust: "n1")
             .descriptor.queryItems.map(\.name) == ["_cb"])
+    }
+
+    @Test("the 場面 catalogue is everyone's, drafts are the account's")
+    func sceneCatalogues() {
+        let published = Endpoint.scenes.descriptor
+        #expect(published.path == "/api/scenes")
+        #expect(published.policy.access == .anonymous)
+        #expect(published.policy.cachePolicy == .useProtocolCachePolicy)
+        let drafts = Endpoint.sceneDrafts.descriptor
+        #expect(drafts.path == "/api/scenes/draft")
+        #expect(drafts.policy.access == .authenticated)
+        #expect(drafts.policy.cachePolicy == .reloadIgnoringLocalCacheData)
     }
 
     @Test("an absent sync cursor drops its query item rather than sending empty")

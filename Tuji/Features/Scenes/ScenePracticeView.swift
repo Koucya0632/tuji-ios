@@ -7,7 +7,8 @@ struct ScenePracticeView: View {
     let sceneId: SceneID
     var routeId: String?
     let user: SessionUser?
-    var catalog: SceneCatalog = .bundled
+    /// Nil reads `SceneLibrary`.
+    var catalog: SceneCatalog?
 
     @State private var session: ScenePracticeSession?
     @State private var showsTranscript = false
@@ -52,7 +53,15 @@ struct ScenePracticeView: View {
         .navigationTitle("場面練習")
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            guard self.session == nil, let user, let scene = self.catalog.scene(self.sceneId) else { return }
+            guard self.session == nil, let user,
+                  let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId)
+            else { return }
+            // Its clips and photos are not all here: the page it came from says
+            // so, rather than the device reading the lines out instead.
+            guard scene.media.isReady else {
+                self.dismiss()
+                return
+            }
             SceneProgressStore.shared.use(account: user.id)
             self.session = ScenePracticeSession(scene: scene, store: .shared, route: scene.stage?.route(self.routeId))
         }

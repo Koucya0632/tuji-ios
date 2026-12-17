@@ -36,7 +36,9 @@ enum SceneWalkOffer {
     /// Whether the row is there. The offer must have been read this launch
     /// (one kept from an earlier launch may be another account's balance), cover
     /// the dearest reply, and the account must be able to practise the 場面.
-    /// The 場面頁 also wants one finished practice.
+    /// The 場面 must be in Japan, where the walk's partner and prices are set,
+    /// and on the phone, since the walk shows its photos. The 場面頁 also wants
+    /// one finished practice.
     static func canOffer(
         _ entry: AssistantOfferCache<TopicChatOffer>.Entry?,
         scene: PracticeScene,
@@ -47,6 +49,7 @@ enum SceneWalkOffer {
         -> Bool
     {
         guard let entry, entry.current, self.coversAReply(entry.offer) else { return false }
+        guard scene.destination == .japan, scene.media.isReady else { return false }
         if scene.access == .lifetime, !hasLifetime { return false }
         if page == .detail, !finished.contains(scene.id) { return false }
         return true

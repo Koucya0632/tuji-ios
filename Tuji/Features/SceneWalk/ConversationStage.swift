@@ -56,6 +56,7 @@ struct ConversationStage<Line: View>: View {
     let pose: StoryStagePresentation.Action
     let nameTag: String
     let behindCounter: Bool
+    var media: SceneMedia = .bundled
     @ViewBuilder let line: () -> Line
     @State private var lineHeight: CGFloat = 40
     @State private var tagHeight: CGFloat = 28
@@ -63,8 +64,8 @@ struct ConversationStage<Line: View>: View {
     var body: some View {
         GeometryReader { geo in
             let stage = geo.size
-            let image = UIImage(named: self.background)?.size ?? CGSize(width: 2, height: 3)
-            let backdrop = StageBackdrop.named(self.background)
+            let image = self.media.image(self.background)?.size ?? CGSize(width: 2, height: 3)
+            let backdrop = self.media.backdrop(self.background)
             let photo = StageBackdropView.Layout(container: stage, image: image, backdrop: backdrop)
             // A photo with no counter to stand behind (a kiosk, a table) shows
             // her in full rather than cropped at a wrong line.
@@ -76,7 +77,7 @@ struct ConversationStage<Line: View>: View {
             )
             let canvas = ConversationStageLayout.canvas(for: self.pose, in: frame)
             ZStack(alignment: .topLeading) {
-                StageBackdropView(background: self.background, props: [])
+                StageBackdropView(background: self.background, props: [], media: self.media)
                 Image(self.pose.imageName)
                     .resizable()
                     .scaledToFit()
