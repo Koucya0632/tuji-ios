@@ -1151,5 +1151,16 @@
         }
       }
     }
-  ]
+  ],
+  "fictional_document_requirement": {
+    "status": "原需求制度類規則保守套用於本旅遊場面票券；素材逐一待核",
+    "source": {
+      "path": "docs/content/scenes-three-audiences-request.md",
+      "line": 51,
+      "sha256": "82b4b10d16043c3868ac5d08cf66ca931ec3e8decd3368e92b8f184756e8bbdd"
+    },
+    "requirement": "表單、證件、帳單、票券一律虛構資料。",
+    "application": "本場是旅遊場面；將制度類段落中的虛構資料原則保守套用於本場票券及相關道具，並非原文直接將本場歸類為制度類。不得把真實個資放入示意。",
+    "unresolved": "此處未逐一核對既有圖像、票券具體內容或授權，不能宣稱其已符合要求；原受審題目、視覺版本及顯示時序不變。"
+  }
 }
