@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "restaurant",
-  "revision": 1,
+  "revision": 4,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -14,9 +14,9 @@
     "en": "Restaurant"
   },
   "summary": {
-    "zh-Hant": "從入座到結帳會被問的六件事",
-    "zh-Hans": "从入座到结账会被问的六件事",
-    "en": "Six things you are asked from your seat to the bill"
+    "zh-Hant": "從入座到結帳會被問的七件事",
+    "zh-Hans": "从入座到结账会被问的七件事",
+    "en": "Seven things you are asked from your seat to the bill"
   },
   "questions": [
     {
