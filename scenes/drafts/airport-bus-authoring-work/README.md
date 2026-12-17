@@ -18,7 +18,7 @@
 
 ## 純資料驗證
 
-在 `/tmp` 隔離目錄把 `scene-working.json` 命名為 `airport-bus.json` 並複製本工作包 audio 後，執行現有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[結果](validator.log)如實失敗：缺 title、summary、六題 wordIds，以及十二個 review 問法與 first 使用相同候選聲線。沒有自行替換已固定音軌或放寬驗證，聲線需內容與工程另行處理，逐項查找結果見[聲線來源差額](review-voice-trace.md)；validator 未證明內容、權利、UI、格式解碼或盲測。此驗證無音訊播放或解碼。
+在 `/tmp` 隔離目錄把 `scene-working.json` 命名為 `airport-bus.json` 並複製本工作包 audio 後，執行現有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[結果](validator.log)如實失敗：缺 title、summary、六題 wordIds，以及十二個 review 問法與 first 使用相同候選聲線。沒有自行替換已固定音軌或放寬驗證，聲線需內容與工程另行處理，逐項查找結果見[聲線來源差額](review-voice-trace.md)； [新聲音隔離候選](review-voice-candidates-2026-12-17/README.md)仍待審音及 p3 音床；validator 未證明內容、權利、UI、格式解碼或盲測。此驗證無音訊播放或解碼。
 
 ## 固定 SHA-256
 
