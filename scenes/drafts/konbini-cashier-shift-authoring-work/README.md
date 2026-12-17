@@ -24,3 +24,7 @@
 本次於 2 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `219215673242a98f4eeb4ab4e186ec8d9eeed1d3310c4cbd1ca0dc4670995ef7`，現行 `bd984bb36765016f14aa276da7bbf625a1f78abcfa2e1443c30b5caae589a83f`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `8b5b78e9992ed1ba256ab9f398b9339865375e732e9dfc199b4791590816bbbb`，exit 1，24 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 校準原始收件與版本界線（待獨立複核）
+
+兩場共用[校準原件](../calibration-original-receipts-2026-12-17/calibration-original.json)與[12/15 使用者補充原件](../calibration-original-receipts-2026-12-17/user-supplement-original.md)各保存一次；本場後續題級原件及逐題版本見[對照](../calibration-original-receipts-2026-12-17/version-map.json)，SHA `26c7522ea8c67953fbd618dac2039febf2c0c2e9f52344e7716259996bcd179e`。校準原件依既有交接與本機保留 originals，最初下載不可得，本輪不能獨立證明最初下載或非測試；12/15 補充與現存 Downloads 附件逐 bytes 相符。原決定不推新版畫面、音訊、權利或 App 採用。

@@ -22,3 +22,7 @@
 ### 機場站費上限來源限定（待獨立複核）
 
 側車 airport-02 補記 2026-12-17 Transport for NSW 官方來源：機場站費有獨立於一般車資的週上限，及同卡／裝置與一般 Opal 週期資料；站費個案與週期交界仍依當時官方資料。未改使用者已採題前、答案、解說或音軌。側車前 SHA `fc2a3a019017c28d34e834ae244b64acd1ea3c755d690a06f7751b15e7c1cecd`，現行 `bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d`；此前審查僅適用所固定版本，不代表新補充已審。
+
+### 校準原始收件與版本界線（待獨立複核）
+
+兩場共用[校準原件](../calibration-original-receipts-2026-12-17/calibration-original.json)與[12/15 使用者補充原件](../calibration-original-receipts-2026-12-17/user-supplement-original.md)各保存一次；本場後續題級原件及逐題版本見[對照](../calibration-original-receipts-2026-12-17/version-map.json)，SHA `26c7522ea8c67953fbd618dac2039febf2c0c2e9f52344e7716259996bcd179e`。校準原件依既有交接與本機保留 originals，最初下載不可得，本輪不能獨立證明最初下載或非測試；12/15 補充與現存 Downloads 附件逐 bytes 相符。原決定不推新版畫面、音訊、權利或 App 採用。
