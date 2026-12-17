@@ -1,0 +1,54 @@
+# 36 場：正式 schema 映射交接（內容工作稿）
+
+比對基準 `origin/main` commit `b4a110ef7beb7dc0356d441cb79fe849a6aee83a`；`SceneContent.swift` SHA `89b71ef8fdce1c24db8e959dee71982abb86715b3579e2e1bb0c2000c17b75cf`、`validate-scenes.mjs` SHA `4839d6f8a01676ebf9cc16e64a0219202224ac91803ab029c70df999c02673e9`，本工作樹這兩檔相同。這是內容映射盤點而非正式 App、權利或制度驗收。
+
+目前**沒有一場可證明完整符合交付條件**：36 份工作稿皆明示素材權利／顯示時序或正式映射尚待核；不把「尚未證明」等同已證不可實作，也不以補造或刪除欄位達成 validator 通過。以下逐場列重要具體缺口，並非所有問題的窮盡清單。
+
+共通前提：每場需固定可用的已採用題版與標題摘要、題前／答後邊界、三問法和選項／唯一正選、回應、正確角色、詞條與來源。音畫須有可核 bytes／精確映射及使用權；現階段草稿含 SHA 與來源紀錄，但沒有證明正式素材許可或全部媒體可交付。不得把題級採用擴成逐語、權利或未匯出版本的採用。
+
+現行 schema 3 的 `Phrasing.Speaker` 僅 clerk、staff、register、screen；`SceneQuestion` 提供 goal、phrasings、choices、response、explanation、wordIds，沒有已確認的跨題／答錯／跳過後安全補充契約。每題需至少 3 問法、恰一 first、至少兩個 review，且至少一個 review 為 fast 並有 ambience；另需唯一正選及非空 response.text；音檔名稱遵循 ID 命名。角色可否以現有 enum 表達需按語義確認，不能因字串相似自行替代；欄位存在也不證時序可行。
+
+| 場面 | 本場需處理的具體內容或映射 | 來源固定 |
+| --- | --- | --- |
+| [airport-bus](airport-bus-normalized-working.md) | 候車／乘車視覺與題後目的地個案須按已審版本及時序核實。 | `a2f5a63adec544c72404b9cf52e52217bb66e60d4115939583083662020ee5da` |
+| [au-airport-train](au-airport-train-normalized-working.md) | 站務角色、06 無聲閘門 stable ID 及 02 較新同一卡首次前提／答後站費須保留。 | `189f655bf882cd6fc7276db8efb01bf68d491b13199721f24db3de8b9bc27eac` |
+| [au-bank-account](au-bank-account-normalized-working.md) | 地址題動作方案待用戶決定；TFN 與利息扣繳依銀行和個案限定。 | `26d08ba35b69c146ff6cf1ac4a6520378909ff6daf6a17e4286df3b04ed873b2` |
+| [au-beach-lifeguard](au-beach-lifeguard-normalized-working.md) | lifeguard 角色不在 schema3 enum；安全補充須答對／錯／跳立即顯示，跳過進度與跨題未決。 | `06eaefe86f068241063fe859af9754a9df3064b1612c6263d3b72e9622959a03` |
+| [au-cafe-barista-shift](au-cafe-barista-shift-normalized-working.md) | 顧客角色與客製條件、extra hot 程度及日文字幕時序需核。 | `af125252f3ed58ded274055553e3f18dbff60f91cb15f2d66bb8f4ac9bac95c7` |
+| [au-cafe-order](au-cafe-order-normalized-working.md) | milk／size 待審；10% 告示須預顯，接受不等於付款。 | `96886f1553ec87354204c11ede155492a430b352dd295d3f3901f7f69127a6d1` |
+| [au-first-shift](au-first-shift-normalized-working.md) | clock-in 模擬與真打卡不同；roster／help 語氣差異待母語。 | `327d928e54015132c31c9259ab054f61566b13e5a60837828958559c4ae5a0e0` |
+| [au-gp-reception](au-gp-reception-normalized-working.md) | insurance have／covered、fees 指令與可申請差異待母語與專業判斷。 | `b5806ca28717fe6c3d6b10c523e5a88c1de7bc9690a8190ce3dd38d5bba3fcf5` |
+| [au-hostel-check-in](au-hostel-check-in-normalized-working.md) | checkout at／by 語義差異待母語；護照及鑰匙押金不證現實完成。 | `54df2e3f7d26bfa5672af5fb7f7d5be6bbf2117119c347205c007a848232cc4d` |
+| [au-hotel-housekeeping-shift](au-hotel-housekeeping-shift-normalized-working.md) | 勿擾 for now 與 skip 差異待母語；進房及真實操作不推完成。 | `133814216c0ef7f400c5d0c39f7d7e6caf78c84af107b7eecbb8c0ba180e7a88` |
+| [au-job-interview](au-job-interview-normalized-working.md) | start-date 的 earliest／soon 與例答是否最早未決。 | `a954f9d80a9e862da87c4fc43130451727a1d07fc1bc7c1e564f929fde1c16a7` |
+| [au-onboarding-paperwork](au-onboarding-paperwork-normalized-working.md) | TFN、super 等為虛構雇主情境，制度範圍及個案不推定。 | `d882b242f959949e14fc61363f4a8b21b707a4d16f10e52ccb7a9a99599303f5` |
+| [au-phone-sim](au-phone-sim-normalized-working.md) | identity 出示示意與核身成功不同；真實動作及時序待核。 | `4a2e4030e87f795c377e3ada7befcd2811c1dd0e0b8763951979c6231a7e629a` |
+| [au-pub-order](au-pub-order-normalized-working.md) | 15% 告示須預顯；at-bar／deliver 指涉待審，接受不等於付款。 | `311be438c4a70d1fa038b06545cf4b00e3a9b26c017d7ad6ca3853802262ec33` |
+| [au-restaurant-floor-shift](au-restaurant-floor-shift-normalized-working.md) | customer／manager 角色與過敏僅向廚房確認須保留；語意候選待審。 | `62691ddabc118f003729d894c75e1f57b0ea8512a82286e9a5d322bfd1ddaa5c` |
+| [au-share-house-inspection](au-share-house-inspection-normalized-working.md) | 已採用四語開場須保留但 schema 不具四語場面開場；住戶人數指涉未決。 | `3c0ba67c06f7f1e3fd9c5652ea5f20d0adf5f50b6c1d994d85194516dbbede06` |
+| [au-supermarket-self-checkout](au-supermarket-self-checkout-normalized-working.md) | 原版 30 格僅限特定題／畫面／繁簡，手機新版待審；畫面 stable ID 位置與答後分離。 | `6b1864c6c8278a912a2aabd68144e82fb4e3a9e13c808449d500ab2fe98d978d` |
+| [au-tutorial](au-tutorial-normalized-working.md) | tutor 角色不在 schema3 enum；4 題無口語回應，動作與答後狀態尚無可證原生映射。 | `b615c3f7a2ad35792ea44bc450bb36a597540c55493d06b59be557e2333abd25` |
+| [au-university-enrolment](au-university-enrolment-normalized-working.md) | 8533 完整現行編纂及適用範圍未證，地址題及保險不得推個案。 | `23e3a77d3c79532ae6d2685f164ad98d93b6075a3388824173b9351c8e2e0496` |
+| [bank-account-opening](bank-account-opening-normalized-working.md) | 本工作稿所引來源的 6 題穩定正選 ID 未證，其他來源未排除；日文介面新稿未採用，證件及簽名規則限定原銀行。 | `dad89d0bae503b3c52e7666bc7eb028fb1120f872adb60bf12bb2d7769e88130` |
+| [city-bus](city-bus-normalized-working.md) | 司機與車廂廣播角色、上下車及箭頭時序須核。 | `54e80e1a3cbe5ed14b7b750b391e78782c437af8e2d61b0302ab9db10510aba5` |
+| [clinic-reception](clinic-reception-normalized-working.md) | 本工作稿所引來源的 7 題穩定正選 ID 未證，其他來源未排除；資格確認書及保險條件不可外推。 | `6b9395fb71f2eb070cebd1aae6ae2946d29a9b5298076b4ef7787d4cdb652ff9` |
+| [first-shift](first-shift-normalized-working.md) | 勤務結束、休息語氣待母語；員工卡模擬與真實打卡不可混同。 | `1974906f5970482b939a5c9d2788c7f2a39d85d48d524cea48b3518ddfe493a6` |
+| [ic-card-top-up](ic-card-top-up-normalized-working.md) | topup-04 既有題前視覺線索風險未解；三版 stable ID／位置與屏幕狀態需保留。 | `fa22b264ea0dacfc0b9c3eb3f562d0d812823a244ab214f6b8f69ce5dec98178` |
+| [izakaya-floor-shift](izakaya-floor-shift-normalized-working.md) | 顧客／店員角色及答後行動時序須核，不得把回答當完成服務。 | `a2bd92cea84cf29b4b9e9265388491f684db01bc60c092d81a16033616f1fe1d` |
+| [konbini-cashier-shift](konbini-cashier-shift-normalized-working.md) | 店員／顧客角色與答後操作時序需映射，真設備及圖片權利待核。 | `077c80f41a704f30c90602b6041139922744b2bbac92a4830facaa72d647c802` |
+| [part-time-job-interview](part-time-job-interview-normalized-working.md) | residence 示卡時序 A/B/C 原始裁決未核到；不可猜或以舊問法視為定稿。 | `75ffe959b2e8b142e5a25112d61777e32d7be1e82004b581e4a648abe7a50157` |
+| [real-estate-agent](real-estate-agent-normalized-working.md) | 本工作稿所引來源的 7 題穩定正選 ID 未證，其他來源未排除；連帯保証人術語修訂待用戶決定。 | `cf749501e8eb6ac7d04a64e3de233e0d386050473d0f32b841e17d6b456732d2` |
+| [resort-housekeeping-shift](resort-housekeeping-shift-normalized-working.md) | amenities／備品語義待審；浴場 23:00 歷史個案不可題前展示。 | `a6697c1fcf51d8c11d719659f51ec32ee7bee97c771fa7edc4e8350beab2759a` |
+| [restaurant-waitlist](restaurant-waitlist-normalized-working.md) | estimated-wait 中性題前已採用，須保留三語及原 A 音段；舊題前不可回填。 | `a565fc558af47f561a09c37abeafeec2701afcf4258884d331a55d3636ca5913` |
+| [shift-requests](shift-requests-normalized-working.md) | submit／cover／phone 新外層選項與底層 stable ID 對應未證；read-roster 為三版無聲畫面。 | `940c0fcfac56b20587efd52164cbb0cb3b00f03679c3fe73231ebd3de75d25cf` |
+| [station-transfer](station-transfer-normalized-working.md) | 站務人員方向與箭頭時序須核，不得推定實際轉乘。 | `931a2e925564ba99cc77c3a13874aba65efd6c82ec23422979ceae86ab7b4dbd` |
+| [timed-entry-tickets](timed-entry-tickets-normalized-working.md) | QR／付款及入場動作與實際完成不同；題前畫面版本待核。 | `c87dd042cc020659bd61b40048008b4e89387e3b7ba46d996e24d06e3da051b4` |
+| [university-class](university-class-normalized-working.md) | 本工作稿所引來源的 6 題穩定正選 ID 未證，其他來源未排除；課堂用語及母語待審。 | `cc1e2da9cb4b5415238b309f5e36bd6c278c3adba5b33eb35d3b36aa195e6abb` |
+| [university-international-office](university-international-office-normalized-working.md) | 本工作稿所引來源的 6 題穩定正選 ID 未證，其他來源未排除；在留資格與報到例子須保留限定。 | `5c02459e842e6bac063b307b1dbcbc7fb6a5f062fe68b748e978a214b60f674d` |
+| [ward-office-move-in](ward-office-move-in-normalized-working.md) | move-05 國保用語修訂待決；資格及戶長條件依新宿個案限定。 | `50b4b6bf96086fceec121cb9e0eb1a4a5f6640b34645c2479d542865666d67c0` |
+
+## 可做的下一步
+
+先處理使用者決策及已核來源與音畫權利，再逐題核對角色、畫面及答前／答後時序；必要的 schema/工程支援另交產品工程。取得充分證據後，針對單場製作隔離可驗原稿，檢查內容、媒體與 index，再交獨立審查。上述未驗項未完成前不建立正式場面 JSON。
+
+本次未改 App、內建資源、正式 index，未複製、播放或解碼音訊；未發布、推送或提交。此交接待獨立複核。
