@@ -28,3 +28,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 211 行補入加標 `student, working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `b934711d086016f3b6a8fd4de881d9c93a823f18bfe545453db9ec97e87a254d`，現行 `6dcf7c54186e83a2477496af2be08ff29f45a86f811ac467f307a9ca6fac3b55`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `1c87ca94aa19004735c6e837f944876d8332267606cbfa49ecf5c639767ae8be`，exit 1，36 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 五題三版繁簡原始收件（待獨立複核）
+
+[原始匯出](supermarket-30-accepted-original.json)保留原始 bytes，SHA-256 `b17cb29f96b9daacec12135cebab4d6f6e3d43e651eea4974d33bd48d86f4576`；來源 `docs/content/scenes-three-audiences/au-supermarket-30-review-received-v2-2026-12-08/originals/supermarket-new.json`。30 個唯一題目／版本／語言組合均為 accept，限原畫面版本 `46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd`；不包含 help 題、不延伸到手機新版、App、圖片使用權或音訊審核。原件含匯出／決定時間，不含意見文字；未改原判定或場面資料。
