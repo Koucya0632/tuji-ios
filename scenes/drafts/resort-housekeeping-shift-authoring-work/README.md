@@ -28,3 +28,7 @@
 本次於 3 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `65ac80be89f492cdffafd6d365ada181b6a4d93dc4bc45839bb0cee92b53a97a`，現行 `66519e53dfd81cde6c4d56c27df29c44f101f110551e1c2abdb751d3922ed639`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `ac05db0df2cecd6ed2ebe3cfbf9e75e25591eb153d4ce4ffbd6a6934cf29ef23`，exit 1，41 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/27e6c9c0054258b43c0bfd6d419272550914d591e71ad0ab72e351c308b4cc45.json)原 bytes SHA-256 `27e6c9c0054258b43c0bfd6d419272550914d591e71ad0ab72e351c308b4cc45`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-resort-housekeeping-realistic-v1-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

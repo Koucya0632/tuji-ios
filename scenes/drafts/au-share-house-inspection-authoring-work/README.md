@@ -24,3 +24,7 @@
 本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `544228d938f6d15eaa62ccd25312ceaf79fbb3760d08001bdf2763433f95146f`，現行 `79ad82b33214e4f138ccb82ceabfc051c507fc063b887db39f0a6d96a973fb3b`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `2874ed8646eb214ce3c504abe86914505464f5c2b9f2771443490af2bd9cc575`，exit 1，25 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8.json)原 bytes SHA-256 `a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8`；來源 `docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-share-house-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

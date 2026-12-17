@@ -32,3 +32,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 133 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`，現行 `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6.json)原 bytes SHA-256 `1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-ward-realistic-v3-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

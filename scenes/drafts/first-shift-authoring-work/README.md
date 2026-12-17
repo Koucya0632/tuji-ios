@@ -32,3 +32,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 149 行補入加標 `student`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `d2de0d2cecd18837eff9eec124b8dd7728008e49d4a73a91339189658d6bf842`，現行 `3158e571b99e49129f4235ae49ab2190e9b792ca7cf66f1ee0b8be13a0dfe705`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe`，exit 1，51 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/38ed6c396bbafb30c5233e60a6eb7681583157f34d002e1041d441489d719f60.json)原 bytes SHA-256 `38ed6c396bbafb30c5233e60a6eb7681583157f34d002e1041d441489d719f60`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-first-shift-realistic-v1-review.json`。側車 7 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

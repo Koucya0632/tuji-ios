@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-ward-realistic-review-v3",
+  "exported_at": "2026-12-07T14:11:35.623Z",
+  "entries": [
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "version_sha256": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:10:36.907Z"
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "version_sha256": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:10:58.323Z"
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "version_sha256": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:11:10.889Z"
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "version_sha256": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:11:15.957Z"
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "version_sha256": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:11:26.023Z"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "version_sha256": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:11:32.406Z"
+    }
+  ]
+}

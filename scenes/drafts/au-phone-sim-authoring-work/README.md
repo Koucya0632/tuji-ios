@@ -18,3 +18,7 @@
 - review-sidecar.json `73760e8edd8aa555a1673193b26213c1bbb5a5f192498666ee458bd988701320`
 - audio-evidence.json `faae29ee35cedd4ade51f0f45f4498994a3ac656440ffe87567cfccc61dfaf1b`
 - validator.log `1e2c08b83187619f59e1cf55557c53d46769717c106750fed2d905f2b45f0514`
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981.json)原 bytes SHA-256 `8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981`；來源 `docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-phone-sim-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

@@ -32,3 +32,7 @@
 詞條僅答後候選，實際時序、防洩答、圖片及音訊權利與 UI 均待驗；英文公開詞不證澳洲變體或口音，不代表用戶採用或可發布。
 
 本批直接前版的詞條驗證日誌為 [validator-wordids-2026-12-17.log](validator-wordids-2026-12-17.log)，SHA `4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd`、27 行；更早的 28 行 validator.log 仍保留，並非直接前版。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3.json)原 bytes SHA-256 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`；來源 `docs/content/scenes-three-audiences/au-realistic-review-intake-2026-12-07/originals/tuji-au-first-shift-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

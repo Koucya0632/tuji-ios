@@ -38,3 +38,7 @@
 ### 初期費用三語解說候選（待獨立複核）
 
 `initial-cost-names` 原工作稿缺繁簡英答後解說，現逐字取同題側車既有 `review_text.審稿候選完整內容.after`；來源版本與指標保存在側車 `working_explanation_candidate`。此候選未經用戶或母語者採用，不改原已收件、問句或音軌，僅答後候選且 UI 時序未驗。工作稿前 SHA `8ce2e3fba290e1410a3ac66694f109f53ea241dfbd8390ef3f6f93f6a88090b6`、現行 `ae80257039632df7314fed74535b5469fdc80332741448a98b5eb69c96d75c6e`；側車前 SHA `3e2fc93fc16060c773007b3b56e575a3a3ef566cde80eceeb3cdf8820648be3a`、現行 `41348bbbb51b94a0f3cad3199d75f5d4daafd30d3b1921681fc11b84a1d3f294`。此前審查與驗證僅適用各自固定舊版；現行 [隔離驗證](validator-explanation-2026-12-17.log) SHA `25875bc742ed0301c738ff5d611f543f43e8635a89dc929153db33e3b6c06bd4`、exit 1、104 行，仍未通過，不可發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9.json)原 bytes SHA-256 `79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-real-estate-realistic-v2-review.json`。側車 7 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

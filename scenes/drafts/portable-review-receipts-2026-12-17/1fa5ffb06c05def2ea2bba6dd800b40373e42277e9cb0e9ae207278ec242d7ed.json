@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-gp-reception-realistic-review-v2",
+  "exported_at": "2026-12-07T04:51:51.298Z",
+  "entries": [
+    {
+      "question_id": "au-gp-reception.first-visit",
+      "version_sha256": "bd8ee067b429918c1da62e53a7f98b8dec19521f8470f61bd0cf125d5b293e2e",
+      "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:51:14.500Z"
+    },
+    {
+      "question_id": "au-gp-reception.insurance",
+      "version_sha256": "520dfd3b9369d67bf17e37262fd46e57c241c1fb5b601b10253f77e353b77fd1",
+      "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:51:23.165Z"
+    },
+    {
+      "question_id": "au-gp-reception.new-patient-form",
+      "version_sha256": "2097856549eae9b0eb26c357e818f65faec29b4710894e5af7ce8758b760a096",
+      "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:51:28.232Z"
+    },
+    {
+      "question_id": "au-gp-reception.delay",
+      "version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd",
+      "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:51:35.148Z"
+    },
+    {
+      "question_id": "au-gp-reception.fees",
+      "version_sha256": "b7330b83f7461f6e3a2851ebe474e4e5706871dc2d380e4ec6aa69b5a43c0c8d",
+      "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:51:42.765Z"
+    },
+    {
+      "question_id": "au-gp-reception.wait",
+      "version_sha256": "c5448abca25018fff344a400ddb661b24068c63581ba9b0c51058a09b0ecfbeb",
+      "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:51:49.248Z"
+    }
+  ]
+}

@@ -18,3 +18,7 @@
 - review-sidecar.json `a505b6725cf41dd6a88541339834b886bf4bf52cea8bfc500e1473fe9aab14e3`
 - audio-evidence.json `b126f42f60c69b27e6d71a9987940694660d7c81e56d37b0f06d545707860f0e`
 - validator.log `cecae63f8c81620f9332b55a64ef385831c23f3b5afe6822c76fddd3bcefa84d`
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc.json)原 bytes SHA-256 `f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc`；來源 `docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-pub-realistic-v3-review.json`。側車 12 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

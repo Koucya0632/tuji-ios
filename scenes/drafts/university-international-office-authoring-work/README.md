@@ -28,3 +28,7 @@
 此前缺口以同題逐字、同版題級收件、選用音檔 bytes SHA 與製音清冊核對後，補入 3 筆清冊所記聲線；[逐筆證據](../voice-unmatched-16-2026-12-17/evidence.json) SHA `d203c7f8deb6b0da66a857e4fdaa2d7db5d8856fbc803bc9ead7826d1698a58e`。修改前場面 SHA `10e41f7d3dbe9a6c04a05935338b41481123b4aa33834ce6b88c5b3c9051f01b`，現行 `7a5985caec58c548c30f233893eac326f68ac6d4f42cbe227ca9ffd57622b478`。先前各驗證與審查為各自固定的歷史版本；現行[隔離日誌](validator-voice-unmatched-2026-12-17.log) SHA `4ebca09036e19a9ee96a05fb83025a09461f02b2469c88ba202ec6b172cf3a55`，exit 1、72 行，仍未通過。
 
 相同首問／複習聲線的已知紀錄逐筆列於證據（本場 12 筆，須依正式角色判定規則適用）；日誌未列不代表已通過。來源清冊候選狀態、音訊聽審及權利未因此變更。海灘及其他待決不受此更動；不可發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d.json)原 bytes SHA-256 `8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-university-office-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

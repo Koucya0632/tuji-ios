@@ -32,3 +32,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 148 行補入加標 `student`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `1d1c97c7df00f497f07fd118f8d10ff888206f2e8a7bef9ea7bf487d6069f6bf`，現行 `9c68c64e0c9804a4b3bd1c6f50d11536a10d76dd72aef715a39ac6e561f63bb2`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `cf393033954992d0c7c3d69686d4206ad990c7f408f01a473c89580bdb15668c`，exit 1，44 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/ca00ceb1bb0a2c02b8f79c4177b1b07d2fb70c56332cc71e39061cfacf5a2ead.json)原 bytes SHA-256 `ca00ceb1bb0a2c02b8f79c4177b1b07d2fb70c56332cc71e39061cfacf5a2ead`；來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-part-time-interview-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。

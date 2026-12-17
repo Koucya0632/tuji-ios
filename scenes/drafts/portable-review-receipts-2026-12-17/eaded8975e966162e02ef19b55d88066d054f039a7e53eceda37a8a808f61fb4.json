@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-university-class-realistic-v3-review-v1",
+  "exported_at": "2026-12-07T14:05:40.991Z",
+  "entries": [
+    {
+      "question_id": "university-class.roll-call",
+      "version_sha256": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+      "source_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:04:44.459Z"
+    },
+    {
+      "question_id": "university-class.handouts",
+      "version_sha256": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+      "source_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:04:59.007Z"
+    },
+    {
+      "question_id": "university-class.page",
+      "version_sha256": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+      "source_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:05:09.241Z"
+    },
+    {
+      "question_id": "university-class.pairs",
+      "version_sha256": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+      "source_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:05:17.925Z"
+    },
+    {
+      "question_id": "university-class.submission",
+      "version_sha256": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+      "source_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:05:34.191Z"
+    },
+    {
+      "question_id": "university-class.questions",
+      "version_sha256": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+      "source_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:05:39.142Z"
+    }
+  ]
+}
