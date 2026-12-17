@@ -22,3 +22,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 213 行補入加標 `student, working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `0cc2375867bea151d4baf7416a6eba1a3cf88b1be34fc8194cad29f2a894d4ed`，現行 `47173c44373b4d17c5914039f2c823bac3ca3ca863cc88d0405b08518fb56cd7`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `930c89f06d0936174ee516a2942d338af79a8fe2b728aa95f3dc4c3af1821052`，exit 1，44 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 既有海灘安全版本原始收件（待獨立複核）
+
+[使用者附件原件](beach-safety-accepted-original.json)以原 bytes 保存，SHA-256 `a178ea7c67af8eced9ba5aec2898b90392c4743038e795bcb2b339854713d4ad`。六題繁簡各一筆，共 12 筆「可採用」且意見空白；各筆題 ID、來源／題版與側車已固定的安全整合版本相符。此收件限該畫面版本及語言，不代表整場、音訊、安全專業、權利或 App 採用。`return-flags` 該版繁簡含側車記載的離岸流安全補充；答對、答錯、跳過後立即顯示為另有記錄的既定要求，不由此匯出推定跳過進度或跨題行為，兩者仍待決。未更改題稿或音訊。
