@@ -1039,3 +1039,994 @@
   "version_sha256": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372"
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-phone-sim.plan",
+    "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Would you like prepaid or a monthly plan?",
+    "ja_accepted": "プリペイドと月額プランのどちらになさいますか。",
+    "source_pointer": "/3/scenes/2/questions/0/review_text/phrasings/0",
+    "audio_sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.plan",
+    "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Are you after prepaid or a monthly plan?",
+    "ja_accepted": "プリペイドと月額プランのどちらをお探しですか。",
+    "source_pointer": "/3/scenes/2/questions/0/review_text/phrasings/1",
+    "audio_sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.plan",
+    "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Do you want a prepaid plan or a monthly plan?",
+    "ja_accepted": "プリペイドと月額プランのどちらになさいますか。",
+    "source_pointer": "/3/scenes/2/questions/0/review_text/phrasings/2",
+    "audio_sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.plan",
+    "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Prepaid, please.",
+    "ja_accepted": "プリペイドをお願いします。",
+    "source_pointer": "/3/scenes/2/questions/0/review_text/response/spoken_en_AU",
+    "audio_sha256": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.data",
+    "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "How much data do you need?",
+    "ja_accepted": "データ容量はどのくらい必要ですか。",
+    "source_pointer": "/3/scenes/2/questions/1/review_text/phrasings/0",
+    "audio_sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.data",
+    "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "How much mobile data would you like?",
+    "ja_accepted": "モバイルデータ容量はどのくらいご希望ですか。",
+    "source_pointer": "/3/scenes/2/questions/1/review_text/phrasings/1",
+    "audio_sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.data",
+    "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "What amount of data are you after?",
+    "ja_accepted": "データ容量はどのくらいお探しですか。",
+    "source_pointer": "/3/scenes/2/questions/1/review_text/phrasings/2",
+    "audio_sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.data",
+    "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Twenty gigabytes, please.",
+    "ja_accepted": "20ギガバイトをお願いします。",
+    "source_pointer": "/3/scenes/2/questions/1/review_text/response/spoken_en_AU",
+    "audio_sha256": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.identity",
+    "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "May I see your ID, please?",
+    "ja_accepted": "身分証明書を見せていただけますか。",
+    "source_pointer": "/3/scenes/2/questions/2/review_text/phrasings/0",
+    "audio_sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.identity",
+    "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could you show me some ID?",
+    "ja_accepted": "身分証明書を見せていただけますか。",
+    "source_pointer": "/3/scenes/2/questions/2/review_text/phrasings/1",
+    "audio_sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.identity",
+    "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Can I check your identification?",
+    "ja_accepted": "身分証明書を確認してもよろしいですか。",
+    "source_pointer": "/3/scenes/2/questions/2/review_text/phrasings/2",
+    "audio_sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.identity",
+    "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Here’s my passport.",
+    "ja_accepted": "パスポートです。",
+    "source_pointer": "/3/scenes/2/questions/2/review_text/response/spoken_en_AU",
+    "audio_sha256": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.number",
+    "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Would you like to keep your current number?",
+    "ja_accepted": "今の番号を引き続き使いますか。",
+    "source_pointer": "/3/scenes/2/questions/3/review_text/phrasings/0",
+    "audio_sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.number",
+    "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Do you want to keep your existing number?",
+    "ja_accepted": "現在の番号を引き続き使いますか。",
+    "source_pointer": "/3/scenes/2/questions/3/review_text/phrasings/1",
+    "audio_sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.number",
+    "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Would you like to bring your current number across?",
+    "ja_accepted": "現在の番号を引き継ぎますか。",
+    "source_pointer": "/3/scenes/2/questions/3/review_text/phrasings/2",
+    "audio_sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.number",
+    "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "I’d like a new number.",
+    "ja_accepted": "新しい番号をお願いします。",
+    "source_pointer": "/3/scenes/2/questions/3/review_text/response/spoken_en_AU",
+    "audio_sha256": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.recharge",
+    "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "You can recharge through our app.",
+    "ja_accepted": "アプリからチャージできます。",
+    "source_pointer": "/3/scenes/2/questions/4/review_text/phrasings/0",
+    "audio_sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.recharge",
+    "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "You can top up using our app.",
+    "ja_accepted": "アプリを使ってチャージできます。",
+    "source_pointer": "/3/scenes/2/questions/4/review_text/phrasings/1",
+    "audio_sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.recharge",
+    "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "You can use our app to recharge.",
+    "ja_accepted": "アプリを使ってチャージできます。",
+    "source_pointer": "/3/scenes/2/questions/4/review_text/phrasings/2",
+    "audio_sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.recharge",
+    "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Okay, thanks.",
+    "ja_accepted": "分かりました。ありがとうございます。",
+    "source_pointer": "/3/scenes/2/questions/4/review_text/response/spoken_en_AU",
+    "audio_sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.activation",
+    "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "I’ll activate the SIM for you now.",
+    "ja_accepted": "今、SIM を有効化します。",
+    "source_pointer": "/3/scenes/2/questions/5/review_text/phrasings/0",
+    "audio_sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.activation",
+    "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "I’ll activate your SIM now.",
+    "ja_accepted": "今、SIM を有効化します。",
+    "source_pointer": "/3/scenes/2/questions/5/review_text/phrasings/1",
+    "audio_sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.activation",
+    "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "I’m going to activate your SIM now.",
+    "ja_accepted": "これから SIM を有効化します。",
+    "source_pointer": "/3/scenes/2/questions/5/review_text/phrasings/2",
+    "audio_sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-phone-sim.activation",
+    "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Thanks.",
+    "ja_accepted": "ありがとうございます。",
+    "source_pointer": "/3/scenes/2/questions/5/review_text/response/spoken_en_AU",
+    "audio_sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-phone-subtitle-review-v2.json",
+    "review_sha256": "99a06427f1f71cc3d6575ed2b9923276a647cb75c884c25556d3ef32a7740910",
+    "candidate_sha256": "360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-phone-sim.plan",
+    "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+    "review_version_sha256": "3149fdfe44f6ec85ae0312a21f3f978069ee90560dab488abf4a6f45d80dfb21",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-phone-sim-realistic-v2-review.json",
+    "original_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+    "page": "au-phone-sim-realistic-v2-2026-12-04",
+    "page_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+    "page_manifest_sha256": "4df02fb336f4c1e45069377b25021e69b96e91e4d0940de771c7f003125a9cf0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-phone-sim.data",
+    "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+    "review_version_sha256": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-phone-sim-realistic-v2-review.json",
+    "original_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+    "page": "au-phone-sim-realistic-v2-2026-12-04",
+    "page_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+    "page_manifest_sha256": "4df02fb336f4c1e45069377b25021e69b96e91e4d0940de771c7f003125a9cf0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-phone-sim.identity",
+    "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+    "review_version_sha256": "18cb1b66f3b2e61c372590e3a93b4a5973f72a19f1569cb6e9c9a985f610b7a2",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-phone-sim-realistic-v2-review.json",
+    "original_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+    "page": "au-phone-sim-realistic-v2-2026-12-04",
+    "page_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+    "page_manifest_sha256": "4df02fb336f4c1e45069377b25021e69b96e91e4d0940de771c7f003125a9cf0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-phone-sim.number",
+    "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+    "review_version_sha256": "b8e3ee77536f21a8bc0e25c4132469b95b39bd067266e4e404f68f9e15807cc3",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-phone-sim-realistic-v2-review.json",
+    "original_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+    "page": "au-phone-sim-realistic-v2-2026-12-04",
+    "page_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+    "page_manifest_sha256": "4df02fb336f4c1e45069377b25021e69b96e91e4d0940de771c7f003125a9cf0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-phone-sim.recharge",
+    "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+    "review_version_sha256": "4211eb0b2ab37a239494371d443f42a0a5bbf45ba4b9def085c79fc3f278ff9b",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-phone-sim-realistic-v2-review.json",
+    "original_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+    "page": "au-phone-sim-realistic-v2-2026-12-04",
+    "page_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+    "page_manifest_sha256": "4df02fb336f4c1e45069377b25021e69b96e91e4d0940de771c7f003125a9cf0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-phone-sim.activation",
+    "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+    "review_version_sha256": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-phone-sim-realistic-v2-review.json",
+    "original_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+    "page": "au-phone-sim-realistic-v2-2026-12-04",
+    "page_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+    "page_manifest_sha256": "4df02fb336f4c1e45069377b25021e69b96e91e4d0940de771c7f003125a9cf0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-phone-sim.plan",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-phone-sim.plan",
+        "version_sha256": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:22:04.713Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p1.mp3",
+        "sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+        "actual_sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p2.mp3",
+        "sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+        "actual_sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p3-fast-mix.mp3",
+        "sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+        "actual_sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.response.mp3",
+        "sha256": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+        "actual_sha256": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.plan.before.zh-Hant.svg",
+        "sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "actual_sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.plan.after.zh-Hant.svg",
+        "sha256": "3e1fdf4b75dbde70a5312c51e4db1d1220bd11824b1bd81065f371a3128ddacc",
+        "actual_sha256": "3e1fdf4b75dbde70a5312c51e4db1d1220bd11824b1bd81065f371a3128ddacc",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.plan.before.zh-Hans.svg",
+        "sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "actual_sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.plan.after.zh-Hans.svg",
+        "sha256": "15ce5fa6d066127e09452ac564c902d38c454d983107300f78af5b8809827e8f",
+        "actual_sha256": "15ce5fa6d066127e09452ac564c902d38c454d983107300f78af5b8809827e8f",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-phone-sim.data",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-phone-sim.data",
+        "version_sha256": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:22:21.959Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p1.mp3",
+        "sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+        "actual_sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p2.mp3",
+        "sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+        "actual_sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p3-fast-mix.mp3",
+        "sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+        "actual_sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.response.mp3",
+        "sha256": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+        "actual_sha256": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.data.before.zh-Hant.svg",
+        "sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "actual_sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.data.after.zh-Hant.svg",
+        "sha256": "eda9c339f6cc962efc452f4fbe1c9237f893dc038f1fc3bbe6e0b75911d55eab",
+        "actual_sha256": "eda9c339f6cc962efc452f4fbe1c9237f893dc038f1fc3bbe6e0b75911d55eab",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.data.before.zh-Hans.svg",
+        "sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "actual_sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.data.after.zh-Hans.svg",
+        "sha256": "953171f344831ea431b868d177c028e77c341b162014c9561c29c290ea5ee2ce",
+        "actual_sha256": "953171f344831ea431b868d177c028e77c341b162014c9561c29c290ea5ee2ce",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-phone-sim.identity",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-phone-sim.identity",
+        "version_sha256": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:22:52.974Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p1.mp3",
+        "sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+        "actual_sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p2.mp3",
+        "sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+        "actual_sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p3-fast-mix.mp3",
+        "sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+        "actual_sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.response.mp3",
+        "sha256": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+        "actual_sha256": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.identity.before.zh-Hant.svg",
+        "sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "actual_sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.identity.after.zh-Hant.svg",
+        "sha256": "faf01ef8595d153d8a448b512f1756a26e91f55843f620547e6bd392e9625261",
+        "actual_sha256": "faf01ef8595d153d8a448b512f1756a26e91f55843f620547e6bd392e9625261",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.identity.before.zh-Hans.svg",
+        "sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "actual_sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.identity.after.zh-Hans.svg",
+        "sha256": "2b188bac7d5917b4db97807c31b4ad02d84568afa1672a67c8440f7b84e54d90",
+        "actual_sha256": "2b188bac7d5917b4db97807c31b4ad02d84568afa1672a67c8440f7b84e54d90",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-phone-sim.number",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-phone-sim.number",
+        "version_sha256": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:22:45.992Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p1.mp3",
+        "sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+        "actual_sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p2.mp3",
+        "sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+        "actual_sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p3-fast-mix.mp3",
+        "sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+        "actual_sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.response.mp3",
+        "sha256": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+        "actual_sha256": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.number.before.zh-Hant.svg",
+        "sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "actual_sha256": "97a7f5b84d151ad0f86135f736f28f64b9b62d777b79e3237f7690312fafcac7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.number.after.zh-Hant.svg",
+        "sha256": "093fa49c05e008c946a04346be02086c6b7963c9f69328ef91660d22fedae03f",
+        "actual_sha256": "093fa49c05e008c946a04346be02086c6b7963c9f69328ef91660d22fedae03f",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.number.before.zh-Hans.svg",
+        "sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "actual_sha256": "d1c9e05b92892bfd9877cd83544916f5bc704439a727eb36e36835ddc920673c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-phone-sim.number.after.zh-Hans.svg",
+        "sha256": "4c2c80b507743cad38cd93124ed468c3b2a6961f8a4bd6975c41fe5690e8b870",
+        "actual_sha256": "4c2c80b507743cad38cd93124ed468c3b2a6961f8a4bd6975c41fe5690e8b870",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-phone-sim.recharge",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-phone-sim.recharge",
+        "version_sha256": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:23:07.192Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p1.mp3",
+        "sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+        "actual_sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p2.mp3",
+        "sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+        "actual_sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p3-fast-mix.mp3",
+        "sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+        "actual_sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.response.mp3",
+        "sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+        "actual_sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.recharge.before.svg",
+        "sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+        "actual_sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.recharge.after.svg",
+        "sha256": "1da14bcdf1b170d8b5f2f498e100bcbbf90ccc93866823cd25f77553de9dd19f",
+        "actual_sha256": "1da14bcdf1b170d8b5f2f498e100bcbbf90ccc93866823cd25f77553de9dd19f",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-phone-sim.activation",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-phone-sim.activation",
+        "version_sha256": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:23:20.309Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p1.mp3",
+        "sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+        "actual_sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p2.mp3",
+        "sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+        "actual_sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p3-fast-mix.mp3",
+        "sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+        "actual_sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.response.mp3",
+        "sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+        "actual_sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.activation.before.svg",
+        "sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+        "actual_sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.activation.after.svg",
+        "sha256": "ad2d4582527816b1f6f161ab7ca2254d54dc43547d27382ee415b169947685c7",
+        "actual_sha256": "ad2d4582527816b1f6f161ab7ca2254d54dc43547d27382ee415b169947685c7",
+        "match": true
+      }
+    ]
+  }
+]
+```

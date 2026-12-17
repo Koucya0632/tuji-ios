@@ -900,3 +900,930 @@
   "version_sha256": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f"
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-job-interview.availability",
+    "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "What days are you available to work?",
+    "ja_accepted": "何曜日に働けますか。",
+    "source_pointer": "/4/scenes/0/questions/0/review_text/phrasings/0",
+    "audio_sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.availability",
+    "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Which days can you work?",
+    "ja_accepted": "何曜日に働けますか。",
+    "source_pointer": "/4/scenes/0/questions/0/review_text/phrasings/1",
+    "audio_sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.availability",
+    "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "What days are you free to work?",
+    "ja_accepted": "何曜日に働けますか。",
+    "source_pointer": "/4/scenes/0/questions/0/review_text/phrasings/2",
+    "audio_sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.availability",
+    "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Monday to Wednesday.",
+    "ja_accepted": "月曜日から水曜日までです。",
+    "source_pointer": "/4/scenes/0/questions/0/review_text/response",
+    "audio_sha256": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.weekend",
+    "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Can you work on weekends?",
+    "ja_accepted": "週末に働けますか。",
+    "source_pointer": "/4/scenes/0/questions/1/review_text/phrasings/0",
+    "audio_sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.weekend",
+    "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Are you available on weekends?",
+    "ja_accepted": "週末に働けますか。",
+    "source_pointer": "/4/scenes/0/questions/1/review_text/phrasings/1",
+    "audio_sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.weekend",
+    "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Would you be able to work weekends?",
+    "ja_accepted": "週末に働けますか。",
+    "source_pointer": "/4/scenes/0/questions/1/review_text/phrasings/2",
+    "audio_sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.weekend",
+    "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "I can work weekends.",
+    "ja_accepted": "週末に働けます。",
+    "source_pointer": "/4/scenes/0/questions/1/review_text/response",
+    "audio_sha256": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.experience",
+    "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Have you worked in a restaurant before?",
+    "ja_accepted": "飲食店で働いたことはありますか。",
+    "source_pointer": "/4/scenes/0/questions/2/review_text/phrasings/0",
+    "audio_sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.experience",
+    "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Do you have any restaurant experience?",
+    "ja_accepted": "飲食店での経験はありますか。",
+    "source_pointer": "/4/scenes/0/questions/2/review_text/phrasings/1",
+    "audio_sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.experience",
+    "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Have you got experience working in a restaurant?",
+    "ja_accepted": "飲食店で働いた経験はありますか。",
+    "source_pointer": "/4/scenes/0/questions/2/review_text/phrasings/2",
+    "audio_sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.experience",
+    "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Yes, six months.",
+    "ja_accepted": "はい、6か月あります。",
+    "source_pointer": "/4/scenes/0/questions/2/review_text/response",
+    "audio_sha256": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.work-rights",
+    "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "What visa do you hold, and does it allow you to work?",
+    "ja_accepted": "どのビザをお持ちですか。また、そのビザで働けますか。",
+    "source_pointer": "/4/scenes/0/questions/3/review_text/phrasings/0",
+    "audio_sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.work-rights",
+    "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Which visa are you on, and do you have work rights?",
+    "ja_accepted": "どのビザをお持ちですか。また、就労資格はありますか。",
+    "source_pointer": "/4/scenes/0/questions/3/review_text/phrasings/1",
+    "audio_sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.work-rights",
+    "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "What kind of visa have you got, and can you work on it?",
+    "ja_accepted": "どの種類のビザをお持ちですか。また、そのビザで働けますか。",
+    "source_pointer": "/4/scenes/0/questions/3/review_text/phrasings/2",
+    "audio_sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.work-rights",
+    "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "A Working Holiday visa. I have work rights.",
+    "ja_accepted": "ワーキングホリデービザです。就労資格があります。",
+    "source_pointer": "/4/scenes/0/questions/3/review_text/response",
+    "audio_sha256": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.start-date",
+    "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "When can you start?",
+    "ja_accepted": "いつから始められますか。",
+    "source_pointer": "/4/scenes/0/questions/4/review_text/phrasings/0",
+    "audio_sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.start-date",
+    "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "What is the earliest you can start?",
+    "ja_accepted": "最も早くていつから始められますか。",
+    "source_pointer": "/4/scenes/0/questions/4/review_text/phrasings/1",
+    "audio_sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.start-date",
+    "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "How soon can you start work?",
+    "ja_accepted": "いつから仕事を始められますか。",
+    "source_pointer": "/4/scenes/0/questions/4/review_text/phrasings/2",
+    "audio_sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.start-date",
+    "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Next Monday.",
+    "ja_accepted": "次の月曜日です。",
+    "source_pointer": "/4/scenes/0/questions/4/review_text/response",
+    "audio_sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.trial",
+    "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Would you be able to do a trial shift?",
+    "ja_accepted": "試しに勤務できますか。",
+    "source_pointer": "/4/scenes/0/questions/5/review_text/phrasings/0",
+    "audio_sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.trial",
+    "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could you come in for a trial shift?",
+    "ja_accepted": "試しに勤務しに来られますか。",
+    "source_pointer": "/4/scenes/0/questions/5/review_text/phrasings/1",
+    "audio_sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.trial",
+    "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Are you available for a trial shift?",
+    "ja_accepted": "試しに勤務できますか。",
+    "source_pointer": "/4/scenes/0/questions/5/review_text/phrasings/2",
+    "audio_sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-job-interview.trial",
+    "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Could you tell me the details?",
+    "ja_accepted": "詳しい内容を教えていただけますか。",
+    "source_pointer": "/4/scenes/0/questions/5/review_text/response",
+    "audio_sha256": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-interview-subtitle-review-v1.json",
+    "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+    "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-job-interview.availability",
+    "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+    "review_version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-job-interview-realistic-v2-review.json",
+    "original_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+    "page": "au-job-interview-realistic-v2-2026-12-04",
+    "page_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+    "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-job-interview.weekend",
+    "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+    "review_version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-job-interview-realistic-v2-review.json",
+    "original_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+    "page": "au-job-interview-realistic-v2-2026-12-04",
+    "page_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+    "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-job-interview.experience",
+    "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+    "review_version_sha256": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-job-interview-realistic-v2-review.json",
+    "original_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+    "page": "au-job-interview-realistic-v2-2026-12-04",
+    "page_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+    "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-job-interview.work-rights",
+    "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+    "review_version_sha256": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-job-interview-realistic-v2-review.json",
+    "original_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+    "page": "au-job-interview-realistic-v2-2026-12-04",
+    "page_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+    "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-job-interview.start-date",
+    "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+    "review_version_sha256": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-job-interview-realistic-v2-review.json",
+    "original_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+    "page": "au-job-interview-realistic-v2-2026-12-04",
+    "page_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+    "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-job-interview.trial",
+    "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+    "review_version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-job-interview-realistic-v2-review.json",
+    "original_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+    "page": "au-job-interview-realistic-v2-2026-12-04",
+    "page_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+    "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-job-interview.availability",
+    "batch": "scenes-au-wh-01",
+    "source_path": "scenes-au-wh-01/draft-v7.json",
+    "source_sha256": "8d27c9a920f261d22419486de7c37a7a83160822fc2999b2ec134cb813a58fb2",
+    "version_sha256": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-wh-01",
+        "question_id": "au-job-interview.availability",
+        "version_sha256": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T14:59:02.116Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "1",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p1.mp3",
+        "sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+        "actual_sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "2",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p2.mp3",
+        "sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+        "actual_sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix",
+        "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.availability.p3.mix.mp3",
+        "sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+        "actual_sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.response.mp3",
+        "sha256": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+        "actual_sha256": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.availability.before.svg",
+        "sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "actual_sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.availability.after.svg",
+        "sha256": "5a3ae87411ba096ee36cb1fc2669803e07bcd5695793bd7542ff51e5cb58bdd1",
+        "actual_sha256": "5a3ae87411ba096ee36cb1fc2669803e07bcd5695793bd7542ff51e5cb58bdd1",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-job-interview.weekend",
+    "batch": "scenes-au-wh-01",
+    "source_path": "scenes-au-wh-01/draft-v7.json",
+    "source_sha256": "8d27c9a920f261d22419486de7c37a7a83160822fc2999b2ec134cb813a58fb2",
+    "version_sha256": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-wh-01",
+        "question_id": "au-job-interview.weekend",
+        "version_sha256": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T14:59:30.299Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "1",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p1.mp3",
+        "sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+        "actual_sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "2",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p2.mp3",
+        "sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+        "actual_sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix",
+        "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.weekend.p3.mix.mp3",
+        "sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+        "actual_sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.response.mp3",
+        "sha256": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+        "actual_sha256": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.weekend.before.svg",
+        "sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "actual_sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.weekend.after.svg",
+        "sha256": "1c7bee6bb901c829a21081dfc50014429934b352b6a5ce0a8aee8d2494df8d8f",
+        "actual_sha256": "1c7bee6bb901c829a21081dfc50014429934b352b6a5ce0a8aee8d2494df8d8f",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-job-interview.experience",
+    "batch": "scenes-au-wh-01",
+    "source_path": "scenes-au-wh-01/draft-v7.json",
+    "source_sha256": "8d27c9a920f261d22419486de7c37a7a83160822fc2999b2ec134cb813a58fb2",
+    "version_sha256": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-wh-01",
+        "question_id": "au-job-interview.experience",
+        "version_sha256": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T15:00:20.832Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "1",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p1.mp3",
+        "sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+        "actual_sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "2",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p2.mp3",
+        "sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+        "actual_sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix",
+        "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.experience.p3.mix.mp3",
+        "sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+        "actual_sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.response.mp3",
+        "sha256": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+        "actual_sha256": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.experience.before.svg",
+        "sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "actual_sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.experience.after.svg",
+        "sha256": "3912d149ba5728735189a284566de0476c19d4ad5be9f99b029c26c7d80a3e3c",
+        "actual_sha256": "3912d149ba5728735189a284566de0476c19d4ad5be9f99b029c26c7d80a3e3c",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-job-interview.work-rights",
+    "batch": "scenes-au-wh-01",
+    "source_path": "scenes-au-wh-01/draft-v7.json",
+    "source_sha256": "8d27c9a920f261d22419486de7c37a7a83160822fc2999b2ec134cb813a58fb2",
+    "version_sha256": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-wh-01",
+        "question_id": "au-job-interview.work-rights",
+        "version_sha256": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T15:02:04.982Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "1",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p1.mp3",
+        "sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+        "actual_sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "2",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p2.mp3",
+        "sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+        "actual_sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix",
+        "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.work-rights.p3.mix.mp3",
+        "sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+        "actual_sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.response.mp3",
+        "sha256": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+        "actual_sha256": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.work-rights.before.svg",
+        "sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "actual_sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.work-rights.after.svg",
+        "sha256": "9de08a45605891d275d8be9c203bd401de4bfd1ef5e2d5e0846182bb04b9a7c8",
+        "actual_sha256": "9de08a45605891d275d8be9c203bd401de4bfd1ef5e2d5e0846182bb04b9a7c8",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-job-interview.start-date",
+    "batch": "scenes-au-wh-01",
+    "source_path": "scenes-au-wh-01/draft-v7.json",
+    "source_sha256": "8d27c9a920f261d22419486de7c37a7a83160822fc2999b2ec134cb813a58fb2",
+    "version_sha256": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-wh-01",
+        "question_id": "au-job-interview.start-date",
+        "version_sha256": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T15:03:14.132Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "1",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p1.mp3",
+        "sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+        "actual_sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "2",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p2.mp3",
+        "sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+        "actual_sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix",
+        "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.start-date.p3.mix.mp3",
+        "sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+        "actual_sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.response.mp3",
+        "sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+        "actual_sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.start-date.before.svg",
+        "sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "actual_sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.start-date.after.svg",
+        "sha256": "8d5d2c20afb0a60b6c33767c6d2eec628d1f9aef250d115090e49ae873af703d",
+        "actual_sha256": "8d5d2c20afb0a60b6c33767c6d2eec628d1f9aef250d115090e49ae873af703d",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-job-interview.trial",
+    "batch": "scenes-au-wh-01",
+    "source_path": "scenes-au-wh-01/draft-v7.json",
+    "source_sha256": "8d27c9a920f261d22419486de7c37a7a83160822fc2999b2ec134cb813a58fb2",
+    "version_sha256": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-wh-01",
+        "question_id": "au-job-interview.trial",
+        "version_sha256": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T15:03:39.049Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "1",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p1.mp3",
+        "sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+        "actual_sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "2",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p2.mp3",
+        "sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+        "actual_sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix",
+        "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.trial.p3.mix.mp3",
+        "sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+        "actual_sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.response.mp3",
+        "sha256": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+        "actual_sha256": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.trial.before.svg",
+        "sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "actual_sha256": "f444c92efacb5acdaf5c3ea72df38071cc52cd8a317cdbefc16d7f53847dec40",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後",
+        "path": "scenes-au-wh-01/visual-candidates-v5/au-job-interview.trial.after.svg",
+        "sha256": "badd3789531dcaa5b4e06b78715ff2889608762b3f5f567429426cfa53b80829",
+        "actual_sha256": "badd3789531dcaa5b4e06b78715ff2889608762b3f5f567429426cfa53b80829",
+        "match": true
+      }
+    ]
+  }
+]
+```

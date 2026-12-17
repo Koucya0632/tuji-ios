@@ -1000,3 +1000,994 @@
   "version_sha256": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97"
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-bank-account.id-documents",
+    "source_version": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Could I see your passport and visa details?",
+    "ja_accepted": "パスポートとビザの情報を見せていただけますか。",
+    "source_pointer": "/3/scenes/1/questions/0/review_text/phrasings/0",
+    "audio_sha256": "363892b873c1c5fbefaa0e71c29a8d17968c9063a9ccf3bdeb70387bb874cc68",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.id-documents",
+    "source_version": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Can you show me your passport and visa details?",
+    "ja_accepted": "パスポートとビザの情報を見せていただけますか。",
+    "source_pointer": "/3/scenes/1/questions/0/review_text/phrasings/1",
+    "audio_sha256": "1244900e54050ed4733ef329f2bfa1d458d68672d160b6183fcb8f0d18a5f8d8",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.id-documents",
+    "source_version": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "May I check your passport and visa information?",
+    "ja_accepted": "パスポートとビザの情報を確認してもよろしいですか。",
+    "source_pointer": "/3/scenes/1/questions/0/review_text/phrasings/2",
+    "audio_sha256": "39fc6a157b6da0c8362258cced186bcd48e719ef5b818d682a915f53d11ba8b7",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.id-documents",
+    "source_version": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Here they are.",
+    "ja_accepted": "こちらです。",
+    "source_pointer": "/3/scenes/1/questions/0/review_text/response/spoken_en_AU",
+    "audio_sha256": "8d7f53a5d03cafb15af0d052a7b0a38c5d8d68b5ab22336e1e3be513911b0b71",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.address",
+    "source_version": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "What’s your Australian address?",
+    "ja_accepted": "オーストラリアの住所はどちらですか。",
+    "source_pointer": "/3/scenes/1/questions/1/review_text/phrasings/0",
+    "audio_sha256": "aaee3bc00a4e8fe26dc4c0a36f801839bf337b1960adb47b8715cc6b48989dfe",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.address",
+    "source_version": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could you give me your address in Australia?",
+    "ja_accepted": "オーストラリアの住所を教えていただけますか。",
+    "source_pointer": "/3/scenes/1/questions/1/review_text/phrasings/1",
+    "audio_sha256": "17e79de3fdc2fe426cf8f13ce1539117cd1d54b677e61b27f85d60fe28036bdf",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.address",
+    "source_version": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Can you tell me your current Australian address?",
+    "ja_accepted": "現在のオーストラリアの住所を教えていただけますか。",
+    "source_pointer": "/3/scenes/1/questions/1/review_text/phrasings/2",
+    "audio_sha256": "e32d99710e6a3054e9d8ed51e3e5d66e73a56a72ebea4253f9a6bccc179aa3cf",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.address",
+    "source_version": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "It’s on this form.",
+    "ja_accepted": "この用紙に書いてあります。",
+    "source_pointer": "/3/scenes/1/questions/1/review_text/response/spoken_en_AU",
+    "audio_sha256": "6812b46f4019c8df098e20b5875f02be3f630a064e058da173758290d5d45287",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.account-type",
+    "source_version": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "What type of account would you like?",
+    "ja_accepted": "どの種類の口座をご希望ですか。",
+    "source_pointer": "/3/scenes/1/questions/2/review_text/phrasings/0",
+    "audio_sha256": "18bc5004342671b46d10539ccb0e929506e2a169a3c46db895fdaa87fcfe7323",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.account-type",
+    "source_version": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Which kind of account would you like to open?",
+    "ja_accepted": "どの種類の口座を開設したいですか。",
+    "source_pointer": "/3/scenes/1/questions/2/review_text/phrasings/1",
+    "audio_sha256": "8e3c398f991d88173e8650e932762fc27b1e2cad5f98a7d64ab97a69ab2f3b49",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.account-type",
+    "source_version": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "What sort of account are you after?",
+    "ja_accepted": "どのような口座をお探しですか。",
+    "source_pointer": "/3/scenes/1/questions/2/review_text/phrasings/2",
+    "audio_sha256": "6fba769dfbeafec5c478a6e5636262c487e665910f3605312a30928b00da8be8",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.account-type",
+    "source_version": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "An everyday account, please.",
+    "ja_accepted": "日常取引用の口座をお願いします。",
+    "source_pointer": "/3/scenes/1/questions/2/review_text/response/spoken_en_AU",
+    "audio_sha256": "06c0970c480c0232576a03450517e62b6fdd5d3cf28d19586241d420cabcb4c6",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.tfn",
+    "source_version": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Do you have a tax file number?",
+    "ja_accepted": "タックスファイルナンバーはお持ちですか。",
+    "source_pointer": "/3/scenes/1/questions/3/review_text/phrasings/0",
+    "audio_sha256": "eaf0f4ca81fbf1d54a2d45830047a79105711ceb4e96988f25b190f3641c916a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.tfn",
+    "source_version": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Have you got a TFN?",
+    "ja_accepted": "TFN はお持ちですか。",
+    "source_pointer": "/3/scenes/1/questions/3/review_text/phrasings/1",
+    "audio_sha256": "8dd416b4f8c9697e42b9918819bf725fe8249fbac9c7df26735c5aa6d518747d",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.tfn",
+    "source_version": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Do you have a TFN yet?",
+    "ja_accepted": "TFN はもうお持ちですか。",
+    "source_pointer": "/3/scenes/1/questions/3/review_text/phrasings/2",
+    "audio_sha256": "2d129324ae661fa017dc1b29d312765bf8fcb29d518f1641aadac26bf2bb1640",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.tfn",
+    "source_version": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Not yet.",
+    "ja_accepted": "まだ持っていません。",
+    "source_pointer": "/3/scenes/1/questions/3/review_text/response/spoken_en_AU",
+    "audio_sha256": "445847a385dadac788ed1c5bde4ed20f0bf61b2c82266b33ae68dabf41be06b9",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.card-delivery",
+    "source_version": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Your debit card will be posted to your address.",
+    "ja_accepted": "デビットカードをご住所に郵送します。",
+    "source_pointer": "/3/scenes/1/questions/4/review_text/phrasings/0",
+    "audio_sha256": "ec826097faf80a5a31bd41e65822ca05029c5a1a89f51103b3976d21e6532ff7",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.card-delivery",
+    "source_version": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "We’ll send your debit card to your address by post.",
+    "ja_accepted": "デビットカードをご住所に郵送します。",
+    "source_pointer": "/3/scenes/1/questions/4/review_text/phrasings/1",
+    "audio_sha256": "26ced1ff25e67e2a89ede90db565eed76960f3a247361ed97f7e0639609f1aaa",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.card-delivery",
+    "source_version": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Your card will be mailed to your address.",
+    "ja_accepted": "カードをご住所に郵送します。",
+    "source_pointer": "/3/scenes/1/questions/4/review_text/phrasings/2",
+    "audio_sha256": "251e9e39af6d3a7a9d9256ee57744dc5299f514d267158f76d9ad7a9e0c5c66e",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.card-delivery",
+    "source_version": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Thanks.",
+    "ja_accepted": "ありがとうございます。",
+    "source_pointer": "/3/scenes/1/questions/4/review_text/response/spoken_en_AU",
+    "audio_sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.app",
+    "source_version": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "You can set up the banking app on your phone.",
+    "ja_accepted": "銀行アプリを携帯電話で設定できます。",
+    "source_pointer": "/3/scenes/1/questions/5/review_text/phrasings/0",
+    "audio_sha256": "1302b118f1088cac1c9a216bc199824050a10967697a4c084a39d0e8a5aa79b6",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.app",
+    "source_version": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "You can set up our app on your mobile.",
+    "ja_accepted": "当行のアプリを携帯電話で設定できます。",
+    "source_pointer": "/3/scenes/1/questions/5/review_text/phrasings/1",
+    "audio_sha256": "4fc872317d28150d8f774c53eb5c99fe722f3c703c29776f34029971bc3ea1df",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.app",
+    "source_version": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "You’re able to set up the bank app on your phone.",
+    "ja_accepted": "銀行アプリを携帯電話で設定できます。",
+    "source_pointer": "/3/scenes/1/questions/5/review_text/phrasings/2",
+    "audio_sha256": "6d9c242aadbef04342ec3bbd58f22a65298a057df2388c0eca179fae8a25ab32",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-bank-account.app",
+    "source_version": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Okay, thanks.",
+    "ja_accepted": "分かりました。ありがとうございます。",
+    "source_pointer": "/3/scenes/1/questions/5/review_text/response/spoken_en_AU",
+    "audio_sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-bank-subtitle-review-v1.json",
+    "review_sha256": "e6f9eb3d752caaa67743ce78abf0124a739034293b4999e33d6fd084a2f8026b",
+    "candidate_sha256": "c61bdbc19b92ecbf1e969dcb076e144d9892bd9cf5063f8b865bec3df297d0ba",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-bank-account.id-documents",
+    "source_version": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+    "review_version_sha256": "826dfd09db9686f9b55e7e232b65dfcb0c55b491950ba245850b03a52b17267f",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-bank-account-realistic-v2-review.json",
+    "original_sha256": "eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650",
+    "page": "au-bank-account-realistic-v2-2026-12-04",
+    "page_data_sha256": "52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced",
+    "page_manifest_sha256": "904f43c01c65c7712f263cee50ac1f8e8e80d16005f4b2f32132576924f83e2f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-bank-account.address",
+    "source_version": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+    "review_version_sha256": "dc5c1a4e1d0d3ad21559edd03d2b49d52c1604d0eae56e9e3ff3caa26999e58b",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-bank-account-realistic-v2-review.json",
+    "original_sha256": "eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650",
+    "page": "au-bank-account-realistic-v2-2026-12-04",
+    "page_data_sha256": "52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced",
+    "page_manifest_sha256": "904f43c01c65c7712f263cee50ac1f8e8e80d16005f4b2f32132576924f83e2f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-bank-account.account-type",
+    "source_version": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+    "review_version_sha256": "da6ba944b22579724c9571271a674b0b563a2917c35b06e22ccc7952c449a17f",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-bank-account-realistic-v2-review.json",
+    "original_sha256": "eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650",
+    "page": "au-bank-account-realistic-v2-2026-12-04",
+    "page_data_sha256": "52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced",
+    "page_manifest_sha256": "904f43c01c65c7712f263cee50ac1f8e8e80d16005f4b2f32132576924f83e2f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-bank-account.tfn",
+    "source_version": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+    "review_version_sha256": "6540f07079718050d24cdc670546edf874e9ded4a3f1d157480580b8fbcd3761",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-bank-account-realistic-v2-review.json",
+    "original_sha256": "eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650",
+    "page": "au-bank-account-realistic-v2-2026-12-04",
+    "page_data_sha256": "52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced",
+    "page_manifest_sha256": "904f43c01c65c7712f263cee50ac1f8e8e80d16005f4b2f32132576924f83e2f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-bank-account.card-delivery",
+    "source_version": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+    "review_version_sha256": "82e56c536731179d1652cf72e98cc52236ba28dd2c7f087fef77c3075a7e7e55",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-bank-account-realistic-v2-review.json",
+    "original_sha256": "eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650",
+    "page": "au-bank-account-realistic-v2-2026-12-04",
+    "page_data_sha256": "52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced",
+    "page_manifest_sha256": "904f43c01c65c7712f263cee50ac1f8e8e80d16005f4b2f32132576924f83e2f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-bank-account.app",
+    "source_version": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+    "review_version_sha256": "0acb2b6b99641229e0205b4b6f5fd125ac777b24007ec7d474aa62360f53695f",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-bank-account-realistic-v2-review.json",
+    "original_sha256": "eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650",
+    "page": "au-bank-account-realistic-v2-2026-12-04",
+    "page_data_sha256": "52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced",
+    "page_manifest_sha256": "904f43c01c65c7712f263cee50ac1f8e8e80d16005f4b2f32132576924f83e2f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-bank-account.id-documents",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-bank-account.id-documents",
+        "version_sha256": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T14:44:49.628Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.id-documents.p1.mp3",
+        "sha256": "363892b873c1c5fbefaa0e71c29a8d17968c9063a9ccf3bdeb70387bb874cc68",
+        "actual_sha256": "363892b873c1c5fbefaa0e71c29a8d17968c9063a9ccf3bdeb70387bb874cc68",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.id-documents.p2.mp3",
+        "sha256": "1244900e54050ed4733ef329f2bfa1d458d68672d160b6183fcb8f0d18a5f8d8",
+        "actual_sha256": "1244900e54050ed4733ef329f2bfa1d458d68672d160b6183fcb8f0d18a5f8d8",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.id-documents.p3-fast-mix.mp3",
+        "sha256": "39fc6a157b6da0c8362258cced186bcd48e719ef5b818d682a915f53d11ba8b7",
+        "actual_sha256": "39fc6a157b6da0c8362258cced186bcd48e719ef5b818d682a915f53d11ba8b7",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.id-documents.response.mp3",
+        "sha256": "8d7f53a5d03cafb15af0d052a7b0a38c5d8d68b5ab22336e1e3be513911b0b71",
+        "actual_sha256": "8d7f53a5d03cafb15af0d052a7b0a38c5d8d68b5ab22336e1e3be513911b0b71",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-bank-account.id-documents.before.svg",
+        "sha256": "5a97f4b48163ccead8ab35a89f14f681456d2519b1b750049ba83d56015fb8ac",
+        "actual_sha256": "5a97f4b48163ccead8ab35a89f14f681456d2519b1b750049ba83d56015fb8ac",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-bank-account.id-documents.after.svg",
+        "sha256": "c2355e5ca310ecc12683bfb88321079e97418bbcc6aa588a9c44bff887b5dd20",
+        "actual_sha256": "c2355e5ca310ecc12683bfb88321079e97418bbcc6aa588a9c44bff887b5dd20",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-bank-account.address",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-bank-account.address",
+        "version_sha256": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:36:31.405Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.address.p1.mp3",
+        "sha256": "aaee3bc00a4e8fe26dc4c0a36f801839bf337b1960adb47b8715cc6b48989dfe",
+        "actual_sha256": "aaee3bc00a4e8fe26dc4c0a36f801839bf337b1960adb47b8715cc6b48989dfe",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.address.p2.mp3",
+        "sha256": "17e79de3fdc2fe426cf8f13ce1539117cd1d54b677e61b27f85d60fe28036bdf",
+        "actual_sha256": "17e79de3fdc2fe426cf8f13ce1539117cd1d54b677e61b27f85d60fe28036bdf",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.address.p3-fast-mix.mp3",
+        "sha256": "e32d99710e6a3054e9d8ed51e3e5d66e73a56a72ebea4253f9a6bccc179aa3cf",
+        "actual_sha256": "e32d99710e6a3054e9d8ed51e3e5d66e73a56a72ebea4253f9a6bccc179aa3cf",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.address.response.mp3",
+        "sha256": "6812b46f4019c8df098e20b5875f02be3f630a064e058da173758290d5d45287",
+        "actual_sha256": "6812b46f4019c8df098e20b5875f02be3f630a064e058da173758290d5d45287",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.address.before.zh-Hant.svg",
+        "sha256": "824ad8a78cb0ac1bb7efb88f9e7d3ed6f1c5c000a6e4b21a73a6fbaccf73d5f7",
+        "actual_sha256": "824ad8a78cb0ac1bb7efb88f9e7d3ed6f1c5c000a6e4b21a73a6fbaccf73d5f7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.address.after.zh-Hant.svg",
+        "sha256": "1237a82c1efe65d4c7c88f6525887397ab2a551697db6e248545a7e9f44c6009",
+        "actual_sha256": "1237a82c1efe65d4c7c88f6525887397ab2a551697db6e248545a7e9f44c6009",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.address.before.zh-Hans.svg",
+        "sha256": "6b149c5317756d37d1358b9799b7191552d0a3442f3a38032862fd9cc1402d50",
+        "actual_sha256": "6b149c5317756d37d1358b9799b7191552d0a3442f3a38032862fd9cc1402d50",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.address.after.zh-Hans.svg",
+        "sha256": "3a70e9d3c4ca447605d805f0fd67408438bd986caf32d65d9c86e61ddfc65276",
+        "actual_sha256": "3a70e9d3c4ca447605d805f0fd67408438bd986caf32d65d9c86e61ddfc65276",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-bank-account.account-type",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-bank-account.account-type",
+        "version_sha256": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:37:08.204Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.account-type.p1.mp3",
+        "sha256": "18bc5004342671b46d10539ccb0e929506e2a169a3c46db895fdaa87fcfe7323",
+        "actual_sha256": "18bc5004342671b46d10539ccb0e929506e2a169a3c46db895fdaa87fcfe7323",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.account-type.p2.mp3",
+        "sha256": "8e3c398f991d88173e8650e932762fc27b1e2cad5f98a7d64ab97a69ab2f3b49",
+        "actual_sha256": "8e3c398f991d88173e8650e932762fc27b1e2cad5f98a7d64ab97a69ab2f3b49",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.account-type.p3-fast-mix.mp3",
+        "sha256": "6fba769dfbeafec5c478a6e5636262c487e665910f3605312a30928b00da8be8",
+        "actual_sha256": "6fba769dfbeafec5c478a6e5636262c487e665910f3605312a30928b00da8be8",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.account-type.response.mp3",
+        "sha256": "06c0970c480c0232576a03450517e62b6fdd5d3cf28d19586241d420cabcb4c6",
+        "actual_sha256": "06c0970c480c0232576a03450517e62b6fdd5d3cf28d19586241d420cabcb4c6",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.account-type.before.zh-Hant.svg",
+        "sha256": "824ad8a78cb0ac1bb7efb88f9e7d3ed6f1c5c000a6e4b21a73a6fbaccf73d5f7",
+        "actual_sha256": "824ad8a78cb0ac1bb7efb88f9e7d3ed6f1c5c000a6e4b21a73a6fbaccf73d5f7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.account-type.after.zh-Hant.svg",
+        "sha256": "7db712f7633379e5bbfb1429756bb8f4382917b3a5361e3d909587ebce63093c",
+        "actual_sha256": "7db712f7633379e5bbfb1429756bb8f4382917b3a5361e3d909587ebce63093c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.account-type.before.zh-Hans.svg",
+        "sha256": "6b149c5317756d37d1358b9799b7191552d0a3442f3a38032862fd9cc1402d50",
+        "actual_sha256": "6b149c5317756d37d1358b9799b7191552d0a3442f3a38032862fd9cc1402d50",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-bank-account.account-type.after.zh-Hans.svg",
+        "sha256": "4189bd9a3796b2783b138d481843b17f08ef654b92b021c06ba42223612cea27",
+        "actual_sha256": "4189bd9a3796b2783b138d481843b17f08ef654b92b021c06ba42223612cea27",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-bank-account.tfn",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v9.json",
+    "source_sha256": "232c9dae208e3a111f14105d71563174ea48a398f45e91dd56bece8cc58bde31",
+    "version_sha256": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-bank-account.tfn",
+        "version_sha256": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-02T10:22:13.187Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1 Do you have a tax file number?",
+        "path": "scenes-au-student-01/source-followup-audio-v1/au-bank-account.tfn.p1.mp3",
+        "sha256": "eaf0f4ca81fbf1d54a2d45830047a79105711ceb4e96988f25b190f3641c916a",
+        "actual_sha256": "eaf0f4ca81fbf1d54a2d45830047a79105711ceb4e96988f25b190f3641c916a",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2 Have you got a TFN?",
+        "path": "scenes-au-student-01/source-followup-audio-v1/au-bank-account.tfn.p2.mp3",
+        "sha256": "8dd416b4f8c9697e42b9918819bf725fe8249fbac9c7df26735c5aa6d518747d",
+        "actual_sha256": "8dd416b4f8c9697e42b9918819bf725fe8249fbac9c7df26735c5aa6d518747d",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3-fast-mix Do you have a TFN yet?",
+        "path": "scenes-au-student-01/source-followup-audio-v1/au-bank-account.tfn.p3-fast-mix.mp3",
+        "sha256": "2d129324ae661fa017dc1b29d312765bf8fcb29d518f1641aadac26bf2bb1640",
+        "actual_sha256": "2d129324ae661fa017dc1b29d312765bf8fcb29d518f1641aadac26bf2bb1640",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response Not yet.",
+        "path": "scenes-au-student-01/source-followup-audio-v1/au-bank-account.tfn.response.mp3",
+        "sha256": "445847a385dadac788ed1c5bde4ed20f0bf61b2c82266b33ae68dabf41be06b9",
+        "actual_sha256": "445847a385dadac788ed1c5bde4ed20f0bf61b2c82266b33ae68dabf41be06b9",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before zh-Hant",
+        "path": "scenes-au-student-01/source-followup-visual-v2/au-bank-account.tfn.zh-Hant.before.svg",
+        "sha256": "b8c5b02dc5d207b7df04d2743a440d75cafa6325c50ba9452bf753f5701faa9d",
+        "actual_sha256": "b8c5b02dc5d207b7df04d2743a440d75cafa6325c50ba9452bf753f5701faa9d",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after zh-Hant",
+        "path": "scenes-au-student-01/source-followup-visual-v2/au-bank-account.tfn.zh-Hant.after.svg",
+        "sha256": "a969471d4623d0e62224bba40b856fe567ac007d72376b96a1dedd394be61f41",
+        "actual_sha256": "a969471d4623d0e62224bba40b856fe567ac007d72376b96a1dedd394be61f41",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before zh-Hans",
+        "path": "scenes-au-student-01/source-followup-visual-v2/au-bank-account.tfn.zh-Hans.before.svg",
+        "sha256": "767e2b928c777d655e958001bf494bffb06ac4ee2f2392b6829970c0800ea6c0",
+        "actual_sha256": "767e2b928c777d655e958001bf494bffb06ac4ee2f2392b6829970c0800ea6c0",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after zh-Hans",
+        "path": "scenes-au-student-01/source-followup-visual-v2/au-bank-account.tfn.zh-Hans.after.svg",
+        "sha256": "ef76b86838f48f406043868a29ef54b05f944da8809d8d7c40cd440b5ae51cbe",
+        "actual_sha256": "ef76b86838f48f406043868a29ef54b05f944da8809d8d7c40cd440b5ae51cbe",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-bank-account.card-delivery",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-bank-account.card-delivery",
+        "version_sha256": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:39:18.787Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.card-delivery.p1.mp3",
+        "sha256": "ec826097faf80a5a31bd41e65822ca05029c5a1a89f51103b3976d21e6532ff7",
+        "actual_sha256": "ec826097faf80a5a31bd41e65822ca05029c5a1a89f51103b3976d21e6532ff7",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.card-delivery.p2.mp3",
+        "sha256": "26ced1ff25e67e2a89ede90db565eed76960f3a247361ed97f7e0639609f1aaa",
+        "actual_sha256": "26ced1ff25e67e2a89ede90db565eed76960f3a247361ed97f7e0639609f1aaa",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.card-delivery.p3-fast-mix.mp3",
+        "sha256": "251e9e39af6d3a7a9d9256ee57744dc5299f514d267158f76d9ad7a9e0c5c66e",
+        "actual_sha256": "251e9e39af6d3a7a9d9256ee57744dc5299f514d267158f76d9ad7a9e0c5c66e",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.card-delivery.response.mp3",
+        "sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+        "actual_sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-bank-account.card-delivery.before.zh-Hant.svg",
+        "sha256": "824ad8a78cb0ac1bb7efb88f9e7d3ed6f1c5c000a6e4b21a73a6fbaccf73d5f7",
+        "actual_sha256": "824ad8a78cb0ac1bb7efb88f9e7d3ed6f1c5c000a6e4b21a73a6fbaccf73d5f7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-bank-account.card-delivery.after.zh-Hant.svg",
+        "sha256": "abd96c0afbf00defc466311a701692336f03dea081e72dcb59fd61c5e3f5e102",
+        "actual_sha256": "abd96c0afbf00defc466311a701692336f03dea081e72dcb59fd61c5e3f5e102",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-bank-account.card-delivery.before.zh-Hans.svg",
+        "sha256": "6b149c5317756d37d1358b9799b7191552d0a3442f3a38032862fd9cc1402d50",
+        "actual_sha256": "6b149c5317756d37d1358b9799b7191552d0a3442f3a38032862fd9cc1402d50",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-bank-account.card-delivery.after.zh-Hans.svg",
+        "sha256": "abd96c0afbf00defc466311a701692336f03dea081e72dcb59fd61c5e3f5e102",
+        "actual_sha256": "abd96c0afbf00defc466311a701692336f03dea081e72dcb59fd61c5e3f5e102",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-bank-account.app",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-bank-account.app",
+        "version_sha256": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:39:45.537Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.app.p1.mp3",
+        "sha256": "1302b118f1088cac1c9a216bc199824050a10967697a4c084a39d0e8a5aa79b6",
+        "actual_sha256": "1302b118f1088cac1c9a216bc199824050a10967697a4c084a39d0e8a5aa79b6",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.app.p2.mp3",
+        "sha256": "4fc872317d28150d8f774c53eb5c99fe722f3c703c29776f34029971bc3ea1df",
+        "actual_sha256": "4fc872317d28150d8f774c53eb5c99fe722f3c703c29776f34029971bc3ea1df",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.app.p3-fast-mix.mp3",
+        "sha256": "6d9c242aadbef04342ec3bbd58f22a65298a057df2388c0eca179fae8a25ab32",
+        "actual_sha256": "6d9c242aadbef04342ec3bbd58f22a65298a057df2388c0eca179fae8a25ab32",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-bank-account.app.response.mp3",
+        "sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+        "actual_sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-bank-account.app.before.svg",
+        "sha256": "df646a820dc00acdc6e93159099b3d82367d1f55db0b1638f8942c17f0e3f8e1",
+        "actual_sha256": "df646a820dc00acdc6e93159099b3d82367d1f55db0b1638f8942c17f0e3f8e1",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-bank-account.app.after.svg",
+        "sha256": "1da14bcdf1b170d8b5f2f498e100bcbbf90ccc93866823cd25f77553de9dd19f",
+        "actual_sha256": "1da14bcdf1b170d8b5f2f498e100bcbbf90ccc93866823cd25f77553de9dd19f",
+        "match": true
+      }
+    ]
+  }
+]
+```

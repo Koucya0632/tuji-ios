@@ -985,3 +985,978 @@
   "version_sha256": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828"
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-gp-reception.first-visit",
+    "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Is this your first visit to the clinic?",
+    "ja_accepted": "このクリニックは初めてですか。",
+    "source_pointer": "/3/scenes/4/questions/0/review_text/phrasings/0",
+    "audio_sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.first-visit",
+    "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Is it your first time at this clinic?",
+    "ja_accepted": "このクリニックは初めてですか。",
+    "source_pointer": "/3/scenes/4/questions/0/review_text/phrasings/1",
+    "audio_sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.first-visit",
+    "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Is this your first visit here?",
+    "ja_accepted": "こちらは初めてですか。",
+    "source_pointer": "/3/scenes/4/questions/0/review_text/phrasings/2",
+    "audio_sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.first-visit",
+    "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "This is my first visit.",
+    "ja_accepted": "初めてです。",
+    "source_pointer": "/3/scenes/4/questions/0/review_text/response/spoken_en_AU",
+    "audio_sha256": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.insurance",
+    "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Do you have Medicare or OSHC?",
+    "ja_accepted": "メディケアか OSHC に加入していますか。",
+    "source_pointer": "/3/scenes/4/questions/1/review_text/phrasings/0",
+    "audio_sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.insurance",
+    "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Are you covered by Medicare or OSHC?",
+    "ja_accepted": "メディケアか OSHC の補償を受けていますか。",
+    "source_pointer": "/3/scenes/4/questions/1/review_text/phrasings/1",
+    "audio_sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.insurance",
+    "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Do you have Medicare or overseas student health cover?",
+    "ja_accepted": "メディケアか留学生健康保険に加入していますか。",
+    "source_pointer": "/3/scenes/4/questions/1/review_text/phrasings/2",
+    "audio_sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.insurance",
+    "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "I have OSHC.",
+    "ja_accepted": "OSHC に加入しています。",
+    "source_pointer": "/3/scenes/4/questions/1/review_text/response/spoken_en_AU",
+    "audio_sha256": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.new-patient-form",
+    "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Please fill in this new patient form.",
+    "ja_accepted": "この初診患者用の用紙に記入してください。",
+    "source_pointer": "/3/scenes/4/questions/2/review_text/phrasings/0",
+    "audio_sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.new-patient-form",
+    "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could you complete this new patient form?",
+    "ja_accepted": "この初診患者用の用紙に記入していただけますか。",
+    "source_pointer": "/3/scenes/4/questions/2/review_text/phrasings/1",
+    "audio_sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.new-patient-form",
+    "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Please complete the form for new patients.",
+    "ja_accepted": "初診患者用の用紙に記入してください。",
+    "source_pointer": "/3/scenes/4/questions/2/review_text/phrasings/2",
+    "audio_sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.new-patient-form",
+    "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Okay.",
+    "ja_accepted": "分かりました。",
+    "source_pointer": "/3/scenes/4/questions/2/review_text/response/spoken_en_AU",
+    "audio_sha256": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.delay",
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "The doctor is running about twenty minutes late.",
+    "ja_accepted": "医師の診察が約20分遅れています。",
+    "source_pointer": "/3/scenes/4/questions/3/review_text/phrasings/0",
+    "audio_sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.delay",
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "The doctor is about twenty minutes behind schedule.",
+    "ja_accepted": "医師の診察が予定より約20分遅れています。",
+    "source_pointer": "/3/scenes/4/questions/3/review_text/phrasings/1",
+    "audio_sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.delay",
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "There’s about a twenty-minute delay for the doctor.",
+    "ja_accepted": "医師の診察が約20分遅れています。",
+    "source_pointer": "/3/scenes/4/questions/3/review_text/phrasings/2",
+    "audio_sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.delay",
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Twenty minutes, thanks.",
+    "ja_accepted": "20分ですね。ありがとうございます。",
+    "source_pointer": "/3/scenes/4/questions/3/review_text/response/spoken_en_AU",
+    "audio_sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.fees",
+    "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+    "ja_accepted": "診察料は80ドルです。まずこちらで支払い、その後 OSHC の保険会社に請求してください。",
+    "source_pointer": "/3/scenes/4/questions/4/review_text/phrasings/0",
+    "audio_sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.fees",
+    "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+    "ja_accepted": "料金は80ドルです。まずここで支払い、その後 OSHC の保険会社に請求してください。",
+    "source_pointer": "/3/scenes/4/questions/4/review_text/phrasings/1",
+    "audio_sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.fees",
+    "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+    "ja_accepted": "ここで80ドルを支払った後、OSHC の保険会社に請求できます。",
+    "source_pointer": "/3/scenes/4/questions/4/review_text/phrasings/2",
+    "audio_sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.fees",
+    "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Okay, thanks.",
+    "ja_accepted": "分かりました。ありがとうございます。",
+    "source_pointer": "/3/scenes/4/questions/4/review_text/response/spoken_en_AU",
+    "audio_sha256": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.wait",
+    "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Please take a seat and wait.",
+    "ja_accepted": "座ってお待ちください。",
+    "source_pointer": "/3/scenes/4/questions/5/review_text/phrasings/0",
+    "audio_sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.wait",
+    "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Please have a seat and wait here.",
+    "ja_accepted": "ここに座ってお待ちください。",
+    "source_pointer": "/3/scenes/4/questions/5/review_text/phrasings/1",
+    "audio_sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.wait",
+    "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Take a seat and wait here, please.",
+    "ja_accepted": "ここに座ってお待ちください。",
+    "source_pointer": "/3/scenes/4/questions/5/review_text/phrasings/2",
+    "audio_sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-gp-reception.wait",
+    "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Okay, thanks.",
+    "ja_accepted": "分かりました。ありがとうございます。",
+    "source_pointer": "/3/scenes/4/questions/5/review_text/response/spoken_en_AU",
+    "audio_sha256": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-gp-subtitle-review-v1.json",
+    "review_sha256": "ed5ef11cf1286ff8580852b17b14353758a329d92ce3b85c25d4fa2ca33e5650",
+    "candidate_sha256": "4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-gp-reception.first-visit",
+    "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+    "review_version_sha256": "bd8ee067b429918c1da62e53a7f98b8dec19521f8470f61bd0cf125d5b293e2e",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-gp-reception-realistic-v2-review.json",
+    "original_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+    "page": "au-gp-reception-realistic-v2-2026-12-04",
+    "page_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+    "page_manifest_sha256": "3668e73dbc6e1ee2f8dc75f670778c581fcd9b2fcb14e94bd96ee2ebfcd6451f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-gp-reception.insurance",
+    "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+    "review_version_sha256": "520dfd3b9369d67bf17e37262fd46e57c241c1fb5b601b10253f77e353b77fd1",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-gp-reception-realistic-v2-review.json",
+    "original_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+    "page": "au-gp-reception-realistic-v2-2026-12-04",
+    "page_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+    "page_manifest_sha256": "3668e73dbc6e1ee2f8dc75f670778c581fcd9b2fcb14e94bd96ee2ebfcd6451f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-gp-reception.new-patient-form",
+    "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+    "review_version_sha256": "2097856549eae9b0eb26c357e818f65faec29b4710894e5af7ce8758b760a096",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-gp-reception-realistic-v2-review.json",
+    "original_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+    "page": "au-gp-reception-realistic-v2-2026-12-04",
+    "page_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+    "page_manifest_sha256": "3668e73dbc6e1ee2f8dc75f670778c581fcd9b2fcb14e94bd96ee2ebfcd6451f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-gp-reception.delay",
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "review_version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-gp-reception-realistic-v2-review.json",
+    "original_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+    "page": "au-gp-reception-realistic-v2-2026-12-04",
+    "page_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+    "page_manifest_sha256": "3668e73dbc6e1ee2f8dc75f670778c581fcd9b2fcb14e94bd96ee2ebfcd6451f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-gp-reception.fees",
+    "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+    "review_version_sha256": "b7330b83f7461f6e3a2851ebe474e4e5706871dc2d380e4ec6aa69b5a43c0c8d",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-gp-reception-realistic-v2-review.json",
+    "original_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+    "page": "au-gp-reception-realistic-v2-2026-12-04",
+    "page_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+    "page_manifest_sha256": "3668e73dbc6e1ee2f8dc75f670778c581fcd9b2fcb14e94bd96ee2ebfcd6451f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-gp-reception.wait",
+    "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+    "review_version_sha256": "c5448abca25018fff344a400ddb661b24068c63581ba9b0c51058a09b0ecfbeb",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-gp-reception-realistic-v2-review.json",
+    "original_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+    "page": "au-gp-reception-realistic-v2-2026-12-04",
+    "page_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+    "page_manifest_sha256": "3668e73dbc6e1ee2f8dc75f670778c581fcd9b2fcb14e94bd96ee2ebfcd6451f",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-gp-reception.first-visit",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-gp-reception.first-visit",
+        "version_sha256": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:24:54.975Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p1.mp3",
+        "sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+        "actual_sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p2.mp3",
+        "sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+        "actual_sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p3-fast-mix.mp3",
+        "sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+        "actual_sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.response.mp3",
+        "sha256": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+        "actual_sha256": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.first-visit.before.zh-Hant.svg",
+        "sha256": "5f8f622fd9931bc8e4c020a93f72b65743516903057ff0d19c82db75dae4de77",
+        "actual_sha256": "5f8f622fd9931bc8e4c020a93f72b65743516903057ff0d19c82db75dae4de77",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.first-visit.after.zh-Hant.svg",
+        "sha256": "fab36f2600bbf16014456d327aebc5e522a43ba4ba91c0a8bd55e136a4b7f70e",
+        "actual_sha256": "fab36f2600bbf16014456d327aebc5e522a43ba4ba91c0a8bd55e136a4b7f70e",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.first-visit.before.zh-Hans.svg",
+        "sha256": "7972d4dddfc5f4d68da88f6efba86b5cefea3fd70cbcce4fdfd5f68e1d8fa386",
+        "actual_sha256": "7972d4dddfc5f4d68da88f6efba86b5cefea3fd70cbcce4fdfd5f68e1d8fa386",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.first-visit.after.zh-Hans.svg",
+        "sha256": "195eb7c5354e392268c84dc6302d604f132eaf27b70572358d633035185dc21e",
+        "actual_sha256": "195eb7c5354e392268c84dc6302d604f132eaf27b70572358d633035185dc21e",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-gp-reception.insurance",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-gp-reception.insurance",
+        "version_sha256": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:25:07.808Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p1.mp3",
+        "sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+        "actual_sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p2.mp3",
+        "sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+        "actual_sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p3-fast-mix.mp3",
+        "sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+        "actual_sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.response.mp3",
+        "sha256": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+        "actual_sha256": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.insurance.before.zh-Hant.svg",
+        "sha256": "5f8f622fd9931bc8e4c020a93f72b65743516903057ff0d19c82db75dae4de77",
+        "actual_sha256": "5f8f622fd9931bc8e4c020a93f72b65743516903057ff0d19c82db75dae4de77",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.insurance.after.zh-Hant.svg",
+        "sha256": "a9de4ed9242ad551e61de7dd039f23d020096c4dc80a15357063c5103b069e12",
+        "actual_sha256": "a9de4ed9242ad551e61de7dd039f23d020096c4dc80a15357063c5103b069e12",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.insurance.before.zh-Hans.svg",
+        "sha256": "7972d4dddfc5f4d68da88f6efba86b5cefea3fd70cbcce4fdfd5f68e1d8fa386",
+        "actual_sha256": "7972d4dddfc5f4d68da88f6efba86b5cefea3fd70cbcce4fdfd5f68e1d8fa386",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-gp-reception.insurance.after.zh-Hans.svg",
+        "sha256": "595a279359c4482767a24ccc7eccfa91121bfde57f192702d0eb0bb7c49e0433",
+        "actual_sha256": "595a279359c4482767a24ccc7eccfa91121bfde57f192702d0eb0bb7c49e0433",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-gp-reception.new-patient-form",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-gp-reception.new-patient-form",
+        "version_sha256": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:25:29.741Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p1.mp3",
+        "sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+        "actual_sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p2.mp3",
+        "sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+        "actual_sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p3-fast-mix.mp3",
+        "sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+        "actual_sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.response.mp3",
+        "sha256": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+        "actual_sha256": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.new-patient-form.before.svg",
+        "sha256": "88c948b585aac77bdace806c487f6d97c6b6e088f0879b2616c7d2e21fbb752f",
+        "actual_sha256": "88c948b585aac77bdace806c487f6d97c6b6e088f0879b2616c7d2e21fbb752f",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.new-patient-form.after.svg",
+        "sha256": "7c058f99795fa553b8db3e4293aa6fb344e9404bec1feb024ca5e4ce2dc43ea5",
+        "actual_sha256": "7c058f99795fa553b8db3e4293aa6fb344e9404bec1feb024ca5e4ce2dc43ea5",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-gp-reception.delay",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-gp-reception.delay",
+        "version_sha256": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:25:45.358Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p1.mp3",
+        "sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+        "actual_sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p2.mp3",
+        "sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+        "actual_sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p3-fast-mix.mp3",
+        "sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+        "actual_sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.response.mp3",
+        "sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+        "actual_sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-gp-reception.delay.before.zh-Hant.svg",
+        "sha256": "5f8f622fd9931bc8e4c020a93f72b65743516903057ff0d19c82db75dae4de77",
+        "actual_sha256": "5f8f622fd9931bc8e4c020a93f72b65743516903057ff0d19c82db75dae4de77",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-gp-reception.delay.after.zh-Hant.svg",
+        "sha256": "87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1",
+        "actual_sha256": "87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-gp-reception.delay.before.zh-Hans.svg",
+        "sha256": "7972d4dddfc5f4d68da88f6efba86b5cefea3fd70cbcce4fdfd5f68e1d8fa386",
+        "actual_sha256": "7972d4dddfc5f4d68da88f6efba86b5cefea3fd70cbcce4fdfd5f68e1d8fa386",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-followup-2026-12-03/visuals/au-gp-reception.delay.after.zh-Hans.svg",
+        "sha256": "87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1",
+        "actual_sha256": "87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-gp-reception.fees",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-gp-reception.fees",
+        "version_sha256": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:26:11.858Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p1.mp3",
+        "sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+        "actual_sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p2.mp3",
+        "sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+        "actual_sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p3-fast-mix.mp3",
+        "sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+        "actual_sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.response.mp3",
+        "sha256": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+        "actual_sha256": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.fees.before.svg",
+        "sha256": "50106b5eae8356345178cfee3c52a47006693c833b4ed16ac92e7212b74479e8",
+        "actual_sha256": "50106b5eae8356345178cfee3c52a47006693c833b4ed16ac92e7212b74479e8",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.fees.after.svg",
+        "sha256": "7048ecb86b4a5320d46e56b7de86aa75c0735b982e4ec9d053a4f7aa14d516f7",
+        "actual_sha256": "7048ecb86b4a5320d46e56b7de86aa75c0735b982e4ec9d053a4f7aa14d516f7",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-gp-reception.wait",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-gp-reception.wait",
+        "version_sha256": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:26:24.024Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p1.mp3",
+        "sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+        "actual_sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p2.mp3",
+        "sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+        "actual_sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p3-fast-mix.mp3",
+        "sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+        "actual_sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.response.mp3",
+        "sha256": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+        "actual_sha256": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.wait.before.svg",
+        "sha256": "50106b5eae8356345178cfee3c52a47006693c833b4ed16ac92e7212b74479e8",
+        "actual_sha256": "50106b5eae8356345178cfee3c52a47006693c833b4ed16ac92e7212b74479e8",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.wait.after.svg",
+        "sha256": "dcb1fc1883b79b30001c52cfdd64be406688309c97fe9409217144fe1b790fc2",
+        "actual_sha256": "dcb1fc1883b79b30001c52cfdd64be406688309c97fe9409217144fe1b790fc2",
+        "match": true
+      }
+    ]
+  }
+]
+```

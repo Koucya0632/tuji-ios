@@ -1026,3 +1026,962 @@
   "decision_scope": "item-level source version; not proof each language was individually reviewed"
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-share-house-inspection.move-in",
+    "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "When are you looking to move in?",
+    "ja_accepted": "いつ頃入居を考えていますか。",
+    "source_pointer": "/3/scenes/3/questions/0/review_text/phrasings/0",
+    "audio_sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.move-in",
+    "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "When would you like to move in?",
+    "ja_accepted": "いつ入居したいですか。",
+    "source_pointer": "/3/scenes/3/questions/0/review_text/phrasings/1",
+    "audio_sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.move-in",
+    "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "What date are you hoping to move in?",
+    "ja_accepted": "何日に入居を希望していますか。",
+    "source_pointer": "/3/scenes/3/questions/0/review_text/phrasings/2",
+    "audio_sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.move-in",
+    "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "On 10 January.",
+    "ja_accepted": "1月10日です。",
+    "source_pointer": "/3/scenes/3/questions/0/review_text/response/spoken_en_AU",
+    "audio_sha256": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.stay-length",
+    "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "How long are you planning to stay?",
+    "ja_accepted": "どのくらい滞在する予定ですか。",
+    "source_pointer": "/3/scenes/3/questions/1/review_text/phrasings/0",
+    "audio_sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.stay-length",
+    "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "How long do you plan to live here?",
+    "ja_accepted": "ここにどのくらい住む予定ですか。",
+    "source_pointer": "/3/scenes/3/questions/1/review_text/phrasings/1",
+    "audio_sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.stay-length",
+    "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "How long are you looking to stay for?",
+    "ja_accepted": "どのくらい滞在する予定ですか。",
+    "source_pointer": "/3/scenes/3/questions/1/review_text/phrasings/2",
+    "audio_sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.stay-length",
+    "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "About six months.",
+    "ja_accepted": "約6か月です。",
+    "source_pointer": "/3/scenes/3/questions/1/review_text/response/spoken_en_AU",
+    "audio_sha256": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.weekly-rent",
+    "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "The rent is three hundred dollars a week.",
+    "ja_accepted": "家賃は週300ドルです。",
+    "source_pointer": "/3/scenes/3/questions/2/review_text/phrasings/0",
+    "audio_sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.weekly-rent",
+    "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "It’s three hundred dollars per week in rent.",
+    "ja_accepted": "家賃は週300ドルです。",
+    "source_pointer": "/3/scenes/3/questions/2/review_text/phrasings/1",
+    "audio_sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.weekly-rent",
+    "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "The weekly rent is three hundred dollars.",
+    "ja_accepted": "週の家賃は300ドルです。",
+    "source_pointer": "/3/scenes/3/questions/2/review_text/phrasings/2",
+    "audio_sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.weekly-rent",
+    "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Three hundred a week.",
+    "ja_accepted": "週300ドルですね。",
+    "source_pointer": "/3/scenes/3/questions/2/review_text/response/spoken_en_AU",
+    "audio_sha256": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.included",
+    "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "The rent includes electricity, water and internet.",
+    "ja_accepted": "家賃には電気、水道、インターネットが含まれています。",
+    "source_pointer": "/3/scenes/3/questions/3/review_text/phrasings/0",
+    "audio_sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.included",
+    "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Electricity, water and internet are included in the rent.",
+    "ja_accepted": "電気、水道、インターネットは家賃に含まれています。",
+    "source_pointer": "/3/scenes/3/questions/3/review_text/phrasings/1",
+    "audio_sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.included",
+    "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "The rent covers water, electricity and internet.",
+    "ja_accepted": "家賃には水道、電気、インターネットが含まれています。",
+    "source_pointer": "/3/scenes/3/questions/3/review_text/phrasings/2",
+    "audio_sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.included",
+    "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Water, electricity and internet.",
+    "ja_accepted": "水道、電気、インターネットですね。",
+    "source_pointer": "/3/scenes/3/questions/3/review_text/response/spoken_en_AU",
+    "audio_sha256": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.bond",
+    "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "The bond is six hundred dollars.",
+    "ja_accepted": "保証金は600ドルです。",
+    "source_pointer": "/3/scenes/3/questions/4/review_text/phrasings/0",
+    "audio_sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.bond",
+    "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "The rental bond is six hundred dollars.",
+    "ja_accepted": "賃貸の保証金は600ドルです。",
+    "source_pointer": "/3/scenes/3/questions/4/review_text/phrasings/1",
+    "audio_sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.bond",
+    "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "It’s a six-hundred-dollar bond.",
+    "ja_accepted": "保証金は600ドルです。",
+    "source_pointer": "/3/scenes/3/questions/4/review_text/phrasings/2",
+    "audio_sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.bond",
+    "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Six hundred dollars.",
+    "ja_accepted": "600ドルですね。",
+    "source_pointer": "/3/scenes/3/questions/4/review_text/response/spoken_en_AU",
+    "audio_sha256": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.residents",
+    "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Two other people live here.",
+    "ja_accepted": "ここには他に2人住んでいます。",
+    "source_pointer": "/3/scenes/3/questions/5/review_text/phrasings/0",
+    "audio_sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.residents",
+    "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "There are two other people living here.",
+    "ja_accepted": "ここには他に2人住んでいます。",
+    "source_pointer": "/3/scenes/3/questions/5/review_text/phrasings/1",
+    "audio_sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.residents",
+    "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Two other housemates live here.",
+    "ja_accepted": "ここには他に2人の同居人が住んでいます。",
+    "source_pointer": "/3/scenes/3/questions/5/review_text/phrasings/2",
+    "audio_sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-share-house-inspection.residents",
+    "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Two other people.",
+    "ja_accepted": "他に2人ですね。",
+    "source_pointer": "/3/scenes/3/questions/5/review_text/response/spoken_en_AU",
+    "audio_sha256": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-sharehouse-subtitle-review-v1.json",
+    "review_sha256": "0653f22eaf67a75a6a1cd0018f944b05fd4f92b4d89500d0e69363808693aabf",
+    "candidate_sha256": "5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-share-house-inspection.move-in",
+    "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+    "review_version_sha256": "1389c3bb8cbcc8a21d6c31c292b9594fc8019432128777cb5ea78ed1f0e3895d",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-share-house-realistic-v2-review.json",
+    "original_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+    "page": "au-share-house-realistic-v2-2026-12-04",
+    "page_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+    "page_manifest_sha256": "f0a8c4f3623896b505f8ab8e9150fbec0f5699f9838584915fa64649ecb52bbb",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-share-house-inspection.stay-length",
+    "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+    "review_version_sha256": "7d06bdff787e244b5c6fa32cbef2d632132ffa1ccb90f2bd560fa7237138ee40",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-share-house-realistic-v2-review.json",
+    "original_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+    "page": "au-share-house-realistic-v2-2026-12-04",
+    "page_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+    "page_manifest_sha256": "f0a8c4f3623896b505f8ab8e9150fbec0f5699f9838584915fa64649ecb52bbb",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-share-house-inspection.weekly-rent",
+    "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+    "review_version_sha256": "87a093d7274425009ec232678a08c73161310492fd361be4bb489c1febe4b99d",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-share-house-realistic-v2-review.json",
+    "original_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+    "page": "au-share-house-realistic-v2-2026-12-04",
+    "page_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+    "page_manifest_sha256": "f0a8c4f3623896b505f8ab8e9150fbec0f5699f9838584915fa64649ecb52bbb",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-share-house-inspection.included",
+    "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+    "review_version_sha256": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-share-house-realistic-v2-review.json",
+    "original_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+    "page": "au-share-house-realistic-v2-2026-12-04",
+    "page_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+    "page_manifest_sha256": "f0a8c4f3623896b505f8ab8e9150fbec0f5699f9838584915fa64649ecb52bbb",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-share-house-inspection.bond",
+    "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+    "review_version_sha256": "cfe8236d763b5e3766ef873706a35d95dff8966b386d11c417ad5d971e852bb4",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-share-house-realistic-v2-review.json",
+    "original_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+    "page": "au-share-house-realistic-v2-2026-12-04",
+    "page_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+    "page_manifest_sha256": "f0a8c4f3623896b505f8ab8e9150fbec0f5699f9838584915fa64649ecb52bbb",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-share-house-inspection.residents",
+    "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+    "review_version_sha256": "cfc4253a8be8b92aba9388ccf212b5b2e92e5f4d324eacc53862d9ac437b1786",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-share-house-realistic-v2-review.json",
+    "original_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+    "page": "au-share-house-realistic-v2-2026-12-04",
+    "page_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+    "page_manifest_sha256": "f0a8c4f3623896b505f8ab8e9150fbec0f5699f9838584915fa64649ecb52bbb",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-share-house-inspection.move-in",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-share-house-inspection.move-in",
+        "version_sha256": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:23:39.359Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p1.mp3",
+        "sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+        "actual_sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p2.mp3",
+        "sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+        "actual_sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p3-fast-mix.mp3",
+        "sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+        "actual_sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.response.mp3",
+        "sha256": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+        "actual_sha256": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.move-in.before.zh-Hant.svg",
+        "sha256": "ee5e0172f1f8c272becf5b389773ce4a1d1101d9442a46b13e40367e4a40cd1c",
+        "actual_sha256": "ee5e0172f1f8c272becf5b389773ce4a1d1101d9442a46b13e40367e4a40cd1c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.move-in.after.zh-Hant.svg",
+        "sha256": "834a9e817f2ef294d8d10872700058f96124847df05eb491e8b0a88b2b0420bd",
+        "actual_sha256": "834a9e817f2ef294d8d10872700058f96124847df05eb491e8b0a88b2b0420bd",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.move-in.before.zh-Hans.svg",
+        "sha256": "6a2139285f710cdf535e9ad891cc256c63b2dbee0a21a8316e7511cdd9c75b05",
+        "actual_sha256": "6a2139285f710cdf535e9ad891cc256c63b2dbee0a21a8316e7511cdd9c75b05",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.move-in.after.zh-Hans.svg",
+        "sha256": "3e099625cb4fe87eb918bde2f117ee90c8fd05e3210223aadecce2db9d5c482c",
+        "actual_sha256": "3e099625cb4fe87eb918bde2f117ee90c8fd05e3210223aadecce2db9d5c482c",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-share-house-inspection.stay-length",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-share-house-inspection.stay-length",
+        "version_sha256": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:23:56.025Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p1.mp3",
+        "sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+        "actual_sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p2.mp3",
+        "sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+        "actual_sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p3-fast-mix.mp3",
+        "sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+        "actual_sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.response.mp3",
+        "sha256": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+        "actual_sha256": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.stay-length.before.zh-Hant.svg",
+        "sha256": "ee5e0172f1f8c272becf5b389773ce4a1d1101d9442a46b13e40367e4a40cd1c",
+        "actual_sha256": "ee5e0172f1f8c272becf5b389773ce4a1d1101d9442a46b13e40367e4a40cd1c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.stay-length.after.zh-Hant.svg",
+        "sha256": "cbf7c80db0aab4741f077f30ad042111aabc195a16fbdf1f5f319159ff3680e1",
+        "actual_sha256": "cbf7c80db0aab4741f077f30ad042111aabc195a16fbdf1f5f319159ff3680e1",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.stay-length.before.zh-Hans.svg",
+        "sha256": "6a2139285f710cdf535e9ad891cc256c63b2dbee0a21a8316e7511cdd9c75b05",
+        "actual_sha256": "6a2139285f710cdf535e9ad891cc256c63b2dbee0a21a8316e7511cdd9c75b05",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-share-house-inspection.stay-length.after.zh-Hans.svg",
+        "sha256": "a25690daad98f79c73aa6f5558ae2a41344fc667558b7b1379ef1cf19cdc2364",
+        "actual_sha256": "a25690daad98f79c73aa6f5558ae2a41344fc667558b7b1379ef1cf19cdc2364",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-share-house-inspection.weekly-rent",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-share-house-inspection.weekly-rent",
+        "version_sha256": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-02T10:23:54.916Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p1.mp3",
+        "sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+        "actual_sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p2.mp3",
+        "sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+        "actual_sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p3-fast-mix.mp3",
+        "sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+        "actual_sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.response.mp3",
+        "sha256": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+        "actual_sha256": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.weekly-rent.before.svg",
+        "sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "actual_sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.weekly-rent.after.svg",
+        "sha256": "25d72b1e1752cb53d0c57a34b75186646effc192a38aad6a2b53d7b053005cb9",
+        "actual_sha256": "25d72b1e1752cb53d0c57a34b75186646effc192a38aad6a2b53d7b053005cb9",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-share-house-inspection.included",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-share-house-inspection.included",
+        "version_sha256": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:24:16.392Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p1.mp3",
+        "sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+        "actual_sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p2.mp3",
+        "sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+        "actual_sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p3-fast-mix.mp3",
+        "sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+        "actual_sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.response.mp3",
+        "sha256": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+        "actual_sha256": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.included.before.svg",
+        "sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "actual_sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.included.after.svg",
+        "sha256": "0181c3d59b07b2c1a3a9c097bed63f0c5889dae33f14e72bc129de2ce8921fe3",
+        "actual_sha256": "0181c3d59b07b2c1a3a9c097bed63f0c5889dae33f14e72bc129de2ce8921fe3",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-share-house-inspection.bond",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-share-house-inspection.bond",
+        "version_sha256": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-02T10:24:22.666Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p1.mp3",
+        "sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+        "actual_sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p2.mp3",
+        "sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+        "actual_sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p3-fast-mix.mp3",
+        "sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+        "actual_sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.response.mp3",
+        "sha256": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+        "actual_sha256": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.bond.before.svg",
+        "sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "actual_sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.bond.after.svg",
+        "sha256": "25d72b1e1752cb53d0c57a34b75186646effc192a38aad6a2b53d7b053005cb9",
+        "actual_sha256": "25d72b1e1752cb53d0c57a34b75186646effc192a38aad6a2b53d7b053005cb9",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-share-house-inspection.residents",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-share-house-inspection.residents",
+        "version_sha256": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T12:24:40.442Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p1.mp3",
+        "sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+        "actual_sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p2.mp3",
+        "sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+        "actual_sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p3-fast-mix.mp3",
+        "sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+        "actual_sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.response.mp3",
+        "sha256": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+        "actual_sha256": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.residents.before.svg",
+        "sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "actual_sha256": "8d674b47e9a183aa7991f001fe10de42ea6929ae1404c9a53f3128bd1f4a9d32",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.residents.after.svg",
+        "sha256": "b9ab7f374c11178cd7a039ca3022dfeab4bd7bdf48bf0a161b9f54d161836443",
+        "actual_sha256": "b9ab7f374c11178cd7a039ca3022dfeab4bd7bdf48bf0a161b9f54d161836443",
+        "match": true
+      }
+    ]
+  }
+]
+```

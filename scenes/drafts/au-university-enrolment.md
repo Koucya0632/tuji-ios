@@ -1023,3 +1023,994 @@
   "version_sha256": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404"
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-university-enrolment.student-number",
+    "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "What’s your student number?",
+    "ja_accepted": "学生番号は何ですか。",
+    "source_pointer": "/3/scenes/0/questions/0/review_text/phrasings/0",
+    "audio_sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.student-number",
+    "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could I have your student ID number?",
+    "ja_accepted": "学生番号を教えていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/0/review_text/phrasings/1",
+    "audio_sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.student-number",
+    "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Can you tell me your student number, please?",
+    "ja_accepted": "学生番号を教えていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/0/review_text/phrasings/2",
+    "audio_sha256": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.student-number",
+    "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "It’s 482731.",
+    "ja_accepted": "482731です。",
+    "source_pointer": "/3/scenes/0/questions/0/review_text/response/spoken_en_AU",
+    "audio_sha256": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.enrolment-proof",
+    "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Can I see your proof of enrolment?",
+    "ja_accepted": "在籍証明書を見せていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/1/review_text/phrasings/0",
+    "audio_sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.enrolment-proof",
+    "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could you show me your proof of enrolment?",
+    "ja_accepted": "在籍証明書を見せていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/1/review_text/phrasings/1",
+    "audio_sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.enrolment-proof",
+    "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "May I have a look at your proof of enrolment?",
+    "ja_accepted": "在籍証明書を拝見してもよろしいですか。",
+    "source_pointer": "/3/scenes/0/questions/1/review_text/phrasings/2",
+    "audio_sha256": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.enrolment-proof",
+    "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Here it is.",
+    "ja_accepted": "こちらです。",
+    "source_pointer": "/3/scenes/0/questions/1/review_text/response/spoken_en_AU",
+    "audio_sha256": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.photo",
+    "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "We’ll take your photo for your student card now.",
+    "ja_accepted": "これから学生証用の写真を撮ります。",
+    "source_pointer": "/3/scenes/0/questions/2/review_text/phrasings/0",
+    "audio_sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.photo",
+    "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "We’re going to take your student card photo now.",
+    "ja_accepted": "これから学生証用の写真を撮ります。",
+    "source_pointer": "/3/scenes/0/questions/2/review_text/phrasings/1",
+    "audio_sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.photo",
+    "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Let’s take the photo for your student card now.",
+    "ja_accepted": "これから学生証用の写真を撮りましょう。",
+    "source_pointer": "/3/scenes/0/questions/2/review_text/phrasings/2",
+    "audio_sha256": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.photo",
+    "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Sure.",
+    "ja_accepted": "はい、お願いします。",
+    "source_pointer": "/3/scenes/0/questions/2/review_text/response/spoken_en_AU",
+    "audio_sha256": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.oshc",
+    "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Could you show me your OSHC details?",
+    "ja_accepted": "OSHC の情報を見せていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/3/review_text/phrasings/0",
+    "audio_sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.oshc",
+    "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Can I see your overseas student health cover details?",
+    "ja_accepted": "留学生健康保険の情報を見せていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/3/review_text/phrasings/1",
+    "audio_sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.oshc",
+    "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "May I check your OSHC information?",
+    "ja_accepted": "OSHC の情報を確認してもよろしいですか。",
+    "source_pointer": "/3/scenes/0/questions/3/review_text/phrasings/2",
+    "audio_sha256": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.oshc",
+    "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Here are my OSHC details.",
+    "ja_accepted": "OSHC の情報はこちらです。",
+    "source_pointer": "/3/scenes/0/questions/3/review_text/response/spoken_en_AU",
+    "audio_sha256": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.address",
+    "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "What’s your address in Australia?",
+    "ja_accepted": "オーストラリアの住所はどちらですか。",
+    "source_pointer": "/3/scenes/0/questions/4/review_text/phrasings/0",
+    "audio_sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.address",
+    "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Could you tell me your Australian address?",
+    "ja_accepted": "オーストラリアの住所を教えていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/4/review_text/phrasings/1",
+    "audio_sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.address",
+    "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Can I have your current address in Australia?",
+    "ja_accepted": "現在のオーストラリアの住所を教えていただけますか。",
+    "source_pointer": "/3/scenes/0/questions/4/review_text/phrasings/2",
+    "audio_sha256": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.address",
+    "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "It’s on this form.",
+    "ja_accepted": "この用紙に書いてあります。",
+    "source_pointer": "/3/scenes/0/questions/4/review_text/response/spoken_en_AU",
+    "audio_sha256": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.orientation",
+    "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Orientation starts at ten on Monday morning.",
+    "ja_accepted": "オリエンテーションは月曜日の午前10時に始まります。",
+    "source_pointer": "/3/scenes/0/questions/5/review_text/phrasings/0",
+    "audio_sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.orientation",
+    "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Your orientation begins at 10 a.m. on Monday.",
+    "ja_accepted": "オリエンテーションは月曜日の午前10時に始まります。",
+    "source_pointer": "/3/scenes/0/questions/5/review_text/phrasings/1",
+    "audio_sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.orientation",
+    "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "The orientation starts Monday at ten in the morning.",
+    "ja_accepted": "オリエンテーションは月曜日の午前10時に始まります。",
+    "source_pointer": "/3/scenes/0/questions/5/review_text/phrasings/2",
+    "audio_sha256": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-university-enrolment.orientation",
+    "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Monday at ten.",
+    "ja_accepted": "月曜日の10時ですね。",
+    "source_pointer": "/3/scenes/0/questions/5/review_text/response/spoken_en_AU",
+    "audio_sha256": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-university-subtitle-review-v1.json",
+    "review_sha256": "c340eff8801c18247890094cde7134d617a6a0830c6e9732746c3cbe88835e34",
+    "candidate_sha256": "409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-university-enrolment.student-number",
+    "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+    "review_version_sha256": "0355ab18f5b1506a7e8e212947185be98e49944d8b5dfe74bcce501c7f8070e9",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-university-enrolment-realistic-v3-review.json",
+    "original_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+    "page": "au-university-enrolment-realistic-v3-2026-12-04",
+    "page_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+    "page_manifest_sha256": "5a6a08e6593bbbad7852a3a1e6aa90e118e43a8a237472e59565b90f75977702",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-university-enrolment.enrolment-proof",
+    "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+    "review_version_sha256": "1dba1b61a028451c06dbed5d18c04145d6ae0a6b81600f5229d9b494668d7a8b",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-university-enrolment-realistic-v3-review.json",
+    "original_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+    "page": "au-university-enrolment-realistic-v3-2026-12-04",
+    "page_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+    "page_manifest_sha256": "5a6a08e6593bbbad7852a3a1e6aa90e118e43a8a237472e59565b90f75977702",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-university-enrolment.photo",
+    "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+    "review_version_sha256": "aacf460ff7bb6480972fa4f1882245d8179c258e0e767104a650ffdebb985efc",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-university-enrolment-realistic-v3-review.json",
+    "original_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+    "page": "au-university-enrolment-realistic-v3-2026-12-04",
+    "page_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+    "page_manifest_sha256": "5a6a08e6593bbbad7852a3a1e6aa90e118e43a8a237472e59565b90f75977702",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-university-enrolment.oshc",
+    "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+    "review_version_sha256": "5f41a407c05376526bf4001f902167ae6fe783e6d08d31d7eea0e5aa7615c010",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-university-enrolment-realistic-v3-review.json",
+    "original_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+    "page": "au-university-enrolment-realistic-v3-2026-12-04",
+    "page_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+    "page_manifest_sha256": "5a6a08e6593bbbad7852a3a1e6aa90e118e43a8a237472e59565b90f75977702",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-university-enrolment.address",
+    "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+    "review_version_sha256": "32b4c5ef8ef4ec1bb0e34a371be802579ed0c0ed178bfe96f4c324d47b0bafea",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-university-enrolment-realistic-v3-review.json",
+    "original_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+    "page": "au-university-enrolment-realistic-v3-2026-12-04",
+    "page_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+    "page_manifest_sha256": "5a6a08e6593bbbad7852a3a1e6aa90e118e43a8a237472e59565b90f75977702",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  },
+  {
+    "question_id": "au-university-enrolment.orientation",
+    "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+    "review_version_sha256": "59e92963427ad2ef817e762fae1078e4a5d5aff8605d23a1fb9cb012c4c4f227",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-university-enrolment-realistic-v3-review.json",
+    "original_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+    "page": "au-university-enrolment-realistic-v3-2026-12-04",
+    "page_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+    "page_manifest_sha256": "5a6a08e6593bbbad7852a3a1e6aa90e118e43a8a237472e59565b90f75977702",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-university-enrolment.student-number",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-university-enrolment.student-number",
+        "version_sha256": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:35:01.155Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p1.mp3",
+        "sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+        "actual_sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p2.mp3",
+        "sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+        "actual_sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p3-fast-mix.mp3",
+        "sha256": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76",
+        "actual_sha256": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.response.mp3",
+        "sha256": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f",
+        "actual_sha256": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.student-number.before.zh-Hant.svg",
+        "sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "actual_sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.student-number.after.zh-Hant.svg",
+        "sha256": "16399cebe58cba97f226a33a93cb79d301eb8d08280798c8718dd4baae743b82",
+        "actual_sha256": "16399cebe58cba97f226a33a93cb79d301eb8d08280798c8718dd4baae743b82",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.student-number.before.zh-Hans.svg",
+        "sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "actual_sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.student-number.after.zh-Hans.svg",
+        "sha256": "52aa6726cb9a022b0eaa78c0b129a38749b00b80d2cc59b57ed2a3c6fc2015cb",
+        "actual_sha256": "52aa6726cb9a022b0eaa78c0b129a38749b00b80d2cc59b57ed2a3c6fc2015cb",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-university-enrolment.enrolment-proof",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-university-enrolment.enrolment-proof",
+        "version_sha256": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T14:33:00.321Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p1.mp3",
+        "sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+        "actual_sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p2.mp3",
+        "sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+        "actual_sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p3-fast-mix.mp3",
+        "sha256": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db",
+        "actual_sha256": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.response.mp3",
+        "sha256": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af",
+        "actual_sha256": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.enrolment-proof.before.svg",
+        "sha256": "e59a50109f0aea6a509e923916104cf60b0a6ce3fe200e63617020a98a6454ff",
+        "actual_sha256": "e59a50109f0aea6a509e923916104cf60b0a6ce3fe200e63617020a98a6454ff",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.enrolment-proof.after.svg",
+        "sha256": "020316c5d24d3c95649495b81f4e5d55728ffaf063b895feabc145d138722cc3",
+        "actual_sha256": "020316c5d24d3c95649495b81f4e5d55728ffaf063b895feabc145d138722cc3",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-university-enrolment.photo",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-university-enrolment.photo",
+        "version_sha256": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:35:29.037Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p1.mp3",
+        "sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+        "actual_sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p2.mp3",
+        "sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+        "actual_sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p3-fast-mix.mp3",
+        "sha256": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba",
+        "actual_sha256": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.response.mp3",
+        "sha256": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a",
+        "actual_sha256": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.photo.before.zh-Hant.svg",
+        "sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "actual_sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.photo.after.zh-Hant.svg",
+        "sha256": "6248115ffb42704e10a235644c5dae1ed8c3dffb5736314bad53175753cf1816",
+        "actual_sha256": "6248115ffb42704e10a235644c5dae1ed8c3dffb5736314bad53175753cf1816",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.photo.before.zh-Hans.svg",
+        "sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "actual_sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.photo.after.zh-Hans.svg",
+        "sha256": "2a5ea62ad5ff7a76d5e1b8d5494c2f8daf31891495de3cca63b3e5de4f72172e",
+        "actual_sha256": "2a5ea62ad5ff7a76d5e1b8d5494c2f8daf31891495de3cca63b3e5de4f72172e",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-university-enrolment.oshc",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-university-enrolment.oshc",
+        "version_sha256": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:35:49.437Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p1.mp3",
+        "sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+        "actual_sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p2.mp3",
+        "sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+        "actual_sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p3-fast-mix.mp3",
+        "sha256": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e",
+        "actual_sha256": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.response.mp3",
+        "sha256": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4",
+        "actual_sha256": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.oshc.before.zh-Hant.svg",
+        "sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "actual_sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.oshc.after.zh-Hant.svg",
+        "sha256": "7d3bb71e6fae9c72b9988fad3867cf3f7ce10f1c945dbf808146aa2317752ac8",
+        "actual_sha256": "7d3bb71e6fae9c72b9988fad3867cf3f7ce10f1c945dbf808146aa2317752ac8",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.oshc.before.zh-Hans.svg",
+        "sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "actual_sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.oshc.after.zh-Hans.svg",
+        "sha256": "c7c578bac7df3d886c4366148f18ed210011766657feff0912f7bd22b1e67b54",
+        "actual_sha256": "c7c578bac7df3d886c4366148f18ed210011766657feff0912f7bd22b1e67b54",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-university-enrolment.address",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-university-enrolment.address",
+        "version_sha256": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-03T07:36:12.905Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p1.mp3",
+        "sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+        "actual_sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p2.mp3",
+        "sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+        "actual_sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p3-fast-mix.mp3",
+        "sha256": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947",
+        "actual_sha256": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.response.mp3",
+        "sha256": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0",
+        "actual_sha256": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.address.before.zh-Hant.svg",
+        "sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "actual_sha256": "0c3a301ca882d172f15bd996f95d5caba1691ed971c64bc8376d64bf432fe298",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.address.after.zh-Hant.svg",
+        "sha256": "f2289403edefef1c963a954dd169b4004d0669383a4359fbf5f9af8596dab82a",
+        "actual_sha256": "f2289403edefef1c963a954dd169b4004d0669383a4359fbf5f9af8596dab82a",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.address.before.zh-Hans.svg",
+        "sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "actual_sha256": "7b4fdb4a9ab2be29d7514a0ba6a0b6f1478e81139b9b48850c64e4daa4b8d472",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-three-audiences/au-reveal-revision-2026-12-03/visuals/au-university-enrolment.address.after.zh-Hans.svg",
+        "sha256": "368b7bbe5dc8e0ecf76c834a7cd9f4f90ecc2f574827c14ab174a926aa773d67",
+        "actual_sha256": "368b7bbe5dc8e0ecf76c834a7cd9f4f90ecc2f574827c14ab174a926aa773d67",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-university-enrolment.orientation",
+    "batch": "scenes-au-student-01",
+    "source_path": "scenes-au-student-01/draft-v8.json",
+    "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+    "version_sha256": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+    "same_version_status": "可採用",
+    "same_version_original_records": [
+      {
+        "batch": "scenes-au-student-01",
+        "question_id": "au-university-enrolment.orientation",
+        "version_sha256": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-01T14:44:29.095Z"
+      }
+    ],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p1.mp3",
+        "sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+        "actual_sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p2.mp3",
+        "sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+        "actual_sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p3-fast-mix.mp3",
+        "sha256": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5",
+        "actual_sha256": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.response.mp3",
+        "sha256": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422",
+        "actual_sha256": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "before",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.orientation.before.svg",
+        "sha256": "694219d336e4c5e8b8c6e21841819cfad5c8588604c1fc4dc1eb0f2d8d21f54b",
+        "actual_sha256": "694219d336e4c5e8b8c6e21841819cfad5c8588604c1fc4dc1eb0f2d8d21f54b",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "after",
+        "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.orientation.after.svg",
+        "sha256": "884a68a4220579983e516adbcbe27d360a1ea4a819a4445deedc4c779ea63c99",
+        "actual_sha256": "884a68a4220579983e516adbcbe27d360a1ea4a819a4445deedc4c779ea63c99",
+        "match": true
+      }
+    ]
+  }
+]
+```

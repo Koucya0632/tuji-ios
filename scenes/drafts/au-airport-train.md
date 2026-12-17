@@ -1759,3 +1759,693 @@
   ]
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-airport-train.airport-01",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Tap your card to enter.",
+    "ja_accepted": "入場するにはカードをタッチしてください。",
+    "source_pointer": "/scenes/5/questions/0/variants/0",
+    "audio_sha256": "feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-01",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Please tap on at the gate.",
+    "ja_accepted": "改札で入場時にタッチしてください。",
+    "source_pointer": "/scenes/5/questions/0/variants/1",
+    "audio_sha256": "a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-01",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Tap your card at the reader to go in.",
+    "ja_accepted": "入場するには読み取り機にカードをタッチしてください。",
+    "source_pointer": "/scenes/5/questions/0/variants/2",
+    "audio_sha256": "30d7d7e89197be5cb2a52e15c3b6e469d1a9d23acee00917fee9dc2071bf07f0",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-02",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "For this trip, there's a station access fee on top of the train fare.",
+    "ja_accepted": "この乗車では、運賃に加えて駅の利用料がかかります。",
+    "source_pointer": "/scenes/5/questions/1/variants/0",
+    "audio_sha256": "37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-02",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "For your trip, the airport station fee is extra to the train fare.",
+    "ja_accepted": "この乗車では、運賃とは別に空港駅の利用料がかかります。",
+    "source_pointer": "/scenes/5/questions/1/variants/1",
+    "audio_sha256": "a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-02",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "This trip also has an airport station access fee on top of the fare.",
+    "ja_accepted": "この乗車では、運賃に加えて空港駅の利用料もかかります。",
+    "source_pointer": "/scenes/5/questions/1/variants/2",
+    "audio_sha256": "0445775745823677298f4702e1ad241847d37f7b8910126b5e34689a00d27621",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-02",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "I understand.",
+    "ja_accepted": "分かりました。",
+    "source_pointer": "/scenes/5/questions/1/spoken_response/text",
+    "audio_sha256": "0e6e41db5bfd7de8ca720df0b90bab6790f107d166eb5dfaa5eb989fb5c3dbf4",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-03",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Where are you travelling to?",
+    "ja_accepted": "どちらへ行かれますか。",
+    "source_pointer": "/scenes/5/questions/2/variants/0",
+    "audio_sha256": "d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-03",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Which station are you going to?",
+    "ja_accepted": "どの駅へ行かれますか。",
+    "source_pointer": "/scenes/5/questions/2/variants/1",
+    "audio_sha256": "684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-03",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Where would you like to go?",
+    "ja_accepted": "どちらへ行かれますか。",
+    "source_pointer": "/scenes/5/questions/2/variants/2",
+    "audio_sha256": "039cc1ee517040eb4139609af992373efa244c2209aec6d0fe9945c6f14b653d",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-03",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Parramatta.",
+    "ja_accepted": "パラマタです。",
+    "source_pointer": "/scenes/5/questions/2/spoken_response/text",
+    "audio_sha256": "f7129f521b9af02aa1bfd52cdb88419d22d230133a966295a2d7830514bb8a4b",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-04",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Change trains at Central.",
+    "ja_accepted": "セントラル駅で乗り換えてください。",
+    "source_pointer": "/scenes/5/questions/3/variants/0",
+    "audio_sha256": "3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-04",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "You'll need to change at Central.",
+    "ja_accepted": "セントラル駅で乗り換える必要があります。",
+    "source_pointer": "/scenes/5/questions/3/variants/1",
+    "audio_sha256": "0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-04",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "At Central, transfer to the other train.",
+    "ja_accepted": "セントラル駅で別の列車に乗り換えてください。",
+    "source_pointer": "/scenes/5/questions/3/variants/2",
+    "audio_sha256": "876ead92348ea23efb95c77acbb491e28e151580c11740cc4106c616f6b77e86",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-04",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Change at Central.",
+    "ja_accepted": "セントラル駅で乗り換えます。",
+    "source_pointer": "/scenes/5/questions/3/spoken_response/text",
+    "audio_sha256": "32255efb2f3baac5dcac687fdd64d5b50acde6513114d49643ebbf5fb8c67f47",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-05",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Remember to tap off when you leave the station.",
+    "ja_accepted": "駅を出るときに忘れずにタッチしてください。",
+    "source_pointer": "/scenes/5/questions/4/variants/0",
+    "audio_sha256": "9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-05",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Tap off at the exit gate.",
+    "ja_accepted": "出口の改札でタッチしてください。",
+    "source_pointer": "/scenes/5/questions/4/variants/1",
+    "audio_sha256": "3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-airport-train.airport-05",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Don't forget to tap off as you exit.",
+    "ja_accepted": "出るときに忘れずにタッチしてください。",
+    "source_pointer": "/scenes/5/questions/4/variants/2",
+    "audio_sha256": "8e69814db5fbc160511acdc8e84db438b84844498f5481347749ffa3dfe5f4a2",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-airport-subtitle-review-v3.json",
+    "review_sha256": "0bb71672f0bc50cf7bcc0b14f9e912c77683ce56cf4030e96c9c4bb610511112",
+    "candidate_sha256": "9fb01780096f17519dc85ddc9125c908d6b815bbb68e62484cdce479a4a9ef61",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-airport-train.airport-01",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "7fccfdbda43fbb4277d2111bb60358ca38d6fca5a11797c595bf7132274f2775",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v1-review.json",
+    "original_sha256": "834f444fb847984139b2bb3b1be99ca5c6fcc12af6e9ba86b1a18e8b61278e96",
+    "page": "au-airport-train-realistic-2026-12-04",
+    "page_data_sha256": "85074e3789113ed8be042a32a8a16ceaa7fe6bf8aa4252f66e78ab57299be58e",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-02",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "9161c08783240fff5c4154eb2e779e90a6a81150798f50c505dcd6d70e4e31b8",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v1-review.json",
+    "original_sha256": "834f444fb847984139b2bb3b1be99ca5c6fcc12af6e9ba86b1a18e8b61278e96",
+    "page": "au-airport-train-realistic-2026-12-04",
+    "page_data_sha256": "85074e3789113ed8be042a32a8a16ceaa7fe6bf8aa4252f66e78ab57299be58e",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-03",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "294e4cd791eff513cd2c9de51b5e6e9fd4a7b737f9532de47e1bb17365947b7e",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v1-review.json",
+    "original_sha256": "834f444fb847984139b2bb3b1be99ca5c6fcc12af6e9ba86b1a18e8b61278e96",
+    "page": "au-airport-train-realistic-2026-12-04",
+    "page_data_sha256": "85074e3789113ed8be042a32a8a16ceaa7fe6bf8aa4252f66e78ab57299be58e",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-04",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "95ab66092b1cd38997481598f992fcd9a50a969d9c1325ddb10981b8dcb930a0",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v1-review.json",
+    "original_sha256": "834f444fb847984139b2bb3b1be99ca5c6fcc12af6e9ba86b1a18e8b61278e96",
+    "page": "au-airport-train-realistic-2026-12-04",
+    "page_data_sha256": "85074e3789113ed8be042a32a8a16ceaa7fe6bf8aa4252f66e78ab57299be58e",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-05",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "a54eb00eb758f0719ad22205b348ea91f4f0e99ddecd4c93975cdcf6c7adba70",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v1-review.json",
+    "original_sha256": "834f444fb847984139b2bb3b1be99ca5c6fcc12af6e9ba86b1a18e8b61278e96",
+    "page": "au-airport-train-realistic-2026-12-04",
+    "page_data_sha256": "85074e3789113ed8be042a32a8a16ceaa7fe6bf8aa4252f66e78ab57299be58e",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-06",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "0af2d639c4fd02c6482814a0264e60dc61699e4226bfc4835c8d552cf1aa5ab8",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v1-review.json",
+    "original_sha256": "834f444fb847984139b2bb3b1be99ca5c6fcc12af6e9ba86b1a18e8b61278e96",
+    "page": "au-airport-train-realistic-2026-12-04",
+    "page_data_sha256": "85074e3789113ed8be042a32a8a16ceaa7fe6bf8aa4252f66e78ab57299be58e",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-01",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "95cbd12a3ff8f879539efa310f642d42e185c223ab7e39ce339db35443085fc1",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v2-review.json",
+    "original_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+    "page": "au-airport-train-realistic-v2-2026-12-04",
+    "page_data_sha256": "e2835edc7bfefa8692754e3cc1da71e862adb165fd23e8af218fc97b91073817",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-02",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "5f565a715f8a552aeddfde5af469e5f00683937f54b7740a1ad25894cc57a96f",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v2-review.json",
+    "original_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+    "page": "au-airport-train-realistic-v2-2026-12-04",
+    "page_data_sha256": "e2835edc7bfefa8692754e3cc1da71e862adb165fd23e8af218fc97b91073817",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-03",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "6df2085376c6903898088d5c31790a254844cfa78c9e6755b8ea1f8334d83f14",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v2-review.json",
+    "original_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+    "page": "au-airport-train-realistic-v2-2026-12-04",
+    "page_data_sha256": "e2835edc7bfefa8692754e3cc1da71e862adb165fd23e8af218fc97b91073817",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-04",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "6860d6cb7aa306e56ecd7b0c0a2137d6bd832f097692dce6156978b8ea80b35b",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v2-review.json",
+    "original_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+    "page": "au-airport-train-realistic-v2-2026-12-04",
+    "page_data_sha256": "e2835edc7bfefa8692754e3cc1da71e862adb165fd23e8af218fc97b91073817",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-05",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "4b1addfd72f632ab2533f8cdc2db1e9d720cc048b28a562a75af21a64f055482",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v2-review.json",
+    "original_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+    "page": "au-airport-train-realistic-v2-2026-12-04",
+    "page_data_sha256": "e2835edc7bfefa8692754e3cc1da71e862adb165fd23e8af218fc97b91073817",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  },
+  {
+    "question_id": "au-airport-train.airport-06",
+    "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_version_sha256": "6925106333ab19385db7e6cd48b9da5aceb6e94f5aa93d480a6354a431e2503f",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-airport-train-realistic-v2-review.json",
+    "original_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+    "page": "au-airport-train-realistic-v2-2026-12-04",
+    "page_data_sha256": "e2835edc7bfefa8692754e3cc1da71e862adb165fd23e8af218fc97b91073817",
+    "page_manifest_sha256": null,
+    "receipt_manifest_sha256": "7bed994af38c6f5935d8a6ae6fffb3d6db98847d1e24298a08ac22a8f80fcdbb"
+  }
+]
+```
+
+## 已採用無音日文文字（時序仍封鎖）
+
+原始使用者匯出 SHA `fb290f9c82e0c93465d884ffa8f2240e1b2e60bd116a4a1b79d1de6ad9f2ccf5`，文字來源 SHA `6594616a3194eca57b724434f59e3420a930a5935b9408804fc60e2d6bd7ca20`；僅下列版次日文文字採用，不證畫面或操作已採用，原有 answer/timing 封鎖維持。
+
+```json
+[
+  {
+    "source": {
+      "id": "airport-screen-1",
+      "question_id": "au-airport-train.airport-06",
+      "variant_index": 0,
+      "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "source_pointer": "/scenes/5/questions/5/variants/0",
+      "source_text": "Tap on",
+      "ja_candidate": "入場時にタッチ",
+      "source_kind": "screen_text_no_audio",
+      "timing": "blocked_until_after_correct_and_screen_version_verified",
+      "candidate_sha256": "b93c00bcd678853310c0848be788e1d8bc4eda9a2d7c2a41b56a7b8a5239e016"
+    },
+    "receipt": {
+      "id": "airport-screen-1",
+      "question_id": "au-airport-train.airport-06",
+      "variant_index": 0,
+      "source_kind": "screen_text_no_audio",
+      "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "candidate_sha256": "b93c00bcd678853310c0848be788e1d8bc4eda9a2d7c2a41b56a7b8a5239e016",
+      "timing": "blocked_until_after_correct_and_screen_version_verified",
+      "status": "accept",
+      "note": ""
+    }
+  },
+  {
+    "source": {
+      "id": "airport-screen-2",
+      "question_id": "au-airport-train.airport-06",
+      "variant_index": 1,
+      "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "source_pointer": "/scenes/5/questions/5/variants/1",
+      "source_text": "Tap card to enter",
+      "ja_candidate": "入場するにはカードをタッチ",
+      "source_kind": "screen_text_no_audio",
+      "timing": "blocked_until_after_correct_and_screen_version_verified",
+      "candidate_sha256": "b93c00bcd678853310c0848be788e1d8bc4eda9a2d7c2a41b56a7b8a5239e016"
+    },
+    "receipt": {
+      "id": "airport-screen-2",
+      "question_id": "au-airport-train.airport-06",
+      "variant_index": 1,
+      "source_kind": "screen_text_no_audio",
+      "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "candidate_sha256": "b93c00bcd678853310c0848be788e1d8bc4eda9a2d7c2a41b56a7b8a5239e016",
+      "timing": "blocked_until_after_correct_and_screen_version_verified",
+      "status": "accept",
+      "note": ""
+    }
+  },
+  {
+    "source": {
+      "id": "airport-screen-3",
+      "question_id": "au-airport-train.airport-06",
+      "variant_index": 2,
+      "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "source_pointer": "/scenes/5/questions/5/variants/2",
+      "source_text": "Please tap your card to enter",
+      "ja_candidate": "入場するにはカードをタッチしてください",
+      "source_kind": "screen_text_no_audio",
+      "timing": "blocked_until_after_correct_and_screen_version_verified",
+      "candidate_sha256": "b93c00bcd678853310c0848be788e1d8bc4eda9a2d7c2a41b56a7b8a5239e016"
+    },
+    "receipt": {
+      "id": "airport-screen-3",
+      "question_id": "au-airport-train.airport-06",
+      "variant_index": 2,
+      "source_kind": "screen_text_no_audio",
+      "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "candidate_sha256": "b93c00bcd678853310c0848be788e1d8bc4eda9a2d7c2a41b56a7b8a5239e016",
+      "timing": "blocked_until_after_correct_and_screen_version_verified",
+      "status": "accept",
+      "note": ""
+    }
+  }
+]
+```
+
+## 12/03 校準及畫面原始收件
+
+下列為指定題版的原始使用者收件及固定資料對照，收件清冊 SHA `95b7a7a52d07b4361b7a52c21048c0b1ee59acb8fa5a41624b702bcac719d3f8`。畫面決定僅所列版次與語言，不推及空白或未提供的畫面；題級記錄未記逐語檢視。既有較新決定優先；IC 04 原圖存在題前線索疑慮，後續中性畫面候選未採用，不因歷史收件解除風險。答後不得提前。
+
+```json
+[
+  {
+    "screen_receipt": {
+      "tool": "cal-screen",
+      "question_id": "au-airport-train.airport-06",
+      "version_sha256": "c19ad6dd8667c5457564d37a72474500f602519e0b0a58c189c42b232157d3a9",
+      "variant": 1,
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "claims": [
+        {
+          "record": {
+            "version_sha256": "c19ad6dd8667c5457564d37a72474500f602519e0b0a58c189c42b232157d3a9",
+            "question_id": "au-airport-train.airport-06",
+            "variant": 1,
+            "locale": "zh-Hant",
+            "status": "accept",
+            "notes": "",
+            "updated_at": "2026-12-03T12:51:16.065Z"
+          },
+          "sources": [
+            "tuji-cal-screen-state-review.json"
+          ]
+        }
+      ]
+    },
+    "reviewed_screen_source": {
+      "id": "au-airport-train.airport-06",
+      "short": "airport-06",
+      "locales": {
+        "zh-Hant": {
+          "before": "你持卡站在虛構的進站閘門前。請閱讀畫面並選擇下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "用卡感應進站"
+            },
+            {
+              "id": "b",
+              "text": "放入現金"
+            },
+            {
+              "id": "c",
+              "text": "按取消不進站"
+            }
+          ],
+          "after_feedback": "請用卡感應進站。"
+        },
+        "zh-Hans": {
+          "before": "你持卡站在虚构的进站闸机前。请阅读屏幕并选择下一步。",
+          "prompt": "看提示，选择下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "用卡感应进站"
+            },
+            {
+              "id": "b",
+              "text": "放入现金"
+            },
+            {
+              "id": "c",
+              "text": "按取消不进站"
+            }
+          ],
+          "after_feedback": "用卡感应进站；仅为示意，不会扣款。"
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "au-airport-train.airport-06.p1",
+          "prompt": "Tap on",
+          "image": "assets/au-airport-train-airport-06-p1.svg",
+          "source": "screen-assets-v3/airport-06.screen1.svg",
+          "source_sha256": "107146c7dfed624bdee05b04b2bbdd64b402d4cf5dfc8e3a3eca7f1fabcd5313",
+          "image_sha256": "ff4713a4f7752616fc5538c9d5e51f65b0a80990d743775e151702b1a08ba22e",
+          "map": {
+            "A": "a",
+            "B": "c",
+            "C": "b"
+          }
+        },
+        {
+          "id": "au-airport-train.airport-06.p2",
+          "prompt": "Tap card to enter",
+          "image": "assets/au-airport-train-airport-06-p2.svg",
+          "source": "screen-assets-v3/airport-06.screen2.svg",
+          "source_sha256": "d302d1de5bb020ebc4471b3452cd61bbc43145a79a02a269353c77492b1e7177",
+          "image_sha256": "3c1715d33b742f7eda5f825ec80a5111bd72515b9d88bb22cc2bf4196299896e",
+          "map": {
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          }
+        },
+        {
+          "id": "au-airport-train.airport-06.p3",
+          "prompt": "Please tap your card to enter",
+          "image": "assets/au-airport-train-airport-06-p3.svg",
+          "source": "screen-assets-v3/airport-06.screen3.svg",
+          "source_sha256": "a794f7c6f3a8e93aea0674cb89e31bb09039f8c5d852285e7f63232db1a2fbb4",
+          "image_sha256": "ece7ba768b33c8c0247c7dbb80a95e3b87aba8258361333e6a0e9b6507d2e5bc",
+          "map": {
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          }
+        }
+      ],
+      "transition": "示意 tap on，不扣款"
+    },
+    "data_sha256": "98801a33ae16d5ce64def7ffe14628f8954a1d3eecf4d1f65f61dfefa5445414",
+    "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "original_export_sha256": {
+      "tuji-cal-screen-state-review.json": "e12e129a61f31b9a6b69d1173f8207f2fba317f67fc77928aa4283b4e5817b9e"
+    }
+  }
+]
+```

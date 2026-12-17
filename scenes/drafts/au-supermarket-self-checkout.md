@@ -3104,3 +3104,898 @@
   ]
 }
 ```
+
+## 澳洲日文字幕：已採用版本限定
+
+使用者原始匯出之日文文字 accept，僅限下列題 ID、來源版本、音軌索引或畫面版；收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。不得自動移轉到其他題版或較新實景；原候選的待審標籤由此同版收件覆蓋，其餘權利、母語、時序與 App 不因此通過。畫面文字先維持答後及時序封鎖；未核對音訊播放，既有免重聽保持原範圍。
+
+```json
+[
+  {
+    "question_id": "au-supermarket-self-checkout.loyalty",
+    "source_version": "0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca",
+    "type": null,
+    "audio_index": null,
+    "variant": 1,
+    "original_text": "Scan your loyalty card or select Skip",
+    "ja_accepted": "会員カードをスキャンするか、「スキップ」を選んでください。",
+    "source_pointer": "/entries/3/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "b90fdf5dec2bfbc7d37e5d0ffdd9dd507bb3bd2e0122b5ab38ace4fcaa79f92b",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.loyalty",
+    "source_version": "0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca",
+    "type": null,
+    "audio_index": null,
+    "variant": 2,
+    "original_text": "Scan loyalty card / Skip",
+    "ja_accepted": "会員カードをスキャン／スキップ",
+    "source_pointer": "/entries/5/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "785a46a146663803947cb64feacd0598303614ef59475684fc5e7bff7727d1fd",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.loyalty",
+    "source_version": "0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca",
+    "type": null,
+    "audio_index": null,
+    "variant": 3,
+    "original_text": "Loyalty card: scan or skip",
+    "ja_accepted": "会員カード：スキャンまたはスキップ",
+    "source_pointer": "/entries/7/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "138ae18b80d2b53733a303210af13defe493bd97e6b13286c6045504516f2db7",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bagging",
+    "source_version": "8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98",
+    "type": null,
+    "audio_index": null,
+    "variant": 1,
+    "original_text": "Place item in bagging area",
+    "ja_accepted": "商品を袋詰めエリアに置いてください。",
+    "source_pointer": "/entries/9/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "48640bd5aca729408ebec267cd413ea4affd4fb58823f33841f3e9a96a99229c",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bagging",
+    "source_version": "8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98",
+    "type": null,
+    "audio_index": null,
+    "variant": 2,
+    "original_text": "Put the item in the bagging area",
+    "ja_accepted": "商品を袋詰めエリアに置いてください。",
+    "source_pointer": "/entries/11/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "776ad6eda6071e8e8d4181c72198938e673c656e229a9a5a0477c908c2e6a17f",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bagging",
+    "source_version": "8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98",
+    "type": null,
+    "audio_index": null,
+    "variant": 3,
+    "original_text": "Please place your item in the bagging area",
+    "ja_accepted": "商品を袋詰めエリアに置いてください。",
+    "source_pointer": "/entries/13/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "3361879697c6b4408c21e504014376ccd506d1fee13d27fc5294fdb66648f084",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.unexpected",
+    "source_version": "2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68",
+    "type": null,
+    "audio_index": null,
+    "variant": 1,
+    "original_text": "Unexpected item in bagging area. Please wait for assistance.",
+    "ja_accepted": "袋詰めエリアに予期しない商品があります。係員の対応をお待ちください。",
+    "source_pointer": "/entries/15/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "965281ce505f643aed4d00d350f09f5911f51fafe1d452c89a84fa6bb3756b42",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.unexpected",
+    "source_version": "2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68",
+    "type": null,
+    "audio_index": null,
+    "variant": 2,
+    "original_text": "Unexpected item. Please wait for a team member.",
+    "ja_accepted": "予期しない商品があります。係員をお待ちください。",
+    "source_pointer": "/entries/17/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "491d03161ed681fc1e62f4612481b595bdbd404c4640055bbba97e59e0c6902d",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.unexpected",
+    "source_version": "2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68",
+    "type": null,
+    "audio_index": null,
+    "variant": 3,
+    "original_text": "Please wait for staff: unexpected item in bagging area.",
+    "ja_accepted": "袋詰めエリアに予期しない商品があります。係員をお待ちください。",
+    "source_pointer": "/entries/19/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "ca85c6f9b5b53b5c7e059d8054b33cea8dc9d5c5a8b0fb7dfa24eee161667ae0",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bags",
+    "source_version": "c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26",
+    "type": null,
+    "audio_index": null,
+    "variant": 1,
+    "original_text": "How many bags did you use?",
+    "ja_accepted": "袋を何枚使いましたか。",
+    "source_pointer": "/entries/21/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "9cb0ff107b9dbb61758ea3d01c93a08939c1adf144971dae3d1a4c715c6a365b",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bags",
+    "source_version": "c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26",
+    "type": null,
+    "audio_index": null,
+    "variant": 2,
+    "original_text": "Select number of bags used",
+    "ja_accepted": "使用した袋の枚数を選んでください。",
+    "source_pointer": "/entries/23/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "97ac6313e34eb6849c50a85973af59d40cba50c82c853b1f1836c83b795c531d",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bags",
+    "source_version": "c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26",
+    "type": null,
+    "audio_index": null,
+    "variant": 3,
+    "original_text": "Bags used: select quantity",
+    "ja_accepted": "使用した袋：枚数を選択",
+    "source_pointer": "/entries/25/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "b09e175fb1a6049917a7292945f5e2b8c1bc3f44a5731414dfeca40636f7926c",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.payment",
+    "source_version": "efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f",
+    "type": null,
+    "audio_index": null,
+    "variant": 1,
+    "original_text": "Choose a payment method",
+    "ja_accepted": "支払い方法を選んでください。",
+    "source_pointer": "/entries/27/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "7114ef2586ed81bb58e3ab7ac58cc43be90b8422ffbc8b4a24c609d013b4a4bd",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.payment",
+    "source_version": "efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f",
+    "type": null,
+    "audio_index": null,
+    "variant": 2,
+    "original_text": "Select how you would like to pay",
+    "ja_accepted": "支払い方法を選んでください。",
+    "source_pointer": "/entries/29/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "ff4b85ead3818c333d39f31bd2e04891397768b66fbee03b450c21176772f9c4",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.payment",
+    "source_version": "efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f",
+    "type": null,
+    "audio_index": null,
+    "variant": 3,
+    "original_text": "Payment method: choose one",
+    "ja_accepted": "支払い方法：一つ選択",
+    "source_pointer": "/entries/31/prompt",
+    "audio_sha256": null,
+    "source_image_sha256": "7c9f09419458cbdb64761c4d5e45d5b8fa57805eaaa8a3cc366f070a37cb2507",
+    "review_file": "tuji-au-ja-screen-after-review-v1.json",
+    "review_sha256": "b22f681783db9e4f2fa0aeea0fd49195977b1ef528f19ee5618be9bfbd342cde",
+    "candidate_sha256": "3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48",
+    "timing_source": "after_correct_only_candidate_not_wired",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "type": "phrasing",
+    "audio_index": 0,
+    "variant": null,
+    "original_text": "Do you need a hand?",
+    "ja_accepted": "お手伝いが必要ですか。",
+    "source_pointer": "/5/scenes/2/questions/5/review_text/phrasings/0",
+    "audio_sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-supermarket-subtitle-review-v1.json",
+    "review_sha256": "348569219461a40a928da74a74ef3f329749db6a84aefae8ae0e0a4a529be2c9",
+    "candidate_sha256": "bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "type": "phrasing",
+    "audio_index": 1,
+    "variant": null,
+    "original_text": "Can I help you with that?",
+    "ja_accepted": "お手伝いしましょうか。",
+    "source_pointer": "/5/scenes/2/questions/5/review_text/phrasings/1",
+    "audio_sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-supermarket-subtitle-review-v1.json",
+    "review_sha256": "348569219461a40a928da74a74ef3f329749db6a84aefae8ae0e0a4a529be2c9",
+    "candidate_sha256": "bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "type": "phrasing",
+    "audio_index": 2,
+    "variant": null,
+    "original_text": "Would you like some help?",
+    "ja_accepted": "お手伝いしましょうか。",
+    "source_pointer": "/5/scenes/2/questions/5/review_text/phrasings/2",
+    "audio_sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-supermarket-subtitle-review-v1.json",
+    "review_sha256": "348569219461a40a928da74a74ef3f329749db6a84aefae8ae0e0a4a529be2c9",
+    "candidate_sha256": "bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "type": "response",
+    "audio_index": 3,
+    "variant": null,
+    "original_text": "Yes, please.",
+    "ja_accepted": "はい、お願いします。",
+    "source_pointer": "/5/scenes/2/questions/5/review_text/response/spoken_en_AU",
+    "audio_sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+    "source_image_sha256": null,
+    "review_file": "tuji-au-ja-supermarket-subtitle-review-v1.json",
+    "review_sha256": "348569219461a40a928da74a74ef3f329749db6a84aefae8ae0e0a4a529be2c9",
+    "candidate_sha256": "bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771",
+    "timing_source": "blocked_until_post_answer_and_audio_alignment_defined",
+    "decision": "accept"
+  }
+]
+```
+
+## 歷次實景逐題收件（各版限定）
+
+以下為原始用戶匯出之逐題接受記錄，限定頁面與版本；不代表逐語、逐畫面互動、音訊或 App 已驗，圖片未複製，不能推定已整合。新舊版本不互相覆蓋，較新海灘及超市採用另見上文；需對應每版素材與後續決定再整合。
+
+```json
+[
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "review_version_sha256": "4ccdaced9f89f9880ba6e4c56a11a138f8fa099471512946ab14e489667bf2ba",
+    "locale": "未於收件分語言",
+    "status": "可採用",
+    "original_export": "tuji-au-supermarket-help-realistic-v2-review.json",
+    "original_sha256": "56a2a6285bfec7f87e43ce8fc5cdd33dcc6619804af80b50911930738b463ae3",
+    "page": "au-supermarket-help-realistic-v2-2026-12-04",
+    "page_data_sha256": "79727220a872737c05d7c498548cd360ea6ecab626c9a69ba746246b30d48f5d",
+    "page_manifest_sha256": "ffa2f07c5bb1da6edd3f6969ebd25fa3645af2db927c5c026455444a26b644e0",
+    "receipt_manifest_sha256": "7aca4fee3114c2017881f1090ec56b19e60a63259d3ceee80e040121802f96b1"
+  }
+]
+```
+
+## 12/03 同版題級原始收件
+
+逐題固定來源、版本、原始匯出及同版狀態；原件 SHA `a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5`、清冊 SHA `6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f`、8766 快照 SHA `a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5`。可採用僅限原題級及該版，未記逐語檢視；僅舊版表示此快照未見同版收件，不代表未審或拒絕。較新收件可覆蓋此歷史狀態，不能倒退套用；引用媒體雜湊不等於新增音訊採用或可重用權利。
+
+```json
+[
+  {
+    "question_id": "au-supermarket-self-checkout.loyalty",
+    "batch": "scenes-au-travel-01",
+    "source_path": "scenes-au-travel-01/draft-v6.json",
+    "source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+    "version_sha256": "0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca",
+    "same_version_status": "僅舊版",
+    "same_version_original_records": [],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/f2967984eec998434aee6a07a8c2484488e5c3e59c51065b8110ea0c293bd12e.svg",
+        "sha256": "f2967984eec998434aee6a07a8c2484488e5c3e59c51065b8110ea0c293bd12e",
+        "actual_sha256": "f2967984eec998434aee6a07a8c2484488e5c3e59c51065b8110ea0c293bd12e",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/dc54725e34fbf483ec79ae3b20c29365649791be703edf95ac9381f55a4b3b39.svg",
+        "sha256": "dc54725e34fbf483ec79ae3b20c29365649791be703edf95ac9381f55a4b3b39",
+        "actual_sha256": "dc54725e34fbf483ec79ae3b20c29365649791be703edf95ac9381f55a4b3b39",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/a91c3a81ef7535e0f76b877a6f8a7a6912703c506f117a7c1f93b7dac80ddf14.svg",
+        "sha256": "a91c3a81ef7535e0f76b877a6f8a7a6912703c506f117a7c1f93b7dac80ddf14",
+        "actual_sha256": "a91c3a81ef7535e0f76b877a6f8a7a6912703c506f117a7c1f93b7dac80ddf14",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/8883e454a6a03fe688cfa67bd022bcf480156f90e2752b03e1a76df88b58a2d0.svg",
+        "sha256": "8883e454a6a03fe688cfa67bd022bcf480156f90e2752b03e1a76df88b58a2d0",
+        "actual_sha256": "8883e454a6a03fe688cfa67bd022bcf480156f90e2752b03e1a76df88b58a2d0",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/d7ce9a9b72beb3952bc37701d4a8ed8493133e1ff5d091bf06b6f0e186284d55.svg",
+        "sha256": "d7ce9a9b72beb3952bc37701d4a8ed8493133e1ff5d091bf06b6f0e186284d55",
+        "actual_sha256": "d7ce9a9b72beb3952bc37701d4a8ed8493133e1ff5d091bf06b6f0e186284d55",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/77c50172c4f790314ecc5b1a35ec7a9d5809ad33ed123bb573c6e20fd13ccc9b.svg",
+        "sha256": "77c50172c4f790314ecc5b1a35ec7a9d5809ad33ed123bb573c6e20fd13ccc9b",
+        "actual_sha256": "77c50172c4f790314ecc5b1a35ec7a9d5809ad33ed123bb573c6e20fd13ccc9b",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bagging",
+    "batch": "scenes-au-travel-01",
+    "source_path": "scenes-au-travel-01/draft-v6.json",
+    "source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+    "version_sha256": "8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98",
+    "same_version_status": "僅舊版",
+    "same_version_original_records": [],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/f0b01f14afe0aa17eb980e22bd5e3cfc2251614e52c3f95692f051ee34feb96e.svg",
+        "sha256": "f0b01f14afe0aa17eb980e22bd5e3cfc2251614e52c3f95692f051ee34feb96e",
+        "actual_sha256": "f0b01f14afe0aa17eb980e22bd5e3cfc2251614e52c3f95692f051ee34feb96e",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/9a7b74c879d6a129351e481df5656e01e2e10c350fdbf5f2e3cd4b8d5f0db256.svg",
+        "sha256": "9a7b74c879d6a129351e481df5656e01e2e10c350fdbf5f2e3cd4b8d5f0db256",
+        "actual_sha256": "9a7b74c879d6a129351e481df5656e01e2e10c350fdbf5f2e3cd4b8d5f0db256",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/15a98bf82b83d774cedb7076cb022bb212a3645f2a409c025308a95e43115ac5.svg",
+        "sha256": "15a98bf82b83d774cedb7076cb022bb212a3645f2a409c025308a95e43115ac5",
+        "actual_sha256": "15a98bf82b83d774cedb7076cb022bb212a3645f2a409c025308a95e43115ac5",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/55163a168801f430eebf7a1f98e669f1151870fda46021d84c003d24b02a75b1.svg",
+        "sha256": "55163a168801f430eebf7a1f98e669f1151870fda46021d84c003d24b02a75b1",
+        "actual_sha256": "55163a168801f430eebf7a1f98e669f1151870fda46021d84c003d24b02a75b1",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/8e7bface149bad57212e546c21372e257bb5dcbba9cd70c904f24dea014d6fa6.svg",
+        "sha256": "8e7bface149bad57212e546c21372e257bb5dcbba9cd70c904f24dea014d6fa6",
+        "actual_sha256": "8e7bface149bad57212e546c21372e257bb5dcbba9cd70c904f24dea014d6fa6",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/a3e6436463cd5eb8434e589ba476c6d7122acd37243b48bd8ce884efef54a995.svg",
+        "sha256": "a3e6436463cd5eb8434e589ba476c6d7122acd37243b48bd8ce884efef54a995",
+        "actual_sha256": "a3e6436463cd5eb8434e589ba476c6d7122acd37243b48bd8ce884efef54a995",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.unexpected",
+    "batch": "scenes-au-travel-01",
+    "source_path": "scenes-au-travel-01/draft-v6.json",
+    "source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+    "version_sha256": "2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68",
+    "same_version_status": "僅舊版",
+    "same_version_original_records": [],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/7d99142553d22efabcfd13f5f2554c5f7922ad1f4de159427efd891cdd9b6455.svg",
+        "sha256": "7d99142553d22efabcfd13f5f2554c5f7922ad1f4de159427efd891cdd9b6455",
+        "actual_sha256": "7d99142553d22efabcfd13f5f2554c5f7922ad1f4de159427efd891cdd9b6455",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/56d375db6f317c16f1240463dfb19a1b428f041991098e4439b32b8886f315ef.svg",
+        "sha256": "56d375db6f317c16f1240463dfb19a1b428f041991098e4439b32b8886f315ef",
+        "actual_sha256": "56d375db6f317c16f1240463dfb19a1b428f041991098e4439b32b8886f315ef",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/29ad59b82b49ab86a3e79db701a1d8dc988bb52f835cce96ef9f39448a812216.svg",
+        "sha256": "29ad59b82b49ab86a3e79db701a1d8dc988bb52f835cce96ef9f39448a812216",
+        "actual_sha256": "29ad59b82b49ab86a3e79db701a1d8dc988bb52f835cce96ef9f39448a812216",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/9b0f3329a192d78e716091da01320ff610af02808f6819512d893f837dc81071.svg",
+        "sha256": "9b0f3329a192d78e716091da01320ff610af02808f6819512d893f837dc81071",
+        "actual_sha256": "9b0f3329a192d78e716091da01320ff610af02808f6819512d893f837dc81071",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/52849dbf75869412138c4d61b6887445d3fec7d50bc546c420134af135b3148c.svg",
+        "sha256": "52849dbf75869412138c4d61b6887445d3fec7d50bc546c420134af135b3148c",
+        "actual_sha256": "52849dbf75869412138c4d61b6887445d3fec7d50bc546c420134af135b3148c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/6283f8c058cbf99b907fb992a331fa15208f901c2919500f2662abc73e5106d1.svg",
+        "sha256": "6283f8c058cbf99b907fb992a331fa15208f901c2919500f2662abc73e5106d1",
+        "actual_sha256": "6283f8c058cbf99b907fb992a331fa15208f901c2919500f2662abc73e5106d1",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.bags",
+    "batch": "scenes-au-travel-01",
+    "source_path": "scenes-au-travel-01/draft-v6.json",
+    "source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+    "version_sha256": "c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26",
+    "same_version_status": "僅舊版",
+    "same_version_original_records": [],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/98fb3f0de0ddb5f0259acca39008e9269e1ebf81e143e7136a264090d11c855a.svg",
+        "sha256": "98fb3f0de0ddb5f0259acca39008e9269e1ebf81e143e7136a264090d11c855a",
+        "actual_sha256": "98fb3f0de0ddb5f0259acca39008e9269e1ebf81e143e7136a264090d11c855a",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/e1de65c3ae142158d7e8d414c8df650913bf69ac6c608853da4fa77fb74f65fe.svg",
+        "sha256": "e1de65c3ae142158d7e8d414c8df650913bf69ac6c608853da4fa77fb74f65fe",
+        "actual_sha256": "e1de65c3ae142158d7e8d414c8df650913bf69ac6c608853da4fa77fb74f65fe",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/fafc53d03a607c8824942dc5391dac2b1f3873aa45b25d62cbd5ce6b80b039b4.svg",
+        "sha256": "fafc53d03a607c8824942dc5391dac2b1f3873aa45b25d62cbd5ce6b80b039b4",
+        "actual_sha256": "fafc53d03a607c8824942dc5391dac2b1f3873aa45b25d62cbd5ce6b80b039b4",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/ede5c4fcfcb3a13932dbcc03a229118a578d50d04ea97516b817170b7bebbdb1.svg",
+        "sha256": "ede5c4fcfcb3a13932dbcc03a229118a578d50d04ea97516b817170b7bebbdb1",
+        "actual_sha256": "ede5c4fcfcb3a13932dbcc03a229118a578d50d04ea97516b817170b7bebbdb1",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/8218cf08a90e03dc67f61e2bc932ca3d40f47da0b8d1e019627fe484fb59dd8c.svg",
+        "sha256": "8218cf08a90e03dc67f61e2bc932ca3d40f47da0b8d1e019627fe484fb59dd8c",
+        "actual_sha256": "8218cf08a90e03dc67f61e2bc932ca3d40f47da0b8d1e019627fe484fb59dd8c",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/254b57ee66ef8da7ed3b0a8dfe31fbedc26f9a6f8c70856a39c5f3a16f0eabaa.svg",
+        "sha256": "254b57ee66ef8da7ed3b0a8dfe31fbedc26f9a6f8c70856a39c5f3a16f0eabaa",
+        "actual_sha256": "254b57ee66ef8da7ed3b0a8dfe31fbedc26f9a6f8c70856a39c5f3a16f0eabaa",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.payment",
+    "batch": "scenes-au-travel-01",
+    "source_path": "scenes-au-travel-01/draft-v6.json",
+    "source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+    "version_sha256": "efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f",
+    "same_version_status": "僅舊版",
+    "same_version_original_records": [],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/03dd9d119e145eb1c82423f6f1d80937b1e317e29a5b68e07044cc3889a8d09e.svg",
+        "sha256": "03dd9d119e145eb1c82423f6f1d80937b1e317e29a5b68e07044cc3889a8d09e",
+        "actual_sha256": "03dd9d119e145eb1c82423f6f1d80937b1e317e29a5b68e07044cc3889a8d09e",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 1 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/352cd2b86eb004de12150dcb7c3331156056f381fc119717731928bdceff7e6d.svg",
+        "sha256": "352cd2b86eb004de12150dcb7c3331156056f381fc119717731928bdceff7e6d",
+        "actual_sha256": "352cd2b86eb004de12150dcb7c3331156056f381fc119717731928bdceff7e6d",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/70a224f464ad8ad8551edd8074178b88eedfc2225dbf7fa3745006d61d691770.svg",
+        "sha256": "70a224f464ad8ad8551edd8074178b88eedfc2225dbf7fa3745006d61d691770",
+        "actual_sha256": "70a224f464ad8ad8551edd8074178b88eedfc2225dbf7fa3745006d61d691770",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 2 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/c0335ad1250a5842b1b07631af3219d1904e2cbc5db110708a0504505bfc7813.svg",
+        "sha256": "c0335ad1250a5842b1b07631af3219d1904e2cbc5db110708a0504505bfc7813",
+        "actual_sha256": "c0335ad1250a5842b1b07631af3219d1904e2cbc5db110708a0504505bfc7813",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hant（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/0be0cccbbfb2f349bc594a922b82751e75207e23b9ef1c3d334abb9539ea8337.svg",
+        "sha256": "0be0cccbbfb2f349bc594a922b82751e75207e23b9ef1c3d334abb9539ea8337",
+        "actual_sha256": "0be0cccbbfb2f349bc594a922b82751e75207e23b9ef1c3d334abb9539ea8337",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "第 3 版 zh-Hans（裁切舊選項）",
+        "path": "scenes-three-audiences/screen-states-review-2026-12-02/assets/e6bf157d440eae9d86ed7b051853ee82668219b42dd808bed1c7a5b7672d2230.svg",
+        "sha256": "e6bf157d440eae9d86ed7b051853ee82668219b42dd808bed1c7a5b7672d2230",
+        "actual_sha256": "e6bf157d440eae9d86ed7b051853ee82668219b42dd808bed1c7a5b7672d2230",
+        "match": true
+      }
+    ]
+  },
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "batch": "scenes-au-travel-01",
+    "source_path": "scenes-au-travel-01/draft-v6.json",
+    "source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+    "version_sha256": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "same_version_status": "僅舊版",
+    "same_version_original_records": [],
+    "language_scope": "題級收件，未記逐語審閱",
+    "media_sha_evidence": [
+      {
+        "kind": "audio",
+        "label": "p1 Do you need a hand?",
+        "path": "scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-p1.mp3",
+        "sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+        "actual_sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p2 Can I help you with that?",
+        "path": "scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-p2.mp3",
+        "sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+        "actual_sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "p3_mix Would you like some help?",
+        "path": "scenes-au-travel-01/audio-v2/mix/au-supermarket-self-checkout.help-p3.mp3",
+        "sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+        "actual_sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+        "match": true
+      },
+      {
+        "kind": "audio",
+        "label": "response",
+        "path": "scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-response.mp3",
+        "sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+        "actual_sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hant",
+        "path": "scenes-au-travel-01/visual-completion-v3-2026-12-02/au-supermarket-self-checkout.help.before.zh-Hant.svg",
+        "sha256": "aaae8a22e17055d892ae824a4a31a49c02963452c0db2e650545ba49e72543aa",
+        "actual_sha256": "aaae8a22e17055d892ae824a4a31a49c02963452c0db2e650545ba49e72543aa",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hant",
+        "path": "scenes-au-travel-01/visual-completion-v3-2026-12-02/au-supermarket-self-checkout.help.after.zh-Hant.svg",
+        "sha256": "5960e9daca88fe1910d8ed671b62885338815801d057159af3c6453208881e05",
+        "actual_sha256": "5960e9daca88fe1910d8ed671b62885338815801d057159af3c6453208881e05",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "題前 zh-Hans",
+        "path": "scenes-au-travel-01/visual-completion-v3-2026-12-02/au-supermarket-self-checkout.help.before.zh-Hans.svg",
+        "sha256": "25106a372f289323d70e8351a5600f6f86c3d94065af3c606114a666c79d24f7",
+        "actual_sha256": "25106a372f289323d70e8351a5600f6f86c3d94065af3c606114a666c79d24f7",
+        "match": true
+      },
+      {
+        "kind": "images",
+        "label": "答後 zh-Hans",
+        "path": "scenes-au-travel-01/visual-completion-v3-2026-12-02/au-supermarket-self-checkout.help.after.zh-Hans.svg",
+        "sha256": "979d3fbde2bc436c12f75acca06159b263474abee299aa8a2d8e754dd9e6a7f9",
+        "actual_sha256": "979d3fbde2bc436c12f75acca06159b263474abee299aa8a2d8e754dd9e6a7f9",
+        "match": true
+      }
+    ]
+  }
+]
+```
+
+## 12/03 舊版缺口：後續逐題內容對照
+
+以下真實 12/07 匯出與頁面內容逐筆核對，來源題版對應 12/03 固定快照；語言範圍依各收件列示。來源頁另有自身受審版本，兩者不可混同。海灘更晚繁簡整合與安全補充以本稿前述決定優先；圖片未複製或授權，答後不可提前。
+
+```json
+[
+  {
+    "question_id": "au-supermarket-self-checkout.help",
+    "baseline_version_sha256": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+    "scope": "來源題版匹配；同版實景頁，非各語音／互動採用",
+    "receipts": [
+      {
+        "receipt": {
+          "question_id": "au-supermarket-self-checkout.help",
+          "version_sha256": "4ccdaced9f89f9880ba6e4c56a11a138f8fa099471512946ab14e489667bf2ba",
+          "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T04:49:15.253Z"
+        },
+        "original_export_sha256": "56a2a6285bfec7f87e43ce8fc5cdd33dcc6619804af80b50911930738b463ae3",
+        "review_data_sha256": "79727220a872737c05d7c498548cd360ea6ecab626c9a69ba746246b30d48f5d",
+        "review_data_path": "au-supermarket-help-realistic-v2-2026-12-04/data.json"
+      }
+    ],
+    "reviewed_question": {
+      "id": "au-supermarket-self-checkout.help",
+      "batch": "scenes-au-travel-01",
+      "context": {
+        "zh-Hans": "机器暂停，店员走近。",
+        "zh-Hant": "機器暫停，店員走近。"
+      },
+      "audio": [
+        {
+          "label": "p1 Do you need a hand?",
+          "path": "scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-p1.mp3",
+          "sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+          "transcript_verified": "Do you need a hand?",
+          "url": "/media/92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1"
+        },
+        {
+          "label": "p2 Can I help you with that?",
+          "path": "scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-p2.mp3",
+          "sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+          "transcript_verified": "Can I help you with that?",
+          "url": "/media/cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da"
+        },
+        {
+          "label": "p3_mix Would you like some help?",
+          "path": "scenes-au-travel-01/audio-v2/mix/au-supermarket-self-checkout.help-p3.mp3",
+          "sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+          "transcript_verified": "Would you like some help?",
+          "url": "/media/38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816"
+        },
+        {
+          "label": "response",
+          "path": "scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-response.mp3",
+          "sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+          "transcript_verified": "Yes, please.",
+          "url": "/media/1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974"
+        }
+      ],
+      "review_text": {
+        "after_feedback": {
+          "zh-Hans": "询问是否需要帮助。",
+          "zh-Hant": "詢問是否需要幫忙。"
+        },
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "before": {
+          "zh-Hans": "机器暂停，店员走近。",
+          "zh-Hant": "機器暫停，店員走近。"
+        },
+        "candidate_limits": [
+          "依音句不得臆造店家政策或保證權益；保留此題虛構個案、健康與安全前提。",
+          "錯選合理性與三問法對應須逐題獨立審查；尚非真人無音盲測或使用者採用。",
+          "舊版審稿依原版本保留；新錯選使用新 stable ID，不得承接 b/c 分析。",
+          "錯答是此段音訊未直接提出的具體問題；不代表店員後續不可能協助取消交易或更改付款方式。"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "询问是否需要帮助",
+            "zh-Hant": "詢問是否需要幫忙"
+          },
+          {
+            "id": "cancel",
+            "zh-Hans": "询问是否想取消交易",
+            "zh-Hant": "詢問是否想取消交易"
+          },
+          {
+            "id": "change-payment",
+            "zh-Hans": "询问是否想更改付款方式",
+            "zh-Hant": "詢問是否想更改付款方式"
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "id": "au-supermarket-self-checkout.help",
+        "kind": "listening",
+        "meaning_zh-Hans": "询问是否需要帮助",
+        "meaning_zh-Hant": "詢問是否需要幫忙",
+        "media": {
+          "audio_manifest": "audio-v2/manifest.json",
+          "audio_manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+          "locale": "en-AU",
+          "p1": "audio-v2/dry/au-supermarket-self-checkout.help-p1.mp3",
+          "p2": "audio-v2/dry/au-supermarket-self-checkout.help-p2.mp3",
+          "p3": "audio-v2/mix/au-supermarket-self-checkout.help-p3.mp3",
+          "p3_dry": "audio-v2/dry/au-supermarket-self-checkout.help-p3.mp3",
+          "p3_fast_dry": "audio-v2/fast/au-supermarket-self-checkout.help-p3.mp3",
+          "p3_processing": "p3 為 atempo=1.25 的快速版，已混入合成音床；播放不得再次疊加音床",
+          "response": "audio-v2/dry/au-supermarket-self-checkout.help-response.mp3",
+          "screen_ids": [],
+          "screen_variants": null,
+          "status": "本機音訊候選已產生；待真人聽審、權利與 App 驗證",
+          "visual": "未生成；虛構品牌，逐題操作與介面待製",
+          "voice_candidate": "en-AU-Chirp3-HD-Aoede；帳號可用與澳洲口音需確認"
+        },
+        "native_review": "制度類及澳洲口音依需求待審",
+        "phrasings": [
+          "Do you need a hand?",
+          "Can I help you with that?",
+          "Would you like some help?"
+        ],
+        "question_prompt": {
+          "zh-Hans": "店员直接问了什么？",
+          "zh-Hant": "店員直接問了什麼？"
+        },
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Yes, please.",
+          "zh-Hans": "好的，谢谢。",
+          "zh-Hant": "好的，謝謝。"
+        },
+        "review": "未進行",
+        "speaker": "自助機／店員",
+        "status": "文字初稿，待獨立審查",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "未進行"
+        }
+      },
+      "warning": null,
+      "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+      "version_sha256": "4ccdaced9f89f9880ba6e4c56a11a138f8fa099471512946ab14e489667bf2ba"
+    }
+  }
+]
+```
