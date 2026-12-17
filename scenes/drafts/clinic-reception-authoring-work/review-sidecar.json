@@ -1970,5 +1970,46 @@
       },
       "clinic_new_id_evidence": null
     }
+  ],
+  "accepted_title_summary_english_overlap_2026_12_18": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "language": "en",
+      "accepted_title": "At the clinic reception",
+      "accepted_summary": "As a visitor in Japan, practise understanding dialogue and prompts about first visits, forms and waiting.",
+      "matched_text": "first visit",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask whether this is your first visit",
+          "zh-Hans": "问是否第一次来",
+          "zh-Hant": "問是否第一次來"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you paid",
+            "zh-Hans": "问是否已付款",
+            "zh-Hant": "問是否已付費"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether to view a room",
+            "zh-Hans": "问是否要看房",
+            "zh-Hant": "問是否要看房"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc"
+    }
   ]
 }

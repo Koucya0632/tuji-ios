@@ -2335,5 +2335,85 @@
       },
       "clinic_new_id_evidence": null
     }
+  ],
+  "accepted_title_summary_english_overlap_2026_12_18": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "language": "en",
+      "accepted_title": "A part-time job interview",
+      "accepted_summary": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience.",
+      "matched_text": "start",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask when you can start work",
+          "zh-Hans": "询问何时可开始工作",
+          "zh-Hant": "詢問何時可開始工作"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask when you finish work",
+            "zh-Hans": "询问何时下班",
+            "zh-Hant": "詢問何時下班"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask when the interview is",
+            "zh-Hans": "询问何时面试",
+            "zh-Hant": "詢問何時面試"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3"
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "language": "en",
+      "accepted_title": "A part-time job interview",
+      "accepted_summary": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience.",
+      "matched_text": "experience",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask about food-service work experience",
+          "zh-Hans": "询问是否有餐饮店工作经验",
+          "zh-Hant": "詢問是否有餐飲店工作經驗"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you have a uniform",
+            "zh-Hans": "询问有没有制服",
+            "zh-Hant": "詢問有沒有制服"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether you work today",
+            "zh-Hans": "询问今天是否上班",
+            "zh-Hant": "詢問今天是否上班"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3"
+    }
   ]
 }

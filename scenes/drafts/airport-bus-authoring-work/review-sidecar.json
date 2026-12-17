@@ -1162,5 +1162,46 @@
     "requirement": "表單、證件、帳單、票券一律虛構資料。",
     "application": "本場是旅遊場面；將制度類段落中的虛構資料原則保守套用於本場票券及相關道具，並非原文直接將本場歸類為制度類。不得把真實個資放入示意。",
     "unresolved": "此處未逐一核對既有圖像、票券具體內容或授權，不能宣稱其已符合要求；原受審題目、視覺版本及顯示時序不變。"
-  }
+  },
+  "accepted_title_summary_english_overlap_2026_12_18": [
+    {
+      "question_id": "airport-bus.departure-time",
+      "language": "en",
+      "accepted_title": "At the airport bus ticket counter",
+      "accepted_summary": "As a passenger in Japan, practise understanding dialogue and prompts about destinations, departures and luggage.",
+      "matched_text": "departure",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Asks which departure time you want",
+          "zh-Hans": "询问想搭几点的车",
+          "zh-Hant": "詢問想搭幾點的車"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks which platform you want",
+            "zh-Hans": "询问想去几号月台",
+            "zh-Hant": "詢問想去幾號月台"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks how long the trip takes",
+            "zh-Hans": "询问车程要多久",
+            "zh-Hant": "詢問車程要多久"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf"
+    }
+  ]
 }
