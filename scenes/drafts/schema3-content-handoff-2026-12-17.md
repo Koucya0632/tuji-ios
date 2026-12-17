@@ -31,7 +31,7 @@
 | [au-university-enrolment](au-university-enrolment-normalized-working.md) | 8533 完整現行編纂及適用範圍未證，地址題及保險不得推個案。 | `23e3a77d3c79532ae6d2685f164ad98d93b6075a3388824173b9351c8e2e0496` |
 | [bank-account-opening](bank-account-opening-normalized-working.md) | 6 題正選 ID 可證；card-delivery 已核 v6 原題與同版收件。日文介面新稿未採用，證件及簽名規則限定原銀行。 | `97b2bee8ac52f0ebf4a10cea07244795794b9a0a0709ff2a2631da56cf12997e` |
 | [city-bus](city-bus-normalized-working.md) | 司機與車廂廣播角色、上下車及箭頭時序須核。 | `54e80e1a3cbe5ed14b7b750b391e78782c437af8e2d61b0302ab9db10510aba5` |
-| [clinic-reception](clinic-reception-normalized-working.md) | 7 題中 4 題正選 ID 可證；form、temperature、wait 的受審外層選項與舊 ID 清冊不同，ID 待核。資格確認書及保險條件不可外推。 | `cffabe8052d28bf862fd704f93a8d160205416af92d7241a83e70743068295e3` |
+| [clinic-reception](clinic-reception-normalized-working.md) | 7 題中 4 題歷史 ID 可證；form、temperature、wait 依受審三語內容新賦 ID，非歷史 ID，正式整合待核。資格確認書及保險條件不可外推。 | `9e94aaa9147221b48e712c65a53ad6d3e90b34163052d9f78a0cc00818422390` |
 | [first-shift](first-shift-normalized-working.md) | 勤務結束、休息語氣待母語；員工卡模擬與真實打卡不可混同。 | `1974906f5970482b939a5c9d2788c7f2a39d85d48d524cea48b3518ddfe493a6` |
 | [ic-card-top-up](ic-card-top-up-normalized-working.md) | topup-04 既有題前視覺線索風險未解；三版 stable ID／位置與屏幕狀態需保留。 | `fa22b264ea0dacfc0b9c3eb3f562d0d812823a244ab214f6b8f69ce5dec98178` |
 | [izakaya-floor-shift](izakaya-floor-shift-normalized-working.md) | 顧客／店員角色及答後行動時序須核，不得把回答當完成服務。 | `a2bd92cea84cf29b4b9e9265388491f684db01bc60c092d81a16033616f1fe1d` |
@@ -55,6 +55,10 @@
 
 ## 正選 ID 映射更新紀錄
 
-五場 32 題中 29 題可由[固定逐題證據](jp-student-correct-id-evidence-2026-12-17.json)映射正選 ID；該證據 SHA `4574f81b44dabf3ebd411f3b55c7ab07983f40e8ebc83c3f084acda0d4e860c3`，前版 28 題已完成限定獨立複核，本版更新待複核。剩餘三題為診所 form、temperature、wait：後續未受審候選（與原已受審題版分開）給出正答字串及 correct_id，但其三語選項為斜線字串、未逐項固定 stable ID；實驗 ID 依位置新造，不可冒充受審原 ID。逐題版號及文字見證據。銀行 card-delivery 透過 v6 learner／choices 及同版收件完成追查；choices-v6 與 v5 位元組相同且內文仍標 v5，為同份清冊沿用，非獨立更新。不得按選項位置推測。這僅是內容 ID 映射，不解除 schema、母語、顯示時序或素材權利問題；前一版交接 SHA `6e05f8ab52b0aa0761fdd5565244b99d0a96dea8efe12b3c556905295b0b9b90`。
+五場 32 題中 29 題可由[固定逐題證據](jp-student-correct-id-evidence-2026-12-17.json)映射正選 ID；該證據現行 SHA `ee7bb24e87ea045e6a68e54f3335406acc501d5c6eb39bad614f1ce49e71db33`（歷史版本 SHA `4574f81b44dabf3ebd411f3b55c7ab07983f40e8ebc83c3f084acda0d4e860c3`），前版 28 題已完成限定獨立複核，本版更新待複核。剩餘三題為診所 form、temperature、wait：後續未受審候選（與原已受審題版分開）給出正答字串及 correct_id，但其三語選項為斜線字串、未逐項固定 stable ID；實驗 ID 依位置新造，不可冒充受審原 ID。逐題版號及文字見證據。銀行 card-delivery 透過 v6 learner／choices 及同版收件完成追查；choices-v6 與 v5 位元組相同且內文仍標 v5，為同份清冊沿用，非獨立更新。不得按選項位置推測。這僅是內容 ID 映射，不解除 schema、母語、顯示時序或素材權利問題；前一版交接 SHA `6e05f8ab52b0aa0761fdd5565244b99d0a96dea8efe12b3c556905295b0b9b90`。
 
 後續追查：銀行 v6 與診所三題候選比對更新於 2026-12-17；本輪映射與交接尚待獨立複核，先前 28／4 結論及對應 SHA 為歷史。
+
+## 診所新賦 ID 編製更新
+
+診所 form、temperature、wait 的同版三語受審選項、三問法與答後說明已有唯一意圖並經限定獨審；依[提案](jp-clinic-new-choice-ids-proposal-2026-12-17.md)人工新賦各選項 ID，原題 ID 不變。五場 32 題現為 29 題歷史 ID 可證、3 題使用新賦 ID；這是內容部編製，不宣稱用戶審過 ID 或已正式實作／發布。上文「剩餘三題」為歷史 ID 查核，並非新稿仍無 ID；schema、音畫、母語、時序與 UI 仍待驗，本次工作稿修訂待獨立複核。

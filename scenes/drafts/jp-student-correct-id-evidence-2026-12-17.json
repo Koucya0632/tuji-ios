@@ -223,6 +223,40 @@
           "independent_report_sha256": "b08eb0532e6b925061b45694096a779883df8fdff49ffbc06039809bf470ec6c",
           "experimental_bindings_sha256": "5844281d0172ce22564f57f6924bf8085abb2cd7a6f6b27e06044d4d768c8b26",
           "limitation": "後續未受審候選，須與原已受審題版分開；候選選項為三語斜線字串，未逐項定義 stable ID；實驗 ID 由位置新造，不能視作受審原有 ID；正答文字與正式 stable ID 對應仍待具版本綁定資料。"
+        },
+        "newly_compiled_id": {
+          "status": "內容部新賦 ID，不是歷史 ID 或用戶審過 ID；正式整合、schema、母語、UI、權利待核",
+          "proposal_sha256": "81d7b55076114c7ab8c12651170c4877c347bab99577aee59ef28fa06bcfe39b",
+          "choices": [
+            {
+              "new_id": "fill-form",
+              "text": {
+                "zh-Hant": "請填問診表",
+                "zh-Hans": "请填问诊表",
+                "en": "Ask you to fill out the questionnaire"
+              },
+              "proposed_correct": true
+            },
+            {
+              "new_id": "keep-blank-form",
+              "text": {
+                "zh-Hant": "請保管空白問診表",
+                "zh-Hans": "请保管空白问诊表",
+                "en": "Ask you to keep the blank questionnaire"
+              },
+              "proposed_correct": false
+            },
+            {
+              "new_id": "return-completed-form",
+              "text": {
+                "zh-Hant": "請交回已填妥的問診表",
+                "zh-Hans": "请交回已填妥的问诊表",
+                "en": "Ask you to return the completed questionnaire"
+              },
+              "proposed_correct": false
+            }
+          ],
+          "correct_id": "fill-form"
         }
       },
       {
@@ -260,6 +294,40 @@
           "independent_report_sha256": "9cf0cd531312f23572203de09d977cb042d759be37f1518bcabe3140edd19874",
           "experimental_bindings_sha256": "5844281d0172ce22564f57f6924bf8085abb2cd7a6f6b27e06044d4d768c8b26",
           "limitation": "後續未受審候選，須與原已受審題版分開；候選選項為三語斜線字串，未逐項定義 stable ID；實驗 ID 由位置新造，不能視作受審原有 ID；正答文字與正式 stable ID 對應仍待具版本綁定資料。"
+        },
+        "newly_compiled_id": {
+          "status": "內容部新賦 ID，不是歷史 ID 或用戶審過 ID；正式整合、schema、母語、UI、權利待核",
+          "proposal_sha256": "81d7b55076114c7ab8c12651170c4877c347bab99577aee59ef28fa06bcfe39b",
+          "choices": [
+            {
+              "new_id": "take-temperature",
+              "text": {
+                "zh-Hant": "請量體溫",
+                "zh-Hans": "请测量体温",
+                "en": "Ask you to take your temperature"
+              },
+              "proposed_correct": true
+            },
+            {
+              "new_id": "hand-thermometer-to-reception",
+              "text": {
+                "zh-Hant": "請把體溫計交給櫃台",
+                "zh-Hans": "请把体温计交给前台",
+                "en": "Ask you to hand the thermometer to reception"
+              },
+              "proposed_correct": false
+            },
+            {
+              "new_id": "ask-thermometer-power",
+              "text": {
+                "zh-Hant": "請詢問體溫計是否有電",
+                "zh-Hans": "请询问体温计是否有电",
+                "en": "Ask whether the thermometer has power"
+              },
+              "proposed_correct": false
+            }
+          ],
+          "correct_id": "take-temperature"
         }
       },
       {
@@ -297,6 +365,40 @@
           "independent_report_sha256": "9ccb30a79bd15977ed1c9270e87cc103282905cf41755e31bbc3742e46847167",
           "experimental_bindings_sha256": "5844281d0172ce22564f57f6924bf8085abb2cd7a6f6b27e06044d4d768c8b26",
           "limitation": "後續未受審候選，須與原已受審題版分開；候選選項為三語斜線字串，未逐項定義 stable ID；實驗 ID 由位置新造，不能視作受審原有 ID；正答文字與正式 stable ID 對應仍待具版本綁定資料。"
+        },
+        "newly_compiled_id": {
+          "status": "內容部新賦 ID，不是歷史 ID 或用戶審過 ID；正式整合、schema、母語、UI、權利待核",
+          "proposal_sha256": "81d7b55076114c7ab8c12651170c4877c347bab99577aee59ef28fa06bcfe39b",
+          "choices": [
+            {
+              "new_id": "wait-for-name",
+              "text": {
+                "zh-Hant": "等工作人員叫名字",
+                "zh-Hans": "等工作人员叫名字",
+                "en": "Wait for staff to call your name"
+              },
+              "proposed_correct": true
+            },
+            {
+              "new_id": "wait-for-number-called",
+              "text": {
+                "zh-Hant": "等工作人員叫號碼",
+                "zh-Hans": "等工作人员叫号码",
+                "en": "Wait for staff to call a number"
+              },
+              "proposed_correct": false
+            },
+            {
+              "new_id": "wait-for-screen-number",
+              "text": {
+                "zh-Hant": "等螢幕顯示號碼",
+                "zh-Hans": "等屏幕显示号码",
+                "en": "Wait for a number to appear on a screen"
+              },
+              "proposed_correct": false
+            }
+          ],
+          "correct_id": "wait-for-name"
         }
       },
       {
