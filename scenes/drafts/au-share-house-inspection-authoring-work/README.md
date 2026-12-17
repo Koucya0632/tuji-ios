@@ -28,3 +28,7 @@
 ### 同版題級原始收件（待獨立複核）
 
 [依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8.json)原 bytes SHA-256 `a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8`；來源 `docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-share-house-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。
+
+### 角色文案原始收件（待獨立複核）
+
+[共用原件及四項版本對照](../role-copy-original-2026-12-17/README.md)保留附件與候選 bytes；僅限所列角色或開場文案，不擴及 speaker schema、其他題、音訊、權利或 App。
