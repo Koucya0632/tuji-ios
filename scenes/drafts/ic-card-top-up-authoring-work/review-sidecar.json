@@ -2371,5 +2371,104 @@
       },
       "new_choice_id_evidence": null
     }
+  ],
+  "calibration_title_leakage_2026_12_18": [
+    {
+      "question_id": "ic-card-top-up.topup-01",
+      "language_terms": {
+        "zh-Hant": "加值",
+        "zh-Hans": "充值",
+        "en": "top-up"
+      },
+      "accepted_title": {
+        "zh-Hant": "交通卡加值機",
+        "zh-Hans": "交通卡充值机",
+        "en": "Travel-card top-up machine"
+      },
+      "accepted_summary": {
+        "zh-Hant": "在日本，以乘客身分練習閱讀虛構交通卡機台並聽懂站務員說明。",
+        "zh-Hans": "在日本，以乘客身份练习阅读虚构交通卡机器并听懂站务员说明。",
+        "en": "As a passenger in Japan, practise reading a fictional travel-card machine and understanding station staff."
+      },
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Select top-up",
+          "zh-Hans": "选择画面中的充值键",
+          "zh-Hant": "選畫面中的加值鍵"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Select cancel",
+            "zh-Hans": "选择取消",
+            "zh-Hant": "選取消"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Select print history",
+            "zh-Hans": "选择打印记录",
+            "zh-Hant": "選列印履歷"
+          }
+        }
+      ],
+      "source_sha256": "8585826131cf6ce92bf2db0cecf2a68e2d8d5cd84b17feab5065a9c14d89e4f7",
+      "scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
+      "restriction": "標題用詞與此題唯一正選文字重疊，可能提供作答線索；建議該題答前不顯示此標題，受控顯示時序和盲測待審。這不代表使用者已決定 App 時序，亦不刪除或隱藏學習者必須讀取的機台文字。"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "language_terms": {
+        "zh-Hant": "加值",
+        "zh-Hans": "充值"
+      },
+      "accepted_title": {
+        "zh-Hant": "交通卡加值機",
+        "zh-Hans": "交通卡充值机"
+      },
+      "accepted_summary": {
+        "zh-Hant": "在日本，以乘客身分練習閱讀虛構交通卡機台並聽懂站務員說明。",
+        "zh-Hans": "在日本，以乘客身份练习阅读虚构交通卡机器并听懂站务员说明。"
+      },
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Use the machine next to you",
+          "zh-Hans": "使用旁边机器充值",
+          "zh-Hant": "使用旁邊機器加值"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Buy a card at this counter",
+            "zh-Hans": "在此窗口购卡",
+            "zh-Hant": "從此窗口購卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Leave the station",
+            "zh-Hans": "直接出站",
+            "zh-Hant": "直接出站"
+          }
+        }
+      ],
+      "source_sha256": "8585826131cf6ce92bf2db0cecf2a68e2d8d5cd84b17feab5065a9c14d89e4f7",
+      "scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
+      "restriction": "標題用詞與此題唯一正選文字重疊，可能提供作答線索；建議該題答前不顯示此標題，受控顯示時序和盲測待審。這不代表使用者已決定 App 時序，亦不刪除或隱藏學習者必須讀取的機台文字。"
+    }
   ]
 }

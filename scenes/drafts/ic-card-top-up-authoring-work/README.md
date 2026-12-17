@@ -34,3 +34,5 @@
 ## 2026-12-18 標題摘要
 
 使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `797d2266a76fa31b83aefab0aec3e908af7c754fbf9d2becdbf140a9cf2ea007`，現行 SHA `316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `62895f05a71d37b16e10a3a1b7905713da54fdf1be55828ddfc9072899b17a6f`，exit 1。不可發布，待獨立複核。
+
+IC topup-01（繁簡英）及 topup-06（繁簡）標題線索依[側車](review-sidecar.json)逐字對照正誤選項；建議答前不顯示該標題，保留機台必要文字，盲測與 App 時序待審。側車前版 SHA `622a1375c14a6c55129fc1f294589c5d0b4e49debd8adb6f407cd8ab32de0a79`，現行 SHA `80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020`，待獨立複核。
