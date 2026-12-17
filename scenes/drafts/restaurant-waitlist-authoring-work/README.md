@@ -1,0 +1,20 @@
+# restaurant-waitlist：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為可編輯的未完成 schema 3 工作稿，非正式內容；題前／答後、回應譯文、動作及受審資料原文完整保存在 `review-sidecar.json`，含既有圖片清冊、審稿頁原文與程式供追查，不等於可直接呈現題前。用戶題級採用不推逐語聽審、權利或 UI 採用。
+
+六題受審資料 SHA `b93946fd1cca60ad0f1016675fd55c760e75032293d40f75aea511baeadeca04`、12/07 原始收件 SHA `f5c466fb1405ca8fe8a2974ee966d118b7341baa16816057b3bd23640c99f579`，逐題 ID、題版及來源版本一對一相符；固定隔離候選 SHA `9fa7cb5a4ff41afad7b9f8cc2a14d7bb53fd8a1a2870fea9c7119a6a2d196098` 僅為欄位和聲線對照，不代表 schema 3 實作。有外層審稿選項時優先逐語比對，候選新賦 ID 只表明內容工程對應，並非歷史 ID 或使用者審過識別碼；其餘歷史 ID 依來源內部選項和正選記錄。候位 24 音檔含六題三問法及回應；`estimated-wait` 的 goal 採 12/16 使用者同意三語中性題前，原題前僅歷史；此決定只涵蓋題前，A 音段既定採用不變、不要求重聽。`write-name`、`stay-nearby` 的 `review-v1-…` 為候選新賦 ID，非歷史或使用者審定 ID。
+
+`schemaVersion: 3`／`revision: 1` 表示新工作稿目標格式和初始版本，並不解除 blocker。題級已採用的題前作工作稿 goal，後續候選不自動採用；目的地、客群及權益沿隔離候選，須另核採用範圍。未核定標題、摘要與圖鑑引用，因此不假填 title、summary、wordIds。題目 ID 不變。背景、圖片與箭頭是審稿素材，使用權、防洩答、手機、讀屏和實際動作／同步均未證。
+
+音軌複製自既有固定隔離候選，逐 bytes 雜湊核對對應題／問法，名稱只在工作包依題 ID 調整；文字、聲線、原資料路徑及 SHA 見 `audio-evidence.json`。不播放、解碼或生成；雜湊不證音訊聽審或權利，也不擴大已採音訊的免重聽範圍。
+
+## 隔離純資料驗證
+
+以臨時目錄重命名為 `restaurant-waitlist.json` 並附該工作包音檔，執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整結果](validator.log)未通過：缺 title／summary、六題 wordIds，以及 12 個 review 問法與 first 聲線相同。 沒有更換音軌或放寬規則；該驗證不代表實際 UI、音訊、權利或盲測通過。
+
+## 固定 SHA-256
+
+- scene-working.json `fd5046c387afb18bb652e2d08fbe8a3fe0a62c397de37f57ab2b913873942b9a`
+- review-sidecar.json `421f57dc169d4409e90fc3cf7570401a9c3e255ac56f1bc942df0d6e1aab2f45`
+- audio-evidence.json `f537e1bde6c44333c9927988eaf2b101ae326272e310a1bab931b18635cbdef0`
+- validator.log `34789a8780d7bcadb85c67e7c01e718ac8784b7cc5ef9190fb460ce9048073e1`

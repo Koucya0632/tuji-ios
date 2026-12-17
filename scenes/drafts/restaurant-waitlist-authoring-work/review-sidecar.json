@@ -1,0 +1,1706 @@
+{
+  "source_directory": "jp-restaurant-waitlist-realistic-v2-2026-12-04",
+  "source_data_sha256": "b93946fd1cca60ad0f1016675fd55c760e75032293d40f75aea511baeadeca04",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "0247b5741ed3e9c1c5eeb4632d69f89bcbdc934bb8af4cd0be830f9a8d060d3b",
+      "sheet.png": "815d779020be728e4a5ea2d928fae8389c52c9bf7d3d6b300e65313034d34fef",
+      "index.html": "df01ef410533431683cf23cf22101afb1d8ebcc9b1a6c5715442d56b0930fe48",
+      "app.js": "932451ecdfe75f263eb998aff4f886fb3610e25016b9c5a8acc96604e891deec",
+      "data.json": "b93946fd1cca60ad0f1016675fd55c760e75032293d40f75aea511baeadeca04"
+    },
+    "versions": {
+      "restaurant-waitlist.party-size": "546be03cf4490b3057a8da8e90a9eeb84d0fb96da0fe50f8fbbd2ba0e4a41ff9",
+      "restaurant-waitlist.reservation": "534cdeadb40edbf594cb3294c79d3786e3d3a6c6f1799dcf26685becb1a77164",
+      "restaurant-waitlist.write-name": "07f2ac6dd201ebcd3f8fe1fed2d987b81c6eb8353d7c7bb6d25b67163fb07d03",
+      "restaurant-waitlist.estimated-wait": "8ff03bff9ee055989e9f5ae9566d5a5d282ae49a5dd133c859a2f40de17e32a5",
+      "restaurant-waitlist.stay-nearby": "7867d63580feb61d2e8e840e6ea451bd0c7cf3816b052799a9c3ae79675a9a29",
+      "restaurant-waitlist.counter-seat": "152ef94c870c8081a1cd83c4f137b2862aa8bd2dd7a1abb85658cc18fd579426"
+    }
+  },
+  "manifest_sha256": "b9eb0d94bf49e2b973f98944769c877d9dd85c00ebf49cadc52082a77e2feb0a",
+  "source_readme": "# 日本餐廳候位六題｜獨立實景候選 v2\n\n保留 v1 頁及意見；v2 同頁開始播放另一段音訊時會暫停前一播放器，切題前也會暫停舊題。六題已審原稿、三語、24 音、兩張圖片及題前狀態圖層均與 v1 一致；介面程式變更使六個候選版本均另計，舊版意見不自動承接。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-restaurant-waitlist-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-restaurant-waitlist-realistic-2026-12-04-v2`，正式匯出 `tuji-jp-restaurant-waitlist-realistic-v2-review.json`。現有總入口、舊頁與使用者瀏覽器紀錄未修改。\n\n`python3 build.py` 及 `python3 -O build.py` 固定 v1 清冊、兩圖、原稿快照與原採用匯出，按題、批次、來源 SHA 及版本核對，對與預期不同的現有產物拒絕覆寫；`python3 test.py` 核六題來源及 24 段音訊 HTTP hash，`node test-review.js` 核三語與模擬匯出。`python3 ../waitlist-browser-audio-sync-2026-12-04/v2-test-browser.py` 使用暫存 Chrome profile、靜音輸出及自動播放測試旗標：24 播放器來源、播放時間、六題中四播放器兩兩切換的 72 個有序組合互斥，以及切題後舊播放器暫停；同一測試對 v1 負測確認不互斥。此為瀏覽器狀態測試，不是主觀聽審或正式 App 播放驗收。\n\n新候選待另一位獨立審查及使用者確認。頁面仍為審稿而並列答案；未驗設備、手機、讀屏、素材權利、實際下載或正式 App。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-restaurant-waitlist-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src=q.id==='restaurant-waitlist.write-name'?'sheet.png':'background.png';img.alt=q.id==='restaurant-waitlist.write-name'?'虛構餐廳接待人員指向無字紙張。':'虛構日本餐廳的接待處。';pic.append(img);const states={'restaurant-waitlist.estimated-wait':['已登記候位','已登记候位','Already on the waiting list'],'restaurant-waitlist.stay-nearby':['已取虛構號碼牌','已取虚构号码牌','Fictional queue ticket received']};if(states[q.id]){let tag=make('div');tag.className='state-tag';states[q.id].forEach(x=>tag.append(make('div',x)));pic.append(tag)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let displayed=rt.phrasings?{'三種問法':rt.phrasings.map(x=>x.text),'選項':rt.choices.map(c=>c.id+'：'+['zh-Hant','zh-Hans','en'].map(l=>c.text[l]).join(' / ')),'正確答案（審稿用）':rt.correct_choice_id_internal,'解說':rt.feedback,'回應':rt.response,'回應譯文':rt.response_translations}:Object.fromEntries(Object.entries(rt).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-restaurant-waitlist-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-restaurant-waitlist-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-restaurant-waitlist-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本餐廳候位｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.state-tag{position:absolute;left:4%;bottom:5%;background:#fff;color:#152d31;border:2px solid #245c54;border-radius:8px;padding:.4rem .6rem;font-size:clamp(14px,2vw,18px);font-weight:700;line-height:1.45}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本餐廳候位｜實景風格候選 v2</h1><p>虛構日本餐廳接待處；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "app_js_sha256": "932451ecdfe75f263eb998aff4f886fb3610e25016b9c5a8acc96604e891deec",
+  "index_html_sha256": "df01ef410533431683cf23cf22101afb1d8ebcc9b1a6c5715442d56b0930fe48",
+  "questions": [
+    {
+      "id": "restaurant-waitlist.party-size",
+      "version_sha256": "546be03cf4490b3057a8da8e90a9eeb84d0fb96da0fe50f8fbbd2ba0e4a41ff9",
+      "source_version": "4e94427593ca45e2e5238f878bdd0d42ea3ca7b9fb8637623a3f9a29cf34281e",
+      "receipt": {
+        "question_id": "restaurant-waitlist.party-size",
+        "version_sha256": "546be03cf4490b3057a8da8e90a9eeb84d0fb96da0fe50f8fbbd2ba0e4a41ff9",
+        "source_version": "4e94427593ca45e2e5238f878bdd0d42ea3ca7b9fb8637623a3f9a29cf34281e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:00:43.833Z"
+      },
+      "context": {
+        "en": "You are at a restaurant reception. A staff member speaks.",
+        "zh-Hans": "你在餐厅接待处，店员开始说话。",
+        "zh-Hant": "你在餐廳接待處，店員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "何名様ですか。",
+          "お客様は何名様ですか。",
+          "ご来店は何名様でしょうか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks how many people",
+                "zh-Hans": "询问人数",
+                "zh-Hant": "詢問人數"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks your name",
+                "zh-Hans": "询问姓名",
+                "zh-Hant": "詢問姓名"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks how you will pay",
+                "zh-Hans": "询问付款方式",
+                "zh-Hant": "詢問付款方式"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "二人 is read ふたり.",
+            "zh-Hans": "二人读作ふたり。",
+            "zh-Hant": "二人讀作ふたり。"
+          },
+          "followup_action": null,
+          "id": "restaurant-waitlist.party-size",
+          "learner_context": {
+            "en": "You and a friend arrive: two people in total.",
+            "zh-Hans": "你和朋友到店，共两位。",
+            "zh-Hant": "你和朋友到店，總共兩位。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "restaurant-waitlist.party-size.p1.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.party-size.p1",
+              "role": "first",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "何名様ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.party-size.p2.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.party-size.p2",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "お客様は何名様ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.party-size.p3.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.party-size.p3",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "fast_and_ambience_pending",
+              "text": "ご来店は何名様でしょうか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "二人です。",
+          "response_audio": {
+            "id": "restaurant-waitlist.party-size.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Two people.",
+            "zh-Hans": "两位。",
+            "zh-Hant": "兩位。"
+          },
+          "short_id": "party-size",
+          "speaker": "店員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You and a friend arrive: two people in total.",
+            "before": "You are at a restaurant reception. A staff member speaks.",
+            "correct_feedback": "二人 is read ふたり.",
+            "original_context": "You and a friend arrive: two people in total.",
+            "response": "二人です。",
+            "response_translation": "Two people."
+          },
+          "zh-Hans": {
+            "after_example": "你和朋友到店，共两位。",
+            "before": "你在餐厅接待处，店员开始说话。",
+            "correct_feedback": "二人读作ふたり。",
+            "original_context": "你和朋友到店，共两位。",
+            "response": "二人です。",
+            "response_translation": "两位。"
+          },
+          "zh-Hant": {
+            "after_example": "你和朋友到店，總共兩位。",
+            "before": "你在餐廳接待處，店員開始說話。",
+            "correct_feedback": "二人讀作ふたり。",
+            "original_context": "你和朋友到店，總共兩位。",
+            "response": "二人です。",
+            "response_translation": "兩位。"
+          }
+        },
+        "解說": {
+          "en": "二人 is read ふたり.",
+          "zh-Hans": "二人读作ふたり。",
+          "zh-Hant": "二人讀作ふたり。"
+        },
+        "選項": [
+          "詢問人數 / 詢問姓名 / 詢問付款方式",
+          "询问人数 / 询问姓名 / 询问付款方式",
+          "Asks how many people / Asks your name / Asks how you will pay"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You and a friend arrive: two people in total.",
+          "zh-Hans": "你和朋友到店，共两位。",
+          "zh-Hant": "你和朋友到店，總共兩位。"
+        },
+        "before": {
+          "en": "You are at a restaurant reception. A staff member speaks.",
+          "zh-Hans": "你在餐厅接待处，店员开始说话。",
+          "zh-Hant": "你在餐廳接待處，店員開始說話。"
+        }
+      },
+      "candidate_response": {
+        "audio": "fd64a986313212e04e1cfc393534352c2a52ee263e414afae9501d7f6b5e4d57.mp3",
+        "text": "二人です。",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "clerk",
+        "clerk",
+        "clerk"
+      ]
+    },
+    {
+      "id": "restaurant-waitlist.reservation",
+      "version_sha256": "534cdeadb40edbf594cb3294c79d3786e3d3a6c6f1799dcf26685becb1a77164",
+      "source_version": "71f003dcd6c0b734a4b79d4213870d10878ff78d7409b8f85271a8359e4cef93",
+      "receipt": {
+        "question_id": "restaurant-waitlist.reservation",
+        "version_sha256": "534cdeadb40edbf594cb3294c79d3786e3d3a6c6f1799dcf26685becb1a77164",
+        "source_version": "71f003dcd6c0b734a4b79d4213870d10878ff78d7409b8f85271a8359e4cef93",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:00:53.633Z"
+      },
+      "context": {
+        "en": "You are at a restaurant reception. A staff member speaks.",
+        "zh-Hans": "你在餐厅接待处，店员开始说话。",
+        "zh-Hant": "你在餐廳接待處，店員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "ご予約はありますか。",
+          "ご予約されていますか。",
+          "ご予約のお客様でしょうか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "reservation",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks whether you have a reservation",
+                "zh-Hans": "询问是否有预约",
+                "zh-Hant": "詢問是否有預約"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks whether you want to order",
+                "zh-Hans": "询问要不要点餐",
+                "zh-Hant": "詢問要不要點餐"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks whether you want takeaway",
+                "zh-Hans": "询问要不要外带",
+                "zh-Hant": "詢問要不要外帶"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "予約 means a reservation.",
+            "zh-Hans": "予約是预约。",
+            "zh-Hant": "予約是預約。"
+          },
+          "followup_action": null,
+          "id": "restaurant-waitlist.reservation",
+          "learner_context": {
+            "en": "In this example you have not booked.",
+            "zh-Hans": "本例没有事先预约。",
+            "zh-Hant": "本例沒有事先預約。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "restaurant-waitlist.reservation.p1.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.reservation.p1",
+              "role": "first",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "ご予約はありますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.reservation.p2.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.reservation.p2",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "ご予約されていますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.reservation.p3.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.reservation.p3",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "fast_and_ambience_pending",
+              "text": "ご予約のお客様でしょうか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "予約していません。",
+          "response_audio": {
+            "id": "restaurant-waitlist.reservation.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "I have not booked.",
+            "zh-Hans": "没有预约。",
+            "zh-Hant": "沒有預約。"
+          },
+          "short_id": "reservation",
+          "speaker": "店員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "In this example you have not booked.",
+            "before": "You are at a restaurant reception. A staff member speaks.",
+            "correct_feedback": "予約 means a reservation.",
+            "original_context": "In this example you have not booked.",
+            "response": "予約していません。",
+            "response_translation": "I have not booked."
+          },
+          "zh-Hans": {
+            "after_example": "本例没有事先预约。",
+            "before": "你在餐厅接待处，店员开始说话。",
+            "correct_feedback": "予約是预约。",
+            "original_context": "本例没有事先预约。",
+            "response": "予約していません。",
+            "response_translation": "没有预约。"
+          },
+          "zh-Hant": {
+            "after_example": "本例沒有事先預約。",
+            "before": "你在餐廳接待處，店員開始說話。",
+            "correct_feedback": "予約是預約。",
+            "original_context": "本例沒有事先預約。",
+            "response": "予約していません。",
+            "response_translation": "沒有預約。"
+          }
+        },
+        "解說": {
+          "en": "予約 means a reservation.",
+          "zh-Hans": "予約是预约。",
+          "zh-Hant": "予約是預約。"
+        },
+        "選項": [
+          "詢問是否有預約 / 詢問要不要點餐 / 詢問要不要外帶",
+          "询问是否有预约 / 询问要不要点餐 / 询问要不要外带",
+          "Asks whether you have a reservation / Asks whether you want to order / Asks whether you want takeaway"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "In this example you have not booked.",
+          "zh-Hans": "本例没有事先预约。",
+          "zh-Hant": "本例沒有事先預約。"
+        },
+        "before": {
+          "en": "You are at a restaurant reception. A staff member speaks.",
+          "zh-Hans": "你在餐厅接待处，店员开始说话。",
+          "zh-Hant": "你在餐廳接待處，店員開始說話。"
+        }
+      },
+      "candidate_response": {
+        "audio": "d1a8b8b16d7e78c061e56cf1d4d54f34e92882ac815d4b44fdb45ddd2ab34699.mp3",
+        "text": "予約していません。",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "clerk",
+        "clerk",
+        "clerk"
+      ]
+    },
+    {
+      "id": "restaurant-waitlist.write-name",
+      "version_sha256": "07f2ac6dd201ebcd3f8fe1fed2d987b81c6eb8353d7c7bb6d25b67163fb07d03",
+      "source_version": "b9700525edad55f1cea9a4e0c3fddad9f3ed2ac42cda8a438f6826f1fcdf3889",
+      "receipt": {
+        "question_id": "restaurant-waitlist.write-name",
+        "version_sha256": "07f2ac6dd201ebcd3f8fe1fed2d987b81c6eb8353d7c7bb6d25b67163fb07d03",
+        "source_version": "b9700525edad55f1cea9a4e0c3fddad9f3ed2ac42cda8a438f6826f1fcdf3889",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:01.999Z"
+      },
+      "context": {
+        "en": "You are at a restaurant reception. The staff member points to a sheet.",
+        "zh-Hans": "你在餐厅接待处，店员指向一张纸。",
+        "zh-Hant": "你在餐廳接待處，店員指向一張紙。"
+      },
+      "review_text": {
+        "三種問法": [
+          "こちらにお名前をご記入ください。",
+          "お名前をこちらに書いてください。",
+          "こちらの用紙にお名前をお願いします。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Write your name on the sheet",
+                "zh-Hans": "在纸上写姓名",
+                "zh-Hant": "在紙上寫姓名"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Write the station name on the sheet",
+                "zh-Hans": "在纸上写车站名称",
+                "zh-Hant": "在紙上寫車站名稱"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Leave the restaurant immediately",
+                "zh-Hans": "立即离开餐厅",
+                "zh-Hant": "立刻離開餐廳"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "お名前 is your name; 記入 means to write it in.",
+            "zh-Hans": "お名前是姓名；記入是填写。",
+            "zh-Hant": "お名前是姓名；記入是填寫。"
+          },
+          "followup_action": {
+            "en": "Write the fictional name Hayashi on the waiting list.",
+            "zh-Hans": "在名册写下虚构姓名林。",
+            "zh-Hant": "在名冊寫下虛構姓名林。"
+          },
+          "id": "restaurant-waitlist.write-name",
+          "learner_context": {
+            "en": "The clerk points to the waiting list; your fictional name is Hayashi.",
+            "zh-Hans": "店员指向候位名册；虚构姓名为林。",
+            "zh-Hant": "店員指向候位名冊；虛構姓名為林。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "restaurant-waitlist.write-name.p1.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.write-name.p1",
+              "role": "first",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "こちらにお名前をご記入ください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.write-name.p2.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.write-name.p2",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "お名前をこちらに書いてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.write-name.p3.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.write-name.p3",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "fast_and_ambience_pending",
+              "text": "こちらの用紙にお名前をお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "はい、書きます。",
+          "response_audio": {
+            "id": "restaurant-waitlist.write-name.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Yes, I will write it.",
+            "zh-Hans": "好，我会写。",
+            "zh-Hant": "好，我會寫。"
+          },
+          "short_id": "write-name",
+          "speaker": "店員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": "顯示與說話者指示一致的物件或方向；不得只以聲音中的こちら卻缺少指向。",
+            "required_pointer": true,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "The clerk points to the waiting list; your fictional name is Hayashi.",
+            "before": "You are at a restaurant reception. The staff member points to a sheet.",
+            "correct_feedback": "お名前 is your name; 記入 means to write it in.",
+            "original_context": "The clerk points to the waiting list; your fictional name is Hayashi.",
+            "response": "はい、書きます。",
+            "response_translation": "Yes, I will write it."
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "店员指向候位名册；虚构姓名为林。",
+            "before": "你在餐厅接待处，店员指向一张纸。",
+            "correct_feedback": "お名前是姓名；記入是填写。",
+            "original_context": "店员指向候位名册；虚构姓名为林。",
+            "response": "はい、書きます。",
+            "response_translation": "好，我会写。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "店員指向候位名冊；虛構姓名為林。",
+            "before": "你在餐廳接待處，店員指向一張紙。",
+            "correct_feedback": "お名前是姓名；記入是填寫。",
+            "original_context": "店員指向候位名冊；虛構姓名為林。",
+            "response": "はい、書きます。",
+            "response_translation": "好，我會寫。"
+          }
+        },
+        "解說": {
+          "en": "お名前 is your name; 記入 means to write it in.",
+          "zh-Hans": "お名前是姓名；記入是填写。",
+          "zh-Hant": "お名前是姓名；記入是填寫。"
+        },
+        "選項": [
+          "在紙上寫姓名 / 在紙上寫電話號碼 / 在紙上寫用餐人數",
+          "在纸上写姓名 / 在纸上写电话号码 / 在纸上写用餐人数",
+          "Write your name on the sheet / Write your phone number on the sheet / Write the number of diners on the sheet"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "The clerk points to the waiting list; your fictional name is Hayashi.",
+          "zh-Hans": "店员指向候位名册；虚构姓名为林。",
+          "zh-Hant": "店員指向候位名冊；虛構姓名為林。"
+        },
+        "before": {
+          "en": "You are at a restaurant reception. The staff member points to a sheet.",
+          "zh-Hans": "你在餐厅接待处，店员指向一张纸。",
+          "zh-Hant": "你在餐廳接待處，店員指向一張紙。"
+        }
+      },
+      "candidate_response": {
+        "audio": "80d6b2f64132d2c4d53c97206b40d139e54d5278add76688856a37552df1de0f.mp3",
+        "text": "はい、書きます。",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "clerk",
+        "clerk",
+        "clerk"
+      ]
+    },
+    {
+      "id": "restaurant-waitlist.estimated-wait",
+      "version_sha256": "8ff03bff9ee055989e9f5ae9566d5a5d282ae49a5dd133c859a2f40de17e32a5",
+      "source_version": "c157c431b5fa51c0c481215fa94970a8e8d3b8a7b472a74d077e435da6caba1e",
+      "receipt": {
+        "question_id": "restaurant-waitlist.estimated-wait",
+        "version_sha256": "8ff03bff9ee055989e9f5ae9566d5a5d282ae49a5dd133c859a2f40de17e32a5",
+        "source_version": "c157c431b5fa51c0c481215fa94970a8e8d3b8a7b472a74d077e435da6caba1e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:09.833Z"
+      },
+      "context": {
+        "en": "You are on the list and ask how long the approximate wait is.",
+        "zh-Hans": "已登记候位，询问约等多久；时间只是估计。",
+        "zh-Hant": "已登記候位，詢問約等多久；時間只是估計。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Wait about twenty minutes",
+              "zh-Hans": "大约等二十分钟",
+              "zh-Hant": "大約等二十分鐘"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Wait exactly two hours",
+              "zh-Hans": "一定要等两小时",
+              "zh-Hant": "一定要等兩小時"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Your table is ready now",
+              "zh-Hans": "已经可以入座",
+              "zh-Hant": "已經可以入座"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "ほど, くらい and 程度 indicate an approximation here.",
+          "zh-Hans": "ほど、くらい、程度在这里均表示约略。",
+          "zh-Hant": "ほど、くらい、程度在此都表示約略。"
+        },
+        "followup_action": null,
+        "id": "restaurant-waitlist.estimated-wait",
+        "learner_context": {
+          "en": "You are on the list and ask how long the approximate wait is.",
+          "zh-Hans": "已登记候位，询问约等多久；时间只是估计。",
+          "zh-Hant": "已登記候位，詢問約等多久；時間只是估計。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "restaurant-waitlist.estimated-wait.p1.mp3",
+            "audio_status": "未製作",
+            "id": "restaurant-waitlist.estimated-wait.p1",
+            "role": "first",
+            "speaker": "店員",
+            "speed": "normal",
+            "text": "２０分ほどお待ちいただきます。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "restaurant-waitlist.estimated-wait.p2.mp3",
+            "audio_status": "未製作",
+            "id": "restaurant-waitlist.estimated-wait.p2",
+            "role": "review",
+            "speaker": "店員",
+            "speed": "normal",
+            "text": "お待ち時間は２０分くらいです。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "restaurant-waitlist.estimated-wait.p3.mp3",
+            "audio_status": "未製作",
+            "id": "restaurant-waitlist.estimated-wait.p3",
+            "role": "review",
+            "speaker": "店員",
+            "speed": "fast_and_ambience_pending",
+            "text": "２０分程度お待ちください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "２０分くらいですね。",
+        "response_audio": {
+          "id": "restaurant-waitlist.estimated-wait.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "About twenty minutes, right?",
+          "zh-Hans": "大约二十分钟，对吧。",
+          "zh-Hant": "大約二十分鐘，對吧。"
+        },
+        "short_id": "estimated-wait",
+        "speaker": "店員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "zh-Hant": "你在餐廳候位，店員說明等候安排。",
+          "zh-Hans": "你在餐厅候位，店员说明等候安排。",
+          "en": "You are waiting for a table; the staff member explains the waiting arrangements."
+        }
+      },
+      "candidate_response": {
+        "audio": "1bcf2bf0dcaf380054738d8e138e2a24f2ff9d69230af834fdccae5061dbd530.mp3",
+        "text": "２０分くらいですね。",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "clerk",
+        "clerk",
+        "clerk"
+      ]
+    },
+    {
+      "id": "restaurant-waitlist.stay-nearby",
+      "version_sha256": "7867d63580feb61d2e8e840e6ea451bd0c7cf3816b052799a9c3ae79675a9a29",
+      "source_version": "8f79a1a5b7c77229fd57e625643859d88b9c3dffd7b392d6ab4b9b73e7c8c4cf",
+      "receipt": {
+        "question_id": "restaurant-waitlist.stay-nearby",
+        "version_sha256": "7867d63580feb61d2e8e840e6ea451bd0c7cf3816b052799a9c3ae79675a9a29",
+        "source_version": "8f79a1a5b7c77229fd57e625643859d88b9c3dffd7b392d6ab4b9b73e7c8c4cf",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:24.215Z"
+      },
+      "context": {
+        "en": "You have a fictional queue ticket; staff explain what to do while waiting.",
+        "zh-Hans": "已取到虚构号码牌，店员说明如何等候。",
+        "zh-Hant": "已取到虛構號碼牌，店員說明如何等候。"
+      },
+      "review_text": {
+        "三種問法": [
+          "お呼びするまで、店の入口付近でお待ちください。",
+          "番号をお呼びするまで、お店の入口の近くでお待ちください。",
+          "店の入口のそばで、お呼びするまでお待ちください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Wait nearby to be called",
+                "zh-Hans": "在附近等候叫号",
+                "zh-Hant": "在附近等候叫號"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Go shopping far away for an hour",
+                "zh-Hans": "先去远处购物一小时",
+                "zh-Hant": "先去遠處購物一小時"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Throw away the queue ticket",
+                "zh-Hans": "丢掉号码牌",
+                "zh-Hant": "丟掉號碼牌"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "店の入口付近 means near the shop entrance; wait there to be called.",
+            "zh-Hans": "店の入口付近是店门口附近；在此等候叫号。",
+            "zh-Hant": "店の入口付近是店門口附近；在此等候叫號。"
+          },
+          "followup_action": {
+            "en": "Wait near the entrance to be called.",
+            "zh-Hans": "在店入口附近等候叫号。",
+            "zh-Hant": "在店入口附近等候叫號。"
+          },
+          "id": "restaurant-waitlist.stay-nearby",
+          "learner_context": {
+            "en": "You have a fictional queue ticket; staff explain what to do while waiting.",
+            "zh-Hans": "已取到虚构号码牌，店员说明如何等候。",
+            "zh-Hant": "已取到虛構號碼牌，店員說明如何等候。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "restaurant-waitlist.stay-nearby.p1.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.stay-nearby.p1",
+              "role": "first",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "お呼びするまで、店の入口付近でお待ちください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.stay-nearby.p2.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.stay-nearby.p2",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "番号をお呼びするまで、お店の入口の近くでお待ちください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.stay-nearby.p3.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.stay-nearby.p3",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "fast_and_ambience_pending",
+              "text": "店の入口のそばで、お呼びするまでお待ちください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "ここで待ちます。",
+          "response_audio": {
+            "id": "restaurant-waitlist.stay-nearby.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "I will wait here.",
+            "zh-Hans": "我在这里等。",
+            "zh-Hant": "我在這裡等。"
+          },
+          "short_id": "stay-nearby",
+          "speaker": "店員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You have a fictional queue ticket; staff explain what to do while waiting.",
+            "before": "You have a fictional queue ticket; staff explain what to do while waiting.",
+            "correct_feedback": "店の入口付近 means near the shop entrance; wait there to be called.",
+            "original_context": "You have a fictional queue ticket; staff explain what to do while waiting.",
+            "response": "ここで待ちます。",
+            "response_translation": "I will wait here."
+          },
+          "zh-Hans": {
+            "after_example": "已取到虚构号码牌，店员说明如何等候。",
+            "before": "已取到虚构号码牌，店员说明如何等候。",
+            "correct_feedback": "店の入口付近是店门口附近；在此等候叫号。",
+            "original_context": "已取到虚构号码牌，店员说明如何等候。",
+            "response": "ここで待ちます。",
+            "response_translation": "我在这里等。"
+          },
+          "zh-Hant": {
+            "after_example": "已取到虛構號碼牌，店員說明如何等候。",
+            "before": "已取到虛構號碼牌，店員說明如何等候。",
+            "correct_feedback": "店の入口付近是店門口附近；在此等候叫號。",
+            "original_context": "已取到虛構號碼牌，店員說明如何等候。",
+            "response": "ここで待ちます。",
+            "response_translation": "我在這裡等。"
+          }
+        },
+        "解說": {
+          "en": "店の入口付近 means near the shop entrance; wait there to be called.",
+          "zh-Hans": "店の入口付近是店门口附近；在此等候叫号。",
+          "zh-Hant": "店の入口付近是店門口附近；在此等候叫號。"
+        },
+        "選項": [
+          "在店入口附近等候叫號 / 在店內座位等候叫號 / 在隔壁店門口等候叫號",
+          "在店入口附近等候叫号 / 在店内座位等候叫号 / 在隔壁店门口等候叫号",
+          "Wait near this shop entrance to be called / Wait at a seat inside the shop to be called / Wait at the neighbouring shop entrance to be called"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You have a fictional queue ticket; staff explain what to do while waiting.",
+          "zh-Hans": "已取到虚构号码牌，店员说明如何等候。",
+          "zh-Hant": "已取到虛構號碼牌，店員說明如何等候。"
+        },
+        "before": {
+          "en": "You have a fictional queue ticket; staff explain what to do while waiting.",
+          "zh-Hans": "已取到虚构号码牌，店员说明如何等候。",
+          "zh-Hant": "已取到虛構號碼牌，店員說明如何等候。"
+        }
+      },
+      "candidate_response": {
+        "audio": "790031e1d45fbec5f9909d0706cd07888ff9112ae4befc328a97fbfd55d6606a.mp3",
+        "text": "ここで待ちます。",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "clerk",
+        "clerk",
+        "clerk"
+      ]
+    },
+    {
+      "id": "restaurant-waitlist.counter-seat",
+      "version_sha256": "152ef94c870c8081a1cd83c4f137b2862aa8bd2dd7a1abb85658cc18fd579426",
+      "source_version": "468a7c79edbaee062bbb2eebe8b93334826fe53c17c2b93984ecbd1466979943",
+      "receipt": {
+        "question_id": "restaurant-waitlist.counter-seat",
+        "version_sha256": "152ef94c870c8081a1cd83c4f137b2862aa8bd2dd7a1abb85658cc18fd579426",
+        "source_version": "468a7c79edbaee062bbb2eebe8b93334826fe53c17c2b93984ecbd1466979943",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:30.882Z"
+      },
+      "context": {
+        "en": "You are at a restaurant reception. A staff member speaks.",
+        "zh-Hans": "你在餐厅接待处，店员开始说话。",
+        "zh-Hant": "你在餐廳接待處，店員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "カウンター席でもよろしいですか。",
+          "カウンターのお席でも大丈夫ですか。",
+          "カウンター席でよろしいでしょうか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "吧檯座位",
+                "headword": "カウンター席",
+                "id": "counter-seat",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Checks whether counter seats are acceptable",
+                "zh-Hans": "确认吧台座位可不可以",
+                "zh-Hant": "確認吧台座位可不可以"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Checks whether you want to pay",
+                "zh-Hans": "确认要不要付款",
+                "zh-Hant": "確認要不要付款"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Checks what you want to drink",
+                "zh-Hans": "确认想喝什么",
+                "zh-Hant": "確認想喝什麼"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "カウンター席 means counter seating.",
+            "zh-Hans": "カウンター席是吧台座位。",
+            "zh-Hant": "カウンター席是吧台座位。"
+          },
+          "followup_action": null,
+          "id": "restaurant-waitlist.counter-seat",
+          "learner_context": {
+            "en": "Both of you are willing to sit at the counter; staff check.",
+            "zh-Hans": "两人可以坐吧台；店员确认座位。",
+            "zh-Hant": "兩人可接受坐吧台；店員確認座位。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "restaurant-waitlist.counter-seat.p1.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.counter-seat.p1",
+              "role": "first",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "カウンター席でもよろしいですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.counter-seat.p2.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.counter-seat.p2",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "normal",
+              "text": "カウンターのお席でも大丈夫ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "restaurant-waitlist.counter-seat.p3.mp3",
+              "audio_status": "未製作",
+              "id": "restaurant-waitlist.counter-seat.p3",
+              "role": "review",
+              "speaker": "店員",
+              "speed": "fast_and_ambience_pending",
+              "text": "カウンター席でよろしいでしょうか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "カウンターで大丈夫です。",
+          "response_audio": {
+            "id": "restaurant-waitlist.counter-seat.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "The counter is fine.",
+            "zh-Hans": "坐吧台可以。",
+            "zh-Hant": "坐吧台可以。"
+          },
+          "short_id": "counter-seat",
+          "speaker": "店員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "Both of you are willing to sit at the counter; staff check.",
+            "before": "You are at a restaurant reception. A staff member speaks.",
+            "correct_feedback": "カウンター席 means counter seating.",
+            "original_context": "Both of you are willing to sit at the counter; staff check.",
+            "response": "カウンターで大丈夫です。",
+            "response_translation": "The counter is fine."
+          },
+          "zh-Hans": {
+            "after_example": "两人可以坐吧台；店员确认座位。",
+            "before": "你在餐厅接待处，店员开始说话。",
+            "correct_feedback": "カウンター席是吧台座位。",
+            "original_context": "两人可以坐吧台；店员确认座位。",
+            "response": "カウンターで大丈夫です。",
+            "response_translation": "坐吧台可以。"
+          },
+          "zh-Hant": {
+            "after_example": "兩人可接受坐吧台；店員確認座位。",
+            "before": "你在餐廳接待處，店員開始說話。",
+            "correct_feedback": "カウンター席是吧台座位。",
+            "original_context": "兩人可接受坐吧台；店員確認座位。",
+            "response": "カウンターで大丈夫です。",
+            "response_translation": "坐吧台可以。"
+          }
+        },
+        "解說": {
+          "en": "カウンター席 means counter seating.",
+          "zh-Hans": "カウンター席是吧台座位。",
+          "zh-Hant": "カウンター席是吧台座位。"
+        },
+        "選項": [
+          "確認吧台座位可不可以 / 確認要不要付款 / 確認想喝什麼",
+          "确认吧台座位可不可以 / 确认要不要付款 / 确认想喝什么",
+          "Checks whether counter seats are acceptable / Checks whether you want to pay / Checks what you want to drink"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "Both of you are willing to sit at the counter; staff check.",
+          "zh-Hans": "两人可以坐吧台；店员确认座位。",
+          "zh-Hant": "兩人可接受坐吧台；店員確認座位。"
+        },
+        "before": {
+          "en": "You are at a restaurant reception. A staff member speaks.",
+          "zh-Hans": "你在餐厅接待处，店员开始说话。",
+          "zh-Hant": "你在餐廳接待處，店員開始說話。"
+        }
+      },
+      "candidate_response": {
+        "audio": "8f007b864ac315f02d768b8f3308196a40ab7a7607fc6ee6b076dcadf469b1aa.mp3",
+        "text": "カウンターで大丈夫です。",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "clerk",
+        "clerk",
+        "clerk"
+      ]
+    }
+  ],
+  "estimated_wait_later_acceptance": {
+    "original_receipt": "# 餐廳候位題前審稿\n\n本頁版本識別（非完整題目版本）：8ab672f11611cd219346543c7407bbfd07a5d940d65e3f07dfb157333e12baa4\n候選檔案：native-jp-batch-v5-candidates-v3-2026-12-10/estimated-wait-proposed-before.json\n候選檔案 SHA-256：677e05fa04c3332302f45819a7d3fe8b15d25dec11f7adc1987bf913fcbe1378\n完整現行題目版本未綁定；套用前須重新核對\n決定：採用\n意見：\n",
+    "sha256": "b5f84218ee4fd2bc23a0ea2abd6a0e4403d3beffe82aef1aaeabc3ee721ffea5",
+    "integration_evidence": {
+      "releaseable": false,
+      "may_render": false,
+      "type": "isolated_candidate_not_runtime",
+      "source_pins": {
+        "intake": {
+          "path": "docs/content/scenes-three-audiences/user-wait-beach-decisions-intake-2026-12-16/DO-NOT-SHIP-intake-and-wait-candidate.json",
+          "sha256": "ab7e298c47a14a7b38be66249f11a30722006cffb2891eaab471be319a3a3684"
+        },
+        "source_scene": {
+          "path": "docs/content/scenes-three-audiences/native-jp-batch-v5-candidates-v3-2026-12-10/DO-NOT-SHIP-batch/scenes/restaurant-waitlist.json",
+          "sha256": "aa8555ce2c5c62af45b7e294c654d5e22b38275a1778f9f5ba575771fc576a46"
+        },
+        "v1_scene": {
+          "path": "docs/content/scenes-three-audiences/estimated-wait-native-isolated-2026-12-16/DO-NOT-SHIP-batch/scenes/restaurant-waitlist.json",
+          "sha256": "b8f0c32c8c5aa752349ae3669168f3eb63daec4924aef0553c5446a8d5bcfa3c"
+        },
+        "ios_content": {
+          "path": "tuji-ios/Tuji/Core/Scenes/SceneContent.swift",
+          "sha256": "ad3fe27356f8081c4700de12f6a3b32aefbd8cd943cfb4c9e50e7d5c71e25baf"
+        },
+        "android_content": {
+          "path": "tuji-android/core/scenes/src/main/kotlin/app/tuji/android/core/scenes/SceneContent.kt",
+          "sha256": "9a735e05b7df3e188cfe2988f1b93c77b3de991b076cc0f621bca401016b332e"
+        }
+      },
+      "question_id": "restaurant-waitlist.estimated-wait",
+      "six_changed_fields": [
+        {
+          "pointer": "/questions/3/goal/en",
+          "old": "You are on the list and ask how long the approximate wait is.",
+          "new": "You are waiting for a table; the staff member explains the waiting arrangements."
+        },
+        {
+          "pointer": "/questions/3/goal/zh-Hans",
+          "old": "已登记候位，询问约等多久；时间只是估计。",
+          "new": "你在餐厅候位，店员说明等候安排。"
+        },
+        {
+          "pointer": "/questions/3/goal/zh-Hant",
+          "old": "已登記候位，詢問約等多久；時間只是估計。",
+          "new": "你在餐廳候位，店員說明等候安排。"
+        },
+        {
+          "pointer": "/questions/3/reviewedContext/before/en",
+          "old": "You are on the list and ask how long the approximate wait is.",
+          "new": "You are waiting for a table; the staff member explains the waiting arrangements."
+        },
+        {
+          "pointer": "/questions/3/reviewedContext/before/zh-Hans",
+          "old": "已登记候位，询问约等多久；时间只是估计。",
+          "new": "你在餐厅候位，店员说明等候安排。"
+        },
+        {
+          "pointer": "/questions/3/reviewedContext/before/zh-Hant",
+          "old": "已登記候位，詢問約等多久；時間只是估計。",
+          "new": "你在餐廳候位，店員說明等候安排。"
+        }
+      ],
+      "candidate_scene_sha256": "9fa7cb5a4ff41afad7b9f8cc2a14d7bb53fd8a1a2870fea9c7119a6a2d196098",
+      "file_comparison": [
+        {
+          "path": "DO-NOT-SHIP-evidence.json",
+          "base_sha256": "776f17ec951569fab124facd6eba2fb073e0e6eeb95b1373318073ae046bf65d",
+          "candidate_sha256": "776f17ec951569fab124facd6eba2fb073e0e6eeb95b1373318073ae046bf65d",
+          "same": true
+        },
+        {
+          "path": "audio/003679be08a62f97a5b1e20de4f8b74d19838bd963c824d2e110b2fc38f83431.mp3",
+          "base_sha256": "003679be08a62f97a5b1e20de4f8b74d19838bd963c824d2e110b2fc38f83431",
+          "candidate_sha256": "003679be08a62f97a5b1e20de4f8b74d19838bd963c824d2e110b2fc38f83431",
+          "same": true
+        },
+        {
+          "path": "audio/0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072.mp3",
+          "base_sha256": "0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072",
+          "candidate_sha256": "0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072",
+          "same": true
+        },
+        {
+          "path": "audio/140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7.mp3",
+          "base_sha256": "140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7",
+          "candidate_sha256": "140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7",
+          "same": true
+        },
+        {
+          "path": "audio/14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9.mp3",
+          "base_sha256": "14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9",
+          "candidate_sha256": "14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9",
+          "same": true
+        },
+        {
+          "path": "audio/1bcf2bf0dcaf380054738d8e138e2a24f2ff9d69230af834fdccae5061dbd530.mp3",
+          "base_sha256": "1bcf2bf0dcaf380054738d8e138e2a24f2ff9d69230af834fdccae5061dbd530",
+          "candidate_sha256": "1bcf2bf0dcaf380054738d8e138e2a24f2ff9d69230af834fdccae5061dbd530",
+          "same": true
+        },
+        {
+          "path": "audio/1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de.mp3",
+          "base_sha256": "1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de",
+          "candidate_sha256": "1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de",
+          "same": true
+        },
+        {
+          "path": "audio/1c74518be30f79aa3ab25ae174b7368271c863c33bd61982dd85305c57a2af72.mp3",
+          "base_sha256": "1c74518be30f79aa3ab25ae174b7368271c863c33bd61982dd85305c57a2af72",
+          "candidate_sha256": "1c74518be30f79aa3ab25ae174b7368271c863c33bd61982dd85305c57a2af72",
+          "same": true
+        },
+        {
+          "path": "audio/1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc.mp3",
+          "base_sha256": "1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc",
+          "candidate_sha256": "1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc",
+          "same": true
+        },
+        {
+          "path": "audio/1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c.mp3",
+          "base_sha256": "1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c",
+          "candidate_sha256": "1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c",
+          "same": true
+        },
+        {
+          "path": "audio/21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab.mp3",
+          "base_sha256": "21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab",
+          "candidate_sha256": "21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab",
+          "same": true
+        },
+        {
+          "path": "audio/2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488.mp3",
+          "base_sha256": "2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488",
+          "candidate_sha256": "2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488",
+          "same": true
+        },
+        {
+          "path": "audio/25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2.mp3",
+          "base_sha256": "25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2",
+          "candidate_sha256": "25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2",
+          "same": true
+        },
+        {
+          "path": "audio/29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9.mp3",
+          "base_sha256": "29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9",
+          "candidate_sha256": "29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9",
+          "same": true
+        },
+        {
+          "path": "audio/2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9.mp3",
+          "base_sha256": "2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9",
+          "candidate_sha256": "2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9",
+          "same": true
+        },
+        {
+          "path": "audio/2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9.mp3",
+          "base_sha256": "2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9",
+          "candidate_sha256": "2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9",
+          "same": true
+        },
+        {
+          "path": "audio/39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02.mp3",
+          "base_sha256": "39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02",
+          "candidate_sha256": "39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02",
+          "same": true
+        },
+        {
+          "path": "audio/40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1.mp3",
+          "base_sha256": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1",
+          "candidate_sha256": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1",
+          "same": true
+        },
+        {
+          "path": "audio/4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41.mp3",
+          "base_sha256": "4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41",
+          "candidate_sha256": "4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41",
+          "same": true
+        },
+        {
+          "path": "audio/47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9.mp3",
+          "base_sha256": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+          "candidate_sha256": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+          "same": true
+        },
+        {
+          "path": "audio/48859fa2f482172de115be86536d5ba43395592b846396f704dedef794453534.mp3",
+          "base_sha256": "48859fa2f482172de115be86536d5ba43395592b846396f704dedef794453534",
+          "candidate_sha256": "48859fa2f482172de115be86536d5ba43395592b846396f704dedef794453534",
+          "same": true
+        },
+        {
+          "path": "audio/52391dd7e2e48bbb3508204d01fec5ebc5d1f8c951d5289b7e9f914ba6298ef3.mp3",
+          "base_sha256": "52391dd7e2e48bbb3508204d01fec5ebc5d1f8c951d5289b7e9f914ba6298ef3",
+          "candidate_sha256": "52391dd7e2e48bbb3508204d01fec5ebc5d1f8c951d5289b7e9f914ba6298ef3",
+          "same": true
+        },
+        {
+          "path": "audio/5391289484bcd85407e69e8af8885522f55db6f7e946300e9f495cd3b6ea283b.mp3",
+          "base_sha256": "5391289484bcd85407e69e8af8885522f55db6f7e946300e9f495cd3b6ea283b",
+          "candidate_sha256": "5391289484bcd85407e69e8af8885522f55db6f7e946300e9f495cd3b6ea283b",
+          "same": true
+        },
+        {
+          "path": "audio/53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42.mp3",
+          "base_sha256": "53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42",
+          "candidate_sha256": "53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42",
+          "same": true
+        },
+        {
+          "path": "audio/58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90.mp3",
+          "base_sha256": "58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90",
+          "candidate_sha256": "58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90",
+          "same": true
+        },
+        {
+          "path": "audio/597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c.mp3",
+          "base_sha256": "597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c",
+          "candidate_sha256": "597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c",
+          "same": true
+        },
+        {
+          "path": "audio/59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3.mp3",
+          "base_sha256": "59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3",
+          "candidate_sha256": "59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3",
+          "same": true
+        },
+        {
+          "path": "audio/5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03.mp3",
+          "base_sha256": "5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03",
+          "candidate_sha256": "5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03",
+          "same": true
+        },
+        {
+          "path": "audio/603fdfec2f826649574f95a8f105976d0228a36b471ea701e912b56f8cae576d.mp3",
+          "base_sha256": "603fdfec2f826649574f95a8f105976d0228a36b471ea701e912b56f8cae576d",
+          "candidate_sha256": "603fdfec2f826649574f95a8f105976d0228a36b471ea701e912b56f8cae576d",
+          "same": true
+        },
+        {
+          "path": "audio/6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163.mp3",
+          "base_sha256": "6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163",
+          "candidate_sha256": "6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163",
+          "same": true
+        },
+        {
+          "path": "audio/6cd462ba360b281ffaaff25eb6d29fc030dfd3c6e4cb846a815e2d7a2bf4ddd5.mp3",
+          "base_sha256": "6cd462ba360b281ffaaff25eb6d29fc030dfd3c6e4cb846a815e2d7a2bf4ddd5",
+          "candidate_sha256": "6cd462ba360b281ffaaff25eb6d29fc030dfd3c6e4cb846a815e2d7a2bf4ddd5",
+          "same": true
+        },
+        {
+          "path": "audio/6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad.mp3",
+          "base_sha256": "6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad",
+          "candidate_sha256": "6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad",
+          "same": true
+        },
+        {
+          "path": "audio/6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9.mp3",
+          "base_sha256": "6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9",
+          "candidate_sha256": "6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9",
+          "same": true
+        },
+        {
+          "path": "audio/790031e1d45fbec5f9909d0706cd07888ff9112ae4befc328a97fbfd55d6606a.mp3",
+          "base_sha256": "790031e1d45fbec5f9909d0706cd07888ff9112ae4befc328a97fbfd55d6606a",
+          "candidate_sha256": "790031e1d45fbec5f9909d0706cd07888ff9112ae4befc328a97fbfd55d6606a",
+          "same": true
+        },
+        {
+          "path": "audio/7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56.mp3",
+          "base_sha256": "7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56",
+          "candidate_sha256": "7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56",
+          "same": true
+        },
+        {
+          "path": "audio/7e3d19370433a92b04c8ee5d6c86fe1a0293017bc39e9a6fb86d378bfb9c4a11.mp3",
+          "base_sha256": "7e3d19370433a92b04c8ee5d6c86fe1a0293017bc39e9a6fb86d378bfb9c4a11",
+          "candidate_sha256": "7e3d19370433a92b04c8ee5d6c86fe1a0293017bc39e9a6fb86d378bfb9c4a11",
+          "same": true
+        },
+        {
+          "path": "audio/80d6b2f64132d2c4d53c97206b40d139e54d5278add76688856a37552df1de0f.mp3",
+          "base_sha256": "80d6b2f64132d2c4d53c97206b40d139e54d5278add76688856a37552df1de0f",
+          "candidate_sha256": "80d6b2f64132d2c4d53c97206b40d139e54d5278add76688856a37552df1de0f",
+          "same": true
+        },
+        {
+          "path": "audio/86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270.mp3",
+          "base_sha256": "86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270",
+          "candidate_sha256": "86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270",
+          "same": true
+        },
+        {
+          "path": "audio/8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31.mp3",
+          "base_sha256": "8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31",
+          "candidate_sha256": "8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31",
+          "same": true
+        },
+        {
+          "path": "audio/8a91122589de73b172ff4382a09e496c4c72d7c140e33612d3c3804e2b31d929.mp3",
+          "base_sha256": "8a91122589de73b172ff4382a09e496c4c72d7c140e33612d3c3804e2b31d929",
+          "candidate_sha256": "8a91122589de73b172ff4382a09e496c4c72d7c140e33612d3c3804e2b31d929",
+          "same": true
+        },
+        {
+          "path": "audio/8b6510ac573e4b86b8343ebd33a63e893e2c5703f6cd6161e3086910c11001a7.mp3",
+          "base_sha256": "8b6510ac573e4b86b8343ebd33a63e893e2c5703f6cd6161e3086910c11001a7",
+          "candidate_sha256": "8b6510ac573e4b86b8343ebd33a63e893e2c5703f6cd6161e3086910c11001a7",
+          "same": true
+        },
+        {
+          "path": "audio/8f007b864ac315f02d768b8f3308196a40ab7a7607fc6ee6b076dcadf469b1aa.mp3",
+          "base_sha256": "8f007b864ac315f02d768b8f3308196a40ab7a7607fc6ee6b076dcadf469b1aa",
+          "candidate_sha256": "8f007b864ac315f02d768b8f3308196a40ab7a7607fc6ee6b076dcadf469b1aa",
+          "same": true
+        },
+        {
+          "path": "audio/94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7.mp3",
+          "base_sha256": "94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7",
+          "candidate_sha256": "94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7",
+          "same": true
+        },
+        {
+          "path": "audio/95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d.mp3",
+          "base_sha256": "95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d",
+          "candidate_sha256": "95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d",
+          "same": true
+        },
+        {
+          "path": "audio/9ece9814f3022e5976874fd7b66438703c636976adb7bf682484eca129bf1e8d.mp3",
+          "base_sha256": "9ece9814f3022e5976874fd7b66438703c636976adb7bf682484eca129bf1e8d",
+          "candidate_sha256": "9ece9814f3022e5976874fd7b66438703c636976adb7bf682484eca129bf1e8d",
+          "same": true
+        },
+        {
+          "path": "audio/9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784.mp3",
+          "base_sha256": "9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784",
+          "candidate_sha256": "9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784",
+          "same": true
+        },
+        {
+          "path": "audio/a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00.mp3",
+          "base_sha256": "a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00",
+          "candidate_sha256": "a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00",
+          "same": true
+        },
+        {
+          "path": "audio/a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85.mp3",
+          "base_sha256": "a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85",
+          "candidate_sha256": "a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85",
+          "same": true
+        },
+        {
+          "path": "audio/a5988e6ae6bead04823029fff494b88f66e2bb2e414003f7575cf6c1751b0fd0.mp3",
+          "base_sha256": "a5988e6ae6bead04823029fff494b88f66e2bb2e414003f7575cf6c1751b0fd0",
+          "candidate_sha256": "a5988e6ae6bead04823029fff494b88f66e2bb2e414003f7575cf6c1751b0fd0",
+          "same": true
+        },
+        {
+          "path": "audio/a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403.mp3",
+          "base_sha256": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+          "candidate_sha256": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+          "same": true
+        },
+        {
+          "path": "audio/b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913.mp3",
+          "base_sha256": "b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913",
+          "candidate_sha256": "b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913",
+          "same": true
+        },
+        {
+          "path": "audio/b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace.mp3",
+          "base_sha256": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+          "candidate_sha256": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+          "same": true
+        },
+        {
+          "path": "audio/bc31d2f8a1d1f28063a4b1bd2b3092fbf67d36aa31b4a7b68c479fc29c9f3eec.mp3",
+          "base_sha256": "bc31d2f8a1d1f28063a4b1bd2b3092fbf67d36aa31b4a7b68c479fc29c9f3eec",
+          "candidate_sha256": "bc31d2f8a1d1f28063a4b1bd2b3092fbf67d36aa31b4a7b68c479fc29c9f3eec",
+          "same": true
+        },
+        {
+          "path": "audio/c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b.mp3",
+          "base_sha256": "c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b",
+          "candidate_sha256": "c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b",
+          "same": true
+        },
+        {
+          "path": "audio/c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8.mp3",
+          "base_sha256": "c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8",
+          "candidate_sha256": "c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8",
+          "same": true
+        },
+        {
+          "path": "audio/c8e3840c4bbe7a43e8cf9e5238956b1c62fe7a5edeb7a3e1d6326d350d688f19.mp3",
+          "base_sha256": "c8e3840c4bbe7a43e8cf9e5238956b1c62fe7a5edeb7a3e1d6326d350d688f19",
+          "candidate_sha256": "c8e3840c4bbe7a43e8cf9e5238956b1c62fe7a5edeb7a3e1d6326d350d688f19",
+          "same": true
+        },
+        {
+          "path": "audio/ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230.mp3",
+          "base_sha256": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+          "candidate_sha256": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+          "same": true
+        },
+        {
+          "path": "audio/cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789.mp3",
+          "base_sha256": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789",
+          "candidate_sha256": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789",
+          "same": true
+        },
+        {
+          "path": "audio/d1a8b8b16d7e78c061e56cf1d4d54f34e92882ac815d4b44fdb45ddd2ab34699.mp3",
+          "base_sha256": "d1a8b8b16d7e78c061e56cf1d4d54f34e92882ac815d4b44fdb45ddd2ab34699",
+          "candidate_sha256": "d1a8b8b16d7e78c061e56cf1d4d54f34e92882ac815d4b44fdb45ddd2ab34699",
+          "same": true
+        },
+        {
+          "path": "audio/d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930.mp3",
+          "base_sha256": "d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930",
+          "candidate_sha256": "d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930",
+          "same": true
+        },
+        {
+          "path": "audio/e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36.mp3",
+          "base_sha256": "e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36",
+          "candidate_sha256": "e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36",
+          "same": true
+        },
+        {
+          "path": "audio/ed7696bde9dffeb600644994dd1a32ed3ac19c6d5b7b3d75d32354948ac331b9.mp3",
+          "base_sha256": "ed7696bde9dffeb600644994dd1a32ed3ac19c6d5b7b3d75d32354948ac331b9",
+          "candidate_sha256": "ed7696bde9dffeb600644994dd1a32ed3ac19c6d5b7b3d75d32354948ac331b9",
+          "same": true
+        },
+        {
+          "path": "audio/f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c.mp3",
+          "base_sha256": "f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c",
+          "candidate_sha256": "f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c",
+          "same": true
+        },
+        {
+          "path": "audio/f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d.mp3",
+          "base_sha256": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d",
+          "candidate_sha256": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d",
+          "same": true
+        },
+        {
+          "path": "audio/f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9.mp3",
+          "base_sha256": "f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9",
+          "candidate_sha256": "f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9",
+          "same": true
+        },
+        {
+          "path": "audio/f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a.mp3",
+          "base_sha256": "f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a",
+          "candidate_sha256": "f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a",
+          "same": true
+        },
+        {
+          "path": "audio/f59531ee749f60bf5303bd9361c980bde7667635b08052a08b7f7ace48f49bed.mp3",
+          "base_sha256": "f59531ee749f60bf5303bd9361c980bde7667635b08052a08b7f7ace48f49bed",
+          "candidate_sha256": "f59531ee749f60bf5303bd9361c980bde7667635b08052a08b7f7ace48f49bed",
+          "same": true
+        },
+        {
+          "path": "audio/f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c.mp3",
+          "base_sha256": "f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c",
+          "candidate_sha256": "f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c",
+          "same": true
+        },
+        {
+          "path": "audio/f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155.mp3",
+          "base_sha256": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+          "candidate_sha256": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+          "same": true
+        },
+        {
+          "path": "audio/f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192.mp3",
+          "base_sha256": "f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192",
+          "candidate_sha256": "f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192",
+          "same": true
+        },
+        {
+          "path": "audio/f8f698885461642cddfbc5a9a66850a5988aec17cbe1bd15af95c47a69782d60.mp3",
+          "base_sha256": "f8f698885461642cddfbc5a9a66850a5988aec17cbe1bd15af95c47a69782d60",
+          "candidate_sha256": "f8f698885461642cddfbc5a9a66850a5988aec17cbe1bd15af95c47a69782d60",
+          "same": true
+        },
+        {
+          "path": "audio/fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b.mp3",
+          "base_sha256": "fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b",
+          "candidate_sha256": "fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b",
+          "same": true
+        },
+        {
+          "path": "audio/fd64a986313212e04e1cfc393534352c2a52ee263e414afae9501d7f6b5e4d57.mp3",
+          "base_sha256": "fd64a986313212e04e1cfc393534352c2a52ee263e414afae9501d7f6b5e4d57",
+          "candidate_sha256": "fd64a986313212e04e1cfc393534352c2a52ee263e414afae9501d7f6b5e4d57",
+          "same": true
+        },
+        {
+          "path": "scenes/restaurant-waitlist.json",
+          "base_sha256": "aa8555ce2c5c62af45b7e294c654d5e22b38275a1778f9f5ba575771fc576a46",
+          "candidate_sha256": "9fa7cb5a4ff41afad7b9f8cc2a14d7bb53fd8a1a2870fea9c7119a6a2d196098",
+          "same": false
+        },
+        {
+          "path": "scenes/station-transfer.json",
+          "base_sha256": "44523e1fcf4d5d461691b642658ca08a6a7fa69914eb934909efb1dd71686a9b",
+          "candidate_sha256": "44523e1fcf4d5d461691b642658ca08a6a7fa69914eb934909efb1dd71686a9b",
+          "same": true
+        },
+        {
+          "path": "scenes/timed-entry-tickets.json",
+          "base_sha256": "713f0ce9c89ee67631039b04deccd8d05624e5ff2283a9de0eb220c2b2e6649c",
+          "candidate_sha256": "713f0ce9c89ee67631039b04deccd8d05624e5ff2283a9de0eb220c2b2e6649c",
+          "same": true
+        }
+      ],
+      "contract_note": "The current schema-4 non-staged real-estate-agent allowlist requires reviewedContext.before == goal; this precedent does not authorize or establish schema-5 restaurant runtime behavior. Original candidate already had equal before and goal; synchronization preserves that observed model relationship.",
+      "validation": "Restoring the six source fields yields the same parsed original scene; other files have identical bytes. No test seam was introduced or run.",
+      "blockers": [
+        "formal schema5 guard remains closed; no App integration",
+        "visual before leakage and actual UI behavior unverified",
+        "reviewed source version and old decisions cannot automatically migrate",
+        "rights, native, accessibility, device and entitlements pending",
+        "confirmed audio must not be replayed"
+      ]
+    },
+    "integration_evidence_sha256": "37bf1821e28b6cb89c273c0073dd4de04949687576490fb364ea7707546c5474",
+    "accepted_before": {
+      "zh-Hant": "你在餐廳候位，店員說明等候安排。",
+      "zh-Hans": "你在餐厅候位，店员说明等候安排。",
+      "en": "You are waiting for a table; the staff member explains the waiting arrangements."
+    },
+    "prior_context_is_historical": true
+  }
+}

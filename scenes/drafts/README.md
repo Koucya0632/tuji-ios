@@ -14,8 +14,8 @@
 - [度假村旅館房務（日本打工）](resort-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](resort-housekeeping-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
 - [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [圖鑑逐題候選](airport-bus-atlas-handoff-2026-12-17.md)（條件候選，未綁定）。 [視覺來源及權利交接](airport-bus-visual-provenance-2026-12-17.md)（待獨審、權利與時序未驗）。 [結構化內容工作包](airport-bus-authoring-work/README.md)（來源限定複核完成；不得發布）。
 - [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](station-transfer-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](station-transfer-authoring-work/README.md)（來源限定複核完成；不得發布）。
-- [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。
-- [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
+- [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](city-bus-authoring-work/README.md)（待獨審、不可發布）。
+- [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](restaurant-waitlist-authoring-work/README.md)（待獨審、不可發布）。
 - [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](timed-entry-tickets-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](timed-entry-tickets-authoring-work/README.md)（來源限定複核完成；不得發布）。
 - [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-university-enrolment-normalized-working.md)（非正式格式；來源與待決見頁）。 [8533 限定來源重核（2026-12-17）](au-8533-recheck-2026-12-17.md)：完整現行編纂與個別適用仍待核。
 - [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-bank-account-normalized-working.md)（非正式格式；來源與待決見頁）。

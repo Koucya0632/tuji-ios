@@ -1,0 +1,20 @@
+# city-bus：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為可編輯的未完成 schema 3 工作稿，非正式內容；題前／答後、回應譯文、動作及受審資料原文完整保存在 `review-sidecar.json`，含既有圖片清冊、審稿頁原文與程式供追查，不等於可直接呈現題前。用戶題級採用不推逐語聽審、權利或 UI 採用。
+
+六題受審資料 SHA `c7035bfd67924a59aa40bf6d6807d4094ca52fe110b9a60ef195f4454cc36e24`、12/07 原始收件 SHA `15e08a459d30d518100f6cd2f5f6c3bcae4377fe8cca14b13e1915462f651457`，逐題 ID、題版及來源版本一對一相符；固定隔離候選 SHA `bcddd6914d8cd0f0bb205be7037e1aea2395fe081e946f1baeee636895087254` 僅為欄位和聲線對照，不代表 schema 3 實作。有外層審稿選項時優先逐語比對，候選新賦 ID 只表明內容工程對應，並非歷史 ID 或使用者審過識別碼；其餘歷史 ID 依來源內部選項和正選記錄。巴士 23 音檔含六題三問法與五段回應；`stop-button` 是純動作、無口語，故保留空回應而不捏造。driver／announcement 角色不在現行 enum，工作稿未填 speaker，原角色保留 sidecar。播放問法時 IC 讀卡機箭頭顯示；前後門不洩答，停車後換零錢、車廂廣播與實際操作的時序均保留側車，不把模擬動作稱已完成。
+
+`schemaVersion: 3`／`revision: 1` 表示新工作稿目標格式和初始版本，並不解除 blocker。題級已採用的題前作工作稿 goal，後續候選不自動採用；目的地、客群及權益沿隔離候選，須另核採用範圍。未核定標題、摘要與圖鑑引用，因此不假填 title、summary、wordIds。題目 ID 不變。背景、圖片與箭頭是審稿素材，使用權、防洩答、手機、讀屏和實際動作／同步均未證。
+
+音軌複製自既有固定隔離候選，逐 bytes 雜湊核對對應題／問法，名稱只在工作包依題 ID 調整；文字、聲線、原資料路徑及 SHA 見 `audio-evidence.json`。不播放、解碼或生成；雜湊不證音訊聽審或權利，也不擴大已採音訊的免重聽範圍。
+
+## 隔離純資料驗證
+
+以臨時目錄重命名為 `city-bus.json` 並附該工作包音檔，執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整結果](validator.log)未通過：缺 title／summary、六題 wordIds、18 個 driver／announcement speaker 欄位及 stop-button 無口語回應；因 speaker 欄缺失，不能以日誌未列同聲線推定該規則通過。 沒有更換音軌或放寬規則；該驗證不代表實際 UI、音訊、權利或盲測通過。
+
+## 固定 SHA-256
+
+- scene-working.json `e24fe9ea099afcca0d3e19164d81c86c3537cb7dd22778caf90c361a0a293083`
+- review-sidecar.json `cb98d1d44857d4daac0897bb12c7744001a59641a1c69447806b5f007980cada`
+- audio-evidence.json `0597f8a2f69ed4b4dc068dc2768060f4cda79feab8522eecf6e78764daea6dbd`
+- validator.log `745fb4823b3ff9be60b404764f1d5e3fbdc899694f749118d24a44c7fcefc1fc`
