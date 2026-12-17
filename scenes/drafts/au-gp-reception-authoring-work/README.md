@@ -1,0 +1,20 @@
+# au-gp-reception：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+
+固定來源 SHA `92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f`、原始題級收件 SHA `1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed`、隔離候選 SHA `c64b6789bd50b3fea6a90340c9248632e2445ce332b49243ce7cb8463dd479da`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。insurance 的 have／covered 語義及診所成本、保險範圍待專業和用戶審核，不推全民 Medicare 或個人資格；動作示意不等於真實提交。
+
+`schemaVersion: 3`、`revision: 1` 僅為目標格式與新場初版，不代表可發布。目標客群及權益沿隔離候選，仍需正式核定；title、summary、wordIds 未核定不填。五場以 `tuji-track-sha256` 為內部音軌綁定而非正式問法 ID，未假定其可用作正式 ID，完整綁定留側車／音訊證據；需要產品確認 ID 與進度。原題 ID 不變。舊例及待決內容不得視為產品定案；題前不得提前展示答案或答後個案。
+
+`audio-evidence.json` 固定 24 筆音訊文字、來源、聲線及 SHA；工作檔只核 bytes 並複製，不播放、解碼或生成，不以雜湊冒稱已聽審、授權或擴大免重聽。純動作不造口語。圖像、角色、制度、安全、字幕與動作時序需另核。
+
+## 隔離純資料驗證
+
+臨時目錄以 `au-gp-reception.json` 和工作包音檔執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整結果](validator.log)有 38 行問題，未通過，涵蓋 title、summary、wordIds，部分問法正式 ID、角色／聲線和無口語回應等；逐項以日誌為準。無效或缺失前置欄位可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+
+## 固定 SHA-256
+
+- scene-working.json `dbabb3f50de4fa270d1f5474283c6a0fae74716aac8f0f3a22663e27c6ed0633`
+- review-sidecar.json `09d1da6b24cc0b8d9113ed65a75488ffff0e1d56a32292a3e76b8c5434d556f8`
+- audio-evidence.json `51523d614858460d7e4051070eab8ea466055262211677105e3219f3e7cef4a3`
+- validator.log `7d5e9f0a0d9b5081b6da38da1f5f1f567d86fc36ef64cc136892c6f273ee083d`

@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 3,
+  "id": "au-gp-reception",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "working-holiday",
+      "travel"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "au-gp-reception.first-visit",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構診所櫃台。",
+        "zh-Hans": "你在虚构诊所柜台。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问是否初次到诊所",
+            "zh-Hant": "詢問是否初次到診所"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问是否有电话",
+            "zh-Hant": "詢問是否有電話"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问是否住在附近",
+            "zh-Hant": "詢問是否住在附近"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问是否初次到诊所。",
+        "zh-Hant": "詢問是否初次到診所。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Is this your first visit to the clinic?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Is it your first time at this clinic?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Is this your first visit here?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "This is my first visit.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-gp-reception.first-visit.response.mp3"
+      }
+    },
+    {
+      "id": "au-gp-reception.insurance",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構診所櫃台。",
+        "zh-Hans": "你在虚构诊所柜台。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问持有 Medicare 或 OSHC",
+            "zh-Hant": "詢問持有 Medicare 或 OSHC"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问是否有护照或驾照",
+            "zh-Hant": "詢問是否有護照或駕照"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问是否有学生证或房卡",
+            "zh-Hant": "詢問是否有學生證或房卡"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问持有 Medicare 或 OSHC。",
+        "zh-Hant": "詢問持有 Medicare 或 OSHC。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Do you have Medicare or OSHC?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Are you covered by Medicare or OSHC?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Do you have Medicare or overseas student health cover?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "I have OSHC.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-gp-reception.insurance.response.mp3"
+      }
+    },
+    {
+      "id": "au-gp-reception.new-patient-form",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "櫃台遞出一張虛構表單。",
+        "zh-Hans": "柜台递出一张虚构表格。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "填写新病人表格",
+            "zh-Hant": "填寫新病人表單"
+          }
+        },
+        {
+          "correct": false,
+          "id": "insurance-claim",
+          "text": {
+            "zh-Hans": "填写保险理赔表",
+            "zh-Hant": "填寫保險理賠表"
+          }
+        },
+        {
+          "correct": false,
+          "id": "appointment-change",
+          "text": {
+            "zh-Hans": "填写预约更改表",
+            "zh-Hant": "填寫預約更改表"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "填写新病人表格。",
+        "zh-Hant": "填寫新病人表單。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please fill in this new patient form.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Could you complete this new patient form?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Please complete the form for new patients.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Okay.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-gp-reception.new-patient-form.response.mp3"
+      }
+    },
+    {
+      "id": "au-gp-reception.delay",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。",
+        "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "医生约晚二十分钟",
+            "zh-Hant": "醫師約晚二十分鐘"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "医生提前二十分钟",
+            "zh-Hant": "醫師提早二十分鐘"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "预约改到明天",
+            "zh-Hant": "預約改到明天"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "医生约晚二十分钟。",
+        "zh-Hant": "醫師約晚二十分鐘。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The doctor is running about twenty minutes late.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "The doctor is about twenty minutes behind schedule.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "There’s about a twenty-minute delay for the doctor.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Twenty minutes, thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-gp-reception.delay.response.mp3"
+      }
+    },
+    {
+      "id": "au-gp-reception.fees",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構診所詢問本次看診的費用與保險安排。",
+        "zh-Hans": "你在虚构诊所询问本次就诊的费用与保险安排。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "付 80 元后向 OSHC 保险公司申请理赔",
+            "zh-Hant": "付 80 元後向 OSHC 保險公司申請理賠"
+          }
+        },
+        {
+          "correct": false,
+          "id": "claim-school",
+          "text": {
+            "zh-Hans": "付 80 元后向学校申请理赔",
+            "zh-Hant": "付 80 元後向學校申請理賠"
+          }
+        },
+        {
+          "correct": false,
+          "id": "claim-first",
+          "text": {
+            "zh-Hans": "先向保险公司申请理赔，再付款给诊所",
+            "zh-Hant": "先向保險公司申請理賠，再付款給診所"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "此例需先付 80 澳元，再向 OSHC 保险公司申请理赔。能否理赔及金额由保单决定，其他诊所也可能直接结算。",
+        "zh-Hant": "此例需先付 80 澳元，再向 OSHC 保險公司申請理賠。可理賠與否及金額由保單決定，其他診所也可能直接結算。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-gp-reception.fees.response.mp3"
+      }
+    },
+    {
+      "id": "au-gp-reception.wait",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "櫃台完成登記後對你說話。",
+        "zh-Hans": "柜台完成登记后对你说话。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "坐下等候",
+            "zh-Hant": "坐下等候"
+          }
+        },
+        {
+          "correct": false,
+          "id": "standing",
+          "text": {
+            "zh-Hans": "站着在这里等候",
+            "zh-Hant": "站著在這裡等候"
+          }
+        },
+        {
+          "correct": false,
+          "id": "leave",
+          "text": {
+            "zh-Hans": "坐一下就可离开，不用等候",
+            "zh-Hant": "坐一下就可離開，不用等候"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "坐下等候。",
+        "zh-Hant": "坐下等候。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please take a seat and wait.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Please have a seat and wait here.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Take a seat and wait here, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-gp-reception.wait.response.mp3"
+      }
+    }
+  ]
+}

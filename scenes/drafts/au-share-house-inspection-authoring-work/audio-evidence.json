@@ -1,0 +1,244 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:75b448c6c1bcb4cf96799f3fbe268b960f16937ac62c7577425e38a6678929b7",
+      "question_id": "au-share-house-inspection.move-in",
+      "text": "When are you looking to move in?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p1.mp3",
+      "working_file": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fbf763ec2dc20ace8ece2182ed64bb5e2b4029c38e13aaa2cac374ccff19b442",
+      "question_id": "au-share-house-inspection.move-in",
+      "text": "When would you like to move in?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p2.mp3",
+      "working_file": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f8344744bd1b714251fddf9072e8277cefd8b81329adcf8afbec6a2378f709a3",
+      "question_id": "au-share-house-inspection.move-in",
+      "text": "What date are you hoping to move in?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p3-fast-mix.mp3",
+      "working_file": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-share-house-inspection.move-in",
+      "text": "On 10 January.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.response.mp3",
+      "working_file": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c.mp3",
+      "schema_alias": "au-share-house-inspection.move-in.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fc36e179215ab8a41bf08929e617fedbb90241f346641a34da466c3933cd88be",
+      "question_id": "au-share-house-inspection.stay-length",
+      "text": "How long are you planning to stay?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p1.mp3",
+      "working_file": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:0c6bef38c7149eabd04e5a8bc9bfa140b8525f3211024b29ab661b653f4dee6a",
+      "question_id": "au-share-house-inspection.stay-length",
+      "text": "How long do you plan to live here?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p2.mp3",
+      "working_file": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:194b2a3921e5a9e34923560b9418522e4267ad7fe47b0c9913706e6f1ae0a43f",
+      "question_id": "au-share-house-inspection.stay-length",
+      "text": "How long are you looking to stay for?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p3-fast-mix.mp3",
+      "working_file": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-share-house-inspection.stay-length",
+      "text": "About six months.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.response.mp3",
+      "working_file": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b.mp3",
+      "schema_alias": "au-share-house-inspection.stay-length.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5f44f029999e850cb9a6794de1300981102244348ff3184335cc0234f7f234b9",
+      "question_id": "au-share-house-inspection.weekly-rent",
+      "text": "The rent is three hundred dollars a week.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p1.mp3",
+      "working_file": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:373100ac260e78610c7bd14c6c45170a2319ac222462739c7de49d8868f3fa3d",
+      "question_id": "au-share-house-inspection.weekly-rent",
+      "text": "It’s three hundred dollars per week in rent.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p2.mp3",
+      "working_file": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:218768615d5ab8c591580247e314dc729662eded7f2aa9c48de8cead067caa7c",
+      "question_id": "au-share-house-inspection.weekly-rent",
+      "text": "The weekly rent is three hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p3-fast-mix.mp3",
+      "working_file": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-share-house-inspection.weekly-rent",
+      "text": "Three hundred a week.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.response.mp3",
+      "working_file": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728.mp3",
+      "schema_alias": "au-share-house-inspection.weekly-rent.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ecbfb71ee1c378bc5a3144e52d0bf8caed42995fccfa37e068e526a61dce46a7",
+      "question_id": "au-share-house-inspection.included",
+      "text": "The rent includes electricity, water and internet.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p1.mp3",
+      "working_file": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:073e9205c6f1028a5bf00c888051ce5048911d359cc9edbebce432260fa0d1b9",
+      "question_id": "au-share-house-inspection.included",
+      "text": "Electricity, water and internet are included in the rent.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p2.mp3",
+      "working_file": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:258f9d5b8a47b91862d920e59505fd5352b936414732acd07e228662f488a60b",
+      "question_id": "au-share-house-inspection.included",
+      "text": "The rent covers water, electricity and internet.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p3-fast-mix.mp3",
+      "working_file": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-share-house-inspection.included",
+      "text": "Water, electricity and internet.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.response.mp3",
+      "working_file": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761.mp3",
+      "schema_alias": "au-share-house-inspection.included.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:c2ff95e7d4c01d2e1854c1ccb0a18c9ecb7ab5025aedc00df3937b87c9fa061b",
+      "question_id": "au-share-house-inspection.bond",
+      "text": "The bond is six hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p1.mp3",
+      "working_file": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:8da52d3e79529e94448e8bb1240582282a9ad1465c259af81f850b3868f8f3c3",
+      "question_id": "au-share-house-inspection.bond",
+      "text": "The rental bond is six hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p2.mp3",
+      "working_file": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:26775c39cd8cfc36dcb25d251f36c6e895bca664661f02dd0606a5c9f2f2c7ea",
+      "question_id": "au-share-house-inspection.bond",
+      "text": "It’s a six-hundred-dollar bond.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p3-fast-mix.mp3",
+      "working_file": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-share-house-inspection.bond",
+      "text": "Six hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.response.mp3",
+      "working_file": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3.mp3",
+      "schema_alias": "au-share-house-inspection.bond.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:67f4066eb1dcce25b4fdd2f3f8fc73a94553a51150b14c8858a5bc09ad2fc93e",
+      "question_id": "au-share-house-inspection.residents",
+      "text": "Two other people live here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p1.mp3",
+      "working_file": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:d6d418a51240cca337f6bae1749592e9470898f94f1594f76ae32c40d31161ab",
+      "question_id": "au-share-house-inspection.residents",
+      "text": "There are two other people living here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p2.mp3",
+      "working_file": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:938d1c6b6b3e6bf2393ba6e83ec1c40ff1e0065d9ad56273716e6be271297c3d",
+      "question_id": "au-share-house-inspection.residents",
+      "text": "Two other housemates live here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "head-tenant",
+      "sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p3-fast-mix.mp3",
+      "working_file": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-share-house-inspection.residents",
+      "text": "Two other people.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.response.mp3",
+      "working_file": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443.mp3",
+      "schema_alias": "au-share-house-inspection.residents.response.mp3"
+    }
+  ]
+}

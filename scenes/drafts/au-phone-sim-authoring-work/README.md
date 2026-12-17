@@ -1,0 +1,20 @@
+# au-phone-sim：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+
+固定來源 SHA `ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f`、原始題級收件 SHA `8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981`、隔離候選 SHA `8fa9bbb0dfeba5812246b9b158d4d46e9b45314f8faeb59b665f9d462ab39d37`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。身分證件示意不表示真實交付或核身完成；角色、畫面及字幕時序待核。
+
+`schemaVersion: 3`、`revision: 1` 僅為目標格式與新場初版，不代表可發布。目標客群及權益沿隔離候選，仍需正式核定；title、summary、wordIds 未核定不填。五場以 `tuji-track-sha256` 為內部音軌綁定而非正式問法 ID，未假定其可用作正式 ID，完整綁定留側車／音訊證據；需要產品確認 ID 與進度。原題 ID 不變。舊例及待決內容不得視為產品定案；題前不得提前展示答案或答後個案。
+
+`audio-evidence.json` 固定 24 筆音訊文字、來源、聲線及 SHA；工作檔只核 bytes 並複製，不播放、解碼或生成，不以雜湊冒稱已聽審、授權或擴大免重聽。純動作不造口語。圖像、角色、制度、安全、字幕與動作時序需另核。
+
+## 隔離純資料驗證
+
+臨時目錄以 `au-phone-sim.json` 和工作包音檔執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整結果](validator.log)有 38 行問題，未通過，涵蓋 title、summary、wordIds，部分問法正式 ID、角色／聲線和無口語回應等；逐項以日誌為準。無效或缺失前置欄位可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+
+## 固定 SHA-256
+
+- scene-working.json `1fe01784fdff8df9c414a97da5b30974e17713be980ed95734f62b0a54c6affd`
+- review-sidecar.json `73760e8edd8aa555a1673193b26213c1bbb5a5f192498666ee458bd988701320`
+- audio-evidence.json `faae29ee35cedd4ade51f0f45f4498994a3ac656440ffe87567cfccc61dfaf1b`
+- validator.log `1e2c08b83187619f59e1cf55557c53d46769717c106750fed2d905f2b45f0514`

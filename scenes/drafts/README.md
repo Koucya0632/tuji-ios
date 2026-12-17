@@ -17,11 +17,11 @@
 - [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](city-bus-authoring-work/README.md)（待獨審、不可發布）。
 - [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](restaurant-waitlist-authoring-work/README.md)（待獨審、不可發布）。
 - [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](timed-entry-tickets-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](timed-entry-tickets-authoring-work/README.md)（來源限定複核完成；不得發布）。
-- [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-university-enrolment-normalized-working.md)（非正式格式；來源與待決見頁）。 [8533 限定來源重核（2026-12-17）](au-8533-recheck-2026-12-17.md)：完整現行編纂與個別適用仍待核。
-- [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-bank-account-normalized-working.md)（非正式格式；來源與待決見頁）。
-- [手機 SIM 申辦（澳洲留學生）](au-phone-sim.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-phone-sim-normalized-working.md)（非正式格式；來源與待決見頁）。
-- [合租看房（澳洲留學生）](au-share-house-inspection.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-share-house-inspection-normalized-working.md)（非正式格式；時序及待決見頁）。
-- [GP 診所櫃台（澳洲留學生）](au-gp-reception.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-gp-reception-normalized-working.md)（非正式格式；時序及待決見頁）。
+- [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-university-enrolment-normalized-working.md)（非正式格式；來源與待決見頁）。 [8533 限定來源重核（2026-12-17）](au-8533-recheck-2026-12-17.md)：完整現行編纂與個別適用仍待核。 [結構化工作包](au-university-enrolment-authoring-work/README.md)（待獨審、不可發布）。
+- [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-bank-account-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](au-bank-account-authoring-work/README.md)（待獨審、不可發布）。
+- [手機 SIM 申辦（澳洲留學生）](au-phone-sim.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-phone-sim-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](au-phone-sim-authoring-work/README.md)（待獨審、不可發布）。
+- [合租看房（澳洲留學生）](au-share-house-inspection.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-share-house-inspection-normalized-working.md)（非正式格式；時序及待決見頁）。 [結構化工作包](au-share-house-inspection-authoring-work/README.md)（待獨審、不可發布）。
+- [GP 診所櫃台（澳洲留學生）](au-gp-reception.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-gp-reception-normalized-working.md)（非正式格式；時序及待決見頁）。 [結構化工作包](au-gp-reception-authoring-work/README.md)（待獨審、不可發布）。
 - [打工面試（澳洲打工）](au-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-job-interview-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [入職文件（澳洲打工）](au-onboarding-paperwork.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-onboarding-paperwork-normalized-working.md)（非正式格式；來源與待決見頁）。
 - [第一班（澳洲打工）](au-first-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-first-shift-normalized-working.md)（非正式格式；來源與待決見頁）。
@@ -35,7 +35,7 @@
 - [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ward-office-move-in-authoring-work/README.md)（待獨審、不可發布）。
 - [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](konbini-cashier-shift-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](konbini-cashier-shift-authoring-work/README.md)（待獨審、不可發布）。
 - [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ic-card-top-up-authoring-work/README.md)（待獨審、不可發布）。
-- [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。
+- [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。 [結構化工作包](au-tutorial-authoring-work/README.md)（待獨審、不可發布）。
 - [咖啡店吧台（店員）（校準批）](au-cafe-barista-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-cafe-barista-shift-normalized-working.md)（非正式格式；版本與待決見頁）。
 - [機場進城搭火車（校準批）](au-airport-train.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-airport-train-normalized-working.md)（非正式格式；版本與待決見頁）。
 
