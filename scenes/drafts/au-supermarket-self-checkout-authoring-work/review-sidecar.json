@@ -1873,5 +1873,55 @@
       "review_receipt": [],
       "cafe_manifest_binding": null
     }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "超市自助結帳",
+          "summary": "在雪梨以顧客身分，練習理解有關會員、裝袋與付款的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "超市自助结账",
+          "summary": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。"
+        },
+        "en": {
+          "title": "Supermarket self-checkout",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about membership, bagging and payment."
+        }
+      },
+      "matching_term_zh_hant": "裝袋",
+      "correct_choice": {
+        "id": "a",
+        "correct": true,
+        "text": {
+          "zh-Hant": "把商品放到裝袋區",
+          "zh-Hans": "把商品放到装袋区"
+        }
+      },
+      "other_choices": [
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "把商品放回貨架",
+            "zh-Hans": "把商品放回货架"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "直接離開",
+            "zh-Hans": "直接离开"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b"
+    }
   ]
 }

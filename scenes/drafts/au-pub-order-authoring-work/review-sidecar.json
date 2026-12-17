@@ -2506,5 +2506,55 @@
         "wordIds": []
       }
     }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-pub-order.id",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "Pub 點餐",
+          "summary": "在雪梨以客人身分，練習理解有關附加費、點餐與證件的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "Pub 点餐",
+          "summary": "在悉尼以顾客身份，练习理解有关附加费、点餐与证件的对话和提示。"
+        },
+        "en": {
+          "title": "Ordering at a pub",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about surcharges, ordering and identification."
+        }
+      },
+      "matching_term_zh_hant": "證件",
+      "correct_choice": {
+        "id": "a",
+        "correct": true,
+        "text": {
+          "zh-Hant": "要求出示證件",
+          "zh-Hans": "要求出示证件"
+        }
+      },
+      "other_choices": [
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問要幾杯",
+            "zh-Hans": "询问要几杯"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "要求出示訂位紀錄",
+            "zh-Hans": "要求出示订位记录"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "79cc520dbda0becfb79e15eb9733be805290c020af7b6ee9011b3e65e34d62e1"
+    }
   ]
 }

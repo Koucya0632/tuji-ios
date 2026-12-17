@@ -1735,5 +1735,109 @@
       "scope": "個人條款與企業／API 服務協議適用對象不同；即使適用，輸入、第三方權利與具體帳戶仍需核對。"
     },
     "still_needed": "生成服務及帳戶／合約版本、生成紀錄與輸入權利；SVG 生成者及程式、文字與各目標平台實際字型之使用權；具體同版圖像採用與 UI 時序。"
-  }
+  },
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "restaurant-waitlist.party-size",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "餐廳候位",
+          "summary": "在日本以客人身分，練習理解有關人數、預約與候位的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "餐厅候位",
+          "summary": "在日本以顾客身份，练习理解有关人数、预约与候位的对话和提示。"
+        },
+        "en": {
+          "title": "Waiting for a restaurant table",
+          "summary": "As a guest in Japan, practise understanding dialogue and prompts about party size, reservations and waiting."
+        }
+      },
+      "matching_term_zh_hant": "人數",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Asks how many people",
+          "zh-Hans": "询问人数",
+          "zh-Hant": "詢問人數"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks your name",
+            "zh-Hans": "询问姓名",
+            "zh-Hant": "詢問姓名"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks how you will pay",
+            "zh-Hans": "询问付款方式",
+            "zh-Hant": "詢問付款方式"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773"
+    },
+    {
+      "question_id": "restaurant-waitlist.reservation",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "餐廳候位",
+          "summary": "在日本以客人身分，練習理解有關人數、預約與候位的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "餐厅候位",
+          "summary": "在日本以顾客身份，练习理解有关人数、预约与候位的对话和提示。"
+        },
+        "en": {
+          "title": "Waiting for a restaurant table",
+          "summary": "As a guest in Japan, practise understanding dialogue and prompts about party size, reservations and waiting."
+        }
+      },
+      "matching_term_zh_hant": "預約",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Asks whether you have a reservation",
+          "zh-Hans": "询问是否有预约",
+          "zh-Hant": "詢問是否有預約"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks whether you want to order",
+            "zh-Hans": "询问要不要点餐",
+            "zh-Hant": "詢問要不要點餐"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks whether you want takeaway",
+            "zh-Hans": "询问要不要外带",
+            "zh-Hant": "詢問要不要外帶"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773"
+    }
+  ]
 }

@@ -2591,5 +2591,55 @@
     },
     "summary": "new editorial, Japanese missing and pending review"
   },
-  "candidate_evidence_sha256": "a2f62cfed580e67fafad772e75640ab0b1e9843d8f29fd362f5c4ec32cab382d"
+  "candidate_evidence_sha256": "a2f62cfed580e67fafad772e75640ab0b1e9843d8f29fd362f5c4ec32cab382d",
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-job-interview.experience",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "打工面試",
+          "summary": "在雪梨以應徵者身分，練習理解有關可上班時間、經驗與到職的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "打工面试",
+          "summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。"
+        },
+        "en": {
+          "title": "A job interview",
+          "summary": "As an applicant in Sydney, practise understanding dialogue and prompts about availability, experience and starting work."
+        }
+      },
+      "matching_term_zh_hant": "經驗",
+      "correct_choice": {
+        "id": "a",
+        "correct": true,
+        "text": {
+          "zh-Hant": "是否有餐廳工作經驗",
+          "zh-Hans": "是否有餐厅工作经验"
+        }
+      },
+      "other_choices": [
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否要預約餐廳",
+            "zh-Hans": "是否要预订餐厅"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否喜歡餐廳食物",
+            "zh-Hans": "是否喜欢餐厅食物"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf"
+    }
+  ]
 }

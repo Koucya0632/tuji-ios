@@ -4144,5 +4144,58 @@
       },
       "new_choice_id_evidence": null
     }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "居酒屋外場",
+          "summary": "在日本以外場店員身分，練習理解有關飲品、加點與結帳的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "居酒屋前厅",
+          "summary": "在日本以前厅店员身份，练习理解有关饮品、加点与结账的对话和提示。"
+        },
+        "en": {
+          "title": "Izakaya floor staff",
+          "summary": "As a floor staff member in Japan, practise understanding dialogue and prompts about drinks, additional orders and the bill."
+        }
+      },
+      "matching_term_zh_hant": "結帳",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "The customer asks for the bill",
+          "zh-Hans": "客人要求结帐",
+          "zh-Hant": "客人要求結帳"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The customer asks to change seats",
+            "zh-Hans": "客人要求换座位",
+            "zh-Hant": "客人要求換座位"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The customer asks for the menu",
+            "zh-Hans": "客人要求菜单",
+            "zh-Hant": "客人要求菜單"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "5e7307b9774be292f12a8267450d14039a8fd0c6ec2365b71f2abb2e2b29b0c4"
+    }
   ]
 }

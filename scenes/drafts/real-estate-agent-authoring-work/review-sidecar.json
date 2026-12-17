@@ -1972,5 +1972,111 @@
         "timing": "僅答後；UI 與洩答時序未驗"
       }
     }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "real-estate-agent.move-in",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "不動產公司",
+          "summary": "在日本以找房者身分，練習理解有關入住時間、預算與看房的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "房产中介",
+          "summary": "在日本以找房者身份，练习理解有关入住时间、预算与看房的对话和提示。"
+        },
+        "en": {
+          "title": "At the real estate agency",
+          "summary": "As a housing seeker in Japan, practise understanding dialogue and prompts about move-in timing, budget and viewings."
+        }
+      },
+      "matching_term_zh_hant": "入住",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask when you want to move in",
+          "zh-Hans": "问何时入住",
+          "zh-Hant": "問何時入住"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask your budget",
+            "zh-Hans": "问预算多少",
+            "zh-Hant": "問預算多少"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask how many rooms",
+            "zh-Hans": "问要几间房",
+            "zh-Hant": "問要幾間房"
+          }
+        }
+      ],
+      "restriction": "已接受摘要同時提到入住與預算，與本題正選及另一干擾選項均有重疊，屬可能線索，不能稱整份摘要唯一指向正選。保守建議題前不展示該摘要，實際呈現與盲測待審；使用者尚未決定 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1",
+      "classification": "可能線索；摘要同時涉及多個選項"
+    },
+    {
+      "question_id": "real-estate-agent.budget",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "不動產公司",
+          "summary": "在日本以找房者身分，練習理解有關入住時間、預算與看房的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "房产中介",
+          "summary": "在日本以找房者身份，练习理解有关入住时间、预算与看房的对话和提示。"
+        },
+        "en": {
+          "title": "At the real estate agency",
+          "summary": "As a housing seeker in Japan, practise understanding dialogue and prompts about move-in timing, budget and viewings."
+        }
+      },
+      "matching_term_zh_hant": "預算",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask your monthly rent budget",
+          "zh-Hans": "问每月房租预算",
+          "zh-Hant": "問每月房租預算"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask your move-in date",
+            "zh-Hans": "问入住日期",
+            "zh-Hant": "問入住日期"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask the station name",
+            "zh-Hans": "问车站名称",
+            "zh-Hant": "問車站名稱"
+          }
+        }
+      ],
+      "restriction": "已接受摘要同時提到入住與預算，與本題正選及另一干擾選項均有重疊，屬可能線索，不能稱整份摘要唯一指向正選。保守建議題前不展示該摘要，實際呈現與盲測待審；使用者尚未決定 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1",
+      "classification": "可能線索；摘要同時涉及多個選項"
+    }
   ]
 }

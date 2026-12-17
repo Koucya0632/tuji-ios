@@ -36,3 +36,7 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `6dcf7c54186e83a2477496af2be08ff29f45a86f811ac467f307a9ca6fac3b55`，現行 SHA `fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `5eadec703b2966206e57293f9e21442dd92da776a7bdea4b952c18c06a47280f`，exit 1。不可發布，仍須獨立複核。
+
+## 已接受摘要的答前限制
+
+[側車](review-sidecar.json) 記錄同字直接指向唯一正選的題目及答前不可展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `64eec0cbdd5a949432793fc37e40e4acb5cc97d80f5fc20089c5d7f047bb9431`，本版 SHA `875ab8b12bab20698c237baaff01c58ccb7ae81127556d9ae66532bbfc22387e`；既有審查只適用其固定舊版本。本次待獨立複核。

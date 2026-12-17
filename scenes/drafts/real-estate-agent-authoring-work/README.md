@@ -46,3 +46,9 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `ae80257039632df7314fed74535b5469fdc80332741448a98b5eb69c96d75c6e`，現行 SHA `cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2a5aa81cc8e04a6490348852230f108e4654b8391934844b6555674221a719af`，exit 1。不可發布，仍須獨立複核。
+
+## 已接受摘要的答前限制
+
+[側車](review-sidecar.json) 記錄摘要與選項重疊的題目及建議答前不展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `41348bbbb51b94a0f3cad3199d75f5d4daafd30d3b1921681fc11b84a1d3f294`，本版 SHA `b0b2c00c673e55dd8062e40abcdd1aa5c0bc3083cfae8846f24bd029bea5a6e6`；既有審查只適用其固定舊版本。本次待獨立複核。
+
+找房 move-in／budget 修正：摘要同時對應正選與另一干擾選項，屬可能線索，不可稱整份摘要唯一指向正選；保守題前限制及盲測待審，App 時序未決。側車前版 SHA `b0b2c00c673e55dd8062e40abcdd1aa5c0bc3083cfae8846f24bd029bea5a6e6`，現行 SHA `c8582d4a5d0833354cf05916754199cb0b2ba3454e2a4dc6bdac6c3a9bd512d5`；本版待原審複核。
