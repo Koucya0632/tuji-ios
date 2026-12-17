@@ -85,6 +85,8 @@ IC 04 歷史畫面已有題前線索疑慮，後續中性方案仍需確認；�
 
 ## 日本留學生五場：正選 ID 來源追查（待獨審）
 
-[逐題證據](jp-student-correct-id-evidence-2026-12-17.json)記錄 32 題三語選項、來源版本與收件 SHA：27 題以受審外層選項與固定 choices-v5 三語逐字一致、原 learner-state 正選及同版收件交叉核對；找房 initial-cost-names 另以受審完整候選的四個 stable ID 與正選核對，合計 28 題可證 `a`，僅供內部判分，不得題前顯示。銀行 card-delivery 及診所 form／temperature／wait 四題選項或版本未完整對齊，維持待核，不以位置猜 ID。來源較新變更仍須重新對照；不擴張使用者採用、音訊權利或 App 驗收。
+[逐題證據](jp-student-correct-id-evidence-2026-12-17.json)記錄 32 題三語選項、來源版本與收件 SHA：27 題以受審外層選項與固定 choices-v5 三語逐字一致、原 learner-state 正選及同版收件交叉核對；找房 initial-cost-names 另以受審完整候選的四個 stable ID 與正選核對，其時合計 28 題可證 `a`，僅供內部判分，不得題前顯示。其時銀行 card-delivery 及診所 form／temperature／wait 四題選項或版本未完整對齊，維持待核，不以位置猜 ID。來源較新變更仍須重新對照；不擴張使用者採用、音訊權利或 App 驗收。
 
 此批變更五份歸一稿的 SHA；28 題映射已完成限定獨立複核，schema 映射交接已更新為現版 SHA 和四題待核原因，先前交接 SHA 保留為歷史紀錄；本輪交接修訂仍待複核。
+
+後續 v6 追查：銀行 card-delivery 已找到同版 learner／choices 與收件，可證正選 ID；現共 29 題可證、診所 3 題仍待新版逐項 stable ID 綁定。本輪更新待獨立複核；schema、時序、權利與母語限制不變。

@@ -118,8 +118,8 @@
       },
       {
         "question_id": "bank-account-opening.card-delivery",
-        "verified_id": null,
-        "result": "待核：三語選項或版本未完整一致，不推定 ID",
+        "verified_id": "a",
+        "result": "v6 learner 正選 ID 與 choices-v6 三語逐字相同、快照來源 SHA／題版及 12/07 同版收件相符",
         "reviewed_options": [
           "卡寄至登記住址 / 當場領卡 / 卡寄至學校",
           "卡寄至登记地址 / 当场领卡 / 卡寄至学校",
@@ -134,9 +134,13 @@
         "review_version": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
         "review_source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
         "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
-        "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
+        "learner_state_sha256": "c45ae26bc9cfe6616c53e01552b54b77ad0771cc71af636d78075268fecca1b3",
         "reviewed_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
-        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a"
+        "original_user_export_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a",
+        "choices_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
+        "learner_pointer": "/questions/card-delivery/evaluation_internal/correct_choice_id",
+        "supersedes": "原先 v5 基底不足，不以 v5 推論",
+        "choices_version_note": "choices-v6.md 與 choices-v5.md 位元組相同，內文仍標 v5；v6 沿用同份清冊，並非獨立更新。"
       }
     ],
     "clinic-reception": [
@@ -204,7 +208,22 @@
         "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
         "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
         "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
-        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+        "followup_scope": {
+          "candidate_file": "jp-reveal-work-and-clinic-2026-12-03/candidates.json",
+          "candidate_sha256": "8ae46c45f9014677dac5146e2adfb52c66cc3a37d2e010d2e02e242d9dae50ca",
+          "candidate_correct_choice_id": "a",
+          "candidate_three_language_choices": [
+            "請填問診表 / 請保管空白問診表 / 請交回已填妥的問診表",
+            "请填问诊表 / 请保管空白问诊表 / 请交回已填妥的问诊表",
+            "Ask you to fill out the questionnaire / Ask you to keep the blank questionnaire / Ask you to return the completed questionnaire"
+          ],
+          "candidate_source_version": "0ab528ec0bfa8d8990bb4f53e0a6cdf676c6f6d127ce0911c2d275a7033474c5",
+          "accepted_snapshot_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+          "independent_report_sha256": "b08eb0532e6b925061b45694096a779883df8fdff49ffbc06039809bf470ec6c",
+          "experimental_bindings_sha256": "5844281d0172ce22564f57f6924bf8085abb2cd7a6f6b27e06044d4d768c8b26",
+          "limitation": "後續未受審候選，須與原已受審題版分開；候選選項為三語斜線字串，未逐項定義 stable ID；實驗 ID 由位置新造，不能視作受審原有 ID；正答文字與正式 stable ID 對應仍待具版本綁定資料。"
+        }
       },
       {
         "question_id": "clinic-reception.temperature",
@@ -226,7 +245,22 @@
         "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
         "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
         "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
-        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+        "followup_scope": {
+          "candidate_file": "jp-reveal-object-referents-2026-12-03/candidates.json",
+          "candidate_sha256": "b1be153b99bc568b0b69cb3489bb213e39ba9807260f53681e80a9cb130810bf",
+          "candidate_correct_choice_id": "a",
+          "candidate_three_language_choices": [
+            "請量體溫 / 請把體溫計交給櫃台 / 請詢問體溫計是否有電",
+            "请测量体温 / 请把体温计交给前台 / 请询问体温计是否有电",
+            "Ask you to take your temperature / Ask you to hand the thermometer to reception / Ask whether the thermometer has power"
+          ],
+          "candidate_source_version": "caae11220ab5dbea26ac6ef68928d0f4a746b77a6362c439384784b24c62ceb2",
+          "accepted_snapshot_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+          "independent_report_sha256": "9cf0cd531312f23572203de09d977cb042d759be37f1518bcabe3140edd19874",
+          "experimental_bindings_sha256": "5844281d0172ce22564f57f6924bf8085abb2cd7a6f6b27e06044d4d768c8b26",
+          "limitation": "後續未受審候選，須與原已受審題版分開；候選選項為三語斜線字串，未逐項定義 stable ID；實驗 ID 由位置新造，不能視作受審原有 ID；正答文字與正式 stable ID 對應仍待具版本綁定資料。"
+        }
       },
       {
         "question_id": "clinic-reception.wait",
@@ -248,7 +282,22 @@
         "choice_source_sha256": "a294cb3c494cdc560c2f1aa5f5641992b3b600235d61d0a1d8b8ad447e847589",
         "learner_state_sha256": "06c075d35239ab82b3518a2ee8256e7e51894cdf7c4d52e46f50dd396203f417",
         "reviewed_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
-        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88"
+        "original_user_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+        "followup_scope": {
+          "candidate_file": "jp-clinic-wait-choices-2026-12-03/candidates.json",
+          "candidate_sha256": "da8d6ae23d5e63906bfbf50d4e2ca1ed49c57a45a458bdf92ca9a90aa03ad7b2",
+          "candidate_correct_choice_id": "a",
+          "candidate_three_language_choices": [
+            "等工作人員叫名字 / 等工作人員叫號碼 / 等螢幕顯示號碼",
+            "等工作人员叫名字 / 等工作人员叫号码 / 等屏幕显示号码",
+            "Wait for staff to call your name / Wait for staff to call a number / Wait for a number to appear on a screen"
+          ],
+          "candidate_source_version": "e1319b5c68024db33df411009f0634ce3b5cff1a02632f8eb59d0a2008e52760",
+          "accepted_snapshot_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+          "independent_report_sha256": "9ccb30a79bd15977ed1c9270e87cc103282905cf41755e31bbc3742e46847167",
+          "experimental_bindings_sha256": "5844281d0172ce22564f57f6924bf8085abb2cd7a6f6b27e06044d4d768c8b26",
+          "limitation": "後續未受審候選，須與原已受審題版分開；候選選項為三語斜線字串，未逐項定義 stable ID；實驗 ID 由位置新造，不能視作受審原有 ID；正答文字與正式 stable ID 對應仍待具版本綁定資料。"
+        }
       },
       {
         "question_id": "clinic-reception.payment",

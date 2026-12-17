@@ -86,8 +86,9 @@
 - 三語選項：["卡寄至登記住址 / 當場領卡 / 卡寄至學校", "卡寄至登记地址 / 当场领卡 / 卡寄至学校", "Card will be mailed to the registered address / Collect it immediately / Card will be mailed to school"]
 - 回應："わかりました。"
 - 答後與解說（含回應前揭示依來源時序）：{"解說": "本例卡片會寄到登記住址；實際以銀行通知為準。／本例卡片会寄到登记地址；实际以银行通知为准。／In this example, the card will be mailed to the registered address; check with your bank for actual arrangements."}
-- 正選穩定 ID：此收件未明示，待其他來源核對，不推測。
+- 正選穩定 ID：此受審欄本身未明示；v6 跨來源核對結果見下。
 - 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{"label": "p1 キャッシュカードはご住所に郵送します。", "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6", "text": "キャッシュカードはご住所に郵送します。"}, {"label": "p2 カードはご登録の住所へお送りします。", "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864", "text": "カードはご登録の住所へお送りします。"}, {"label": "p3-fast-mix キャッシュカードはご自宅にお届けします。", "sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a", "text": "キャッシュカードはご自宅にお届けします。"}, {"label": "response わかりました。", "sha256": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196", "text": "わかりました。"}]
+- **可證正選 ID（僅內部）：`a`。** v6 正選、三語選項與快照來源／題版及同版收件一致；見 `jp-student-correct-id-evidence-2026-12-17.json`，不得題前顯示。
 - 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。
 
 ## 尚待整合
