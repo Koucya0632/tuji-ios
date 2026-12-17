@@ -1962,7 +1962,15 @@
           "source_responses": []
         }
       },
-      "clinic_new_id_evidence": null
+      "clinic_new_id_evidence": null,
+      "working_explanation_candidate": {
+        "status": "未經用戶或母語者採用的候選；不可發布",
+        "source_pointer": "/review_text/審稿候選完整內容/after",
+        "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+        "version_sha256": "454c0e7cb636637bfe8100c394dcc194084f22930dce720ca07947092dbc4a97",
+        "receipt_scope": "題級可採用不自動涵蓋本候選解說",
+        "timing": "僅答後；UI 與洩答時序未驗"
+      }
     }
   ]
 }

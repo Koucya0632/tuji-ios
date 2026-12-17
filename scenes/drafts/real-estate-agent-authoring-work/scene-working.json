@@ -472,7 +472,12 @@
       "response": {
         "text": "はい、お願いします。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "explanation": {
+        "en": "敷金 is a security deposit, 礼金 is key money, and 仲介手数料 is an agency fee. Whether they apply and their amounts vary by property; this exercise only identifies the names.",
+        "zh-Hans": "敷金是押金，礼金是礼金，仲介手数料是中介手续费。是否收取及金额因房源而异；本题只是听辨名称。",
+        "zh-Hant": "敷金是押金，礼金是禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。"
+      }
     }
   ]
 }

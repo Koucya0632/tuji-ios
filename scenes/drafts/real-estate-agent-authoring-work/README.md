@@ -34,3 +34,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 137 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `571a7c00ca4060998094d770b8ca8a87e2f778ad0f27edeab2ef21cf5a7f3dac`，現行 `8ce2e3fba290e1410a3ac66694f109f53ea241dfbd8390ef3f6f93f6a88090b6`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `0c72f688111c77001daa963cf190f8aecae054f0d22790599c3b67a311151419`，exit 1，105 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 初期費用三語解說候選（待獨立複核）
+
+`initial-cost-names` 原工作稿缺繁簡英答後解說，現逐字取同題側車既有 `review_text.審稿候選完整內容.after`；來源版本與指標保存在側車 `working_explanation_candidate`。此候選未經用戶或母語者採用，不改原已收件、問句或音軌，僅答後候選且 UI 時序未驗。工作稿前 SHA `8ce2e3fba290e1410a3ac66694f109f53ea241dfbd8390ef3f6f93f6a88090b6`、現行 `ae80257039632df7314fed74535b5469fdc80332741448a98b5eb69c96d75c6e`；側車前 SHA `3e2fc93fc16060c773007b3b56e575a3a3ef566cde80eceeb3cdf8820648be3a`、現行 `41348bbbb51b94a0f3cad3199d75f5d4daafd30d3b1921681fc11b84a1d3f294`。此前審查與驗證僅適用各自固定舊版；現行 [隔離驗證](validator-explanation-2026-12-17.log) SHA `25875bc742ed0301c738ff5d611f543f43e8635a89dc929153db33e3b6c06bd4`、exit 1、104 行，仍未通過，不可發布。
