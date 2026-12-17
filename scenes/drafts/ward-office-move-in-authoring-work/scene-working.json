@@ -127,7 +127,10 @@
         "zh-Hans": "出示在留卡。回应：こちらです。",
         "en": "Show your residence card. Response: こちらです。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "residence-card"
+      ]
     },
     {
       "id": "ward-office-move-in.move-03",
@@ -367,7 +370,10 @@
         "zh-Hans": "请对方说明申请，并非要求当场领卡。回应：お願いします。",
         "en": "Ask for application information; you are not asking to receive a card immediately. Response: お願いします。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "my-number-card"
+      ]
     }
   ]
 }

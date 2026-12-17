@@ -169,7 +169,10 @@
         "text": "かしこまりました。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "konbini-cashier-shift.konbini-02.response.mp3"
-      }
+      },
+      "wordIds": [
+        "bag"
+      ]
     },
     {
       "id": "konbini-cashier-shift.konbini-03",
@@ -409,7 +412,10 @@
         "text": "二膳ですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "konbini-cashier-shift.konbini-05.response.mp3"
-      }
+      },
+      "wordIds": [
+        "chopsticks"
+      ]
     },
     {
       "id": "konbini-cashier-shift.konbini-06",

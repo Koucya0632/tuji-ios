@@ -1,0 +1,24 @@
+konbini-cashier-shift.json: title must be { zh-Hant, zh-Hans, en }
+konbini-cashier-shift.json: summary must be { zh-Hant, zh-Hans, en }
+konbini-cashier-shift.konbini-01.p1: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-01.p2: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-01.p3: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-01: wordIds must be an array
+konbini-cashier-shift.konbini-02.p1: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-02.p2: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-02.p3: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-03.p1: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-03.p2: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-03.p3: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-03: wordIds must be an array
+konbini-cashier-shift.konbini-04.p1: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-04.p2: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-04.p3: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-04: wordIds must be an array
+konbini-cashier-shift.konbini-05.p1: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-05.p2: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-05.p3: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-06.p1: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-06.p2: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-06.p3: speaker must be one of clerk | staff | register | screen, got undefined
+konbini-cashier-shift.konbini-06: wordIds must be an array

@@ -205,7 +205,10 @@
       "response": {
         "text": "青葉駅の近くです。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "station"
+      ]
     },
     {
       "id": "real-estate-agent.layout",

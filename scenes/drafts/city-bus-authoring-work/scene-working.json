@@ -247,7 +247,10 @@
         "text": "こちらですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "city-bus.ic-reader.response.mp3"
-      }
+      },
+      "wordIds": [
+        "transit-ic-card"
+      ]
     },
     {
       "id": "city-bus.next-stop",
@@ -405,7 +408,10 @@
       ],
       "response": {
         "text": ""
-      }
+      },
+      "wordIds": [
+        "bus-stop-button"
+      ]
     },
     {
       "id": "city-bus.change-when-stopped",

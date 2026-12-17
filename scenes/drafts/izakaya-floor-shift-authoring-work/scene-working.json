@@ -67,7 +67,10 @@
         "zh-Hant": "客人點一杯生啤酒",
         "zh-Hans": "客人点一杯生啤酒",
         "en": "A customer orders one draft beer"
-      }
+      },
+      "wordIds": [
+        "draft-beer"
+      ]
     },
     {
       "id": "izakaya-floor-shift.extra",

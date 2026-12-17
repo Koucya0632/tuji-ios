@@ -193,7 +193,10 @@
         "zh-Hans": "翻到第十二页。",
         "en": "Open to page twelve."
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "textbook"
+      ]
     },
     {
       "id": "university-class.pairs",

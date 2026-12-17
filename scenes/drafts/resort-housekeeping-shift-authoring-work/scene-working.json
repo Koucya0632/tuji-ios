@@ -247,7 +247,10 @@
         "zh-Hant": "鋪好布團",
         "zh-Hans": "铺好布团",
         "en": "Lay out the futon"
-      }
+      },
+      "wordIds": [
+        "futon"
+      ]
     },
     {
       "id": "resort-housekeeping-shift.towel",
@@ -307,7 +310,10 @@
         "zh-Hant": "再給一條毛巾",
         "zh-Hans": "再给一条毛巾",
         "en": "Bring one more towel"
-      }
+      },
+      "wordIds": [
+        "towel"
+      ]
     },
     {
       "id": "resort-housekeeping-shift.bath",
@@ -367,7 +373,10 @@
       "response": {
         "text": "二十三時までです。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "communal-bath"
+      ]
     }
   ]
 }

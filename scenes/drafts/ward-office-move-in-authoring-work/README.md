@@ -4,21 +4,27 @@
 
 受審資料 SHA `9f7ed3338951a0bb50ac4b67657c0a2d4dc732428491228477c3c6498aee5f09`、12/07 原始收件 SHA `1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6`、隔離 staging SHA `906d589403cdca5470241659524712319e70dda7f7af4b5880b1e6c14a900865`；6 題逐題核對題 ID、題版及來源。實景外層三語選項優先，歷史正選與來源證據範圍見側車及工作稿；權益沿隔離候選，仍待正式核定。move-05 國民健康保險三語說明修訂待用戶裁決；工作稿舊文僅歷史，不推定已加入或個人資格。
 
-工作稿中的待決題欄位是具標示的歷史內容，不能作產品定案；相關決議、衝突及完整後續紀錄見側車內逐題整理稿。`schemaVersion: 3`／`revision: 1` 只是目標格式與新場初始版本。未填待核 title、summary、wordIds；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項與答後保留。無口語回應的題目保留空回應；原題 ID 不變。題前不得提前展示答後個案，角色、動作、畫面、制度與 UI 時序仍須核定。
+工作稿中的待決題欄位是具標示的歷史內容，不能作產品定案；相關決議、衝突及完整後續紀錄見側車內逐題整理稿。`schemaVersion: 3`／`revision: 1` 只是目標格式與新場初始版本。title、summary 尚未填；部分題目補入 wordIds 工作候選，其餘未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項與答後保留。無口語回應的題目保留空回應；原題 ID 不變。題前不得提前展示答後個案，角色、動作、畫面、制度與 UI 時序仍須核定。
 
 `audio-evidence.json` 固定 23 筆音軌文字、來源、可得聲線與 SHA，複製的工作包音檔以 bytes 核對，無播放、解碼或合成。未證聲線記 null，不以雜湊冒稱已聽審、授權或擴大免重聽。個別音檔若不在 staging，以實際來源路徑及同 SHA 原始檔核對；不改舊素材。
 
 ## 隔離純資料驗證
 
-在臨時目錄以 `ward-office-move-in.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[完整日誌](validator.log)有 45 行問題，驗證未通過；缺 title／summary／wordIds，以及部分問法 ID、角色／說話者／速度／音床／聲線或純動作回應等，逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
+在臨時目錄以 `ward-office-move-in.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[補錄前歷史日誌](validator.log)有 45 行問題，驗證未通過；缺 title／summary／wordIds，以及部分問法 ID、角色／說話者／速度／音床／聲線或純動作回應等，逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
 
 ## 固定 SHA-256
 
-- scene-working.json `94f95e389376fc00fff539eefe09f9f83e546275fe73e10f3bfc78f02e56f6bf`
+- scene-working.json 歷史版 `94f95e389376fc00fff539eefe09f9f83e546275fe73e10f3bfc78f02e56f6bf`
 - review-sidecar.json `3c0efcfd260ec0bf8b03bd9364fbaf16f954f0f65757ec0df4f81bc8a9d8750b`
 - audio-evidence.json `f5727b43f09f270bcd985274a755233b149408a259aedc63f3a28c2add0799a4`
-- validator.log `41749a4128b90fcf290620830c077002e20d90020e75f68abf9456e27db13e66`
+- validator.log（歷史） `41749a4128b90fcf290620830c077002e20d90020e75f68abf9456e27db13e66`
 
 ## 同版清冊聲線補齊（待獨審）
 
 本次依逐題同版收件、文字、選用音檔 SHA 與固定製音清冊，補入 18 筆清冊記載聲線；逐筆來源及限制見[批次來源紀錄](../voice-manifest-batch-2026-12-17/README.md)。補欄前本場工作稿 SHA `82cf0019d8434a3fca53275cf56b09fa0da84865bebb5f5c853c414bf049223f` 為歷史版，先前獨審不自動涵蓋本次更動。重新隔離驗證仍有 45 行問題；輸出與補欄前相同不代表已通過。這一場已知 12 筆複習問法與首問法清冊聲線相同；若角色映射為 clerk／staff，現行規則要求不同聲線，正式角色、後續處理及實際聲音仍待核；未列入日誌者不能稱為已檢出。既有音訊證據檔是補欄前快照，新增證據以批次紀錄為準。未改音檔或題目 ID，未播放／解碼。
+
+### 圖鑑詞條工作候選（待獨立複核）
+
+本次於 2 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `94f95e389376fc00fff539eefe09f9f83e546275fe73e10f3bfc78f02e56f6bf`，現行 `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行，仍未通過。
+
+詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。

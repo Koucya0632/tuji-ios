@@ -505,7 +505,10 @@
         "text": "カウンターで大丈夫です。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "restaurant-waitlist.counter-seat.response.mp3"
-      }
+      },
+      "wordIds": [
+        "counter-seat"
+      ]
     }
   ]
 }

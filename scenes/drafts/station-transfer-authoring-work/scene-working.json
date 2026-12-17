@@ -176,7 +176,10 @@
         "text": "２番ですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "station-transfer.platform.response.mp3"
-      }
+      },
+      "wordIds": [
+        "station-platform"
+      ]
     },
     {
       "id": "station-transfer.stops-here",
