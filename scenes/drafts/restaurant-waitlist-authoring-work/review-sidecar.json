@@ -1702,5 +1702,38 @@
       "en": "You are waiting for a table; the staff member explains the waiting arrangements."
     },
     "prior_context_is_historical": true
+  },
+  "estimated_wait_visual_rights_followup": {
+    "status": "部分來源鏈補證，權利未清，不可發布",
+    "checked_at": "2026-12-17 Asia/Tokyo",
+    "asset_scope": "僅估時題既有預覽所引用兩圖，不證實際 App 已選圖",
+    "previous_independent_provenance": {
+      "path": "docs/content/scenes-three-audiences/estimated-wait-visual-provenance-2026-12-16/DO-NOT-SHIP-provenance.json",
+      "sha256": "00ca958dbcd7c24b3842684f44ac20dd9aff61561064e4de90f62a6ba3a2a96a"
+    },
+    "svg": {
+      "path": "docs/content/scenes-jp-travel-01/visual-revision-v2/visuals/restaurant-neutral.svg",
+      "sha256": "8ab27aab1ae2b4f04adad6286ef19e0d32737f2e5240a63a0be63fc0784a6822",
+      "production_script": "docs/content/scenes-jp-travel-01/visual-revision-v2/create.py",
+      "production_script_sha256": "f9607526081933b633566628a415fb597dbe7ff390faed07e6aa14aa105dc720",
+      "xml_observation": "15 個元素；唯一 text 為「餐廳接待台」，font-family=sans-serif，未見 href 屬性或 URL 字型屬性。字型名稱為通用族，實際字型取決於呈現平台；此有限 XML 檢查不證文本、程式、字型或輸入已授權。"
+    },
+    "png": {
+      "path": "docs/content/scenes-three-audiences/jp-restaurant-waitlist-realistic-v2-2026-12-04/background.png",
+      "sha256": "0247b5741ed3e9c1c5eeb4632d69f89bcbdc934bb8af4cd0be830f9a8d060d3b",
+      "production_record": "docs/content/scenes-three-audiences/jp-restaurant-waitlist-realistic-2026-12-04/README.md",
+      "production_record_sha256": "6315216f42ea105f08dc7acaaff7ed5be0a8cece1119edd78d8babd40f571640",
+      "observation": "既有紀錄記為 imagegen 生成及提示；原生成檔、v1、v2 SHA 相同。僅名稱與檔案相同不能證明服務供應方、帳戶、適用契約或輸入權利。"
+    },
+    "official_terms_reference": {
+      "status": "一般第一手參考；生成方及帳戶未核，不能認定適用本 PNG",
+      "consumer_url": "https://openai.com/policies/terms-of-use/",
+      "consumer_effective": "2026-01-01",
+      "business_url": "https://openai.com/policies/services-agreement/",
+      "business_effective": "2026-01-01",
+      "accessed": "2026-12-17",
+      "scope": "個人條款與企業／API 服務協議適用對象不同；即使適用，輸入、第三方權利與具體帳戶仍需核對。"
+    },
+    "still_needed": "生成服務及帳戶／合約版本、生成紀錄與輸入權利；SVG 生成者及程式、文字與各目標平台實際字型之使用權；具體同版圖像採用與 UI 時序。"
   }
 }
