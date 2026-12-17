@@ -2888,5 +2888,26 @@
         "wordIds": []
       }
     }
-  ]
+  ],
+  "shared_cafe_content_dependency": {
+    "status": "原需求跨場素材依賴；非正式資源或畫面採用",
+    "requirement": "澳洲咖啡店吧台（店員）與咖啡店點餐（客人）共用一套菜單、杯量與背景。",
+    "requirement_source": {
+      "path": "docs/content/scenes-three-audiences-request.md",
+      "line": 67,
+      "sha256": "82b4b10d16043c3868ac5d08cf66ca931ec3e8decd3368e92b8f184756e8bbdd"
+    },
+    "candidate": {
+      "status": "2026-12-02 特定逐題畫面候選；未由此記錄推定採用或接線",
+      "source": "docs/content/scenes-three-audiences/shared-cafe-visual-candidate-2026-12-02/README.md",
+      "sha256": "b8222bfd8f7751307caf7274081b073b6941bcab72a876b62b5a21e91b619b40",
+      "details": "該候選描述共用虛構櫃台、咖啡機、無價菜單及週末 10% 告示；small／large 外帶樣本杯只在指定答後示範，不宣稱容量或已下單。",
+      "timing": "題前中性；示範不代表使用者真實選擇、訂單或付款完成；實際 UI、版本與防洩答待驗。"
+    },
+    "review_boundary": {
+      "source": "docs/content/scenes-three-audiences/review-intake-five-2026-12-03/README.md",
+      "sha256": "2edadc581fc82ccc8188fe542511f419b2f524575c8559fbad58531101a95a58",
+      "scope": "共用審稿頁十二題各自題級版本可採用，不代表其他圖像版、畫面工具、音訊、使用權或 App 全部獲准。"
+    }
+  }
 }

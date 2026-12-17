@@ -18,3 +18,7 @@
 - review-sidecar.json `239d2055c07426be3414441c3911e00cdef5ad400dbb2cd8817d229dddb830a2`
 - audio-evidence.json `58e0ca300a3f6b6cdae45658c4edd58eea738bf0fc3e96d63e75cccb35a6f2c7`
 - validator.log `ff8e92cbf98d9435b00b0ac35867f9836d93b66efbc48e11b3e3881f3fccb710`
+
+### 咖啡雙場共用內容依賴（待獨立複核）
+
+側車補入原需求所定的共用菜單、杯量與背景，以及特定 small／large 候選的答後時序和題級收件範圍。原題、音軌及實際素材未改；候選不代表圖像、權利或 UI 已採用／接線。側車前版 SHA `239d2055c07426be3414441c3911e00cdef5ad400dbb2cd8817d229dddb830a2`，現行 `ddb26a30c0af331de34f569a860f96144b149651a37a5c8c23a9f617176c4690`；既往審查僅適用各自固定的舊版。場面工作稿未變，先前驗證結果不因此變成通過。
