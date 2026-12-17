@@ -4,17 +4,23 @@
 
 固定來源 SHA `見側車固定來源`、原始收件／範圍 `見側車逐筆收件及來源 evidence`、隔離候選 SHA `eb6b510575f042eee516786977f5c8944428d522be0c788754a3ef9c8eef7a17`；本包 6 題及候選來源與版本固定在側車。繁簡文字與穩定正選按可核來源保留；日文字幕採用不擴大到日文選項、介面或畫面。五題三版繁簡共 30 格原視覺已採；來源画面／stable ID 和答後時序留側車，不能把靜態圖當真付款或可互動。手機新版另待審；01–05 為無聲畫面，不能造音訊。
 
-`schemaVersion: 3`、`revision: 1` 僅目標格式及初版，不代表可發布。客群、權益沿隔離來源待正式核定；title、summary、wordIds 不假填，沒有可靠正式問法 ID 或角色時留空而不偷換。無聲畫面完整版本保留側車，未放佔位畫面冒充可操作；原題 ID 不變。舊例與待決文字不得作發布定案，圖片、角色、內容安全、字幕及動作時序待核。
+`schemaVersion: 3`、`revision: 1` 僅目標格式及初版，不代表可發布。客群、權益沿隔離來源待正式核定；title、summary 尚未填；部分題目有 wordIds 工作候選，其餘未填，沒有可靠正式問法 ID 或角色時留空而不偷換。無聲畫面完整版本保留側車，未放佔位畫面冒充可操作；原題 ID 不變。舊例與待決文字不得作發布定案，圖片、角色、內容安全、字幕及動作時序待核。
 
 `audio-evidence.json` 固定 4 筆有聲音軌文字、來源及 SHA；工作檔僅核 bytes 並複製，不播放、解碼或生成。無聲題不造音檔；聲線若無充分證據保留未定，不以雜湊冒稱已聽審、授權或擴大免重聽。
 
 ## 隔離純資料驗證
 
-臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整日誌](validator.log)有 38 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色、無聲畫面或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不能推為通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[補錄前歷史日誌](validator.log)有 38 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色、無聲畫面或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不能推為通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
 
 ## 固定 SHA-256
 
-- scene-working.json `e2df0f144857f19e22bf9e004f2471b2e9406c66531929bc2d74861fcddf6f8f`
+- scene-working.json 歷史版 `e2df0f144857f19e22bf9e004f2471b2e9406c66531929bc2d74861fcddf6f8f`
 - review-sidecar.json `64eec0cbdd5a949432793fc37e40e4acb5cc97d80f5fc20089c5d7f047bb9431`
 - audio-evidence.json `34d8a8a37c7a05bce8f1701c0cb6aebb1ca7f70b47a056d07e2c6ba80f87f67c`
 - validator.log `2a88e6b8ac1aa176dd1373162cae414b580847bc3a22509e3f5d53d43348cd1a`
+
+### 題意支持的圖鑑工作候選（待獨立複核）
+
+本次新增 2 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `e2df0f144857f19e22bf9e004f2471b2e9406c66531929bc2d74861fcddf6f8f`，現行 `b934711d086016f3b6a8fd4de881d9c93a823f18bfe545453db9ec97e87a254d`；此前審查及日誌均屬歷史版本。現行[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `1c87ca94aa19004735c6e837f944876d8332267606cbfa49ecf5c639767ae8be`，exit 1，36 行，仍未通過。
+
+詞條僅答後候選，實際時序、防洩答、圖片及音訊權利與 UI 均待驗；英文公開詞不證澳洲變體或口音，不代表用戶採用或可發布。

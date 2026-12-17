@@ -4,7 +4,7 @@
 
 固定來源 SHA `622dbef30421f5170e2ff2189f2f5f932da0b239608a30da35c8abf189b97f89`、原始收件／範圍 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`、隔離候選 SHA `133b533f27671881d9b18e8be22f8a2ed8fcfbcf753c44609069ce46e0fd4c9b`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；咖啡吧台採校準整合 v2 與固定題級證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。clock-in 為虛構 app 模擬，無口語回應，不得假稱真打卡；主管／同事角色保留側車。
 
-`schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；一題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
+`schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；兩題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
 
 `audio-evidence.json` 固定 23 筆音訊文字、來源、聲線與 SHA；工作檔只核 bytes 並複製，不播放、解碼或生成，不以雜湊冒稱已聽審、授權或擴大免重聽。純動作不造口語。圖片、角色、制度、安全、字幕與動作時序仍需另核。
 
@@ -24,3 +24,11 @@
 本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd`，現行 `407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd`，exit 1，27 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 題意支持的圖鑑工作候選（待獨立複核）
+
+本次新增 1 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913`，現行 `7d93a0091bd24306ae48dd0fa4994901e67033f2e58d88effd403193b4d1cef8`；此前審查及日誌均屬歷史版本。現行[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `d915d2a541def0ad9f11e7e3fb8c3a03b2099d67a6e691351e13c0173c17f276`，exit 1，26 行，仍未通過。
+
+詞條僅答後候選，實際時序、防洩答、圖片及音訊權利與 UI 均待驗；英文公開詞不證澳洲變體或口音，不代表用戶採用或可發布。
+
+本批直接前版的詞條驗證日誌為 [validator-wordids-2026-12-17.log](validator-wordids-2026-12-17.log)，SHA `4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd`、27 行；更早的 28 行 validator.log 仍保留，並非直接前版。

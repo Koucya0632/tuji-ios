@@ -327,7 +327,10 @@
         "text": "Sure, I’ll take over.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-first-shift.register.response.mp3"
-      }
+      },
+      "wordIds": [
+        "cash-register"
+      ]
     },
     {
       "id": "au-first-shift.closing",

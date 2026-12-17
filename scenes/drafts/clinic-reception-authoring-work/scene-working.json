@@ -265,7 +265,10 @@
       "response": {
         "text": ""
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "thermometer"
+      ]
     },
     {
       "id": "clinic-reception.wait",
