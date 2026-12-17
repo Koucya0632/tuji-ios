@@ -35,7 +35,7 @@
 - [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。
 - [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。
 - [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。
-- [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。
+- [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。
 - [咖啡店吧台（店員）（校準批）](au-cafe-barista-shift.md)：6 題；較新版本逐題對齊待核。
 - [機場進城搭火車（校準批）](au-airport-train.md)：6 題；較新版本逐題對齊待核。
 
