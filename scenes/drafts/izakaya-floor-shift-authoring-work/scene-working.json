@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 3,
+  "id": "izakaya-floor-shift",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": null,
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "izakaya-floor-shift.drink",
+      "goal": {
+        "en": "You are serving tables; a customer is ordering a drink.",
+        "zh-Hans": "你是外场店员，客人准备点饮料。",
+        "zh-Hant": "你是外場店員，客人準備點飲料。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "A customer orders one draft beer",
+            "zh-Hans": "客人点一杯生啤酒",
+            "zh-Hant": "客人點一杯生啤酒"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "A customer asks for water",
+            "zh-Hans": "客人要一杯冰水",
+            "zh-Hant": "客人要一杯冰水"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "A customer asks to pay",
+            "zh-Hans": "客人要结帐",
+            "zh-Hant": "客人要結帳"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "生ビールを一つください。"
+        },
+        {
+          "text": "生ビール、一つお願いします。"
+        },
+        {
+          "text": "生ビールを一つお願いします。"
+        }
+      ],
+      "response": {
+        "text": "生ビールを一つですね。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "客人點一杯生啤酒",
+        "zh-Hans": "客人点一杯生啤酒",
+        "en": "A customer orders one draft beer"
+      }
+    },
+    {
+      "id": "izakaya-floor-shift.extra",
+      "goal": {
+        "en": "You are serving tables; a customer places an order.",
+        "zh-Hans": "你是外场店员，客人向你点餐。",
+        "zh-Hant": "你是外場店員，客人向你點餐。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Add one serving of edamame",
+            "zh-Hans": "追加一份毛豆",
+            "zh-Hant": "追加一份毛豆"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Cancel edamame",
+            "zh-Hans": "取消毛豆",
+            "zh-Hant": "取消毛豆"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Add two servings of edamame",
+            "zh-Hans": "追加两份毛豆",
+            "zh-Hant": "追加兩份毛豆"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "枝豆をもう一つください。"
+        },
+        {
+          "text": "枝豆を一つ追加でお願いします。"
+        },
+        {
+          "text": "枝豆、もう一皿お願いします。"
+        }
+      ],
+      "response": {
+        "text": "枝豆をもう一つですね。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "追加一份毛豆",
+        "zh-Hans": "追加一份毛豆",
+        "en": "Add one serving of edamame"
+      }
+    },
+    {
+      "id": "izakaya-floor-shift.plates",
+      "goal": {
+        "en": "You are serving tables; a customer asks for an item.",
+        "zh-Hans": "你是外场店员，客人向你提出用品需求。",
+        "zh-Hant": "你是外場店員，客人向你提出用品需求。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The customer asks for small sharing plates",
+            "zh-Hans": "客人要分食用小盘",
+            "zh-Hant": "客人要分食用小盤"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The customer asks for a menu",
+            "zh-Hans": "客人要菜单",
+            "zh-Hant": "客人要菜單"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The customer asks to pay",
+            "zh-Hans": "客人要结帐",
+            "zh-Hant": "客人要結帳"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "取り皿をください。"
+        },
+        {
+          "text": "取り皿をお願いします。"
+        },
+        {
+          "text": "取り皿をもらえますか。"
+        }
+      ],
+      "response": {
+        "text": "かしこまりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "客人要分食用小盤",
+        "zh-Hans": "客人要分食用小盘",
+        "en": "The customer asks for small sharing plates"
+      }
+    },
+    {
+      "id": "izakaya-floor-shift.water",
+      "goal": {
+        "en": "You are serving tables; a customer requests a drink.",
+        "zh-Hans": "你是外场店员，客人向你提出饮料需求。",
+        "zh-Hant": "你是外場店員，客人向你提出飲料需求。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The customer asks for water with ice",
+            "zh-Hans": "客人要加冰块的水",
+            "zh-Hant": "客人要加冰塊的水"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The customer asks for hot tea",
+            "zh-Hans": "客人要热茶",
+            "zh-Hant": "客人要熱茶"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The customer asks for beer",
+            "zh-Hans": "客人要啤酒",
+            "zh-Hant": "客人要啤酒"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "氷入りのお水をください。"
+        },
+        {
+          "text": "お水に氷を入れてください。"
+        },
+        {
+          "text": "氷を入れたお水をお願いします。"
+        }
+      ],
+      "response": {
+        "text": "かしこまりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "客人要加冰塊的水",
+        "zh-Hans": "客人要加冰块的水",
+        "en": "The customer asks for water with ice"
+      }
+    },
+    {
+      "id": "izakaya-floor-shift.wrong",
+      "goal": {
+        "en": "You deliver a dish and the customer responds.",
+        "zh-Hans": "你送上一道菜，客人向你反映。",
+        "zh-Hant": "你送上一道菜，客人向你反映。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The customer says they did not order this dish",
+            "zh-Hans": "客人说这道菜没有点",
+            "zh-Hant": "客人說這道菜沒有點"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The customer says the dish is delicious",
+            "zh-Hans": "客人说菜很好吃",
+            "zh-Hant": "客人說菜很好吃"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The customer asks for another serving",
+            "zh-Hans": "客人要再加一份",
+            "zh-Hant": "客人要再加一份"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "これ、頼んでいません。"
+        },
+        {
+          "text": "この料理は注文していないです。"
+        },
+        {
+          "text": "こちらは頼んでいないんですが。"
+        }
+      ],
+      "response": {
+        "text": "確認いたします。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "客人說這道菜沒有點",
+        "zh-Hans": "客人说这道菜没有点",
+        "en": "The customer says they did not order this dish"
+      }
+    },
+    {
+      "id": "izakaya-floor-shift.bill",
+      "goal": {
+        "en": "You are serving tables; a customer speaks to you.",
+        "zh-Hans": "你是外场店员，客人向你说话。",
+        "zh-Hant": "你是外場店員，客人向你說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The customer asks for the bill",
+            "zh-Hans": "客人要求结帐",
+            "zh-Hant": "客人要求結帳"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The customer asks to change seats",
+            "zh-Hans": "客人要求换座位",
+            "zh-Hant": "客人要求換座位"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The customer asks for the menu",
+            "zh-Hans": "客人要求菜单",
+            "zh-Hant": "客人要求菜單"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "お会計をお願いします。"
+        },
+        {
+          "text": "お勘定をお願いします。"
+        },
+        {
+          "text": "すみません、お会計をお願いします。"
+        }
+      ],
+      "explanation": {
+        "en": "The customer asks for the bill",
+        "zh-Hans": "客人要求结帐",
+        "zh-Hant": "客人要求結帳"
+      },
+      "response": {
+        "text": "かしこまりました。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "izakaya-floor-shift.deliver",
+      "goal": {
+        "en": "The manager hands you a checked dish.",
+        "zh-Hans": "店长把一盘已确认的菜交给你。",
+        "zh-Hant": "店長把一盤已確認的菜交給你。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Take the dish to table three",
+            "zh-Hans": "把菜送到三号桌",
+            "zh-Hant": "把菜送到三號桌"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Take the dish to table two",
+            "zh-Hans": "把菜送到二号桌",
+            "zh-Hant": "把菜送到二號桌"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Return the dish to the kitchen",
+            "zh-Hans": "把菜放回厨房",
+            "zh-Hant": "把菜放回廚房"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "この料理を三番テーブルに運んでください。"
+        },
+        {
+          "text": "これ、三番テーブルにお願いします。"
+        },
+        {
+          "text": "この料理、三番へ持っていってください。"
+        }
+      ],
+      "response": {
+        "text": "三番テーブルですね。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "把菜送到三號桌",
+        "zh-Hans": "把菜送到三号桌",
+        "en": "Take the dish to table three"
+      }
+    }
+  ]
+}

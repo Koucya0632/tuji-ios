@@ -1,0 +1,3564 @@
+{
+  "source_directory": "jp-resort-housekeeping-realistic-2026-12-04",
+  "source_data_sha256": "65bedaa3a91d893473c46d99f1d075de2970d3741150831b25f729523b4e6a10",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "46a2f1c95b47c6fff983f9e35781483235ffcbd95628a0cb8d9c8ec1cb60739c",
+      "room.png": "689a657a80cef4f627545ac97db5b20ace11e319069aace08ab92ba146f5d024",
+      "guest.png": "dcd2a775fc959ca57d6e3933a5230ecf9a246f6c10e827dd7522d28a13e18899",
+      "index.html": "4b575052cd153bd08dd4f34bf3d3f2035aa9c9b776bb2546522bde37d58e1f3e",
+      "app.js": "23630d03ac5063b55a487d92eca7494e744e508e6d1acbb4ee1d0513e135ee29",
+      "data.json": "65bedaa3a91d893473c46d99f1d075de2970d3741150831b25f729523b4e6a10"
+    },
+    "versions": {
+      "resort-housekeeping-shift.checkout": "fdcf3bc5a9e09191a5961378428b6f64fa1f3e45134b2bd444544cbb8ee94f62",
+      "resort-housekeeping-shift.stayover": "8fc5c1d74addd92c6ea61e53f95e414b86ca229afd899fde1922f9daffcfa97b",
+      "resort-housekeeping-shift.supplies": "e009f1ec3c3c663f280af030ff53ed95eb4ecd61d630046c1119e9534e651a02",
+      "resort-housekeeping-shift.futon": "b0c994b448462472f35b7d040f67caa171c0649504e8d07833fe801923cdf65b",
+      "resort-housekeeping-shift.towel": "eb9a2ca19ec48066debb39f33c79594787522313612f0816d3c344aeea2d78c4",
+      "resort-housekeeping-shift.bath": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526"
+    }
+  },
+  "manifest_sha256": "3d69be8da134a1916dbb4199277c673228510be97d4927de1e0d7216b5e4b988",
+  "source_readme": "# 日本旅館房務：隔離實景審稿候選 v1\n\n六題均在 `../review-intake-2026-12-04-0025/` 固定快照及原收件匯出找到唯一同版可採用，沿用 24 段音檔；新視覺仍待獨立審查及使用者確認。此頁並列題前及答後資料供審稿，並非正式練習的防洩答時序。使用獨立 localStorage 鍵 `tuji-jp-resort-housekeeping-realistic-2026-12-04-v1`；舊頁、使用者意見與 App 均未修改。\n\n逐題畫面及風險：\n\n- checkout：走廊與主管均中性，不標記已退房或續住房間的清潔順序；兩類房間存在由題前文字說明。\n- stayover：沿用走廊，房客已同意入內由題前文字交代，不顯示整理或其他操作。\n- supplies：主管在客房中說話，不顯示補充、撤除備品或關房動作。\n- futon：客房中不顯示已鋪好或已收起的布團；旅館使用布團的前提由文字說明。\n- towel：房客在客房門口，無毛巾或拿取動作及數量提示。\n- bath：房客中性發話，不顯示浴場位置或時刻；虛構工作卡上的今日 23:00 僅以清楚標記的答後示例呈現，支持答後回應。卡片不是現實旅館營業時間。\n\n圖片皆為虛構生成，transparent_background=false：\n\n- `background.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-a8e2d7e3-bf45-4af3-9991-273b14855da2.png`，SHA-256 `46a2f1c95b47c6fff983f9e35781483235ffcbd95628a0cb8d9c8ec1cb60739c`。\n- `room.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-8470670e-152f-4a47-92c2-4966d758188d.png`，SHA-256 `689a657a80cef4f627545ac97db5b20ace11e319069aace08ab92ba146f5d024`。\n- `guest.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-63851e65-c5b4-4083-9746-c937d52e0e4b.png`，SHA-256 `dcd2a775fc959ca57d6e3933a5230ecf9a246f6c10e827dd7522d28a13e18899`。\n\n`python3 test.py` 核對六題原欄位、24 音 HTTP SHA 與 manifest；隔離 Chrome 驗證六題素材與播放器載入、播放互斥及切題停播。未測正式 App 或實機。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-resort-housekeeping-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0';\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){let q=data.questions[Number($('question').value)],v=$('view');v.querySelectorAll('audio').forEach(x=>{x.pause();try{x.currentTime=0}catch(_){}});v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=['supplies','futon'].includes(type)?'room.png':['towel','bath'].includes(type)?'guest.png':'background.png';img.alt=['supplies','futon'].includes(type)?'虛構日本旅館客房與主管。':['towel','bath'].includes(type)?'虛構日本旅館房客站在客房門口。':'虛構日本旅館走廊與主管。';pic.append(img);let arrow=null;\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let src=rt['原題資料']||rt;let displayed={'三種問法':rt['三種問法']||(src.prompts||[]).map(x=>x.text),'選項':rt['選項']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,(src.learner_facing?.[l]?.choices||[]).map(c=>c.text)])),'答後個案與回應':rt['答後個案與回應']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,src.learner_facing?.[l]?.after_feedback||''])),'回應':src.short_response};show(displayed);grid.append(pic,panel);s.append(h,grid);if(type==='bath'){let after=make('section');after.className='after-scene';let card=make('div');card.className='mock-object';card.append(make('p','虛構員工工作卡 / Fictional staff card'),make('p','大浴場・本日 23:00 まで'),make('p','今日大浴場開放至 23:00'));after.append(make('h3','答後示例'),card);s.append(after)}v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));let active=null;q.audio.forEach((x,i)=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.addEventListener('play',()=>{active=el;v.querySelectorAll('audio').forEach(other=>{if(other!==el){other.pause();try{other.currentTime=0}catch(_){}}});if(arrow)arrow.hidden=i>=3});for(const event of ['pause','ended','error'])el.addEventListener(event,()=>{if(arrow&&active===el){arrow.hidden=true;active=null}});el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p',q.audio.length?'已確認的音檔不因新畫面要求重聽。':'本題為讀畫面題，不含音檔。')); v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-resort-housekeeping-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-resort-housekeeping-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-resort-housekeeping-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本旅館房務｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.bus-label{position:absolute;background:#fff;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;color:#142b2b;font-size:clamp(11px,1.5vw,15px);font-weight:700}.front-door{left:17%;top:25%;transform:translateX(-50%)}.middle-door{left:59%;top:25%;transform:translateX(-50%)}.pointer{position:absolute;left:70%;top:45%;background:#fff;border:2px solid #a71919;color:#a71919;border-radius:5px;padding:.2rem .4rem;font-weight:700;font-size:clamp(15px,2vw,22px)}.train-pointer{left:48%;top:15%}.stairs-pointer{left:80%;top:29%}.moving{position:absolute;left:3%;bottom:4%;background:white;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;font-weight:700}.screens{overflow-x:auto}.screens img{min-width:650px;max-width:none}.after-scene{padding:1rem;border:1px solid #78948a;border-radius:8px}.mock-object{display:inline-block;padding:.6rem;border:2px solid #245c54;border-radius:6px;background:#fff;color:#122b2b;font-weight:bold}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本旅館房務｜實景風格候選</h1><p>虛構日本旅館；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "7a60320de5cd920eeb46775642f95390b5bdf5b8595a754cda0b7fa03525a4ef",
+  "normalized_working_text": "# resort-housekeeping-shift：逐題內容工作稿\n\n**非正式格式、不可發布；含答案、非盲測。** 固定實景題級收件，不能推每一語言、音軌、素材權利或實機已驗。題前與答後必須分開，歷史版本不可覆蓋較新決定。\n\n來源 `jp-resort-housekeeping-realistic-2026-12-04/data.json` SHA `65bedaa3a91d893473c46d99f1d075de2970d3741150831b25f729523b4e6a10`；使用者原始匯出 SHA `27e6c9c0054258b43c0bfd6d419272550914d591e71ad0ab72e351c308b4cc45`；收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`；圖片與頁面 manifest SHA `3d69be8da134a1916dbb4199277c673228510be97d4927de1e0d7216b5e4b988`。圖片未複製，權利與 UI 尚未完成。\n\n## resort-housekeeping-shift.checkout\n\n- 收件題版 `fdcf3bc5a9e09191a5961378428b6f64fa1f3e45134b2bd444544cbb8ee94f62`；來源版本 `5f2d63124d808f7a700494349e5d362dc68b745da5cf1bb4a3f4db8332622340`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are a housekeeper; there are checked-out and stayover rooms today.\", \"zh-Hans\": \"你是房务员，今日有退房及续住房间。\", \"zh-Hant\": \"你是房務員，今日有退房及續住房間。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Clean checked-out rooms first\"}, {\"id\": \"b\", \"text\": \"Clean stayover rooms first\"}, {\"id\": \"c\", \"text\": \"Clean the restaurant first\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"先打扫已退房房间\"}, {\"id\": \"b\", \"text\": \"先打扫续住房间\"}, {\"id\": \"c\", \"text\": \"先打扫餐厅\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"先打掃已退房房間\"}, {\"id\": \"b\", \"text\": \"先打掃續住房間\"}, {\"id\": \"c\", \"text\": \"先打掃餐廳\"}]}\n- 答後三語解說：{\"en\": \"Clean checked-out rooms first\", \"zh-Hans\": \"先打扫已退房房间\", \"zh-Hant\": \"先打掃已退房房間\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"分かりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first チェックアウトした部屋から掃除してください。\", \"sha256\": \"fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1\", \"text\": \"チェックアウトした部屋から掃除してください。\"}, {\"label\": \"review チェックアウト済みの部屋を先に清掃してください。\", \"sha256\": \"4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8\", \"text\": \"チェックアウト済みの部屋を先に清掃してください。\"}, {\"label\": \"review-fast まずチェックアウト後の部屋を掃除してください。\", \"sha256\": \"2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51\", \"text\": \"まずチェックアウト後の部屋を掃除してください。\"}, {\"label\": \"回應\", \"sha256\": \"b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75\", \"text\": \"分かりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## resort-housekeeping-shift.stayover\n\n- 收件題版 `8fc5c1d74addd92c6ea61e53f95e414b86ca229afd899fde1922f9daffcfa97b`；來源版本 `ffaea545459c242e08e6491ee362f3234a7d3fafa2576a3093bcd43d8236358e`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.\", \"zh-Hans\": \"住客已同意员工进入房间；主管说明打扫安排。\", \"zh-Hant\": \"住客已同意員工進入房間；主管說明打掃安排。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Tidy the stayover room briefly\"}, {\"id\": \"b\", \"text\": \"Prepare a new check-in\"}, {\"id\": \"c\", \"text\": \"Stop replenishing supplies\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"续住房间做简单整理\"}, {\"id\": \"b\", \"text\": \"先准备新的入住登记\"}, {\"id\": \"c\", \"text\": \"停止补充备品\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"續住房間做簡單整理\"}, {\"id\": \"b\", \"text\": \"先準備新的入住登記\"}, {\"id\": \"c\", \"text\": \"停止補充備品\"}]}\n- 答後三語解說：{\"en\": \"Tidy the stayover room briefly\", \"zh-Hans\": \"续住房间做简单整理\", \"zh-Hant\": \"續住房間做簡單整理\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"分かりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 連泊の部屋は簡単に整えてください。\", \"sha256\": \"f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211\", \"text\": \"連泊の部屋は簡単に整えてください。\"}, {\"label\": \"review 連泊中のお部屋は簡単な清掃をお願いします。\", \"sha256\": \"16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a\", \"text\": \"連泊中のお部屋は簡単な清掃をお願いします。\"}, {\"label\": \"review-fast 連泊のお部屋は簡単にお掃除してください。\", \"sha256\": \"19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241\", \"text\": \"連泊のお部屋は簡単にお掃除してください。\"}, {\"label\": \"回應\", \"sha256\": \"b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75\", \"text\": \"分かりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## resort-housekeeping-shift.supplies\n\n- 收件題版 `e009f1ec3c3c663f280af030ff53ed95eb4ecd61d630046c1119e9534e651a02`；來源版本 `600a040561d26c311fa24fd744b086e58b10a7cad859309178a4ac4f47c62f31`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are preparing a guest room when your supervisor gives an instruction.\", \"zh-Hans\": \"你正在整理客房，主管向你说明工作。\", \"zh-Hant\": \"你正在整理客房，主管向你說明工作。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Replenish room amenities\"}, {\"id\": \"b\", \"text\": \"Remove all amenities\"}, {\"id\": \"c\", \"text\": \"Close the room\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"补充客房备品\"}, {\"id\": \"b\", \"text\": \"撤走所有备品\"}, {\"id\": \"c\", \"text\": \"关闭客房\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"補充客房備品\"}, {\"id\": \"b\", \"text\": \"撤走所有備品\"}, {\"id\": \"c\", \"text\": \"關閉客房\"}]}\n- 答後三語解說：{\"en\": \"Replenish room amenities\", \"zh-Hans\": \"补充客房备品\", \"zh-Hant\": \"補充客房備品\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"分かりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first アメニティを補充してください。\", \"sha256\": \"4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db\", \"text\": \"アメニティを補充してください。\"}, {\"label\": \"review 備品を補充しておいてください。\", \"sha256\": \"6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871\", \"text\": \"備品を補充しておいてください。\"}, {\"label\": \"review-fast お部屋のアメニティを補充してください。\", \"sha256\": \"21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3\", \"text\": \"お部屋のアメニティを補充してください。\"}, {\"label\": \"回應\", \"sha256\": \"b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75\", \"text\": \"分かりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## resort-housekeeping-shift.futon\n\n- 收件題版 `b0c994b448462472f35b7d040f67caa171c0649504e8d07833fe801923cdf65b`；來源版本 `3e6d308fffb1275b5dba3ebb779b3b628243782834dcb1e243920b3b1b0d1e5c`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"The fictional inn uses futons; your supervisor gives an instruction.\", \"zh-Hans\": \"虚构旅馆使用日式布团；主管向你说明工作。\", \"zh-Hant\": \"虛構旅館使用日式布團；主管向你說明工作。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Lay out the futon\"}, {\"id\": \"b\", \"text\": \"Put the futon away\"}, {\"id\": \"c\", \"text\": \"Clean the bath\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"铺好布团\"}, {\"id\": \"b\", \"text\": \"把布团收起\"}, {\"id\": \"c\", \"text\": \"清洗浴缸\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"鋪好布團\"}, {\"id\": \"b\", \"text\": \"把布團收起\"}, {\"id\": \"c\", \"text\": \"清洗浴缸\"}]}\n- 答後三語解說：{\"en\": \"Lay out the futon\", \"zh-Hans\": \"铺好布团\", \"zh-Hant\": \"鋪好布團\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"分かりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 布団を敷いてください。\", \"sha256\": \"01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721\", \"text\": \"布団を敷いてください。\"}, {\"label\": \"review お布団を敷いておいてください。\", \"sha256\": \"51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0\", \"text\": \"お布団を敷いておいてください。\"}, {\"label\": \"review-fast 布団を用意して敷いてください。\", \"sha256\": \"c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d\", \"text\": \"布団を用意して敷いてください。\"}, {\"label\": \"回應\", \"sha256\": \"d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832\", \"text\": \"分かりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## resort-housekeeping-shift.towel\n\n- 收件題版 `eb9a2ca19ec48066debb39f33c79594787522313612f0816d3c344aeea2d78c4`；來源版本 `b5754a02290437be2da3a46d2c509da044022c66871433342acb0409afbc45b5`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You meet a guest at the room door.\", \"zh-Hans\": \"你在房门口遇到房客。\", \"zh-Hant\": \"你在房門口遇到房客。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Bring one more towel\"}, {\"id\": \"b\", \"text\": \"Take away all towels\"}, {\"id\": \"c\", \"text\": \"Bring two more towels\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"再给一条毛巾\"}, {\"id\": \"b\", \"text\": \"拿走所有毛巾\"}, {\"id\": \"c\", \"text\": \"再给两条毛巾\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"再給一條毛巾\"}, {\"id\": \"b\", \"text\": \"拿走所有毛巾\"}, {\"id\": \"c\", \"text\": \"再給兩條毛巾\"}]}\n- 答後三語解說：{\"en\": \"Bring one more towel\", \"zh-Hans\": \"再给一条毛巾\", \"zh-Hant\": \"再給一條毛巾\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"かしこまりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first タオルをもう一枚ください。\", \"sha256\": \"77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81\", \"text\": \"タオルをもう一枚ください。\"}, {\"label\": \"review タオルを一枚追加でお願いします。\", \"sha256\": \"0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e\", \"text\": \"タオルを一枚追加でお願いします。\"}, {\"label\": \"review-fast タオルをもう一枚いただけますか。\", \"sha256\": \"68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2\", \"text\": \"タオルをもう一枚いただけますか。\"}, {\"label\": \"回應\", \"sha256\": \"7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4\", \"text\": \"かしこまりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## resort-housekeeping-shift.bath\n\n- 收件題版 `6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526`；來源版本 `5f509d3e579b5ff99a91c2cf8618700885a1cc18fd1fcb2c89660436c41fae95`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are working at a fictional inn. A guest speaks.\", \"zh-Hans\": \"你在虚构旅馆工作，客人开始说话。\", \"zh-Hant\": \"你在虛構旅館工作，房客開始說話。\"}\n- 三語選項（受審外層優先）：[\"房客詢問大浴場開放到何時 / 房客詢問大浴場在哪裡 / 房客詢問早餐何時開始\", \"房客询问大浴场开放到何时 / 房客询问大浴场在哪里 / 房客询问早餐何时开始\", \"The guest asks when the communal bath closes / The guest asks where the communal bath is / The guest asks when breakfast starts\"]\n- 答後三語解說：{\"en\": \"The guest asks when the communal bath closes\", \"zh-Hans\": \"房客询问大浴场开放到何时\", \"zh-Hant\": \"房客詢問大浴場開放到何時\"}\n- **可證歷史正選 ID（僅內部）：`a`。** 受審外層選項與內層三語 stable ID 清單逐字一致；同版收件及來源 ID 證據見 `jp-bill-bath-choice-ids-2026-12-17.json`。不得題前顯示。\n- 回應：\"二十三時までです。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 原題內層 23:00 題前為歷史案例，不是本版採用題前；此個案不得提前揭示。\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 大浴場は何時までですか。\", \"sha256\": \"23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49\", \"text\": \"大浴場は何時までですか。\"}, {\"label\": \"review 大浴場は何時まで使えますか。\", \"sha256\": \"86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea\", \"text\": \"大浴場は何時まで使えますか。\"}, {\"label\": \"review-fast 大浴場は何時まで利用できますか。\", \"sha256\": \"3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7\", \"text\": \"大浴場は何時まで利用できますか。\"}, {\"label\": \"回應\", \"sha256\": \"6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03\", \"text\": \"二十三時までです。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## 圖片與來源檔案固定證據\n\n以下清冊僅提供版本及 SHA，未將媒體納入本工作樹：\n\n```json\n{\n  \"background.png\": \"46a2f1c95b47c6fff983f9e35781483235ffcbd95628a0cb8d9c8ec1cb60739c\",\n  \"room.png\": \"689a657a80cef4f627545ac97db5b20ace11e319069aace08ab92ba146f5d024\",\n  \"guest.png\": \"dcd2a775fc959ca57d6e3933a5230ecf9a246f6c10e827dd7522d28a13e18899\",\n  \"index.html\": \"4b575052cd153bd08dd4f34bf3d3f2035aa9c9b776bb2546522bde37d58e1f3e\",\n  \"app.js\": \"23630d03ac5063b55a487d92eca7494e744e508e6d1acbb4ee1d0513e135ee29\",\n  \"data.json\": \"65bedaa3a91d893473c46d99f1d075de2970d3741150831b25f729523b4e6a10\"\n}\n```\n\n未決的母語、時序、防洩答、無障礙、真 UI 與媒體權利須完成；同版題級採用不代替這些工作。\n",
+  "staging_scene_sha256": "d7f63c1d3881f905f42788a3b4b3bcc825df43bbcb125ffd95241588e763d5ed",
+  "questions": [
+    {
+      "id": "resort-housekeeping-shift.checkout",
+      "version_sha256": "fdcf3bc5a9e09191a5961378428b6f64fa1f3e45134b2bd444544cbb8ee94f62",
+      "source_version": "5f2d63124d808f7a700494349e5d362dc68b745da5cf1bb4a3f4db8332622340",
+      "receipt": {
+        "question_id": "resort-housekeeping-shift.checkout",
+        "version_sha256": "fdcf3bc5a9e09191a5961378428b6f64fa1f3e45134b2bd444544cbb8ee94f62",
+        "source_version": "5f2d63124d808f7a700494349e5d362dc68b745da5cf1bb4a3f4db8332622340",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:13:54.881Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Clean checked-out rooms first",
+          "before": "You are a housekeeper; there are checked-out and stayover rooms today.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Clean checked-out rooms first"
+            },
+            {
+              "id": "b",
+              "text": "Clean stayover rooms first"
+            },
+            {
+              "id": "c",
+              "text": "Clean the restaurant first"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "先打扫已退房房间",
+          "before": "你是房务员，今日有退房及续住房间。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "先打扫已退房房间"
+            },
+            {
+              "id": "b",
+              "text": "先打扫续住房间"
+            },
+            {
+              "id": "c",
+              "text": "先打扫餐厅"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "先打掃已退房房間",
+          "before": "你是房務員，今日有退房及續住房間。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "先打掃已退房房間"
+            },
+            {
+              "id": "b",
+              "text": "先打掃續住房間"
+            },
+            {
+              "id": "c",
+              "text": "先打掃餐廳"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Clean checked-out rooms first",
+            "before": "You are a housekeeper; there are checked-out and stayover rooms today.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Clean checked-out rooms first"
+              },
+              {
+                "id": "b",
+                "text": "Clean stayover rooms first"
+              },
+              {
+                "id": "c",
+                "text": "Clean the restaurant first"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "先打扫已退房房间",
+            "before": "你是房务员，今日有退房及续住房间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "先打扫已退房房间"
+              },
+              {
+                "id": "b",
+                "text": "先打扫续住房间"
+              },
+              {
+                "id": "c",
+                "text": "先打扫餐厅"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "先打掃已退房房間",
+            "before": "你是房務員，今日有退房及續住房間。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "先打掃已退房房間"
+              },
+              {
+                "id": "b",
+                "text": "先打掃續住房間"
+              },
+              {
+                "id": "c",
+                "text": "先打掃餐廳"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "先打掃已退房房間",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.checkout.p1.mp3",
+            "audio_sha256": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1",
+            "id": "resort-housekeeping-shift.checkout.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "チェックアウトした部屋から掃除してください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/resort-housekeeping-shift.checkout.p2.mp3",
+            "audio_sha256": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8",
+            "id": "resort-housekeeping-shift.checkout.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "チェックアウト済みの部屋を先に清掃してください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/resort-housekeeping-shift.checkout.p3.mp3",
+            "audio_sha256": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+            "id": "resort-housekeeping-shift.checkout.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "まずチェックアウト後の部屋を掃除してください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "resort-housekeeping-shift.checkout",
+        "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.checkout.response.mp3",
+        "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "分かりました。",
+        "situation_internal": "你是房務員，今天有已退房與續住的房間。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "resort-housekeeping-shift.checkout",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Clean checked-out rooms first",
+            "before": "You are a housekeeper; there are checked-out and stayover rooms today.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Clean checked-out rooms first"
+              },
+              {
+                "id": "b",
+                "text": "Clean stayover rooms first"
+              },
+              {
+                "id": "c",
+                "text": "Clean the restaurant first"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "先打扫已退房房间",
+            "before": "你是房务员，今日有退房及续住房间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "先打扫已退房房间"
+              },
+              {
+                "id": "b",
+                "text": "先打扫续住房间"
+              },
+              {
+                "id": "c",
+                "text": "先打扫餐厅"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "先打掃已退房房間",
+            "before": "你是房務員，今日有退房及續住房間。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "先打掃已退房房間"
+              },
+              {
+                "id": "b",
+                "text": "先打掃續住房間"
+              },
+              {
+                "id": "c",
+                "text": "先打掃餐廳"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first チェックアウトした部屋から掃除してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.checkout.p1.mp3",
+            "sha256": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1",
+            "transcript_verified": "チェックアウトした部屋から掃除してください。",
+            "url": "/media/fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1"
+          },
+          {
+            "label": "review チェックアウト済みの部屋を先に清掃してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.checkout.p2.mp3",
+            "sha256": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8",
+            "transcript_verified": "チェックアウト済みの部屋を先に清掃してください。",
+            "url": "/media/4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8"
+          },
+          {
+            "label": "review-fast まずチェックアウト後の部屋を掃除してください。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.checkout.p3.mp3",
+            "sha256": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+            "transcript_verified": "まずチェックアウト後の部屋を掃除してください。",
+            "url": "/media/2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.checkout.response.mp3",
+            "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+            "transcript_verified": "分かりました。",
+            "url": "/media/b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Clean checked-out rooms first",
+              "before": "You are a housekeeper; there are checked-out and stayover rooms today.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Clean checked-out rooms first"
+                },
+                {
+                  "id": "b",
+                  "text": "Clean stayover rooms first"
+                },
+                {
+                  "id": "c",
+                  "text": "Clean the restaurant first"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "先打扫已退房房间",
+              "before": "你是房务员，今日有退房及续住房间。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "先打扫已退房房间"
+                },
+                {
+                  "id": "b",
+                  "text": "先打扫续住房间"
+                },
+                {
+                  "id": "c",
+                  "text": "先打扫餐厅"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "先打掃已退房房間",
+              "before": "你是房務員，今日有退房及續住房間。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "先打掃已退房房間"
+                },
+                {
+                  "id": "b",
+                  "text": "先打掃續住房間"
+                },
+                {
+                  "id": "c",
+                  "text": "先打掃餐廳"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "先打掃已退房房間",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.checkout.p1.mp3",
+              "audio_sha256": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1",
+              "id": "resort-housekeeping-shift.checkout.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "チェックアウトした部屋から掃除してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/resort-housekeeping-shift.checkout.p2.mp3",
+              "audio_sha256": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8",
+              "id": "resort-housekeeping-shift.checkout.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "チェックアウト済みの部屋を先に清掃してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/resort-housekeeping-shift.checkout.p3.mp3",
+              "audio_sha256": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+              "id": "resort-housekeeping-shift.checkout.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "まずチェックアウト後の部屋を掃除してください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "resort-housekeeping-shift.checkout",
+          "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.checkout.response.mp3",
+          "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "你是房務員，今天有已退房與續住的房間。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "5f2d63124d808f7a700494349e5d362dc68b745da5cf1bb4a3f4db8332622340",
+        "version_sha256": "fdcf3bc5a9e09191a5961378428b6f64fa1f3e45134b2bd444544cbb8ee94f62"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Clean checked-out rooms first",
+              "zh-Hans": "先打扫已退房房间",
+              "zh-Hant": "先打掃已退房房間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Clean stayover rooms first",
+              "zh-Hans": "先打扫续住房间",
+              "zh-Hant": "先打掃續住房間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Clean the restaurant first",
+              "zh-Hans": "先打扫餐厅",
+              "zh-Hant": "先打掃餐廳"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are a housekeeper; there are checked-out and stayover rooms today.",
+          "zh-Hans": "你是房务员，今日有退房及续住房间。",
+          "zh-Hant": "你是房務員，今日有退房及續住房間。"
+        },
+        "id": "resort-housekeeping-shift.checkout",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "チェックアウトした部屋から掃除してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "チェックアウト済みの部屋を先に清掃してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "まずチェックアウト後の部屋を掃除してください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are a housekeeper; there are checked-out and stayover rooms today.",
+            "zh-Hans": "你是房务员，今日有退房及续住房间。",
+            "zh-Hant": "你是房務員，今日有退房及續住房間。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "resort-housekeeping-shift",
+          "join_question_id": "resort-housekeeping-shift.checkout",
+          "join_scene": "resort-housekeeping-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.checkout.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.checkout.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.checkout.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.checkout.response.mp3",
+              "audio_pointer": "/1/scenes/4/questions/0/audio/3",
+              "audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/4/questions/0/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "resort-housekeeping-shift.stayover",
+      "version_sha256": "8fc5c1d74addd92c6ea61e53f95e414b86ca229afd899fde1922f9daffcfa97b",
+      "source_version": "ffaea545459c242e08e6491ee362f3234a7d3fafa2576a3093bcd43d8236358e",
+      "receipt": {
+        "question_id": "resort-housekeeping-shift.stayover",
+        "version_sha256": "8fc5c1d74addd92c6ea61e53f95e414b86ca229afd899fde1922f9daffcfa97b",
+        "source_version": "ffaea545459c242e08e6491ee362f3234a7d3fafa2576a3093bcd43d8236358e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:14:13.880Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Tidy the stayover room briefly",
+          "before": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Tidy the stayover room briefly"
+            },
+            {
+              "id": "b",
+              "text": "Prepare a new check-in"
+            },
+            {
+              "id": "c",
+              "text": "Stop replenishing supplies"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "续住房间做简单整理",
+          "before": "住客已同意员工进入房间；主管说明打扫安排。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "续住房间做简单整理"
+            },
+            {
+              "id": "b",
+              "text": "先准备新的入住登记"
+            },
+            {
+              "id": "c",
+              "text": "停止补充备品"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "續住房間做簡單整理",
+          "before": "住客已同意員工進入房間；主管說明打掃安排。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "續住房間做簡單整理"
+            },
+            {
+              "id": "b",
+              "text": "先準備新的入住登記"
+            },
+            {
+              "id": "c",
+              "text": "停止補充備品"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Tidy the stayover room briefly",
+            "before": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tidy the stayover room briefly"
+              },
+              {
+                "id": "b",
+                "text": "Prepare a new check-in"
+              },
+              {
+                "id": "c",
+                "text": "Stop replenishing supplies"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "续住房间做简单整理",
+            "before": "住客已同意员工进入房间；主管说明打扫安排。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "续住房间做简单整理"
+              },
+              {
+                "id": "b",
+                "text": "先准备新的入住登记"
+              },
+              {
+                "id": "c",
+                "text": "停止补充备品"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "續住房間做簡單整理",
+            "before": "住客已同意員工進入房間；主管說明打掃安排。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "續住房間做簡單整理"
+              },
+              {
+                "id": "b",
+                "text": "先準備新的入住登記"
+              },
+              {
+                "id": "c",
+                "text": "停止補充備品"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "續住房間做簡單整理",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/resort-housekeeping-shift.stayover.p1.mp3",
+            "audio_sha256": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211",
+            "id": "resort-housekeeping-shift.stayover.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "連泊の部屋は簡単に整えてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/resort-housekeeping-shift.stayover.p2.mp3",
+            "audio_sha256": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a",
+            "id": "resort-housekeeping-shift.stayover.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "連泊中のお部屋は簡単な清掃をお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/resort-housekeeping-shift.stayover.p3.mp3",
+            "audio_sha256": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+            "id": "resort-housekeeping-shift.stayover.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "連泊のお部屋は簡単にお掃除してください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "resort-housekeeping-shift.stayover",
+        "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.stayover.response.mp3",
+        "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "分かりました。",
+        "situation_internal": "續住房間已有住客同意入內整理。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "resort-housekeeping-shift.stayover",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Tidy the stayover room briefly",
+            "before": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tidy the stayover room briefly"
+              },
+              {
+                "id": "b",
+                "text": "Prepare a new check-in"
+              },
+              {
+                "id": "c",
+                "text": "Stop replenishing supplies"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "续住房间做简单整理",
+            "before": "住客已同意员工进入房间；主管说明打扫安排。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "续住房间做简单整理"
+              },
+              {
+                "id": "b",
+                "text": "先准备新的入住登记"
+              },
+              {
+                "id": "c",
+                "text": "停止补充备品"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "續住房間做簡單整理",
+            "before": "住客已同意員工進入房間；主管說明打掃安排。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "續住房間做簡單整理"
+              },
+              {
+                "id": "b",
+                "text": "先準備新的入住登記"
+              },
+              {
+                "id": "c",
+                "text": "停止補充備品"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 連泊の部屋は簡単に整えてください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.stayover.p1.mp3",
+            "sha256": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211",
+            "transcript_verified": "連泊の部屋は簡単に整えてください。",
+            "url": "/media/f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211"
+          },
+          {
+            "label": "review 連泊中のお部屋は簡単な清掃をお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.stayover.p2.mp3",
+            "sha256": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a",
+            "transcript_verified": "連泊中のお部屋は簡単な清掃をお願いします。",
+            "url": "/media/16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a"
+          },
+          {
+            "label": "review-fast 連泊のお部屋は簡単にお掃除してください。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.stayover.p3.mp3",
+            "sha256": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+            "transcript_verified": "連泊のお部屋は簡単にお掃除してください。",
+            "url": "/media/19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.stayover.response.mp3",
+            "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+            "transcript_verified": "分かりました。",
+            "url": "/media/b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Tidy the stayover room briefly",
+              "before": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Tidy the stayover room briefly"
+                },
+                {
+                  "id": "b",
+                  "text": "Prepare a new check-in"
+                },
+                {
+                  "id": "c",
+                  "text": "Stop replenishing supplies"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "续住房间做简单整理",
+              "before": "住客已同意员工进入房间；主管说明打扫安排。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "续住房间做简单整理"
+                },
+                {
+                  "id": "b",
+                  "text": "先准备新的入住登记"
+                },
+                {
+                  "id": "c",
+                  "text": "停止补充备品"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "續住房間做簡單整理",
+              "before": "住客已同意員工進入房間；主管說明打掃安排。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "續住房間做簡單整理"
+                },
+                {
+                  "id": "b",
+                  "text": "先準備新的入住登記"
+                },
+                {
+                  "id": "c",
+                  "text": "停止補充備品"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "續住房間做簡單整理",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/resort-housekeeping-shift.stayover.p1.mp3",
+              "audio_sha256": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211",
+              "id": "resort-housekeeping-shift.stayover.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "連泊の部屋は簡単に整えてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/resort-housekeeping-shift.stayover.p2.mp3",
+              "audio_sha256": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a",
+              "id": "resort-housekeeping-shift.stayover.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "連泊中のお部屋は簡単な清掃をお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/resort-housekeeping-shift.stayover.p3.mp3",
+              "audio_sha256": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+              "id": "resort-housekeeping-shift.stayover.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "連泊のお部屋は簡単にお掃除してください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "resort-housekeeping-shift.stayover",
+          "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.stayover.response.mp3",
+          "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "續住房間已有住客同意入內整理。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "ffaea545459c242e08e6491ee362f3234a7d3fafa2576a3093bcd43d8236358e",
+        "version_sha256": "8fc5c1d74addd92c6ea61e53f95e414b86ca229afd899fde1922f9daffcfa97b"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Tidy the stayover room briefly",
+              "zh-Hans": "续住房间做简单整理",
+              "zh-Hant": "續住房間做簡單整理"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Prepare a new check-in",
+              "zh-Hans": "先准备新的入住登记",
+              "zh-Hant": "先準備新的入住登記"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Stop replenishing supplies",
+              "zh-Hans": "停止补充备品",
+              "zh-Hant": "停止補充備品"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+          "zh-Hans": "住客已同意员工进入房间；主管说明打扫安排。",
+          "zh-Hant": "住客已同意員工進入房間；主管說明打掃安排。"
+        },
+        "id": "resort-housekeeping-shift.stayover",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "連泊の部屋は簡単に整えてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "連泊中のお部屋は簡単な清掃をお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "連泊のお部屋は簡単にお掃除してください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+            "zh-Hans": "住客已同意员工进入房间；主管说明打扫安排。",
+            "zh-Hant": "住客已同意員工進入房間；主管說明打掃安排。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "resort-housekeeping-shift",
+          "join_question_id": "resort-housekeeping-shift.stayover",
+          "join_scene": "resort-housekeeping-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.stayover.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.stayover.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.stayover.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.stayover.response.mp3",
+              "audio_pointer": "/1/scenes/4/questions/1/audio/3",
+              "audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/4/questions/1/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "resort-housekeeping-shift.supplies",
+      "version_sha256": "e009f1ec3c3c663f280af030ff53ed95eb4ecd61d630046c1119e9534e651a02",
+      "source_version": "600a040561d26c311fa24fd744b086e58b10a7cad859309178a4ac4f47c62f31",
+      "receipt": {
+        "question_id": "resort-housekeeping-shift.supplies",
+        "version_sha256": "e009f1ec3c3c663f280af030ff53ed95eb4ecd61d630046c1119e9534e651a02",
+        "source_version": "600a040561d26c311fa24fd744b086e58b10a7cad859309178a4ac4f47c62f31",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:14:44.596Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Replenish room amenities",
+          "before": "You are preparing a guest room when your supervisor gives an instruction.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Replenish room amenities"
+            },
+            {
+              "id": "b",
+              "text": "Remove all amenities"
+            },
+            {
+              "id": "c",
+              "text": "Close the room"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "补充客房备品",
+          "before": "你正在整理客房，主管向你说明工作。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "补充客房备品"
+            },
+            {
+              "id": "b",
+              "text": "撤走所有备品"
+            },
+            {
+              "id": "c",
+              "text": "关闭客房"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "補充客房備品",
+          "before": "你正在整理客房，主管向你說明工作。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "補充客房備品"
+            },
+            {
+              "id": "b",
+              "text": "撤走所有備品"
+            },
+            {
+              "id": "c",
+              "text": "關閉客房"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Replenish room amenities",
+            "before": "You are preparing a guest room when your supervisor gives an instruction.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Replenish room amenities"
+              },
+              {
+                "id": "b",
+                "text": "Remove all amenities"
+              },
+              {
+                "id": "c",
+                "text": "Close the room"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "补充客房备品",
+            "before": "你正在整理客房，主管向你说明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "补充客房备品"
+              },
+              {
+                "id": "b",
+                "text": "撤走所有备品"
+              },
+              {
+                "id": "c",
+                "text": "关闭客房"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "補充客房備品",
+            "before": "你正在整理客房，主管向你說明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "補充客房備品"
+              },
+              {
+                "id": "b",
+                "text": "撤走所有備品"
+              },
+              {
+                "id": "c",
+                "text": "關閉客房"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "補充客房備品",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.supplies.p1.mp3",
+            "audio_sha256": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db",
+            "id": "resort-housekeeping-shift.supplies.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "アメニティを補充してください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.supplies.p2.mp3",
+            "audio_sha256": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871",
+            "id": "resort-housekeeping-shift.supplies.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "備品を補充しておいてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/resort-housekeeping-shift.supplies.p3.mp3",
+            "audio_sha256": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+            "id": "resort-housekeeping-shift.supplies.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "お部屋のアメニティを補充してください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "resort-housekeeping-shift.supplies",
+        "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.supplies.response.mp3",
+        "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "分かりました。",
+        "situation_internal": "你在客房內準備補充消耗品。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "resort-housekeeping-shift.supplies",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Replenish room amenities",
+            "before": "You are preparing a guest room when your supervisor gives an instruction.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Replenish room amenities"
+              },
+              {
+                "id": "b",
+                "text": "Remove all amenities"
+              },
+              {
+                "id": "c",
+                "text": "Close the room"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "补充客房备品",
+            "before": "你正在整理客房，主管向你说明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "补充客房备品"
+              },
+              {
+                "id": "b",
+                "text": "撤走所有备品"
+              },
+              {
+                "id": "c",
+                "text": "关闭客房"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "補充客房備品",
+            "before": "你正在整理客房，主管向你說明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "補充客房備品"
+              },
+              {
+                "id": "b",
+                "text": "撤走所有備品"
+              },
+              {
+                "id": "c",
+                "text": "關閉客房"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first アメニティを補充してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.p1.mp3",
+            "sha256": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db",
+            "transcript_verified": "アメニティを補充してください。",
+            "url": "/media/4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db"
+          },
+          {
+            "label": "review 備品を補充しておいてください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.p2.mp3",
+            "sha256": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871",
+            "transcript_verified": "備品を補充しておいてください。",
+            "url": "/media/6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871"
+          },
+          {
+            "label": "review-fast お部屋のアメニティを補充してください。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.supplies.p3.mp3",
+            "sha256": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+            "transcript_verified": "お部屋のアメニティを補充してください。",
+            "url": "/media/21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.response.mp3",
+            "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+            "transcript_verified": "分かりました。",
+            "url": "/media/b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Replenish room amenities",
+              "before": "You are preparing a guest room when your supervisor gives an instruction.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Replenish room amenities"
+                },
+                {
+                  "id": "b",
+                  "text": "Remove all amenities"
+                },
+                {
+                  "id": "c",
+                  "text": "Close the room"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "补充客房备品",
+              "before": "你正在整理客房，主管向你说明工作。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "补充客房备品"
+                },
+                {
+                  "id": "b",
+                  "text": "撤走所有备品"
+                },
+                {
+                  "id": "c",
+                  "text": "关闭客房"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "補充客房備品",
+              "before": "你正在整理客房，主管向你說明工作。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "補充客房備品"
+                },
+                {
+                  "id": "b",
+                  "text": "撤走所有備品"
+                },
+                {
+                  "id": "c",
+                  "text": "關閉客房"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "補充客房備品",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.supplies.p1.mp3",
+              "audio_sha256": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db",
+              "id": "resort-housekeeping-shift.supplies.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "アメニティを補充してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.supplies.p2.mp3",
+              "audio_sha256": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871",
+              "id": "resort-housekeeping-shift.supplies.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "備品を補充しておいてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/resort-housekeeping-shift.supplies.p3.mp3",
+              "audio_sha256": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+              "id": "resort-housekeeping-shift.supplies.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "お部屋のアメニティを補充してください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "resort-housekeeping-shift.supplies",
+          "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.supplies.response.mp3",
+          "response_audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "你在客房內準備補充消耗品。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "600a040561d26c311fa24fd744b086e58b10a7cad859309178a4ac4f47c62f31",
+        "version_sha256": "e009f1ec3c3c663f280af030ff53ed95eb4ecd61d630046c1119e9534e651a02"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Replenish room amenities",
+              "zh-Hans": "补充客房备品",
+              "zh-Hant": "補充客房備品"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Remove all amenities",
+              "zh-Hans": "撤走所有备品",
+              "zh-Hant": "撤走所有備品"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Close the room",
+              "zh-Hans": "关闭客房",
+              "zh-Hant": "關閉客房"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are preparing a guest room when your supervisor gives an instruction.",
+          "zh-Hans": "你正在整理客房，主管向你说明工作。",
+          "zh-Hant": "你正在整理客房，主管向你說明工作。"
+        },
+        "id": "resort-housekeeping-shift.supplies",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "アメニティを補充してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "備品を補充しておいてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お部屋のアメニティを補充してください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are preparing a guest room when your supervisor gives an instruction.",
+            "zh-Hans": "你正在整理客房，主管向你说明工作。",
+            "zh-Hant": "你正在整理客房，主管向你說明工作。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "resort-housekeeping-shift",
+          "join_question_id": "resort-housekeeping-shift.supplies",
+          "join_scene": "resort-housekeeping-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.supplies.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.response.mp3",
+              "audio_pointer": "/1/scenes/4/questions/2/audio/3",
+              "audio_sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/4/questions/2/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "resort-housekeeping-shift.futon",
+      "version_sha256": "b0c994b448462472f35b7d040f67caa171c0649504e8d07833fe801923cdf65b",
+      "source_version": "3e6d308fffb1275b5dba3ebb779b3b628243782834dcb1e243920b3b1b0d1e5c",
+      "receipt": {
+        "question_id": "resort-housekeeping-shift.futon",
+        "version_sha256": "b0c994b448462472f35b7d040f67caa171c0649504e8d07833fe801923cdf65b",
+        "source_version": "3e6d308fffb1275b5dba3ebb779b3b628243782834dcb1e243920b3b1b0d1e5c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:15:00.546Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Lay out the futon",
+          "before": "The fictional inn uses futons; your supervisor gives an instruction.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Lay out the futon"
+            },
+            {
+              "id": "b",
+              "text": "Put the futon away"
+            },
+            {
+              "id": "c",
+              "text": "Clean the bath"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "铺好布团",
+          "before": "虚构旅馆使用日式布团；主管向你说明工作。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "铺好布团"
+            },
+            {
+              "id": "b",
+              "text": "把布团收起"
+            },
+            {
+              "id": "c",
+              "text": "清洗浴缸"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "鋪好布團",
+          "before": "虛構旅館使用日式布團；主管向你說明工作。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "鋪好布團"
+            },
+            {
+              "id": "b",
+              "text": "把布團收起"
+            },
+            {
+              "id": "c",
+              "text": "清洗浴缸"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [
+            "futon"
+          ],
+          "candidate_word": {
+            "futon": "布団"
+          },
+          "learning": "zh-ja",
+          "status": "候選，須獨立審核詞義和圖像"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Lay out the futon",
+            "before": "The fictional inn uses futons; your supervisor gives an instruction.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Lay out the futon"
+              },
+              {
+                "id": "b",
+                "text": "Put the futon away"
+              },
+              {
+                "id": "c",
+                "text": "Clean the bath"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "铺好布团",
+            "before": "虚构旅馆使用日式布团；主管向你说明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "铺好布团"
+              },
+              {
+                "id": "b",
+                "text": "把布团收起"
+              },
+              {
+                "id": "c",
+                "text": "清洗浴缸"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "鋪好布團",
+            "before": "虛構旅館使用日式布團；主管向你說明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "鋪好布團"
+              },
+              {
+                "id": "b",
+                "text": "把布團收起"
+              },
+              {
+                "id": "c",
+                "text": "清洗浴缸"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "鋪好布團",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.futon.p1.mp3",
+            "audio_sha256": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721",
+            "id": "resort-housekeeping-shift.futon.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "布団を敷いてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.futon.p2.mp3",
+            "audio_sha256": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0",
+            "id": "resort-housekeeping-shift.futon.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "お布団を敷いておいてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/resort-housekeeping-shift.futon.p3.mp3",
+            "audio_sha256": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+            "id": "resort-housekeeping-shift.futon.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "布団を用意して敷いてください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "resort-housekeeping-shift.futon",
+        "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.futon.response.mp3",
+        "response_audio_sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "分かりました。",
+        "situation_internal": "虛構旅館以日式布團鋪床。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "resort-housekeeping-shift.futon",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Lay out the futon",
+            "before": "The fictional inn uses futons; your supervisor gives an instruction.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Lay out the futon"
+              },
+              {
+                "id": "b",
+                "text": "Put the futon away"
+              },
+              {
+                "id": "c",
+                "text": "Clean the bath"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "铺好布团",
+            "before": "虚构旅馆使用日式布团；主管向你说明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "铺好布团"
+              },
+              {
+                "id": "b",
+                "text": "把布团收起"
+              },
+              {
+                "id": "c",
+                "text": "清洗浴缸"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "鋪好布團",
+            "before": "虛構旅館使用日式布團；主管向你說明工作。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "鋪好布團"
+              },
+              {
+                "id": "b",
+                "text": "把布團收起"
+              },
+              {
+                "id": "c",
+                "text": "清洗浴缸"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 布団を敷いてください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.p1.mp3",
+            "sha256": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721",
+            "transcript_verified": "布団を敷いてください。",
+            "url": "/media/01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721"
+          },
+          {
+            "label": "review お布団を敷いておいてください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.p2.mp3",
+            "sha256": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0",
+            "transcript_verified": "お布団を敷いておいてください。",
+            "url": "/media/51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0"
+          },
+          {
+            "label": "review-fast 布団を用意して敷いてください。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.futon.p3.mp3",
+            "sha256": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+            "transcript_verified": "布団を用意して敷いてください。",
+            "url": "/media/c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.response.mp3",
+            "sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+            "transcript_verified": "分かりました。",
+            "url": "/media/d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [
+              "futon"
+            ],
+            "candidate_word": {
+              "futon": "布団"
+            },
+            "learning": "zh-ja",
+            "status": "候選，須獨立審核詞義和圖像"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Lay out the futon",
+              "before": "The fictional inn uses futons; your supervisor gives an instruction.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Lay out the futon"
+                },
+                {
+                  "id": "b",
+                  "text": "Put the futon away"
+                },
+                {
+                  "id": "c",
+                  "text": "Clean the bath"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "铺好布团",
+              "before": "虚构旅馆使用日式布团；主管向你说明工作。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "铺好布团"
+                },
+                {
+                  "id": "b",
+                  "text": "把布团收起"
+                },
+                {
+                  "id": "c",
+                  "text": "清洗浴缸"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "鋪好布團",
+              "before": "虛構旅館使用日式布團；主管向你說明工作。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "鋪好布團"
+                },
+                {
+                  "id": "b",
+                  "text": "把布團收起"
+                },
+                {
+                  "id": "c",
+                  "text": "清洗浴缸"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "鋪好布團",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.futon.p1.mp3",
+              "audio_sha256": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721",
+              "id": "resort-housekeeping-shift.futon.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "布団を敷いてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.futon.p2.mp3",
+              "audio_sha256": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0",
+              "id": "resort-housekeeping-shift.futon.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "お布団を敷いておいてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/resort-housekeeping-shift.futon.p3.mp3",
+              "audio_sha256": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+              "id": "resort-housekeeping-shift.futon.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "布団を用意して敷いてください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "resort-housekeeping-shift.futon",
+          "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.futon.response.mp3",
+          "response_audio_sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "虛構旅館以日式布團鋪床。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "3e6d308fffb1275b5dba3ebb779b3b628243782834dcb1e243920b3b1b0d1e5c",
+        "version_sha256": "b0c994b448462472f35b7d040f67caa171c0649504e8d07833fe801923cdf65b"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Lay out the futon",
+              "zh-Hans": "铺好布团",
+              "zh-Hant": "鋪好布團"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Put the futon away",
+              "zh-Hans": "把布团收起",
+              "zh-Hant": "把布團收起"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Clean the bath",
+              "zh-Hans": "清洗浴缸",
+              "zh-Hant": "清洗浴缸"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "The fictional inn uses futons; your supervisor gives an instruction.",
+          "zh-Hans": "虚构旅馆使用日式布团；主管向你说明工作。",
+          "zh-Hant": "虛構旅館使用日式布團；主管向你說明工作。"
+        },
+        "id": "resort-housekeeping-shift.futon",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "布団を敷いてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お布団を敷いておいてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "布団を用意して敷いてください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "The fictional inn uses futons; your supervisor gives an instruction.",
+            "zh-Hans": "虚构旅馆使用日式布团；主管向你说明工作。",
+            "zh-Hant": "虛構旅館使用日式布團；主管向你說明工作。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "resort-housekeeping-shift",
+          "join_question_id": "resort-housekeeping-shift.futon",
+          "join_scene": "resort-housekeeping-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.futon.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.response.mp3",
+              "audio_pointer": "/1/scenes/4/questions/3/audio/3",
+              "audio_sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/4/questions/3/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "resort-housekeeping-shift.towel",
+      "version_sha256": "eb9a2ca19ec48066debb39f33c79594787522313612f0816d3c344aeea2d78c4",
+      "source_version": "b5754a02290437be2da3a46d2c509da044022c66871433342acb0409afbc45b5",
+      "receipt": {
+        "question_id": "resort-housekeeping-shift.towel",
+        "version_sha256": "eb9a2ca19ec48066debb39f33c79594787522313612f0816d3c344aeea2d78c4",
+        "source_version": "b5754a02290437be2da3a46d2c509da044022c66871433342acb0409afbc45b5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:15:33.579Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Bring one more towel",
+          "before": "You meet a guest at the room door.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Bring one more towel"
+            },
+            {
+              "id": "b",
+              "text": "Take away all towels"
+            },
+            {
+              "id": "c",
+              "text": "Bring two more towels"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "再给一条毛巾",
+          "before": "你在房门口遇到房客。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "再给一条毛巾"
+            },
+            {
+              "id": "b",
+              "text": "拿走所有毛巾"
+            },
+            {
+              "id": "c",
+              "text": "再给两条毛巾"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "再給一條毛巾",
+          "before": "你在房門口遇到房客。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "再給一條毛巾"
+            },
+            {
+              "id": "b",
+              "text": "拿走所有毛巾"
+            },
+            {
+              "id": "c",
+              "text": "再給兩條毛巾"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [
+            "towel"
+          ],
+          "candidate_word": {
+            "towel": "タオル"
+          },
+          "learning": "zh-ja",
+          "status": "候選，須獨立審核詞義和圖像"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Bring one more towel",
+            "before": "You meet a guest at the room door.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Bring one more towel"
+              },
+              {
+                "id": "b",
+                "text": "Take away all towels"
+              },
+              {
+                "id": "c",
+                "text": "Bring two more towels"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "再给一条毛巾",
+            "before": "你在房门口遇到房客。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "再给一条毛巾"
+              },
+              {
+                "id": "b",
+                "text": "拿走所有毛巾"
+              },
+              {
+                "id": "c",
+                "text": "再给两条毛巾"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "再給一條毛巾",
+            "before": "你在房門口遇到房客。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "再給一條毛巾"
+              },
+              {
+                "id": "b",
+                "text": "拿走所有毛巾"
+              },
+              {
+                "id": "c",
+                "text": "再給兩條毛巾"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "再給一條毛巾",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.towel.p1.mp3",
+            "audio_sha256": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81",
+            "id": "resort-housekeeping-shift.towel.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "タオルをもう一枚ください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/resort-housekeeping-shift.towel.p2.mp3",
+            "audio_sha256": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e",
+            "id": "resort-housekeeping-shift.towel.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "タオルを一枚追加でお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/resort-housekeeping-shift.towel.p3.mp3",
+            "audio_sha256": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+            "id": "resort-housekeeping-shift.towel.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "タオルをもう一枚いただけますか。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "resort-housekeeping-shift.towel",
+        "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.towel.response.mp3",
+        "response_audio_sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "かしこまりました。",
+        "situation_internal": "房客正在房門口，需要多一條毛巾。",
+        "speaker": "房客",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "resort-housekeeping-shift.towel",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Bring one more towel",
+            "before": "You meet a guest at the room door.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Bring one more towel"
+              },
+              {
+                "id": "b",
+                "text": "Take away all towels"
+              },
+              {
+                "id": "c",
+                "text": "Bring two more towels"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "再给一条毛巾",
+            "before": "你在房门口遇到房客。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "再给一条毛巾"
+              },
+              {
+                "id": "b",
+                "text": "拿走所有毛巾"
+              },
+              {
+                "id": "c",
+                "text": "再给两条毛巾"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "再給一條毛巾",
+            "before": "你在房門口遇到房客。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "再給一條毛巾"
+              },
+              {
+                "id": "b",
+                "text": "拿走所有毛巾"
+              },
+              {
+                "id": "c",
+                "text": "再給兩條毛巾"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first タオルをもう一枚ください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.p1.mp3",
+            "sha256": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81",
+            "transcript_verified": "タオルをもう一枚ください。",
+            "url": "/media/77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81"
+          },
+          {
+            "label": "review タオルを一枚追加でお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.p2.mp3",
+            "sha256": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e",
+            "transcript_verified": "タオルを一枚追加でお願いします。",
+            "url": "/media/0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e"
+          },
+          {
+            "label": "review-fast タオルをもう一枚いただけますか。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.towel.p3.mp3",
+            "sha256": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+            "transcript_verified": "タオルをもう一枚いただけますか。",
+            "url": "/media/68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.response.mp3",
+            "sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4",
+            "transcript_verified": "かしこまりました。",
+            "url": "/media/7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [
+              "towel"
+            ],
+            "candidate_word": {
+              "towel": "タオル"
+            },
+            "learning": "zh-ja",
+            "status": "候選，須獨立審核詞義和圖像"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Bring one more towel",
+              "before": "You meet a guest at the room door.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Bring one more towel"
+                },
+                {
+                  "id": "b",
+                  "text": "Take away all towels"
+                },
+                {
+                  "id": "c",
+                  "text": "Bring two more towels"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "再给一条毛巾",
+              "before": "你在房门口遇到房客。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "再给一条毛巾"
+                },
+                {
+                  "id": "b",
+                  "text": "拿走所有毛巾"
+                },
+                {
+                  "id": "c",
+                  "text": "再给两条毛巾"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "再給一條毛巾",
+              "before": "你在房門口遇到房客。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "再給一條毛巾"
+                },
+                {
+                  "id": "b",
+                  "text": "拿走所有毛巾"
+                },
+                {
+                  "id": "c",
+                  "text": "再給兩條毛巾"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "再給一條毛巾",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.towel.p1.mp3",
+              "audio_sha256": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81",
+              "id": "resort-housekeeping-shift.towel.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "タオルをもう一枚ください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.towel.p2.mp3",
+              "audio_sha256": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e",
+              "id": "resort-housekeeping-shift.towel.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "タオルを一枚追加でお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/resort-housekeeping-shift.towel.p3.mp3",
+              "audio_sha256": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+              "id": "resort-housekeeping-shift.towel.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "タオルをもう一枚いただけますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "resort-housekeeping-shift.towel",
+          "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.towel.response.mp3",
+          "response_audio_sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "かしこまりました。",
+          "situation_internal": "房客正在房門口，需要多一條毛巾。",
+          "speaker": "房客",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "b5754a02290437be2da3a46d2c509da044022c66871433342acb0409afbc45b5",
+        "version_sha256": "eb9a2ca19ec48066debb39f33c79594787522313612f0816d3c344aeea2d78c4"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Bring one more towel",
+              "zh-Hans": "再给一条毛巾",
+              "zh-Hant": "再給一條毛巾"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Take away all towels",
+              "zh-Hans": "拿走所有毛巾",
+              "zh-Hant": "拿走所有毛巾"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Bring two more towels",
+              "zh-Hans": "再给两条毛巾",
+              "zh-Hant": "再給兩條毛巾"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You meet a guest at the room door.",
+          "zh-Hans": "你在房门口遇到房客。",
+          "zh-Hant": "你在房門口遇到房客。"
+        },
+        "id": "resort-housekeeping-shift.towel",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "タオルをもう一枚ください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "タオルを一枚追加でお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "タオルをもう一枚いただけますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "かしこまりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You meet a guest at the room door.",
+            "zh-Hans": "你在房门口遇到房客。",
+            "zh-Hant": "你在房門口遇到房客。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "resort-housekeeping-shift",
+          "join_question_id": "resort-housekeeping-shift.towel",
+          "join_scene": "resort-housekeeping-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.towel.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.response.mp3",
+              "audio_pointer": "/1/scenes/4/questions/4/audio/3",
+              "audio_sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/4/questions/4/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "かしこまりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "resort-housekeeping-shift.bath",
+      "version_sha256": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526",
+      "source_version": "5f509d3e579b5ff99a91c2cf8618700885a1cc18fd1fcb2c89660436c41fae95",
+      "receipt": {
+        "question_id": "resort-housekeeping-shift.bath",
+        "version_sha256": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526",
+        "source_version": "5f509d3e579b5ff99a91c2cf8618700885a1cc18fd1fcb2c89660436c41fae95",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:15:48.645Z"
+      },
+      "context": {
+        "en": "You are working at a fictional inn. A guest speaks.",
+        "zh-Hans": "你在虚构旅馆工作，客人开始说话。",
+        "zh-Hant": "你在虛構旅館工作，房客開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "大浴場は何時までですか。",
+          "大浴場は何時まで使えますか。",
+          "大浴場は何時まで利用できますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "The guest asks when the communal bath closes",
+              "before": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The guest asks when the communal bath closes"
+                },
+                {
+                  "id": "b",
+                  "text": "The guest asks where the communal bath is"
+                },
+                {
+                  "id": "c",
+                  "text": "The guest asks when breakfast starts"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "房客询问大浴场开放到何时",
+              "before": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "房客询问大浴场开放到何时"
+                },
+                {
+                  "id": "b",
+                  "text": "房客询问大浴场在哪里"
+                },
+                {
+                  "id": "c",
+                  "text": "房客询问早餐何时开始"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "房客詢問大浴場開放到何時",
+              "before": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "房客詢問大浴場開放到何時"
+                },
+                {
+                  "id": "b",
+                  "text": "房客詢問大浴場在哪裡"
+                },
+                {
+                  "id": "c",
+                  "text": "房客詢問早餐何時開始"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "房客詢問大浴場開放到何時",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/resort-housekeeping-shift.bath.p1.mp3",
+              "audio_sha256": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49",
+              "id": "resort-housekeeping-shift.bath.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "大浴場は何時までですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/resort-housekeeping-shift.bath.p2.mp3",
+              "audio_sha256": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea",
+              "id": "resort-housekeeping-shift.bath.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "大浴場は何時まで使えますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/resort-housekeeping-shift.bath.p3.mp3",
+              "audio_sha256": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+              "id": "resort-housekeeping-shift.bath.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "大浴場は何時まで利用できますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "resort-housekeeping-shift.bath",
+          "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.bath.response.mp3",
+          "response_audio_sha256": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "二十三時までです。",
+          "situation_internal": "虛構旅館今日大浴場開到二十三時；前提顯示員工工作卡。",
+          "speaker": "房客",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+            "before": "You are working at a fictional inn. A guest speaks.",
+            "correct_feedback": "The guest asks when the communal bath closes",
+            "original_context": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+            "response": "二十三時までです。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+            "before": "你在虚构旅馆工作，客人开始说话。",
+            "correct_feedback": "房客询问大浴场开放到何时",
+            "original_context": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+            "response": "二十三時までです。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。",
+            "before": "你在虛構旅館工作，房客開始說話。",
+            "correct_feedback": "房客詢問大浴場開放到何時",
+            "original_context": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。",
+            "response": "二十三時までです。"
+          }
+        },
+        "解說": {
+          "en": "The guest asks when the communal bath closes",
+          "zh-Hans": "房客询问大浴场开放到何时",
+          "zh-Hant": "房客詢問大浴場開放到何時"
+        },
+        "選項": [
+          "房客詢問大浴場開放到何時 / 房客詢問大浴場在哪裡 / 房客詢問早餐何時開始",
+          "房客询问大浴场开放到何时 / 房客询问大浴场在哪里 / 房客询问早餐何时开始",
+          "The guest asks when the communal bath closes / The guest asks where the communal bath is / The guest asks when breakfast starts"
+        ]
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "resort-housekeeping-shift.bath",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": "You are working at a fictional inn. A guest speaks.",
+          "zh-Hans": "你在虚构旅馆工作，客人开始说话。",
+          "zh-Hant": "你在虛構旅館工作，房客開始說話。"
+        },
+        "audio": [
+          {
+            "label": "first 大浴場は何時までですか。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.bath.p1.mp3",
+            "sha256": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49",
+            "transcript_verified": "大浴場は何時までですか。",
+            "url": "/media/23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49"
+          },
+          {
+            "label": "review 大浴場は何時まで使えますか。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.bath.p2.mp3",
+            "sha256": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea",
+            "transcript_verified": "大浴場は何時まで使えますか。",
+            "url": "/media/86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea"
+          },
+          {
+            "label": "review-fast 大浴場は何時まで利用できますか。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.bath.p3.mp3",
+            "sha256": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+            "transcript_verified": "大浴場は何時まで利用できますか。",
+            "url": "/media/3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.bath.response.mp3",
+            "sha256": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+            "transcript_verified": "二十三時までです。",
+            "url": "/media/6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03"
+          }
+        ],
+        "review_text": {
+          "三種問法": [
+            "大浴場は何時までですか。",
+            "大浴場は何時まで使えますか。",
+            "大浴場は何時まで利用できますか。"
+          ],
+          "原題資料": {
+            "atlas": {
+              "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+              "candidate_ids": [],
+              "candidate_word": {},
+              "learning": "zh-ja",
+              "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+            },
+            "evaluation_internal": {
+              "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+              "correct_choice_id": "a"
+            },
+            "learner_facing": {
+              "en": {
+                "after_feedback": "The guest asks when the communal bath closes",
+                "before": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "The guest asks when the communal bath closes"
+                  },
+                  {
+                    "id": "b",
+                    "text": "The guest asks where the communal bath is"
+                  },
+                  {
+                    "id": "c",
+                    "text": "The guest asks when breakfast starts"
+                  }
+                ]
+              },
+              "zh-Hans": {
+                "after_feedback": "房客询问大浴场开放到何时",
+                "before": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "房客询问大浴场开放到何时"
+                  },
+                  {
+                    "id": "b",
+                    "text": "房客询问大浴场在哪里"
+                  },
+                  {
+                    "id": "c",
+                    "text": "房客询问早餐何时开始"
+                  }
+                ]
+              },
+              "zh-Hant": {
+                "after_feedback": "房客詢問大浴場開放到何時",
+                "before": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "房客詢問大浴場開放到何時"
+                  },
+                  {
+                    "id": "b",
+                    "text": "房客詢問大浴場在哪裡"
+                  },
+                  {
+                    "id": "c",
+                    "text": "房客詢問早餐何時開始"
+                  }
+                ]
+              }
+            },
+            "meaning_zh_hant": "房客詢問大浴場開放到何時",
+            "prompts": [
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v1/resort-housekeeping-shift.bath.p1.mp3",
+                "audio_sha256": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49",
+                "id": "resort-housekeeping-shift.bath.p1",
+                "role": "first",
+                "speech_rate": "normal",
+                "text": "大浴場は何時までですか。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v4/resort-housekeeping-shift.bath.p2.mp3",
+                "audio_sha256": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea",
+                "id": "resort-housekeeping-shift.bath.p2",
+                "role": "review",
+                "speech_rate": "normal",
+                "text": "大浴場は何時まで使えますか。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_already_mixed": true,
+                "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+                "ambience_path_base": "project_root",
+                "ambience_required": true,
+                "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+                "audio_path": "fast-mix-v5/resort-housekeeping-shift.bath.p3.mp3",
+                "audio_sha256": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+                "id": "resort-housekeeping-shift.bath.p3",
+                "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+                "processing_manifest": "fast-mix-v5-manifest.json",
+                "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+                "role": "review-fast",
+                "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+                "subjective_listening": "未進行",
+                "text": "大浴場は何時まで利用できますか。",
+                "voice_locale": "ja-JP"
+              }
+            ],
+            "question_id": "resort-housekeeping-shift.bath",
+            "response_audio_path": "audio-draft-v1/resort-housekeeping-shift.bath.response.mp3",
+            "response_audio_sha256": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+            "review": {
+              "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+              "independent": "待審查",
+              "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+            },
+            "short_response": "二十三時までです。",
+            "situation_internal": "虛構旅館今日大浴場開到二十三時；前提顯示員工工作卡。",
+            "speaker": "房客",
+            "work_time": {
+              "draft": "未逐題計時",
+              "review": "未進行",
+              "rework": "已返工，未逐題計時"
+            }
+          },
+          "答後個案與回應": {
+            "en": {
+              "action": "",
+              "after_example": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+              "before": "You are working at a fictional inn. A guest speaks.",
+              "correct_feedback": "The guest asks when the communal bath closes",
+              "original_context": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+              "response": "二十三時までです。"
+            },
+            "zh-Hans": {
+              "action": "",
+              "after_example": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+              "before": "你在虚构旅馆工作，客人开始说话。",
+              "correct_feedback": "房客询问大浴场开放到何时",
+              "original_context": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+              "response": "二十三時までです。"
+            },
+            "zh-Hant": {
+              "action": "",
+              "after_example": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。",
+              "before": "你在虛構旅館工作，房客開始說話。",
+              "correct_feedback": "房客詢問大浴場開放到何時",
+              "original_context": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。",
+              "response": "二十三時までです。"
+            }
+          },
+          "解說": {
+            "en": "The guest asks when the communal bath closes",
+            "zh-Hans": "房客询问大浴场开放到何时",
+            "zh-Hant": "房客詢問大浴場開放到何時"
+          },
+          "選項": [
+            "房客詢問大浴場開放到何時 / 房客詢問大浴場在哪裡 / 房客詢問早餐何時開始",
+            "房客询问大浴场开放到何时 / 房客询问大浴场在哪里 / 房客询问早餐何时开始",
+            "The guest asks when the communal bath closes / The guest asks where the communal bath is / The guest asks when breakfast starts"
+          ]
+        },
+        "warning": null,
+        "source_version": "5f509d3e579b5ff99a91c2cf8618700885a1cc18fd1fcb2c89660436c41fae95",
+        "version_sha256": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The guest asks when the communal bath closes",
+              "zh-Hans": "房客询问大浴场开放到何时",
+              "zh-Hant": "房客詢問大浴場開放到何時"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "The guest asks where the communal bath is",
+              "zh-Hans": "房客询问大浴场在哪里",
+              "zh-Hant": "房客詢問大浴場在哪裡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "The guest asks when breakfast starts",
+              "zh-Hans": "房客询问早餐何时开始",
+              "zh-Hant": "房客詢問早餐何時開始"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The guest asks when the communal bath closes",
+          "zh-Hans": "房客询问大浴场开放到何时",
+          "zh-Hant": "房客詢問大浴場開放到何時"
+        },
+        "goal": {
+          "en": "You are working at a fictional inn. A guest speaks.",
+          "zh-Hans": "你在虚构旅馆工作，客人开始说话。",
+          "zh-Hant": "你在虛構旅館工作，房客開始說話。"
+        },
+        "id": "resort-housekeeping-shift.bath",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "大浴場は何時までですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "大浴場は何時まで使えますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "大浴場は何時まで利用できますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "二十三時までです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At the fictional inn, your staff card shows that the communal bath closes at 23:00 today.",
+            "zh-Hans": "虚构旅馆今日大浴场开到二十三时；员工工作卡显示该时间。",
+            "zh-Hant": "虛構旅館今日大浴場開到二十三時；員工工作卡顯示該時間。"
+          },
+          "before": {
+            "en": "You are working at a fictional inn. A guest speaks.",
+            "zh-Hans": "你在虚构旅馆工作，客人开始说话。",
+            "zh-Hant": "你在虛構旅館工作，房客開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "resort-housekeeping-shift.bath",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526",
+          "visual_source": "docs/content/scenes-three-audiences/jp-resort-housekeeping-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "resort-housekeeping-shift",
+          "join_question_id": "resort-housekeeping-shift.bath",
+          "join_scene": "resort-housekeeping-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.bath.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.bath.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.bath.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.bath.response.mp3",
+              "audio_pointer": "/1/scenes/4/questions/5/audio/3",
+              "audio_sha256": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/4/questions/5/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "二十三時までです。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-resort-housekeeping-realistic-2026-12-04/data.json",
+          "data_sha256": "65bedaa3a91d893473c46d99f1d075de2970d3741150831b25f729523b4e6a10",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-resort-housekeeping-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "3d69be8da134a1916dbb4199277c673228510be97d4927de1e0d7216b5e4b988",
+          "question_id": "resort-housekeeping-shift.bath",
+          "question_version_sha256": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526"
+        }
+      },
+      "new_choice_id_evidence": null
+    }
+  ]
+}

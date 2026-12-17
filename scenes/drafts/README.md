@@ -9,9 +9,9 @@
 - [診所受付（日本留學生）](clinic-reception.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](clinic-reception-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](clinic-reception-authoring-work/README.md)（待獨審、不可發布）。
 - [打工面試（日本打工）](part-time-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](part-time-job-interview-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](part-time-job-interview-authoring-work/README.md)（待獨審、不可發布）。
 - [上班第一天（日本打工）](first-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](first-shift-normalized-working.md)（非正式格式；待決與版本見頁）。 [結構化工作包](first-shift-authoring-work/README.md)（待獨審、不可發布）。
-- [排班與請假（日本打工）](shift-requests.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](shift-requests-normalized-working.md)（非正式格式；待審與版本見頁）。
-- [居酒屋外場（日本打工）](izakaya-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](izakaya-floor-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
-- [度假村旅館房務（日本打工）](resort-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](resort-housekeeping-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
+- [排班與請假（日本打工）](shift-requests.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](shift-requests-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](shift-requests-authoring-work/README.md)（待獨審、不可發布）。
+- [居酒屋外場（日本打工）](izakaya-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](izakaya-floor-shift-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](izakaya-floor-shift-authoring-work/README.md)（待獨審、不可發布）。
+- [度假村旅館房務（日本打工）](resort-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](resort-housekeeping-shift-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](resort-housekeeping-shift-authoring-work/README.md)（待獨審、不可發布）。
 - [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [圖鑑逐題候選](airport-bus-atlas-handoff-2026-12-17.md)（條件候選，未綁定）。 [視覺來源及權利交接](airport-bus-visual-provenance-2026-12-17.md)（待獨審、權利與時序未驗）。 [結構化內容工作包](airport-bus-authoring-work/README.md)（來源限定複核完成；不得發布）。
 - [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](station-transfer-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](station-transfer-authoring-work/README.md)（來源限定複核完成；不得發布）。
 - [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](city-bus-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](city-bus-authoring-work/README.md)（待獨審、不可發布）。
@@ -33,8 +33,8 @@
 - [青年旅館入住（澳洲旅遊）](au-hostel-check-in.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-hostel-check-in-normalized-working.md)（非正式格式；版本與待決見頁）。
 - [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-beach-lifeguard-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ward-office-move-in-authoring-work/README.md)（待獨審、不可發布）。
-- [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](konbini-cashier-shift-normalized-working.md)（非正式格式；待審與版本見頁）。
-- [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
+- [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](konbini-cashier-shift-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](konbini-cashier-shift-authoring-work/README.md)（待獨審、不可發布）。
+- [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ic-card-top-up-authoring-work/README.md)（待獨審、不可發布）。
 - [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。
 - [咖啡店吧台（店員）（校準批）](au-cafe-barista-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-cafe-barista-shift-normalized-working.md)（非正式格式；版本與待決見頁）。
 - [機場進城搭火車（校準批）](au-airport-train.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-airport-train-normalized-working.md)（非正式格式；版本與待決見頁）。
