@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "いつから働けますか。"
+          "text": "いつから働けますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お仕事はいつから始められますか。"
+          "text": "お仕事はいつから始められますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "勤務開始はいつから可能ですか。"
+          "text": "勤務開始はいつから可能ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {
@@ -104,13 +107,16 @@
       ],
       "phrasings": [
         {
-          "text": "週に何日、何曜日に働けますか。"
+          "text": "週に何日、何曜日に働けますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "一週間で何日、何曜日に入れますか。"
+          "text": "一週間で何日、何曜日に入れますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "週何日で、入れる曜日はいつですか。"
+          "text": "週何日で、入れる曜日はいつですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {
@@ -161,13 +167,16 @@
       ],
       "phrasings": [
         {
-          "text": "日本語はどのくらい話せますか。"
+          "text": "日本語はどのくらい話せますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "日本語での会話はどの程度できますか。"
+          "text": "日本語での会話はどの程度できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "日本語での会話はどのくらいできますか。"
+          "text": "日本語での会話はどのくらいできますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {
@@ -218,13 +227,16 @@
       ],
       "phrasings": [
         {
-          "text": "飲食店で働いた経験はありますか。"
+          "text": "飲食店で働いた経験はありますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "飲食店での勤務経験はありますか。"
+          "text": "飲食店での勤務経験はありますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "飲食店のお仕事は経験がありますか。"
+          "text": "飲食店のお仕事は経験がありますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {
@@ -332,13 +344,16 @@
       ],
       "phrasings": [
         {
-          "text": "ここまでは何で来ますか。"
+          "text": "ここまでは何で来ますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "通勤には何を使いますか。"
+          "text": "通勤には何を使いますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お店まではどうやって通いますか。"
+          "text": "お店まではどうやって通いますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {

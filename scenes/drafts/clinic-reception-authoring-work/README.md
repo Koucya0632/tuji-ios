@@ -14,7 +14,11 @@
 
 ## 固定 SHA-256
 
-- scene-working.json `5f97948bb71a980d2e4ec6b415c3a730a498c2246ddd31c6f9c21ef0d7eeb981`
+- scene-working.json `097aac07fe93d29e698991ab01ecea95e9f82113e673ba12e1ca2024dcec1290`
 - review-sidecar.json `15469f5301788d347f8d3b6bdc148f6a8ef9fb7e0d1d6b3ec1f45f4f731fe4ca`
 - audio-evidence.json `afe4f5b5c6ceafc454df7d3e70a8cc92e4755538b1d689a868f5f71a6002633f`
 - validator.log `a6487ed44c5168b8cf7f6bb702702663e81999e83d82011565c6f542559fdac6`
+
+## 同版清冊聲線補齊（待獨審）
+
+本次依逐題同版收件、文字、選用音檔 SHA 與固定製音清冊，補入 6 筆清冊記載聲線；逐筆來源及限制見[批次來源紀錄](../voice-manifest-batch-2026-12-17/README.md)。補欄前本場工作稿 SHA `5f97948bb71a980d2e4ec6b415c3a730a498c2246ddd31c6f9c21ef0d7eeb981` 為歷史版，先前獨審不自動涵蓋本次更動。重新隔離驗證仍有 97 行問題；輸出與補欄前相同不代表已通過。這一場已知 14 筆複習問法與首問法清冊聲線相同；若角色映射為 clerk／staff，現行規則要求不同聲線，正式角色、後續處理及實際聲音仍待核；未列入日誌者不能稱為已檢出。既有音訊證據檔是補欄前快照，新增證據以批次紀錄為準。未改音檔或題目 ID，未播放／解碼。

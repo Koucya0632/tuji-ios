@@ -104,13 +104,16 @@
       ],
       "phrasings": [
         {
-          "text": "学生証用の写真を提出してください。"
+          "text": "学生証用の写真を提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "学生証に使う写真を出してください。"
+          "text": "学生証に使う写真を出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "学生証に使う写真をお願いします。"
+          "text": "学生証に使う写真をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -359,13 +362,16 @@
       ],
       "phrasings": [
         {
-          "text": "オリエンテーションは月曜日の午前十時です。"
+          "text": "オリエンテーションは月曜日の午前十時です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "説明会は月曜の午前十時に始まります。"
+          "text": "説明会は月曜の午前十時に始まります。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "月曜日の午前十時から説明会があります。"
+          "text": "月曜日の午前十時から説明会があります。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {

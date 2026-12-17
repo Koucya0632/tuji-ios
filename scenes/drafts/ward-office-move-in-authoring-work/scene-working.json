@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "転入のお手続きですか。"
+          "text": "転入のお手続きですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "新宿区への転入届ですか。"
+          "text": "新宿区への転入届ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "転入の届け出でよろしいですか。"
+          "text": "転入の届け出でよろしいですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -104,13 +107,16 @@
       ],
       "phrasings": [
         {
-          "text": "在留カードを見せてください。"
+          "text": "在留カードを見せてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードをお願いします。"
+          "text": "在留カードをお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードをお預かりできますか。"
+          "text": "在留カードをお預かりできますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -161,13 +167,16 @@
       ],
       "phrasings": [
         {
-          "text": "新しい住所をこちらに書いてください。"
+          "text": "新しい住所をこちらに書いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "こちらに新住所をご記入ください。"
+          "text": "こちらに新住所をご記入ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "新しいご住所をここにお願いします。"
+          "text": "新しいご住所をここにお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -218,13 +227,16 @@
       ],
       "phrasings": [
         {
-          "text": "世帯主はご本人ですか。"
+          "text": "世帯主はご本人ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "世帯主はあなたご自身ですか。"
+          "text": "世帯主はあなたご自身ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "ご本人が世帯主でよろしいですか。"
+          "text": "ご本人が世帯主でよろしいですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -275,13 +287,16 @@
       ],
       "phrasings": [
         {
-          "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。"
+          "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "国保の手続きは、あちらの窓口へどうぞ。"
+          "text": "国保の手続きは、あちらの窓口へどうぞ。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "国民健康保険については、あちらでお手続きください。"
+          "text": "国民健康保険については、あちらでお手続きください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -332,13 +347,16 @@
       ],
       "phrasings": [
         {
-          "text": "マイナンバーカードの申請について説明をお聞きになりますか。"
+          "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "マイナンバーカードの申請方法をご案内しましょうか。"
+          "text": "マイナンバーカードの申請方法をご案内しましょうか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "マイナンバーカードの申請の説明は必要ですか。"
+          "text": "マイナンバーカードの申請の説明は必要ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {

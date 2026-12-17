@@ -282,13 +282,16 @@
       ],
       "phrasings": [
         {
-          "text": "チャージは隣の機械でお願いします。"
+          "text": "チャージは隣の機械でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "入金は隣の機械をご利用ください。"
+          "text": "入金は隣の機械をご利用ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "チャージでしたら隣の機械をご利用ください。"
+          "text": "チャージでしたら隣の機械をご利用ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {

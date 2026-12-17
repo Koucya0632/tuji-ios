@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "林さん、いますか。"
+          "text": "林さん、いますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "林さん、出席していますか。"
+          "text": "林さん、出席していますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "林さん、来ていますか。"
+          "text": "林さん、来ていますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -170,13 +173,16 @@
       ],
       "phrasings": [
         {
-          "text": "十二ページを開いてください。"
+          "text": "十二ページを開いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "十二ページを開けてください。"
+          "text": "十二ページを開けてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "教科書の十二ページを開きましょう。"
+          "text": "教科書の十二ページを開きましょう。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -227,13 +233,16 @@
       ],
       "phrasings": [
         {
-          "text": "二人一組になってください。"
+          "text": "二人一組になってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "二人ずつ組んでください。"
+          "text": "二人ずつ組んでください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "二人でペアを作ってください。"
+          "text": "二人でペアを作ってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -284,13 +293,16 @@
       ],
       "phrasings": [
         {
-          "text": "レポートは金曜日の午後五時までにポータルに出してください。"
+          "text": "レポートは金曜日の午後五時までにポータルに出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "金曜の午後五時までにポータルからレポートを提出してください。"
+          "text": "金曜の午後五時までにポータルからレポートを提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "レポートをポータルで金曜日の午後五時までに提出してください。"
+          "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -341,13 +353,16 @@
       ],
       "phrasings": [
         {
-          "text": "質問は授業の後でお願いします。"
+          "text": "質問は授業の後でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "質問は授業が終わってから聞いてください。"
+          "text": "質問は授業が終わってから聞いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "質問があれば、授業後にお願いします。"
+          "text": "質問があれば、授業後にお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {

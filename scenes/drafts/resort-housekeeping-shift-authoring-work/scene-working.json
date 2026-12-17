@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "チェックアウトした部屋から掃除してください。"
+          "text": "チェックアウトした部屋から掃除してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "チェックアウト済みの部屋を先に清掃してください。"
+          "text": "チェックアウト済みの部屋を先に清掃してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "まずチェックアウト後の部屋を掃除してください。"
+          "text": "まずチェックアウト後の部屋を掃除してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -104,13 +107,16 @@
       ],
       "phrasings": [
         {
-          "text": "連泊の部屋は簡単に整えてください。"
+          "text": "連泊の部屋は簡単に整えてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "連泊中のお部屋は簡単な清掃をお願いします。"
+          "text": "連泊中のお部屋は簡単な清掃をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "連泊のお部屋は簡単にお掃除してください。"
+          "text": "連泊のお部屋は簡単にお掃除してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -161,13 +167,16 @@
       ],
       "phrasings": [
         {
-          "text": "アメニティを補充してください。"
+          "text": "アメニティを補充してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "備品を補充しておいてください。"
+          "text": "備品を補充しておいてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お部屋のアメニティを補充してください。"
+          "text": "お部屋のアメニティを補充してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -218,13 +227,16 @@
       ],
       "phrasings": [
         {
-          "text": "布団を敷いてください。"
+          "text": "布団を敷いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お布団を敷いておいてください。"
+          "text": "お布団を敷いておいてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "布団を用意して敷いてください。"
+          "text": "布団を用意して敷いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -275,13 +287,16 @@
       ],
       "phrasings": [
         {
-          "text": "タオルをもう一枚ください。"
+          "text": "タオルをもう一枚ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "タオルを一枚追加でお願いします。"
+          "text": "タオルを一枚追加でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "タオルをもう一枚いただけますか。"
+          "text": "タオルをもう一枚いただけますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -332,13 +347,16 @@
       ],
       "phrasings": [
         {
-          "text": "大浴場は何時までですか。"
+          "text": "大浴場は何時までですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "大浴場は何時まで使えますか。"
+          "text": "大浴場は何時まで使えますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "大浴場は何時まで利用できますか。"
+          "text": "大浴場は何時まで利用できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {

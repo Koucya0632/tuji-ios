@@ -113,13 +113,16 @@
       ],
       "phrasings": [
         {
-          "text": "資格確認書を見せてください。"
+          "text": "資格確認書を見せてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "資格確認書をお願いします。"
+          "text": "資格確認書をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "資格確認書をご提示ください。"
+          "text": "資格確認書をご提示ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -368,13 +371,16 @@
       ],
       "phrasings": [
         {
-          "text": "お会計は千円です。"
+          "text": "お会計は千円です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お支払いは千円になります。"
+          "text": "お支払いは千円になります。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お会計、千円をお願いします。"
+          "text": "お会計、千円をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {

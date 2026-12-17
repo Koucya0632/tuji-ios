@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "生ビールを一つください。"
+          "text": "生ビールを一つください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "生ビール、一つお願いします。"
+          "text": "生ビール、一つお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "生ビールを一つお願いします。"
+          "text": "生ビールを一つお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -104,13 +107,16 @@
       ],
       "phrasings": [
         {
-          "text": "枝豆をもう一つください。"
+          "text": "枝豆をもう一つください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "枝豆を一つ追加でお願いします。"
+          "text": "枝豆を一つ追加でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "枝豆、もう一皿お願いします。"
+          "text": "枝豆、もう一皿お願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -161,13 +167,16 @@
       ],
       "phrasings": [
         {
-          "text": "取り皿をください。"
+          "text": "取り皿をください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "取り皿をお願いします。"
+          "text": "取り皿をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "取り皿をもらえますか。"
+          "text": "取り皿をもらえますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -218,13 +227,16 @@
       ],
       "phrasings": [
         {
-          "text": "氷入りのお水をください。"
+          "text": "氷入りのお水をください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お水に氷を入れてください。"
+          "text": "お水に氷を入れてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "氷を入れたお水をお願いします。"
+          "text": "氷を入れたお水をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -275,13 +287,16 @@
       ],
       "phrasings": [
         {
-          "text": "これ、頼んでいません。"
+          "text": "これ、頼んでいません。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "この料理は注文していないです。"
+          "text": "この料理は注文していないです。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "こちらは頼んでいないんですが。"
+          "text": "こちらは頼んでいないんですが。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
@@ -332,13 +347,16 @@
       ],
       "phrasings": [
         {
-          "text": "お会計をお願いします。"
+          "text": "お会計をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "お勘定をお願いします。"
+          "text": "お勘定をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "すみません、お会計をお願いします。"
+          "text": "すみません、お会計をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {
@@ -389,13 +407,16 @@
       ],
       "phrasings": [
         {
-          "text": "この料理を三番テーブルに運んでください。"
+          "text": "この料理を三番テーブルに運んでください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "これ、三番テーブルにお願いします。"
+          "text": "これ、三番テーブルにお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "この料理、三番へ持っていってください。"
+          "text": "この料理、三番へ持っていってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {
