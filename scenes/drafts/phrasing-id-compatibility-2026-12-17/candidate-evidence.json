@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "catalog_url": "https://tuji.nexflow.team/api/scenes",
+  "catalog_sha256": "c847b326e2fafe7d3487586aa73ec05c589a185f4ccf4f53ef007dae7b97e529",
+  "catalog_revision": 4,
+  "catalog_channel": "published",
+  "university_class_in_catalog": false,
+  "index_sha256": "39b1c5e100f7badb37dbddb90cd6929885298eb279a8c7ddc2a5892d60ed4164",
+  "git_index_matching_commits_in_available_refs": [],
+  "scene_working_sha256": "579fbf27a1588de6261c0fee326071583abf7172605ffbe4bd1e2063d8539d38",
+  "validator_contract_sha256": "4839d6f8a01676ebf9cc16e64a0219202224ac91803ab029c70df999c02673e9",
+  "records": [
+    {
+      "question_id": "university-class.page",
+      "candidate_ids": [
+        "university-class.page.first",
+        "university-class.page.review-1",
+        "university-class.page.review-2"
+      ],
+      "phrasings": [
+        "十二ページを開いてください。",
+        "十二ページを開けてください。",
+        "教科書の十二ページを開きましょう。"
+      ],
+      "meaning": "指示打開第十二頁；第三問法明示教科書，具體書本依已審情境。",
+      "status": "未寫入工作稿；候選不代表歷史 ID、已核相容或已採用"
+    },
+    {
+      "question_id": "university-class.pairs",
+      "candidate_ids": [
+        "university-class.pairs.first",
+        "university-class.pairs.review-1",
+        "university-class.pairs.review-2"
+      ],
+      "phrasings": [
+        "二人一組になってください。",
+        "二人ずつ組んでください。",
+        "二人でペアを作ってください。"
+      ],
+      "meaning": "指示兩人組隊。",
+      "status": "未寫入工作稿；候選不代表歷史 ID、已核相容或已採用"
+    },
+    {
+      "question_id": "university-class.questions",
+      "candidate_ids": [
+        "university-class.questions.first",
+        "university-class.questions.review-1",
+        "university-class.questions.review-2"
+      ],
+      "phrasings": [
+        "質問は授業の後でお願いします。",
+        "質問は授業が終わってから聞いてください。",
+        "質問があれば、授業後にお願いします。"
+      ],
+      "meaning": "提問安排在下課後。",
+      "status": "未寫入工作稿；候選不代表歷史 ID、已核相容或已採用"
+    }
+  ],
+  "blocker": "公開目錄僅反映目前發布狀態，既有 Git refs 未命中也不能證明伺服器歷史版本、曾撤下版本、私有測試帳號練習進度或其他來源不存在。缺少可核的歷史發布與進度相容證據，不能以當前未列出推定從未上線。",
+  "next_evidence": "由維護者核對完整歷史發布清冊、版本歸檔及測試／正式進度識別；已有正式 ID 則沿用；確認無衝突後才可採用候選並重跑驗證。"
+}
