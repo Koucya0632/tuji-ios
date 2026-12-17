@@ -22,3 +22,7 @@
 ### 咖啡雙場共用內容依賴（待獨立複核）
 
 側車補入原需求所定的共用菜單、杯量與背景，以及特定 small／large 候選的答後時序和題級收件範圍。原題、音軌及實際素材未改；候選不代表圖像、權利或 UI 已採用／接線。側車前版 SHA `b11644f913b6c265f4aca01354d49f3c0c37b74bfebe5c7273bc2a9b5f87fb5e`，現行 `c011998c7e0784be9dda347681530ae2d0b7f0f09f4a4076b0522f931154a144`；既往審查僅適用各自固定的舊版。場面工作稿未變，先前驗證結果不因此變成通過。
+
+### 咖啡雙場原始題級收件（待獨立複核）
+
+[兩場合用的 v5 原始匯出](../au-cafe-order-authoring-work/cafe-v5-accepted-original.json)保留原 bytes，SHA-256 `0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d`；依既有 12/07 收件記錄，12 筆題級可採用、意見空白；本次僅與本機保存 originals 逐 bytes 比對，最初 Downloads 資料夾目前不可得，不能單靠本輪證明最初下載或非測試。[逐題版本對照](../au-cafe-order-authoring-work/cafe-v5-receipt-version-map.json) SHA `a1c2f86f809e121fc53acbd6871890d8d30c946419a22fb39155cb12abde5652`。吧台工作證據使用校準整合來源，不能把 v5 來源版本視為相同；點餐 order 的音軌綁定來源與 v5 題級來源不同，其餘逐題依對照，不推定不同版本獲採用。收件只限各自題目和版本，不延伸聲音、圖片、權利或 App。

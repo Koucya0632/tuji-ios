@@ -1,0 +1,131 @@
+{
+  "scope": "收件原件與固定工作包來源識別的有限比對，不推論不同版本採用",
+  "original_receipt_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+  "source": "docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-cafe-realistic-v5-review.json",
+  "sidecar_sha256": {
+    "au-cafe-barista-shift": "c011998c7e0784be9dda347681530ae2d0b7f0f09f4a4076b0522f931154a144",
+    "au-cafe-order": "ddb26a30c0af331de34f569a860f96144b149651a37a5c8c23a9f617176c4690"
+  },
+  "rows": [
+    {
+      "question_id": "au-cafe-barista-shift.cafe-01",
+      "receipt_version_sha256": "a44cbef3adc9a90bf09e6b09fd995e14f40ba5e16bf253b8110d84b19475dcfb",
+      "receipt_source_version": "60dfec97127cfdd941b49800d8026c8c16be80e88d9b99fc4f0b4589c2ca49c3",
+      "work_evidence_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "work_evidence_source_matches_receipt": false,
+      "audio_manifest_binding_version": null,
+      "audio_binding_matches_receipt": null,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-02",
+      "receipt_version_sha256": "e3453ed2ba8a455d4c8415cee2d1390fcdac99c3863705d9366bdef680c1ffa7",
+      "receipt_source_version": "abcfece3ba0a786503456d2a64fdcd7cb35c8dd50bf4d22bf1095ce38beefd93",
+      "work_evidence_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "work_evidence_source_matches_receipt": false,
+      "audio_manifest_binding_version": null,
+      "audio_binding_matches_receipt": null,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-03",
+      "receipt_version_sha256": "7277860e28faa7827ebc501733a0bf3afe7a942ce10a121a5bbbd1951d1cc94d",
+      "receipt_source_version": "19eee7d5df72282540e2f4e56f2a0e5e410eea586b8e684c3098dd68c12a87a0",
+      "work_evidence_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "work_evidence_source_matches_receipt": false,
+      "audio_manifest_binding_version": null,
+      "audio_binding_matches_receipt": null,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-04",
+      "receipt_version_sha256": "bac9303d56023a7ce3aaf07ef2e456b510200261ce8af1271c267cb667736dd6",
+      "receipt_source_version": "af76e38f8a5dc86e1fd18fa06a6d7ba53894c657ec6ef682c5348505fff3f033",
+      "work_evidence_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "work_evidence_source_matches_receipt": false,
+      "audio_manifest_binding_version": null,
+      "audio_binding_matches_receipt": null,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-05",
+      "receipt_version_sha256": "4aec67a177ce5dae04ddd285ffbacd8cc6dffb3ac530ca4f9a2c3ac4e0869946",
+      "receipt_source_version": "6e2b55152559382b394b960cca0cd25926f965a83426680236916775848b530e",
+      "work_evidence_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "work_evidence_source_matches_receipt": false,
+      "audio_manifest_binding_version": null,
+      "audio_binding_matches_receipt": null,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-06",
+      "receipt_version_sha256": "b3e6ca9f2d0da4e867fd0311a968310b746547d92db2954be4063bd2a2f8b111",
+      "receipt_source_version": "bc56887fdb6f0e996b3ed9f9c2f3cd59168c41483922ebfef0e9702a30a7cddc",
+      "work_evidence_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "work_evidence_source_matches_receipt": false,
+      "audio_manifest_binding_version": null,
+      "audio_binding_matches_receipt": null,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-order.surcharge-pending",
+      "receipt_version_sha256": "a6620a080289ddac159d967aefc4d57c8dc33c2a6fb3d087e9492f36ebd3ceee",
+      "receipt_source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "work_evidence_source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "work_evidence_source_matches_receipt": true,
+      "audio_manifest_binding_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "audio_binding_matches_receipt": true,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-order.order",
+      "receipt_version_sha256": "14ad80d95e7136b68952b060852a48a6ce80d782545bc6a20f7d7da269fc4e6b",
+      "receipt_source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "work_evidence_source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "work_evidence_source_matches_receipt": true,
+      "audio_manifest_binding_version": "6b6780283b9a5aae7a12288c20751aea735c66c1b62ebf76d2a82ba78bdf2e38",
+      "audio_binding_matches_receipt": false,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-order.size",
+      "receipt_version_sha256": "99ce7b67ce8f97c8f0d5ac9b49f91706053a08ae9050572ac4870419a0ae961c",
+      "receipt_source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "work_evidence_source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "work_evidence_source_matches_receipt": true,
+      "audio_manifest_binding_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "audio_binding_matches_receipt": true,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-order.milk",
+      "receipt_version_sha256": "72813615fd02728e7ed40979ef794c57cf6b19ce39d0ca0bf3a2747cd2d43f10",
+      "receipt_source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "work_evidence_source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "work_evidence_source_matches_receipt": true,
+      "audio_manifest_binding_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "audio_binding_matches_receipt": true,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-order.takeaway",
+      "receipt_version_sha256": "b0e825ee3b85bfcc7cfe495a664984037b236e6bf43cff425d4704d2dfeb98f8",
+      "receipt_source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "work_evidence_source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "work_evidence_source_matches_receipt": true,
+      "audio_manifest_binding_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "audio_binding_matches_receipt": true,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    },
+    {
+      "question_id": "au-cafe-order.name",
+      "receipt_version_sha256": "b9b8ed1a6a578ba51aaaf0075cf65940fb0a17e31913d2733722569f015c01ee",
+      "receipt_source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "work_evidence_source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "work_evidence_source_matches_receipt": true,
+      "audio_manifest_binding_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "audio_binding_matches_receipt": true,
+      "interpretation": "僅核版本識別，不把題級接受延伸到不同版本、音訊、圖片或 App。"
+    }
+  ]
+}
