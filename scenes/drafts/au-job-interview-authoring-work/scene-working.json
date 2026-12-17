@@ -423,7 +423,10 @@
         "text": "Could you tell me the details?",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-job-interview.trial.response.mp3"
-      }
+      },
+      "wordIds": [
+        "trial-shift"
+      ]
     }
   ]
 }

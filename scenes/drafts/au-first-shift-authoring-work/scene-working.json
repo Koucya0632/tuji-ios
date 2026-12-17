@@ -174,7 +174,10 @@
         "text": "I’ll check the app.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-first-shift.roster.response.mp3"
-      }
+      },
+      "wordIds": [
+        "roster"
+      ]
     },
     {
       "id": "au-first-shift.break",

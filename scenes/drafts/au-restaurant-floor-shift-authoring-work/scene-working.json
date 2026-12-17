@@ -147,7 +147,10 @@
         "text": "Sure, here you are.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-restaurant-floor-shift.menu.response.mp3"
-      }
+      },
+      "wordIds": [
+        "menu"
+      ]
     },
     {
       "id": "au-restaurant-floor-shift.ready",

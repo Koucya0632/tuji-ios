@@ -81,7 +81,10 @@
         "text": "Here they are.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-bank-account.id-documents.response.mp3"
-      }
+      },
+      "wordIds": [
+        "passport"
+      ]
     },
     {
       "id": "au-bank-account.address",

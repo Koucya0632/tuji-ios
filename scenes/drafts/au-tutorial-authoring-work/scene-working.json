@@ -226,7 +226,10 @@
       ],
       "response": {
         "text": ""
-      }
+      },
+      "wordIds": [
+        "student-portal"
+      ]
     },
     {
       "id": "au-tutorial.tutorial-04",

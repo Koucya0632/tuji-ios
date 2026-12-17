@@ -362,7 +362,10 @@
         "text": "Six hundred dollars.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-share-house-inspection.bond.response.mp3"
-      }
+      },
+      "wordIds": [
+        "rental-bond"
+      ]
     },
     {
       "id": "au-share-house-inspection.residents",

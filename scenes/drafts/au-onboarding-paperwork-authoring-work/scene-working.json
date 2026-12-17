@@ -78,7 +78,10 @@
         "text": "I can provide it securely.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-onboarding-paperwork.tfn.response.mp3"
-      }
+      },
+      "wordIds": [
+        "tax-file-number"
+      ]
     },
     {
       "id": "au-onboarding-paperwork.declaration",

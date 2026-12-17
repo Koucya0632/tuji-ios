@@ -81,7 +81,10 @@
         "text": "Here it is.",
         "voice": "en-AU-Chirp3-HD-Aoede",
         "audio": "au-hostel-check-in.passport.response.mp3"
-      }
+      },
+      "wordIds": [
+        "passport"
+      ]
     },
     {
       "id": "au-hostel-check-in.key-deposit",

@@ -4,17 +4,23 @@
 
 固定來源 SHA `622dbef30421f5170e2ff2189f2f5f932da0b239608a30da35c8abf189b97f89`、原始收件／範圍 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`、隔離候選 SHA `133b533f27671881d9b18e8be22f8a2ed8fcfbcf753c44609069ce46e0fd4c9b`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；咖啡吧台採校準整合 v2 與固定題級證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。clock-in 為虛構 app 模擬，無口語回應，不得假稱真打卡；主管／同事角色保留側車。
 
-`schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；未核定的 title、summary、wordIds 不填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
+`schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；一題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
 
 `audio-evidence.json` 固定 23 筆音訊文字、來源、聲線與 SHA；工作檔只核 bytes 並複製，不播放、解碼或生成，不以雜湊冒稱已聽審、授權或擴大免重聽。純動作不造口語。圖片、角色、制度、安全、字幕與動作時序仍需另核。
 
 ## 隔離純資料驗證
 
-臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整日誌](validator.log)有 28 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[補錄前歷史日誌](validator.log)有 28 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
 
 ## 固定 SHA-256
 
-- scene-working.json `a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd`
+- scene-working.json 歷史版 `a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd`
 - review-sidecar.json `3702ca66ad3aeb9583656f9788b4514aeaa56fe56a4bff76f9fa74b0c54c727b`
 - audio-evidence.json `7e5867c935748ecdacc322626b1a849ab58517872525336799d90e6e7d06deb4`
-- validator.log `f19b2ba001d5bb952fdcb6318ba22caec315ea77facdd138187c48bce7d77ad7`
+- validator.log（歷史） `f19b2ba001d5bb952fdcb6318ba22caec315ea77facdd138187c48bce7d77ad7`
+
+### 圖鑑詞條工作候選（待獨立複核）
+
+本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd`，現行 `407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd`，exit 1，27 行，仍未通過。
+
+詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。

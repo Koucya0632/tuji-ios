@@ -151,7 +151,10 @@
         "text": "Here it is.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-university-enrolment.enrolment-proof.response.mp3"
-      }
+      },
+      "wordIds": [
+        "proof-of-enrolment"
+      ]
     },
     {
       "id": "au-university-enrolment.photo",

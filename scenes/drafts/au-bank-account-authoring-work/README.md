@@ -4,17 +4,23 @@
 
 固定來源 SHA `52f874d63e9c3e91b21489ada6de13d589bf3543c761024f85f57c791442eced`、原始題級收件 SHA `eec6cfb2fb800da47455be3eee0ebfcd3baaf44b5c4d0f405204ddaa96b0d650`、隔離候選 SHA `cc05d81ad6a362f80d362c3ad0d7371b06ffb782df6d7c32fa8a0e2fe3f02c99`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。地址題指向虛構表單的互動方案待決，不推定實際指向或完成；TFN、銀行制度按個案限定。
 
-`schemaVersion: 3`、`revision: 1` 僅為目標格式與新場初版，不代表可發布。目標客群及權益沿隔離候選，仍需正式核定；title、summary、wordIds 未核定不填。五場以 `tuji-track-sha256` 為內部音軌綁定而非正式問法 ID，未假定其可用作正式 ID，完整綁定留側車／音訊證據；需要產品確認 ID 與進度。原題 ID 不變。舊例及待決內容不得視為產品定案；題前不得提前展示答案或答後個案。
+`schemaVersion: 3`、`revision: 1` 僅為目標格式與新場初版，不代表可發布。目標客群及權益沿隔離候選，仍需正式核定；title、summary 尚未填；一題已有 wordIds 工作候選，其餘未填。五場以 `tuji-track-sha256` 為內部音軌綁定而非正式問法 ID，未假定其可用作正式 ID，完整綁定留側車／音訊證據；需要產品確認 ID 與進度。原題 ID 不變。舊例及待決內容不得視為產品定案；題前不得提前展示答案或答後個案。
 
 `audio-evidence.json` 固定 24 筆音訊文字、來源、聲線及 SHA；工作檔只核 bytes 並複製，不播放、解碼或生成，不以雜湊冒稱已聽審、授權或擴大免重聽。純動作不造口語。圖像、角色、制度、安全、字幕與動作時序需另核。
 
 ## 隔離純資料驗證
 
-臨時目錄以 `au-bank-account.json` 和工作包音檔執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整結果](validator.log)有 38 行問題，未通過，涵蓋 title、summary、wordIds，部分問法正式 ID、角色／聲線和無口語回應等；逐項以日誌為準。無效或缺失前置欄位可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+臨時目錄以 `au-bank-account.json` 和工作包音檔執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[補錄前歷史結果](validator.log)有 38 行問題，未通過，涵蓋 title、summary、wordIds，部分問法正式 ID、角色／聲線和無口語回應等；逐項以日誌為準。無效或缺失前置欄位可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
 
 ## 固定 SHA-256
 
-- scene-working.json `7dac51e487b68a2e4a4a107dca1077c1347a91fa99c44eaae89ef38e43ba9be6`
+- scene-working.json 歷史版 `7dac51e487b68a2e4a4a107dca1077c1347a91fa99c44eaae89ef38e43ba9be6`
 - review-sidecar.json `cd03865c3a3210789d823e32e9ad9d26df0c007714bf04d33b30dd21b705aa56`
 - audio-evidence.json `814cdf7421122276b6435e23079be2101c075134e25bd65c1f7f60661bd3fb2a`
-- validator.log `043f882118ed7b32262f7b60a5372745a8be13a3484274530a38cfeb533a27d2`
+- validator.log（歷史） `043f882118ed7b32262f7b60a5372745a8be13a3484274530a38cfeb533a27d2`
+
+### 圖鑑詞條工作候選（待獨立複核）
+
+本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `7dac51e487b68a2e4a4a107dca1077c1347a91fa99c44eaae89ef38e43ba9be6`，現行 `64a15c5b104f1d7c779c1cfaa0209b60b8ad5b86a1b68632878f9e124758e06e`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `1eae4d797a564dd586dc987c0c9858a3fd154560b4fafbafb73bcaac50494db8`，exit 1，37 行，仍未通過。
+
+詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。

@@ -352,7 +352,10 @@
         "text": "Certainly, here you are.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-hotel-housekeeping-shift.towel.response.mp3"
-      }
+      },
+      "wordIds": [
+        "towel"
+      ]
     },
     {
       "id": "au-hotel-housekeeping-shift.later",
