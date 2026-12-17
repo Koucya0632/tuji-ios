@@ -1,0 +1,1004 @@
+{
+  "source_directory": "jp-station-transfer-realistic-2026-12-04",
+  "source_data_sha256": "356e63ae759d36aac7dd1b85713d1697dd6e5379dae6fc5edffb52bde53cb52b",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "74e0af29a51b4b72e1ff45eb42d58599aa7872391bd6ed1c4fe1e2e474923f10",
+      "train.png": "81d5ec905ede5df4c3791fb5069e711646f767f4e67fa5833c75165c9f637d8c",
+      "stairs.png": "b87d6e86da55f91db75b085ac0ef41c8fc6c62ace90a9b49500a77bff7707521",
+      "index.html": "99471487aa9e5f60d266ac4c3d4bf008f181e7fafe51f7ccc9ad94b52a3d73de",
+      "app.js": "686af25f1463af4b44771d4d3bd5247f055b5a8764bea8a19ff5c93dc6ff8035",
+      "data.json": "356e63ae759d36aac7dd1b85713d1697dd6e5379dae6fc5edffb52bde53cb52b"
+    },
+    "versions": {
+      "station-transfer.destination": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+      "station-transfer.platform": "f4d1602147284251489b75dfb49fe8f5916ddd6c577c17592e22e9b9d01a53ae",
+      "station-transfer.stops-here": "e668587c8624f58e768ba48fe33faf96a24f17c7722ae31c970e09d13a372778",
+      "station-transfer.transfer-station": "575dc829fb3d2e7555472def5c4d639e27c2d8f2e35674bf984b3b1b142e99b9",
+      "station-transfer.gate": "a488216ca76532a43c7cfb8fda1aed53ddaa6bf2616599c3651199849ffbf4ec",
+      "station-transfer.direction": "f4cf3687358227dd2cb53a8a90e19a643f5a9087523a68e0cf68cce3e4249d3c"
+    }
+  },
+  "manifest_sha256": "03a45d32bcbb8daae5eb2d67af7cbefd387aae1d053fbbce21cca37d28a60126",
+  "source_readme": "站務轉乘六題畫面盤點：\ndestination：僅站務員交談，目的站例子屬答後，不得出現站名。\nplatform：題前知道青線但不得顯示月台數字或時刻。\nstops-here：題前明確指向唯一即將進站列車；不得用路線牌、站名、停靠動作或光號暗示停與不停。指示列車本身可於題前呈現，非表示會停靠目的站。\ntransfer-station：目的地已知，但不得顯示換乘站與路線色組合。\ngate：不得以路線圖或路徑暗示是否出閘。\ndirection：已知二號月台，左右樓梯及前方電梯均可見，不得用固定標牌或靜態手勢指示正確方向；播放問法時短暫顯示指向右側樓梯的指示圖層，暫停/結束/錯誤或切換音檔後清除。此審稿頁並列答後資料，非學習者防洩答介面。\n\n六題均於 `../review-intake-2026-12-04-0025/` 固定快照及原始匯出找到唯一同版可採用，沿用 24 段音檔。新視覺尚待獨立審查及使用者確認；本頁與舊版及 App 分離，localStorage 使用 `tuji-jp-station-transfer-realistic-2026-12-04-v1`。\n\n圖片均為虛構生成，transparent_background=false：\n\n- `background.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-6d7b699f-936e-45ed-9b2b-3ac972698ad1.png`，SHA-256 `74e0af29a51b4b72e1ff45eb42d58599aa7872391bd6ed1c4fe1e2e474923f10`。\n- `train.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-5da32aff-5957-4da2-9185-6a22eebb9464.png`，SHA-256 `81d5ec905ede5df4c3791fb5069e711646f767f4e67fa5833c75165c9f637d8c`。初圖 `exec-6795f84d-593b-45f1-90cf-d58bdb6a88ce.png` 的箭頭經 `exec-d4757390-cb2c-4740-bd52-dd122bb71e95.png` 去除，再移除櫻花以免暗示桜町；指向列車的圖層為題前已知前提。\n- `stairs.png` 來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-c4927658-156d-42f6-be31-8221f455d899.png`，SHA-256 `b87d6e86da55f91db75b085ac0ef41c8fc6c62ace90a9b49500a77bff7707521`。初圖 `exec-b3e185b6-4495-4037-b7eb-d66fcbc8eb4e.png` 兩側皆向上，經編輯使左側向下以保留錯答可能。\n\n`python3 test.py` 核對來源、音檔 HTTP 雜湊與 manifest；`node test-review.js` 檢查六題三語、模擬播放與獨立匯出。隔離 Chrome 實測三問法互斥、暫停／結束／錯誤、播放回應、切題，並檢查 390px 右側樓梯箭頭。方向箭頭只在問法音訊播放時顯示；音訊結束即收回。實機及正式 App 未測。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-station-transfer-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0';\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){let q=data.questions[Number($('question').value)],v=$('view');v.querySelectorAll('audio').forEach(x=>{x.pause();try{x.currentTime=0}catch(_){}});v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=type==='stops-here'?'train.png':type==='direction'?'stairs.png':'background.png';img.alt=type==='stops-here'?'虛構車站月台，一列列車即將進站。':type==='direction'?'虛構車站，左右各有樓梯，中央有電梯。':'虛構車站，站務員在問訊處。';pic.append(img);let arrow=null;if(type==='stops-here'){let target=make('div','↓');target.className='pointer train-pointer';target.setAttribute('aria-label','指向即將進站的唯一列車');pic.append(target)}if(type==='direction'){arrow=make('div','↓');arrow.className='pointer stairs-pointer';arrow.hidden=true;arrow.setAttribute('aria-label','指向右側向上的樓梯');pic.append(arrow)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let displayed=rt.phrasings?{'三種問法':rt.phrasings.map(x=>x.text),'選項':rt.choices.map(c=>c.id+'：'+['zh-Hant','zh-Hans','en'].map(l=>c.text[l]).join(' / ')),'正確答案（審稿用）':rt.correct_choice_id_internal,'解說':rt.feedback,'回應':rt.response,'回應譯文':rt.response_translations}:Object.fromEntries(Object.entries(rt).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));let active=null;q.audio.forEach((x,i)=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.addEventListener('play',()=>{active=el;v.querySelectorAll('audio').forEach(other=>{if(other!==el){other.pause();try{other.currentTime=0}catch(_){}}});if(arrow)arrow.hidden=i>=3});for(const event of ['pause','ended','error'])el.addEventListener(event,()=>{if(arrow&&active===el){arrow.hidden=true;active=null}});el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-station-transfer-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-station-transfer-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-station-transfer-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本車站轉乘｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.bus-label{position:absolute;background:#fff;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;color:#142b2b;font-size:clamp(11px,1.5vw,15px);font-weight:700}.front-door{left:17%;top:25%;transform:translateX(-50%)}.middle-door{left:59%;top:25%;transform:translateX(-50%)}.pointer{position:absolute;left:70%;top:45%;background:#fff;border:2px solid #a71919;color:#a71919;border-radius:5px;padding:.2rem .4rem;font-weight:700;font-size:clamp(15px,2vw,22px)}.train-pointer{left:48%;top:15%}.stairs-pointer{left:80%;top:29%}.moving{position:absolute;left:3%;bottom:4%;background:white;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;font-weight:700}.after-scene{padding:1rem;border:1px solid #78948a;border-radius:8px}.mock-object{display:inline-block;padding:.6rem;border:2px solid #245c54;border-radius:6px;background:#fff;color:#122b2b;font-weight:bold}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本車站轉乘｜實景風格候選</h1><p>虛構日本車站；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "app_js_sha256": "686af25f1463af4b44771d4d3bd5247f055b5a8764bea8a19ff5c93dc6ff8035",
+  "index_html_sha256": "99471487aa9e5f60d266ac4c3d4bf008f181e7fafe51f7ccc9ad94b52a3d73de",
+  "questions": [
+    {
+      "id": "station-transfer.destination",
+      "version_sha256": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+      "source_version": "36d7fcd5f27dd23675c912a03a798b3f2398ba38bfaf9cae89caab4cbed2c81e",
+      "receipt": {
+        "question_id": "station-transfer.destination",
+        "version_sha256": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+        "source_version": "36d7fcd5f27dd23675c912a03a798b3f2398ba38bfaf9cae89caab4cbed2c81e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:22:43.622Z"
+      },
+      "context": {
+        "en": "You are speaking with a station staff member.",
+        "zh-Hans": "你在车站与站务员交谈。",
+        "zh-Hant": "你在車站與站務員交談。"
+      },
+      "review_text": {
+        "三種問法": [
+          "どちらの駅へ行かれますか。",
+          "行き先の駅はどちらですか。",
+          "どちらの駅までですか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "車站",
+                "headword": "駅",
+                "id": "station",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks for the destination station",
+                "zh-Hans": "询问目的站",
+                "zh-Hant": "詢問目的站"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks the departure time",
+                "zh-Hans": "询问出发时间",
+                "zh-Hant": "詢問出發時間"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks the fare",
+                "zh-Hans": "询问票价",
+                "zh-Hant": "詢問票價"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "駅 means station.",
+            "zh-Hans": "駅是车站。",
+            "zh-Hant": "駅是車站。"
+          },
+          "followup_action": null,
+          "id": "station-transfer.destination",
+          "learner_context": {
+            "en": "You are travelling to fictional Midoridai Station and have asked for directions.",
+            "zh-Hans": "你要去虚构的みどり台站，向站务员问路后开始。",
+            "zh-Hant": "你要去虛構的みどり台站，向站務員問路後開始。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "station-transfer.destination.p1.mp3",
+              "audio_status": "未製作",
+              "id": "station-transfer.destination.p1",
+              "role": "first",
+              "speaker": "站務員",
+              "speed": "normal",
+              "text": "どちらの駅へ行かれますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "station-transfer.destination.p2.mp3",
+              "audio_status": "未製作",
+              "id": "station-transfer.destination.p2",
+              "role": "review",
+              "speaker": "站務員",
+              "speed": "normal",
+              "text": "行き先の駅はどちらですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "station-transfer.destination.p3.mp3",
+              "audio_status": "未製作",
+              "id": "station-transfer.destination.p3",
+              "role": "review",
+              "speaker": "站務員",
+              "speed": "fast_and_ambience_pending",
+              "text": "どちらの駅までですか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "みどり台駅です。",
+          "response_audio": {
+            "id": "station-transfer.destination.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Midoridai Station.",
+            "zh-Hans": "绿台站。",
+            "zh-Hant": "綠台站。"
+          },
+          "short_id": "destination",
+          "speaker": "站務員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You are travelling to fictional Midoridai Station and have asked for directions.",
+            "before": "You are speaking with a station staff member.",
+            "correct_feedback": "駅 means station.",
+            "original_context": "You are travelling to fictional Midoridai Station and have asked for directions.",
+            "response": "みどり台駅です。",
+            "response_translation": "Midoridai Station."
+          },
+          "zh-Hans": {
+            "after_example": "你要去虚构的みどり台站，向站务员问路后开始。",
+            "before": "你在车站与站务员交谈。",
+            "correct_feedback": "駅是车站。",
+            "original_context": "你要去虚构的みどり台站，向站务员问路后开始。",
+            "response": "みどり台駅です。",
+            "response_translation": "绿台站。"
+          },
+          "zh-Hant": {
+            "after_example": "你要去虛構的みどり台站，向站務員問路後開始。",
+            "before": "你在車站與站務員交談。",
+            "correct_feedback": "駅是車站。",
+            "original_context": "你要去虛構的みどり台站，向站務員問路後開始。",
+            "response": "みどり台駅です。",
+            "response_translation": "綠台站。"
+          }
+        },
+        "解說": {
+          "en": "駅 means station.",
+          "zh-Hans": "駅是车站。",
+          "zh-Hant": "駅是車站。"
+        },
+        "選項": [
+          "詢問目的站 / 詢問出發時間 / 詢問票價",
+          "询问目的站 / 询问出发时间 / 询问票价",
+          "Asks for the destination station / Asks the departure time / Asks the fare"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You are travelling to fictional Midoridai Station and have asked for directions.",
+          "zh-Hans": "你要去虚构的みどり台站，向站务员问路后开始。",
+          "zh-Hant": "你要去虛構的みどり台站，向站務員問路後開始。"
+        },
+        "before": {
+          "en": "You are speaking with a station staff member.",
+          "zh-Hans": "你在车站与站务员交谈。",
+          "zh-Hant": "你在車站與站務員交談。"
+        }
+      }
+    },
+    {
+      "id": "station-transfer.platform",
+      "version_sha256": "f4d1602147284251489b75dfb49fe8f5916ddd6c577c17592e22e9b9d01a53ae",
+      "source_version": "32ebd6826610c1fe263f302c3510405ba3ef7ddca94da58df3ad54a1e8920540",
+      "receipt": {
+        "question_id": "station-transfer.platform",
+        "version_sha256": "f4d1602147284251489b75dfb49fe8f5916ddd6c577c17592e22e9b9d01a53ae",
+        "source_version": "32ebd6826610c1fe263f302c3510405ba3ef7ddca94da58df3ad54a1e8920540",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:22:51.972Z"
+      },
+      "context": {
+        "en": "In this example, staff direct you to the blue-line platform.",
+        "zh-Hans": "本例站务员为你指示搭青线的月台。",
+        "zh-Hant": "本例站務員為你指示搭青線的月台。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [
+            {
+              "chinese": "月台",
+              "headword": "ホーム",
+              "id": "station-platform",
+              "note": "依情境物件出現才可連結；不把器具釋為動作",
+              "status": "API存在；月台語境候選，未驗圖像及權益"
+            }
+          ],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "The blue line is at platform 2",
+              "zh-Hans": "青线在二号月台",
+              "zh-Hant": "青線在二號月台"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "The blue line is at platform 3",
+              "zh-Hans": "青线在三号月台",
+              "zh-Hant": "青線在三號月台"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "The blue line leaves at two",
+              "zh-Hans": "青线两点出发",
+              "zh-Hant": "青線兩點出發"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "番線 identifies the platform here.",
+          "zh-Hans": "番線在这里指出发月台。",
+          "zh-Hant": "番線在此指出發月台。"
+        },
+        "followup_action": {
+          "en": "Go to platform 2 in this example.",
+          "zh-Hans": "前往本例的二号月台。",
+          "zh-Hant": "前往本例的二號月台。"
+        },
+        "id": "station-transfer.platform",
+        "learner_context": {
+          "en": "In this example, staff direct you to the blue-line platform.",
+          "zh-Hans": "本例站务员为你指示搭青线的月台。",
+          "zh-Hant": "本例站務員為你指示搭青線的月台。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "station-transfer.platform.p1.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.platform.p1",
+            "role": "first",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "青線は２番ホームです。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.platform.p2.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.platform.p2",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "青線なら２番線からです。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.platform.p3.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.platform.p3",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "fast_and_ambience_pending",
+            "text": "青線は２番線から出ます。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "２番ですね。",
+        "response_audio": {
+          "id": "station-transfer.platform.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "Number two, right?",
+          "zh-Hans": "二号，对吧。",
+          "zh-Hant": "二號，對吧。"
+        },
+        "short_id": "platform",
+        "speaker": "站務員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "In this example, staff direct you to the blue-line platform.",
+          "zh-Hans": "本例站务员为你指示搭青线的月台。",
+          "zh-Hant": "本例站務員為你指示搭青線的月台。"
+        }
+      }
+    },
+    {
+      "id": "station-transfer.stops-here",
+      "version_sha256": "e668587c8624f58e768ba48fe33faf96a24f17c7722ae31c970e09d13a372778",
+      "source_version": "69ff9b65f173bb2343e838117965e8627aeb5ea8dda418e0d8eb4f098e975c1e",
+      "receipt": {
+        "question_id": "station-transfer.stops-here",
+        "version_sha256": "e668587c8624f58e768ba48fe33faf96a24f17c7722ae31c970e09d13a372778",
+        "source_version": "69ff9b65f173bb2343e838117965e8627aeb5ea8dda418e0d8eb4f098e975c1e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:23:13.838Z"
+      },
+      "context": {
+        "en": "You point to an approaching train and ask whether it stops at Sakuramachi.",
+        "zh-Hans": "你指着即将到站的列车，询问是否停靠桜町。",
+        "zh-Hant": "你指著即將到站的列車，詢問是否停靠桜町。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [
+            {
+              "chinese": "火車",
+              "headword": "電車",
+              "id": "train",
+              "note": "依情境物件出現才可連結；不把器具釋為動作",
+              "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+            }
+          ],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "This train stops at Sakuramachi",
+              "zh-Hans": "这班车停桜町",
+              "zh-Hant": "這班車停桜町"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "This train does not stop at Sakuramachi",
+              "zh-Hans": "这班车不停桜町",
+              "zh-Hant": "這班車不停桜町"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "The service to Sakuramachi is suspended",
+              "zh-Hans": "桜町的车已经停驶",
+              "zh-Hant": "桜町的車已經停駛"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "停まります means it stops.",
+          "zh-Hans": "停まります表示会停靠。",
+          "zh-Hant": "停まります表示會停靠。"
+        },
+        "followup_action": null,
+        "id": "station-transfer.stops-here",
+        "learner_context": {
+          "en": "You point to an approaching train and ask whether it stops at Sakuramachi.",
+          "zh-Hans": "你指着即将到站的列车，询问是否停靠桜町。",
+          "zh-Hant": "你指著即將到站的列車，詢問是否停靠桜町。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "station-transfer.stops-here.p1.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.stops-here.p1",
+            "role": "first",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "この電車は桜町に停まります。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.stops-here.p2.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.stops-here.p2",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "桜町にはこの電車が停車します。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.stops-here.p3.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.stops-here.p3",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "fast_and_ambience_pending",
+            "text": "はい、この電車は桜町に停車します。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "ありがとうございます。",
+        "response_audio": {
+          "id": "station-transfer.stops-here.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "Thank you.",
+          "zh-Hans": "谢谢。",
+          "zh-Hant": "謝謝。"
+        },
+        "short_id": "stops-here",
+        "speaker": "站務員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": "顯示可唯一辨識的即將到站列車及可及替代文字；不能只在內部情境指出所指列車。",
+          "required_pointer": true,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "You point to an approaching train and ask whether it stops at Sakuramachi.",
+          "zh-Hans": "你指着即将到站的列车，询问是否停靠桜町。",
+          "zh-Hant": "你指著即將到站的列車，詢問是否停靠桜町。"
+        }
+      }
+    },
+    {
+      "id": "station-transfer.transfer-station",
+      "version_sha256": "575dc829fb3d2e7555472def5c4d639e27c2d8f2e35674bf984b3b1b142e99b9",
+      "source_version": "637e0eaeea1d557fbf711d4aa25f47ac1167ec62f38188ff542e1081d1ccf462",
+      "receipt": {
+        "question_id": "station-transfer.transfer-station",
+        "version_sha256": "575dc829fb3d2e7555472def5c4d639e27c2d8f2e35674bf984b3b1b142e99b9",
+        "source_version": "637e0eaeea1d557fbf711d4aa25f47ac1167ec62f38188ff542e1081d1ccf462",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:23:34.837Z"
+      },
+      "context": {
+        "en": "Your destination is Midoridai; staff explain where to change.",
+        "zh-Hans": "目标是みどり台，站务员说明在哪里换乘。",
+        "zh-Hant": "目標是みどり台，站務員說明在哪裡換乘。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [
+            {
+              "chinese": "火車",
+              "headword": "電車",
+              "id": "train",
+              "note": "依情境物件出現才可連結；不把器具釋為動作",
+              "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+            }
+          ],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Change to the green line at Sakuramachi",
+              "zh-Hans": "在桜町换绿线",
+              "zh-Hant": "在桜町換綠線"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Change to the blue line at Midoridai",
+              "zh-Hans": "在みどり台换青线",
+              "zh-Hant": "在みどり台換青線"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Exit the station at Sakuramachi",
+              "zh-Hans": "在桜町出站",
+              "zh-Hant": "在桜町出站"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "乗り換える means to change lines.",
+          "zh-Hans": "乗り換える是换乘。",
+          "zh-Hant": "乗り換える是換乘。"
+        },
+        "followup_action": {
+          "en": "Change to the green line at Sakuramachi.",
+          "zh-Hans": "在桜町换乘绿线。",
+          "zh-Hant": "在桜町換乘綠線。"
+        },
+        "id": "station-transfer.transfer-station",
+        "learner_context": {
+          "en": "Your destination is Midoridai; staff explain where to change.",
+          "zh-Hans": "目标是みどり台，站务员说明在哪里换乘。",
+          "zh-Hant": "目標是みどり台，站務員說明在哪裡換乘。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "station-transfer.transfer-station.p1.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.transfer-station.p1",
+            "role": "first",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "桜町で緑線に乗り換えてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.transfer-station.p2.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.transfer-station.p2",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "緑線には桜町でお乗り換えください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.transfer-station.p3.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.transfer-station.p3",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "fast_and_ambience_pending",
+            "text": "桜町で緑線へ乗り換えです。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "桜町で乗り換えですね。",
+        "response_audio": {
+          "id": "station-transfer.transfer-station.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "Change at Sakuramachi, right?",
+          "zh-Hans": "在桜町换乘，对吧。",
+          "zh-Hant": "在桜町換乘，對吧。"
+        },
+        "short_id": "transfer-station",
+        "speaker": "站務員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "Your destination is Midoridai; staff explain where to change.",
+          "zh-Hans": "目标是みどり台，站务员说明在哪里换乘。",
+          "zh-Hant": "目標是みどり台，站務員說明在哪裡換乘。"
+        }
+      }
+    },
+    {
+      "id": "station-transfer.gate",
+      "version_sha256": "a488216ca76532a43c7cfb8fda1aed53ddaa6bf2616599c3651199849ffbf4ec",
+      "source_version": "2e8dd77443f72c188ac1345452ad619094ed797d85ae70dfb24b757abbbb0937",
+      "receipt": {
+        "question_id": "station-transfer.gate",
+        "version_sha256": "a488216ca76532a43c7cfb8fda1aed53ddaa6bf2616599c3651199849ffbf4ec",
+        "source_version": "2e8dd77443f72c188ac1345452ad619094ed797d85ae70dfb24b757abbbb0937",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:23:39.454Z"
+      },
+      "context": {
+        "en": "You ask the staff member whether you need to exit the gates to change trains.",
+        "zh-Hans": "你向站务员询问换乘时是否需要出闸。",
+        "zh-Hant": "你向站務員詢問換乘時是否需要出閘。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [
+            {
+              "chinese": "自動驗票閘門",
+              "headword": "自動改札機",
+              "id": "ticket-gate",
+              "note": "依情境物件出現才可連結；不把器具釋為動作",
+              "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+            }
+          ],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Change inside the gates",
+              "zh-Hans": "留在闸门内换乘",
+              "zh-Hant": "留在閘門內換乘"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Exit the gates and buy another ticket",
+              "zh-Hans": "出闸门再买票",
+              "zh-Hant": "出閘門再買票"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "You must leave the station",
+              "zh-Hans": "必须离开车站",
+              "zh-Hant": "必須離開車站"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "This applies only to this example; follow the station signs.",
+          "zh-Hans": "仅指本例；实际换乘按车站指示。",
+          "zh-Hant": "僅指本例；實際站務動線依車站指示。"
+        },
+        "followup_action": {
+          "en": "Use the in-gate connection in this example.",
+          "zh-Hans": "沿本例闸内通道换乘。",
+          "zh-Hant": "沿本例閘內通道換乘。"
+        },
+        "id": "station-transfer.gate",
+        "learner_context": {
+          "en": "You ask the staff member whether you need to exit the gates to change trains.",
+          "zh-Hans": "你向站务员询问换乘时是否需要出闸。",
+          "zh-Hant": "你向站務員詢問換乘時是否需要出閘。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "station-transfer.gate.p1.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.gate.p1",
+            "role": "first",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "改札を出ずに乗り換えられます。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.gate.p2.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.gate.p2",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "normal",
+            "text": "改札の外に出なくても乗り換えできます。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "station-transfer.gate.p3.mp3",
+            "audio_status": "未製作",
+            "id": "station-transfer.gate.p3",
+            "role": "review",
+            "speaker": "站務員",
+            "speed": "fast_and_ambience_pending",
+            "text": "改札内で乗り換えできます。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "改札の中ですね。",
+        "response_audio": {
+          "id": "station-transfer.gate.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "Inside the gates, right?",
+          "zh-Hans": "是在闸门内，对吧。",
+          "zh-Hant": "是在閘門內，對吧。"
+        },
+        "short_id": "gate",
+        "speaker": "站務員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "You ask the staff member whether you need to exit the gates to change trains.",
+          "zh-Hans": "你向站务员询问换乘时是否需要出闸。",
+          "zh-Hant": "你向站務員詢問換乘時是否需要出閘。"
+        }
+      }
+    },
+    {
+      "id": "station-transfer.direction",
+      "version_sha256": "f4cf3687358227dd2cb53a8a90e19a643f5a9087523a68e0cf68cce3e4249d3c",
+      "source_version": "9ad20b4ec549b90a8cac1e5ad1178badc5dbb1381b37aaf3d6f9685d835b3ed1",
+      "receipt": {
+        "question_id": "station-transfer.direction",
+        "version_sha256": "f4cf3687358227dd2cb53a8a90e19a643f5a9087523a68e0cf68cce3e4249d3c",
+        "source_version": "9ad20b4ec549b90a8cac1e5ad1178badc5dbb1381b37aaf3d6f9685d835b3ed1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:23:44.404Z"
+      },
+      "context": {
+        "en": "You already know you need platform 2 and ask a station attendant for directions.",
+        "zh-Hans": "你已知道要去二号站台，请站务员指路。",
+        "zh-Hant": "你已知道要去二號月台，請站務員指路。"
+      },
+      "review_text": {
+        "三種問法": [
+          "２番ホームへは右の階段を上がってください。",
+          "右の階段を上がると２番ホームです。",
+          "２番ホームへは右の階段をお上がりください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "stairs",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Go up the stairs on the right",
+                "zh-Hans": "上右边的楼梯",
+                "zh-Hant": "上右邊的樓梯"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Go down the stairs on the left",
+                "zh-Hans": "下左边的楼梯",
+                "zh-Hant": "下左邊的樓梯"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Take the lift ahead",
+                "zh-Hans": "搭前方的电梯",
+                "zh-Hant": "搭前方的電梯"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "右の階段を上がる means to go up the stairs on the right.",
+            "zh-Hans": "右の階段を上がる是走右边楼梯上去。",
+            "zh-Hant": "右の階段を上がる是走右邊樓梯上去。"
+          },
+          "followup_action": {
+            "en": "Go up the stairs on the right.",
+            "zh-Hans": "走右边楼梯上去。",
+            "zh-Hant": "走右邊樓梯上去。"
+          },
+          "id": "station-transfer.direction",
+          "learner_context": {
+            "en": "You already know you need platform 2 and ask for directions.",
+            "zh-Hans": "已知道要去二号月台，请站务员指路。",
+            "zh-Hant": "已知道要去二號月台，請站務員指路。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "station-transfer.direction.p1.mp3",
+              "audio_status": "未製作",
+              "id": "station-transfer.direction.p1",
+              "role": "first",
+              "speaker": "站務員",
+              "speed": "normal",
+              "text": "２番ホームへは右の階段を上がってください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "station-transfer.direction.p2.mp3",
+              "audio_status": "未製作",
+              "id": "station-transfer.direction.p2",
+              "role": "review",
+              "speaker": "站務員",
+              "speed": "normal",
+              "text": "右の階段を上がると２番ホームです。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "station-transfer.direction.p3.mp3",
+              "audio_status": "未製作",
+              "id": "station-transfer.direction.p3",
+              "role": "review",
+              "speaker": "站務員",
+              "speed": "fast_and_ambience_pending",
+              "text": "２番ホームへは右の階段をお上がりください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "右の階段ですね。",
+          "response_audio": {
+            "id": "station-transfer.direction.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "The stairs on the right, right?",
+            "zh-Hans": "右边的楼梯，对吧。",
+            "zh-Hant": "右邊的樓梯，對吧。"
+          },
+          "short_id": "direction",
+          "speaker": "站務員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": "顯示與說話者指示一致的物件或方向；不得只以聲音中的こちら卻缺少指向。",
+            "required_pointer": true,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "In this example, go up the stairs on the right for platform 2.",
+            "before": "You already know you need platform 2 and ask a station attendant for directions.",
+            "correct_feedback": "右の階段を上がる means to go up the stairs on the right.",
+            "original_context": "You already know you need platform 2 and ask for directions.",
+            "response": "右の階段ですね。",
+            "response_translation": "The stairs on the right, right?"
+          },
+          "zh-Hans": {
+            "after_example": "本例：上右侧楼梯前往二号站台。",
+            "before": "你已知道要去二号站台，请站务员指路。",
+            "correct_feedback": "右の階段を上がる是走右边楼梯上去。",
+            "original_context": "已知道要去二号月台，请站务员指路。",
+            "response": "右の階段ですね。",
+            "response_translation": "右边的楼梯，对吧。"
+          },
+          "zh-Hant": {
+            "after_example": "本例：上右側樓梯前往二號月台。",
+            "before": "你已知道要去二號月台，請站務員指路。",
+            "correct_feedback": "右の階段を上がる是走右邊樓梯上去。",
+            "original_context": "已知道要去二號月台，請站務員指路。",
+            "response": "右の階段ですね。",
+            "response_translation": "右邊的樓梯，對吧。"
+          }
+        },
+        "解說": {
+          "en": "右の階段を上がる means to go up the stairs on the right.",
+          "zh-Hans": "右の階段を上がる是走右边楼梯上去。",
+          "zh-Hant": "右の階段を上がる是走右邊樓梯上去。"
+        },
+        "選項": [
+          "上右邊的樓梯 / 下左邊的樓梯 / 搭前方的電梯",
+          "上右边的楼梯 / 下左边的楼梯 / 搭前方的电梯",
+          "Go up the stairs on the right / Go down the stairs on the left / Take the lift ahead"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "In this example, go up the stairs on the right for platform 2.",
+          "zh-Hans": "本例：上右侧楼梯前往二号站台。",
+          "zh-Hant": "本例：上右側樓梯前往二號月台。"
+        },
+        "before": {
+          "en": "You already know you need platform 2 and ask a station attendant for directions.",
+          "zh-Hans": "你已知道要去二号站台，请站务员指路。",
+          "zh-Hant": "你已知道要去二號月台，請站務員指路。"
+        }
+      }
+    }
+  ]
+}

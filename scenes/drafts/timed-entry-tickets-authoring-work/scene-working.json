@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 3,
+  "id": "timed-entry-tickets",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "timed-entry-tickets.time-slot",
+      "kind": "listening",
+      "goal": {
+        "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+        "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+        "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks which entry time you want",
+            "zh-Hans": "询问想要哪个入场时段",
+            "zh-Hant": "詢問想要哪個入場時段"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks how many hours you will stay",
+            "zh-Hans": "询问要停留几小时",
+            "zh-Hant": "詢問要停留幾小時"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks which exit",
+            "zh-Hans": "询问几号出口",
+            "zh-Hant": "詢問幾號出口"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "回 means an entry session here.",
+        "zh-Hans": "回在这里指一个入场场次。",
+        "zh-Hant": "回在此指一個入場場次。"
+      },
+      "phrasings": [
+        {
+          "id": "timed-entry-tickets.time-slot.p1",
+          "role": "first",
+          "speaker": "staff",
+          "text": "何時の入場をご希望ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.time-slot.p1.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.time-slot.p2",
+          "role": "review",
+          "speaker": "staff",
+          "text": "ご希望の入場時間は何時ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.time-slot.p2.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.time-slot.p3",
+          "role": "review",
+          "speaker": "staff",
+          "text": "何時の回になさいますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "audio": "timed-entry-tickets.time-slot.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "10時の回をお願いします。",
+        "voice": "ja-JP-Chirp3-HD-Orus",
+        "audio": "timed-entry-tickets.time-slot.response.mp3"
+      }
+    },
+    {
+      "id": "timed-entry-tickets.ticket-count",
+      "kind": "listening",
+      "goal": {
+        "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+        "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+        "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks how many tickets",
+            "zh-Hans": "询问票券张数",
+            "zh-Hant": "詢問票券張數"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks the entry time",
+            "zh-Hans": "询问入场时段",
+            "zh-Hant": "詢問入場時段"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks the amount to pay",
+            "zh-Hans": "询问付款金额",
+            "zh-Hant": "詢問付款金額"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Use 枚 to count tickets.",
+        "zh-Hans": "票券张数使用枚。",
+        "zh-Hant": "票券張數使用枚。"
+      },
+      "phrasings": [
+        {
+          "id": "timed-entry-tickets.ticket-count.p1",
+          "role": "first",
+          "speaker": "staff",
+          "text": "チケットは何枚ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.ticket-count.p1.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.ticket-count.p2",
+          "role": "review",
+          "speaker": "staff",
+          "text": "何枚お求めですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.ticket-count.p2.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.ticket-count.p3",
+          "role": "review",
+          "speaker": "staff",
+          "text": "チケットは何枚ご入用ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "audio": "timed-entry-tickets.ticket-count.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "二枚お願いします。",
+        "voice": "ja-JP-Chirp3-HD-Orus",
+        "audio": "timed-entry-tickets.ticket-count.response.mp3"
+      }
+    },
+    {
+      "id": "timed-entry-tickets.ticket-type",
+      "kind": "listening",
+      "goal": {
+        "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+        "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+        "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks how many adult and student tickets",
+            "zh-Hans": "询问成人票与学生票各几张",
+            "zh-Hant": "詢問成人票與學生票各幾張"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks the closing time",
+            "zh-Hans": "询问几点闭馆",
+            "zh-Hant": "詢問幾點關館"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks how many bags",
+            "zh-Hans": "询问有几件行李",
+            "zh-Hant": "詢問有幾件行李"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Ticket types and eligibility are fictional; check the venue rules.",
+        "zh-Hans": "票种及学生资格依本例规则，实际以展馆公告为准。",
+        "zh-Hant": "票種及學生資格依本例規則，實際以展館公告為準。"
+      },
+      "phrasings": [
+        {
+          "id": "timed-entry-tickets.ticket-type.p1",
+          "role": "first",
+          "speaker": "staff",
+          "text": "大人と学生、それぞれ何枚ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.ticket-type.p1.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.ticket-type.p2",
+          "role": "review",
+          "speaker": "staff",
+          "text": "大人券と学生券は何枚ずつですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.ticket-type.p2.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.ticket-type.p3",
+          "role": "review",
+          "speaker": "staff",
+          "text": "大人と学生の内訳を教えてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "audio": "timed-entry-tickets.ticket-type.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "大人一枚、学生一枚です。",
+        "voice": "ja-JP-Chirp3-HD-Orus",
+        "audio": "timed-entry-tickets.ticket-type.response.mp3"
+      }
+    },
+    {
+      "id": "timed-entry-tickets.show-qr",
+      "kind": "listening",
+      "goal": {
+        "en": "You have a ticket and are at a fictional venue entrance, with the QR ticket on your phone.",
+        "zh-Hans": "你已购票，正在虚构展馆入口，手机显示 QR 票券。",
+        "zh-Hant": "你已購票，正在虛構展館入口，手機顯示 QR 票券。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "review-v1-2c2ffbd7e8c90ba92ab803c1a8444675dbf0eed9243d003592e027a576db0483",
+          "text": {
+            "en": "Show the QR ticket on your phone",
+            "zh-Hans": "出示手机上的 QR 票券",
+            "zh-Hant": "出示手機上的 QR 票券"
+          }
+        },
+        {
+          "correct": false,
+          "id": "review-v1-5b381bc249035b9b9c622f6d32f49746d0c3e85a7d94685c43349dcd3b21939a",
+          "text": {
+            "en": "Scan a QR code posted at the entrance",
+            "zh-Hans": "用手机扫描入口张贴的 QR 码",
+            "zh-Hant": "用手機掃描入口張貼的 QR 碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "review-v1-544493bf29feea36735f35818dee63a29377137b2d9660efa009c251a5ec8187",
+          "text": {
+            "en": "Send the QR ticket to a friend",
+            "zh-Hans": "把 QR 票券发送给朋友",
+            "zh-Hant": "把 QR 票券傳送給朋友"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "ご提示ください means please show it.",
+        "zh-Hans": "ご提示ください是请出示。",
+        "zh-Hant": "ご提示ください是請出示。"
+      },
+      "phrasings": [
+        {
+          "id": "timed-entry-tickets.show-qr.p1",
+          "role": "first",
+          "speaker": "staff",
+          "text": "QRコードをご提示ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.show-qr.p1.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.show-qr.p2",
+          "role": "review",
+          "speaker": "staff",
+          "text": "QRコードを見せてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.show-qr.p2.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.show-qr.p3",
+          "role": "review",
+          "speaker": "staff",
+          "text": "チケットのQRコードをお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "audio": "timed-entry-tickets.show-qr.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "こちらです。",
+        "voice": "ja-JP-Chirp3-HD-Orus",
+        "audio": "timed-entry-tickets.show-qr.response.mp3"
+      }
+    },
+    {
+      "id": "timed-entry-tickets.no-reentry",
+      "kind": "listening",
+      "goal": {
+        "en": "You are entering the fictional venue; staff explain the rule after leaving.",
+        "zh-Hans": "你正进入虚构展馆，入口工作人员说明离场后的规定。",
+        "zh-Hant": "你正進入虛構展館，入口人員說明離場後的規定。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "You cannot re-enter after leaving",
+            "zh-Hans": "离场后不能再入场",
+            "zh-Hant": "離場後不能再入場"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "You can re-enter as often as you like",
+            "zh-Hans": "离场后可无限次再入场",
+            "zh-Hant": "離場後可無限次再入場"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "You cannot enter now",
+            "zh-Hans": "现在不能入场",
+            "zh-Hant": "現在不能入場"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "再入場 means re-entry; this is only the fictional venue rule.",
+        "zh-Hans": "再入場是再次入场；仅适用本虚构展馆。",
+        "zh-Hant": "再入場是再次入場；僅適用本虛構展館。"
+      },
+      "phrasings": [
+        {
+          "id": "timed-entry-tickets.no-reentry.p1",
+          "role": "first",
+          "speaker": "staff",
+          "text": "一度出ると再入場できません。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.no-reentry.p1.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.no-reentry.p2",
+          "role": "review",
+          "speaker": "staff",
+          "text": "退場後の再入場はできません。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.no-reentry.p2.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.no-reentry.p3",
+          "role": "review",
+          "speaker": "staff",
+          "text": "出られた後は再入場できませんのでご注意ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "audio": "timed-entry-tickets.no-reentry.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "再入場できないんですね。",
+        "voice": "ja-JP-Chirp3-HD-Orus",
+        "audio": "timed-entry-tickets.no-reentry.response.mp3"
+      }
+    },
+    {
+      "id": "timed-entry-tickets.large-luggage",
+      "kind": "listening",
+      "goal": {
+        "en": "You have a large bag and ask about the luggage rules at the fictional venue entrance.",
+        "zh-Hans": "你携带大型行李，在虚构展馆入口询问行李规定。",
+        "zh-Hant": "你攜帶大型行李，在虛構展館入口詢問行李規定。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Put the large bag in a locker",
+            "zh-Hans": "把大件行李放储物柜",
+            "zh-Hant": "把大件行李放置物櫃"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Bring the large bag into the exhibition",
+            "zh-Hans": "把行李带进展厅",
+            "zh-Hant": "把行李帶進展場"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Give the bag to another visitor",
+            "zh-Hans": "把行李交给其他访客",
+            "zh-Hant": "把行李交給其他訪客"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "ロッカー is a locker; this rule is fictional.",
+        "zh-Hans": "ロッカー是储物柜；此处为虚构规定。",
+        "zh-Hant": "ロッカー是置物櫃；此處是虛構規定。"
+      },
+      "phrasings": [
+        {
+          "id": "timed-entry-tickets.large-luggage.p1",
+          "role": "first",
+          "speaker": "staff",
+          "text": "大きなお荷物はロッカーにお預けください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.large-luggage.p1.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.large-luggage.p2",
+          "role": "review",
+          "speaker": "staff",
+          "text": "大きい荷物はロッカーに入れてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "audio": "timed-entry-tickets.large-luggage.p2.mp3"
+        },
+        {
+          "id": "timed-entry-tickets.large-luggage.p3",
+          "role": "review",
+          "speaker": "staff",
+          "text": "大型のお荷物はロッカーをご利用ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "audio": "timed-entry-tickets.large-luggage.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "ロッカーですね。",
+        "voice": "ja-JP-Chirp3-HD-Orus",
+        "audio": "timed-entry-tickets.large-luggage.response.mp3"
+      }
+    }
+  ]
+}

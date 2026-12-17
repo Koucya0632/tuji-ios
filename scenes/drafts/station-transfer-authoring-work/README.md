@@ -1,0 +1,20 @@
+# station-transfer：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為可編輯的未完成 schema 3 工作稿，非完整上線內容；題前／答後、回應譯文、動作及受審資料原文完整保存在 `review-sidecar.json`，含既有圖片清冊、審稿頁原文與程式供追查，不等於可直接呈現題前。用戶題級採用不推逐語聽審、權利或 UI 採用。
+
+六題受審資料 SHA `356e63ae759d36aac7dd1b85713d1697dd6e5379dae6fc5edffb52bde53cb52b`、12/07 原始收件 SHA `75971737370d5340b9d946d41e1aa344e3555246d7b1be4d13e604b0a2b6d12f`，逐題 ID、版本及來源一對一相符；固定隔離 v5 候選 SHA `44523e1fcf4d5d461691b642658ca08a6a7fa69914eb934909efb1dd71686a9b` 僅為欄位和聲線對照，不代表 schema 3 實作。除後述新賦 ID 外，各題選項文字、歷史 ID 和正選依同版來源對照；有外層審稿選項時優先與之逐語比較。`station-transfer.stops-here` 題前指向唯一進站列車，不暗示停靠；`direction` 問法期間指向右側樓梯，暫停／結束／錯誤或切換清除；實際手機 UI／同步未驗。
+
+新未發布場面以 `schemaVersion: 3`／`revision: 1` 表示目標格式和初始版本，仍不可發布。題級已採用的中性題前作工作稿 goal，後續候選不自動採用；目的地、客群及權益沿隔離候選，須另核採用範圍。未核定標題摘要與圖鑑引用，因此不假填 title、summary、wordIds。題目 ID 不變。背景／圖片／箭頭為審稿素材，使用權、防洩答、手機、讀屏和實際動作／同步均未證。
+
+24 檔音軌複製自既有固定隔離候選，逐 bytes 雜湊核對對應題／問法，名稱只在工作包依題 ID 調整；文字、聲線、原資料路徑及 SHA 見 `audio-evidence.json`。不播放、解碼或生成；哈希不證語音聽審或權利，也不擴大已採音訊的免重聽範圍。
+
+## 隔離純資料驗證
+
+以臨時目錄重命名為 `station-transfer.json` 並附該工作包音檔，執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整結果](validator.log)為未通過：缺 title／summary、六題 wordIds，以及 12 個 review 與 first 聲線相同。沒有更換音軌或放寬規則；該驗證不代表實際 UI、音訊、權利或盲測通過。
+
+## 固定 SHA-256
+
+- scene-working.json `528010c68706a4ee1d0353ac85f382a5c6524c801f59ea8ed442ec3dc90aae89`
+- review-sidecar.json `853af58669574e9117ad761a0777bcf1bf1f4edae87eaa246967160d080492c7`
+- audio-evidence.json `ab7e51a5b3fe678a65e8e68648b24e233e42d5d9373d20ee7e4608a468137143`
+- validator.log `22b2fe1daf95c9ccfa1ff0409493786fafdf21c74baaacd925970c902ab4052d`
