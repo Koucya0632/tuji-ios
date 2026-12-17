@@ -20,18 +20,18 @@
 - [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。
 - [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。
 - [手機 SIM 申辦（澳洲留學生）](au-phone-sim.md)：6 題；舊來源基底，後續逐題合併待核。
-- [合租看房（澳洲留學生）](au-share-house-inspection.md)：6 題；舊來源基底，後續逐題合併待核。
-- [GP 診所櫃台（澳洲留學生）](au-gp-reception.md)：6 題；舊來源基底，後續逐題合併待核。
-- [打工面試（澳洲打工）](au-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。
+- [合租看房（澳洲留學生）](au-share-house-inspection.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-share-house-inspection-normalized-working.md)（非正式格式；時序及待決見頁）。
+- [GP 診所櫃台（澳洲留學生）](au-gp-reception.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-gp-reception-normalized-working.md)（非正式格式；時序及待決見頁）。
+- [打工面試（澳洲打工）](au-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-job-interview-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [入職文件（澳洲打工）](au-onboarding-paperwork.md)：6 題；舊來源基底，後續逐題合併待核。
 - [第一班（澳洲打工）](au-first-shift.md)：6 題；舊來源基底，後續逐題合併待核。
 - [餐廳外場（店員）（澳洲打工）](au-restaurant-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。
 - [飯店房務（店員）（澳洲打工）](au-hotel-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。
 - [咖啡店點餐（澳洲旅遊）](au-cafe-order.md)：6 題；舊來源基底，後續逐題合併待核。
 - [Pub 點餐（澳洲旅遊）](au-pub-order.md)：6 題；舊來源基底，後續逐題合併待核。
-- [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。
+- [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-supermarket-self-checkout-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [青年旅館入住（澳洲旅遊）](au-hostel-check-in.md)：6 題；舊來源基底，後續逐題合併待核。
-- [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。
+- [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-beach-lifeguard-normalized-working.md)（非正式格式；時序及待決見頁）。
 - [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。
 - [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
