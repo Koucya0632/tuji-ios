@@ -7,15 +7,15 @@
 - [大學課堂（日本留學生）](university-class.md)：6 題；舊來源基底，後續逐題合併待核。
 - [real-estate-agent（日本留學生）](real-estate-agent.md)：7 題；舊來源基底，後續逐題合併待核。
 - [診所受付（日本留學生）](clinic-reception.md)：7 題；舊來源基底，後續逐題合併待核。
-- [打工面試（日本打工）](part-time-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。
+- [打工面試（日本打工）](part-time-job-interview.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](part-time-job-interview-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [上班第一天（日本打工）](first-shift.md)：7 題；舊來源基底，後續逐題合併待核。
 - [排班與請假（日本打工）](shift-requests.md)：7 題；舊來源基底，後續逐題合併待核。
 - [居酒屋外場（日本打工）](izakaya-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。
 - [度假村旅館房務（日本打工）](resort-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。
-- [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。
+- [機場巴士買票（日本旅遊）](airport-bus.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](airport-bus-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [向站務員問轉乘（日本旅遊）](station-transfer.md)：6 題；舊來源基底，後續逐題合併待核。
 - [搭公車（日本旅遊）](city-bus.md)：6 題；舊來源基底，後續逐題合併待核。
-- [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。
+- [餐廳候位（日本旅遊）](restaurant-waitlist.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](restaurant-waitlist-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [景點售票入場（日本旅遊）](timed-entry-tickets.md)：6 題；舊來源基底，後續逐題合併待核。
 - [開學報到（澳洲留學生）](au-university-enrolment.md)：6 題；舊來源基底，後續逐題合併待核。
 - [銀行開戶（澳洲留學生）](au-bank-account.md)：6 題；舊來源基底，後續逐題合併待核。
@@ -32,9 +32,9 @@
 - [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。
 - [青年旅館入住（澳洲旅遊）](au-hostel-check-in.md)：6 題；舊來源基底，後續逐題合併待核。
 - [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。
-- [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。
+- [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。
-- [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。
+- [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。
 - [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。
 - [咖啡店吧台（店員）（校準批）](au-cafe-barista-shift.md)：6 題；較新版本逐題對齊待核。
 - [機場進城搭火車（校準批）](au-airport-train.md)：6 題；較新版本逐題對齊待核。
