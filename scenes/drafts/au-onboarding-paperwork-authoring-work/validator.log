@@ -1,0 +1,26 @@
+au-onboarding-paperwork.json: title must be { zh-Hant, zh-Hans }
+au-onboarding-paperwork.json: summary must be { zh-Hant, zh-Hans }
+au-onboarding-paperwork.tfn.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.tfn.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.tfn.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.tfn: wordIds must be an array
+au-onboarding-paperwork.declaration.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.declaration.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.declaration.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.declaration: wordIds must be an array
+au-onboarding-paperwork.super.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.super.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.super.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.super: wordIds must be an array
+au-onboarding-paperwork.bank-details.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.bank-details.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.bank-details.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.bank-details: wordIds must be an array
+au-onboarding-paperwork.emergency.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.emergency.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.emergency.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.emergency: wordIds must be an array
+au-onboarding-paperwork.pay-cycle.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.pay-cycle.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.pay-cycle.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.pay-cycle: wordIds must be an array

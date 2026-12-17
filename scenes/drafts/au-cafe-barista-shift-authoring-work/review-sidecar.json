@@ -1,0 +1,2892 @@
+{
+  "integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+  "candidate_sha256": "02b19d392ff22e45c2069548c181a924fc82582256e543d1c4631dc2ec966f1d",
+  "candidate_evidence_sha256": "ad9dfc8d0180f6ed2fb9ed37e7c9f3b04aa47714bc117b6fad0d901dfefd2a6d",
+  "candidate_evidence": {
+    "not_added_to_catalog": true,
+    "questions": [
+      {
+        "after_state_transition": "訂單顯示 large flat white",
+        "atlas": {
+          "condition": "",
+          "conditional": [],
+          "direction": "zh-en",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "formal_db_binding": "not_performed",
+          "missing_exact_headwords_in_snapshot_only": [
+            "flat white"
+          ],
+          "not_confirmed_for_purpose": [],
+          "not_equivalent": [
+            "coffee-machine",
+            "coffee-maker",
+            "cafe"
+          ],
+          "previous_v5_candidate_ids": [],
+          "recommended": [],
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`flat white`",
+          "reviewed_rationale": "無完全相等主詞；`coffee-machine`、`coffee-maker` 是設備，`cafe` 是地點，均不是這種飲品，也不能說明 large。",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required"
+        },
+        "before_visual_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "注文はまだ空欄です。メニューに全てのサイズと飲み物が表示されています。",
+            "zh-Hans": "订单为空，菜单上有杯量和饮品。",
+            "zh-Hant": "空白訂單，菜單顯示所有杯量及飲品。"
+          },
+          "join_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-barista-shift.cafe-01",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-barista-shift",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "订单为空，菜单上有杯量和饮品。",
+                "zh-Hant": "空白訂單，菜單顯示所有杯量及飲品。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_learner_facing",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "a44cbef3adc9a90bf09e6b09fd995e14f40ba5e16bf253b8110d84b19475dcfb",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "response_zh_translations_missing",
+          "response_translation_not_wired",
+          "visual_and_order_state_not_wired",
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "atlas_and_entitlement_unverified",
+          "english_interface_not_present_in_review_source"
+        ],
+        "evaluation_internal": {
+          "after_state_transition": "訂單顯示 large flat white",
+          "correct_choice_id": "a",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "native_speaker": "customer",
+        "question_id": "au-cafe-barista-shift.cafe-01",
+        "response_ja_subtitle": "ラージのフラットホワイトですね。",
+        "response_zh_translations": "missing_reviewed_source_not_fabricated",
+        "review_status": {
+          "scope": "calibration_original_done_only",
+          "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0"
+        },
+        "screen_feedback": [],
+        "source_speaker": "客人",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-01-p1.mp3",
+              "audio_pointer": "/scenes/4/questions/0/variants/0/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:e62cab8fa6ac3967e1d152fd99cf44e00dec5586b50018e12b2fc29961b27c13",
+              "identity": {
+                "audio_sha256": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-01",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Can I get a large flat white?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-01.p1",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "ラージのフラットホワイトをいただけますか。",
+              "text_pointer": "/scenes/4/questions/0/variants/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-01-p2.mp3",
+              "audio_pointer": "/scenes/4/questions/0/variants/1/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:168722d836489ce76ec0d2b0d7eaec6e29c5acbbb0fcad8a5aee96b99ebbfe4b",
+              "identity": {
+                "audio_sha256": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-01",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "A large flat white, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-01.p2",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "ラージのフラットホワイトをお願いします。",
+              "text_pointer": "/scenes/4/questions/0/variants/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/cafe-01-p3.mp3",
+              "audio_pointer": "/scenes/4/questions/0/variants/2/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:94a13db8f7f0b63dfc0025c883c8a72849ae7baf26abcba2a7e1b7e75c9351ec",
+              "identity": {
+                "audio_sha256": "b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-01",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Could I have a large flat white?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-01.p3",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "ラージのフラットホワイトをいただけますか。",
+              "text_pointer": "/scenes/4/questions/0/variants/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-01-reply.mp3",
+              "audio_pointer": "/scenes/4/questions/0/spoken_response/audio",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:fdf6cb0730754dd15e3f6cc327fe754328e8b7fb8162f5d2e9c8e06450fddde7",
+              "identity": {
+                "audio_sha256": "71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-barista-shift.cafe-01",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "A large flat white."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ラージのフラットホワイトですね。",
+              "text_pointer": "/scenes/4/questions/0/spoken_response/text"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_reviews": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "a44cbef3adc9a90bf09e6b09fd995e14f40ba5e16bf253b8110d84b19475dcfb",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "60dfec97127cfdd941b49800d8026c8c16be80e88d9b99fc4f0b4589c2ca49c3",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "after_state_transition": "加入 oat milk",
+        "atlas": {
+          "condition": "",
+          "conditional": [],
+          "direction": "zh-en",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "formal_db_binding": "not_performed",
+          "missing_exact_headwords_in_snapshot_only": [
+            "oat milk"
+          ],
+          "not_confirmed_for_purpose": [],
+          "not_equivalent": [
+            "coffee-machine"
+          ],
+          "previous_v5_candidate_ids": [],
+          "recommended": [],
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`oat milk`",
+          "reviewed_rationale": "無完全相等主詞；燕麥奶是客製奶種，不可用 `coffee-machine` 或其他不相符品項代替。",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required"
+        },
+        "before_visual_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "large flat white は注文済みで、ミルクの種類は未選択です。",
+            "zh-Hans": "订单已有 large flat white，还没选奶。",
+            "zh-Hant": "已點 large flat white，尚未選奶類。"
+          },
+          "join_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-barista-shift.cafe-02",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-barista-shift",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "订单已有 large flat white，还没选奶。",
+                "zh-Hant": "已點 large flat white，尚未選奶類。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "large flat white",
+                "zh-Hant": "large flat white"
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_learner_facing",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "e3453ed2ba8a455d4c8415cee2d1390fcdac99c3863705d9366bdef680c1ffa7",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "response_zh_translations_missing",
+          "response_translation_not_wired",
+          "visual_and_order_state_not_wired",
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "atlas_and_entitlement_unverified",
+          "english_interface_not_present_in_review_source"
+        ],
+        "evaluation_internal": {
+          "after_state_transition": "加入 oat milk",
+          "correct_choice_id": "a",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "native_speaker": "customer",
+        "question_id": "au-cafe-barista-shift.cafe-02",
+        "response_ja_subtitle": "オーツミルクですね。",
+        "response_zh_translations": "missing_reviewed_source_not_fabricated",
+        "review_status": {
+          "scope": "calibration_original_done_only",
+          "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0"
+        },
+        "screen_feedback": [],
+        "source_speaker": "客人",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-02-p1.mp3",
+              "audio_pointer": "/scenes/4/questions/1/variants/0/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:9ad74973cc7518ccff0a14df5c33ba322d14283af5d21327e5c7dba57350575b",
+              "identity": {
+                "audio_sha256": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-02",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Oat milk, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-02.p1",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "オーツミルクでお願いします。",
+              "text_pointer": "/scenes/4/questions/1/variants/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-02-p2.mp3",
+              "audio_pointer": "/scenes/4/questions/1/variants/1/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:b1f27614f0f525476a4f9383416776404bc4974996ab39435b5f023499fea6f9",
+              "identity": {
+                "audio_sha256": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-02",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Could I have that with oat milk?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-02.p2",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "オーツミルクにしていただけますか。",
+              "text_pointer": "/scenes/4/questions/1/variants/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/cafe-02-p3.mp3",
+              "audio_pointer": "/scenes/4/questions/1/variants/2/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:7960ac6ac55f7b7916896107ebd1278c5ffac53b1116e41090b5e6ccb0612297",
+              "identity": {
+                "audio_sha256": "ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-02",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Make that with oat milk, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-02.p3",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "オーツミルクでお願いします。",
+              "text_pointer": "/scenes/4/questions/1/variants/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-02-reply.mp3",
+              "audio_pointer": "/scenes/4/questions/1/spoken_response/audio",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:73f16c68f4681b4385ff882a1e84c7723aef4c44a2d00c100b4153801a8b9e76",
+              "identity": {
+                "audio_sha256": "727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-barista-shift.cafe-02",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "With oat milk."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "オーツミルクですね。",
+              "text_pointer": "/scenes/4/questions/1/spoken_response/text"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_reviews": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "e3453ed2ba8a455d4c8415cee2d1390fcdac99c3863705d9366bdef680c1ffa7",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "abcfece3ba0a786503456d2a64fdcd7cb35c8dd50bf4d22bf1095ce38beefd93",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "after_state_transition": "加入 extra hot",
+        "atlas": {
+          "condition": "extra hot 是溫度要求，不能以設備替代，也不暗示絕對溫度；空列方案需確認。",
+          "conditional": [],
+          "direction": "zh-en",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "formal_db_binding": "not_performed",
+          "missing_exact_headwords_in_snapshot_only": [],
+          "not_confirmed_for_purpose": [],
+          "not_equivalent": [],
+          "previous_v5_candidate_ids": [],
+          "recommended": [],
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes",
+          "reviewed_judgement": "**需確認**",
+          "reviewed_rationale": "`extra hot` 是溫度要求；快照無完全相等主詞，不以「加熱區」代替客人要求，也不暗示指定絕對溫度。是否建立圖鑑詞條或允許空列須按詞庫範圍決定。",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required"
+        },
+        "before_visual_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "large flat white と oat milk は注文済みで、温度は未指定です。",
+            "zh-Hans": "订单已有 large flat white 和燕麦奶。",
+            "zh-Hant": "已點 large flat white 和 oat milk，尚未指定溫度。"
+          },
+          "join_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-barista-shift.cafe-03",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-barista-shift",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "订单已有 large flat white 和燕麦奶。",
+                "zh-Hant": "已點 large flat white 和 oat milk，尚未指定溫度。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "large flat white / oat milk",
+                "zh-Hant": "large flat white / oat milk"
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_learner_facing",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "7277860e28faa7827ebc501733a0bf3afe7a942ce10a121a5bbbd1951d1cc94d",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "response_zh_translations_missing",
+          "response_translation_not_wired",
+          "visual_and_order_state_not_wired",
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "atlas_and_entitlement_unverified",
+          "english_interface_not_present_in_review_source"
+        ],
+        "evaluation_internal": {
+          "after_state_transition": "加入 extra hot",
+          "correct_choice_id": "a",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "native_speaker": "customer",
+        "question_id": "au-cafe-barista-shift.cafe-03",
+        "response_ja_subtitle": "特に熱めですね。",
+        "response_zh_translations": "missing_reviewed_source_not_fabricated",
+        "review_status": {
+          "scope": "calibration_original_done_only",
+          "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0"
+        },
+        "screen_feedback": [],
+        "source_speaker": "客人",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-03-p1.mp3",
+              "audio_pointer": "/scenes/4/questions/2/variants/0/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:4580abd370def9cbae91e6954a0a5f4a418aa065024db3631e95b6d2a13b6836",
+              "identity": {
+                "audio_sha256": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-03",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Extra hot, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-03.p1",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "特に熱めでお願いします。",
+              "text_pointer": "/scenes/4/questions/2/variants/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-03-p2.mp3",
+              "audio_pointer": "/scenes/4/questions/2/variants/1/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:df97dcbd98a916fc9cf565496f96e6b868fb0cf9c48cb6b70326a0066034bb38",
+              "identity": {
+                "audio_sha256": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-03",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Could you make it extra hot?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-03.p2",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "特に熱めにしていただけますか。",
+              "text_pointer": "/scenes/4/questions/2/variants/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/cafe-03-p3.mp3",
+              "audio_pointer": "/scenes/4/questions/2/variants/2/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:a01032907d8c936b4edcf855ff26031e0461f8bc390f67ad4516e61e8fd68661",
+              "identity": {
+                "audio_sha256": "0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-03",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Can I have that extra hot?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-03.p3",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "特に熱めにしていただけますか。",
+              "text_pointer": "/scenes/4/questions/2/variants/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-03-reply.mp3",
+              "audio_pointer": "/scenes/4/questions/2/spoken_response/audio",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:488a0d3b391a62304a9351927dcfa7d8f14d349199bf86f8867f0b6b6db47907",
+              "identity": {
+                "audio_sha256": "417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-barista-shift.cafe-03",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Extra hot."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "特に熱めですね。",
+              "text_pointer": "/scenes/4/questions/2/spoken_response/text"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_reviews": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "7277860e28faa7827ebc501733a0bf3afe7a942ce10a121a5bbbd1951d1cc94d",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "19eee7d5df72282540e2f4e56f2a0e5e410eea586b8e684c3098dd68c12a87a0",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "after_state_transition": "加入 takeaway",
+        "atlas": {
+          "condition": "不可用設備或杯子代替外帶方式；別名由主圖鑑查重。",
+          "conditional": [],
+          "direction": "zh-en",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "formal_db_binding": "not_performed",
+          "missing_exact_headwords_in_snapshot_only": [
+            "takeaway"
+          ],
+          "not_confirmed_for_purpose": [],
+          "not_equivalent": [],
+          "previous_v5_candidate_ids": [],
+          "recommended": [],
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`takeaway`",
+          "reviewed_rationale": "無完全相等主詞；無證據顯示現有的咖啡機或杯子等於外帶方式，不能硬連。別名或其他寫法須由主圖鑑查重。",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required"
+        },
+        "before_visual_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "飲み物、ミルク、温度は記録済みで、店内か持ち帰りかは未選択です。",
+            "zh-Hans": "已记录饮品、奶类与温度。",
+            "zh-Hant": "已記飲品、奶類及溫度，尚未選內用或外帶。"
+          },
+          "join_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-barista-shift.cafe-04",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-barista-shift",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "已记录饮品、奶类与温度。",
+                "zh-Hant": "已記飲品、奶類及溫度，尚未選內用或外帶。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "large flat white / oat milk / extra hot",
+                "zh-Hant": "large flat white / oat milk / extra hot"
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_learner_facing",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "bac9303d56023a7ce3aaf07ef2e456b510200261ce8af1271c267cb667736dd6",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "response_zh_translations_missing",
+          "response_translation_not_wired",
+          "visual_and_order_state_not_wired",
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "atlas_and_entitlement_unverified",
+          "english_interface_not_present_in_review_source"
+        ],
+        "evaluation_internal": {
+          "after_state_transition": "加入 takeaway",
+          "correct_choice_id": "a",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "native_speaker": "customer",
+        "question_id": "au-cafe-barista-shift.cafe-04",
+        "response_ja_subtitle": "持ち帰りですね。",
+        "response_zh_translations": "missing_reviewed_source_not_fabricated",
+        "review_status": {
+          "scope": "calibration_original_done_only",
+          "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0"
+        },
+        "screen_feedback": [],
+        "source_speaker": "客人",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-04-p1.mp3",
+              "audio_pointer": "/scenes/4/questions/3/variants/0/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:379c611766a75e16044b25b4e1ab338f835c1fa26e0e946605b1f39a94818dee",
+              "identity": {
+                "audio_sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-04",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Takeaway, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-04.p1",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "持ち帰りでお願いします。",
+              "text_pointer": "/scenes/4/questions/3/variants/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-04-p2.mp3",
+              "audio_pointer": "/scenes/4/questions/3/variants/1/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:2eee1a44b950c603da1f6f6e50f8a3002907a2429a08b430b7dffe8875dcb662",
+              "identity": {
+                "audio_sha256": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-04",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "I'll take it away."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-04.p2",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "持ち帰ります。",
+              "text_pointer": "/scenes/4/questions/3/variants/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/cafe-04-p3.mp3",
+              "audio_pointer": "/scenes/4/questions/3/variants/2/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:033deb20c44394fb71cde1c4a3dec6a752e5a27ae4bbfb151ee153ef4417cbce",
+              "identity": {
+                "audio_sha256": "f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-04",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Can I get that to take away?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-04.p3",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "持ち帰りにできますか。",
+              "text_pointer": "/scenes/4/questions/3/variants/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-04-reply.mp3",
+              "audio_pointer": "/scenes/4/questions/3/spoken_response/audio",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:71adeb98999e2ae606e8aaf19db98d80f098e3ceb66b1289954968821047a63c",
+              "identity": {
+                "audio_sha256": "8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-barista-shift.cafe-04",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Takeaway."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "持ち帰りですね。",
+              "text_pointer": "/scenes/4/questions/3/spoken_response/text"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_reviews": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "bac9303d56023a7ce3aaf07ef2e456b510200261ce8af1271c267cb667736dd6",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "af76e38f8a5dc86e1fd18fa06a6d7ba53894c657ec6ef682c5348505fff3f033",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "after_state_transition": "姓名加入 Sam",
+        "atlas": {
+          "condition": "Sam 為虛構姓名，不應作通用主詞；空列需確認。",
+          "conditional": [],
+          "direction": "zh-en",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "formal_db_binding": "not_performed",
+          "missing_exact_headwords_in_snapshot_only": [],
+          "not_confirmed_for_purpose": [],
+          "not_equivalent": [],
+          "previous_v5_candidate_ids": [],
+          "recommended": [],
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes",
+          "reviewed_judgement": "**無適合主詞／需確認是否空列**",
+          "reviewed_rationale": "Sam 是本題虛構姓名；不應把人名建立為通用主詞，也不能把 café／barista 硬當顧客姓名。",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required"
+        },
+        "before_visual_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "名前を聞いた後で、名前欄は空欄です。",
+            "zh-Hans": "已询问客人的名字。",
+            "zh-Hant": "已詢問名字，姓名欄空白。"
+          },
+          "join_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-barista-shift.cafe-05",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-barista-shift",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "已询问客人的名字。",
+                "zh-Hant": "已詢問名字，姓名欄空白。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "large flat white / oat milk / extra hot / takeaway",
+                "zh-Hant": "large flat white / oat milk / extra hot / takeaway"
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_learner_facing",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "4aec67a177ce5dae04ddd285ffbacd8cc6dffb3ac530ca4f9a2c3ac4e0869946",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "response_zh_translations_missing",
+          "response_translation_not_wired",
+          "visual_and_order_state_not_wired",
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "atlas_and_entitlement_unverified",
+          "english_interface_not_present_in_review_source"
+        ],
+        "evaluation_internal": {
+          "after_state_transition": "姓名加入 Sam",
+          "correct_choice_id": "a",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "native_speaker": "customer",
+        "question_id": "au-cafe-barista-shift.cafe-05",
+        "response_ja_subtitle": "サムですね。ありがとうございます。",
+        "response_zh_translations": "missing_reviewed_source_not_fabricated",
+        "review_status": {
+          "scope": "calibration_original_done_only",
+          "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0"
+        },
+        "screen_feedback": [],
+        "source_speaker": "客人",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-05-p1.mp3",
+              "audio_pointer": "/scenes/4/questions/4/variants/0/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:eeb29324d5fe51d4343030dbdb9973b9dad1b93ef452b2eab9488155bf570ab0",
+              "identity": {
+                "audio_sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-05",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Sam."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-05.p1",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "サムです。",
+              "text_pointer": "/scenes/4/questions/4/variants/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-05-p2.mp3",
+              "audio_pointer": "/scenes/4/questions/4/variants/1/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:868583d9b773685ba2978f135fe296add990ae22e6196465678a176521af7774",
+              "identity": {
+                "audio_sha256": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-05",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "It's Sam."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-05.p2",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "サムです。",
+              "text_pointer": "/scenes/4/questions/4/variants/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/cafe-05-p3.mp3",
+              "audio_pointer": "/scenes/4/questions/4/variants/2/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:4e15ad5ce309a6ea816b8d7689025caf644239c4202f5113169a56bcfc7b7651",
+              "identity": {
+                "audio_sha256": "b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-05",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "The name's Sam."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-05.p3",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "名前はサムです。",
+              "text_pointer": "/scenes/4/questions/4/variants/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-05-reply.mp3",
+              "audio_pointer": "/scenes/4/questions/4/spoken_response/audio",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:a76eaaea02a34cd1de34dd7b59bbd4b45a40f18656eb8f6b96b9e1aacde07fc0",
+              "identity": {
+                "audio_sha256": "4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-barista-shift.cafe-05",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Sam, thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "サムですね。ありがとうございます。",
+              "text_pointer": "/scenes/4/questions/4/spoken_response/text"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_reviews": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "4aec67a177ce5dae04ddd285ffbacd8cc6dffb3ac530ca4f9a2c3ac4e0869946",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "6e2b55152559382b394b960cca0cd25926f965a83426680236916775848b530e",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "after_state_transition": "顯示終端，不宣稱完成付款",
+        "atlas": {
+          "condition": "終端只指設備，不等於刷卡付款；澳洲圖遠端未驗。",
+          "conditional": [],
+          "direction": "zh-en",
+          "empty_id_policy": "recommendation only; final binding pending",
+          "formal_db_binding": "not_performed",
+          "missing_exact_headwords_in_snapshot_only": [],
+          "not_confirmed_for_purpose": [],
+          "not_equivalent": [],
+          "previous_v5_candidate_ids": [
+            "payment-terminal"
+          ],
+          "recommended": [
+            {
+              "id": "payment-terminal",
+              "kind_or_condition": "context",
+              "target_word": "payment terminal"
+            }
+          ],
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes",
+          "reviewed_judgement": "**可建議語境連結**：`payment-terminal`",
+          "reviewed_rationale": "顧客要求刷卡，前提有刷卡操作；付款終端詞條可表示設備，不能代替「刷卡付款」動作或特定銀行卡。圖片本機與 API 內容 hash 的限制見下。",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "reviewed_recommendation_not_formal_binding"
+        },
+        "before_visual_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "Sam の注文は記録済みで、支払方法は未選択です。",
+            "zh-Hans": "已确认 Sam 的订单，终端接受刷卡。",
+            "zh-Hant": "已記 Sam 的訂單，付款方式尚未選。"
+          },
+          "join_source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-barista-shift.cafe-06",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-barista-shift",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "已确认 Sam 的订单，终端接受刷卡。",
+                "zh-Hant": "已記 Sam 的訂單，付款方式尚未選。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "large flat white / oat milk / extra hot / takeaway / Sam",
+                "zh-Hant": "large flat white / oat milk / extra hot / takeaway / Sam"
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_learner_facing",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "b3e6ca9f2d0da4e867fd0311a968310b746547d92db2954be4063bd2a2f8b111",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "response_zh_translations_missing",
+          "response_translation_not_wired",
+          "visual_and_order_state_not_wired",
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "atlas_and_entitlement_unverified",
+          "english_interface_not_present_in_review_source"
+        ],
+        "evaluation_internal": {
+          "after_state_transition": "顯示終端，不宣稱完成付款",
+          "correct_choice_id": "a",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "native_speaker": "customer",
+        "question_id": "au-cafe-barista-shift.cafe-06",
+        "response_ja_subtitle": "はい、どうぞ。",
+        "response_zh_translations": "missing_reviewed_source_not_fabricated",
+        "review_status": {
+          "scope": "calibration_original_done_only",
+          "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0"
+        },
+        "screen_feedback": [],
+        "source_speaker": "客人",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-06-p1.mp3",
+              "audio_pointer": "/scenes/4/questions/5/variants/0/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:df00cf325f6922826d754ade4d69c465a8e625b0393cc9f0fa9d7ced5e61849d",
+              "identity": {
+                "audio_sha256": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-06",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "I'll pay by card."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-06.p1",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "カードで払います。",
+              "text_pointer": "/scenes/4/questions/5/variants/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-06-p2.mp3",
+              "audio_pointer": "/scenes/4/questions/5/variants/1/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:7dcedce9483ca1bbdca15032036a1ab1dfd97c959eee68c2850b352ca08cefbb",
+              "identity": {
+                "audio_sha256": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-06",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Card, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-06.p2",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "カードでお願いします。",
+              "text_pointer": "/scenes/4/questions/5/variants/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/cafe-06-p3.mp3",
+              "audio_pointer": "/scenes/4/questions/5/variants/2/audio",
+              "blockers": [
+                "role_missing",
+                "speed_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:7c0786234673c977573f14f75cd601ef9ad01fc6630e45b989d93945ab999f25",
+              "identity": {
+                "audio_sha256": "8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-barista-shift.cafe-06",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Can I pay with card?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": "au-cafe-barista-shift.cafe-06.p3",
+              "source_language": "en-AU",
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": "en-AU-Chirp3-HD-Aoede",
+              "text_ja": "カードで払えますか。",
+              "text_pointer": "/scenes/4/questions/5/variants/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/cafe-06-reply.mp3",
+              "audio_pointer": "/scenes/4/questions/5/spoken_response/audio",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad",
+              "evidence_method": "embedded_audio",
+              "id": "tuji-track-sha256:dbbb3462e50dc7ba0b79fcd571e16f28396849083ecc746ca7b06636ecd550bb",
+              "identity": {
+                "audio_sha256": "d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-barista-shift.cafe-06",
+                "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+                "text_en": "Sure."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "9fd35319bd65f415f0a742c8dee441d6e640d08ff5e12129c4f904ea508dd22a",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "はい、どうぞ。",
+              "text_pointer": "/scenes/4/questions/5/spoken_response/text"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_reviews": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "b3e6ca9f2d0da4e867fd0311a968310b746547d92db2954be4063bd2a2f8b111",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "bc56887fdb6f0e996b3ed9f9c2f3cd59168c41483922ebfef0e9702a30a7cddc",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "response_translation": "JA subtitle available in evidence only; Hant/Hans missing; blocked",
+    "source_pins": {
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/calibration-delivery-v6/delivery.json": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "docs/content/scenes-three-audiences/native-36-before-conflict-audit-v8-2026-12-08/DO-NOT-SHIP-before-conflicts-v8.json": "6e450d6dd5437f7f9eee1c35eb92ab38dd58bc9576767641626191820dacdd21",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-cafe-barista-shift.json": "4d08dd80f6693c1735186a2a240be61c6bd11ba9c85cc59d247c5b5dc0a5be4a",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833"
+    },
+    "summary": "new editorial; Japanese and English missing pending review"
+  },
+  "normalized_working_sha256": "af125252f3ed58ded274055553e3f18dbff60f91cb15f2d66bb8f4ac9bac95c7",
+  "normalized_working_text": "# au-cafe-barista-shift：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `02b19d392ff22e45c2069548c181a924fc82582256e543d1c4631dc2ec966f1d`；題級證據 SHA `ad9dfc8d0180f6ed2fb9ed37e7c9f3b04aa47714bc117b6fad0d901dfefd2a6d`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n## au-cafe-barista-shift.cafe-01\n\n- 說話者／角色：[\"customer\", \"customer\", \"customer\"]\n- 題前（候選）：{\"ja\": \"注文はまだ空欄です。メニューに全てのサイズと飲み物が表示されています。\", \"zh-Hans\": \"订单为空，菜单上有杯量和饮品。\", \"zh-Hant\": \"空白訂單，菜單顯示所有杯量及飲品。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"large flat white（大きいフラットホワイト）\", \"zh-Hans\": \"large flat white\", \"zh-Hant\": \"large flat white\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"small flat white（小さいフラットホワイト）\", \"zh-Hans\": \"small flat white\", \"zh-Hant\": \"small flat white\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"large tea（大きい紅茶）\", \"zh-Hans\": \"large tea\", \"zh-Hant\": \"large tea\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15.mp3\", \"text\": \"A large flat white.\", \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客は大きいサイズの flat white を注文しました。\", \"zh-Hans\": \"订单加入 large flat white。\", \"zh-Hant\": \"客人點了一杯大杯 flat white。\"}\n- 問法／畫面 tuji-track-sha256:e62cab8fa6ac3967e1d152fd99cf44e00dec5586b50018e12b2fc29961b27c13：{\"audio_sha_if_named\": \"f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e\", \"screen\": null, \"text\": \"Can I get a large flat white?\"}\n- 問法／畫面 tuji-track-sha256:168722d836489ce76ec0d2b0d7eaec6e29c5acbbb0fcad8a5aee96b99ebbfe4b：{\"audio_sha_if_named\": \"765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c\", \"screen\": null, \"text\": \"A large flat white, please.\"}\n- 問法／畫面 tuji-track-sha256:94a13db8f7f0b63dfc0025c883c8a72849ae7baf26abcba2a7e1b7e75c9351ec：{\"audio_sha_if_named\": \"b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454\", \"screen\": null, \"text\": \"Could I have a large flat white?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"calibration_original_done_only\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}, \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"ラージのフラットホワイトをいただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ラージのフラットホワイトをお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ラージのフラットホワイトをいただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ラージのフラットホワイトですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-barista-shift.cafe-02\n\n- 說話者／角色：[\"customer\", \"customer\", \"customer\"]\n- 題前（候選）：{\"ja\": \"large flat white は注文済みで、ミルクの種類は未選択です。\", \"zh-Hans\": \"订单已有 large flat white，还没选奶。\", \"zh-Hant\": \"已點 large flat white，尚未選奶類。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"oat milk（オーツミルク）\", \"zh-Hans\": \"燕麦奶\", \"zh-Hant\": \"oat milk\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"dairy milk（牛乳）\", \"zh-Hans\": \"普通牛奶\", \"zh-Hant\": \"dairy milk\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"soy milk（豆乳）\", \"zh-Hans\": \"豆奶\", \"zh-Hant\": \"soy milk\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1.mp3\", \"text\": \"With oat milk.\", \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客はオーツミルクを希望しています。\", \"zh-Hans\": \"订单加入燕麦奶。\", \"zh-Hant\": \"客人要燕麥奶。\"}\n- 問法／畫面 tuji-track-sha256:9ad74973cc7518ccff0a14df5c33ba322d14283af5d21327e5c7dba57350575b：{\"audio_sha_if_named\": \"e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb\", \"screen\": null, \"text\": \"Oat milk, please.\"}\n- 問法／畫面 tuji-track-sha256:b1f27614f0f525476a4f9383416776404bc4974996ab39435b5f023499fea6f9：{\"audio_sha_if_named\": \"a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5\", \"screen\": null, \"text\": \"Could I have that with oat milk?\"}\n- 問法／畫面 tuji-track-sha256:7960ac6ac55f7b7916896107ebd1278c5ffac53b1116e41090b5e6ccb0612297：{\"audio_sha_if_named\": \"ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed\", \"screen\": null, \"text\": \"Make that with oat milk, please.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"calibration_original_done_only\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}, \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"オーツミルクでお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オーツミルクにしていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オーツミルクでお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オーツミルクですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-barista-shift.cafe-03\n\n- 說話者／角色：[\"customer\", \"customer\", \"customer\"]\n- 題前（候選）：{\"ja\": \"large flat white と oat milk は注文済みで、温度は未指定です。\", \"zh-Hans\": \"订单已有 large flat white 和燕麦奶。\", \"zh-Hant\": \"已點 large flat white 和 oat milk，尚未指定溫度。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"extra hot（特に熱め）\", \"zh-Hans\": \"extra hot\", \"zh-Hant\": \"extra hot\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"iced（アイス）\", \"zh-Hans\": \"冰的\", \"zh-Hant\": \"iced\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"regular temperature（通常の温度）\", \"zh-Hans\": \"正常温度\", \"zh-Hant\": \"regular temperature\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b.mp3\", \"text\": \"Extra hot.\", \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客は extra hot を希望しています。\", \"zh-Hans\": \"记录 extra hot。\", \"zh-Hant\": \"客人要求 extra hot。\"}\n- 問法／畫面 tuji-track-sha256:4580abd370def9cbae91e6954a0a5f4a418aa065024db3631e95b6d2a13b6836：{\"audio_sha_if_named\": \"1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd\", \"screen\": null, \"text\": \"Extra hot, please.\"}\n- 問法／畫面 tuji-track-sha256:df97dcbd98a916fc9cf565496f96e6b868fb0cf9c48cb6b70326a0066034bb38：{\"audio_sha_if_named\": \"ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8\", \"screen\": null, \"text\": \"Could you make it extra hot?\"}\n- 問法／畫面 tuji-track-sha256:a01032907d8c936b4edcf855ff26031e0461f8bc390f67ad4516e61e8fd68661：{\"audio_sha_if_named\": \"0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9\", \"screen\": null, \"text\": \"Can I have that extra hot?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"calibration_original_done_only\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}, \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"特に熱めでお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"特に熱めにしていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"特に熱めにしていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"特に熱めですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-barista-shift.cafe-04\n\n- 說話者／角色：[\"customer\", \"customer\", \"customer\"]\n- 題前（候選）：{\"ja\": \"飲み物、ミルク、温度は記録済みで、店内か持ち帰りかは未選択です。\", \"zh-Hans\": \"已记录饮品、奶类与温度。\", \"zh-Hant\": \"已記飲品、奶類及溫度，尚未選內用或外帶。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"takeaway（持ち帰り）\", \"zh-Hans\": \"外带\", \"zh-Hant\": \"takeaway\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"eat in（店内）\", \"zh-Hans\": \"堂食\", \"zh-Hant\": \"eat in\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"cancel order（注文取消し）\", \"zh-Hans\": \"取消订单\", \"zh-Hant\": \"cancel order\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2.mp3\", \"text\": \"Takeaway.\", \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客は持ち帰りを希望しています。\", \"zh-Hans\": \"记录外带。\", \"zh-Hant\": \"客人要外帶。\"}\n- 問法／畫面 tuji-track-sha256:379c611766a75e16044b25b4e1ab338f835c1fa26e0e946605b1f39a94818dee：{\"audio_sha_if_named\": \"49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd\", \"screen\": null, \"text\": \"Takeaway, please.\"}\n- 問法／畫面 tuji-track-sha256:2eee1a44b950c603da1f6f6e50f8a3002907a2429a08b430b7dffe8875dcb662：{\"audio_sha_if_named\": \"8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657\", \"screen\": null, \"text\": \"I'll take it away.\"}\n- 問法／畫面 tuji-track-sha256:033deb20c44394fb71cde1c4a3dec6a752e5a27ae4bbfb151ee153ef4417cbce：{\"audio_sha_if_named\": \"f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f\", \"screen\": null, \"text\": \"Can I get that to take away?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"calibration_original_done_only\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}, \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"持ち帰りでお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"持ち帰ります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"持ち帰りにできますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"持ち帰りですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-barista-shift.cafe-05\n\n- 說話者／角色：[\"customer\", \"customer\", \"customer\"]\n- 題前（候選）：{\"ja\": \"名前を聞いた後で、名前欄は空欄です。\", \"zh-Hans\": \"已询问客人的名字。\", \"zh-Hant\": \"已詢問名字，姓名欄空白。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"Sam\", \"zh-Hans\": \"Sam\", \"zh-Hant\": \"Sam\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"Pam\", \"zh-Hans\": \"Pam\", \"zh-Hant\": \"Pam\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"Dan\", \"zh-Hans\": \"Dan\", \"zh-Hant\": \"Dan\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc.mp3\", \"text\": \"Sam, thanks.\", \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客の名前は Sam です。\", \"zh-Hans\": \"在订单上记录 Sam。\", \"zh-Hant\": \"客人的名字是 Sam。\"}\n- 問法／畫面 tuji-track-sha256:eeb29324d5fe51d4343030dbdb9973b9dad1b93ef452b2eab9488155bf570ab0：{\"audio_sha_if_named\": \"725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96\", \"screen\": null, \"text\": \"Sam.\"}\n- 問法／畫面 tuji-track-sha256:868583d9b773685ba2978f135fe296add990ae22e6196465678a176521af7774：{\"audio_sha_if_named\": \"954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6\", \"screen\": null, \"text\": \"It's Sam.\"}\n- 問法／畫面 tuji-track-sha256:4e15ad5ce309a6ea816b8d7689025caf644239c4202f5113169a56bcfc7b7651：{\"audio_sha_if_named\": \"b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4\", \"screen\": null, \"text\": \"The name's Sam.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"calibration_original_done_only\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}, \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"サムです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"サムです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"名前はサムです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"サムですね。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-barista-shift.cafe-06\n\n- 說話者／角色：[\"customer\", \"customer\", \"customer\"]\n- 題前（候選）：{\"ja\": \"Sam の注文は記録済みで、支払方法は未選択です。\", \"zh-Hans\": \"已确认 Sam 的订单，终端接受刷卡。\", \"zh-Hant\": \"已記 Sam 的訂單，付款方式尚未選。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"カード払いへ案内する\", \"zh-Hans\": \"引导刷卡\", \"zh-Hant\": \"引導刷卡\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"現金を受け取る\", \"zh-Hans\": \"收现金\", \"zh-Hant\": \"收現金\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"注文をキャンセルする\", \"zh-Hans\": \"取消订单\", \"zh-Hant\": \"取消訂單\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51.mp3\", \"text\": \"Sure.\", \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客はカード払いを選びました。\", \"zh-Hans\": \"引导刷卡；示意不会完成付款。\", \"zh-Hant\": \"客人選擇刷卡付款。\"}\n- 問法／畫面 tuji-track-sha256:df00cf325f6922826d754ade4d69c465a8e625b0393cc9f0fa9d7ced5e61849d：{\"audio_sha_if_named\": \"035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1\", \"screen\": null, \"text\": \"I'll pay by card.\"}\n- 問法／畫面 tuji-track-sha256:7dcedce9483ca1bbdca15032036a1ab1dfd97c959eee68c2850b352ca08cefbb：{\"audio_sha_if_named\": \"792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92\", \"screen\": null, \"text\": \"Card, please.\"}\n- 問法／畫面 tuji-track-sha256:7c0786234673c977573f14f75cd601ef9ad01fc6630e45b989d93945ab999f25：{\"audio_sha_if_named\": \"8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec\", \"screen\": null, \"text\": \"Can I pay with card?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"calibration_original_done_only\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}, \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"カードで払います。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"カードでお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"カードで払えますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、どうぞ。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51\", \"source_sha256\": \"4d72e7442b1a2ec3e1a0a4578af9847691f105e427289eb78783409c629be3ad\", \"source_version\": \"calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-cafe-barista-shift.cafe-01",
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-cafe-barista-shift.cafe-01",
+        "legacy_short_id": "cafe-01",
+        "speaker": "客人",
+        "situation_internal": "選 large flat white",
+        "understanding_and_response_internal_zh_hant": "A large flat white.｜記錄大杯 flat white。",
+        "explanation_after_zh_hans": "客人点大杯 flat white。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "空白訂單，菜單顯示所有杯量及飲品。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "large flat white"
+              },
+              {
+                "id": "b",
+                "text": "small flat white"
+              },
+              {
+                "id": "c",
+                "text": "large tea"
+              }
+            ],
+            "after_feedback": "客人點了一杯大杯 flat white。"
+          },
+          "zh-Hans": {
+            "before": "订单为空，菜单上有杯量和饮品。",
+            "prompt": "听客人点单。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "large flat white"
+              },
+              {
+                "id": "b",
+                "text": "small flat white"
+              },
+              {
+                "id": "c",
+                "text": "large tea"
+              }
+            ],
+            "after_feedback": "订单加入 large flat white。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "訂單顯示 large flat white",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-cafe-barista-shift.cafe-01.p1",
+            "mode": "audio",
+            "text": "Can I get a large flat white?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-01-p1.mp3",
+              "sha256": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-01.p2",
+            "mode": "audio",
+            "text": "A large flat white, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-01-p2.mp3",
+              "sha256": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-01.p3",
+            "mode": "audio",
+            "text": "Could I have a large flat white?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/cafe-01-p3.mp3",
+              "sha256": "b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "A large flat white.",
+          "audio": {
+            "path": "assets/audio-v3/cafe-01-reply.mp3",
+            "sha256": "71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU"
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [
+            "coffee-machine",
+            "coffee-maker",
+            "cafe"
+          ],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [
+            "flat white"
+          ],
+          "condition": "",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`flat white`",
+          "reviewed_rationale": "無完全相等主詞；`coffee-machine`、`coffee-maker` 是設備，`cafe` 是地點，均不是這種飲品，也不能說明 large。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "large flat white（大きいフラットホワイト）",
+              "zh-Hans": "large flat white",
+              "zh-Hant": "large flat white"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "small flat white（小さいフラットホワイト）",
+              "zh-Hans": "small flat white",
+              "zh-Hant": "small flat white"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "large tea（大きい紅茶）",
+              "zh-Hans": "large tea",
+              "zh-Hant": "large tea"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客は大きいサイズの flat white を注文しました。",
+          "zh-Hans": "订单加入 large flat white。",
+          "zh-Hant": "客人點了一杯大杯 flat white。"
+        },
+        "goal": {
+          "ja": "注文はまだ空欄です。メニューに全てのサイズと飲み物が表示されています。",
+          "zh-Hans": "订单为空，菜单上有杯量和饮品。",
+          "zh-Hant": "空白訂單，菜單顯示所有杯量及飲品。"
+        },
+        "id": "au-cafe-barista-shift.cafe-01",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e.mp3",
+            "id": "tuji-track-sha256:e62cab8fa6ac3967e1d152fd99cf44e00dec5586b50018e12b2fc29961b27c13",
+            "role": "first",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Can I get a large flat white?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c.mp3",
+            "id": "tuji-track-sha256:168722d836489ce76ec0d2b0d7eaec6e29c5acbbb0fcad8a5aee96b99ebbfe4b",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "A large flat white, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454.mp3",
+            "id": "tuji-track-sha256:94a13db8f7f0b63dfc0025c883c8a72849ae7baf26abcba2a7e1b7e75c9351ec",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "fast",
+            "text": "Could I have a large flat white?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15.mp3",
+          "text": "A large flat white.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "注文はまだ空欄です。メニューに全てのサイズと飲み物が表示されています。",
+            "zh-Hans": "订单为空，菜单上有杯量和饮品。",
+            "zh-Hant": "空白訂單，菜單顯示所有杯量及飲品。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-02",
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-cafe-barista-shift.cafe-02",
+        "legacy_short_id": "cafe-02",
+        "speaker": "客人",
+        "situation_internal": "牛奶選燕麥奶",
+        "understanding_and_response_internal_zh_hant": "With oat milk.｜記錄燕麥奶。",
+        "explanation_after_zh_hans": "客人要燕麦奶。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "已點 large flat white，尚未選奶類。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "oat milk"
+              },
+              {
+                "id": "b",
+                "text": "dairy milk"
+              },
+              {
+                "id": "c",
+                "text": "soy milk"
+              }
+            ],
+            "after_feedback": "客人要燕麥奶。"
+          },
+          "zh-Hans": {
+            "before": "订单已有 large flat white，还没选奶。",
+            "prompt": "听客人选择奶类。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "燕麦奶"
+              },
+              {
+                "id": "b",
+                "text": "普通牛奶"
+              },
+              {
+                "id": "c",
+                "text": "豆奶"
+              }
+            ],
+            "after_feedback": "订单加入燕麦奶。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "加入 oat milk",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-cafe-barista-shift.cafe-02.p1",
+            "mode": "audio",
+            "text": "Oat milk, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-02-p1.mp3",
+              "sha256": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-02.p2",
+            "mode": "audio",
+            "text": "Could I have that with oat milk?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-02-p2.mp3",
+              "sha256": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-02.p3",
+            "mode": "audio",
+            "text": "Make that with oat milk, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/cafe-02-p3.mp3",
+              "sha256": "ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "With oat milk.",
+          "audio": {
+            "path": "assets/audio-v3/cafe-02-reply.mp3",
+            "sha256": "727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU"
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [
+            "coffee-machine"
+          ],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [
+            "oat milk"
+          ],
+          "condition": "",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`oat milk`",
+          "reviewed_rationale": "無完全相等主詞；燕麥奶是客製奶種，不可用 `coffee-machine` 或其他不相符品項代替。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "oat milk（オーツミルク）",
+              "zh-Hans": "燕麦奶",
+              "zh-Hant": "oat milk"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "dairy milk（牛乳）",
+              "zh-Hans": "普通牛奶",
+              "zh-Hant": "dairy milk"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "soy milk（豆乳）",
+              "zh-Hans": "豆奶",
+              "zh-Hant": "soy milk"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客はオーツミルクを希望しています。",
+          "zh-Hans": "订单加入燕麦奶。",
+          "zh-Hant": "客人要燕麥奶。"
+        },
+        "goal": {
+          "ja": "large flat white は注文済みで、ミルクの種類は未選択です。",
+          "zh-Hans": "订单已有 large flat white，还没选奶。",
+          "zh-Hant": "已點 large flat white，尚未選奶類。"
+        },
+        "id": "au-cafe-barista-shift.cafe-02",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb.mp3",
+            "id": "tuji-track-sha256:9ad74973cc7518ccff0a14df5c33ba322d14283af5d21327e5c7dba57350575b",
+            "role": "first",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Oat milk, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5.mp3",
+            "id": "tuji-track-sha256:b1f27614f0f525476a4f9383416776404bc4974996ab39435b5f023499fea6f9",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Could I have that with oat milk?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed.mp3",
+            "id": "tuji-track-sha256:7960ac6ac55f7b7916896107ebd1278c5ffac53b1116e41090b5e6ccb0612297",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "fast",
+            "text": "Make that with oat milk, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1.mp3",
+          "text": "With oat milk.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "large flat white は注文済みで、ミルクの種類は未選択です。",
+            "zh-Hans": "订单已有 large flat white，还没选奶。",
+            "zh-Hant": "已點 large flat white，尚未選奶類。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-03",
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-cafe-barista-shift.cafe-03",
+        "legacy_short_id": "cafe-03",
+        "speaker": "客人",
+        "situation_internal": "溫度 extra hot",
+        "understanding_and_response_internal_zh_hant": "Extra hot.｜記錄較熱。",
+        "explanation_after_zh_hans": "客人要饮品加热至 extra hot。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "已點 large flat white 和 oat milk，尚未指定溫度。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "extra hot"
+              },
+              {
+                "id": "b",
+                "text": "iced"
+              },
+              {
+                "id": "c",
+                "text": "regular temperature"
+              }
+            ],
+            "after_feedback": "客人要求 extra hot。"
+          },
+          "zh-Hans": {
+            "before": "订单已有 large flat white 和燕麦奶。",
+            "prompt": "听客人选择温度。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "extra hot"
+              },
+              {
+                "id": "b",
+                "text": "冰的"
+              },
+              {
+                "id": "c",
+                "text": "正常温度"
+              }
+            ],
+            "after_feedback": "记录 extra hot。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "加入 extra hot",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-cafe-barista-shift.cafe-03.p1",
+            "mode": "audio",
+            "text": "Extra hot, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-03-p1.mp3",
+              "sha256": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-03.p2",
+            "mode": "audio",
+            "text": "Could you make it extra hot?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-03-p2.mp3",
+              "sha256": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-03.p3",
+            "mode": "audio",
+            "text": "Can I have that extra hot?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/cafe-03-p3.mp3",
+              "sha256": "0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "Extra hot.",
+          "audio": {
+            "path": "assets/audio-v3/cafe-03-reply.mp3",
+            "sha256": "417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU"
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "extra hot 是溫度要求，不能以設備替代，也不暗示絕對溫度；空列方案需確認。",
+          "reviewed_judgement": "**需確認**",
+          "reviewed_rationale": "`extra hot` 是溫度要求；快照無完全相等主詞，不以「加熱區」代替客人要求，也不暗示指定絕對溫度。是否建立圖鑑詞條或允許空列須按詞庫範圍決定。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "extra hot（特に熱め）",
+              "zh-Hans": "extra hot",
+              "zh-Hant": "extra hot"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "iced（アイス）",
+              "zh-Hans": "冰的",
+              "zh-Hant": "iced"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "regular temperature（通常の温度）",
+              "zh-Hans": "正常温度",
+              "zh-Hant": "regular temperature"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客は extra hot を希望しています。",
+          "zh-Hans": "记录 extra hot。",
+          "zh-Hant": "客人要求 extra hot。"
+        },
+        "goal": {
+          "ja": "large flat white と oat milk は注文済みで、温度は未指定です。",
+          "zh-Hans": "订单已有 large flat white 和燕麦奶。",
+          "zh-Hant": "已點 large flat white 和 oat milk，尚未指定溫度。"
+        },
+        "id": "au-cafe-barista-shift.cafe-03",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd.mp3",
+            "id": "tuji-track-sha256:4580abd370def9cbae91e6954a0a5f4a418aa065024db3631e95b6d2a13b6836",
+            "role": "first",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Extra hot, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8.mp3",
+            "id": "tuji-track-sha256:df97dcbd98a916fc9cf565496f96e6b868fb0cf9c48cb6b70326a0066034bb38",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Could you make it extra hot?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9.mp3",
+            "id": "tuji-track-sha256:a01032907d8c936b4edcf855ff26031e0461f8bc390f67ad4516e61e8fd68661",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "fast",
+            "text": "Can I have that extra hot?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b.mp3",
+          "text": "Extra hot.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "large flat white と oat milk は注文済みで、温度は未指定です。",
+            "zh-Hans": "订单已有 large flat white 和燕麦奶。",
+            "zh-Hant": "已點 large flat white 和 oat milk，尚未指定溫度。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-04",
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-cafe-barista-shift.cafe-04",
+        "legacy_short_id": "cafe-04",
+        "speaker": "客人",
+        "situation_internal": "外帶",
+        "understanding_and_response_internal_zh_hant": "Takeaway.｜外帶。",
+        "explanation_after_zh_hans": "客人要外带。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "已記飲品、奶類及溫度，尚未選內用或外帶。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "takeaway"
+              },
+              {
+                "id": "b",
+                "text": "eat in"
+              },
+              {
+                "id": "c",
+                "text": "cancel order"
+              }
+            ],
+            "after_feedback": "客人要外帶。"
+          },
+          "zh-Hans": {
+            "before": "已记录饮品、奶类与温度。",
+            "prompt": "听客人选择堂食还是外带。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "外带"
+              },
+              {
+                "id": "b",
+                "text": "堂食"
+              },
+              {
+                "id": "c",
+                "text": "取消订单"
+              }
+            ],
+            "after_feedback": "记录外带。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "加入 takeaway",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-cafe-barista-shift.cafe-04.p1",
+            "mode": "audio",
+            "text": "Takeaway, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-04-p1.mp3",
+              "sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-04.p2",
+            "mode": "audio",
+            "text": "I'll take it away.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-04-p2.mp3",
+              "sha256": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-04.p3",
+            "mode": "audio",
+            "text": "Can I get that to take away?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/cafe-04-p3.mp3",
+              "sha256": "f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "Takeaway.",
+          "audio": {
+            "path": "assets/audio-v3/cafe-04-reply.mp3",
+            "sha256": "8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU"
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [
+            "takeaway"
+          ],
+          "condition": "不可用設備或杯子代替外帶方式；別名由主圖鑑查重。",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`takeaway`",
+          "reviewed_rationale": "無完全相等主詞；無證據顯示現有的咖啡機或杯子等於外帶方式，不能硬連。別名或其他寫法須由主圖鑑查重。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "takeaway（持ち帰り）",
+              "zh-Hans": "外带",
+              "zh-Hant": "takeaway"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "eat in（店内）",
+              "zh-Hans": "堂食",
+              "zh-Hant": "eat in"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "cancel order（注文取消し）",
+              "zh-Hans": "取消订单",
+              "zh-Hant": "cancel order"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客は持ち帰りを希望しています。",
+          "zh-Hans": "记录外带。",
+          "zh-Hant": "客人要外帶。"
+        },
+        "goal": {
+          "ja": "飲み物、ミルク、温度は記録済みで、店内か持ち帰りかは未選択です。",
+          "zh-Hans": "已记录饮品、奶类与温度。",
+          "zh-Hant": "已記飲品、奶類及溫度，尚未選內用或外帶。"
+        },
+        "id": "au-cafe-barista-shift.cafe-04",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd.mp3",
+            "id": "tuji-track-sha256:379c611766a75e16044b25b4e1ab338f835c1fa26e0e946605b1f39a94818dee",
+            "role": "first",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Takeaway, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657.mp3",
+            "id": "tuji-track-sha256:2eee1a44b950c603da1f6f6e50f8a3002907a2429a08b430b7dffe8875dcb662",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "I'll take it away.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f.mp3",
+            "id": "tuji-track-sha256:033deb20c44394fb71cde1c4a3dec6a752e5a27ae4bbfb151ee153ef4417cbce",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "fast",
+            "text": "Can I get that to take away?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2.mp3",
+          "text": "Takeaway.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "飲み物、ミルク、温度は記録済みで、店内か持ち帰りかは未選択です。",
+            "zh-Hans": "已记录饮品、奶类与温度。",
+            "zh-Hant": "已記飲品、奶類及溫度，尚未選內用或外帶。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-05",
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-cafe-barista-shift.cafe-05",
+        "legacy_short_id": "cafe-05",
+        "speaker": "客人",
+        "situation_internal": "名字為 Sam",
+        "understanding_and_response_internal_zh_hant": "Sam, thanks.｜杯上標示 Sam。",
+        "explanation_after_zh_hans": "客人名字是 Sam。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "已詢問名字，姓名欄空白。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Sam"
+              },
+              {
+                "id": "b",
+                "text": "Pam"
+              },
+              {
+                "id": "c",
+                "text": "Dan"
+              }
+            ],
+            "after_feedback": "客人的名字是 Sam。"
+          },
+          "zh-Hans": {
+            "before": "已询问客人的名字。",
+            "prompt": "听清名字并选择。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Sam"
+              },
+              {
+                "id": "b",
+                "text": "Pam"
+              },
+              {
+                "id": "c",
+                "text": "Dan"
+              }
+            ],
+            "after_feedback": "在订单上记录 Sam。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "姓名加入 Sam",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-cafe-barista-shift.cafe-05.p1",
+            "mode": "audio",
+            "text": "Sam.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-05-p1.mp3",
+              "sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-05.p2",
+            "mode": "audio",
+            "text": "It's Sam.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-05-p2.mp3",
+              "sha256": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-05.p3",
+            "mode": "audio",
+            "text": "The name's Sam.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/cafe-05-p3.mp3",
+              "sha256": "b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "Sam, thanks.",
+          "audio": {
+            "path": "assets/audio-v3/cafe-05-reply.mp3",
+            "sha256": "4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU"
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "Sam 為虛構姓名，不應作通用主詞；空列需確認。",
+          "reviewed_judgement": "**無適合主詞／需確認是否空列**",
+          "reviewed_rationale": "Sam 是本題虛構姓名；不應把人名建立為通用主詞，也不能把 café／barista 硬當顧客姓名。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "Sam",
+              "zh-Hans": "Sam",
+              "zh-Hant": "Sam"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "Pam",
+              "zh-Hans": "Pam",
+              "zh-Hant": "Pam"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "Dan",
+              "zh-Hans": "Dan",
+              "zh-Hant": "Dan"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客の名前は Sam です。",
+          "zh-Hans": "在订单上记录 Sam。",
+          "zh-Hant": "客人的名字是 Sam。"
+        },
+        "goal": {
+          "ja": "名前を聞いた後で、名前欄は空欄です。",
+          "zh-Hans": "已询问客人的名字。",
+          "zh-Hant": "已詢問名字，姓名欄空白。"
+        },
+        "id": "au-cafe-barista-shift.cafe-05",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96.mp3",
+            "id": "tuji-track-sha256:eeb29324d5fe51d4343030dbdb9973b9dad1b93ef452b2eab9488155bf570ab0",
+            "role": "first",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Sam.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6.mp3",
+            "id": "tuji-track-sha256:868583d9b773685ba2978f135fe296add990ae22e6196465678a176521af7774",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "It's Sam.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4.mp3",
+            "id": "tuji-track-sha256:4e15ad5ce309a6ea816b8d7689025caf644239c4202f5113169a56bcfc7b7651",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "fast",
+            "text": "The name's Sam.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc.mp3",
+          "text": "Sam, thanks.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "名前を聞いた後で、名前欄は空欄です。",
+            "zh-Hans": "已询问客人的名字。",
+            "zh-Hant": "已詢問名字，姓名欄空白。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-06",
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-cafe-barista-shift.cafe-06",
+        "legacy_short_id": "cafe-06",
+        "speaker": "客人",
+        "situation_internal": "選刷卡",
+        "understanding_and_response_internal_zh_hant": "Sure.｜引導刷卡。",
+        "explanation_after_zh_hans": "客人选择刷卡；引导操作付款终端。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "已記 Sam 的訂單，付款方式尚未選。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "引導刷卡"
+              },
+              {
+                "id": "b",
+                "text": "收現金"
+              },
+              {
+                "id": "c",
+                "text": "取消訂單"
+              }
+            ],
+            "after_feedback": "客人選擇刷卡付款。"
+          },
+          "zh-Hans": {
+            "before": "已确认 Sam 的订单，终端接受刷卡。",
+            "prompt": "听客人选择付款方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "引导刷卡"
+              },
+              {
+                "id": "b",
+                "text": "收现金"
+              },
+              {
+                "id": "c",
+                "text": "取消订单"
+              }
+            ],
+            "after_feedback": "引导刷卡；示意不会完成付款。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "顯示終端，不宣稱完成付款",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-cafe-barista-shift.cafe-06.p1",
+            "mode": "audio",
+            "text": "I'll pay by card.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-06-p1.mp3",
+              "sha256": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-06.p2",
+            "mode": "audio",
+            "text": "Card, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/cafe-06-p2.mp3",
+              "sha256": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-cafe-barista-shift.cafe-06.p3",
+            "mode": "audio",
+            "text": "Can I pay with card?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/cafe-06-p3.mp3",
+              "sha256": "8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "Sure.",
+          "audio": {
+            "path": "assets/audio-v3/cafe-06-reply.mp3",
+            "sha256": "d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU"
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "reviewed_recommendation_not_formal_binding",
+          "recommended": [
+            {
+              "id": "payment-terminal",
+              "target_word": "payment terminal",
+              "kind_or_condition": "context"
+            }
+          ],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "終端只指設備，不等於刷卡付款；澳洲圖遠端未驗。",
+          "reviewed_judgement": "**可建議語境連結**：`payment-terminal`",
+          "reviewed_rationale": "顧客要求刷卡，前提有刷卡操作；付款終端詞條可表示設備，不能代替「刷卡付款」動作或特定銀行卡。圖片本機與 API 內容 hash 的限制見下。",
+          "previous_v5_candidate_ids": [
+            "payment-terminal"
+          ],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "recommendation only; final binding pending",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "カード払いへ案内する",
+              "zh-Hans": "引导刷卡",
+              "zh-Hant": "引導刷卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "現金を受け取る",
+              "zh-Hans": "收现金",
+              "zh-Hant": "收現金"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "注文をキャンセルする",
+              "zh-Hans": "取消订单",
+              "zh-Hant": "取消訂單"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客はカード払いを選びました。",
+          "zh-Hans": "引导刷卡；示意不会完成付款。",
+          "zh-Hant": "客人選擇刷卡付款。"
+        },
+        "goal": {
+          "ja": "Sam の注文は記録済みで、支払方法は未選択です。",
+          "zh-Hans": "已确认 Sam 的订单，终端接受刷卡。",
+          "zh-Hant": "已記 Sam 的訂單，付款方式尚未選。"
+        },
+        "id": "au-cafe-barista-shift.cafe-06",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1.mp3",
+            "id": "tuji-track-sha256:df00cf325f6922826d754ade4d69c465a8e625b0393cc9f0fa9d7ced5e61849d",
+            "role": "first",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "I'll pay by card.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92.mp3",
+            "id": "tuji-track-sha256:7dcedce9483ca1bbdca15032036a1ab1dfd97c959eee68c2850b352ca08cefbb",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "normal",
+            "text": "Card, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec.mp3",
+            "id": "tuji-track-sha256:7c0786234673c977573f14f75cd601ef9ad01fc6630e45b989d93945ab999f25",
+            "role": "review",
+            "screen": null,
+            "speaker": "customer",
+            "speed": "fast",
+            "text": "Can I pay with card?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51.mp3",
+          "text": "Sure.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "Sam の注文は記録済みで、支払方法は未選択です。",
+            "zh-Hans": "已确认 Sam 的订单，终端接受刷卡。",
+            "zh-Hant": "已記 Sam 的訂單，付款方式尚未選。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ]
+}

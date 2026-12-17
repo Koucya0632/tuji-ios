@@ -1,0 +1,238 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:7659514228c53e2927cfaf92570e09321c46b46b679b4efe478a62ae97e9ed07",
+      "question_id": "au-job-interview.availability",
+      "text": "What days are you available to work?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p1.mp3",
+      "working_file": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:2344ace949d4c998ab9c3ae34d6406cd267b4224b180d26628bc0349772809ac",
+      "question_id": "au-job-interview.availability",
+      "text": "Which days can you work?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p2.mp3",
+      "working_file": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:be13ca89c4d4a60b363f5ecacdd70bbd50fdc51dc571566a65406e83da46f80a",
+      "question_id": "au-job-interview.availability",
+      "text": "What days are you free to work?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.availability.p3.mix.mp3",
+      "working_file": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-job-interview.availability",
+      "text": "Monday to Wednesday.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.response.mp3",
+      "working_file": "au-job-interview.availability.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5552d4137b06149930524bfad39c8433427665cb21b4f76cf29d8c97590717c9",
+      "question_id": "au-job-interview.weekend",
+      "text": "Can you work on weekends?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p1.mp3",
+      "working_file": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7303beb9bc1bb40b05b06a6f1d89ed3a5b7b88165fab38f8f4f3d607770c2184",
+      "question_id": "au-job-interview.weekend",
+      "text": "Are you available on weekends?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p2.mp3",
+      "working_file": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5e46012cc04557a15750ccc5b443ebc92c7f0aaeda1d9d473e4e2e3403ff78c0",
+      "question_id": "au-job-interview.weekend",
+      "text": "Would you be able to work weekends?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.weekend.p3.mix.mp3",
+      "working_file": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-job-interview.weekend",
+      "text": "I can work weekends.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.response.mp3",
+      "working_file": "au-job-interview.weekend.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:cb4ef3a2124de38e9b8c5db5113bb643cdd25c48eafa22e8256f77a1680603c6",
+      "question_id": "au-job-interview.experience",
+      "text": "Have you worked in a restaurant before?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p1.mp3",
+      "working_file": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5f062b3ba6e8f3d2912654fbf673800920f44f4ceedc1f5e579c6d8424b035e2",
+      "question_id": "au-job-interview.experience",
+      "text": "Do you have any restaurant experience?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p2.mp3",
+      "working_file": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:279da19c9fc29fe05dd383cddf16ced8f0e0fc1290436bb0fa505b52cbbd5c93",
+      "question_id": "au-job-interview.experience",
+      "text": "Have you got experience working in a restaurant?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.experience.p3.mix.mp3",
+      "working_file": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-job-interview.experience",
+      "text": "Yes, six months.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.response.mp3",
+      "working_file": "au-job-interview.experience.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:8e2bc050bd2e10d68bfcbbf2ba7fafa6332cd671032ed08cec46d419c0edc630",
+      "question_id": "au-job-interview.work-rights",
+      "text": "What visa do you hold, and does it allow you to work?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p1.mp3",
+      "working_file": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:b54579dcb975ae962a66a0a4419f13f237beeed6bd5043634ecce2724caf8320",
+      "question_id": "au-job-interview.work-rights",
+      "text": "Which visa are you on, and do you have work rights?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p2.mp3",
+      "working_file": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:31a015f01e85371c82a15f6f0e06b0d23a02aa6616d8c8ac482fd9a91737bedb",
+      "question_id": "au-job-interview.work-rights",
+      "text": "What kind of visa have you got, and can you work on it?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.work-rights.p3.mix.mp3",
+      "working_file": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-job-interview.work-rights",
+      "text": "A Working Holiday visa. I have work rights.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.response.mp3",
+      "working_file": "au-job-interview.work-rights.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:4c75a828e75920b0aa461c96720760c10fe7ae4b4a4788cf27bde91e26412b81",
+      "question_id": "au-job-interview.start-date",
+      "text": "When can you start?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p1.mp3",
+      "working_file": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1640777ea428b6cbe6b552c39d60307f7152c2af97a440037d1b4b7becd80069",
+      "question_id": "au-job-interview.start-date",
+      "text": "What is the earliest you can start?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p2.mp3",
+      "working_file": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7ab54634180a7f7c765899faa966c66804caf11595ea6031ed58a3c7edee072d",
+      "question_id": "au-job-interview.start-date",
+      "text": "How soon can you start work?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.start-date.p3.mix.mp3",
+      "working_file": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-job-interview.start-date",
+      "text": "Next Monday.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.response.mp3",
+      "working_file": "au-job-interview.start-date.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:d5ff26c6094563f7f591cd0de1c3ad7de77e1f68bb986f7ed6ebf6af15cb9d62",
+      "question_id": "au-job-interview.trial",
+      "text": "Would you be able to do a trial shift?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p1.mp3",
+      "working_file": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:6398bb67e0d2ca438b78de7023f9137379786900415b00d2d8485d907eacfbe0",
+      "question_id": "au-job-interview.trial",
+      "text": "Could you come in for a trial shift?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p2.mp3",
+      "working_file": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:01aced0b0a8eb0b7bf4b25f3f5bf4483be296c57b1c551e5f050059bbace2f2b",
+      "question_id": "au-job-interview.trial",
+      "text": "Are you available for a trial shift?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.trial.p3.mix.mp3",
+      "working_file": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-job-interview.trial",
+      "text": "Could you tell me the details?",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.response.mp3",
+      "working_file": "au-job-interview.trial.response.mp3"
+    }
+  ]
+}

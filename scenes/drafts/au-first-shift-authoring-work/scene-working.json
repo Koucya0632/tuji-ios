@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 3,
+  "id": "au-first-shift",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-first-shift.clock-in",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已登入虛構 app；可選 Clock in、Roster 或 Help。",
+        "zh-Hans": "你已登录虚构 app；可选 Clock in、Roster 或 Help。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "開始上班時在 app 打卡",
+            "zh-Hans": "开始上班时在 app 打卡"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在 app 查看班表",
+            "zh-Hans": "在 app 查看排班表"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在 app 查看說明",
+            "zh-Hans": "在 app 查看帮助"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "開始上班時在 app 打卡。",
+        "zh-Hans": "开始上班时在 app 打卡。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Tap Clock in on the app when you start.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": {
+            "buttons": [
+              {
+                "choiceId": "a",
+                "text": "Clock in"
+              },
+              {
+                "choiceId": "b",
+                "text": "Roster"
+              },
+              {
+                "choiceId": "c",
+                "text": "Help"
+              }
+            ],
+            "heading": "虛構 app · 已登入 / 已登录",
+            "interaction": "read-only"
+          },
+          "id": "au-first-shift.clock-in.p1",
+          "audio": "au-first-shift.clock-in.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Use the app to clock in at the start of your shift.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.clock-in.p2",
+          "audio": "au-first-shift.clock-in.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "At the start, tap Clock in on the app.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.clock-in.p3",
+          "audio": "au-first-shift.clock-in.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": ""
+      }
+    },
+    {
+      "id": "au-first-shift.roster",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已登入虛構 app。",
+        "zh-Hans": "你已登录虚构 app。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "在 app 查看班表",
+            "zh-Hans": "在 app 查看排班表"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在 app 上班打卡",
+            "zh-Hans": "在 app 上班打卡"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在 app 查看說明",
+            "zh-Hans": "在 app 查看帮助"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "在 app 查看班表。",
+        "zh-Hans": "在 app 查看排班表。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The roster is in the app.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.roster.p1",
+          "audio": "au-first-shift.roster.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You can find the roster in the app.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.roster.p2",
+          "audio": "au-first-shift.roster.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Check the app for the roster.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.roster.p3",
+          "audio": "au-first-shift.roster.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I’ll check the app.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-first-shift.roster.response.mp3"
+      }
+    },
+    {
+      "id": "au-first-shift.break",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳上班。",
+        "zh-Hans": "你正在虚构餐厅上班。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "本班休息三十分鐘",
+            "zh-Hans": "本班休息三十分钟"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "本班休息十五分鐘",
+            "zh-Hans": "本班休息十五分钟"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "本班沒有休息",
+            "zh-Hans": "本班没有休息"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "本班休息三十分鐘。",
+        "zh-Hans": "本班休息三十分钟。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "You have a thirty-minute break today.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.break.p1",
+          "audio": "au-first-shift.break.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Your break today is thirty minutes.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.break.p2",
+          "audio": "au-first-shift.break.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You get thirty minutes for your break today.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.break.p3",
+          "audio": "au-first-shift.break.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Thirty minutes.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-first-shift.break.response.mp3"
+      }
+    },
+    {
+      "id": "au-first-shift.register",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳上班。",
+        "zh-Hans": "你正在虚构餐厅上班。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "接手收銀台",
+            "zh-Hans": "接手收银台"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "整理儲藏室",
+            "zh-Hans": "整理储藏室"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "為客人帶位",
+            "zh-Hans": "为客人带位"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "接手收銀台。",
+        "zh-Hans": "接手收银台。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Can you take over the register?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.register.p1",
+          "audio": "au-first-shift.register.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you take over at the till?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.register.p2",
+          "audio": "au-first-shift.register.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you take the register from here?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.register.p3",
+          "audio": "au-first-shift.register.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sure, I’ll take over.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-first-shift.register.response.mp3"
+      }
+    },
+    {
+      "id": "au-first-shift.closing",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳上班。",
+        "zh-Hans": "你正在虚构餐厅上班。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "打烊前擦桌子",
+            "zh-Hans": "打烊前擦桌子"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "打烊後開門",
+            "zh-Hans": "打烊后开门"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "收下顧客預約",
+            "zh-Hans": "收下顾客预约"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "打烊前擦桌子。",
+        "zh-Hans": "打烊前擦桌子。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please wipe down the tables before closing.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.closing.p1",
+          "audio": "au-first-shift.closing.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Before we close, wipe the tables down.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.closing.p2",
+          "audio": "au-first-shift.closing.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you wipe the tables before we close?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.closing.p3",
+          "audio": "au-first-shift.closing.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sure, I’ll wipe them.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-first-shift.closing.response.mp3"
+      }
+    },
+    {
+      "id": "au-first-shift.help",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳上班。",
+        "zh-Hans": "你正在虚构餐厅上班。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "需要幫忙就告訴同事",
+            "zh-Hans": "需要帮忙就告诉同事"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "不可以請同事幫忙",
+            "zh-Hans": "不可以请同事帮忙"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "請同事現在離開",
+            "zh-Hans": "请同事现在离开"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "需要幫忙就告訴同事。",
+        "zh-Hans": "需要帮忙就告诉同事。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "If you need help, give me a shout.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.help.p1",
+          "audio": "au-first-shift.help.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Call out to me if you need a hand.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.help.p2",
+          "audio": "au-first-shift.help.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "If you need a hand, just let me know.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.help.p3",
+          "audio": "au-first-shift.help.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Thanks, I will.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-first-shift.help.response.mp3"
+      }
+    }
+  ]
+}

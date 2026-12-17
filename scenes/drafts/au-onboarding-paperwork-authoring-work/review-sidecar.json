@@ -1,0 +1,2714 @@
+{
+  "source_data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "eca48d84c9849bd5badb0e73f9829a85361e0103dc660470e8c9ca7a7b4f6887",
+      "form.png": "ce379a43d1e2b86e4f142178f9b17b71a6d67228182dd4a9c16c50981273296a",
+      "index.html": "9ffe44fc99e2d7a36c315a2750a35ce65d1efb558976bf5127f4a2d2d6d96e96",
+      "app.js": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+      "data.json": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550"
+    },
+    "versions": {
+      "au-onboarding-paperwork.tfn": "eeef060044456c282d1cd9c4ab35247fddf86e00b783187af163494795ef9538",
+      "au-onboarding-paperwork.declaration": "c6ec63e898071930d6ff2941aed52b4bc95b0b64305d5adfeec3950eb86e61f2",
+      "au-onboarding-paperwork.super": "018a4b583ee1921307f6da60ba001d4b7d59d6a8feb22a2cd3874de5f4c2d9fc",
+      "au-onboarding-paperwork.bank-details": "5e6ede5e044152b850bf08c66411f48b0f8f36abd640a10198436c30695bd488",
+      "au-onboarding-paperwork.emergency": "4aa024e99f6e0077cab64c556267071c9f48332253d1920a632aeb167ddf7e22",
+      "au-onboarding-paperwork.pay-cycle": "cbb509f5e0698fa62833d7bbd1ccaf478df50b669cb3ae597d3acd78b371d600"
+    }
+  },
+  "source_readme": "# au-onboarding-paperwork-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../au-onboarding-paperwork-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-onboarding-paperwork-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-onboarding-paperwork-realistic-v3-2026-12-04-v1`，正式匯出 `tuji-au-onboarding-paperwork-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-3-2026-12-04/verify-change.py` 及 `test-fixed.py`，檢查四頁精確變更，並在暫存 Chrome 驗逐題音訊來源、播放前進、播放器兩兩互斥、切題和合成意見實際 JSON 下載。靜音及自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認，不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-onboarding-paperwork-realistic-v3-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';pic.append(make('h3','題前畫面'));img.src=q.id==='au-onboarding-paperwork.declaration'?'form.png':'background.png';img.alt=q.id==='au-onboarding-paperwork.declaration'?'虛構餐廳經理遞出無字空白資料表。':'虛構澳洲餐廳入職對話。';pic.append(img);\nlet panel=make('div');const rt=q.review_text||{};panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh_hant','zh_hans'])panel.append(make('p',lang+'：'+(rt['pre_'+lang]||'')));panel.append(make('h3','問法、選項與答後資料（供審稿）'));function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',(rt.phrasings||[]).map(x=>x.text));lines('選項',(rt.choices||[]).map(c=>c.id+'：'+(c.zh_hant||c['zh-Hant'])+' / '+(c.zh_hans||c['zh-Hans'])));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.feedback_zh_hant,rt.feedback_zh_hans]);lines('答後個案',[rt.response_context?.zh_hant,rt.response_context?.zh_hans]);lines('回應',[rt.response,rt.response_zh_hant,rt.response_zh_hans]);grid.append(pic,panel);s.append(h,grid);if(q.id==='au-onboarding-paperwork.bank-details'){let after=make('section');after.className='after-form';after.setAttribute('aria-label','答後虛構表單示例，欄位空白，不可輸入');after.append(make('h3','答後畫面：虛構表單示例'),make('p','仅供说明；不收集真实资料。 / 僅供說明；不收集真實資料。'));for(const label of ['BSB','Account number / 帳號 / 账号']){let row=make('p',label+' '),blank=make('span','');blank.className='blank';blank.setAttribute('aria-hidden','true');row.append(blank);after.append(row)}s.append(after)}v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-onboarding-paperwork-realistic-v3-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-onboarding-paperwork-realistic-v3-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-onboarding-paperwork-realistic-v3-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲餐廳入職文件｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.after-form{background:#fff;border:2px solid #245c54;border-radius:8px;padding:1rem;max-width:500px}.after-form p{margin:.5rem 0}.blank{display:inline-block;min-width:12em;max-width:100%;height:1.4em;border:1px solid #627773;background:#f6f8f7;vertical-align:middle}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲餐廳入職文件｜實景風格候選 v2</h1><p>虛構澳洲餐廳入職文件；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">本例為虛構餐廳入職；選項與答後內容僅供審稿，圖像及答案不代表交易或手續已完成。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+  "candidate_sha256": "191731cfa851f68c28f574ccd28de7de0c95800078657d338678e2a8d586f161",
+  "normalized_working_sha256": "d882b242f959949e14fc61363f4a8b21b707a4d16f10e52ccb7a9a99599303f5",
+  "normalized_working_text": "# au-onboarding-paperwork：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `191731cfa851f68c28f574ccd28de7de0c95800078657d338678e2a8d586f161`；題級證據 SHA `2865999e201932480b1d2e1e22a4987ff91e00a51a630227f95bce7a63c5edd5`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- TFN、退休金及合約為虛構雇主例子，個人稅務與資格不推定。\n\n## au-onboarding-paperwork.tfn\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"安全に提出できる個人の入職情報を用意しています。\", \"zh-Hans\": \"你已准备好可安全提供的个人入职资料。\", \"zh-Hant\": \"你已準備好可安全提供的個人入職資料。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"タックスファイルナンバーを提出する\", \"zh-Hans\": \"提供税务档案号码\", \"zh-Hant\": \"提供稅務檔案號碼\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"銀行カードの暗証番号を伝える\", \"zh-Hans\": \"提供银行卡密码\", \"zh-Hant\": \"提供銀行卡密碼\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"パスポートの写真を提出する\", \"zh-Hans\": \"提供护照照片\", \"zh-Hant\": \"提供護照照片\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58.mp3\", \"text\": \"I can provide it securely.\", \"translation\": {\"ja\": \"安全な方法でお伝えできます。\", \"zh-Hans\": \"我可以通过安全方式提供。\", \"zh-Hant\": \"我可以透過安全方式提供。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"タックスファイルナンバーを提出します。\", \"zh-Hans\": \"提供税务档案号码。\", \"zh-Hant\": \"提供稅務檔案號碼。\"}\n- 問法／畫面 tuji-track-sha256:dafc752436897b465b52408b2fd486fd2891489d066c6d8dc3de767bec91abe6：{\"audio_sha_if_named\": \"995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1\", \"screen\": null, \"text\": \"Could you provide your tax file number?\"}\n- 問法／畫面 tuji-track-sha256:ea5a2797a1b28a1f2e18dc254844f455603ec20df7dd4aae9f0fe368e0906f67：{\"audio_sha_if_named\": \"15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5\", \"screen\": null, \"text\": \"Can I have your TFN, please?\"}\n- 問法／畫面 tuji-track-sha256:cefc5c987303d8a88adeff4acb1f76c48fc190466abb120d3d90a9d7bcc6942e：{\"audio_sha_if_named\": \"2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8\", \"screen\": null, \"text\": \"Please give us your tax file number.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5\"}, \"source_version\": \"9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"架空の人物は税番号を取得済みで、安全な方法で提出できます。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"此虚构人物已有税号，可通过安全方式提供。\", \"zh-Hant\": \"此虛構人物已有稅號，可透過安全方式提供。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"タックスファイルナンバーを教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"TFN を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"タックスファイルナンバーをお知らせください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"安全な方法でお伝えできます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-onboarding-paperwork.declaration\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"入職手続き中、マネージャーが架空の空欄の用紙を渡します。\", \"zh-Hans\": \"你正在办理入职，经理递来一张虚构的空白资料表。\", \"zh-Hant\": \"你正在辦理入職，經理遞來一張虛構的空白資料表。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"税番号の申告書に記入する\", \"zh-Hans\": \"填写税号申报表\", \"zh-Hant\": \"填寫稅號申報表\"}}, {\"correct\": false, \"id\": \"super-form\", \"text\": {\"ja\": \"退職年金基金の選択用紙に記入する\", \"zh-Hans\": \"填写养老金账户选择表\", \"zh-Hant\": \"填寫退休金帳戶選擇表\"}}, {\"correct\": false, \"id\": \"contact-form\", \"text\": {\"ja\": \"従業員連絡先用紙に記入する\", \"zh-Hans\": \"填写员工联系资料表\", \"zh-Hant\": \"填寫員工聯絡資料表\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff.mp3\", \"text\": \"I’ll fill it in.\", \"translation\": {\"ja\": \"記入します。\", \"zh-Hans\": \"我会填写。\", \"zh-Hant\": \"我會填寫。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"税番号の申告書に記入します。\", \"zh-Hans\": \"填写税号申报表。\", \"zh-Hant\": \"填寫稅號申報表。\"}\n- 問法／畫面 tuji-track-sha256:e6b9fb8721892bc7ee4b741fe27eaf267c010d7b1793635edf60257dbb4a3179：{\"audio_sha_if_named\": \"483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0\", \"screen\": null, \"text\": \"Please complete the TFN declaration.\"}\n- 問法／畫面 tuji-track-sha256:3d7c7a4a5078622e9fefee507450db39d4609a0382c91442ec78a9ec8b947b1e：{\"audio_sha_if_named\": \"c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b\", \"screen\": null, \"text\": \"Could you fill in the tax file number declaration?\"}\n- 問法／畫面 tuji-track-sha256:452a7f1a3e556d9213e966c6e619b80c9b31accd689ec6b40a5ee47a3577f77c：{\"audio_sha_if_named\": \"7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e\", \"screen\": null, \"text\": \"Can you complete this TFN declaration form?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013\"}, \"source_version\": \"30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"TFN 申告書に記入してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"タックスファイルナンバーの申告書に記入していただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"この TFN 申告書に記入していただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"記入します。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-onboarding-paperwork.super\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"個人の入職情報を用意しています。\", \"zh-Hans\": \"你已准备好个人入职资料。\", \"zh-Hant\": \"你已準備好個人入職資料。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"退職年金基金を既に持っているか\", \"zh-Hans\": \"是否已有退休金基金\", \"zh-Hant\": \"是否已有退休金基金\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"銀行ローンを既に持っているか\", \"zh-Hans\": \"是否已有银行贷款\", \"zh-Hant\": \"是否已有銀行貸款\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"残業したいか\", \"zh-Hans\": \"是否要加班\", \"zh-Hant\": \"是否要加班\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0.mp3\", \"text\": \"Yes, I have a super fund.\", \"translation\": {\"ja\": \"はい、スーパーアニュエーションの基金に加入しています。\", \"zh-Hans\": \"有，我有退休金基金。\", \"zh-Hant\": \"有，我有退休金基金。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"退職年金基金を既に持っているか聞いています。\", \"zh-Hans\": \"是否已有退休金基金。\", \"zh-Hant\": \"是否已有退休金基金。\"}\n- 問法／畫面 tuji-track-sha256:ea63342c0aa0aaa33b8cc2023c82332efc3b3ca7ea22d64936516f0e7f8ba586：{\"audio_sha_if_named\": \"332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89\", \"screen\": null, \"text\": \"Do you have a super fund?\"}\n- 問法／畫面 tuji-track-sha256:7d8b1a149608b82ae43879324ed425f4fa57bd9cb9bf780ddcf30f18011d654c：{\"audio_sha_if_named\": \"ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344\", \"screen\": null, \"text\": \"Have you got a superannuation fund?\"}\n- 問法／畫面 tuji-track-sha256:0ffde84e40339ab1ad4734402a5bbcd144c2714dda425fa71cda28d9b6bb9211：{\"audio_sha_if_named\": \"d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4\", \"screen\": null, \"text\": \"Do you already have a super account?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef\"}, \"source_version\": \"71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"この例の架空の人物は退職年金基金を既に持っています。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"本例的虚构人物已有退休金基金。\", \"zh-Hant\": \"本例的虛構人物已有退休金基金。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"スーパーアニュエーションの基金に加入していますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"スーパーアニュエーションの基金に加入していますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"スーパーアニュエーションの口座をすでに持っていますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、スーパーアニュエーションの基金に加入しています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-onboarding-paperwork.bank-details\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで入職手続きをしています。\", \"zh-Hans\": \"你在虚构餐厅办理入职。\", \"zh-Hant\": \"你在虛構餐廳辦理入職。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"BSB と口座番号を提出する\", \"zh-Hans\": \"提供 BSB 与账号\", \"zh-Hant\": \"提供 BSB 與帳號\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"銀行のログインパスワードを伝える\", \"zh-Hans\": \"提供银行登录密码\", \"zh-Hant\": \"提供銀行登入密碼\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"カードのセキュリティコードを伝える\", \"zh-Hans\": \"提供信用卡安全码\", \"zh-Hant\": \"提供信用卡安全碼\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda.mp3\", \"text\": \"I’ll provide them securely.\", \"translation\": {\"ja\": \"安全な方法でお伝えします。\", \"zh-Hans\": \"我会通过安全方式提供。\", \"zh-Hant\": \"我會透過安全方式提供。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"BSB と口座番号を提出します。\", \"zh-Hans\": \"提供 BSB 与账号。\", \"zh-Hant\": \"提供 BSB 與帳號。\"}\n- 問法／畫面 tuji-track-sha256:03dc75c345e901e9591255dee6bc8c089470f38085b1f1177ce02ef311994a97：{\"audio_sha_if_named\": \"1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133\", \"screen\": null, \"text\": \"Could you provide your BSB and account number?\"}\n- 問法／畫面 tuji-track-sha256:36258756243d8435ac405ff109b1ac918b9145d1a2dda23a98f660a5509a00f6：{\"audio_sha_if_named\": \"427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f\", \"screen\": null, \"text\": \"Can I have your BSB and bank account number?\"}\n- 問法／畫面 tuji-track-sha256:fa02d1c7b24f975c10878d4ba97e26134fd515912f8928359ed3c0bc09ab7069：{\"audio_sha_if_named\": \"4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff\", \"screen\": null, \"text\": \"Please give us your bank BSB and account number.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec\"}, \"source_version\": \"704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"マネージャーが給与振込情報を説明しています。画面の用紙は架空のものです。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"经理正说明薪资资料；画面中的表单为虚构示意。\", \"zh-Hant\": \"經理正說明薪資資料；畫面中的表單為虛構示意。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"BSB と口座番号を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"BSB と銀行口座番号を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"銀行の BSB と口座番号をお知らせください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"安全な方法でお伝えします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-onboarding-paperwork.emergency\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで入職手続きをしています。\", \"zh-Hans\": \"你在虚构餐厅办理入职。\", \"zh-Hant\": \"你在虛構餐廳辦理入職。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"緊急連絡先を伝える\", \"zh-Hans\": \"提供紧急联系人\", \"zh-Hant\": \"提供緊急聯絡人\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"上司の名前を伝える\", \"zh-Hans\": \"提供主管姓名\", \"zh-Hant\": \"提供主管姓名\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"勤務先住所を伝える\", \"zh-Hans\": \"提供上班地址\", \"zh-Hant\": \"提供上班地址\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054.mp3\", \"text\": \"I’ll provide their details.\", \"translation\": {\"ja\": \"その方の情報をお伝えします。\", \"zh-Hans\": \"我会提供联系资料。\", \"zh-Hant\": \"我會提供聯絡資料。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"緊急連絡先を伝えます。\", \"zh-Hans\": \"提供紧急联系人。\", \"zh-Hant\": \"提供緊急聯絡人。\"}\n- 問法／畫面 tuji-track-sha256:f6773989aca5be7842b52a77efb573f7ca78dc252011da748229f910b83c8780：{\"audio_sha_if_named\": \"7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704\", \"screen\": null, \"text\": \"Who is your emergency contact?\"}\n- 問法／畫面 tuji-track-sha256:ef826700310abb37989951b740eb3cef4ce22dd0e46bb7fb5c944b658530de19：{\"audio_sha_if_named\": \"ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b\", \"screen\": null, \"text\": \"Can you give us an emergency contact?\"}\n- 問法／畫面 tuji-track-sha256:577aad15888fceba88f9dd7aff5b44eb84d3a91c4a3c28f8ad08cc5edc15747c：{\"audio_sha_if_named\": \"1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551\", \"screen\": null, \"text\": \"Please provide the name of your emergency contact.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac\"}, \"source_version\": \"7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"架空の緊急連絡先を1人用意しています。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你已准备一位虚构紧急联系人。\", \"zh-Hant\": \"你已準備一位虛構緊急聯絡人。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"緊急連絡先はどなたですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"緊急連絡先を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"緊急連絡先の方のお名前をお知らせください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"その方の情報をお伝えします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-onboarding-paperwork.pay-cycle\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで入職手続きをしています。\", \"zh-Hans\": \"你在虚构餐厅办理入职。\", \"zh-Hant\": \"你在虛構餐廳辦理入職。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"2週間ごとに給料が支払われる\", \"zh-Hans\": \"每两周发薪一次\", \"zh-Hant\": \"每兩週發薪一次\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"毎週支払われる\", \"zh-Hans\": \"每周发薪一次\", \"zh-Hant\": \"每週發薪一次\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"毎月支払われる\", \"zh-Hans\": \"每月发薪一次\", \"zh-Hant\": \"每月發薪一次\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a.mp3\", \"text\": \"Every two weeks.\", \"translation\": {\"ja\": \"2週間ごとですね。\", \"zh-Hans\": \"每两周。\", \"zh-Hant\": \"每兩週。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"給料は2週間ごとに支払われます。\", \"zh-Hans\": \"每两周发薪一次。\", \"zh-Hant\": \"每兩週發薪一次。\"}\n- 問法／畫面 tuji-track-sha256:e87e42457e45f336d1265d3df7334b7621a61ce1fa057c8f30fd3cb219b161a2：{\"audio_sha_if_named\": \"784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5\", \"screen\": null, \"text\": \"You’ll be paid fortnightly.\"}\n- 問法／畫面 tuji-track-sha256:eb3f1f451fd28c36cb0f42b3e90fc931ed18ae05490eefc153e7df9ddb28adb9：{\"audio_sha_if_named\": \"46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9\", \"screen\": null, \"text\": \"We pay every two weeks.\"}\n- 問法／畫面 tuji-track-sha256:1cfe5c37929624d6a0fbc49e978788bf52b2860b883c7152181bdcded7b52644：{\"audio_sha_if_named\": \"8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086\", \"screen\": null, \"text\": \"Your pay is fortnightly, every two weeks.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c\"}, \"source_version\": \"a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"架空のレストランのマネージャーが給与の支払時期を説明しています。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"虚构餐厅经理正在说明工资发放安排。\", \"zh-Hant\": \"虛構餐廳經理正在說明薪資發放安排。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"給与は2週間ごとに支払われます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"給与は2週間ごとに支払います。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"給与は2週間ごとに支払われます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"2週間ごとですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a\", \"source_sha256\": \"cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb\", \"source_version\": \"a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-onboarding-paperwork.tfn",
+      "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+      "version_sha256": "eeef060044456c282d1cd9c4ab35247fddf86e00b783187af163494795ef9538",
+      "receipt": {
+        "question_id": "au-onboarding-paperwork.tfn",
+        "version_sha256": "eeef060044456c282d1cd9c4ab35247fddf86e00b783187af163494795ef9538",
+        "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:20:41.557Z"
+      },
+      "source_question": {
+        "id": "au-onboarding-paperwork.tfn",
+        "batch": "scenes-au-wh-01",
+        "context": "你已準備好可安全提供的個人入職資料。",
+        "audio": [
+          {
+            "label": "p1 Could you provide your tax file number?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p1.mp3",
+            "sha256": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1",
+            "transcript_verified": "Could you provide your tax file number?",
+            "url": "/media/995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1"
+          },
+          {
+            "label": "p2 Can I have your TFN, please?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p2.mp3",
+            "sha256": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5",
+            "transcript_verified": "Can I have your TFN, please?",
+            "url": "/media/15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5"
+          },
+          {
+            "label": "p3-fast-mix Please give us your tax file number.",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p3-fast-mix.mp3",
+            "sha256": "2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8",
+            "transcript_verified": "Please give us your tax file number.",
+            "url": "/media/2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8"
+          },
+          {
+            "label": "response I can provide it securely.",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.response.mp3",
+            "sha256": "a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58",
+            "transcript_verified": "I can provide it securely.",
+            "url": "/media/a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "tax-file-number：本機候選為英文 TFN 示意、未見日本字樣，非官方文件；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": [
+              "tax-file-number"
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "提供税务档案号码",
+              "zh_hant": "提供稅務檔案號碼"
+            },
+            {
+              "id": "b",
+              "zh_hans": "提供银行卡密码",
+              "zh_hant": "提供銀行卡密碼"
+            },
+            {
+              "id": "c",
+              "zh_hans": "提供护照照片",
+              "zh_hant": "提供護照照片"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "提供税务档案号码。",
+          "feedback_zh_hant": "提供稅務檔案號碼。",
+          "id": "au-onboarding-paperwork.tfn",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "稅號文件標頭會洩題；題前禁顯，答後僅為虛構示意，不顯示真實稅號。"
+          },
+          "meaning_zh_hant": "請提供 TFN",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "完成聽辨後先顯示正解及解說，再顯示 response_context，然後才要求口語回應或顯示／播放示範回應；繼續。",
+          "on_wrong_internal": "完成聽辨後先顯示正解及解說，不重試；再顯示 response_context，然後才要求口語回應或顯示／播放示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.tfn.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Could you provide your tax file number?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.tfn.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Can I have your TFN, please?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.tfn.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Please give us your tax file number.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你已准备好可安全提供的个人入职资料。",
+          "pre_zh_hant": "你已準備好可安全提供的個人入職資料。",
+          "response": "I can provide it securely.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後，不論正誤，先顯示此虛構人物設定；再要求口語回應或顯示／播放示範回應。聽辨作答前不可顯示；實際時序待測試。",
+            "zh_hans": "此虚构人物已有税号，可通过安全方式提供。",
+            "zh_hant": "此虛構人物已有稅號，可透過安全方式提供。"
+          },
+          "response_zh_hans": "我可以通过安全方式提供。",
+          "response_zh_hant": "我可以透過安全方式提供。",
+          "source_scope": {
+            "scope": "myGov 支持雇主入職時詢問 TFN 和基金資料及 TFN declaration；不推定所有人的資格、已有基金或特定扣稅結果。",
+            "source": "https://my.gov.au/en/services/work/starting-a-job/what-your-employer-needs-from-you/providing-financial-details-to-your-employer",
+            "status": "受限語境候選，待獨立審查；原 ATO 正文要求未解除前維持停用"
+          },
+          "speaker": "經理",
+          "work_time": {
+            "review": "回應前提顯示時序修訂待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": "虛構入職案例；已有 TFN 僅屬答後設定，不依簽證推定稅務身分。ATO 參考含 2026 年指引及 2024 年範例；新版待審，正式 App 未驗。",
+        "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+        "version_sha256": "eeef060044456c282d1cd9c4ab35247fddf86e00b783187af163494795ef9538"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "タックスファイルナンバーを提出する",
+              "zh-Hans": "提供税务档案号码",
+              "zh-Hant": "提供稅務檔案號碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "銀行カードの暗証番号を伝える",
+              "zh-Hans": "提供银行卡密码",
+              "zh-Hant": "提供銀行卡密碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "パスポートの写真を提出する",
+              "zh-Hans": "提供护照照片",
+              "zh-Hant": "提供護照照片"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "タックスファイルナンバーを提出します。",
+          "zh-Hans": "提供税务档案号码。",
+          "zh-Hant": "提供稅務檔案號碼。"
+        },
+        "goal": {
+          "ja": "安全に提出できる個人の入職情報を用意しています。",
+          "zh-Hans": "你已准备好可安全提供的个人入职资料。",
+          "zh-Hant": "你已準備好可安全提供的個人入職資料。"
+        },
+        "id": "au-onboarding-paperwork.tfn",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1.mp3",
+            "id": "tuji-track-sha256:dafc752436897b465b52408b2fd486fd2891489d066c6d8dc3de767bec91abe6",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Could you provide your tax file number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5.mp3",
+            "id": "tuji-track-sha256:ea5a2797a1b28a1f2e18dc254844f455603ec20df7dd4aae9f0fe368e0906f67",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Can I have your TFN, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8.mp3",
+            "id": "tuji-track-sha256:cefc5c987303d8a88adeff4acb1f76c48fc190466abb120d3d90a9d7bcc6942e",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Please give us your tax file number.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58.mp3",
+          "text": "I can provide it securely.",
+          "translation": {
+            "ja": "安全な方法でお伝えできます。",
+            "zh-Hans": "我可以通过安全方式提供。",
+            "zh-Hant": "我可以透過安全方式提供。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "安全に提出できる個人の入職情報を用意しています。",
+            "zh-Hans": "你已准备好可安全提供的个人入职资料。",
+            "zh-Hant": "你已準備好可安全提供的個人入職資料。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.declaration",
+      "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+      "version_sha256": "c6ec63e898071930d6ff2941aed52b4bc95b0b64305d5adfeec3950eb86e61f2",
+      "receipt": {
+        "question_id": "au-onboarding-paperwork.declaration",
+        "version_sha256": "c6ec63e898071930d6ff2941aed52b4bc95b0b64305d5adfeec3950eb86e61f2",
+        "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:21:14.673Z"
+      },
+      "source_question": {
+        "id": "au-onboarding-paperwork.declaration",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在辦理入職，經理遞來一張虛構的空白資料表。",
+        "audio": [
+          {
+            "label": "p1 Please complete the TFN declaration.",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p1.mp3",
+            "sha256": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0",
+            "transcript_verified": "Please complete the TFN declaration.",
+            "url": "/media/483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0"
+          },
+          {
+            "label": "p2 Could you fill in the tax file number declaration?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p2.mp3",
+            "sha256": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b",
+            "transcript_verified": "Could you fill in the tax file number declaration?",
+            "url": "/media/c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b"
+          },
+          {
+            "label": "p3-fast-mix Can you complete this TFN declaration form?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p3-fast-mix.mp3",
+            "sha256": "7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e",
+            "transcript_verified": "Can you complete this TFN declaration form?",
+            "url": "/media/7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e"
+          },
+          {
+            "label": "response I’ll fill it in.",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.response.mp3",
+            "sha256": "fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff",
+            "transcript_verified": "I’ll fill it in.",
+            "url": "/media/fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "tax-file-number：本機候選為英文 TFN 示意、未見日本字樣，非官方文件；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+            "learning": "zh-en",
+            "missing_or_conditional": "TFN declaration 表單本身待查詞；實際可用線上或紙本方式。",
+            "recommended_candidates": [
+              "tax-file-number"
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "填写税号申报表",
+              "zh-Hant": "填寫稅號申報表"
+            },
+            {
+              "id": "super-form",
+              "zh-Hans": "填写养老金账户选择表",
+              "zh-Hant": "填寫退休金帳戶選擇表"
+            },
+            {
+              "id": "contact-form",
+              "zh-Hans": "填写员工联系资料表",
+              "zh-Hant": "填寫員工聯絡資料表"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "填写税号申报表。",
+          "feedback_zh_hant": "填寫稅號申報表。",
+          "id": "au-onboarding-paperwork.declaration",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "稅號文件標頭會洩題；題前禁顯，答後僅為虛構示意，不顯示真實稅號。"
+          },
+          "meaning_zh_hant": "請填 TFN 申報表",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "顯示正解、回應及解說；繼續",
+          "on_wrong_internal": "顯示正解與解說；不重試，繼續",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.declaration.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Please complete the TFN declaration.",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.declaration.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Could you fill in the tax file number declaration?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.declaration.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Can you complete this TFN declaration form?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在办理入职，经理递来一张虚构的空白资料表。",
+          "pre_zh_hant": "你正在辦理入職，經理遞來一張虛構的空白資料表。",
+          "response": "I’ll fill it in.",
+          "response_zh_hans": "我会填写。",
+          "response_zh_hant": "我會填寫。",
+          "source_scope": {
+            "scope": "myGov 支持雇主入職時詢問 TFN 和基金資料及 TFN declaration；不推定所有人的資格、已有基金或特定扣稅結果。",
+            "source": "https://my.gov.au/en/services/work/starting-a-job/what-your-employer-needs-from-you/providing-financial-details-to-your-employer",
+            "status": "受限語境候選，待獨立審查；原 ATO 正文要求未解除前維持停用"
+          },
+          "speaker": "經理",
+          "work_time": {
+            "review": "v2 已獨立複審；v3 待複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": "虛構入職案例；表格為示意，不代表必須紙本或真實官方版型。ATO 參考含 2026 年指引及 2024 年範例；新版待審，正式 App 未驗。",
+        "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+        "version_sha256": "c6ec63e898071930d6ff2941aed52b4bc95b0b64305d5adfeec3950eb86e61f2"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "税番号の申告書に記入する",
+              "zh-Hans": "填写税号申报表",
+              "zh-Hant": "填寫稅號申報表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "super-form",
+            "text": {
+              "ja": "退職年金基金の選択用紙に記入する",
+              "zh-Hans": "填写养老金账户选择表",
+              "zh-Hant": "填寫退休金帳戶選擇表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "contact-form",
+            "text": {
+              "ja": "従業員連絡先用紙に記入する",
+              "zh-Hans": "填写员工联系资料表",
+              "zh-Hant": "填寫員工聯絡資料表"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "税番号の申告書に記入します。",
+          "zh-Hans": "填写税号申报表。",
+          "zh-Hant": "填寫稅號申報表。"
+        },
+        "goal": {
+          "ja": "入職手続き中、マネージャーが架空の空欄の用紙を渡します。",
+          "zh-Hans": "你正在办理入职，经理递来一张虚构的空白资料表。",
+          "zh-Hant": "你正在辦理入職，經理遞來一張虛構的空白資料表。"
+        },
+        "id": "au-onboarding-paperwork.declaration",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0.mp3",
+            "id": "tuji-track-sha256:e6b9fb8721892bc7ee4b741fe27eaf267c010d7b1793635edf60257dbb4a3179",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Please complete the TFN declaration.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b.mp3",
+            "id": "tuji-track-sha256:3d7c7a4a5078622e9fefee507450db39d4609a0382c91442ec78a9ec8b947b1e",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Could you fill in the tax file number declaration?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e.mp3",
+            "id": "tuji-track-sha256:452a7f1a3e556d9213e966c6e619b80c9b31accd689ec6b40a5ee47a3577f77c",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Can you complete this TFN declaration form?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff.mp3",
+          "text": "I’ll fill it in.",
+          "translation": {
+            "ja": "記入します。",
+            "zh-Hans": "我会填写。",
+            "zh-Hant": "我會填寫。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "入職手続き中、マネージャーが架空の空欄の用紙を渡します。",
+            "zh-Hans": "你正在办理入职，经理递来一张虚构的空白资料表。",
+            "zh-Hant": "你正在辦理入職，經理遞來一張虛構的空白資料表。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.super",
+      "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+      "version_sha256": "018a4b583ee1921307f6da60ba001d4b7d59d6a8feb22a2cd3874de5f4c2d9fc",
+      "receipt": {
+        "question_id": "au-onboarding-paperwork.super",
+        "version_sha256": "018a4b583ee1921307f6da60ba001d4b7d59d6a8feb22a2cd3874de5f4c2d9fc",
+        "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:21:24.339Z"
+      },
+      "source_question": {
+        "id": "au-onboarding-paperwork.super",
+        "batch": "scenes-au-wh-01",
+        "context": "你已準備好個人入職資料。",
+        "audio": [
+          {
+            "label": "p1 Do you have a super fund?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p1.mp3",
+            "sha256": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89",
+            "transcript_verified": "Do you have a super fund?",
+            "url": "/media/332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89"
+          },
+          {
+            "label": "p2 Have you got a superannuation fund?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p2.mp3",
+            "sha256": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344",
+            "transcript_verified": "Have you got a superannuation fund?",
+            "url": "/media/ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344"
+          },
+          {
+            "label": "p3-fast-mix Do you already have a super account?",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p3-fast-mix.mp3",
+            "sha256": "d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4",
+            "transcript_verified": "Do you already have a super account?",
+            "url": "/media/d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4"
+          },
+          {
+            "label": "response Yes, I have a super fund.",
+            "path": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.response.mp3",
+            "sha256": "7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0",
+            "transcript_verified": "Yes, I have a super fund.",
+            "url": "/media/7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "superannuation：本機候選為 SUPER 示意報表，未見日本格式；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": [
+              "superannuation"
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "是否已有退休金基金",
+              "zh_hant": "是否已有退休金基金"
+            },
+            {
+              "id": "b",
+              "zh_hans": "是否已有银行贷款",
+              "zh_hant": "是否已有銀行貸款"
+            },
+            {
+              "id": "c",
+              "zh_hans": "是否要加班",
+              "zh_hant": "是否要加班"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "是否已有退休金基金。",
+          "feedback_zh_hant": "是否已有退休金基金。",
+          "id": "au-onboarding-paperwork.super",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "候選圖為示意報表，不代表個人實際基金資料；題前禁顯。"
+          },
+          "meaning_zh_hant": "問是否有 super 帳戶",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "完成聽辨後先顯示正解及解說，再顯示 response_context，然後才要求口語回應或顯示／播放示範回應；繼續。",
+          "on_wrong_internal": "完成聽辨後先顯示正解及解說，不重試；再顯示 response_context，然後才要求口語回應或顯示／播放示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.super.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Do you have a super fund?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.super.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Have you got a superannuation fund?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.super.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Do you already have a super account?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你已准备好个人入职资料。",
+          "pre_zh_hant": "你已準備好個人入職資料。",
+          "response": "Yes, I have a super fund.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後，不論正誤，先顯示此虛構人物設定；再要求口語回應或顯示／播放示範回應。聽辨作答前不可顯示；實際時序待測試。",
+            "zh_hans": "本例的虚构人物已有退休金基金。",
+            "zh_hant": "本例的虛構人物已有退休金基金。"
+          },
+          "response_zh_hans": "有，我有退休金基金。",
+          "response_zh_hant": "有，我有退休金基金。",
+          "source_scope": {
+            "scope": "myGov 支持雇主入職時詢問 TFN 和基金資料及 TFN declaration；不推定所有人的資格、已有基金或特定扣稅結果。",
+            "source": "https://my.gov.au/en/services/work/starting-a-job/what-your-employer-needs-from-you/providing-financial-details-to-your-employer",
+            "status": "受限語境候選，待獨立審查；原 ATO 正文要求未解除前維持停用"
+          },
+          "speaker": "經理",
+          "work_time": {
+            "review": "回應前提顯示時序修訂待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": "虛構入職案例；已有基金只屬本例，不代表人人均有或可選基金。ATO 參考資料含 2026 年指引及 2023 年表格示例；新版待審，正式 App 未驗。",
+        "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+        "version_sha256": "018a4b583ee1921307f6da60ba001d4b7d59d6a8feb22a2cd3874de5f4c2d9fc"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "退職年金基金を既に持っているか",
+              "zh-Hans": "是否已有退休金基金",
+              "zh-Hant": "是否已有退休金基金"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "銀行ローンを既に持っているか",
+              "zh-Hans": "是否已有银行贷款",
+              "zh-Hant": "是否已有銀行貸款"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "残業したいか",
+              "zh-Hans": "是否要加班",
+              "zh-Hant": "是否要加班"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "退職年金基金を既に持っているか聞いています。",
+          "zh-Hans": "是否已有退休金基金。",
+          "zh-Hant": "是否已有退休金基金。"
+        },
+        "goal": {
+          "ja": "個人の入職情報を用意しています。",
+          "zh-Hans": "你已准备好个人入职资料。",
+          "zh-Hant": "你已準備好個人入職資料。"
+        },
+        "id": "au-onboarding-paperwork.super",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89.mp3",
+            "id": "tuji-track-sha256:ea63342c0aa0aaa33b8cc2023c82332efc3b3ca7ea22d64936516f0e7f8ba586",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Do you have a super fund?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344.mp3",
+            "id": "tuji-track-sha256:7d8b1a149608b82ae43879324ed425f4fa57bd9cb9bf780ddcf30f18011d654c",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Have you got a superannuation fund?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4.mp3",
+            "id": "tuji-track-sha256:0ffde84e40339ab1ad4734402a5bbcd144c2714dda425fa71cda28d9b6bb9211",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Do you already have a super account?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0.mp3",
+          "text": "Yes, I have a super fund.",
+          "translation": {
+            "ja": "はい、スーパーアニュエーションの基金に加入しています。",
+            "zh-Hans": "有，我有退休金基金。",
+            "zh-Hant": "有，我有退休金基金。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "個人の入職情報を用意しています。",
+            "zh-Hans": "你已准备好个人入职资料。",
+            "zh-Hant": "你已準備好個人入職資料。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.bank-details",
+      "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+      "version_sha256": "5e6ede5e044152b850bf08c66411f48b0f8f36abd640a10198436c30695bd488",
+      "receipt": {
+        "question_id": "au-onboarding-paperwork.bank-details",
+        "version_sha256": "5e6ede5e044152b850bf08c66411f48b0f8f36abd640a10198436c30695bd488",
+        "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:21:37.739Z"
+      },
+      "source_question": {
+        "id": "au-onboarding-paperwork.bank-details",
+        "batch": "scenes-au-wh-01",
+        "context": "你在虛構餐廳辦理入職。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p1.mp3",
+            "sha256": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133",
+            "transcript_verified": "Could you provide your BSB and account number?",
+            "url": "/media/1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p2.mp3",
+            "sha256": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f",
+            "transcript_verified": "Can I have your BSB and bank account number?",
+            "url": "/media/427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.bank-details.p3.mix.mp3",
+            "sha256": "4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff",
+            "transcript_verified": "Please give us your bank BSB and account number.",
+            "url": "/media/4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.response.mp3",
+            "sha256": "503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda",
+            "transcript_verified": "I’ll provide them securely.",
+            "url": "/media/503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "BSB 和銀行帳號詞條待查重；不輸入真實資料。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "提供 BSB 与账号",
+              "zh_hant": "提供 BSB 與帳號"
+            },
+            {
+              "id": "b",
+              "zh_hans": "提供银行登录密码",
+              "zh_hant": "提供銀行登入密碼"
+            },
+            {
+              "id": "c",
+              "zh_hans": "提供信用卡安全码",
+              "zh_hant": "提供信用卡安全碼"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "提供 BSB 与账号。",
+          "feedback_zh_hant": "提供 BSB 與帳號。",
+          "id": "au-onboarding-paperwork.bank-details",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "題前表單不顯示 BSB、帳號、密碼或安全碼等目標欄；答後只可用虛構欄位，不收真資料。"
+          },
+          "meaning_zh_hant": "請提供 BSB 與帳號",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.bank-details.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Could you provide your BSB and account number?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.bank-details.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Can I have your BSB and bank account number?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.bank-details.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Please give us your bank BSB and account number.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在虚构餐厅办理入职。",
+          "pre_zh_hant": "你在虛構餐廳辦理入職。",
+          "response": "I’ll provide them securely.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "经理正说明薪资资料；画面中的表单为虚构示意。",
+            "zh_hant": "經理正說明薪資資料；畫面中的表單為虛構示意。"
+          },
+          "response_zh_hans": "我会通过安全方式提供。",
+          "response_zh_hant": "我會透過安全方式提供。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+        "version_sha256": "5e6ede5e044152b850bf08c66411f48b0f8f36abd640a10198436c30695bd488"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "BSB と口座番号を提出する",
+              "zh-Hans": "提供 BSB 与账号",
+              "zh-Hant": "提供 BSB 與帳號"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "銀行のログインパスワードを伝える",
+              "zh-Hans": "提供银行登录密码",
+              "zh-Hant": "提供銀行登入密碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "カードのセキュリティコードを伝える",
+              "zh-Hans": "提供信用卡安全码",
+              "zh-Hant": "提供信用卡安全碼"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "BSB と口座番号を提出します。",
+          "zh-Hans": "提供 BSB 与账号。",
+          "zh-Hant": "提供 BSB 與帳號。"
+        },
+        "goal": {
+          "ja": "架空のレストランで入職手続きをしています。",
+          "zh-Hans": "你在虚构餐厅办理入职。",
+          "zh-Hant": "你在虛構餐廳辦理入職。"
+        },
+        "id": "au-onboarding-paperwork.bank-details",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133.mp3",
+            "id": "tuji-track-sha256:03dc75c345e901e9591255dee6bc8c089470f38085b1f1177ce02ef311994a97",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Could you provide your BSB and account number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f.mp3",
+            "id": "tuji-track-sha256:36258756243d8435ac405ff109b1ac918b9145d1a2dda23a98f660a5509a00f6",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Can I have your BSB and bank account number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff.mp3",
+            "id": "tuji-track-sha256:fa02d1c7b24f975c10878d4ba97e26134fd515912f8928359ed3c0bc09ab7069",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Please give us your bank BSB and account number.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda.mp3",
+          "text": "I’ll provide them securely.",
+          "translation": {
+            "ja": "安全な方法でお伝えします。",
+            "zh-Hans": "我会通过安全方式提供。",
+            "zh-Hant": "我會透過安全方式提供。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで入職手続きをしています。",
+            "zh-Hans": "你在虚构餐厅办理入职。",
+            "zh-Hant": "你在虛構餐廳辦理入職。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.emergency",
+      "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+      "version_sha256": "4aa024e99f6e0077cab64c556267071c9f48332253d1920a632aeb167ddf7e22",
+      "receipt": {
+        "question_id": "au-onboarding-paperwork.emergency",
+        "version_sha256": "4aa024e99f6e0077cab64c556267071c9f48332253d1920a632aeb167ddf7e22",
+        "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:21:48.621Z"
+      },
+      "source_question": {
+        "id": "au-onboarding-paperwork.emergency",
+        "batch": "scenes-au-wh-01",
+        "context": "你在虛構餐廳辦理入職。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p1.mp3",
+            "sha256": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704",
+            "transcript_verified": "Who is your emergency contact?",
+            "url": "/media/7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p2.mp3",
+            "sha256": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b",
+            "transcript_verified": "Can you give us an emergency contact?",
+            "url": "/media/ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.emergency.p3.mix.mp3",
+            "sha256": "1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551",
+            "transcript_verified": "Please provide the name of your emergency contact.",
+            "url": "/media/1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.response.mp3",
+            "sha256": "f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054",
+            "transcript_verified": "I’ll provide their details.",
+            "url": "/media/f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "緊急聯絡人詞條待查重。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "提供紧急联系人",
+              "zh_hant": "提供緊急聯絡人"
+            },
+            {
+              "id": "b",
+              "zh_hans": "提供主管姓名",
+              "zh_hant": "提供主管姓名"
+            },
+            {
+              "id": "c",
+              "zh_hans": "提供上班地址",
+              "zh_hant": "提供上班地址"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "提供紧急联系人。",
+          "feedback_zh_hant": "提供緊急聯絡人。",
+          "id": "au-onboarding-paperwork.emergency",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "請提供緊急聯絡人",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.emergency.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Who is your emergency contact?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.emergency.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Can you give us an emergency contact?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.emergency.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Please provide the name of your emergency contact.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在虚构餐厅办理入职。",
+          "pre_zh_hant": "你在虛構餐廳辦理入職。",
+          "response": "I’ll provide their details.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你已准备一位虚构紧急联系人。",
+            "zh_hant": "你已準備一位虛構緊急聯絡人。"
+          },
+          "response_zh_hans": "我会提供联系资料。",
+          "response_zh_hant": "我會提供聯絡資料。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+        "version_sha256": "4aa024e99f6e0077cab64c556267071c9f48332253d1920a632aeb167ddf7e22"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "緊急連絡先を伝える",
+              "zh-Hans": "提供紧急联系人",
+              "zh-Hant": "提供緊急聯絡人"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "上司の名前を伝える",
+              "zh-Hans": "提供主管姓名",
+              "zh-Hant": "提供主管姓名"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "勤務先住所を伝える",
+              "zh-Hans": "提供上班地址",
+              "zh-Hant": "提供上班地址"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "緊急連絡先を伝えます。",
+          "zh-Hans": "提供紧急联系人。",
+          "zh-Hant": "提供緊急聯絡人。"
+        },
+        "goal": {
+          "ja": "架空のレストランで入職手続きをしています。",
+          "zh-Hans": "你在虚构餐厅办理入职。",
+          "zh-Hant": "你在虛構餐廳辦理入職。"
+        },
+        "id": "au-onboarding-paperwork.emergency",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704.mp3",
+            "id": "tuji-track-sha256:f6773989aca5be7842b52a77efb573f7ca78dc252011da748229f910b83c8780",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Who is your emergency contact?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b.mp3",
+            "id": "tuji-track-sha256:ef826700310abb37989951b740eb3cef4ce22dd0e46bb7fb5c944b658530de19",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Can you give us an emergency contact?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551.mp3",
+            "id": "tuji-track-sha256:577aad15888fceba88f9dd7aff5b44eb84d3a91c4a3c28f8ad08cc5edc15747c",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Please provide the name of your emergency contact.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054.mp3",
+          "text": "I’ll provide their details.",
+          "translation": {
+            "ja": "その方の情報をお伝えします。",
+            "zh-Hans": "我会提供联系资料。",
+            "zh-Hant": "我會提供聯絡資料。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで入職手続きをしています。",
+            "zh-Hans": "你在虚构餐厅办理入职。",
+            "zh-Hant": "你在虛構餐廳辦理入職。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.pay-cycle",
+      "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+      "version_sha256": "cbb509f5e0698fa62833d7bbd1ccaf478df50b669cb3ae597d3acd78b371d600",
+      "receipt": {
+        "question_id": "au-onboarding-paperwork.pay-cycle",
+        "version_sha256": "cbb509f5e0698fa62833d7bbd1ccaf478df50b669cb3ae597d3acd78b371d600",
+        "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:21:58.321Z"
+      },
+      "source_question": {
+        "id": "au-onboarding-paperwork.pay-cycle",
+        "batch": "scenes-au-wh-01",
+        "context": "你在虛構餐廳辦理入職。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p1.mp3",
+            "sha256": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5",
+            "transcript_verified": "You’ll be paid fortnightly.",
+            "url": "/media/784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p2.mp3",
+            "sha256": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9",
+            "transcript_verified": "We pay every two weeks.",
+            "url": "/media/46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.pay-cycle.p3.mix.mp3",
+            "sha256": "8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086",
+            "transcript_verified": "Your pay is fortnightly, every two weeks.",
+            "url": "/media/8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.response.mp3",
+            "sha256": "be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a",
+            "transcript_verified": "Every two weeks.",
+            "url": "/media/be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "pay slip 僅作相關詞，不等於薪資週期；直接詞條待查重。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "每两周发薪一次",
+              "zh_hant": "每兩週發薪一次"
+            },
+            {
+              "id": "b",
+              "zh_hans": "每周发薪一次",
+              "zh_hant": "每週發薪一次"
+            },
+            {
+              "id": "c",
+              "zh_hans": "每月发薪一次",
+              "zh_hant": "每月發薪一次"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "每两周发薪一次。",
+          "feedback_zh_hant": "每兩週發薪一次。",
+          "id": "au-onboarding-paperwork.pay-cycle",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "pay-slip 只屬相關詞彙，不等於發薪週期；不得將它當成本題週期證據。"
+          },
+          "meaning_zh_hant": "告知每兩週發薪",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.pay-cycle.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "You’ll be paid fortnightly.",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.pay-cycle.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "We pay every two weeks.",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-onboarding-paperwork.pay-cycle.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Your pay is fortnightly, every two weeks.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在虚构餐厅办理入职。",
+          "pre_zh_hant": "你在虛構餐廳辦理入職。",
+          "response": "Every two weeks.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "虚构餐厅经理正在说明工资发放安排。",
+            "zh_hant": "虛構餐廳經理正在說明薪資發放安排。"
+          },
+          "response_zh_hans": "每两周。",
+          "response_zh_hant": "每兩週。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+        "version_sha256": "cbb509f5e0698fa62833d7bbd1ccaf478df50b669cb3ae597d3acd78b371d600"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "2週間ごとに給料が支払われる",
+              "zh-Hans": "每两周发薪一次",
+              "zh-Hant": "每兩週發薪一次"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "毎週支払われる",
+              "zh-Hans": "每周发薪一次",
+              "zh-Hant": "每週發薪一次"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "毎月支払われる",
+              "zh-Hans": "每月发薪一次",
+              "zh-Hant": "每月發薪一次"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "給料は2週間ごとに支払われます。",
+          "zh-Hans": "每两周发薪一次。",
+          "zh-Hant": "每兩週發薪一次。"
+        },
+        "goal": {
+          "ja": "架空のレストランで入職手続きをしています。",
+          "zh-Hans": "你在虚构餐厅办理入职。",
+          "zh-Hant": "你在虛構餐廳辦理入職。"
+        },
+        "id": "au-onboarding-paperwork.pay-cycle",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5.mp3",
+            "id": "tuji-track-sha256:e87e42457e45f336d1265d3df7334b7621a61ce1fa057c8f30fd3cb219b161a2",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "You’ll be paid fortnightly.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9.mp3",
+            "id": "tuji-track-sha256:eb3f1f451fd28c36cb0f42b3e90fc931ed18ae05490eefc153e7df9ddb28adb9",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "We pay every two weeks.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086.mp3",
+            "id": "tuji-track-sha256:1cfe5c37929624d6a0fbc49e978788bf52b2860b883c7152181bdcded7b52644",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Your pay is fortnightly, every two weeks.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a.mp3",
+          "text": "Every two weeks.",
+          "translation": {
+            "ja": "2週間ごとですね。",
+            "zh-Hans": "每两周。",
+            "zh-Hant": "每兩週。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで入職手続きをしています。",
+            "zh-Hans": "你在虚构餐厅办理入职。",
+            "zh-Hant": "你在虛構餐廳辦理入職。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "candidate_evidence": {
+    "english_goal_choice_explanation": "not provided; do not fabricate",
+    "not_added_to_catalog": true,
+    "questions": [
+      {
+        "atlas": {
+          "image_locality": "tax-file-number：本機候選為英文 TFN 示意、未見日本字樣，非官方文件；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": [
+            "tax-file-number"
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "manager",
+        "question_id": "au-onboarding-paperwork.tfn",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "架空の人物は税番号を取得済みで、安全な方法で提出できます。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "此虚构人物已有税号，可通过安全方式提供。",
+          "zh-Hant": "此虛構人物已有稅號，可透過安全方式提供。"
+        },
+        "source_speaker": "經理",
+        "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p1.mp3",
+              "audio_pointer": "/4/scenes/1/questions/0/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:dafc752436897b465b52408b2fd486fd2891489d066c6d8dc3de767bec91abe6",
+              "identity": {
+                "audio_sha256": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.tfn",
+                "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+                "text_en": "Could you provide your tax file number?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.tfn.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "タックスファイルナンバーを教えていただけますか。",
+              "text_pointer": "/4/scenes/1/questions/0/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p2.mp3",
+              "audio_pointer": "/4/scenes/1/questions/0/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ea5a2797a1b28a1f2e18dc254844f455603ec20df7dd4aae9f0fe368e0906f67",
+              "identity": {
+                "audio_sha256": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.tfn",
+                "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+                "text_en": "Can I have your TFN, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.tfn.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "TFN を教えていただけますか。",
+              "text_pointer": "/4/scenes/1/questions/0/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p3-fast-mix.mp3",
+              "audio_pointer": "/4/scenes/1/questions/0/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:cefc5c987303d8a88adeff4acb1f76c48fc190466abb120d3d90a9d7bcc6942e",
+              "identity": {
+                "audio_sha256": "2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.tfn",
+                "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+                "text_en": "Please give us your tax file number."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.tfn.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "タックスファイルナンバーをお知らせください。",
+              "text_pointer": "/4/scenes/1/questions/0/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.response.mp3",
+              "audio_pointer": "/4/scenes/1/questions/0/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:09e3f8d968cd54d7e34c8f626be22136b624dc0645f9d3d3322bfe6893f71d8f",
+              "identity": {
+                "audio_sha256": "a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-onboarding-paperwork.tfn",
+                "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+                "text_en": "I can provide it securely."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "安全な方法でお伝えできます。",
+              "text_pointer": "/4/scenes/1/questions/0/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "77089f0028fba97a83490e0d4b256ba5037724af5fd6026bb1eae6dd499e85e5",
+            "data_sha256": "1771463a1d541c07f9779ca04a411d386093ea60483b6cd0db9d3a18fddb39d4",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "00a74ebe41b69f02f018848b1a8855f978c7967215547e0f3edfcd5630570426",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v2-review.json",
+            "review_sha256": "1ace0354a1804e1450a880da6462ef3f2460a430a8709e080fb726a8910b3290",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+            "data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "eeef060044456c282d1cd9c4ab35247fddf86e00b783187af163494795ef9538",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v3-review.json",
+            "review_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "tax-file-number：本機候選為英文 TFN 示意、未見日本字樣，非官方文件；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+          "learning": "zh-en",
+          "missing_or_conditional": "TFN declaration 表單本身待查詞；實際可用線上或紙本方式。",
+          "recommended_candidates": [
+            "tax-file-number"
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "manager",
+        "question_id": "au-onboarding-paperwork.declaration",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": null,
+        "source_speaker": "經理",
+        "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p1.mp3",
+              "audio_pointer": "/4/scenes/1/questions/1/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:e6b9fb8721892bc7ee4b741fe27eaf267c010d7b1793635edf60257dbb4a3179",
+              "identity": {
+                "audio_sha256": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.declaration",
+                "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+                "text_en": "Please complete the TFN declaration."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.declaration.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "TFN 申告書に記入してください。",
+              "text_pointer": "/4/scenes/1/questions/1/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p2.mp3",
+              "audio_pointer": "/4/scenes/1/questions/1/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:3d7c7a4a5078622e9fefee507450db39d4609a0382c91442ec78a9ec8b947b1e",
+              "identity": {
+                "audio_sha256": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.declaration",
+                "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+                "text_en": "Could you fill in the tax file number declaration?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.declaration.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "タックスファイルナンバーの申告書に記入していただけますか。",
+              "text_pointer": "/4/scenes/1/questions/1/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p3-fast-mix.mp3",
+              "audio_pointer": "/4/scenes/1/questions/1/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:452a7f1a3e556d9213e966c6e619b80c9b31accd689ec6b40a5ee47a3577f77c",
+              "identity": {
+                "audio_sha256": "7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.declaration",
+                "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+                "text_en": "Can you complete this TFN declaration form?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.declaration.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "この TFN 申告書に記入していただけますか。",
+              "text_pointer": "/4/scenes/1/questions/1/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.response.mp3",
+              "audio_pointer": "/4/scenes/1/questions/1/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:6cfacd40309d15e986fa093fe5d023beff3171186c135531d2220581ea8ef7a3",
+              "identity": {
+                "audio_sha256": "fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-onboarding-paperwork.declaration",
+                "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+                "text_en": "I’ll fill it in."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "記入します。",
+              "text_pointer": "/4/scenes/1/questions/1/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "77089f0028fba97a83490e0d4b256ba5037724af5fd6026bb1eae6dd499e85e5",
+            "data_sha256": "1771463a1d541c07f9779ca04a411d386093ea60483b6cd0db9d3a18fddb39d4",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "d8f523c77dcbc1ce442d190db8fef5a36e2f4ec3de8929093180f34b2f9dac3c",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v2-review.json",
+            "review_sha256": "1ace0354a1804e1450a880da6462ef3f2460a430a8709e080fb726a8910b3290",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+            "data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "c6ec63e898071930d6ff2941aed52b4bc95b0b64305d5adfeec3950eb86e61f2",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v3-review.json",
+            "review_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "superannuation：本機候選為 SUPER 示意報表，未見日本格式；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": [
+            "superannuation"
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "manager",
+        "question_id": "au-onboarding-paperwork.super",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "この例の架空の人物は退職年金基金を既に持っています。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "本例的虚构人物已有退休金基金。",
+          "zh-Hant": "本例的虛構人物已有退休金基金。"
+        },
+        "source_speaker": "經理",
+        "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p1.mp3",
+              "audio_pointer": "/4/scenes/1/questions/2/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ea63342c0aa0aaa33b8cc2023c82332efc3b3ca7ea22d64936516f0e7f8ba586",
+              "identity": {
+                "audio_sha256": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.super",
+                "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+                "text_en": "Do you have a super fund?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.super.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "スーパーアニュエーションの基金に加入していますか。",
+              "text_pointer": "/4/scenes/1/questions/2/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p2.mp3",
+              "audio_pointer": "/4/scenes/1/questions/2/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7d8b1a149608b82ae43879324ed425f4fa57bd9cb9bf780ddcf30f18011d654c",
+              "identity": {
+                "audio_sha256": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.super",
+                "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+                "text_en": "Have you got a superannuation fund?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.super.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "スーパーアニュエーションの基金に加入していますか。",
+              "text_pointer": "/4/scenes/1/questions/2/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p3-fast-mix.mp3",
+              "audio_pointer": "/4/scenes/1/questions/2/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:0ffde84e40339ab1ad4734402a5bbcd144c2714dda425fa71cda28d9b6bb9211",
+              "identity": {
+                "audio_sha256": "d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.super",
+                "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+                "text_en": "Do you already have a super account?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.super.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "スーパーアニュエーションの口座をすでに持っていますか。",
+              "text_pointer": "/4/scenes/1/questions/2/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.response.mp3",
+              "audio_pointer": "/4/scenes/1/questions/2/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:53249b92b1a7f5016854305eaec7ce333b6834a123f72e974c16d38c7ab4081e",
+              "identity": {
+                "audio_sha256": "7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-onboarding-paperwork.super",
+                "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+                "text_en": "Yes, I have a super fund."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "はい、スーパーアニュエーションの基金に加入しています。",
+              "text_pointer": "/4/scenes/1/questions/2/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "77089f0028fba97a83490e0d4b256ba5037724af5fd6026bb1eae6dd499e85e5",
+            "data_sha256": "1771463a1d541c07f9779ca04a411d386093ea60483b6cd0db9d3a18fddb39d4",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "f32e181c92f8e7112bc9bc6311e759a59ad24c9b4befb788ad34a1fa00ca4c9f",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v2-review.json",
+            "review_sha256": "1ace0354a1804e1450a880da6462ef3f2460a430a8709e080fb726a8910b3290",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+            "data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "018a4b583ee1921307f6da60ba001d4b7d59d6a8feb22a2cd3874de5f4c2d9fc",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v3-review.json",
+            "review_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "BSB 和銀行帳號詞條待查重；不輸入真實資料。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "manager",
+        "question_id": "au-onboarding-paperwork.bank-details",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "マネージャーが給与振込情報を説明しています。画面の用紙は架空のものです。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "经理正说明薪资资料；画面中的表单为虚构示意。",
+          "zh-Hant": "經理正說明薪資資料；畫面中的表單為虛構示意。"
+        },
+        "source_speaker": "經理",
+        "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p1.mp3",
+              "audio_pointer": "/4/scenes/1/questions/3/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:03dc75c345e901e9591255dee6bc8c089470f38085b1f1177ce02ef311994a97",
+              "identity": {
+                "audio_sha256": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.bank-details",
+                "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+                "text_en": "Could you provide your BSB and account number?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.bank-details.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "BSB と口座番号を教えていただけますか。",
+              "text_pointer": "/4/scenes/1/questions/3/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p2.mp3",
+              "audio_pointer": "/4/scenes/1/questions/3/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:36258756243d8435ac405ff109b1ac918b9145d1a2dda23a98f660a5509a00f6",
+              "identity": {
+                "audio_sha256": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.bank-details",
+                "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+                "text_en": "Can I have your BSB and bank account number?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.bank-details.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "BSB と銀行口座番号を教えていただけますか。",
+              "text_pointer": "/4/scenes/1/questions/3/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.bank-details.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/1/questions/3/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:fa02d1c7b24f975c10878d4ba97e26134fd515912f8928359ed3c0bc09ab7069",
+              "identity": {
+                "audio_sha256": "4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.bank-details",
+                "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+                "text_en": "Please give us your bank BSB and account number."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.bank-details.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "銀行の BSB と口座番号をお知らせください。",
+              "text_pointer": "/4/scenes/1/questions/3/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.response.mp3",
+              "audio_pointer": "/4/scenes/1/questions/3/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:94f33440297019c197a79c03c8127ddab55572a59feb31798b39b49d903d8009",
+              "identity": {
+                "audio_sha256": "503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-onboarding-paperwork.bank-details",
+                "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+                "text_en": "I’ll provide them securely."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "安全な方法でお伝えします。",
+              "text_pointer": "/4/scenes/1/questions/3/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "77089f0028fba97a83490e0d4b256ba5037724af5fd6026bb1eae6dd499e85e5",
+            "data_sha256": "1771463a1d541c07f9779ca04a411d386093ea60483b6cd0db9d3a18fddb39d4",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "4ab032eadf465f45b290e6032bbb68a0706150d90cd22b2d269459619f1d6527",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v2-review.json",
+            "review_sha256": "1ace0354a1804e1450a880da6462ef3f2460a430a8709e080fb726a8910b3290",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+            "data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "5e6ede5e044152b850bf08c66411f48b0f8f36abd640a10198436c30695bd488",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v3-review.json",
+            "review_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "緊急聯絡人詞條待查重。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "manager",
+        "question_id": "au-onboarding-paperwork.emergency",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "架空の緊急連絡先を1人用意しています。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你已准备一位虚构紧急联系人。",
+          "zh-Hant": "你已準備一位虛構緊急聯絡人。"
+        },
+        "source_speaker": "經理",
+        "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p1.mp3",
+              "audio_pointer": "/4/scenes/1/questions/4/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:f6773989aca5be7842b52a77efb573f7ca78dc252011da748229f910b83c8780",
+              "identity": {
+                "audio_sha256": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.emergency",
+                "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+                "text_en": "Who is your emergency contact?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.emergency.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "緊急連絡先はどなたですか。",
+              "text_pointer": "/4/scenes/1/questions/4/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p2.mp3",
+              "audio_pointer": "/4/scenes/1/questions/4/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ef826700310abb37989951b740eb3cef4ce22dd0e46bb7fb5c944b658530de19",
+              "identity": {
+                "audio_sha256": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.emergency",
+                "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+                "text_en": "Can you give us an emergency contact?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.emergency.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "緊急連絡先を教えていただけますか。",
+              "text_pointer": "/4/scenes/1/questions/4/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.emergency.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/1/questions/4/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:577aad15888fceba88f9dd7aff5b44eb84d3a91c4a3c28f8ad08cc5edc15747c",
+              "identity": {
+                "audio_sha256": "1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.emergency",
+                "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+                "text_en": "Please provide the name of your emergency contact."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.emergency.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "緊急連絡先の方のお名前をお知らせください。",
+              "text_pointer": "/4/scenes/1/questions/4/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.response.mp3",
+              "audio_pointer": "/4/scenes/1/questions/4/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:62e65eec740b780d1435a29e2301a35e442f23f19e598e6065bbae218f6e8982",
+              "identity": {
+                "audio_sha256": "f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-onboarding-paperwork.emergency",
+                "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+                "text_en": "I’ll provide their details."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "その方の情報をお伝えします。",
+              "text_pointer": "/4/scenes/1/questions/4/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "77089f0028fba97a83490e0d4b256ba5037724af5fd6026bb1eae6dd499e85e5",
+            "data_sha256": "1771463a1d541c07f9779ca04a411d386093ea60483b6cd0db9d3a18fddb39d4",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "7b41d520d5628f2f1e9c204d69feee8586d66c3c3857bb1ecfa50ddbccb6f93b",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v2-review.json",
+            "review_sha256": "1ace0354a1804e1450a880da6462ef3f2460a430a8709e080fb726a8910b3290",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+            "data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "4aa024e99f6e0077cab64c556267071c9f48332253d1920a632aeb167ddf7e22",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v3-review.json",
+            "review_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "pay slip 僅作相關詞，不等於薪資週期；直接詞條待查重。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "manager",
+        "question_id": "au-onboarding-paperwork.pay-cycle",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "架空のレストランのマネージャーが給与の支払時期を説明しています。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "虚构餐厅经理正在说明工资发放安排。",
+          "zh-Hant": "虛構餐廳經理正在說明薪資發放安排。"
+        },
+        "source_speaker": "經理",
+        "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p1.mp3",
+              "audio_pointer": "/4/scenes/1/questions/5/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:e87e42457e45f336d1265d3df7334b7621a61ce1fa057c8f30fd3cb219b161a2",
+              "identity": {
+                "audio_sha256": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.pay-cycle",
+                "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+                "text_en": "You’ll be paid fortnightly."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.pay-cycle.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "給与は2週間ごとに支払われます。",
+              "text_pointer": "/4/scenes/1/questions/5/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p2.mp3",
+              "audio_pointer": "/4/scenes/1/questions/5/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:eb3f1f451fd28c36cb0f42b3e90fc931ed18ae05490eefc153e7df9ddb28adb9",
+              "identity": {
+                "audio_sha256": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.pay-cycle",
+                "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+                "text_en": "We pay every two weeks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.pay-cycle.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "給与は2週間ごとに支払います。",
+              "text_pointer": "/4/scenes/1/questions/5/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.pay-cycle.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/1/questions/5/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1cfe5c37929624d6a0fbc49e978788bf52b2860b883c7152181bdcded7b52644",
+              "identity": {
+                "audio_sha256": "8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-onboarding-paperwork.pay-cycle",
+                "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+                "text_en": "Your pay is fortnightly, every two weeks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": "au-onboarding-paperwork.pay-cycle.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "給与は2週間ごとに支払われます。",
+              "text_pointer": "/4/scenes/1/questions/5/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.response.mp3",
+              "audio_pointer": "/4/scenes/1/questions/5/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "cb5da27625490714410df390e2b71ec8781a83b4cc06eee00d4aceba3dbef1bb",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:81f6b0ae844c89b881c24c61310bd752b5c6fee9c942f0c757fcf98c61917041",
+              "identity": {
+                "audio_sha256": "be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-onboarding-paperwork.pay-cycle",
+                "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+                "text_en": "Every two weeks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "4ece78eb321047d914fbde338a1d54f34be19689d23062b3284c4ce4e94a8d28",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "2週間ごとですね。",
+              "text_pointer": "/4/scenes/1/questions/5/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "77089f0028fba97a83490e0d4b256ba5037724af5fd6026bb1eae6dd499e85e5",
+            "data_sha256": "1771463a1d541c07f9779ca04a411d386093ea60483b6cd0db9d3a18fddb39d4",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "cfe7bc7889ac7873b72776d59ae466c7604e9e48838f604d49b3dbe3a6df24bb",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v2-review.json",
+            "review_sha256": "1ace0354a1804e1450a880da6462ef3f2460a430a8709e080fb726a8910b3290",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "2e9bfbc0f11814a267450316f0f62eb3b8255bbc5c6182b4156ef6588f888d8b",
+            "data_sha256": "d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550",
+            "locale_recorded": null,
+            "page": "au-onboarding-paperwork-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "cbb509f5e0698fa62833d7bbd1ccaf478df50b669cb3ae597d3acd78b371d600",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-onboarding-paperwork-realistic-v3-review.json",
+            "review_sha256": "631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "source_pins": {
+      "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "docs/content/scenes-au-wh-01/source-followup-audio-v1/manifest.json": "4c73768dfdeb508a0afac0dea1f03ce2a7b7411fcaa45caff41887af800b3ed8",
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-onboarding-paperwork.json": "4ebd7ba2a8c64a0e55a83ecf727cbc83549293459d07bef19898ef8aac5d33b1",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833",
+      "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "summary": "new editorial, Japanese missing and pending review"
+  },
+  "candidate_evidence_sha256": "2865999e201932480b1d2e1e22a4987ff91e00a51a630227f95bce7a63c5edd5"
+}

@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 3,
+  "id": "au-hotel-housekeeping-shift",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-hotel-housekeeping-shift.checkout-first",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構飯店擔任房務員。",
+        "zh-Hans": "你在虚构酒店担任客房服务员。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "先打掃三樓退房房間",
+            "zh-Hans": "先打扫三楼退房房间"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "先打掃三樓續住房間",
+            "zh-Hans": "先打扫三楼续住房间"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "先打掃四樓退房房間",
+            "zh-Hans": "先打扫四楼退房房间"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "先打掃三樓退房房間。",
+        "zh-Hans": "先打扫三楼退房房间。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please clean the check-out rooms on level three first.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Start with the check-out rooms on level three.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Do the level-three check-out rooms first, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "I’ll start on level three.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-hotel-housekeeping-shift.checkout-first.response.mp3"
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.stayover",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構飯店擔任房務員。",
+        "zh-Hans": "你在虚构酒店担任客房服务员。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "續住房簡單整理",
+            "zh-Hans": "续住房简单整理"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "退房房間簡單整理",
+            "zh-Hans": "退房房间简单整理"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "續住房完全不整理",
+            "zh-Hans": "续住房完全不整理"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "續住房簡單整理。",
+        "zh-Hans": "续住房简单整理。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Give the stayover rooms a light clean.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Please give the stayover rooms a light clean.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "For the stayover rooms, just do a light clean.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "I’ll do a light clean.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-hotel-housekeeping-shift.stayover.response.mp3"
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.dnd",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "走廊房門上掛著勿擾牌。",
+        "zh-Hans": "走廊房门上挂着请勿打扰牌。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "跳過掛勿擾牌的房間",
+            "zh-Hans": "跳过挂请勿打扰牌的房间"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "敲門進入所有房間",
+            "zh-Hans": "敲门进入所有房间"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "把勿擾牌拿走",
+            "zh-Hans": "把请勿打扰牌拿走"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "跳過掛勿擾牌的房間。",
+        "zh-Hans": "跳过挂请勿打扰牌的房间。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Skip any room with a Do not disturb sign.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Leave rooms with a Do not disturb sign for now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "If the Do not disturb sign is up, skip that room.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "I’ll skip those rooms.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-hotel-housekeeping-shift.dnd.response.mp3"
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.broken",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構飯店擔任房務員。",
+        "zh-Hans": "你在虚构酒店担任客房服务员。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "發現損壞物品要回報",
+            "zh-Hans": "发现损坏物品要汇报"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "損壞物品要自行丟棄",
+            "zh-Hans": "损坏物品要自行丢弃"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "損壞物品不用處理",
+            "zh-Hans": "损坏物品不用处理"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "發現損壞物品要回報。",
+        "zh-Hans": "发现损坏物品要汇报。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please report anything that’s broken.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Let me know if you find anything broken.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Report any broken items you find.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "I’ll report it.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-hotel-housekeeping-shift.broken.response.mp3"
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.towel",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "房客在走廊與你說話，備品車在一旁。",
+        "zh-Hans": "房客在走廊与你说话，备品车在一旁。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "房客再要一條毛巾",
+            "zh-Hans": "房客再要一条毛巾"
+          }
+        },
+        {
+          "id": "two-towels",
+          "correct": false,
+          "text": {
+            "zh-Hant": "房客再要兩條毛巾",
+            "zh-Hans": "房客再要两条毛巾"
+          }
+        },
+        {
+          "id": "no-towel",
+          "correct": false,
+          "text": {
+            "zh-Hant": "房客不需要額外毛巾",
+            "zh-Hans": "房客不需要额外毛巾"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "房客再要一條毛巾。",
+        "zh-Hans": "房客再要一条毛巾。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could I have another towel, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Can I get one more towel?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "May I have an extra towel, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Certainly, here you are.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-hotel-housekeeping-shift.towel.response.mp3"
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.later",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在房門口詢問能否進房整理，房客在房內。",
+        "zh-Hans": "你在房门口询问能否进房整理，房客在房内。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "房客請稍後再來",
+            "zh-Hans": "房客请稍后再来"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "房客請現在進房",
+            "zh-Hans": "房客请现在进房"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "房客請取消預約",
+            "zh-Hans": "房客请取消预约"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "房客請稍後再來。",
+        "zh-Hans": "房客请稍后再来。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could you come back later?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Can you come back a bit later, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null
+        },
+        {
+          "role": "review",
+          "text": "Would you mind coming back later?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Certainly, I’ll come back later.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-hotel-housekeeping-shift.later.response.mp3"
+      }
+    }
+  ]
+}
