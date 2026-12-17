@@ -107,13 +107,16 @@
       ],
       "phrasings": [
         {
-          "text": "在留カードと学生証を見せてください。"
+          "text": "在留カードと学生証を見せてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードと学生証をお願いします。"
+          "text": "在留カードと学生証をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードと学生証をご提示ください。"
+          "text": "在留カードと学生証をご提示ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {
@@ -363,13 +366,16 @@
       ],
       "phrasings": [
         {
-          "text": "キャッシュカードはご住所に郵送します。"
+          "text": "キャッシュカードはご住所に郵送します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "カードはご登録の住所へお送りします。"
+          "text": "カードはご登録の住所へお送りします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "キャッシュカードはご自宅にお届けします。"
+          "text": "キャッシュカードはご自宅にお届けします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "response": {

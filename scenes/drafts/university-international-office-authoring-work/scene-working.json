@@ -47,13 +47,16 @@
       ],
       "phrasings": [
         {
-          "text": "在留カードのコピーを提出してください。"
+          "text": "在留カードのコピーを提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードの写しを出してください。"
+          "text": "在留カードの写しを出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードのコピーをお願いします。"
+          "text": "在留カードのコピーをお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {

@@ -287,13 +287,16 @@
       ],
       "phrasings": [
         {
-          "text": "在留カードを見せていただけますか。"
+          "text": "在留カードを見せていただけますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードを確認してもよろしいですか。"
+          "text": "在留カードを確認してもよろしいですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         },
         {
-          "text": "在留カードを拝見できますか。"
+          "text": "在留カードを拝見できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
         }
       ],
       "explanation": {

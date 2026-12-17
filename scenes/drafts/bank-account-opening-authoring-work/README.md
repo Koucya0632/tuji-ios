@@ -14,11 +14,11 @@
 
 ## 固定 SHA-256
 
-- scene-working.json 現行 `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`；補錄詞條前歷史版 `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`
+- scene-working.json 先前版本 `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`；補錄詞條前歷史版 `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`
 - review-sidecar.json `18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179`
 - audio-evidence.json `6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b`
 - validator.log（歷史）`951a4f38e8c79c99494848bca2a36e6d32a73ecf4fc139bc28c494def6c3056c`
-- validator-wordids-2026-12-17.log（現行）`dd04ace8f320bf1b647c53004779ff5726ac691dd25a6a3921ba66a383fe065a`
+- validator-wordids-2026-12-17.log（詞條補錄時歷史版）`dd04ace8f320bf1b647c53004779ff5726ac691dd25a6a3921ba66a383fe065a`
 
 ## 六筆聲線來源補齊（待獨立審查）
 
@@ -28,6 +28,12 @@
 
 ### 圖鑑詞條工作稿補錄（待獨立複核）
 
-本工作包在 documents、seal-signature-guidance、card-delivery 三題補入四個有固定日本方向公開詞頭及同題問法依據的 `wordIds` 草稿；[逐筆證據](wordids-evidence-2026-12-17.json) SHA-256 `8fded1d0bf58cbce133c3d732a603acce2193c6f4c5e9d2554ae8b9d61d9bf5f`。`scene-working.json` 本次前 SHA-256 `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`，本次後 `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`；先前審查與驗證僅適用此前固定版本；現行版本已另行執行隔離驗證，仍未通過。
+本工作包在 documents、seal-signature-guidance、card-delivery 三題補入四個有固定日本方向公開詞頭及同題問法依據的 `wordIds` 草稿；[逐筆證據](wordids-evidence-2026-12-17.json) SHA-256 `8fded1d0bf58cbce133c3d732a603acce2193c6f4c5e9d2554ae8b9d61d9bf5f`。`scene-working.json` 本次前 SHA-256 `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`，本次後 `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`；先前審查與驗證僅適用此前固定版本；詞條補錄版本當時另行執行隔離驗證，仍未通過；最新驗證見下方聲線補錄。
 
 此為內容部工作候選，不是使用者對詞條綁定的採用。詞義與問句相符不等於答前可見：候選須限答後，而現工作包尚不能表達該顯示時序，防洩答、實際 UI、圖片、權利與母語均待驗。其餘三題未湊詞，原因見證據；本包仍不可發布。
+
+### 既有清冊聲線補錄（待獨立複核）
+
+此前缺口以同題逐字、同版題級收件、選用音檔 bytes SHA 與製音清冊核對後，補入 6 筆清冊所記聲線；[逐筆證據](../voice-unmatched-16-2026-12-17/evidence.json) SHA `d203c7f8deb6b0da66a857e4fdaa2d7db5d8856fbc803bc9ead7826d1698a58e`。修改前場面 SHA `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`，現行 `bed0b2b8a3ca5bfe96b41aaabe9c45e6945b18e15ebe048bd77e6d9b1e8aa0d9`。先前各驗證與審查為各自固定的歷史版本；現行[隔離日誌](validator-voice-unmatched-2026-12-17.log) SHA `dd04ace8f320bf1b647c53004779ff5726ac691dd25a6a3921ba66a383fe065a`，exit 1、60 行，仍未通過。
+
+相同首問／複習聲線的已知紀錄逐筆列於證據（本場 12 筆，須依正式角色判定規則適用）；日誌未列不代表已通過。來源清冊候選狀態、音訊聽審及權利未因此變更。海灘及其他待決不受此更動；不可發布。

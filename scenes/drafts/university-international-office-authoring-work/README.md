@@ -14,7 +14,7 @@
 
 ## 固定 SHA-256
 
-- scene-working.json `10e41f7d3dbe9a6c04a05935338b41481123b4aa33834ce6b88c5b3c9051f01b`
+- scene-working.json 歷史版 `10e41f7d3dbe9a6c04a05935338b41481123b4aa33834ce6b88c5b3c9051f01b`
 - review-sidecar.json `f4caccd896fedbae105ae5ee1c38d36ea7ff38c50afc68cf2429fa75ca9e7d06`
 - audio-evidence.json `e7b023d5d1539183b950fe3f12cd85e74b55987b260c0b5b3e50915c7ee083ac`
 - validator.log `4ebca09036e19a9ee96a05fb83025a09461f02b2469c88ba202ec6b172cf3a55`
@@ -22,3 +22,9 @@
 ## 同版清冊聲線補齊（待獨審）
 
 本次依逐題同版收件、文字、選用音檔 SHA 與固定製音清冊，補入 6 筆清冊記載聲線；逐筆來源及限制見[批次來源紀錄](../voice-manifest-batch-2026-12-17/README.md)。補欄前本場工作稿 SHA `8f86c5ecf008338e2c5ba8f80a5c1a97ca48b566c4c02461cc8244c4db4b69c5` 為歷史版，先前獨審不自動涵蓋本次更動。重新隔離驗證仍有 72 行問題；輸出與補欄前相同不代表已通過。這一場已知 10 筆複習問法與首問法清冊聲線相同；若角色映射為 clerk／staff，現行規則要求不同聲線，正式角色、後續處理及實際聲音仍待核；未列入日誌者不能稱為已檢出。既有音訊證據檔是補欄前快照，新增證據以批次紀錄為準。未改音檔或題目 ID，未播放／解碼。
+
+### 既有清冊聲線補錄（待獨立複核）
+
+此前缺口以同題逐字、同版題級收件、選用音檔 bytes SHA 與製音清冊核對後，補入 3 筆清冊所記聲線；[逐筆證據](../voice-unmatched-16-2026-12-17/evidence.json) SHA `d203c7f8deb6b0da66a857e4fdaa2d7db5d8856fbc803bc9ead7826d1698a58e`。修改前場面 SHA `10e41f7d3dbe9a6c04a05935338b41481123b4aa33834ce6b88c5b3c9051f01b`，現行 `7a5985caec58c548c30f233893eac326f68ac6d4f42cbe227ca9ffd57622b478`。先前各驗證與審查為各自固定的歷史版本；現行[隔離日誌](validator-voice-unmatched-2026-12-17.log) SHA `4ebca09036e19a9ee96a05fb83025a09461f02b2469c88ba202ec6b172cf3a55`，exit 1、72 行，仍未通過。
+
+相同首問／複習聲線的已知紀錄逐筆列於證據（本場 12 筆，須依正式角色判定規則適用）；日誌未列不代表已通過。來源清冊候選狀態、音訊聽審及權利未因此變更。海灘及其他待決不受此更動；不可發布。
