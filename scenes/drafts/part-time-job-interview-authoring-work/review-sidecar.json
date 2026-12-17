@@ -2415,5 +2415,13 @@
       "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3"
     }
-  ]
+  ],
+  "residence_2026_12_18_direction": {
+    "scope": "使用者指示先依建議方向推進；來源建議先評估 B，非專業或母語審核通過",
+    "source": "jp-interview-residence-options-review-2026-12-16/index.html",
+    "source_sha256": "d3d80bddf50d4320cea5402429b5087e6b6cb02000f652628db7e7fbb088864d",
+    "direction": "B 選考面試口頭確認，不要求選考出示在留卡；新問法、新 ID、文字和語音重製與審查待完成",
+    "normalized_sha256": "e34f3f668bcba4f7af3bf8486a7fe2a55bd47e246c1d5d60e24a2fcb99b75db0",
+    "prior_sidecar_sha256": "602d85cd5cec1bc2305d89e3e7a0bafd097f1eedf510f6e0371507f163c5525a"
+  }
 }

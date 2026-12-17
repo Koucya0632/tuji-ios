@@ -36,7 +36,7 @@
 | [ic-card-top-up](ic-card-top-up-normalized-working.md) | topup-04 既有題前視覺線索風險未解；三版 stable ID／位置與屏幕狀態需保留。 | `fa22b264ea0dacfc0b9c3eb3f562d0d812823a244ab214f6b8f69ce5dec98178` |
 | [izakaya-floor-shift](izakaya-floor-shift-normalized-working.md) | 顧客／店員角色及答後行動時序須核，不得把回答當完成服務。 | `8c8234a75f91acb0b8417955b2f5e07a32dee5b85ce4353cfd132a0064378ee5` |
 | [konbini-cashier-shift](konbini-cashier-shift-normalized-working.md) | 店員／顧客角色與答後操作時序需映射，真設備及圖片權利待核。 | `077c80f41a704f30c90602b6041139922744b2bbac92a4830facaa72d647c802` |
-| [part-time-job-interview](part-time-job-interview-normalized-working.md) | residence 示卡時序 A/B/C 原始裁決未核到；不可猜或以舊問法視為定稿。 | `75ffe959b2e8b142e5a25112d61777e32d7be1e82004b581e4a648abe7a50157` |
+| [part-time-job-interview](part-time-job-interview-normalized-working.md) | residence 使用者於 12/18 指示先依建議評估 B（面試口頭確認）；新文案、題 ID／聲音及專業審查未完成，舊問法非定稿。 | `e34f3f668bcba4f7af3bf8486a7fe2a55bd47e246c1d5d60e24a2fcb99b75db0` |
 | [real-estate-agent](real-estate-agent-normalized-working.md) | 7 題正選 ID 已由固定內容映射；連帯保証人術語修訂待用戶決定。 | `d429da45c3c5feac12aa985465dc017bff4de7a9b4cfe88a84f80f930cae2af4` |
 | [resort-housekeeping-shift](resort-housekeeping-shift-normalized-working.md) | amenities／備品語義待審；浴場 23:00 歷史個案不可題前展示。 | `7a60320de5cd920eeb46775642f95390b5bdf5b8595a754cda0b7fa03525a4ef` |
 | [restaurant-waitlist](restaurant-waitlist-normalized-working.md) | estimated-wait 中性題前已採用，須保留三語及原 A 音段；舊題前不可回填。 | `a565fc558af47f561a09c37abeafeec2701afcf4258884d331a55d3636ca5913` |

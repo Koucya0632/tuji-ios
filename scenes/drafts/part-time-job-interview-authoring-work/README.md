@@ -42,3 +42,7 @@
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `9c68c64e0c9804a4b3bd1c6f50d11536a10d76dd72aef715a39ac6e561f63bb2`，現行 SHA `5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `4c3acc7c2b63f0d128079bb00354a88e1df9f9875d9f53e58991d22bfe08e8d2`，exit 1。不可發布，仍須獨立複核。
 
 英文標題／摘要線索：側車補記直接對應唯一正選主題的英文詞語、正誤選項及保守題前顯示建議；詞語未必給完整答案，盲測與 App 時序待審。側車前版 SHA `fd28b9c116d8bf9d411e7660c9ea83c126b41f3e59cb89aef5c6874f73fe89be`，現行 SHA `602d85cd5cec1bc2305d89e3e7a0bafd097f1eedf510f6e0371507f163c5525a`；待獨立複核。
+
+2026-12-18：使用者指示先依建議方向推進，residence 依來源建議先評估 B，逐字示意及待重製事項見[逐題工作稿](../part-time-job-interview-normalized-working.md) SHA `e34f3f668bcba4f7af3bf8486a7fe2a55bd47e246c1d5d60e24a2fcb99b75db0`；[側車](review-sidecar.json) SHA `ab92f639503605a04e1af8c5e103a6aa937942b528fe86c4eeaacd62f61d2390`。這是製作方向，不代表用戶已審新聲音、專業／母語或 App 已驗；原題及原音保留。
+
+2026-12-18 B 方向補成[完整新題候選](../jp-interview-oral-residence-question-candidate-2026-12-18.md)，SHA `418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f`；僅隔離草稿，原題及原音不改，新 ID、音訊、使用者／母語／專業及防洩答均待審。

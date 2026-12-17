@@ -50,12 +50,21 @@
 
 ## part-time-job-interview.residence
 
-**版本釐清：** `native-semantic-gaps-handoff-2026-12-16/README.md` 曾記有後續裁決；`jp-interview-residence-options-review-2026-12-16` 選項頁與待辦仍列 A／B／C 待決，兩處狀態有衝突。目前未核到使用者對 A／B／C 的原始選擇，不可假定已定；原題及音訊既有採用範圍保留。
+**歷史版本釐清（2026-12-18 指示前）：** `native-semantic-gaps-handoff-2026-12-16/README.md` 曾記有後續裁決；`jp-interview-residence-options-review-2026-12-16` 選項頁與待辦仍列 A／B／C 待決，兩處狀態有衝突。目前未核到使用者對 A／B／C 的原始選擇，不可假定已定；原題及音訊既有採用範圍保留。
 
 - 已收題版 `ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b`；來源版 `e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240`；題級可採用，未記逐語審核。
-- **時序阻擋**：以下是歷史題版，面試階段查看在留卡與官方選考指引有待處理；A／B 方案仍待使用者及適當專業審查，不得當已決或定稿。
+- **時序阻擋**：以下為歷史題版；使用者指示先依建議 B 推進，具體文字仍須專業／母語及版本審查，不得視為正式定稿。
 - 題前（歷史版本）：{"en": "You are interviewing at a fictional restaurant. The manager speaks.", "zh-Hans": "你在虚构餐饮店面试，店长开始说话。", "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"}
 - 各語選項及答後：{"en": {"after_feedback": "Ask to see your residence card", "before": "At the interview, you have your residence card with you.", "choices": [{"id": "a", "text": "Ask to see your residence card"}, {"id": "b", "text": "Ask you to complete a roster"}, {"id": "c", "text": "Ask for your student ID"}]}, "zh-Hans": {"after_feedback": "请你出示在留卡供确认", "before": "你在面试，随身带着自己的在留卡。", "choices": [{"id": "a", "text": "请你出示在留卡供确认"}, {"id": "b", "text": "请你填班表"}, {"id": "c", "text": "请你交学生证"}]}, "zh-Hant": {"after_feedback": "請你出示在留卡供確認", "before": "你在面試，隨身帶著自己的在留卡。", "choices": [{"id": "a", "text": "請你出示在留卡供確認"}, {"id": "b", "text": "請你填班表"}, {"id": "c", "text": "請你交學生證"}]}}
+
+**2026-12-18 建議方向 B：** 使用者指示「先按你的建議去做」，依來源頁「建議先評估 B」先按選考面試中口頭確認的方向製作；此為方向授權，非已完成專業審核或聲音審查。來源 `jp-interview-residence-options-review-2026-12-16/index.html` SHA `d3d80bddf50d4320cea5402429b5087e6b6cb02000f652628db7e6b6cb088864d`。來源頁示意三句，尚非最終錄音稿：
+
+1. 在留資格と、必要な就労の許可について口頭で確認してもよろしいですか。
+2. 在留資格や就労に必要な許可について、口頭でお伺いできますか。
+3. お仕事に必要な在留資格や許可について、口頭で確認できますか。
+
+示意回應：はい、必要な情報をお伝えします。正選方向：口頭確認在留資格與相關許可／口头确认在留资格与相关许可／Ask to confirm residence status and relevant permissions orally。干擾選項、三語答後與完整題型尚須重寫並審查，不推定工作資格。問意改變須另定新題 ID；p1／p2、新 p3 快語音與混音及回應音需新製、用戶及母語審查，不能沿用舊示卡音。原已審題及音檔僅作歷史保留；不得發布。
+
 - 來源內部正選 ID：`a`。
 - 回應：はい、こちらです。
 - 題後狀態（內部）："理解指示並按本店操作；僅示意，不執行現實操作。"
