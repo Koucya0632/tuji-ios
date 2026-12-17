@@ -1,0 +1,20 @@
+# au-beach-lifeguard：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成 schema 3 稿；題前／答後、原始版本、視覺三版、回應譯文、動作及時序保存在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+
+固定來源 SHA `f661f7f78a204dc72b4ded81f201bcaf388bd737c35a4f55f8ae02c90b9ac343`、原始收件／範圍 `見側車逐筆收件及來源 evidence`、隔離候選 SHA `不使用原生候選，見整合來源`；本包 6 題及候選來源與版本固定在側車。繁簡文字與穩定正選按可核來源保留；日文字幕採用不擴大到日文選項、介面或畫面。return-flags 繁簡安全補充完整留側車，答對、答錯、跳過後立即顯示，不得刪除或延後；skip 進度與跨題顯示待決。v4 原收件題版與較新安全整合版不同，source_version 相同不構成同版採用；已採安全補充另依實際決定。救生員角色不能偷換。
+
+`schemaVersion: 3`、`revision: 1` 僅目標格式及初版，不代表可發布。客群、權益沿隔離來源待正式核定；title、summary、wordIds 不假填，沒有可靠正式問法 ID 或角色時留空而不偷換。無聲畫面完整版本保留側車，未放佔位畫面冒充可操作；原題 ID 不變。舊例與待決文字不得作發布定案，圖片、角色、內容安全、字幕及動作時序待核。
+
+`audio-evidence.json` 固定 24 筆有聲音軌文字、來源及 SHA；工作檔僅核 bytes 並複製，不播放、解碼或生成。無聲題不造音檔；聲線若無充分證據保留未定，不以雜湊冒稱已聽審、授權或擴大免重聽。
+
+## 隔離純資料驗證
+
+臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整日誌](validator.log)有 44 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色、無聲畫面或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不能推為通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+
+## 固定 SHA-256
+
+- scene-working.json `0cc2375867bea151d4baf7416a6eba1a3cf88b1be34fc8194cad29f2a894d4ed`
+- review-sidecar.json `505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b`
+- audio-evidence.json `32201e0c5760d7085212ab3d6cf28d82d8b623db983ba33b1badd24f43ab157a`
+- validator.log `930c89f06d0936174ee516a2942d338af79a8fe2b728aa95f3dc4c3af1821052`

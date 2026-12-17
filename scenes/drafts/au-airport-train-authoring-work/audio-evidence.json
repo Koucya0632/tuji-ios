@@ -1,0 +1,163 @@
+{
+  "clips": [
+    {
+      "question_id": "au-airport-train.airport-01",
+      "candidate_track_id": "au-airport-train.airport-01.p1",
+      "text": "Tap your card to enter.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb",
+      "working_file": "feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-01",
+      "candidate_track_id": "au-airport-train.airport-01.p2",
+      "text": "Please tap on at the gate.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9",
+      "working_file": "a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-01",
+      "candidate_track_id": "au-airport-train.airport-01.p3",
+      "text": "Tap your card at the reader to go in.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "30d7d7e89197be5cb2a52e15c3b6e469d1a9d23acee00917fee9dc2071bf07f0",
+      "working_file": "30d7d7e89197be5cb2a52e15c3b6e469d1a9d23acee00917fee9dc2071bf07f0.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-02",
+      "candidate_track_id": "au-airport-train.airport-02.p1",
+      "text": "For this trip, there's a station access fee on top of the train fare.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70",
+      "working_file": "37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-02",
+      "candidate_track_id": "au-airport-train.airport-02.p2",
+      "text": "For your trip, the airport station fee is extra to the train fare.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae",
+      "working_file": "a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-02",
+      "candidate_track_id": "au-airport-train.airport-02.p3",
+      "text": "This trip also has an airport station access fee on top of the fare.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "0445775745823677298f4702e1ad241847d37f7b8910126b5e34689a00d27621",
+      "working_file": "0445775745823677298f4702e1ad241847d37f7b8910126b5e34689a00d27621.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-02",
+      "type": "response",
+      "text": "I understand.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "0e6e41db5bfd7de8ca720df0b90bab6790f107d166eb5dfaa5eb989fb5c3dbf4",
+      "working_file": "au-airport-train.airport-02.response.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-03",
+      "candidate_track_id": "au-airport-train.airport-03.p1",
+      "text": "Where are you travelling to?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea",
+      "working_file": "d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-03",
+      "candidate_track_id": "au-airport-train.airport-03.p2",
+      "text": "Which station are you going to?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421",
+      "working_file": "684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-03",
+      "candidate_track_id": "au-airport-train.airport-03.p3",
+      "text": "Where would you like to go?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "039cc1ee517040eb4139609af992373efa244c2209aec6d0fe9945c6f14b653d",
+      "working_file": "039cc1ee517040eb4139609af992373efa244c2209aec6d0fe9945c6f14b653d.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-03",
+      "type": "response",
+      "text": "Parramatta.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "f7129f521b9af02aa1bfd52cdb88419d22d230133a966295a2d7830514bb8a4b",
+      "working_file": "au-airport-train.airport-03.response.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-04",
+      "candidate_track_id": "au-airport-train.airport-04.p1",
+      "text": "Change trains at Central.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480",
+      "working_file": "3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-04",
+      "candidate_track_id": "au-airport-train.airport-04.p2",
+      "text": "You'll need to change at Central.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee",
+      "working_file": "0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-04",
+      "candidate_track_id": "au-airport-train.airport-04.p3",
+      "text": "At Central, transfer to the other train.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "876ead92348ea23efb95c77acbb491e28e151580c11740cc4106c616f6b77e86",
+      "working_file": "876ead92348ea23efb95c77acbb491e28e151580c11740cc4106c616f6b77e86.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-04",
+      "type": "response",
+      "text": "Change at Central.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "32255efb2f3baac5dcac687fdd64d5b50acde6513114d49643ebbf5fb8c67f47",
+      "working_file": "au-airport-train.airport-04.response.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-05",
+      "candidate_track_id": "au-airport-train.airport-05.p1",
+      "text": "Remember to tap off when you leave the station.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9",
+      "working_file": "9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-05",
+      "candidate_track_id": "au-airport-train.airport-05.p2",
+      "text": "Tap off at the exit gate.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3",
+      "working_file": "3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3.mp3"
+    },
+    {
+      "question_id": "au-airport-train.airport-05",
+      "candidate_track_id": "au-airport-train.airport-05.p3",
+      "text": "Don't forget to tap off as you exit.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "station-staff",
+      "sha256": "8e69814db5fbc160511acdc8e84db438b84844498f5481347749ffa3dfe5f4a2",
+      "working_file": "8e69814db5fbc160511acdc8e84db438b84844498f5481347749ffa3dfe5f4a2.mp3"
+    }
+  ]
+}

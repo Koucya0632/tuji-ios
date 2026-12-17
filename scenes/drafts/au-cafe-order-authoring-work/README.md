@@ -1,0 +1,20 @@
+# au-cafe-order：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成 schema 3 稿；題前／答後、原始版本、視覺三版、回應譯文、動作及時序保存在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+
+固定來源 SHA `見側車固定來源`、原始收件／範圍 `0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d`、隔離候選 SHA `c5a4c410609226e1cf8b2ee8980548bcae421ec82b30c28ec880020b656a3195`；本包 6 題及候選來源與版本固定在側車。繁簡文字與穩定正選按可核來源保留；日文字幕採用不擴大到日文選項、介面或畫面。虛構週末 10% 附加費告示必須預先顯示；不得把接受等同付款。milk 等差異待審。order 題 v5 manifest 的來源版本與原收件不同，保留兩者並待獨審核定，不推跨版採用；其餘五題來源版本相符。
+
+`schemaVersion: 3`、`revision: 1` 僅目標格式及初版，不代表可發布。客群、權益沿隔離來源待正式核定；title、summary、wordIds 不假填，沒有可靠正式問法 ID 或角色時留空而不偷換。無聲畫面完整版本保留側車，未放佔位畫面冒充可操作；原題 ID 不變。舊例與待決文字不得作發布定案，圖片、角色、內容安全、字幕及動作時序待核。
+
+`audio-evidence.json` 固定 24 筆有聲音軌文字、來源及 SHA；工作檔僅核 bytes 並複製，不播放、解碼或生成。無聲題不造音檔；聲線若無充分證據保留未定，不以雜湊冒稱已聽審、授權或擴大免重聽。
+
+## 隔離純資料驗證
+
+臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[完整日誌](validator.log)有 38 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色、無聲畫面或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不能推為通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+
+## 固定 SHA-256
+
+- scene-working.json `160deefb1c55c8d55fc531ea7eba50c7250b11c18a561db88896acf8b2ccc15e`
+- review-sidecar.json `239d2055c07426be3414441c3911e00cdef5ad400dbb2cd8817d229dddb830a2`
+- audio-evidence.json `58e0ca300a3f6b6cdae45658c4edd58eea738bf0fc3e96d63e75cccb35a6f2c7`
+- validator.log `ff8e92cbf98d9435b00b0ac35867f9836d93b66efbc48e11b3e3881f3fccb710`

@@ -1,0 +1,30 @@
+au-airport-train.json: title must be { zh-Hant, zh-Hans }
+au-airport-train.json: summary must be { zh-Hant, zh-Hans }
+au-airport-train.airport-01.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-01.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-01.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-01: response.text is empty
+au-airport-train.airport-01: wordIds must be an array
+au-airport-train.airport-02.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-02.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-02.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-02: wordIds must be an array
+au-airport-train.airport-03.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-03.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-03.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-03: wordIds must be an array
+au-airport-train.airport-04.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-04.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-04.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-04: wordIds must be an array
+au-airport-train.airport-05.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-05.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-05.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-airport-train.airport-05: response.text is empty
+au-airport-train.airport-05: wordIds must be an array
+au-airport-train.airport-06: needs at least 3 phrasings, has 0
+au-airport-train.airport-06: needs exactly 1 first phrasing, has 0
+au-airport-train.airport-06: needs at least 2 review phrasings, has 0
+au-airport-train.airport-06: needs a review phrasing with speed fast and ambience true
+au-airport-train.airport-06: response.text is empty
+au-airport-train.airport-06: wordIds must be an array

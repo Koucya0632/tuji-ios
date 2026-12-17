@@ -1,0 +1,2469 @@
+{
+  "candidate_evidence": {
+    "english_goal_choice_explanation": "not provided; do not fabricate",
+    "not_added_to_catalog": true,
+    "questions": [
+      {
+        "atlas": {
+          "candidates": [
+            {
+              "binding": "候選；正式綁定及地區圖片待核",
+              "id": "passport",
+              "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+              "image_verdict": "本機歷史候選為日本護照外觀，hash僅吻合URL前綴；需中性或符合旅客的版本，CDN未讀取",
+              "presentation_policy": "完成核對且答後展示",
+              "word": "passport"
+            }
+          ],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-hostel-check-in.passport",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078"
+        },
+        "reviewed_followup_action": {
+          "ja": "パスポートを提示する",
+          "zh-Hans": "出示护照",
+          "zh-Hant": "出示護照"
+        },
+        "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p1.mp3",
+              "audio_pointer": "/5/scenes/3/questions/0/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:181e499059a515ac88584f8096fe22b7e378f12efa8ff78f9d045f4a0a1c5d42",
+              "identity": {
+                "audio_sha256": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.passport",
+                "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+                "text_en": "Could I see your passport, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "パスポートを見せていただけますか。",
+              "text_pointer": "/5/scenes/3/questions/0/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p2.mp3",
+              "audio_pointer": "/5/scenes/3/questions/0/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:44c094cac77e9376476f302a06e558cce69b095f42eaea084906e228e3eb27e7",
+              "identity": {
+                "audio_sha256": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.passport",
+                "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+                "text_en": "May I see your passport?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "パスポートを見せていただけますか。",
+              "text_pointer": "/5/scenes/3/questions/0/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.passport-p3.mp3",
+              "audio_pointer": "/5/scenes/3/questions/0/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:b2ed80bf19e8a358b55192aefce42a1f7a2a3e8260c9d8842d19280cd3ef1470",
+              "identity": {
+                "audio_sha256": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.passport",
+                "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+                "text_en": "Can you show me your passport, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "パスポートを見せていただけますか。",
+              "text_pointer": "/5/scenes/3/questions/0/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-response.mp3",
+              "audio_pointer": "/5/scenes/3/questions/0/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:d5bb569b517f1ea2b188e43e282bf915298c9686e1dd02bfa8a5d2fa2f34bb86",
+              "identity": {
+                "audio_sha256": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hostel-check-in.passport",
+                "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+                "text_en": "Here it is."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "こちらです。",
+              "text_pointer": "/5/scenes/3/questions/0/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hant",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hans",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-hostel-check-in.key-deposit",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7"
+        },
+        "reviewed_followup_action": null,
+        "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p1.mp3",
+              "audio_pointer": "/5/scenes/3/questions/1/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:99fc600762e629d385736482a20039702b19bfc4973eb1aedd7bc534833f34b4",
+              "identity": {
+                "audio_sha256": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.key-deposit",
+                "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+                "text_en": "There’s a twenty-dollar deposit for the key card."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "キーカードには20ドルの預かり金が必要です。",
+              "text_pointer": "/5/scenes/3/questions/1/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p2.mp3",
+              "audio_pointer": "/5/scenes/3/questions/1/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:49e81692496492da037e7168540c2c0a390bf9d036fff421e18d1508dc6dbbca",
+              "identity": {
+                "audio_sha256": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.key-deposit",
+                "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+                "text_en": "The key card has a twenty-dollar deposit."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "キーカードには20ドルの預かり金が必要です。",
+              "text_pointer": "/5/scenes/3/questions/1/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.key-deposit-p3.mp3",
+              "audio_pointer": "/5/scenes/3/questions/1/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:f5eac67519d929de164684de433da5e86b8f94ed6e8e851d77cc8feb93b38a2b",
+              "identity": {
+                "audio_sha256": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.key-deposit",
+                "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+                "text_en": "We take a twenty-dollar key-card deposit."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "キーカードの預かり金として20ドルをお預かりします。",
+              "text_pointer": "/5/scenes/3/questions/1/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-response.mp3",
+              "audio_pointer": "/5/scenes/3/questions/1/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:81fabff69018e66bf58d1acf8be575d6c5acaa973098272a7633fb78295fe146",
+              "identity": {
+                "audio_sha256": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hostel-check-in.key-deposit",
+                "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+                "text_en": "Okay, thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "分かりました。ありがとうございます。",
+              "text_pointer": "/5/scenes/3/questions/1/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hant",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hans",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-hostel-check-in.checkout",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892"
+        },
+        "reviewed_followup_action": null,
+        "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p1.mp3",
+              "audio_pointer": "/5/scenes/3/questions/2/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:865de2f38dd9ec35b2d8d09d07582609cff29e8d314eb54b585b122e54b75432",
+              "identity": {
+                "audio_sha256": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.checkout",
+                "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+                "text_en": "Check-out is at ten a.m."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "チェックアウトは午前10時です。",
+              "text_pointer": "/5/scenes/3/questions/2/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p2.mp3",
+              "audio_pointer": "/5/scenes/3/questions/2/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1bb6923154e408d4d7ce3becb509ee0b6fecd72dece1a594d2e5dddd1d38675f",
+              "identity": {
+                "audio_sha256": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.checkout",
+                "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+                "text_en": "You need to check out by ten in the morning."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "午前10時までにチェックアウトしてください。",
+              "text_pointer": "/5/scenes/3/questions/2/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.checkout-p3.mp3",
+              "audio_pointer": "/5/scenes/3/questions/2/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:3b72eada3e7c17cd61d596ac2e9904489a6a7f1c25df6b3c3bc618c004474508",
+              "identity": {
+                "audio_sha256": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.checkout",
+                "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+                "text_en": "Check-out time is ten a.m."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "チェックアウトの時間は午前10時です。",
+              "text_pointer": "/5/scenes/3/questions/2/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-response.mp3",
+              "audio_pointer": "/5/scenes/3/questions/2/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:1dd9155dcd197480bef823fb7d75cdf19a348eedce79c3398d7bc4967b292986",
+              "identity": {
+                "audio_sha256": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hostel-check-in.checkout",
+                "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+                "text_en": "Ten a.m., thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "午前10時ですね。ありがとうございます。",
+              "text_pointer": "/5/scenes/3/questions/2/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hant",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hans",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-hostel-check-in.bed",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889"
+        },
+        "reviewed_followup_action": null,
+        "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p1.mp3",
+              "audio_pointer": "/5/scenes/3/questions/3/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:07c262c2b2df076ee51f7e73030836855b7bfb1eec04157ee8657dcc625161d5",
+              "identity": {
+                "audio_sha256": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.bed",
+                "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+                "text_en": "You’re in room four, bottom bunk."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "4号室の二段ベッドの下段です。",
+              "text_pointer": "/5/scenes/3/questions/3/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p2.mp3",
+              "audio_pointer": "/5/scenes/3/questions/3/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:952562ed155d32ffc73d886ceb49ff3fd6cdf09c195678515444f31e34e218f9",
+              "identity": {
+                "audio_sha256": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.bed",
+                "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+                "text_en": "Your bed is the bottom bunk in room four."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "お客様のベッドは4号室の二段ベッドの下段です。",
+              "text_pointer": "/5/scenes/3/questions/3/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.bed-p3.mp3",
+              "audio_pointer": "/5/scenes/3/questions/3/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:2eb531645269e6ffbe3e6bba220e8d61ddd625cad5e10ec4b1bec2c1aa5a3a90",
+              "identity": {
+                "audio_sha256": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.bed",
+                "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+                "text_en": "Room four, bottom bunk is yours."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "4号室の二段ベッドの下段がお客様のベッドです。",
+              "text_pointer": "/5/scenes/3/questions/3/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-response.mp3",
+              "audio_pointer": "/5/scenes/3/questions/3/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:28f19d80fe694fa94dda06bfa792c4004c7c1fdbb41cbf49295a3bc3897b2765",
+              "identity": {
+                "audio_sha256": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hostel-check-in.bed",
+                "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+                "text_en": "Room four, bottom bunk."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "4号室の下段ですね。",
+              "text_pointer": "/5/scenes/3/questions/3/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hant",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hans",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-hostel-check-in.wifi",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc"
+        },
+        "reviewed_followup_action": null,
+        "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p1.mp3",
+              "audio_pointer": "/5/scenes/3/questions/4/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:16ac006f61757f663b821eb53424dbb942cd360e96ab55e0e3f77088da3287cf",
+              "identity": {
+                "audio_sha256": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.wifi",
+                "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+                "text_en": "The Wi-Fi password is on the card."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "Wi-Fi のパスワードはカードに書いてあります。",
+              "text_pointer": "/5/scenes/3/questions/4/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p2.mp3",
+              "audio_pointer": "/5/scenes/3/questions/4/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:69b40862d0bc2564a367977cb8aa186573fcad73e88a8646750c5cb4150f3885",
+              "identity": {
+                "audio_sha256": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.wifi",
+                "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+                "text_en": "You’ll find the Wi-Fi password on the card."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "Wi-Fi のパスワードはカードで確認できます。",
+              "text_pointer": "/5/scenes/3/questions/4/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.wifi-p3.mp3",
+              "audio_pointer": "/5/scenes/3/questions/4/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:f68e83bc5ddc8a236341639128c52c3433f0a0c4cc12bc9440f1175fcb383107",
+              "identity": {
+                "audio_sha256": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.wifi",
+                "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+                "text_en": "The password for Wi-Fi is on your card."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "Wi-Fi のパスワードはお客様のカードに書いてあります。",
+              "text_pointer": "/5/scenes/3/questions/4/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-response.mp3",
+              "audio_pointer": "/5/scenes/3/questions/4/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:9d1172e40a718b62fb0fc07aadef12bc7254e42dcf7b08ec0f2a013de0bf6273",
+              "identity": {
+                "audio_sha256": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hostel-check-in.wifi",
+                "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+                "text_en": "Thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ありがとうございます。",
+              "text_pointer": "/5/scenes/3/questions/4/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hant",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hans",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-hostel-check-in.kitchen",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9"
+        },
+        "reviewed_followup_action": null,
+        "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p1.mp3",
+              "audio_pointer": "/5/scenes/3/questions/5/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:45621dc5b556829031eaf8f7e3f3e57a8dc4f19758cc505a06c8bb885beddbc9",
+              "identity": {
+                "audio_sha256": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.kitchen",
+                "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+                "text_en": "The kitchen closes at ten p.m."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "キッチンは午後10時に閉まります。",
+              "text_pointer": "/5/scenes/3/questions/5/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p2.mp3",
+              "audio_pointer": "/5/scenes/3/questions/5/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:5389036584c6913c5a6f39235692a3330f9ebc00c05554c614c823401f7b7928",
+              "identity": {
+                "audio_sha256": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.kitchen",
+                "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+                "text_en": "The kitchen shuts at ten p.m."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "キッチンは午後10時に閉まります。",
+              "text_pointer": "/5/scenes/3/questions/5/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.kitchen-p3.mp3",
+              "audio_pointer": "/5/scenes/3/questions/5/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ef8492bf6b630f0d8092213bc0bc0641aecc0b5c86e64fa98c4afad57d2d9891",
+              "identity": {
+                "audio_sha256": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hostel-check-in.kitchen",
+                "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+                "text_en": "The kitchen closes at ten in the evening."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "キッチンは夜10時に閉まります。",
+              "text_pointer": "/5/scenes/3/questions/5/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-response.mp3",
+              "audio_pointer": "/5/scenes/3/questions/5/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:8851ea103d896c76ba1015b60f30cef35a9dab929d0c64242a17cb927bda2a58",
+              "identity": {
+                "audio_sha256": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hostel-check-in.kitchen",
+                "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+                "text_en": "Ten p.m., thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "537a8a44a12b821456fdc3ed48f360585fb1a61c2fdbc506052d134b01bf48ef",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "午後10時ですね。ありがとうございます。",
+              "text_pointer": "/5/scenes/3/questions/5/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hant",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+            "data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+            "locale_recorded": "zh-Hans",
+            "page": "au-hostel-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9",
+            "question_version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hostel-realistic-v3-review.json",
+            "review_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "source_pins": {
+      "docs/content/scenes-au-travel-01/audio-v2/manifest.json": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-hostel-check-in.json": "210770880da0c074625e6a187843acc14bd43564abdca5a9b00d389c22071cce",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833",
+      "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "summary": "new editorial, Japanese missing and pending review"
+  },
+  "candidate_evidence_sha256": "536526c8b78de14d55b21c26bd433845bbe6fa1f774cfa144d11bf0fb581067f",
+  "source_data_sha256": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "reviews_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "9f2ab1c8078acb4c9ce0ddd2d1b9082bd240d26c320fe28f6daa60100c723559",
+      "index.html": "5834f267ce4450cf8b80e56aa3e210d8eb1a4a199377187ad77f81211e2337d4",
+      "app.js": "f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17",
+      "data.json": "47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161"
+    },
+    "versions": {
+      "au-hostel-check-in.passport": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+      "au-hostel-check-in.key-deposit": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+      "au-hostel-check-in.checkout": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+      "au-hostel-check-in.bed": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+      "au-hostel-check-in.wifi": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+      "au-hostel-check-in.kitchen": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c"
+    }
+  },
+  "source_readme": "# 澳洲青年旅館六題｜獨立實景候選 v3\n\n保留 v2 審稿頁及意見；v3 在同頁開始另一段音訊時暫停前一段，切題或切換說明語言時停止舊播放器。依已確認的 Pub 跳過語義，跳過會清除選項並鎖定提交與選項，重新練習才解除。六題原稿、24 音與背景不變，六個候選版本因介面改動重新計算；原版視覺意見不自動承接。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-hostel-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-hostel-realistic-review-2026-12-04-v3`，正式匯出 `tuji-au-hostel-realistic-v3-review.json`，草稿另存。未修改現行入口、v2 或使用者瀏覽器。\n\n`python3 build.py` 及 `python3 -O build.py` 固定 v2 清冊、背景及原逐題快照／採用匯出，按題、批次、來源 SHA、版本核對；現有產物不符則拒絕覆寫。`python3 test.py` 核六題來源及 24 音 HTTP hash，`node test-dom.js` 核繁簡題目／回饋。`python3 ../hostel-browser-audio-sync-2026-12-04/v3-test-browser.py` 在暫存 Chrome profile、靜音及自動播放允許旗標下，核 48 個題目／語言播放器組、144 個同頁有序播放器切換、切題／語言時停止舊音、錯答／正答及答後跳過鎖定與重練；同一檢查對 v2 因未互斥而失敗。實際輸出靜音，不是主觀音訊聽審。\n\n此候選待另一位獨立審查及使用者確認；審稿頁音訊區包含答後回應播放器，不能把練習面板的狀態測試擴大為整頁或正式 App 的音訊揭示時序。未驗實際下載、多分頁競態、手機、讀屏、素材權利、設備或正式 App。\n",
+  "app_js": "'use strict';\nconst $=id=>document.getElementById(id),mk=(t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst storageKey='tuji-au-hostel-realistic-review-2026-12-04-v3';let data,notes={},raw=null,locked=false,dirty=false,draft=null,previous='0',lastLocale='zh-Hant',activeAudio=null;\nfunction download(text,name){let u=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=mk('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nconst tr=(a,b)=>$('locale').value==='zh-Hans'?b:a;\nfunction lock(msg){locked=true;$('warning').textContent=msg+tr('；停止儲存，請匯出草稿與原始紀錄。','；停止保存，请导出草稿与原始记录。');$('draft').hidden=false}\nwindow.addEventListener('storage',ev=>{if(ev.key===storageKey&&ev.newValue!==raw)lock(tr('另一頁已修改審稿意見','另一页已修改审稿意见'))});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}const q=data.questions[+$('question').value],lang=$('locale').value,root=$('view');root.replaceChildren();document.documentElement.lang=lang;document.title=tr('澳洲青年旅館實景審稿','澳洲青年旅馆实景审稿');$('page-title').textContent=tr('澳洲青年旅館實景風格候選','澳洲青年旅馆实景风格候选');$('page-intro').textContent=tr('虛構旅館、獨立審稿；不辦理真實入住或付款。舊版本審稿及已確認音檔保留。','虚构旅馆、独立审稿；不办理真实入住或付款。旧版本审稿及已确认音档保留。');$('question-label').textContent=tr('題目','题目');$('locale-label').textContent=tr('說明語言','说明语言');$('export').textContent=tr('匯出全部審稿意見','导出全部审稿意见');$('draft').textContent=tr('匯出未儲存草稿','导出未保存草稿');let section=mk('section'),h=mk('h2',q.id);section.append(h);let scene=mk('div');scene.className='scene';let img=mk('img');img.src='background.png';img.alt=tr('虛構澳洲青年旅館接待櫃台與候客區。','虚构澳洲青年旅馆接待柜台与候客区。');scene.append(img);let panel=mk('div');panel.className='screen';panel.append(mk('h3',tr('題前情境','题前情境')),mk('p',q.before[lang]||q.context[lang]||''));let field=mk('fieldset'),legend=mk('legend',tr('聽完後，選出櫃台人員的意思','听完后，选出柜台人员的意思'));field.append(legend);q.choices.forEach(c=>{let label=mk('label');label.className='choice';let radio=mk('input');radio.type='radio';radio.name='choice';radio.value=c.id;label.append(radio,document.createTextNode(' '+(c[lang]||'')));field.append(label)});panel.append(field);let submit=mk('button',tr('確認答案','确认答案')),skip=mk('button',tr('跳過','跳过')),reset=mk('button',tr('重新練習','重新练习')),feedback=mk('div');feedback.setAttribute('role','status');submit.onclick=()=>{let selected=field.querySelector('input:checked');feedback.replaceChildren();if(!selected){feedback.append(mk('p',tr('請先選擇一個答案。','请先选择一个答案。')));return}if(selected.value!==q.correct){feedback.append(mk('p',tr('再試一次。','再试一次。')));return}feedback.append(mk('h3',tr('答對後示範','答对后示范')),mk('p',q.after_feedback?.[lang]||''));if(q.after_correct_case?.[lang])feedback.append(mk('p',q.after_correct_case[lang]));if(q.response?.[lang]||q.response?.spoken_en_AU)feedback.append(mk('p',tr('回應：','回应：')+(q.response?.[lang]||'')+' / '+(q.response?.spoken_en_AU||'')));if(q.localized_action?.[lang])feedback.append(mk('p',(lang==='zh-Hans'?'建议动作：':'建議動作：')+q.localized_action[lang]));};skip.onclick=()=>{field.querySelectorAll('input').forEach(x=>x.checked=false);field.disabled=true;submit.disabled=true;feedback.replaceChildren(mk('p',tr('已跳過本題；沒有辦理入住或付款。','已跳过本题；没有办理入住或付款。')))};reset.onclick=()=>{field.querySelectorAll('input').forEach(x=>x.checked=false);field.disabled=false;submit.disabled=false;feedback.replaceChildren()};panel.append(submit,skip,reset,feedback);scene.append(panel);section.append(scene);root.append(section);\n let sound=mk('section');sound.append(mk('h2',tr('原音訊（供審稿，不代表學習時序）','原音频（供审稿，不代表学习时序）'))); q.audio.forEach(a=>{let p=mk('p',a.label),player=mk('audio');player.controls=true;player.preload='none';player.onplay=()=>{if(activeAudio&&activeAudio!==player)activeAudio.pause();activeAudio=player};player.src='http://127.0.0.1:8766'+a.url;player.setAttribute('aria-label',a.label);sound.append(p,player)});sound.append(mk('p',tr('已確認的音檔不需因新畫面重聽。','已确认的音频不需因新画面重听。')));root.append(sound);\n let rev=mk('section'),key=q.id+'@'+q.version_sha256+'@'+lang,prior=notes[key]||{status:'未審',comment:''};rev.append(mk('h2',tr('本題畫面審稿意見','本题画面审稿意见')));let lab=mk('label',tr('狀態 ','状态 ')),select=mk('select');['未審','可採用','需修改'].forEach(s=>{let op=mk('option',lang==='zh-Hans'?({'未審':'未审','可採用':'可采用','需修改':'需修改'}[s]):s);op.value=s;select.append(op)});select.value=prior.status;lab.append(select);let cl=mk('label',tr('修改意見','修改意见')),ta=mk('textarea');ta.value=prior.comment;cl.append(ta);let msg=mk('p',tr('意見按新版本、題目及語言分開保存。','意见按新版本、题目及语言分别保存。'));msg.setAttribute('role','status');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,locale:lang,status:select.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(storageKey)!==raw){lock(tr('另一頁已修改審稿意見','另一页已修改审稿意见'));return}let n={...notes,[key]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(storageKey,v);raw=v;notes=n;dirty=false;msg.textContent=tr('已儲存；請定期匯出。','已保存；请定期导出。')}catch(e){lock(tr('儲存失敗','保存失败'))}};select.onchange=save;ta.oninput=save;rev.append(lab,cl,msg);root.append(rev)}\nfunction change(){if(dirty||locked){$('question').value=previous;$('locale').value=lastLocale;$('warning').textContent=tr('有未儲存草稿或跨頁衝突，請先匯出。','有未保存草稿或跨页冲突，请先导出。');return}previous=$('question').value;lastLocale=$('locale').value;render()}\n$('question').onchange=change;$('locale').onchange=change;$('draft').onclick=()=>download(JSON.stringify({draft:draft?.(),storage:localStorage.getItem(storageKey)},null,2),'tuji-au-hostel-realistic-v3-draft.json');$('export').onclick=()=>{if(dirty||locked){lock(tr('有尚未儲存意見','有尚未保存意见'));return}download(JSON.stringify({schema:'tuji-au-hostel-realistic-review-v3',exported_at:new Date().toISOString(),entries:Object.values(notes)},null,2),'tuji-au-hostel-realistic-v3-review.json')};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(storageKey);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||typeof v!=='object'||k!==v.question_id+'@'+v.version_sha256+'@'+v.locale||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock(tr('審稿資料無法讀取','审稿资料无法读取'))}try{let res=await fetch('data.json',{cache:'no-store'});if(!res.ok)throw Error('data');data=await res.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=mk('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent=tr('無法載入候選資料。','无法加载候选资料。')}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲青年旅館實景審稿 v3</title><style>body{font:16px/1.6 system-ui;background:#f5f3ef;color:#202829;margin:0}main{max-width:1000px;margin:auto;padding:16px}section{background:white;border:1px solid #d7dcd7;border-radius:12px;padding:18px;margin:16px 0}select,button,textarea{font:inherit;padding:.55em}textarea{display:block;width:100%;box-sizing:border-box;min-height:6em}audio{max-width:100%}.notice{position:sticky;top:0;z-index:2;background:#fff2c9;border:2px solid #725c24;padding:8px;border-radius:8px}.scene{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scene img{width:100%;height:auto;border-radius:8px}.screen{padding:12px;background:#f3f6f5;border-radius:8px}label.choice{display:block;border:1px solid #bbb;padding:10px;margin:8px 0}button{margin:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:700px){.scene{display:block}}</style></head><body><main><h1><span id=\"page-title\">澳洲青年旅館實景風格候選</span></h1><p id=\"page-intro\">虛構旅館、獨立審稿；不辦理真實入住或付款。舊版本審稿及已確認音檔保留。</p><section><label><span id=\"question-label\">題目</span> <select id=\"question\"></select></label><label> <span id=\"locale-label\">說明語言</span> <select id=\"locale\"><option value=\"zh-Hant\">繁體中文</option><option value=\"zh-Hans\">简体中文</option></select></label><button id=\"export\">匯出全部審稿意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p></section><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+  "candidate_sha256": "946a29924179012910111f200e42bc08d3091322ca598633da3e0247bc57260e",
+  "normalized_working_sha256": "54df2e3f7d26bfa5672af5fb7f7d5be6bbf2117119c347205c007a848232cc4d",
+  "normalized_working_text": "# au-hostel-check-in：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `946a29924179012910111f200e42bc08d3091322ca598633da3e0247bc57260e`；題級證據 SHA `536526c8b78de14d55b21c26bd433845bbe6fa1f774cfa144d11bf0fb581067f`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- checkout at 與 by 的時間語義差異待母語／情境審查；本例十點非通則。\n\n## au-hostel-check-in.passport\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"予約した宿泊客として、架空の宿の受付にいます。\", \"zh-Hans\": \"你是预订房客，正在虚构旅馆柜台。\", \"zh-Hant\": \"你是預訂房客，正在虛構旅館櫃台。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"パスポートを提示する\", \"zh-Hans\": \"出示护照\", \"zh-Hant\": \"出示護照\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"クレジットカードの暗証番号を伝える\", \"zh-Hans\": \"提供银行卡密码\", \"zh-Hant\": \"提供信用卡密碼\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"メニューに記入する\", \"zh-Hans\": \"填写菜单\", \"zh-Hant\": \"填寫菜單\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4.mp3\", \"text\": \"Here it is.\", \"translation\": {\"ja\": \"こちらです。\", \"zh-Hans\": \"在这里。\", \"zh-Hant\": \"在這裡。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"パスポートを提示します。\", \"zh-Hans\": \"出示护照。\", \"zh-Hant\": \"出示護照。\"}\n- 問法／畫面 tuji-track-sha256:181e499059a515ac88584f8096fe22b7e378f12efa8ff78f9d045f4a0a1c5d42：{\"audio_sha_if_named\": \"e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49\", \"screen\": null, \"text\": \"Could I see your passport, please?\"}\n- 問法／畫面 tuji-track-sha256:44c094cac77e9376476f302a06e558cce69b095f42eaea084906e228e3eb27e7：{\"audio_sha_if_named\": \"92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99\", \"screen\": null, \"text\": \"May I see your passport?\"}\n- 問法／畫面 tuji-track-sha256:b2ed80bf19e8a358b55192aefce42a1f7a2a3e8260c9d8842d19280cd3ef1470：{\"audio_sha_if_named\": \"ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965\", \"screen\": null, \"text\": \"Can you show me your passport, please?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\"}, \"source_version\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"パスポートを提示する\", \"zh-Hans\": \"出示护照\", \"zh-Hant\": \"出示護照\"}, \"visual_status\": [{\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"パスポートを見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"パスポートを見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"パスポートを見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"こちらです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hostel-check-in.key-deposit\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"予約した宿泊客として、架空の宿の受付にいます。\", \"zh-Hans\": \"你是预订房客，正在虚构旅馆柜台。\", \"zh-Hant\": \"你是預訂房客，正在虛構旅館櫃台。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"カードキーの保証金は20豪ドル\", \"zh-Hans\": \"房卡押金为 20 澳元\", \"zh-Hant\": \"房卡押金為 20 澳元\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"宿泊料金は20豪ドル\", \"zh-Hans\": \"房租为 20 澳元\", \"zh-Hant\": \"房租為 20 澳元\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"朝食は20豪ドル\", \"zh-Hans\": \"早餐为 20 澳元\", \"zh-Hant\": \"早餐為 20 澳元\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611.mp3\", \"text\": \"Okay, thanks.\", \"translation\": {\"ja\": \"分かりました。ありがとうございます。\", \"zh-Hans\": \"好的，谢谢。\", \"zh-Hant\": \"好的，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"この例ではカードキーの保証金は20豪ドルで、返却時に返金されます。他の宿では異なる場合があります。\", \"zh-Hans\": \"本例房卡押金为 20 澳元，归还房卡时退还；其他旅馆可能不同。\", \"zh-Hant\": \"本例房卡押金為 20 澳元，歸還房卡時退還；其他旅館可能不同。\"}\n- 問法／畫面 tuji-track-sha256:99fc600762e629d385736482a20039702b19bfc4973eb1aedd7bc534833f34b4：{\"audio_sha_if_named\": \"69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915\", \"screen\": null, \"text\": \"There’s a twenty-dollar deposit for the key card.\"}\n- 問法／畫面 tuji-track-sha256:49e81692496492da037e7168540c2c0a390bf9d036fff421e18d1508dc6dbbca：{\"audio_sha_if_named\": \"59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174\", \"screen\": null, \"text\": \"The key card has a twenty-dollar deposit.\"}\n- 問法／畫面 tuji-track-sha256:f5eac67519d929de164684de433da5e86b8f94ed6e8e851d77cc8feb93b38a2b：{\"audio_sha_if_named\": \"47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e\", \"screen\": null, \"text\": \"We take a twenty-dollar key-card deposit.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\"}, \"source_version\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"キーカードには20ドルの預かり金が必要です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"キーカードには20ドルの預かり金が必要です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"キーカードの預かり金として20ドルをお預かりします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hostel-check-in.checkout\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"チェックイン時に受付がチェックアウトの時刻を説明します。\", \"zh-Hans\": \"入住时柜台说明退房时间。\", \"zh-Hant\": \"入住時櫃台說明離店時間。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"午前10時までにチェックアウト\", \"zh-Hans\": \"上午十点前退房\", \"zh-Hant\": \"早上十點前退房\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"午後10時までにチェックアウト\", \"zh-Hans\": \"晚上十点前退房\", \"zh-Hant\": \"晚上十點前退房\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"正午までにチェックアウト\", \"zh-Hans\": \"中午十二点前退房\", \"zh-Hant\": \"中午十二點前退房\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef.mp3\", \"text\": \"Ten a.m., thanks.\", \"translation\": {\"ja\": \"午前10時ですね。ありがとうございます。\", \"zh-Hans\": \"上午十点，谢谢。\", \"zh-Hant\": \"早上十點，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"午前10時までにチェックアウトします。\", \"zh-Hans\": \"上午十点前退房。\", \"zh-Hant\": \"早上十點前退房。\"}\n- 問法／畫面 tuji-track-sha256:865de2f38dd9ec35b2d8d09d07582609cff29e8d314eb54b585b122e54b75432：{\"audio_sha_if_named\": \"c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65\", \"screen\": null, \"text\": \"Check-out is at ten a.m.\"}\n- 問法／畫面 tuji-track-sha256:1bb6923154e408d4d7ce3becb509ee0b6fecd72dece1a594d2e5dddd1d38675f：{\"audio_sha_if_named\": \"c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e\", \"screen\": null, \"text\": \"You need to check out by ten in the morning.\"}\n- 問法／畫面 tuji-track-sha256:3b72eada3e7c17cd61d596ac2e9904489a6a7f1c25df6b3c3bc618c004474508：{\"audio_sha_if_named\": \"766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad\", \"screen\": null, \"text\": \"Check-out time is ten a.m.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\"}, \"source_version\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"チェックアウトは午前10時です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"午前10時までにチェックアウトしてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"チェックアウトの時間は午前10時です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"午前10時ですね。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hostel-check-in.bed\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"受付が架空のベッドの場所を伝えています。\", \"zh-Hans\": \"柜台正告知你的虚构床位。\", \"zh-Hant\": \"櫃台正告知你的虛構床位。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"4号室の下段ベッド\", \"zh-Hans\": \"四号房下铺\", \"zh-Hant\": \"四號房下舖\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"4号室の上段ベッド\", \"zh-Hans\": \"四号房上铺\", \"zh-Hant\": \"四號房上舖\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"2号室の下段ベッド\", \"zh-Hans\": \"二号房下铺\", \"zh-Hant\": \"二號房下舖\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22.mp3\", \"text\": \"Room four, bottom bunk.\", \"translation\": {\"ja\": \"4号室の下段ですね。\", \"zh-Hans\": \"四号房，下铺。\", \"zh-Hant\": \"四號房，下舖。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"4号室の下段ベッドです。\", \"zh-Hans\": \"四号房下铺。\", \"zh-Hant\": \"四號房下舖。\"}\n- 問法／畫面 tuji-track-sha256:07c262c2b2df076ee51f7e73030836855b7bfb1eec04157ee8657dcc625161d5：{\"audio_sha_if_named\": \"eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8\", \"screen\": null, \"text\": \"You’re in room four, bottom bunk.\"}\n- 問法／畫面 tuji-track-sha256:952562ed155d32ffc73d886ceb49ff3fd6cdf09c195678515444f31e34e218f9：{\"audio_sha_if_named\": \"ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f\", \"screen\": null, \"text\": \"Your bed is the bottom bunk in room four.\"}\n- 問法／畫面 tuji-track-sha256:2eb531645269e6ffbe3e6bba220e8d61ddd625cad5e10ec4b1bec2c1aa5a3a90：{\"audio_sha_if_named\": \"b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f\", \"screen\": null, \"text\": \"Room four, bottom bunk is yours.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\"}, \"source_version\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"4号室の二段ベッドの下段です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"お客様のベッドは4号室の二段ベッドの下段です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"4号室の二段ベッドの下段がお客様のベッドです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"4号室の下段ですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hostel-check-in.wifi\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"受付にネットワーク情報を聞いています。\", \"zh-Hans\": \"你正问柜台网络信息。\", \"zh-Hant\": \"你正問櫃台網路資訊。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"Wi-Fi のパスワードはカードに書いてある\", \"zh-Hans\": \"Wi-Fi 密码写在卡上\", \"zh-Hant\": \"Wi-Fi 密碼寫在卡上\"}}, {\"correct\": false, \"id\": \"desk\", \"text\": {\"ja\": \"受付の掲示に書いてある\", \"zh-Hans\": \"Wi-Fi 密码写在柜台告示上\", \"zh-Hant\": \"Wi-Fi 密碼寫在櫃台告示上\"}}, {\"correct\": false, \"id\": \"email\", \"text\": {\"ja\": \"メールに書いてある\", \"zh-Hans\": \"Wi-Fi 密码写在电子邮件中\", \"zh-Hant\": \"Wi-Fi 密碼寫在電子郵件中\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1.mp3\", \"text\": \"Thanks.\", \"translation\": {\"ja\": \"ありがとうございます。\", \"zh-Hans\": \"谢谢。\", \"zh-Hant\": \"謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"Wi-Fi のパスワードはカードに書かれています。\", \"zh-Hans\": \"Wi-Fi 密码写在卡上。\", \"zh-Hant\": \"Wi-Fi 密碼寫在卡上。\"}\n- 問法／畫面 tuji-track-sha256:16ac006f61757f663b821eb53424dbb942cd360e96ab55e0e3f77088da3287cf：{\"audio_sha_if_named\": \"afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10\", \"screen\": null, \"text\": \"The Wi-Fi password is on the card.\"}\n- 問法／畫面 tuji-track-sha256:69b40862d0bc2564a367977cb8aa186573fcad73e88a8646750c5cb4150f3885：{\"audio_sha_if_named\": \"abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1\", \"screen\": null, \"text\": \"You’ll find the Wi-Fi password on the card.\"}\n- 問法／畫面 tuji-track-sha256:f68e83bc5ddc8a236341639128c52c3433f0a0c4cc12bc9440f1175fcb383107：{\"audio_sha_if_named\": \"24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083\", \"screen\": null, \"text\": \"The password for Wi-Fi is on your card.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\"}, \"source_version\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"Wi-Fi のパスワードはカードに書いてあります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"Wi-Fi のパスワードはカードで確認できます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"Wi-Fi のパスワードはお客様のカードに書いてあります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hostel-check-in.kitchen\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"受付が共用キッチンの利用時間を説明しています。\", \"zh-Hans\": \"柜台正说明共用厨房开放时间。\", \"zh-Hant\": \"櫃台正說明共用廚房開放時間。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"キッチンは午後10時に閉まる\", \"zh-Hans\": \"厨房晚上十点关闭\", \"zh-Hant\": \"廚房晚上十點關閉\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"午前10時に閉まる\", \"zh-Hans\": \"厨房上午十点关闭\", \"zh-Hant\": \"廚房早上十點關閉\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"午後8時に閉まる\", \"zh-Hans\": \"厨房晚上八点关闭\", \"zh-Hant\": \"廚房晚上八點關閉\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49.mp3\", \"text\": \"Ten p.m., thanks.\", \"translation\": {\"ja\": \"午後10時ですね。ありがとうございます。\", \"zh-Hans\": \"晚上十点，谢谢。\", \"zh-Hant\": \"晚上十點，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"キッチンは午後10時に閉まります。\", \"zh-Hans\": \"厨房晚上十点关闭。\", \"zh-Hant\": \"廚房晚上十點關閉。\"}\n- 問法／畫面 tuji-track-sha256:45621dc5b556829031eaf8f7e3f3e57a8dc4f19758cc505a06c8bb885beddbc9：{\"audio_sha_if_named\": \"81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82\", \"screen\": null, \"text\": \"The kitchen closes at ten p.m.\"}\n- 問法／畫面 tuji-track-sha256:5389036584c6913c5a6f39235692a3330f9ebc00c05554c614c823401f7b7928：{\"audio_sha_if_named\": \"b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7\", \"screen\": null, \"text\": \"The kitchen shuts at ten p.m.\"}\n- 問法／畫面 tuji-track-sha256:ef8492bf6b630f0d8092213bc0bc0641aecc0b5c86e64fa98c4afad57d2d9891：{\"audio_sha_if_named\": \"25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2\", \"screen\": null, \"text\": \"The kitchen closes at ten in the evening.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\"}, \"source_version\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"f46df12782a60686fff420d64d1be65f590c0b4aa56209b26043b49f9b295c17\", \"data_sha256\": \"47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-hostel-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"8e1412f4ea04c4b5f16c41b9e9e3a427de6340617c7015a411e864f413dd72d9\", \"question_version_sha256\": \"903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-hostel-realistic-v3-review.json\", \"review_sha256\": \"b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"キッチンは午後10時に閉まります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"キッチンは午後10時に閉まります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"キッチンは夜10時に閉まります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"午後10時ですね。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49\", \"source_sha256\": \"5b238ac68b89edb889ea0eab1c2f9caacceb0567b5fa9ed44cccc1a900e16fe1\", \"source_version\": \"f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-hostel-check-in.passport",
+      "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+      "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+      "receipt": [
+        {
+          "question_id": "au-hostel-check-in.passport",
+          "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+          "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:21.621Z"
+        },
+        {
+          "question_id": "au-hostel-check-in.passport",
+          "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+          "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:17.069Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-hostel-check-in.passport",
+        "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+        "context": {
+          "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+          "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+        },
+        "before": {
+          "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+          "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "出示护照",
+            "zh-Hant": "出示護照"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "提供银行卡密码",
+            "zh-Hant": "提供信用卡密碼"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "填写菜单",
+            "zh-Hant": "填寫菜單"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "出示护照。",
+          "zh-Hant": "出示護照。"
+        },
+        "after_correct_case": {
+          "zh-Hans": "你是预订房客，手边有护照。",
+          "zh-Hant": "你是預訂房客，手邊有護照。"
+        },
+        "response": {
+          "action_zh-Hant": "出示護照",
+          "spoken_en_AU": "Here it is.",
+          "zh-Hans": "在这里。",
+          "zh-Hant": "在這裡。"
+        },
+        "localized_action": {
+          "zh-Hans": "出示护照",
+          "zh-Hant": "出示護照"
+        },
+        "audio": [
+          {
+            "label": "p1 Could I see your passport, please?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p1.mp3",
+            "sha256": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49",
+            "transcript_verified": "Could I see your passport, please?",
+            "url": "/media/e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49"
+          },
+          {
+            "label": "p2 May I see your passport?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p2.mp3",
+            "sha256": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99",
+            "transcript_verified": "May I see your passport?",
+            "url": "/media/92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99"
+          },
+          {
+            "label": "p3_mix Can you show me your passport, please?",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.passport-p3.mp3",
+            "sha256": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965",
+            "transcript_verified": "Can you show me your passport, please?",
+            "url": "/media/ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-response.mp3",
+            "sha256": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4",
+            "transcript_verified": "Here it is.",
+            "url": "/media/8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4"
+          }
+        ],
+        "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "パスポートを提示する",
+              "zh-Hans": "出示护照",
+              "zh-Hant": "出示護照"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "クレジットカードの暗証番号を伝える",
+              "zh-Hans": "提供银行卡密码",
+              "zh-Hant": "提供信用卡密碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "メニューに記入する",
+              "zh-Hans": "填写菜单",
+              "zh-Hant": "填寫菜單"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "パスポートを提示します。",
+          "zh-Hans": "出示护照。",
+          "zh-Hant": "出示護照。"
+        },
+        "goal": {
+          "ja": "予約した宿泊客として、架空の宿の受付にいます。",
+          "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+          "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+        },
+        "id": "au-hostel-check-in.passport",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49.mp3",
+            "id": "tuji-track-sha256:181e499059a515ac88584f8096fe22b7e378f12efa8ff78f9d045f4a0a1c5d42",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could I see your passport, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99.mp3",
+            "id": "tuji-track-sha256:44c094cac77e9376476f302a06e558cce69b095f42eaea084906e228e3eb27e7",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "May I see your passport?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965.mp3",
+            "id": "tuji-track-sha256:b2ed80bf19e8a358b55192aefce42a1f7a2a3e8260c9d8842d19280cd3ef1470",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Can you show me your passport, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4.mp3",
+          "text": "Here it is.",
+          "translation": {
+            "ja": "こちらです。",
+            "zh-Hans": "在这里。",
+            "zh-Hant": "在這裡。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "予約済みの宿泊客で、手元にパスポートがあります。",
+            "zh-Hans": "你是预订房客，手边有护照。",
+            "zh-Hant": "你是預訂房客，手邊有護照。"
+          },
+          "before": {
+            "ja": "予約した宿泊客として、架空の宿の受付にいます。",
+            "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+            "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hostel-check-in.key-deposit",
+      "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+      "version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+      "receipt": [
+        {
+          "question_id": "au-hostel-check-in.key-deposit",
+          "version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+          "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:30.287Z"
+        },
+        {
+          "question_id": "au-hostel-check-in.key-deposit",
+          "version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+          "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:12.985Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-hostel-check-in.key-deposit",
+        "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+        "context": {
+          "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+          "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+        },
+        "before": {
+          "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+          "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "房卡押金为 20 澳元",
+            "zh-Hant": "房卡押金為 20 澳元"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "房租为 20 澳元",
+            "zh-Hant": "房租為 20 澳元"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "早餐为 20 澳元",
+            "zh-Hant": "早餐為 20 澳元"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "本例房卡押金为 20 澳元，归还房卡时退还；其他旅馆可能不同。",
+          "zh-Hant": "本例房卡押金為 20 澳元，歸還房卡時退還；其他旅館可能不同。"
+        },
+        "after_correct_case": {
+          "zh-Hans": "你正在虚构旅馆柜台借用房卡，准备付款。",
+          "zh-Hant": "你正在虛構旅館櫃台借用房卡，準備付款。"
+        },
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Okay, thanks.",
+          "zh-Hans": "好的，谢谢。",
+          "zh-Hant": "好的，謝謝。"
+        },
+        "localized_action": {
+          "zh-Hans": null,
+          "zh-Hant": null
+        },
+        "audio": [
+          {
+            "label": "p1 There’s a twenty-dollar deposit for the key card.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p1.mp3",
+            "sha256": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915",
+            "transcript_verified": "There’s a twenty-dollar deposit for the key card.",
+            "url": "/media/69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915"
+          },
+          {
+            "label": "p2 The key card has a twenty-dollar deposit.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p2.mp3",
+            "sha256": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174",
+            "transcript_verified": "The key card has a twenty-dollar deposit.",
+            "url": "/media/59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174"
+          },
+          {
+            "label": "p3_mix We take a twenty-dollar key-card deposit.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.key-deposit-p3.mp3",
+            "sha256": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e",
+            "transcript_verified": "We take a twenty-dollar key-card deposit.",
+            "url": "/media/47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-response.mp3",
+            "sha256": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+            "transcript_verified": "Okay, thanks.",
+            "url": "/media/af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611"
+          }
+        ],
+        "version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "カードキーの保証金は20豪ドル",
+              "zh-Hans": "房卡押金为 20 澳元",
+              "zh-Hant": "房卡押金為 20 澳元"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "宿泊料金は20豪ドル",
+              "zh-Hans": "房租为 20 澳元",
+              "zh-Hant": "房租為 20 澳元"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "朝食は20豪ドル",
+              "zh-Hans": "早餐为 20 澳元",
+              "zh-Hant": "早餐為 20 澳元"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この例ではカードキーの保証金は20豪ドルで、返却時に返金されます。他の宿では異なる場合があります。",
+          "zh-Hans": "本例房卡押金为 20 澳元，归还房卡时退还；其他旅馆可能不同。",
+          "zh-Hant": "本例房卡押金為 20 澳元，歸還房卡時退還；其他旅館可能不同。"
+        },
+        "goal": {
+          "ja": "予約した宿泊客として、架空の宿の受付にいます。",
+          "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+          "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+        },
+        "id": "au-hostel-check-in.key-deposit",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915.mp3",
+            "id": "tuji-track-sha256:99fc600762e629d385736482a20039702b19bfc4973eb1aedd7bc534833f34b4",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "There’s a twenty-dollar deposit for the key card.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174.mp3",
+            "id": "tuji-track-sha256:49e81692496492da037e7168540c2c0a390bf9d036fff421e18d1508dc6dbbca",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The key card has a twenty-dollar deposit.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e.mp3",
+            "id": "tuji-track-sha256:f5eac67519d929de164684de433da5e86b8f94ed6e8e851d77cc8feb93b38a2b",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "We take a twenty-dollar key-card deposit.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611.mp3",
+          "text": "Okay, thanks.",
+          "translation": {
+            "ja": "分かりました。ありがとうございます。",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空の宿の受付でカードキーを借り、支払いの準備をしています。",
+            "zh-Hans": "你正在虚构旅馆柜台借用房卡，准备付款。",
+            "zh-Hant": "你正在虛構旅館櫃台借用房卡，準備付款。"
+          },
+          "before": {
+            "ja": "予約した宿泊客として、架空の宿の受付にいます。",
+            "zh-Hans": "你是预订房客，正在虚构旅馆柜台。",
+            "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hostel-check-in.checkout",
+      "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+      "version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+      "receipt": [
+        {
+          "question_id": "au-hostel-check-in.checkout",
+          "version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+          "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:34.236Z"
+        },
+        {
+          "question_id": "au-hostel-check-in.checkout",
+          "version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+          "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:09.069Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-hostel-check-in.checkout",
+        "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+        "context": {
+          "zh-Hans": "入住时柜台说明退房时间。",
+          "zh-Hant": "入住時櫃台說明離店時間。"
+        },
+        "before": {
+          "zh-Hans": "入住时柜台说明退房时间。",
+          "zh-Hant": "入住時櫃台說明離店時間。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "上午十点前退房",
+            "zh-Hant": "早上十點前退房"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "晚上十点前退房",
+            "zh-Hant": "晚上十點前退房"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "中午十二点前退房",
+            "zh-Hant": "中午十二點前退房"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "上午十点前退房。",
+          "zh-Hant": "早上十點前退房。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Ten a.m., thanks.",
+          "zh-Hans": "上午十点，谢谢。",
+          "zh-Hant": "早上十點，謝謝。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 Check-out is at ten a.m.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p1.mp3",
+            "sha256": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65",
+            "transcript_verified": "Check-out is at ten a.m.",
+            "url": "/media/c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65"
+          },
+          {
+            "label": "p2 You need to check out by ten in the morning.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p2.mp3",
+            "sha256": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e",
+            "transcript_verified": "You need to check out by ten in the morning.",
+            "url": "/media/c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e"
+          },
+          {
+            "label": "p3_mix Check-out time is ten a.m.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.checkout-p3.mp3",
+            "sha256": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad",
+            "transcript_verified": "Check-out time is ten a.m.",
+            "url": "/media/766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-response.mp3",
+            "sha256": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef",
+            "transcript_verified": "Ten a.m., thanks.",
+            "url": "/media/85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef"
+          }
+        ],
+        "version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "午前10時までにチェックアウト",
+              "zh-Hans": "上午十点前退房",
+              "zh-Hant": "早上十點前退房"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "午後10時までにチェックアウト",
+              "zh-Hans": "晚上十点前退房",
+              "zh-Hant": "晚上十點前退房"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "正午までにチェックアウト",
+              "zh-Hans": "中午十二点前退房",
+              "zh-Hant": "中午十二點前退房"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "午前10時までにチェックアウトします。",
+          "zh-Hans": "上午十点前退房。",
+          "zh-Hant": "早上十點前退房。"
+        },
+        "goal": {
+          "ja": "チェックイン時に受付がチェックアウトの時刻を説明します。",
+          "zh-Hans": "入住时柜台说明退房时间。",
+          "zh-Hant": "入住時櫃台說明離店時間。"
+        },
+        "id": "au-hostel-check-in.checkout",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65.mp3",
+            "id": "tuji-track-sha256:865de2f38dd9ec35b2d8d09d07582609cff29e8d314eb54b585b122e54b75432",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Check-out is at ten a.m.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e.mp3",
+            "id": "tuji-track-sha256:1bb6923154e408d4d7ce3becb509ee0b6fecd72dece1a594d2e5dddd1d38675f",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "You need to check out by ten in the morning.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad.mp3",
+            "id": "tuji-track-sha256:3b72eada3e7c17cd61d596ac2e9904489a6a7f1c25df6b3c3bc618c004474508",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Check-out time is ten a.m.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef.mp3",
+          "text": "Ten a.m., thanks.",
+          "translation": {
+            "ja": "午前10時ですね。ありがとうございます。",
+            "zh-Hans": "上午十点，谢谢。",
+            "zh-Hant": "早上十點，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "チェックイン時に受付がチェックアウトの時刻を説明します。",
+            "zh-Hans": "入住时柜台说明退房时间。",
+            "zh-Hant": "入住時櫃台說明離店時間。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hostel-check-in.bed",
+      "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+      "version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+      "receipt": [
+        {
+          "question_id": "au-hostel-check-in.bed",
+          "version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+          "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:39.120Z"
+        },
+        {
+          "question_id": "au-hostel-check-in.bed",
+          "version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+          "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:03.486Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-hostel-check-in.bed",
+        "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+        "context": {
+          "zh-Hans": "柜台正告知你的虚构床位。",
+          "zh-Hant": "櫃台正告知你的虛構床位。"
+        },
+        "before": {
+          "zh-Hans": "柜台正告知你的虚构床位。",
+          "zh-Hant": "櫃台正告知你的虛構床位。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "四号房下铺",
+            "zh-Hant": "四號房下舖"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "四号房上铺",
+            "zh-Hant": "四號房上舖"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "二号房下铺",
+            "zh-Hant": "二號房下舖"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "四号房下铺。",
+          "zh-Hant": "四號房下舖。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Room four, bottom bunk.",
+          "zh-Hans": "四号房，下铺。",
+          "zh-Hant": "四號房，下舖。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 You’re in room four, bottom bunk.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p1.mp3",
+            "sha256": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8",
+            "transcript_verified": "You’re in room four, bottom bunk.",
+            "url": "/media/eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8"
+          },
+          {
+            "label": "p2 Your bed is the bottom bunk in room four.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p2.mp3",
+            "sha256": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f",
+            "transcript_verified": "Your bed is the bottom bunk in room four.",
+            "url": "/media/ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f"
+          },
+          {
+            "label": "p3_mix Room four, bottom bunk is yours.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.bed-p3.mp3",
+            "sha256": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f",
+            "transcript_verified": "Room four, bottom bunk is yours.",
+            "url": "/media/b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-response.mp3",
+            "sha256": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22",
+            "transcript_verified": "Room four, bottom bunk.",
+            "url": "/media/371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22"
+          }
+        ],
+        "version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "4号室の下段ベッド",
+              "zh-Hans": "四号房下铺",
+              "zh-Hant": "四號房下舖"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "4号室の上段ベッド",
+              "zh-Hans": "四号房上铺",
+              "zh-Hant": "四號房上舖"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "2号室の下段ベッド",
+              "zh-Hans": "二号房下铺",
+              "zh-Hant": "二號房下舖"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "4号室の下段ベッドです。",
+          "zh-Hans": "四号房下铺。",
+          "zh-Hant": "四號房下舖。"
+        },
+        "goal": {
+          "ja": "受付が架空のベッドの場所を伝えています。",
+          "zh-Hans": "柜台正告知你的虚构床位。",
+          "zh-Hant": "櫃台正告知你的虛構床位。"
+        },
+        "id": "au-hostel-check-in.bed",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8.mp3",
+            "id": "tuji-track-sha256:07c262c2b2df076ee51f7e73030836855b7bfb1eec04157ee8657dcc625161d5",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "You’re in room four, bottom bunk.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f.mp3",
+            "id": "tuji-track-sha256:952562ed155d32ffc73d886ceb49ff3fd6cdf09c195678515444f31e34e218f9",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Your bed is the bottom bunk in room four.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f.mp3",
+            "id": "tuji-track-sha256:2eb531645269e6ffbe3e6bba220e8d61ddd625cad5e10ec4b1bec2c1aa5a3a90",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Room four, bottom bunk is yours.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22.mp3",
+          "text": "Room four, bottom bunk.",
+          "translation": {
+            "ja": "4号室の下段ですね。",
+            "zh-Hans": "四号房，下铺。",
+            "zh-Hant": "四號房，下舖。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "受付が架空のベッドの場所を伝えています。",
+            "zh-Hans": "柜台正告知你的虚构床位。",
+            "zh-Hant": "櫃台正告知你的虛構床位。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hostel-check-in.wifi",
+      "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+      "version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+      "receipt": [
+        {
+          "question_id": "au-hostel-check-in.wifi",
+          "version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+          "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:43.286Z"
+        },
+        {
+          "question_id": "au-hostel-check-in.wifi",
+          "version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+          "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:58.586Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-hostel-check-in.wifi",
+        "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+        "context": {
+          "zh-Hans": "你正问柜台网络信息。",
+          "zh-Hant": "你正問櫃台網路資訊。"
+        },
+        "before": {
+          "zh-Hans": "你正问柜台网络信息。",
+          "zh-Hant": "你正問櫃台網路資訊。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "Wi-Fi 密码写在卡上",
+            "zh-Hant": "Wi-Fi 密碼寫在卡上"
+          },
+          {
+            "id": "desk",
+            "zh-Hans": "Wi-Fi 密码写在柜台告示上",
+            "zh-Hant": "Wi-Fi 密碼寫在櫃台告示上"
+          },
+          {
+            "id": "email",
+            "zh-Hans": "Wi-Fi 密码写在电子邮件中",
+            "zh-Hant": "Wi-Fi 密碼寫在電子郵件中"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "Wi-Fi 密码写在卡上。",
+          "zh-Hant": "Wi-Fi 密碼寫在卡上。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Thanks.",
+          "zh-Hans": "谢谢。",
+          "zh-Hant": "謝謝。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 The Wi-Fi password is on the card.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p1.mp3",
+            "sha256": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10",
+            "transcript_verified": "The Wi-Fi password is on the card.",
+            "url": "/media/afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10"
+          },
+          {
+            "label": "p2 You’ll find the Wi-Fi password on the card.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p2.mp3",
+            "sha256": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1",
+            "transcript_verified": "You’ll find the Wi-Fi password on the card.",
+            "url": "/media/abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1"
+          },
+          {
+            "label": "p3_mix The password for Wi-Fi is on your card.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.wifi-p3.mp3",
+            "sha256": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083",
+            "transcript_verified": "The password for Wi-Fi is on your card.",
+            "url": "/media/24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-response.mp3",
+            "sha256": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1",
+            "transcript_verified": "Thanks.",
+            "url": "/media/1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1"
+          }
+        ],
+        "version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "Wi-Fi のパスワードはカードに書いてある",
+              "zh-Hans": "Wi-Fi 密码写在卡上",
+              "zh-Hant": "Wi-Fi 密碼寫在卡上"
+            }
+          },
+          {
+            "correct": false,
+            "id": "desk",
+            "text": {
+              "ja": "受付の掲示に書いてある",
+              "zh-Hans": "Wi-Fi 密码写在柜台告示上",
+              "zh-Hant": "Wi-Fi 密碼寫在櫃台告示上"
+            }
+          },
+          {
+            "correct": false,
+            "id": "email",
+            "text": {
+              "ja": "メールに書いてある",
+              "zh-Hans": "Wi-Fi 密码写在电子邮件中",
+              "zh-Hant": "Wi-Fi 密碼寫在電子郵件中"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "Wi-Fi のパスワードはカードに書かれています。",
+          "zh-Hans": "Wi-Fi 密码写在卡上。",
+          "zh-Hant": "Wi-Fi 密碼寫在卡上。"
+        },
+        "goal": {
+          "ja": "受付にネットワーク情報を聞いています。",
+          "zh-Hans": "你正问柜台网络信息。",
+          "zh-Hant": "你正問櫃台網路資訊。"
+        },
+        "id": "au-hostel-check-in.wifi",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10.mp3",
+            "id": "tuji-track-sha256:16ac006f61757f663b821eb53424dbb942cd360e96ab55e0e3f77088da3287cf",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The Wi-Fi password is on the card.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1.mp3",
+            "id": "tuji-track-sha256:69b40862d0bc2564a367977cb8aa186573fcad73e88a8646750c5cb4150f3885",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "You’ll find the Wi-Fi password on the card.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083.mp3",
+            "id": "tuji-track-sha256:f68e83bc5ddc8a236341639128c52c3433f0a0c4cc12bc9440f1175fcb383107",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "The password for Wi-Fi is on your card.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1.mp3",
+          "text": "Thanks.",
+          "translation": {
+            "ja": "ありがとうございます。",
+            "zh-Hans": "谢谢。",
+            "zh-Hant": "謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "受付にネットワーク情報を聞いています。",
+            "zh-Hans": "你正问柜台网络信息。",
+            "zh-Hant": "你正問櫃台網路資訊。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hostel-check-in.kitchen",
+      "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+      "version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+      "receipt": [
+        {
+          "question_id": "au-hostel-check-in.kitchen",
+          "version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+          "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:47.337Z"
+        },
+        {
+          "question_id": "au-hostel-check-in.kitchen",
+          "version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+          "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:56:52.553Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-hostel-check-in.kitchen",
+        "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+        "context": {
+          "zh-Hans": "柜台正说明共用厨房开放时间。",
+          "zh-Hant": "櫃台正說明共用廚房開放時間。"
+        },
+        "before": {
+          "zh-Hans": "柜台正说明共用厨房开放时间。",
+          "zh-Hant": "櫃台正說明共用廚房開放時間。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "厨房晚上十点关闭",
+            "zh-Hant": "廚房晚上十點關閉"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "厨房上午十点关闭",
+            "zh-Hant": "廚房早上十點關閉"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "厨房晚上八点关闭",
+            "zh-Hant": "廚房晚上八點關閉"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "厨房晚上十点关闭。",
+          "zh-Hant": "廚房晚上十點關閉。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Ten p.m., thanks.",
+          "zh-Hans": "晚上十点，谢谢。",
+          "zh-Hant": "晚上十點，謝謝。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 The kitchen closes at ten p.m.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p1.mp3",
+            "sha256": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82",
+            "transcript_verified": "The kitchen closes at ten p.m.",
+            "url": "/media/81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82"
+          },
+          {
+            "label": "p2 The kitchen shuts at ten p.m.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p2.mp3",
+            "sha256": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7",
+            "transcript_verified": "The kitchen shuts at ten p.m.",
+            "url": "/media/b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7"
+          },
+          {
+            "label": "p3_mix The kitchen closes at ten in the evening.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.kitchen-p3.mp3",
+            "sha256": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2",
+            "transcript_verified": "The kitchen closes at ten in the evening.",
+            "url": "/media/25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-response.mp3",
+            "sha256": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49",
+            "transcript_verified": "Ten p.m., thanks.",
+            "url": "/media/032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49"
+          }
+        ],
+        "version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "キッチンは午後10時に閉まる",
+              "zh-Hans": "厨房晚上十点关闭",
+              "zh-Hant": "廚房晚上十點關閉"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "午前10時に閉まる",
+              "zh-Hans": "厨房上午十点关闭",
+              "zh-Hant": "廚房早上十點關閉"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "午後8時に閉まる",
+              "zh-Hans": "厨房晚上八点关闭",
+              "zh-Hant": "廚房晚上八點關閉"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "キッチンは午後10時に閉まります。",
+          "zh-Hans": "厨房晚上十点关闭。",
+          "zh-Hant": "廚房晚上十點關閉。"
+        },
+        "goal": {
+          "ja": "受付が共用キッチンの利用時間を説明しています。",
+          "zh-Hans": "柜台正说明共用厨房开放时间。",
+          "zh-Hant": "櫃台正說明共用廚房開放時間。"
+        },
+        "id": "au-hostel-check-in.kitchen",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82.mp3",
+            "id": "tuji-track-sha256:45621dc5b556829031eaf8f7e3f3e57a8dc4f19758cc505a06c8bb885beddbc9",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The kitchen closes at ten p.m.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7.mp3",
+            "id": "tuji-track-sha256:5389036584c6913c5a6f39235692a3330f9ebc00c05554c614c823401f7b7928",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The kitchen shuts at ten p.m.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2.mp3",
+            "id": "tuji-track-sha256:ef8492bf6b630f0d8092213bc0bc0641aecc0b5c86e64fa98c4afad57d2d9891",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "The kitchen closes at ten in the evening.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49.mp3",
+          "text": "Ten p.m., thanks.",
+          "translation": {
+            "ja": "午後10時ですね。ありがとうございます。",
+            "zh-Hans": "晚上十点，谢谢。",
+            "zh-Hant": "晚上十點，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "受付が共用キッチンの利用時間を説明しています。",
+            "zh-Hans": "柜台正说明共用厨房开放时间。",
+            "zh-Hant": "櫃台正說明共用廚房開放時間。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ]
+}

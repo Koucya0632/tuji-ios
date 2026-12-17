@@ -27,17 +27,17 @@
 - [第一班（澳洲打工）](au-first-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-first-shift-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](au-first-shift-authoring-work/README.md)（待獨審、不可發布）。
 - [餐廳外場（店員）（澳洲打工）](au-restaurant-floor-shift.md)：7 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-restaurant-floor-shift-normalized-working.md)（非正式格式；版本與待決見頁）。 [結構化工作包](au-restaurant-floor-shift-authoring-work/README.md)（待獨審、不可發布）。
 - [飯店房務（店員）（澳洲打工）](au-hotel-housekeeping-shift.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-hotel-housekeeping-shift-normalized-working.md)（非正式格式；來源與待決見頁）。 [結構化工作包](au-hotel-housekeeping-shift-authoring-work/README.md)（待獨審、不可發布）。
-- [咖啡店點餐（澳洲旅遊）](au-cafe-order.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-cafe-order-normalized-working.md)（非正式格式；版本與待決見頁）。
-- [Pub 點餐（澳洲旅遊）](au-pub-order.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-pub-order-normalized-working.md)（非正式格式；版本與待決見頁）。
-- [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-supermarket-self-checkout-normalized-working.md)（非正式格式；時序及待決見頁）。
-- [青年旅館入住（澳洲旅遊）](au-hostel-check-in.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-hostel-check-in-normalized-working.md)（非正式格式；版本與待決見頁）。
-- [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-beach-lifeguard-normalized-working.md)（非正式格式；時序及待決見頁）。
+- [咖啡店點餐（澳洲旅遊）](au-cafe-order.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-cafe-order-normalized-working.md)（非正式格式；版本與待決見頁）。 [結構化工作包](au-cafe-order-authoring-work/README.md)（待獨審、不可發布）。
+- [Pub 點餐（澳洲旅遊）](au-pub-order.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-pub-order-normalized-working.md)（非正式格式；版本與待決見頁）。 [結構化工作包](au-pub-order-authoring-work/README.md)（待獨審、不可發布）。
+- [超市自助結帳（澳洲旅遊）](au-supermarket-self-checkout.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-supermarket-self-checkout-normalized-working.md)（非正式格式；時序及待決見頁）。 [結構化工作包](au-supermarket-self-checkout-authoring-work/README.md)（待獨審、不可發布）。
+- [青年旅館入住（澳洲旅遊）](au-hostel-check-in.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-hostel-check-in-normalized-working.md)（非正式格式；版本與待決見頁）。 [結構化工作包](au-hostel-check-in-authoring-work/README.md)（待獨審、不可發布）。
+- [海灘救生員指示（澳洲旅遊）](au-beach-lifeguard.md)：6 題；舊來源基底，後續逐題合併待核。 [逐題整理稿](au-beach-lifeguard-normalized-working.md)（非正式格式；時序及待決見頁）。 [結構化工作包](au-beach-lifeguard-authoring-work/README.md)（待獨審、不可發布）。
 - [區役所轉入登記（校準批）](ward-office-move-in.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ward-office-move-in-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ward-office-move-in-authoring-work/README.md)（待獨審、不可發布）。
 - [便利商店收銀（店員）（校準批）](konbini-cashier-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](konbini-cashier-shift-normalized-working.md)（非正式格式；待審與版本見頁）。 [結構化工作包](konbini-cashier-shift-authoring-work/README.md)（待獨審、不可發布）。
 - [IC 卡加值（校準批）](ic-card-top-up.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](ic-card-top-up-normalized-working.md)（非正式格式；版本、待決及時序見頁）。 [結構化工作包](ic-card-top-up-authoring-work/README.md)（待獨審、不可發布）。
 - [大學 tutorial（校準批）](au-tutorial.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-tutorial-normalized-working.md)為非正式格式，仍待獨立審查、母語、時序、素材權利與 App 驗證。 [結構化工作包](au-tutorial-authoring-work/README.md)（待獨審、不可發布）。
 - [咖啡店吧台（店員）（校準批）](au-cafe-barista-shift.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-cafe-barista-shift-normalized-working.md)（非正式格式；版本與待決見頁）。 [結構化工作包](au-cafe-barista-shift-authoring-work/README.md)（待獨審、不可發布）。
-- [機場進城搭火車（校準批）](au-airport-train.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-airport-train-normalized-working.md)（非正式格式；版本與待決見頁）。
+- [機場進城搭火車（校準批）](au-airport-train.md)：6 題；較新版本逐題對齊待核。 [逐題整理稿](au-airport-train-normalized-working.md)（非正式格式；版本與待決見頁）。 [結構化工作包](au-airport-train-authoring-work/README.md)（待獨審、不可發布）。
 
 共 36 場、222 題（30 場 186 題加校準 36 題）。來源與已採用限定記於各場；所有草稿均待獨立複核，不能作為下載或上線內容。
 
