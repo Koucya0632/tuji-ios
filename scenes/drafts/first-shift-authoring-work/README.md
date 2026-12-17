@@ -25,6 +25,10 @@
 
 ### 既有清冊聲線補錄（待獨立複核）
 
-此前四筆缺口以同題逐字、同版題級收件、選用音檔 bytes SHA 與製音清冊核對後，補入 1 筆清冊所記聲線；[逐筆證據](../voice-unmatched-last4-2026-12-17/evidence.json) SHA `bdd216710b60a96eed7d2aee9519e45cc431bd997b484241cd126c2e1b4b6cd2`。修改前場面 SHA `a9f1218d797764840e0e7d5766429d94e55aae45237cc89c375fb76cefbbf841`，現行 `d2de0d2cecd18837eff9eec124b8dd7728008e49d4a73a91339189658d6bf842`。先前各驗證與審查為各自固定的歷史版本；現行[隔離日誌](validator-voice-unmatched-2026-12-17.log) SHA `9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe`，exit 1、51 行，仍未通過。
+此前四筆缺口以同題逐字、同版題級收件、選用音檔 bytes SHA 與製音清冊核對後，補入 1 筆清冊所記聲線；[逐筆證據](../voice-unmatched-last4-2026-12-17/evidence.json) SHA `bdd216710b60a96eed7d2aee9519e45cc431bd997b484241cd126c2e1b4b6cd2`。修改前場面 SHA `a9f1218d797764840e0e7d5766429d94e55aae45237cc89c375fb76cefbbf841`，前版 `d2de0d2cecd18837eff9eec124b8dd7728008e49d4a73a91339189658d6bf842`。先前各驗證與審查為各自固定的歷史版本；現行[隔離日誌](validator-voice-unmatched-2026-12-17.log) SHA `9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe`，exit 1、51 行，仍未通過。
 
 相同首問／複習聲線的已知紀錄逐筆列於證據（本場 14 筆，須依正式角色判定規則適用）；日誌未列不代表已通過。來源清冊候選狀態、音訊聽審及權利未因此變更。海灘及其他待決不受此更動；不可發布。
+
+### 原需求客群加標補齊（待獨立複核）
+
+依原需求第 149 行補入加標 `student`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `d2de0d2cecd18837eff9eec124b8dd7728008e49d4a73a91339189658d6bf842`，現行 `3158e571b99e49129f4235ae49ab2190e9b792ca7cf66f1ee0b8be13a0dfe705`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe`，exit 1，51 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。

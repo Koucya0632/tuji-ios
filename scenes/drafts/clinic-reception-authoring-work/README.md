@@ -25,6 +25,10 @@
 
 ### 題意支持的圖鑑工作候選（待獨立複核）
 
-本次新增 1 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `097aac07fe93d29e698991ab01ecea95e9f82113e673ba12e1ca2024dcec1290`，現行 `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`；此前審查及日誌均屬歷史版本。現行[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行，仍未通過。
+本次新增 1 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `097aac07fe93d29e698991ab01ecea95e9f82113e673ba12e1ca2024dcec1290`，前版 `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`；此前審查及日誌均屬歷史版本。現行[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行，仍未通過。
 
 詞條僅答後候選，實際時序、防洩答、圖片及音訊權利與 UI 均待驗；英文公開詞不證澳洲變體或口音，不代表用戶採用或可發布。
+
+### 原需求客群加標補齊（待獨立複核）
+
+依原需求第 138 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`，現行 `c0f32175990e5b8f22a4676ca21ba3f3115eb9d33561c59b27f98a33b79ea231`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。

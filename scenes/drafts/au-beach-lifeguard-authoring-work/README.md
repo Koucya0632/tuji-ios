@@ -18,3 +18,7 @@
 - review-sidecar.json `505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b`
 - audio-evidence.json `32201e0c5760d7085212ab3d6cf28d82d8b623db983ba33b1badd24f43ab157a`
 - validator.log `930c89f06d0936174ee516a2942d338af79a8fe2b728aa95f3dc4c3af1821052`
+
+### 原需求客群加標補齊（待獨立複核）
+
+依原需求第 213 行補入加標 `student, working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `0cc2375867bea151d4baf7416a6eba1a3cf88b1be34fc8194cad29f2a894d4ed`，現行 `47173c44373b4d17c5914039f2c823bac3ca3ca863cc88d0405b08518fb56cd7`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `930c89f06d0936174ee516a2942d338af79a8fe2b728aa95f3dc4c3af1821052`，exit 1，44 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。

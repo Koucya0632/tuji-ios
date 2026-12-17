@@ -4,7 +4,9 @@
   "revision": 1,
   "destination": "japan",
   "audience": {
-    "also": null,
+    "also": [
+      "student"
+    ],
     "primary": "working-holiday"
   },
   "access": "lifetime",

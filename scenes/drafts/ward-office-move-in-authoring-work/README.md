@@ -25,6 +25,10 @@
 
 ### 圖鑑詞條工作候選（待獨立複核）
 
-本次於 2 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `94f95e389376fc00fff539eefe09f9f83e546275fe73e10f3bfc78f02e56f6bf`，現行 `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行，仍未通過。
+本次於 2 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `94f95e389376fc00fff539eefe09f9f83e546275fe73e10f3bfc78f02e56f6bf`，前版 `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 原需求客群加標補齊（待獨立複核）
+
+依原需求第 133 行補入加標 `working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c`，現行 `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c`，exit 1，43 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
