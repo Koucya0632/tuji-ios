@@ -18,3 +18,7 @@
 - review-sidecar.json `fc2a3a019017c28d34e834ae244b64acd1ea3c755d690a06f7751b15e7c1cecd`
 - audio-evidence.json `1742439d20d193c6f0cab7f40b6924f575cbd9a9764506cb36594ff7c6534c00`
 - validator.log `bc4e52783fa2cb28ddd01671b5bf84465353a6a8bdf8f315fa4ca8d03f294dff`
+
+### 機場站費上限來源限定（待獨立複核）
+
+側車 airport-02 補記 2026-12-17 Transport for NSW 官方來源：機場站費有獨立於一般車資的週上限，及同卡／裝置與一般 Opal 週期資料；站費個案與週期交界仍依當時官方資料。未改使用者已採題前、答案、解說或音軌。側車前 SHA `fc2a3a019017c28d34e834ae244b64acd1ea3c755d690a06f7751b15e7c1cecd`，現行 `bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d`；此前審查僅適用所固定版本，不代表新補充已審。

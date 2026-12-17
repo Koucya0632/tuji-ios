@@ -1343,7 +1343,30 @@
         "wordIds": []
       },
       "review_receipt": [],
-      "cafe_manifest_binding": null
+      "cafe_manifest_binding": null,
+      "official_station_fee_limit_note": {
+        "status": "2026-12-17 官方來源限定補充；僅側車，非使用者採用的新題文",
+        "scope": "本題既定前提是同一張成人非接觸卡在本週首次於機場站進出閘；保留原採用繁簡題前及答後。",
+        "facts": [
+          "機場站進出站費另加於火車車資，並有自身的每週站費上限；該站費不計入一般每日或每週車資上限。",
+          "非接觸支付應使用同一張卡或裝置；運輸局的一般 Opal 票價週期為週一凌晨 4 時至次週一凌晨 3 時 59 分。站費上限的實際適用與週期交界，應以運輸局當時資料及個案為準。"
+        ],
+        "sources": [
+          {
+            "title": "Transport for NSW: Getting to and from Sydney Airport",
+            "url": "https://transportnsw.info/travel-info/airport-travel/getting-to-from-sydney-airport",
+            "accessed": "2026-12-17",
+            "scope": "機場站費另加車資，站費獨立週上限；單程票與站間行程另有條件。"
+          },
+          {
+            "title": "Transport for NSW: How Opal fares work",
+            "url": "https://transportnsw.info/tickets-fares/fares/how-opal-fares-work",
+            "accessed": "2026-12-17",
+            "scope": "同一卡或裝置、一般 Opal 日及週計算時間；不將一般週期逕自證為所有站費個案交界。"
+          }
+        ],
+        "limitations": "不列金額或推斷個案扣款；官方資料可能更新，題前不得因此洩答；不代表 App 已實作或正式上線。"
+      }
     },
     {
       "id": "au-airport-train.airport-03",
