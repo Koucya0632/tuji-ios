@@ -2,6 +2,7 @@
 // validator there mirrors these checks). The audio pipeline writes its script
 // from the same files, so a scene that breaks the contract breaks both.
 
+import CryptoKit
 import Foundation
 import Testing
 import UIKit
@@ -39,6 +40,30 @@ struct SceneContentTests {
         let listed = try SceneCatalog.ids(bundle: .main).map { $0.rawValue + ".json" }
         #expect(Set(files) == Set(listed))
         #expect(Set(listed).count == listed.count, "an id is listed twice")
+    }
+
+    /// The app's own copy is the first release and stays as it is: a learner's
+    /// old 練到一半 is read against it, and a later App must not disagree with
+    /// the server about revision 1. To change a 場面, edit `scenes/` and publish
+    /// it (docs/adr/0006 in the parent repo).
+    @Test
+    func theBundledScenesAreTheFirstRelease() throws {
+        let scenes = try self.catalog().scenes
+        #expect(scenes.count == 22)
+        #expect(scenes.allSatisfy { $0.revision == 1 })
+
+        let scenesDir = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Tuji/Resources/Scenes", isDirectory: true)
+        var hasher = SHA256()
+        for file in try FileManager.default.contentsOfDirectory(atPath: scenesDir.path)
+            .filter({ $0.hasSuffix(".json") }).sorted()
+        {
+            try hasher.update(data: Data(contentsOf: scenesDir.appendingPathComponent(file)))
+        }
+        let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        #expect(digest == "81632e9ed21a14ff8ee585a67843b02312ad0df72ddc8542b57dfdbab5f8c758")
     }
 
     @Test

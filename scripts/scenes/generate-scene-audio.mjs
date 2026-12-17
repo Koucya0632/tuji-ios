@@ -27,10 +27,11 @@ const MAX_SEC = 8;
 
 const { values: args } = parseArgs({
   options: {
-    scenes: { type: "string", default: path.join(repoRoot, "Tuji/Resources/Scenes") },
+    scenes: { type: "string", default: path.join(repoRoot, "scenes") },
     out: { type: "string" },
     ambience: { type: "string", default: path.join(scriptDir, "ambience-placeholder.mp3") },
     "dry-run": { type: "boolean", default: false },
+    check: { type: "boolean", default: false },
     limit: { type: "string" },
   },
 });
@@ -273,6 +274,14 @@ const jobs = loadJobs();
 const manifest = readManifest();
 const selected = jobs.slice(0, limit);
 const pending = selected.filter((job) => !isCurrent(job, manifest.files[job.audio]));
+
+// What publishing asks: is every clip the one its text would make today?
+if (args.check) {
+  for (const job of pending) console.error(`${manifest.files[job.audio] ? "changed" : "new"}  ${job.audio}  ${job.text}`);
+  if (pending.length) fail([`${pending.length} of ${selected.length} clips need generating`]);
+  console.log(`ok ${selected.length} clips`);
+  process.exit(0);
+}
 
 if (args["dry-run"]) {
   for (const job of selected) {

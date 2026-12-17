@@ -9,7 +9,7 @@ konbini-checkout's gloss was written by hand and is left as it is."""
 import glob, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCENES = os.path.join(HERE, '..', '..', '..', 'Tuji', 'Resources', 'Scenes')
+SCENES = os.path.join(HERE, '..', '..', '..', 'scenes')
 GLUE_OK = set('はがをにでのともかねよへや、。？！／・… SML') | {'で', 'から', 'まで', 'より', 'けど', 'ので', 'ね', 'よ', 'な', 'ー'}
 
 words = {}
