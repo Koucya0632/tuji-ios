@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-airport-bus-realistic-review-v3",
+  "exported_at": "2026-12-07T14:12:51.239Z",
+  "entries": [
+    {
+      "question_id": "airport-bus.destination",
+      "version_sha256": "23f982196f676090733e36dcf9d342f74e125e23e7780cb1528af6f8293d8206",
+      "source_version": "490a11451f0723af591982405f3ca45631f193bc890df99a3d27a280d5cdaa2d",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:12:01.090Z"
+    },
+    {
+      "question_id": "airport-bus.departure-time",
+      "version_sha256": "6d5b67a18ec3b47be5ad60769a325a6f51c561e6790226ecc16d4c7ba39643ab",
+      "source_version": "63ad72fb7f779fa728a91c4fe169e35abc33cf65a3c6d1478e9f26a6497c445b",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:12:12.223Z"
+    },
+    {
+      "question_id": "airport-bus.party-size",
+      "version_sha256": "1d7f5ea64ede0f462d268c54ff9e870be41362621bbaabfd851dc2e28b08fb30",
+      "source_version": "2958891817ce6978d5ebdaad900a2b0646000d377eac5b2009ed309c9b642698",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:12:19.756Z"
+    },
+    {
+      "question_id": "airport-bus.one-way",
+      "version_sha256": "61494c0186666bcd4bfdfc0110e4e43a784e949405d502f3949b6b308205852c",
+      "source_version": "fd41396f6a9e615fcfe94e9761257d093474a67974872c2ed0a15531f254c654",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:12:27.673Z"
+    },
+    {
+      "question_id": "airport-bus.boarding-point",
+      "version_sha256": "eb541e12e1226c2078c1c85df5bfdfafeb3ec4f32e5cbb96dab1ffa625792a78",
+      "source_version": "4157d5cff7f30082e95b5eae25c3d1fd2cc11e4cdeef3e412b08787e89301b20",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:12:36.539Z"
+    },
+    {
+      "question_id": "airport-bus.luggage",
+      "version_sha256": "a1285e6f4b0eb95123c142e20ba0d18738e9ba98db523788950184e2f9352090",
+      "source_version": "856a8836ac1ef5bea0512dcdeb1ed20c2cffa48a77220fb8114c857630f1c2d0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:12:48.521Z"
+    }
+  ]
+}

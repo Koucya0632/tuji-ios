@@ -24,3 +24,7 @@
 本次於 1 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `528010c68706a4ee1d0353ac85f382a5c6524c801f59ea8ed442ec3dc90aae89`，現行 `537656a3341be10c7c99188339df4611162985e6c1aef4b6b60e6d7de19e1510`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `d140461526fd34487c8996a1a12cf5a87b3c926db72fa8da09feea9b9f8d28da`，exit 1，19 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 題級原始收件（待獨立複核）
+
+[原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `75971737370d5340b9d946d41e1aa344e3555246d7b1be4d13e604b0a2b6d12f`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-station-transfer-realistic-v1-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。

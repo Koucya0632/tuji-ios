@@ -18,3 +18,7 @@
 - review-sidecar.json `8ae302bf074c10da3e6c4d882e0f28eeebdafa20078e7873a1334ef8615a16f4`
 - audio-evidence.json `5f4db156e225d0ed9f5d1c2d2639243c0ea0383575a70d65d458a65b15e081c8`
 - validator.log `b9112c4e72bf24ca64ce88a02cfa2082643e8dc8be3d52f89e6304e3308e1618`
+
+### 題級原始收件（待獨立複核）
+
+[原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `3d41a00c2bc872420dde9a387efee72ed40569e6353bb0607dd25758ce103574`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-timed-entry-realistic-v2-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。

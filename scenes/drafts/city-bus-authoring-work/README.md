@@ -28,3 +28,7 @@
 ### 原需求客群加標補齊（待獨立複核）
 
 依原需求第 166 行補入加標 `student, working-holiday`；主要客群及免費／永久會員權益未變。[逐場證據](../audience-entitlement-2026-12-17/evidence.json) SHA `ef390832f1540d19ef01846aeabd65d4b51dcdf07c3b0812f1d35587d65bafe5`；工作稿前版 SHA `b22c774f57f724708650c061e18e3f56adc8d480b3566a3c479b5cd081a054d2`，現行 `a281b26623a39476500d5cb0c049db17cf0dd259af77bc235ef99e06a587d936`。此前審核與驗證只適用各自固定的舊版本。現行[隔離驗證](validator-audience-2026-12-17.log) SHA `03752e7fde2ec4b4f1451d913bc601f81a71abf7775a7fabdb942cd1f004cd19`，exit 1，25 行；原本各內容、音畫、權利與 UI 限制仍在，未發布。
+
+### 題級原始收件（待獨立複核）
+
+[原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `15e08a459d30d518100f6cd2f5f6c3bcae4377fe8cca14b13e1915462f651457`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-city-bus-realistic-v1-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。

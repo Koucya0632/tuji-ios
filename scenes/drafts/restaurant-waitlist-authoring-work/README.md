@@ -28,3 +28,9 @@
 ### 候位背景來源補充（待獨立複核）
 
 側車補入兩圖限定來源及 SVG 文字／字型實查；生成服務和帳戶、適用契約、輸入與字型權利仍待確認，未複製或發布圖片。OpenAI 官方條款僅列為可能參考，尚無證據確定適用該 PNG。側車前 SHA `421f57dc169d4409e90fc3cf7570401a9c3e255ac56f1bc942df0d6e1aab2f45`，現行 `33501e59a90b157997f888c6be4f6aa74036cfbe87fbf8840767ca1c664fe636`；既有審核僅適用固定舊版。
+
+### 題級原始收件（待獨立複核）
+
+[原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `f5c466fb1405ca8fe8a2974ee966d118b7341baa16816057b3bd23640c99f579`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-restaurant-waitlist-realistic-v2-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。
+
+[估時題前三語中性候選的後續原始收件](estimated-wait-before-accepted-original.md) SHA-256 `b5f84218ee4fd2bc23a0ea2abd6a0e4403d3beffe82aef1aaeabc3ee721ffea5`；該收件明示完整現行題目版本未綁定，套用前須重新核對。僅限該候選決定，不擴及其他畫面、音訊或 App。

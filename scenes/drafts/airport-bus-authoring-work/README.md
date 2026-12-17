@@ -30,3 +30,7 @@
 ### 票券虛構資料要求（待獨立複核）
 
 側車補記原需求第 51 行制度類段落的虛構資料原則，並保守套用於本旅遊場面票券；原文沒有直接把本場歸為制度類。本場票券或相關道具若使用，須依此確認；現有素材逐一內容及權利仍待核，不宣稱已符合。未改原題或圖片。側車前版 SHA `ce35897297776f388031a647d5e46ff336c15729773b5f4383fb98a330553302`，前版 `8194b20a691b6142ca21f92dfc0506e71973ce8e16b35c8bca5a68c655425bba`；釐清後現行 `345de33a760f3fc01cc01c84815d55d8b2dbf479e67c6a434aa7f81dfd217ec9`；既有審查僅適用各自固定舊版。
+
+### 題級原始收件（待獨立複核）
+
+[原始匯出](accepted-question-review-original.json)以原 bytes 保存，SHA-256 `b3238df6cc7958a72d5bd425f2f2ce6001da5725ebf409c7e15614ca2443b013`；原來源 `docs/content/scenes-three-audiences/jp-realistic-17-reviews-received-2026-12-07/originals/tuji-jp-airport-bus-realistic-v3-review.json`。六筆均為對應題目、source version 與題版的「可採用」，意見空白；含匯出及決定時間。此題級決定不延伸為圖片、聲音、實際 App 或權利通過。
