@@ -1,0 +1,68 @@
+{
+  "status": "unreviewed_isolated_not_releasable",
+  "sourceSceneSha256": "537656a3341be10c7c99188339df4611162985e6c1aef4b6b60e6d7de19e1510",
+  "provider": "Google Cloud Text-to-Speech",
+  "locale": "ja-JP",
+  "voice": "ja-JP-Chirp3-HD-Kore",
+  "encoding": "MP3",
+  "background": "none",
+  "cost": "unknown",
+  "records": [
+    {
+      "question_id": "station-transfer.destination",
+      "phrasing_index": 1,
+      "source_label": "p2",
+      "text": "行き先の駅はどちらですか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/station-transfer.destination.p2.new-kore.mp3",
+      "bytes": 7584,
+      "sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "station-transfer.destination",
+      "phrasing_index": 2,
+      "source_label": "p3",
+      "text": "どちらの駅までですか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/station-transfer.destination.p3.new-kore.mp3",
+      "bytes": 5280,
+      "sha256": "d309dcda26b080b672966aea9317bbe05dcda0c2b4db0cc3113e22056f21071e",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "station-transfer.gate",
+      "phrasing_index": 1,
+      "source_label": "p2",
+      "text": "改札の外に出なくても乗り換えできます。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/station-transfer.gate.p2.new-kore.mp3",
+      "bytes": 11712,
+      "sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "station-transfer.gate",
+      "phrasing_index": 2,
+      "source_label": "p3",
+      "text": "改札内で乗り換えできます。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/station-transfer.gate.p3.new-kore.mp3",
+      "bytes": 6144,
+      "sha256": "90405f4a393c8aa1f94f798236f0efe00d7e0e833dcc92f0e8a306b7ed29f068",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    }
+  ]
+}
