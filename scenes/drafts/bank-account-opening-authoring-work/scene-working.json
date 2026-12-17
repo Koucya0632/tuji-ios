@@ -124,7 +124,11 @@
       "response": {
         "text": "こちらです。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "residence-card",
+        "student-id-card"
+      ]
     },
     {
       "id": "bank-account-opening.seal-signature-guidance",
@@ -184,7 +188,10 @@
         "zh-Hans": "请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。",
         "en": "Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused."
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "personal-seal"
+      ]
     },
     {
       "id": "bank-account-opening.address",
@@ -373,7 +380,10 @@
         "zh-Hans": "本例卡片会寄到登记地址；实际以银行通知为准。",
         "en": "In this example, the card will be mailed to the registered address; check with your bank for actual arrangements."
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "cash-card"
+      ]
     }
   ]
 }

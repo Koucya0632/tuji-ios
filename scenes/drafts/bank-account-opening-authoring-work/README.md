@@ -4,23 +4,30 @@
 
 受審資料 SHA `68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0`，12/07 原始收件 SHA `7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a`，隔離 staging SHA `db297d04cca13f7288d70e700efb5d6445e6067054c8a17b390eaf13e3e688dd`；本包逐題核對題 ID、來源與題版，6 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。銀行介面日文工作候選尚未採用；印章／簽名及寄卡僅限所核銀行與個案，不能推定開戶成功。
 
-目標格式 `schemaVersion: 3`、新場面初始 `revision: 1` 不表示可發布；目的地、客群、權益沿既有隔離 staging，待正式來源與權益核定。未填待核 title、summary、wordIds；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項、正選及答後解說保留。某些無口語回應題保留空回應，不虛構回應；原題 ID 不變。題前不得展示答案及答後個案，角色、動作、畫面、制度與實際 UI 時序仍須核定。
+目標格式 `schemaVersion: 3`、新場面初始 `revision: 1` 不表示可發布；目的地、客群、權益沿既有隔離 staging，待正式來源與權益核定。title、summary 尚未填；六題中三題已有四筆 wordIds 工作候選，另三題未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項、正選及答後解說保留。某些無口語回應題保留空回應，不虛構回應；原題 ID 不變。題前不得展示答案及答後個案，角色、動作、畫面、制度與實際 UI 時序仍須核定。
 
 `audio-evidence.json` 固定 23 筆同版音軌的文字、來源路徑、可得候選聲線與 SHA，複製的工作包音檔以 bytes 核對，無播放、解碼或合成。未證聲線即 null，不以雜湊冒稱已聽審、已授權或擴大免重聽。歷史內部資料、候選與使用者採用範圍不得混用。
 
 ## 隔離純資料驗證
 
-臨時目錄以 `bank-account-opening.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`，[完整日誌](validator.log)有 63 行問題，驗證未通過，涵蓋 title／summary／wordIds、部分問法 ID、角色／說話者／速度／音床／聲線與純動作回應等；逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
+臨時目錄以 `bank-account-opening.json` 和工作包音檔執行既有 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`。補錄詞條前的[歷史日誌](validator.log)為 63 行；以目前工作稿重跑的[日誌](validator-wordids-2026-12-17.log)為 60 行、exit 1，仍未通過。結果涵蓋 title／summary／剩餘 wordIds、部分問法 ID、角色／說話者／速度／音床／聲線與純動作回應等；逐項以日誌為準。不填假值、不改 guard；未驗 UI、音訊聽審／格式、素材權利、母語及盲測。
 
 ## 固定 SHA-256
 
-- scene-working.json `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`
+- scene-working.json 現行 `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`；補錄詞條前歷史版 `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`
 - review-sidecar.json `18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179`
 - audio-evidence.json `6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b`
-- validator.log `951a4f38e8c79c99494848bca2a36e6d32a73ecf4fc139bc28c494def6c3056c`
+- validator.log（歷史）`951a4f38e8c79c99494848bca2a36e6d32a73ecf4fc139bc28c494def6c3056c`
+- validator-wordids-2026-12-17.log（現行）`dd04ace8f320bf1b647c53004779ff5726ac691dd25a6a3921ba66a383fe065a`
 
 ## 六筆聲線來源補齊（待獨立審查）
 
-銀行 service 與 seal-signature-guidance 各三個問法，以同版使用者收件、題 ID、逐字、選定音檔 SHA 與固定製音清冊 job 對照，將清冊所記 Aoede 聲線寫入工作稿；逐筆指標、來源 SHA 與範圍見 [voice-provenance-six-2026-12-17.json](voice-provenance-six-2026-12-17.json)，SHA `5883dbbe0b50b55114fc1bc930f5b242ec6e2537a1d637c394903f5e8c0afc54`。這只表示來源清冊所記，不證明實際 TTS 帳戶、正式問法 ID、權利或聽審；未改題文、音檔或其他欄位。前次跨批複核的工作稿 SHA `c31335923b3d55baeff2d4b89e538081c63433b566cd59de95500286cc78c9c3` 是補欄前歷史版本，不能視為已核本次變更。重新執行隔離驗證仍有 63 行問題，輸出與原版相同；缺 ID 等欄位可能阻止聲線檢查繼續，並不代表已通過。未播放或解碼音訊。
+銀行 service 與 seal-signature-guidance 各三個問法，以同版使用者收件、題 ID、逐字、選定音檔 SHA 與固定製音清冊 job 對照，將清冊所記 Aoede 聲線寫入工作稿；逐筆指標、來源 SHA 與範圍見 [voice-provenance-six-2026-12-17.json](voice-provenance-six-2026-12-17.json)，SHA `5883dbbe0b50b55114fc1bc930f5b242ec6e2537a1d637c394903f5e8c0afc54`。這只表示來源清冊所記，不證明實際 TTS 帳戶、正式問法 ID、權利或聽審；未改題文、音檔或其他欄位。前次跨批複核的工作稿 SHA `c31335923b3d55baeff2d4b89e538081c63433b566cd59de95500286cc78c9c3` 是補欄前歷史版本，不能視為已核本次變更。當時重新執行隔離驗證仍有 63 行問題，輸出與當時原版相同；缺 ID 等欄位可能阻止聲線檢查繼續，並不代表已通過。未播放或解碼音訊。
 
 兩題的 p1、p2、p3 在清冊中均記為 Aoede：`bank-account-opening.service.p2`、`bank-account-opening.service.p3`、`bank-account-opening.seal-signature-guidance.p2`、`bank-account-opening.seal-signature-guidance.p3` 四段複習問法與各自首問法聲線相同，不符合現行 clerk／staff 複習問法須異聲線的規則；正式角色映射與替代方案仍待處理。由於問法 ID 等前置欄位尚缺，這次 validator 日誌**未檢出此四項**，上述是依固定來源另外確認的已知缺口，不代表驗證已通過。維持原音，未生成新聲音。
+
+### 圖鑑詞條工作稿補錄（待獨立複核）
+
+本工作包在 documents、seal-signature-guidance、card-delivery 三題補入四個有固定日本方向公開詞頭及同題問法依據的 `wordIds` 草稿；[逐筆證據](wordids-evidence-2026-12-17.json) SHA-256 `8fded1d0bf58cbce133c3d732a603acce2193c6f4c5e9d2554ae8b9d61d9bf5f`。`scene-working.json` 本次前 SHA-256 `62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6`，本次後 `9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9`；先前審查與驗證僅適用此前固定版本；現行版本已另行執行隔離驗證，仍未通過。
+
+此為內容部工作候選，不是使用者對詞條綁定的採用。詞義與問句相符不等於答前可見：候選須限答後，而現工作包尚不能表達該顯示時序，防洩答、實際 UI、圖片、權利與母語均待驗。其餘三題未湊詞，原因見證據；本包仍不可發布。
