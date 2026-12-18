@@ -113,3 +113,9 @@ card-delivery p1/p2 加入後，[最終主／p2 副本綁定](followup-final-reb
 回應音檔接線（已接受 p2 隔離副本）：1 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7，現版 3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013。詳見 `accepted-p2-isolated-2026-12-18/response-audio-extra-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-extra-rebind-2026-12-18.json`（SHA-256 a810254ff3b06f0c51a5b858aa553b7b52147c4062f9a555ae8426ac9b5b440e）；側車 `review-sidecar.json` SHA-256 d8951014a86cc4dd3233a1f6f1c695826cef07e50e5e5c3158343bdc4b2879bb。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。
+
+銀行兩題首練／複習為內容部新提案，不是來源標記，其他題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 7dc3cd5539adc9b53ace737e466afc68ba16e283052a7ef483da69ff15f64c69，側車 SHA-256 c716c01bd89e6c4425c2033e8cb554e2386437818dd36d082007b30858d6127c。兩版均可反向還原，母語、聽審與正式 App 未驗。
+
+p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。寄卡 p3 仍待審。
+
+獨立複核後撤回 purpose 角色提案；開戶與使用目的語用仍待核。

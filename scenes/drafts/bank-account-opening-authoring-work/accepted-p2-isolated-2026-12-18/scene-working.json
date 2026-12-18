@@ -122,13 +122,15 @@
           "text": "在留カードと学生証を見せてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.documents.draft-p1",
-          "audio": "bank-account-opening.documents.draft-p1.mp3"
+          "audio": "bank-account-opening.documents.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "在留カードと学生証をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.documents.draft-p2",
-          "audio": "bank-account-opening.documents.draft-p2.mp3"
+          "audio": "bank-account-opening.documents.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "在留カードと学生証をご提示ください。",
@@ -136,7 +138,8 @@
           "id": "bank-account-opening.documents.p3",
           "audio": "bank-account-opening.documents.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
@@ -269,13 +272,15 @@
           "text": "こちらに住所と電話番号をご記入ください。",
           "id": "bank-account-opening.address.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "bank-account-opening.address.p1.mp3"
+          "audio": "bank-account-opening.address.p1.mp3",
+          "role": "first"
         },
         {
           "text": "ご住所と電話番号をここに書いてください。",
           "id": "bank-account-opening.address.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "bank-account-opening.address.p2.mp3"
+          "audio": "bank-account-opening.address.p2.mp3",
+          "role": "review"
         },
         {
           "text": "住所と電話番号をこちらにご記入ください。",
@@ -283,7 +288,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "bank-account-opening.address.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
