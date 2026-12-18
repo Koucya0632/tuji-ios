@@ -1733,5 +1733,24 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+  },
+  "response_audio_extra_rebind_2026_12_18": {
+    "evidence": "response-audio-extra-rebind-2026-12-18.json",
+    "evidence_sha256": "a810254ff3b06f0c51a5b858aa553b7b52147c4062f9a555ae8426ac9b5b440e",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "0d7d73f2ea5db302e22ebf0634b77f9c4566ef1aaa37d9fa6c6f6066ea8398fd",
+        "current_scene_sha256": "9a15631a971d5be9a65cf8be363eea1fc0b64ef1de9e13592c44b95b1c20d974"
+      },
+      {
+        "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "prior_scene_sha256": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7",
+        "current_scene_sha256": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
   }
 }

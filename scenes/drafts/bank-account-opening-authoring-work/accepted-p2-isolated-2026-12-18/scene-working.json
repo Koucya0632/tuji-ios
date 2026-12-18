@@ -425,7 +425,9 @@
         }
       ],
       "response": {
-        "text": "わかりました。"
+        "text": "わかりました。",
+        "audio": "bank-account-opening.card-delivery.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "本例卡片會寄到登記住址；實際以銀行通知為準。",

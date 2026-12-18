@@ -502,7 +502,9 @@
         }
       ],
       "response": {
-        "text": "はい、お願いします。"
+        "text": "はい、お願いします。",
+        "audio": "real-estate-agent.initial-cost-names.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening",
       "explanation": {
