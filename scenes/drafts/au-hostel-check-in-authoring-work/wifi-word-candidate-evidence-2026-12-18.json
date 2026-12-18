@@ -1,0 +1,14 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "question_id": "au-hostel-check-in.wifi",
+  "word_id": "password",
+  "target_language": "en",
+  "headword": "password",
+  "chinese": "密碼",
+  "public_api_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "prior_p3_evidence_sha256": "09bb0123c83dd54a32992fc9d0a32994621ba164949ca804743eaee125e6a3bf",
+  "before_sha256": "35ff8b2ba033f2a5405dd6ec359c87a727a1b21f7266852c9f4136925a0183ea",
+  "after_sha256": "0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc",
+  "scope": "password is the explicitly mentioned concept, not the answer location or proof of connection; display only after answer pending UI verification; image, accent, rights, App and independent semantic review unverified"
+}

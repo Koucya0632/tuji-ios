@@ -32,3 +32,8 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `287ca98f2e8215418ea748d20d0fa0d2b5e6b91771aa37905c722abacef2ba02`，現行 SHA `512376f71a1899a90d1d1d1123a2e7a1ce05bc278aa01e3e2790efc91b34d8fb`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2d9fbb5964d2df26130da6647014e51908085baba99950ad5276d44b3dddbd4c`，exit 1。不可發布，仍須獨立複核。
+
+
+## 2026-12-18 Wi-Fi 詞條候選
+
+原工作稿 SHA `35ff8b2ba033f2a5405dd6ec359c87a727a1b21f7266852c9f4136925a0183ea` 為歷史版本，現行 SHA `0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc`。Wi-Fi 題三段問法均提及 password，公開英語方向相同詞頭及「密碼」語義；新增 `password` 作答後候選，不代表知道密碼位置或已連線。[來源與限制](wifi-word-candidate-evidence-2026-12-18.json)、[前版證據重綁](wifi-word-prior-rebinding-2026-12-18.json)；圖片、口音、權利與 App 時序未驗，獨立審查待完成。

@@ -402,7 +402,10 @@
         "text": "Thanks.",
         "voice": "en-AU-Chirp3-HD-Aoede",
         "audio": "au-hostel-check-in.wifi.response.mp3"
-      }
+      },
+      "wordIds": [
+        "password"
+      ]
     },
     {
       "id": "au-hostel-check-in.kitchen",
