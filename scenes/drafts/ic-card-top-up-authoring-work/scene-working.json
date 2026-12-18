@@ -57,7 +57,10 @@
         "zh-Hant": "請選擇加值。",
         "zh-Hans": "已进入金额选择，尚未扣款。",
         "en": "The amount selection opens; nothing has been charged."
-      }
+      },
+      "wordIds": [
+        "transit-ic-card"
+      ]
     },
     {
       "id": "ic-card-top-up.topup-02",
@@ -198,7 +201,10 @@
         "zh-Hant": "示例中卡片已到出口且沒有找零；請取回卡片。",
         "zh-Hans": "示例中卡片已到出口且没有找零；取回卡片，画面保留完成摘要。",
         "en": "In this example, the card is at the outlet and there is no change. Take the card; the completion summary remains visible."
-      }
+      },
+      "wordIds": [
+        "transit-ic-card"
+      ]
     },
     {
       "id": "ic-card-top-up.topup-05",
