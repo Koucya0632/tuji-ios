@@ -78,7 +78,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.id-documents.p3",
+          "audio": "au-bank-account.id-documents.p3.mp3"
         }
       ],
       "response": {
@@ -157,7 +159,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.address.p3",
+          "audio": "au-bank-account.address.p3.mp3"
         }
       ],
       "response": {
@@ -233,7 +237,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.account-type.p3",
+          "audio": "au-bank-account.account-type.p3.mp3"
         }
       ],
       "response": {
@@ -388,7 +394,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.card-delivery.p3",
+          "audio": "au-bank-account.card-delivery.p3.mp3"
         }
       ],
       "response": {
@@ -464,7 +472,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.app.p3",
+          "audio": "au-bank-account.app.p3.mp3"
         }
       ],
       "response": {

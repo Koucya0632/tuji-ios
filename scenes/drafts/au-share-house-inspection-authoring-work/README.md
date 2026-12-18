@@ -40,3 +40,8 @@
 2026-12-18 使用者選擇 residents 方案 A，已在工作稿寫入虛構前提、繁簡正誤選項與答後，保留 p1/p2 及回應；p3 改為方案文字且移除舊聲線欄，須新快語音／混音，不將舊音綁新文。原題完整資料見[證據](residents-a-evidence-2026-12-18.json) SHA `c1b1401c907e2fba4c1be05c5ee2062de5d38389443580f7ab81e38c11cc5ab5`；工作稿 SHA `fd8154336b95c6ba8d454513e39d6645de5a601556cb86da123f1a1074d0fd40`。隔離 validator 前後均未通過（exit 1／1），見 `validator-residents-a-before.log`／`validator-residents-a-after.log`；候選仍需母語、防洩答、視覺與 App 複核，不可發布。
 
 獨審修正：題前繁簡補「主租客回答」，英文審稿輔助同步；選項及音訊不變。[v2 證據](residents-a-evidence-v2-2026-12-18.json) SHA `556e9e51871881befe6e2a78b3922990360931a579782df1aa483961767d90ea`、工作稿 SHA `c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e`；[隔離驗證](validator-residents-a-v2.log) exit 1，仍不可發布，待複核。
+
+
+## 2026-12-18 student p3 版本與原證據
+
+p3 引用前工作稿 SHA `c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e` 為歷史版本，現行 SHA `da295fdf140caba3899e93c9dc6ee59553b544016efa82f12f347664215331f5`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。 residents 使用者 A 前提與改寫保留，p3 新文字未接回舊音，仍須新聲及混音。

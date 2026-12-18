@@ -43,3 +43,8 @@
 ## 2026-12-18 詞條與音檔合併
 
 舊 [atlas-binding-isolated](atlas-binding-isolated-2026-12-18/evidence.json) 因 p1/p2 更新而過時，保留歷史證據，不可覆蓋現行稿。現行 [scene-working.json](scene-working.json) 已合併 orientation 與 12 筆 p1/p2 引用；[合併證據](atlas-audio-merge-evidence-2026-12-18.json) 固定原基底、候選和音檔 SHA。澳洲英語內容僅為隔離稿，不寫入正式日文場面。p3 與原音未改；圖像、權利、母語、UI 時序及裝置仍未驗，前後 validator 均未通過，待獨立複核。
+
+
+## 2026-12-18 student p3 版本與原證據
+
+p3 引用前工作稿 SHA `644dc562fdbed20b32d665f4a336e75bd537a81d84b879e42cc2ab537701625e` 為歷史版本，現行 SHA `5a4346e6d7a1089a7e6cf20b859ca571fbd555e95a72ecae05417c1328f2ad04`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。

@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68cdb4dd619f8f",
+  "new_scene_sha256": "0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa",
+  "prior_evidence": "atlas-audio-merge-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "9414e34dc9255880b87f60d876a98c28411e7a8a3227c2dc54e4e469e0f86579",
+  "p3_evidence_sha256": "766a9dc75c55e6771d22d641ab287ef6388921c6a69e47f38179351c8b2e2b81",
+  "sidecar_sha256": "b636ab048b6c838a98c0587db8bfc878e78f0ad69ca911e51f4944b4010ad0ef",
+  "question_ids": [
+    "au-phone-sim.plan",
+    "au-phone-sim.data",
+    "au-phone-sim.identity",
+    "au-phone-sim.number",
+    "au-phone-sim.recharge",
+    "au-phone-sim.activation"
+  ],
+  "comparison": "remove listed p3 id/audio and recover exact prior scene; final mix bytes verified",
+  "scope": "does not expand prior decisions, hearing, rights, App or timing approval"
+}

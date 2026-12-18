@@ -79,7 +79,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.plan.p3",
+          "audio": "au-phone-sim.plan.p3.mp3"
         }
       ],
       "response": {
@@ -155,7 +157,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.data.p3",
+          "audio": "au-phone-sim.data.p3.mp3"
         }
       ],
       "response": {
@@ -234,7 +238,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.identity.p3",
+          "audio": "au-phone-sim.identity.p3.mp3"
         }
       ],
       "response": {
@@ -310,7 +316,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.number.p3",
+          "audio": "au-phone-sim.number.p3.mp3"
         }
       ],
       "response": {
@@ -386,7 +394,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.recharge.p3",
+          "audio": "au-phone-sim.recharge.p3.mp3"
         }
       ],
       "response": {
@@ -462,7 +472,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.activation.p3",
+          "audio": "au-phone-sim.activation.p3.mp3"
         }
       ],
       "response": {

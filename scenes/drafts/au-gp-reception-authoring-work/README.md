@@ -28,3 +28,8 @@
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `dbabb3f50de4fa270d1f5474283c6a0fae74716aac8f0f3a22663e27c6ed0633`，現行 SHA `85ea08173906baa5f9b7cf2e1285aac261665812ef275983cb2e7d2f8401741d`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `6ac935ee888b5d7b081a398c30bdaa41efe9515c1db8d046af9e58887d4d8b72`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 題前摘要語義線索見[側車](review-sidecar.json)，僅為保守內容建議，盲測與實際時序待驗；前側車 SHA `09d1da6b24cc0b8d9113ed65a75488ffff0e1d56a32292a3e76b8c5434d556f8`、本版 SHA `006966cb56f0a2a1411228c121d15af8f106a4549baecae6f6b082ce2d2912dc`。
+
+
+## 2026-12-18 student p3 版本與原證據
+
+p3 引用前工作稿 SHA `6214ed6d3942604d3dd9a4cf78d30288933baafe1e4bd3cdfd08ab809de1271b` 為歷史版本，現行 SHA `934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。

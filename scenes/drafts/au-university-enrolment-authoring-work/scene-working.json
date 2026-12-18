@@ -76,7 +76,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.student-number.p3",
+          "audio": "au-university-enrolment.student-number.p3.mp3"
         }
       ],
       "response": {
@@ -152,7 +154,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.enrolment-proof.p3",
+          "audio": "au-university-enrolment.enrolment-proof.p3.mp3"
         }
       ],
       "response": {
@@ -231,7 +235,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.photo.p3",
+          "audio": "au-university-enrolment.photo.p3.mp3"
         }
       ],
       "response": {
@@ -307,7 +313,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.oshc.p3",
+          "audio": "au-university-enrolment.oshc.p3.mp3"
         }
       ],
       "response": {
@@ -383,7 +391,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.address.p3",
+          "audio": "au-university-enrolment.address.p3.mp3"
         }
       ],
       "response": {
@@ -459,7 +469,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.orientation.p3",
+          "audio": "au-university-enrolment.orientation.p3.mp3"
         }
       ],
       "response": {

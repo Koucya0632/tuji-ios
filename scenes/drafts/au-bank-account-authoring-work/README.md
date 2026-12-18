@@ -38,6 +38,11 @@
 
 ## 2026-12-18 詞條與音檔合併
 
-舊 [atlas-binding-isolated 基底](atlas-binding-isolated-2026-12-18/evidence.json) 已因 p1／p2 工作稿更新而過時，保留作歷史證據，不能以舊副本覆蓋現行稿。現行 [scene-working.json](scene-working.json) 已合併 `tax-file-number` 與既有 12 筆 p1／p2 音檔引用；[逐項合併證據](atlas-audio-merge-evidence-2026-12-18.json)固定原基底、詞條候選、音檔來源與 SHA。現行場面 SHA `cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351`。
+舊 [atlas-binding-isolated 基底](atlas-binding-isolated-2026-12-18/evidence.json) 已因 p1／p2 工作稿更新而過時，保留作歷史證據，不能以舊副本覆蓋現行稿。現行 [scene-working.json](scene-working.json) 已合併 `tax-file-number` 與既有 12 筆 p1／p2 音檔引用；[逐項合併證據](atlas-audio-merge-evidence-2026-12-18.json)固定原基底、詞條候選、音檔來源與 SHA。當時合併場面 SHA `cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351`。
 
 這是澳洲英語隔離工作稿，英文內容不寫入正式日文場面；不是正式 App 或可發布資料。詞卡限答後的實際時序、圖像與素材權利、母語審查、裝置驗證及未完成格式仍待查。合併前後 validator 均未通過，舊紀錄只適用其固定版本；本次合併仍待獨立複核。
+
+
+## 2026-12-18 student p3 版本與原證據
+
+p3 引用前工作稿 SHA `cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351` 為歷史版本，現行 SHA `77abaa8f9326ea35d230ff7ffeb41b66acb33e4ed8fdfefe19c68a3a26aa77c9`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。

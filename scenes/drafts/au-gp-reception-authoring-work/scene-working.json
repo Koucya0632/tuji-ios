@@ -79,7 +79,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.first-visit.p3",
+          "audio": "au-gp-reception.first-visit.p3.mp3"
         }
       ],
       "response": {
@@ -155,7 +157,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.insurance.p3",
+          "audio": "au-gp-reception.insurance.p3.mp3"
         }
       ],
       "response": {
@@ -231,7 +235,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.new-patient-form.p3",
+          "audio": "au-gp-reception.new-patient-form.p3.mp3"
         }
       ],
       "response": {
@@ -307,7 +313,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.delay.p3",
+          "audio": "au-gp-reception.delay.p3.mp3"
         }
       ],
       "response": {
@@ -383,7 +391,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.fees.p3",
+          "audio": "au-gp-reception.fees.p3.mp3"
         }
       ],
       "response": {
@@ -459,7 +469,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.wait.p3",
+          "audio": "au-gp-reception.wait.p3.mp3"
         }
       ],
       "response": {

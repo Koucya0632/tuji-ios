@@ -75,7 +75,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-share-house-inspection.move-in.p3",
+          "audio": "au-share-house-inspection.move-in.p3.mp3"
         }
       ],
       "response": {
@@ -148,7 +150,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-share-house-inspection.stay-length.p3",
+          "audio": "au-share-house-inspection.stay-length.p3.mp3"
         }
       ],
       "response": {
@@ -221,7 +225,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-share-house-inspection.weekly-rent.p3",
+          "audio": "au-share-house-inspection.weekly-rent.p3.mp3"
         }
       ],
       "response": {
@@ -302,7 +308,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-share-house-inspection.included.p3",
+          "audio": "au-share-house-inspection.included.p3.mp3"
         }
       ],
       "response": {
@@ -375,7 +383,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-share-house-inspection.bond.p3",
+          "audio": "au-share-house-inspection.bond.p3.mp3"
         }
       ],
       "response": {

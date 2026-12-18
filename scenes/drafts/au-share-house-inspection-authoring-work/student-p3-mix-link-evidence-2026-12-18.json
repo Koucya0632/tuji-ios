@@ -1,0 +1,48 @@
+{
+  "releaseable": false,
+  "before_sha256": "c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e",
+  "after_sha256": "da295fdf140caba3899e93c9dc6ee59553b544016efa82f12f347664215331f5",
+  "normalized_sha256": "3c0ba67c06f7f1e3fd9c5652ea5f20d0adf5f50b6c1d994d85194516dbbede06",
+  "audio_evidence_sha256": "f9e3c2e7821db1a46627412dfce813788c672830b98c7e2aff604ddf79a89473",
+  "manifest_sha256": "f817dfad94f0253b2fe9c6766111c5641c45a37fa44f37c6abd455dee1bdc0e4",
+  "verification_sha256": "386a92692ec4d504b9f108686cf58907776c7c09f3de52cdb80945fcca261aa3",
+  "build_script_sha256": "b06739276ade0b9294fb9d355ff950b8ea7c22f20754c4109e081a40607aa7f4",
+  "entries": [
+    {
+      "id": "au-share-house-inspection.move-in.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "78ed2e3e92e9a0bdebd1c14306a2e2e74dc0bcbae424a4c526083ea692c76db6",
+      "mix_sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-share-house-inspection.stay-length.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "5b7cf934d5ce78ba5faead49bcef4d16fc90443f88e852b6899414962325b79c",
+      "mix_sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-share-house-inspection.weekly-rent.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "0ef7a88681272c946224f37f2a4e97bf4611ac3755af263c9e4f602361c3c62f",
+      "mix_sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-share-house-inspection.included.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "dc581d92673d7d00464d79614733842d3e940b9c4406b0aecc38e11a7c2589c6",
+      "mix_sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-share-house-inspection.bond.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "aa6015655da4053cf339ee67edcae664552cdf77c90e4be40225a5f21a1a54e5",
+      "mix_sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    }
+  ],
+  "scope": "candidate manifest binds same job text voice dry and final mix; verification pins manifest; build script describes one-pass filtergraph but is not pinned as executed by manifest. No separately saved fast/bed hashes, no new generation, listening, decoding, rights, historical ID, or runtime validation."
+}
