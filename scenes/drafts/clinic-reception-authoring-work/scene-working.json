@@ -56,9 +56,9 @@
         },
         {
           "text": "こちらのクリニックは初めてですか。",
-          "id": "clinic-reception.first-visit.p2",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.first-visit.p2.mp3"
+          "id": "clinic-reception.first-visit.accepted-kore-p2",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "audio": "clinic-reception.first-visit.accepted-kore-p2.mp3"
         },
         {
           "text": "当院の受診は初めてでしょうか。",
@@ -195,9 +195,9 @@
         },
         {
           "text": "問診票に記入をお願いします。",
-          "id": "clinic-reception.form.p2",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.form.p2.mp3"
+          "id": "clinic-reception.form.accepted-kore-p2",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "audio": "clinic-reception.form.accepted-kore-p2.mp3"
         },
         {
           "text": "この問診票をお書きください。",

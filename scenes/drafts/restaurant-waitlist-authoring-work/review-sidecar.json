@@ -1930,5 +1930,11 @@
     "scene_working_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773",
     "prior_sidecar_sha256": "357657ef0531fbae0686ffd88816db3c623b693cf812e234d7c509e0b60cc56b",
     "status": "pending_independent_review"
+  },
+  "kore_p2_main_rebind_2026_12_18": {
+    "evidence": "kore-p2-sidecar-rebind.json",
+    "evidence_sha256": "2957dcc0607cc94a30dee70b9a9f24f37f86c34bfaf892ff614f9c19941f2018",
+    "current_scene_sha256": "41dab73b7daef96e6e89262a87a1b03609173c22c98cc738705fb8f94380bb64",
+    "previous_sidecar_sha256": "29540cc738eeae71100f910c6c399317d6b77544b72c107c9f43cf27d53b1557"
   }
 }

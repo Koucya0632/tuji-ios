@@ -2047,5 +2047,11 @@
     "scene_sha256": "2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc",
     "prior_sidecar_sha256": "e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b",
     "status": "pending_independent_review"
+  },
+  "kore_p2_main_rebind_2026_12_18": {
+    "evidence": "kore-p2-sidecar-rebind.json",
+    "evidence_sha256": "3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0",
+    "current_scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+    "previous_sidecar_sha256": "5b5638987084d54415502542b17d4a3d7948b4a00d396c987e5359d25faca5d1"
   }
 }

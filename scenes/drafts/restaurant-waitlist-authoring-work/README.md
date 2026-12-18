@@ -48,3 +48,7 @@
 2026-12-18 內容建議：候位 party-size、reservation 的已採簡中摘要與唯一正選分別同字，建議兩題答前不顯示摘要；保留原文、既有中性題前及原音，時序與盲測待驗。[側車](review-sidecar.json) 更新前 SHA `4de40e2f840f5336c31ba3c1640e443946f7d1eb690c7460567f285b65b6f789`、前版 SHA `357657ef0531fbae0686ffd88816db3c623b693cf812e234d7c509e0b60cc56b`（其後補英文線索）；待獨立審查。
 
 補記 party-size 英文摘要同義線索：現行側車 SHA `29540cc738eeae71100f910c6c399317d6b77544b72c107c9f43cf27d53b1557`；僅內容建議，盲測與實際時序待驗。
+
+2026-12-18 合入已接受 3 段 Kore p2 至主稿，保留原 Aoede 音檔及 p3；新 ID 為提案，進度相容待驗。[證據](kore-p2-main-merge-evidence.json) SHA `dd6a2588121e1ecdd8b6520adac182ad76d96814566c68eecc3d6fc97e8b7f5e`、scene SHA `41dab73b7daef96e6e89262a87a1b03609173c22c98cc738705fb8f94380bb64`，移回 evidence 所列原 phrasing 可逐 bytes 還原前版；隔離 validator 前後 exit 1/1，仍不可發布。
+
+合流後側車版本綁定：[可逆證據](kore-p2-sidecar-rebind.json) SHA `2957dcc0607cc94a30dee70b9a9f24f37f86c34bfaf892ff614f9c19941f2018`；現行 scene `41dab73b7daef96e6e89262a87a1b03609173c22c98cc738705fb8f94380bb64`、側車 `f581560d38f17556f61cb7af8801e6096d41c35a54094bba95e5d7630fd04f0f`。此前各 pin／receipt 均為固定歷史版本，使用者決議範圍不擴張；題前答後及其他已決未改。

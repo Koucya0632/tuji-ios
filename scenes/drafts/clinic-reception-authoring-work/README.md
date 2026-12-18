@@ -61,3 +61,7 @@
 - clinic-reception-authoring-work：scene `e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb`；[可逆綁定](student-fast-rebind-evidence.json) SHA `aeb9bc315b907704cdd915162994bf53864be759be70d9aa3d7e8e19800ad00d`。
 - accepted-p2-isolated-2026-12-18：scene `81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5`；[可逆綁定](accepted-p2-isolated-2026-12-18/student-fast-rebind-evidence.json) SHA `a1eb90dcf5040fc0cb566c0fb2ca550d9aef34be3a7fb94439750ebc755ffe53`。
 歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。
+
+2026-12-18 合入已接受 2 段 Kore p2 至主稿，保留原 Aoede 音檔及 p3；新 ID 為提案，進度相容待驗。[證據](kore-p2-main-merge-evidence.json) SHA `fcf8d3292e288203a533d42c5c8eb02c7e1b9645b2842b5a52eeb5176659ccba`、scene SHA `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`，移回 evidence 所列原 phrasing 可逐 bytes 還原前版；隔離 validator 前後 exit 1/1，仍不可發布。
+
+合流後側車版本綁定：[可逆證據](kore-p2-sidecar-rebind.json) SHA `3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0`；現行 scene `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`、側車 `84ccac2643ae22ccfb24759edd8b39f633e46ca39ec0efdaffd5f2b39528d09e`。此前各 pin／receipt 均為固定歷史版本，使用者決議範圍不擴張；題前答後及其他已決未改。

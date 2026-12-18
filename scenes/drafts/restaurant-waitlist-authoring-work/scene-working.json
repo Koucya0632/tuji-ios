@@ -64,15 +64,15 @@
           "audio": "restaurant-waitlist.party-size.p1.mp3"
         },
         {
-          "id": "restaurant-waitlist.party-size.p2",
+          "id": "restaurant-waitlist.party-size.accepted-kore-p2",
           "role": "review",
           "text": "お客様は何名様ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
           "speaker": "clerk",
-          "audio": "restaurant-waitlist.party-size.p2.mp3"
+          "audio": "restaurant-waitlist.party-size.accepted-kore-p2.mp3"
         },
         {
           "id": "restaurant-waitlist.party-size.p3",
@@ -147,15 +147,15 @@
           "audio": "restaurant-waitlist.reservation.p1.mp3"
         },
         {
-          "id": "restaurant-waitlist.reservation.p2",
+          "id": "restaurant-waitlist.reservation.accepted-kore-p2",
           "role": "review",
           "text": "ご予約されていますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
           "speaker": "clerk",
-          "audio": "restaurant-waitlist.reservation.p2.mp3"
+          "audio": "restaurant-waitlist.reservation.accepted-kore-p2.mp3"
         },
         {
           "id": "restaurant-waitlist.reservation.p3",
@@ -230,15 +230,15 @@
           "audio": "restaurant-waitlist.write-name.p1.mp3"
         },
         {
-          "id": "restaurant-waitlist.write-name.p2",
+          "id": "restaurant-waitlist.write-name.accepted-kore-p2",
           "role": "review",
           "text": "お名前をこちらに書いてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
           "speaker": "clerk",
-          "audio": "restaurant-waitlist.write-name.p2.mp3"
+          "audio": "restaurant-waitlist.write-name.accepted-kore-p2.mp3"
         },
         {
           "id": "restaurant-waitlist.write-name.p3",
