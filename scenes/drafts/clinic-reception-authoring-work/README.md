@@ -74,4 +74,10 @@
 
 回應音檔接線（已接受 p2 隔離副本）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5，現版 b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733。詳見 `accepted-p2-isolated-2026-12-18/response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
+以下回應接線的側車 SHA 為當時歷史版本；現行側車 SHA 見下一段。
+
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 1a5b46774b2ba15f17a3b450c24f936074695bedbb0c44d349e41c9ce76561f5）；側車 `review-sidecar.json` SHA-256 4efc7c6cf2af63530be3fa6aa8df3e5b96b7ce0d68a6210add9237b5574144f6。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。
+
+診所六題首練／複習為內容部新提案，不是來源標記，wait 排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 8f30c781e740142d47bec7c8581c43a67d30a39648d4d310b90c986f5b8b7940，側車 SHA-256 16d8d6b80ad2af44446eac702f7e44eacba3ae36f2869b09d052a083182ff5e5。兩版均可反向還原，母語、聽審與正式 App 未驗。
+
+p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排不是原始採用事實。

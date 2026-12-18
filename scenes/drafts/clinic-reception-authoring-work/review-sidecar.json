@@ -2072,5 +2072,24 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+  },
+  "role_proposal_2026_12_18": {
+    "evidence": "role-proposal-evidence-2026-12-18.json",
+    "evidence_sha256": "8f30c781e740142d47bec7c8581c43a67d30a39648d4d310b90c986f5b8b7940",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6",
+        "after_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270"
+      },
+      {
+        "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "before_sha256": "b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733",
+        "after_sha256": "9f7dd38b3204a58feddeb73fc671f4d0678b9868b912622b6e669fd12d9912cf"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "clinic-reception.wait：p3 未明說等到叫名",
+    "p1_audio_limitation": "p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排不是原始採用事實。"
   }
 }
