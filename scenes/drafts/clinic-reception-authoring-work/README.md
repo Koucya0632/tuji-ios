@@ -46,3 +46,9 @@
 2026-12-18 題前摘要語義線索見[側車](review-sidecar.json)，僅為保守內容建議，盲測與實際時序待驗；前側車 SHA `e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b`、本版 SHA `5b5638987084d54415502542b17d4a3d7948b4a00d396c987e5359d25faca5d1`。
 
 2026-12-18：insurance 題三問法均為「資格確認書」，依固定日本詞庫填 `health-insurance-eligibility-certificate`；[原工作稿證據](wordids-eligibility-evidence-2026-12-18.json)與[已接受 p2 隔離版證據](accepted-p2-isolated-2026-12-18/wordids-eligibility-evidence-2026-12-18.json)分別固定前後版本和驗證。兩版 validator 均由 94 行降至 93 行、exit 1，仍不可發布。詞條只指文件，不表示資格確認或文件已出示；僅答後候選，防洩答與 App 時序待驗。音檔均未修改。
+
+2026-12-18 clinic-reception-authoring-work：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 6 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/clinic-reception-authoring-work/student-audio-link-evidence.json` SHA `cc2827f34c7bd73321f1918cd110746a7d02ee38a85c94a31b0fad4f5a974706`；工作稿 SHA `61519c2229ad5e487e13b861eba7c353f7a6c7475809c51d1094dd83a87ba3c6`，前後 validator exit 1/1，待獨審不可發布。
+
+2026-12-18 accepted-p2-isolated-2026-12-18：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 6 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/student-audio-link-evidence.json` SHA `d6bc250eef6dd6cdf2560a78e626698518f9c44a747afd2cfc14b268fbacdd94`；工作稿 SHA `f767a9cf97e9897de247c5922537f5ab49a9a9f1ebd8d389aad148bc60b6c127`，前後 validator exit 1/1，待獨審不可發布。
+
+2026-12-18 主稿與已接受 p2 副本重新綁定：[可逆證據](scene-p2-rebind-evidence-2026-12-18.json) SHA `c269f52731ca834a4dca20f1e7ba963b93a53680477de3f09fc22e005411c183`；除兩題 p2 聲線及音檔 bytes 外，其餘場面欄位一致。各自本輪 id/audio 逆向還原至固定前版；既有詞條與用戶決議保留。僅限已審 p2 範圍，p3／母語／權利／App 仍待驗。

@@ -116,15 +116,21 @@
       "phrasings": [
         {
           "text": "資格確認書を見せてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.insurance.draft-p1",
+          "audio": "clinic-reception.insurance.draft-p1.mp3"
         },
         {
           "text": "資格確認書をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.insurance.draft-p2",
+          "audio": "clinic-reception.insurance.draft-p2.mp3"
         },
         {
           "text": "資格確認書をご提示ください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.insurance.draft-p3",
+          "audio": "clinic-reception.insurance.draft-p3.mp3"
         }
       ],
       "response": {
@@ -380,15 +386,21 @@
       "phrasings": [
         {
           "text": "お会計は千円です。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.payment.draft-p1",
+          "audio": "clinic-reception.payment.draft-p1.mp3"
         },
         {
           "text": "お支払いは千円になります。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.payment.draft-p2",
+          "audio": "clinic-reception.payment.draft-p2.mp3"
         },
         {
           "text": "お会計、千円をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.payment.draft-p3",
+          "audio": "clinic-reception.payment.draft-p3.mp3"
         }
       ],
       "response": {

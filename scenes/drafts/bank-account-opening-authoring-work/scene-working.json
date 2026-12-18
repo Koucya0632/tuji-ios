@@ -50,15 +50,21 @@
       "phrasings": [
         {
           "text": "本日はどのようなお手続きですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.service.draft-p1",
+          "audio": "bank-account-opening.service.draft-p1.mp3"
         },
         {
           "text": "今日はどんなお手続きでしょうか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.service.draft-p2",
+          "audio": "bank-account-opening.service.draft-p2.mp3"
         },
         {
           "text": "本日のお手続きをお伺いできますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.service.draft-p3",
+          "audio": "bank-account-opening.service.draft-p3.mp3"
         }
       ],
       "response": {
@@ -174,15 +180,21 @@
       "phrasings": [
         {
           "text": "印鑑をお持ちください。サインについては確認いたします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.seal-signature-guidance.draft-p1",
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p1.mp3"
         },
         {
           "text": "印鑑をご用意ください。サインが使えるかは確認します。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.seal-signature-guidance.draft-p2",
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p2.mp3"
         },
         {
           "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.seal-signature-guidance.draft-p3",
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p3.mp3"
         }
       ],
       "response": {

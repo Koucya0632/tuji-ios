@@ -48,6 +48,14 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `0d5350bf5808d94fd3e22d53f11b45843b9a95da0413b70fb89c84833c8300b7`，現行 SHA `9decdc4ab094567439bcc178351451348cd6d709d886cc5155e6c72061f4006b`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2649f9a3ea5a985a269170f7f5fd011536ff48af64f0e8ac5a3f22145d940c6b`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `0d5350bf5808d94fd3e22d53f11b45843b9a95da0413b70fb89c84833c8300b7`，當時 SHA `9decdc4ab094567439bcc178351451348cd6d709d886cc5155e6c72061f4006b`（後續版本見下）；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2649f9a3ea5a985a269170f7f5fd011536ff48af64f0e8ac5a3f22145d940c6b`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 使用者於對話確認銀行日文介面六項通過；逐題候選原文已放[側車](review-sidecar.json)，保留[來源原件](accepted-ja-interface-source-2026-12-18.json) SHA `6face8a50a7a83e1bfd2bd2d059772df63e0615e7d87b28312f6609a725095f8`。側車前 SHA `18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179`，現行 SHA `a0fca76a865d063e49e55cc32aa41e56c9a2df600ecfd289695c56a7be231979`。schema3 不支援將該六題日文介面及題前／答後完整分離，本次不偷塞欄位或聲稱 App 接入；舊題與音訊未改，時序、母語／專業與權利保留原有範圍。待獨立複核。
+
+2026-12-18 已接受兩段 p2 於隔離版依逐字、voice、收件與音檔 SHA 補 draft-p2 ID/audio；[證據](accepted-p2-isolated-2026-12-18/p2-link-evidence.json) SHA `68e938141b7eb6111f376005104852f71b2447cd6a4d98757fece9f20700ce82`，scene SHA `850744b72ba7bf3eee4c951f924a5b200e694c1edfe5e75c252cf4ccdf3870e9`。role/speaker 未猜，原音保留；validator 前後 exit 1／1，仍不可發布。
+
+2026-12-18 bank-account-opening-authoring-work：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 6 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/bank-account-opening-authoring-work/student-audio-link-evidence.json` SHA `d266ecf51cb2b3495278866d78bb9cd8834605208f8fcaa5960b133c1661c670`；工作稿 SHA `713aa5a41ab2d1649309ea6a4f32019f5b323778aecbe7f7f184f99b4e4ca65c`，前後 validator exit 1/1，待獨審不可發布。
+
+2026-12-18 accepted-p2-isolated-2026-12-18：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 4 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/student-audio-link-evidence.json` SHA `78819050111b7376c0eafe7f36a8fc5c64e90b043369179afc73d8d1e292413f`；工作稿 SHA `af7ea463cddf48521ce0e926d40cde5b15156aac39d0cf3a4be58aa0a8477bd4`，前後 validator exit 1/1，待獨審不可發布。
+
+2026-12-18 主稿與已接受 p2 副本重新綁定：[可逆證據](scene-p2-rebind-evidence-2026-12-18.json) SHA `c4f5e3754d1dde5dbd5dbb1d74af94aed7a213f832dec5bc4533c603b58b0f0a`；除兩題 p2 聲線及音檔 bytes 外，其餘場面欄位一致。各自本輪 id/audio 逆向還原至固定前版；既有詞條與用戶決議保留。僅限已審 p2 範圍，p3／母語／權利／App 仍待驗。
