@@ -44,3 +44,5 @@
 ## 已接受摘要的答前限制
 
 [側車](review-sidecar.json) 記錄同字直接指向唯一正選的題目及答前不可展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `5ca4cadd6061ee39d2a266e04de2c0b06f9ba1bccb1710cc4bdad4c15294ad0e`，本版 SHA `9a122d6e8fbf283b976040f578e1d9d147f9166931327b76ab495f1ebe2fcf60`；既有審查只適用其固定舊版本。本次待獨立複核。
+
+2026-12-18 補 21 筆問法 role／音軌；draft-p ID 為新稿提案，非歷史 ID；逐筆來源見[證據](role-audio-batch-evidence.json) SHA `4794bad946ccca2cdf8fa5499b1edd417b19b9832968b5959b4fd626d30e0153`，場面 SHA `bdf02d0c478a22e05a874e58fadc87b116d12beafdf01746764305b43a03e68c`。前後隔離 validator exit 1／1（[前](validator-role-audio-batch-before.log)、[後](validator-role-audio-batch-after.log)），權利、母語、進度與 App 待驗，不可發布。

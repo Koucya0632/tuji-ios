@@ -38,3 +38,5 @@
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `e62e362addc09b3180798dee378dc670f0ccb71c3b24f797659c70b9e4b758ca`、本版 SHA `c29bc4aa173652026eb55d6f05a482024a7390b56fe37f10202ba5f173b8d705`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
 
 獨審修正：shift-requests.advance 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `c29bc4aa173652026eb55d6f05a482024a7390b56fe37f10202ba5f173b8d705`、現行 SHA `fa11822553eacb5746d131319364db49d72e9e3a4a52d86f8a2af08dd4d723b9`，待原審複核。
+
+2026-12-18 補 18 筆問法 role／音軌；draft-p ID 為新稿提案，非歷史 ID；逐筆來源見[證據](role-audio-batch-evidence.json) SHA `bd382a6793eb0bb804afc79c6ed089c6be57d090bc52da9f678010a1ccc15ec3`，場面 SHA `d91924d0134df671df202150b9f4709ecf2748ffdbd12c53a3775cd5e56a8349`。前後隔離 validator exit 1／1（[前](validator-role-audio-batch-before.log)、[後](validator-role-audio-batch-after.log)），權利、母語、進度與 App 待驗，不可發布。

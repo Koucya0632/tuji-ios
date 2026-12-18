@@ -36,3 +36,5 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `66519e53dfd81cde6c4d56c27df29c44f101f110551e1c2abdb751d3922ed639`，現行 SHA `c30523d35bd8fd97f60acbbbc1646730cd72d7088f391bc6c0dbc1208b9ef21d`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `57ca488d673de0d5032f8c0eac5e3d3b7f500dda4eb93bce6e9b2f9d668ee641`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 補 18 筆問法 role／音軌；draft-p ID 為新稿提案，非歷史 ID；逐筆來源見[證據](role-audio-batch-evidence.json) SHA `27af1554c30a8bac2d576ae062d9160e64b41a6b985f2742829821289285f25e`，場面 SHA `da922ecd6264aca26080127b227c3d725ee052710001e1663f4928aa9de00cc5`。前後隔離 validator exit 1／1（[前](validator-role-audio-batch-before.log)、[後](validator-role-audio-batch-after.log)），權利、母語、進度與 App 待驗，不可發布。

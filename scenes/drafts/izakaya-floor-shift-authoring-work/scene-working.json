@@ -50,15 +50,24 @@
       "phrasings": [
         {
           "text": "生ビールを一つください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.drink.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.drink.draft-p1.mp3"
         },
         {
           "text": "生ビール、一つお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.drink.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.drink.draft-p2.mp3"
         },
         {
           "text": "生ビールを一つお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.drink.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.drink.draft-p3.mp3"
         }
       ],
       "response": {
@@ -113,15 +122,24 @@
       "phrasings": [
         {
           "text": "枝豆をもう一つください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.extra.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.extra.draft-p1.mp3"
         },
         {
           "text": "枝豆を一つ追加でお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.extra.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.extra.draft-p2.mp3"
         },
         {
           "text": "枝豆、もう一皿お願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.extra.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.extra.draft-p3.mp3"
         }
       ],
       "response": {
@@ -173,15 +191,24 @@
       "phrasings": [
         {
           "text": "取り皿をください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.plates.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.plates.draft-p1.mp3"
         },
         {
           "text": "取り皿をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.plates.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.plates.draft-p2.mp3"
         },
         {
           "text": "取り皿をもらえますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.plates.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.plates.draft-p3.mp3"
         }
       ],
       "response": {
@@ -233,15 +260,24 @@
       "phrasings": [
         {
           "text": "氷入りのお水をください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.water.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.water.draft-p1.mp3"
         },
         {
           "text": "お水に氷を入れてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.water.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.water.draft-p2.mp3"
         },
         {
           "text": "氷を入れたお水をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.water.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.water.draft-p3.mp3"
         }
       ],
       "response": {
@@ -293,15 +329,24 @@
       "phrasings": [
         {
           "text": "これ、頼んでいません。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.wrong.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.wrong.draft-p1.mp3"
         },
         {
           "text": "この料理は注文していないです。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.wrong.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.wrong.draft-p2.mp3"
         },
         {
           "text": "こちらは頼んでいないんですが。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.wrong.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.wrong.draft-p3.mp3"
         }
       ],
       "response": {
@@ -353,15 +398,24 @@
       "phrasings": [
         {
           "text": "お会計をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.bill.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.bill.draft-p1.mp3"
         },
         {
           "text": "お勘定をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.bill.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.bill.draft-p2.mp3"
         },
         {
           "text": "すみません、お会計をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.bill.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.bill.draft-p3.mp3"
         }
       ],
       "explanation": {
@@ -413,15 +467,24 @@
       "phrasings": [
         {
           "text": "この料理を三番テーブルに運んでください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.deliver.draft-p1",
+          "role": "first",
+          "audio": "izakaya-floor-shift.deliver.draft-p1.mp3"
         },
         {
           "text": "これ、三番テーブルにお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.deliver.draft-p2",
+          "role": "review",
+          "audio": "izakaya-floor-shift.deliver.draft-p2.mp3"
         },
         {
           "text": "この料理、三番へ持っていってください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "izakaya-floor-shift.deliver.draft-p3",
+          "role": "review",
+          "audio": "izakaya-floor-shift.deliver.draft-p3.mp3"
         }
       ],
       "response": {
