@@ -478,7 +478,11 @@
         },
         {
           "text": "敷金と礼金、それから仲介手数料についてご案内します。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "real-estate-agent.initial-cost-names.p3",
+          "audio": "real-estate-agent.initial-cost-names.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

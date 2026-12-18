@@ -68,3 +68,13 @@
 - bank-account-opening-authoring-work：scene `a455c689592437ac8e1c3d204008a8b12173cb4b7351d4d61d9a8d83a0da00f2`；[可逆綁定](student-fast-rebind-evidence.json) SHA `2a104d57059ecbe22bcecb11d7b4522ebe6313f4cf0fdc6f3c19088570b2dd55`。
 - accepted-p2-isolated-2026-12-18：scene `3c315a6e30a3d267cee94f2ac3d774a16370c7bb029070cf0a1a2720812d6d27`；[可逆綁定](accepted-p2-isolated-2026-12-18/student-fast-rebind-evidence.json) SHA `544bdc9785562d00885e25b16b540a6d3fd56979b05ce778c6fd8f0fee138a77`。
 歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。
+
+
+## 2026-12-18 原始 p3 混音引用
+
+前版工作稿 SHA `a455c689592437ac8e1c3d204008a8b12173cb4b7351d4d61d9a8d83a0da00f2` 與包含後來撤回之寄卡 p3 的 `b93be1690891f644c3276a47fcf92cdddd47e02a3bd75a21d5060e6ccbeedbde` 均為歷史版本。[來源證據](p3-source-link-evidence-2026-12-18.json) 與[前版重綁](p3-source-prior-rebinding-2026-12-18.json) 核對文字與清冊及實際音檔；新增 ID 為工作稿提案，不證歷史進度相容。原收件/原音保留，未播放、解碼或生成，聽審、權利及 App 驗證仍待完成。
+
+
+## 2026-12-18 documents p3 與旁支同步
+
+現行主工作稿 SHA `947d1702d94f29578afaf446ac39621120c515751b54da26887d645c3eb6aa47`；獨立審查指出 card-delivery p3 直接混製鏈不足，其 ID/audio/speed/ambience 已撤回，不採用此引用，原音與歷史證據保留。documents p3 經固定清冊佐證，主稿及接受 p2 的隔離旁支均已接入；旁支兩段 Kore 聲音保留，反向移除 documents 新欄後與旁支前版完全相同。[同步證據](documents-p3-branch-rebinding-2026-12-18.json)；前後驗證仍待檢視，來源權利、聽審與 App 未驗。

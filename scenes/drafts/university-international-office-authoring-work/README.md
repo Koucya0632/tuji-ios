@@ -46,3 +46,8 @@
 2026-12-18 p3 屬性後版本綁定：
 - university-international-office-authoring-work：scene `9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a`；[可逆綁定](student-fast-rebind-evidence.json) SHA `a3f083be49448cbe22c74f64931f0346fe735be1b47595f81c051c2f3635e969`。
 歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。
+
+
+## 2026-12-18 原始 p3 混音引用
+
+前版工作稿 SHA `9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a` 為歷史，現行 SHA `fffa42d0d2b51eeccf7ceca105f2f18f747c65ac55b8f30f5ae866019e95d6e4`。[來源證據](p3-source-link-evidence-2026-12-18.json) 與[前版重綁](p3-source-prior-rebinding-2026-12-18.json) 核對文字與清冊及實際音檔；新增 ID 為工作稿提案，不證歷史進度相容。原收件/原音保留，未播放、解碼或生成，聽審、權利及 App 驗證仍待完成。

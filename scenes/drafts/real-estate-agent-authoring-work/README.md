@@ -60,3 +60,8 @@
 2026-12-18 p3 屬性後版本綁定：
 - real-estate-agent-authoring-work：scene `3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498`；[可逆綁定](student-fast-rebind-evidence.json) SHA `6db7e8df12027333f5385f1eb558602a4f190238b8cb8450e9e56e9a5fffda0a`。
 歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。
+
+
+## 2026-12-18 原始 p3 混音引用
+
+前版工作稿 SHA `3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498` 為歷史，現行 SHA `c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc`。[來源證據](p3-source-link-evidence-2026-12-18.json) 與[前版重綁](p3-source-prior-rebinding-2026-12-18.json) 核對文字與清冊及實際音檔；新增 ID 為工作稿提案，不證歷史進度相容。原收件/原音保留，未播放、解碼或生成，聽審、權利及 App 驗證仍待完成。

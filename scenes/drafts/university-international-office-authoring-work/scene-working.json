@@ -56,7 +56,11 @@
         },
         {
           "text": "在留カードのコピーをお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.residence-copy.p3",
+          "audio": "university-international-office.residence-copy.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {

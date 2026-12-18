@@ -126,7 +126,11 @@
         },
         {
           "text": "在留カードと学生証をご提示ください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.documents.p3",
+          "audio": "bank-account-opening.documents.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
