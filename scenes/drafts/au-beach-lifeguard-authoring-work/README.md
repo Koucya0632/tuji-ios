@@ -33,4 +33,11 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `47173c44373b4d17c5914039f2c823bac3ca3ca863cc88d0405b08518fb56cd7`，現行 SHA `3ff04213e081aed7fc6f653283b7d6624be7cef1ef3dfa6d6b40c16dd4757eb5`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `e2a91ccace0cbbdf51179b7606313cd25b8e2cdb8881d251f34537dafe660f56`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `47173c44373b4d17c5914039f2c823bac3ca3ca863cc88d0405b08518fb56cd7`，當時版本 SHA `3ff04213e081aed7fc6f653283b7d6624be7cef1ef3dfa6d6b40c16dd4757eb5`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `e2a91ccace0cbbdf51179b7606313cd25b8e2cdb8881d251f34537dafe660f56`，exit 1。不可發布，仍須獨立複核。
+
+
+## 2026-12-18 p1/p2 聲線來源補齊
+
+現行 scene-working SHA `ea60857a5b763b889a9ad6b3bf1dbdb4fb400db5e9292456032c8c2fa1fea077`；[來源證據](voice-links-evidence-2026-12-18.json) 固定清冊及逐筆 SHA。逐題反向移除 12 筆新增問法 ID、voice 和音檔引用後，與上列當時版本完全一致，音檔引用逐筆核對 bytes；所有其他題文、選項、決議與原安全資料不變。新增 ID 僅工作稿提案，不證歷史 ID 或進度相容；來源聲線不代表聽審或權利完成。
+
+原 review-sidecar SHA `505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b` 及原安全收件 SHA `a178ea7c67af8eced9ba5aec2898b90392c4743038e795bcb2b339854713d4ad` 均保留；其記錄各自的原始內容及題版，並無此 scene-working SHA 的直接 pin，不改寫或重綁原收件。側車仍要求 return-flags 繁簡安全補充答對、答錯、跳過後立即顯示；此為交接要求，實際 App 顯示與時間仍未驗，skip 進度和跨題時序待決。待獨立複核。

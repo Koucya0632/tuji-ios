@@ -51,10 +51,16 @@
       },
       "phrasings": [
         {
-          "text": "Please swim between the red and yellow flags."
+          "text": "Please swim between the red and yellow flags.",
+          "id": "au-beach-lifeguard.between-flags.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.between-flags.p1.mp3"
         },
         {
-          "text": "Stay between the red and yellow flags when you swim."
+          "text": "Stay between the red and yellow flags when you swim.",
+          "id": "au-beach-lifeguard.between-flags.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.between-flags.p2.mp3"
         },
         {
           "text": "Swim in between those red and yellow flags, please."
@@ -103,10 +109,16 @@
       },
       "phrasings": [
         {
-          "text": "There’s a rip over there."
+          "text": "There’s a rip over there.",
+          "id": "au-beach-lifeguard.rip-warning.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.rip-warning.p1.mp3"
         },
         {
-          "text": "There’s a rip current over there."
+          "text": "There’s a rip current over there.",
+          "id": "au-beach-lifeguard.rip-warning.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.rip-warning.p2.mp3"
         },
         {
           "text": "That area over there has a rip."
@@ -155,10 +167,16 @@
       },
       "phrasings": [
         {
-          "text": "The beach is closed. Please don’t enter the water."
+          "text": "The beach is closed. Please don’t enter the water.",
+          "id": "au-beach-lifeguard.closed.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.closed.p1.mp3"
         },
         {
-          "text": "The beach is closed, so stay out of the water."
+          "text": "The beach is closed, so stay out of the water.",
+          "id": "au-beach-lifeguard.closed.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.closed.p2.mp3"
         },
         {
           "text": "The beach is closed. Don’t go into the water."
@@ -207,10 +225,16 @@
       },
       "phrasings": [
         {
-          "text": "If you need help, raise your arm and call out."
+          "text": "If you need help, raise your arm and call out.",
+          "id": "au-beach-lifeguard.help.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.help.p1.mp3"
         },
         {
-          "text": "Raise your arm and call out if you need help."
+          "text": "Raise your arm and call out if you need help.",
+          "id": "au-beach-lifeguard.help.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.help.p2.mp3"
         },
         {
           "text": "If you need help, put your arm up and call out."
@@ -259,10 +283,16 @@
       },
       "phrasings": [
         {
-          "text": "Please come back between the flags."
+          "text": "Please come back between the flags.",
+          "id": "au-beach-lifeguard.return-flags.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.return-flags.p1.mp3"
         },
         {
-          "text": "Come back to the area between the flags, please."
+          "text": "Come back to the area between the flags, please.",
+          "id": "au-beach-lifeguard.return-flags.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.return-flags.p2.mp3"
         },
         {
           "text": "Please return to the area between the flags."
@@ -311,10 +341,16 @@
       },
       "phrasings": [
         {
-          "text": "Check the safety signs before you go in."
+          "text": "Check the safety signs before you go in.",
+          "id": "au-beach-lifeguard.safety-signs.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.safety-signs.p1.mp3"
         },
         {
-          "text": "Please read the safety signs before entering the water."
+          "text": "Please read the safety signs before entering the water.",
+          "id": "au-beach-lifeguard.safety-signs.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.safety-signs.p2.mp3"
         },
         {
           "text": "Before you go in, check the beach safety signs."
