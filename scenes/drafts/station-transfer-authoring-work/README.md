@@ -36,3 +36,7 @@
 英文標題／摘要線索：側車補記直接對應唯一正選主題的英文詞語、正誤選項及保守題前顯示建議；詞語未必給完整答案，盲測與 App 時序待審。側車前版 SHA `853af58669574e9117ad761a0777bcf1bf1f4edae87eaa246967160d080492c7`，現行 SHA `ac5e51bc413b92bf8170a006d8b390d86eb78acf9800cf29722c9782a51ea741`；待獨立複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `ac5e51bc413b92bf8170a006d8b390d86eb78acf9800cf29722c9782a51ea741`、本版 SHA `157506c0db0fb7c8ce4abec844430070668517dccd4a84a349a625c14db2e4e1`；待獨立審查。既有必要安全與加價顯示不變。
+
+2026-12-18 填入既有日本詞庫精確詞頭，逐題來源與使用限制見[證據](wordids-jp-exact-2026-12-18.json) SHA `241c68fc4dd550393216a7ee887560be56d42231d94a6cce6b48b9ea32f6ac62`；工作稿前 SHA `1543e581c989740215264e67a3c165d1c6c307bf12982f55efa6da680af66809`、現行 SHA `e1bd69412bc63976b3acd29b2e20c0fdcbf73304ada639f8a3fb149faa4a7652`。[前驗證](validator-jp-wordids-before-2026-12-18.log) exit 1、[後驗證](validator-jp-wordids-after-2026-12-18.log) exit 1；僅答後候選，防洩答、權利及 App 仍待驗，不可發布。
+
+已將 direction 的既有 station-platform 同步至[五段 p2 隔離版](accepted-p2-isolated-2026-12-18/scene-working.json)，SHA `698e20b0ae6df47823eaec7e781d228474ee6ebc7b1a1b2fce7f95423a614fab`；[整合證據](accepted-p2-isolated-2026-12-18/wordids-integration-evidence-2026-12-18.json) SHA `8373dbea88cab44fae9aed286caedbb10a6d59234ebd38b7e93f688889648989`。音檔逐 bytes 前後一致；隔離 validator exit 1、11 行，仍不可發布，待獨立複核。

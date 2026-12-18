@@ -511,7 +511,10 @@
         "text": "右の階段ですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "station-transfer.direction.response.mp3"
-      }
+      },
+      "wordIds": [
+        "station-platform"
+      ]
     }
   ],
   "title": {

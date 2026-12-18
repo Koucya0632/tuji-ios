@@ -36,3 +36,5 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `7a5985caec58c548c30f233893eac326f68ac6d4f42cbe227ca9ffd57622b478`，現行 SHA `62eaa652a0140bddcffa4de6f9c7bfc8f099558400cd04c0f0dcc0bf392c4831`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `a4022e750481b97f24d2e344b2af457cc2e831236ee2740cf79521d4f13554a0`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 填入既有日本詞庫精確詞頭，逐題來源與使用限制見[證據](wordids-jp-exact-2026-12-18.json) SHA `ef45dde7d010caae601a2bd121a213c2bde931a0381299b21ce28f5ae6899c88`；工作稿前 SHA `62eaa652a0140bddcffa4de6f9c7bfc8f099558400cd04c0f0dcc0bf392c4831`、現行 SHA `ac960feae5fea12a7ab015d435a52d3242481ef54fb3b3e64dd3ed4b16be234c`。[前驗證](validator-jp-wordids-before-2026-12-18.log) exit 1、[後驗證](validator-jp-wordids-after-2026-12-18.log) exit 1；僅答後候選，防洩答、權利及 App 仍待驗，不可發布。

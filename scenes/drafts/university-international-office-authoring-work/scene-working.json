@@ -67,7 +67,10 @@
       "response": {
         "text": "こちらです。"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "residence-card"
+      ]
     },
     {
       "id": "university-international-office.photo",
@@ -127,7 +130,10 @@
         "zh-Hans": "交学生证用照片。",
         "en": "Submit the photo for the student ID."
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "student-id-card"
+      ]
     },
     {
       "id": "university-international-office.address",
