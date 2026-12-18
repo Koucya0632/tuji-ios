@@ -292,11 +292,15 @@
       "phrasings": [
         {
           "text": "チャージは隣の機械でお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ic-card-top-up.topup-06.draft-p1",
+          "audio": "ic-card-top-up.topup-06.draft-p1.mp3"
         },
         {
           "text": "入金は隣の機械をご利用ください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ic-card-top-up.topup-06.draft-p2",
+          "audio": "ic-card-top-up.topup-06.draft-p2.mp3"
         },
         {
           "text": "チャージでしたら隣の機械をご利用ください。",

@@ -1,0 +1,117 @@
+{
+  "selection_sha256": "43a0cdb2e5d1d83d006d377bafaa0bdb44dd5a699feddc7ddb339d633e9e4c21",
+  "audio_evidence_sha256": "f5727b43f09f270bcd985274a755233b149408a259aedc63f3a28c2add0799a4",
+  "before_scene_sha256": "82b2b1c90d8dc55d24f2d42fe3e530af9dad4738acea11bd6541fb6a041285da",
+  "after_scene_sha256": "2b669c45b867aebae9122f79a11de8c67535b111941d08ce4449ba9fc6fc8685",
+  "records": [
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "index": 0,
+      "candidate_id": "ward-office-move-in.move-01.draft-p1",
+      "text": "転入のお手続きですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a",
+      "selection_media_id": "ward-office-move-in.move-01.p1.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "index": 1,
+      "candidate_id": "ward-office-move-in.move-01.draft-p2",
+      "text": "新宿区への転入届ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763",
+      "selection_media_id": "ward-office-move-in.move-01.p2.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "index": 0,
+      "candidate_id": "ward-office-move-in.move-02.draft-p1",
+      "text": "在留カードを見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+      "selection_media_id": "ward-office-move-in.move-02.p1.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "index": 1,
+      "candidate_id": "ward-office-move-in.move-02.draft-p2",
+      "text": "在留カードをお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+      "selection_media_id": "ward-office-move-in.move-02.p2.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "index": 0,
+      "candidate_id": "ward-office-move-in.move-03.draft-p1",
+      "text": "新しい住所をこちらに書いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465",
+      "selection_media_id": "ward-office-move-in.move-03.p1.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "index": 1,
+      "candidate_id": "ward-office-move-in.move-03.draft-p2",
+      "text": "こちらに新住所をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1",
+      "selection_media_id": "ward-office-move-in.move-03.p2.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "index": 0,
+      "candidate_id": "ward-office-move-in.move-04.draft-p1",
+      "text": "世帯主はご本人ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3",
+      "selection_media_id": "ward-office-move-in.move-04.p1.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "index": 1,
+      "candidate_id": "ward-office-move-in.move-04.draft-p2",
+      "text": "世帯主はあなたご自身ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c",
+      "selection_media_id": "ward-office-move-in.move-04.p2.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "index": 0,
+      "candidate_id": "ward-office-move-in.move-05.draft-p1",
+      "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0",
+      "selection_media_id": "ward-office-move-in.move-05.p1.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "index": 1,
+      "candidate_id": "ward-office-move-in.move-05.draft-p2",
+      "text": "国保の手続きは、あちらの窓口へどうぞ。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d",
+      "selection_media_id": "ward-office-move-in.move-05.p2.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "index": 0,
+      "candidate_id": "ward-office-move-in.move-06.draft-p1",
+      "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd",
+      "selection_media_id": "ward-office-move-in.move-06.p1.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "index": 1,
+      "candidate_id": "ward-office-move-in.move-06.draft-p2",
+      "text": "マイナンバーカードの申請方法をご案内しましょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00",
+      "selection_media_id": "ward-office-move-in.move-06.p2.mp3"
+    }
+  ],
+  "limitations": "ID 為新稿提案，role／speaker 不由檔名推定；原音保留，權利／母語／App 及進度相容未驗。"
+}

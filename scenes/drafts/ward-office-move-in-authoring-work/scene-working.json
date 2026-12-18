@@ -50,11 +50,15 @@
       "phrasings": [
         {
           "text": "転入のお手続きですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-01.draft-p1",
+          "audio": "ward-office-move-in.move-01.draft-p1.mp3"
         },
         {
           "text": "新宿区への転入届ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-01.draft-p2",
+          "audio": "ward-office-move-in.move-01.draft-p2.mp3"
         },
         {
           "text": "転入の届け出でよろしいですか。",
@@ -114,11 +118,15 @@
       "phrasings": [
         {
           "text": "在留カードを見せてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-02.draft-p1",
+          "audio": "ward-office-move-in.move-02.draft-p1.mp3"
         },
         {
           "text": "在留カードをお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-02.draft-p2",
+          "audio": "ward-office-move-in.move-02.draft-p2.mp3"
         },
         {
           "text": "在留カードをお預かりできますか。",
@@ -181,11 +189,15 @@
       "phrasings": [
         {
           "text": "新しい住所をこちらに書いてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-03.draft-p1",
+          "audio": "ward-office-move-in.move-03.draft-p1.mp3"
         },
         {
           "text": "こちらに新住所をご記入ください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-03.draft-p2",
+          "audio": "ward-office-move-in.move-03.draft-p2.mp3"
         },
         {
           "text": "新しいご住所をここにお願いします。",
@@ -245,11 +257,15 @@
       "phrasings": [
         {
           "text": "世帯主はご本人ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-04.draft-p1",
+          "audio": "ward-office-move-in.move-04.draft-p1.mp3"
         },
         {
           "text": "世帯主はあなたご自身ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-04.draft-p2",
+          "audio": "ward-office-move-in.move-04.draft-p2.mp3"
         },
         {
           "text": "ご本人が世帯主でよろしいですか。",
@@ -309,11 +325,15 @@
       "phrasings": [
         {
           "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-05.draft-p1",
+          "audio": "ward-office-move-in.move-05.draft-p1.mp3"
         },
         {
           "text": "国保の手続きは、あちらの窓口へどうぞ。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-05.draft-p2",
+          "audio": "ward-office-move-in.move-05.draft-p2.mp3"
         },
         {
           "text": "国民健康保険については、あちらでお手続きください。",
@@ -373,11 +393,15 @@
       "phrasings": [
         {
           "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-06.draft-p1",
+          "audio": "ward-office-move-in.move-06.draft-p1.mp3"
         },
         {
           "text": "マイナンバーカードの申請方法をご案内しましょうか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "ward-office-move-in.move-06.draft-p2",
+          "audio": "ward-office-move-in.move-06.draft-p2.mp3"
         },
         {
           "text": "マイナンバーカードの申請の説明は必要ですか。",
