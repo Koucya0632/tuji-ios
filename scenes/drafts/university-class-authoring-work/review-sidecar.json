@@ -1374,5 +1374,19 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  },
+  "role_proposal_2026_12_18": {
+    "evidence": "role-proposal-evidence-2026-12-18.json",
+    "evidence_sha256": "084606875375db283f532c2ebbd0755bc65897f96c2fb241facacead04f9baf6",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "781ea7ba4da1f04fdacab47a6b5b4cd13dd7f2c521d762ef90b19d7a6739cb55",
+        "after_sha256": "7afe6e78deaf508037a426aa4e4fd171f8d01da8cf28498d0b5ec2925a8ae1cd"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "university-class.page：p3 邀請語氣；roll-call 的在場與出席語用待核",
+    "p1_audio_limitation": "p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採用事實；語用與母語仍待核。"
   }
 }

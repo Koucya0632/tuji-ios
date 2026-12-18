@@ -120,13 +120,15 @@
           "text": "プリントを後ろに回してください。",
           "id": "university-class.handouts.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-class.handouts.p1.mp3"
+          "audio": "university-class.handouts.p1.mp3",
+          "role": "first"
         },
         {
           "text": "このプリントを後ろの人に回してください。",
           "id": "university-class.handouts.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-class.handouts.p2.mp3"
+          "audio": "university-class.handouts.p2.mp3",
+          "role": "review"
         },
         {
           "text": "講義のプリントを後ろへ回してください。",
@@ -134,7 +136,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-class.handouts.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
@@ -259,13 +262,15 @@
           "text": "二人一組になってください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.pairs.draft-p1",
-          "audio": "university-class.pairs.draft-p1.mp3"
+          "audio": "university-class.pairs.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "二人ずつ組んでください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.pairs.draft-p2",
-          "audio": "university-class.pairs.draft-p2.mp3"
+          "audio": "university-class.pairs.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "二人でペアを作ってください。",
@@ -273,7 +278,8 @@
           "id": "university-class.pairs.draft-p3",
           "audio": "university-class.pairs.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "response": {
@@ -327,13 +333,15 @@
           "text": "レポートは金曜日の午後五時までにポータルに出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.submission.draft-p1",
-          "audio": "university-class.submission.draft-p1.mp3"
+          "audio": "university-class.submission.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "金曜の午後五時までにポータルからレポートを提出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.submission.draft-p2",
-          "audio": "university-class.submission.draft-p2.mp3"
+          "audio": "university-class.submission.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
@@ -341,7 +349,8 @@
           "id": "university-class.submission.draft-p3",
           "audio": "university-class.submission.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "response": {
@@ -397,13 +406,15 @@
           "text": "質問は授業の後でお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.questions.draft-p1",
-          "audio": "university-class.questions.draft-p1.mp3"
+          "audio": "university-class.questions.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "質問は授業が終わってから聞いてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.questions.draft-p2",
-          "audio": "university-class.questions.draft-p2.mp3"
+          "audio": "university-class.questions.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "質問があれば、授業後にお願いします。",
@@ -411,7 +422,8 @@
           "id": "university-class.questions.draft-p3",
           "audio": "university-class.questions.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "response": {

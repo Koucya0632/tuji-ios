@@ -51,3 +51,7 @@
 回應音檔接線（主稿）：3 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05，現版 781ea7ba4da1f04fdacab47a6b5b4cd13dd7f2c521d762ef90b19d7a6739cb55。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 eb0a347a9bb17382a0a2c48b04ff4773b090d3bffedb0eef8e897b86d2a42356）；側車 `review-sidecar.json` SHA-256 14998ad0a4dc01af219640f353927ac590ca9a587094f4b1d2d35cabdbd83968。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
+
+大學課堂四題首練／複習為內容部新提案，不是來源標記，page 與 roll-call 排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 084606875375db283f532c2ebbd0755bc65897f96c2fb241facacead04f9baf6，側車 SHA-256 4d54ac4df8cd113399e785f0e5ad93a13bd3fa34244bd263a9b134566b9b1625。可反向還原，母語、聽審與正式 App 未驗。
+
+p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採用事實；語用與母語仍待核。
