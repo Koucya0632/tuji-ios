@@ -42,3 +42,5 @@
 2026-12-18 補 18 筆問法 role／音軌；draft-p ID 為新稿提案，非歷史 ID；逐筆來源見[證據](role-audio-batch-evidence.json) SHA `bd382a6793eb0bb804afc79c6ed089c6be57d090bc52da9f678010a1ccc15ec3`，場面 SHA `d91924d0134df671df202150b9f4709ecf2748ffdbd12c53a3775cd5e56a8349`。前後隔離 validator exit 1／1（[前](validator-role-audio-batch-before.log)、[後](validator-role-audio-batch-after.log)），權利、母語、進度與 App 待驗，不可發布。
 
 2026-12-18 依固定 v4 聲線及 fast-mix-v5 字面、聲線、音床與 bytes 逐題核對，補 6 筆 p3 speed／ambience；[證據](fast-mix-evidence-2026-12-18.json) SHA `6bbdbe6a7d668ab4f2124926ec38891b9cce3298bea859ec786591b7a90d838b`、scene SHA `ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7`。隔離 validator 前後 exit 1／1，仍不可發布；未證聽審、權利、母語或 App。
+
+2026-12-18 為 phone 題另製[電話聯絡詞條文字候選](contact-by-phone-atlas-text-candidate-2026-12-18.json)，SHA `32cfd38b1216eb151c418cb097201fa968e35c7ff9534fdb35e3196726713ad4`；對應電話聯絡行為而非電話機，僅答後候選。有限快照詞形查重、母語／程度／圖音／權利及 App 均待核，未發布。
