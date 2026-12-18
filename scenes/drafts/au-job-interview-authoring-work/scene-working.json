@@ -315,8 +315,8 @@
           "id": "a",
           "correct": true,
           "text": {
-            "zh-Hant": "最早何時開始上班",
-            "zh-Hans": "最早何时开始上班"
+            "zh-Hant": "何時可以開始上班",
+            "zh-Hans": "何时可以开始上班"
           }
         },
         {
@@ -337,8 +337,8 @@
         }
       ],
       "explanation": {
-        "zh-Hant": "最早何時開始上班。",
-        "zh-Hans": "最早何时开始上班。"
+        "zh-Hant": "詢問何時可以開始上班。",
+        "zh-Hans": "询问何时可以开始上班。"
       },
       "phrasings": [
         {

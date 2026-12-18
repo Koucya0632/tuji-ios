@@ -36,3 +36,7 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `79ad82b33214e4f138ccb82ceabfc051c507fc063b887db39f0a6d96a973fb3b`，現行 SHA `aae33732dbcc7976cf0d7c5c66dfc57e65ce21e1cbdc1dd0e913746e57e6f1af`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `851d915672f809d8d3304af1576258eed075a8147de5f14b047422092e45ae6b`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 使用者選擇 residents 方案 A，已在工作稿寫入虛構前提、繁簡正誤選項與答後，保留 p1/p2 及回應；p3 改為方案文字且移除舊聲線欄，須新快語音／混音，不將舊音綁新文。原題完整資料見[證據](residents-a-evidence-2026-12-18.json) SHA `c1b1401c907e2fba4c1be05c5ee2062de5d38389443580f7ab81e38c11cc5ab5`；工作稿 SHA `fd8154336b95c6ba8d454513e39d6645de5a601556cb86da123f1a1074d0fd40`。隔離 validator 前後均未通過（exit 1／1），見 `validator-residents-a-before.log`／`validator-residents-a-after.log`；候選仍需母語、防洩答、視覺與 App 複核，不可發布。
+
+獨審修正：題前繁簡補「主租客回答」，英文審稿輔助同步；選項及音訊不變。[v2 證據](residents-a-evidence-v2-2026-12-18.json) SHA `556e9e51871881befe6e2a78b3922990360931a579782df1aa483961767d90ea`、工作稿 SHA `c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e`；[隔離驗證](validator-residents-a-v2.log) exit 1，仍不可發布，待複核。

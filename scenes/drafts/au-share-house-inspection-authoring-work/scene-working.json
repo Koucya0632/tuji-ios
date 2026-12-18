@@ -391,38 +391,38 @@
       "id": "au-share-house-inspection.residents",
       "kind": "listening",
       "goal": {
-        "zh-Hant": "你已詢問還有誰住在這間合租屋。",
-        "zh-Hans": "你已询问还有谁住在这间合租屋。"
+        "zh-Hant": "你看房時已知主租客住在此處，並問除了主租客還有誰住在這裡。主租客回答。",
+        "zh-Hans": "你看房时已知主租客住在这里，并问除了主租客还有谁住在这里。主租客回答。"
       },
       "choices": [
         {
           "correct": true,
           "id": "a",
           "text": {
-            "zh-Hans": "另外有两人住这里",
-            "zh-Hant": "另外有兩人住這裡"
+            "zh-Hant": "除主租客外，另有兩人住這裡",
+            "zh-Hans": "除主租客外，另有两人住这里"
           }
         },
         {
           "correct": false,
           "id": "other-one",
           "text": {
-            "zh-Hans": "另外有一人住这里",
-            "zh-Hant": "另外有一人住這裡"
+            "zh-Hant": "除主租客外，另有一人住這裡",
+            "zh-Hans": "除主租客外，另有一人住这里"
           }
         },
         {
           "correct": false,
           "id": "other-three",
           "text": {
-            "zh-Hans": "另外有三人住这里",
-            "zh-Hant": "另外有三人住這裡"
+            "zh-Hant": "除主租客外，另有三人住這裡",
+            "zh-Hans": "除主租客外，另有三人住这里"
           }
         }
       ],
       "explanation": {
-        "zh-Hans": "另外有两人住这里。",
-        "zh-Hant": "另外有兩人住這裡。"
+        "zh-Hant": "除主租客外，另有兩人住這裡。",
+        "zh-Hans": "除主租客外，另有两人住这里。"
       },
       "phrasings": [
         {
@@ -447,10 +447,8 @@
         },
         {
           "role": "review",
-          "text": "Two other housemates live here.",
-          "voice": "en-AU-Chirp3-HD-Aoede",
+          "text": "Two other people live in this house.",
           "speed": "fast",
-          "ambience": true,
           "screen": null
         }
       ],
