@@ -48,3 +48,9 @@
 2026-12-18 補 6 段 p3 音檔引用，draft-p3 為新稿 ID 提案，role／speaker 未猜；[證據](cal-p3-audio-link-evidence.json) SHA `6b88bd7b3490905a355f5619bf376ae227a43f36a394bc43922abaa4691afb7b`，scene SHA `82b2b1c90d8dc55d24f2d42fe3e530af9dad4738acea11bd6541fb6a041285da`。移除本輪 p3 id/audio 可逐 bytes 還原前版；[驗證前](validator-cal-p3-before.log) exit 1、[驗證後](validator-cal-p3-after.log) exit 1；仍不可發布，盲測／權利／進度與 App 待驗。
 
 2026-12-18 依固定選用清冊逐題逐字／聲線／bytes 核對，補 12 段 p1/p2 提案 ID 與 audio，role/speaker 未猜；[證據](p12-audio-selection-evidence.json) SHA `eb76c4f10a6a2621b49f3d6334f97247bc95877fa4fffaf21dfb1263c579e654`，場面 SHA `2b669c45b867aebae9122f79a11de8c67535b111941d08ce4449ba9fc6fc8685`。移除本輪 id/audio 可逐 bytes 還原前版；驗證前後 exit 1／1，仍不可發布。原音與用戶決議保留。
+
+### 12/18 五段回應音源候選
+
+現行工作稿 SHA `f28aa17c1fd364cee287d71d794815f12dbd3d5d22c40c5224a122af2ecc52c2`：move-01、02、04、05、06 的回應文字與固定原生候選和原始 audio-v3 清冊同題逐字一致，依已記錄聲線及音檔 SHA 補入回應引用；原檔保留，move-03 空回應不猜。[逐題來源與版本證據](response-links-evidence-2026-12-18.json)記錄前稿 SHA `2b669c45b867aebae9122f79a11de8c67535b111941d08ce4449ba9fc6fc8685`，移除五題新增的 audio／voice 可還原備份，其餘欄位與決議不變。原側車的 staging SHA 指歷史來源而非現行場面 pin，側車保留原樣；不擴大既有題級與標題摘要決議。
+
+隔離 validator 前後均 exit 1、83 行輸出相同，未完成問題仍待處理。此為待獨立複核候選，音訊最終選用、聽感、母語、權利、回應時序與 App 均未驗；本次未播放或生成音訊。

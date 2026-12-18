@@ -70,7 +70,9 @@
         }
       ],
       "response": {
-        "text": "転入の届け出です。"
+        "text": "転入の届け出です。",
+        "audio": "ward-office-move-in.move-01.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "你要辦理轉入登記。回應：転入の届け出です。",
@@ -138,7 +140,9 @@
         }
       ],
       "response": {
-        "text": "こちらです。"
+        "text": "こちらです。",
+        "audio": "ward-office-move-in.move-02.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "請出示在留卡。回應：こちらです。",
@@ -277,7 +281,9 @@
         }
       ],
       "response": {
-        "text": "私が世帯主です。"
+        "text": "私が世帯主です。",
+        "audio": "ward-office-move-in.move-04.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "此例中，你是戶長。回應：私が世帯主です。",
@@ -345,7 +351,9 @@
         }
       ],
       "response": {
-        "text": "あちらですね。"
+        "text": "あちらですね。",
+        "audio": "ward-office-move-in.move-05.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "請到指定窗口辦理國民健康保險；資格由窗口確認。回應：あちらですね。",
@@ -413,7 +421,9 @@
         }
       ],
       "response": {
-        "text": "お願いします。"
+        "text": "お願いします。",
+        "audio": "ward-office-move-in.move-06.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "你要聽個人編號卡申請說明。回應：お願いします。",
