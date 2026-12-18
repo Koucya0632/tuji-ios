@@ -43,4 +43,6 @@
 
 2026-12-18 核定混音與快速來源後補 6 段 p3 屬性；[證據](fast-calibration-evidence.json) SHA `8db6664c4b9ed14ecd136a16714d9e8365c9c0e0c13342caa440c5e09666055b`、場面 SHA `491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52`；隔離 validator 前後 exit 1／1，仍不可發布。舊音與免重聽範圍保留，未播放或新增聽審。
 
-版本綁定補核：現行 scene SHA `491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52`。移除固定證據所列 6 筆 p3 speed/ambience 可逐 bytes 還原先前 scene SHA `c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328`；標題、用戶決議、詞條及其他欄位未變。p3 audio 欄仍未接，不代表播放或 App 可用。待獨立複核。
+版本綁定補核：當時 scene SHA `491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52`（後續 p3 引用見下文）。移除固定證據所列 6 筆 p3 speed/ambience 可逐 bytes 還原先前 scene SHA `c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328`；標題、用戶決議、詞條及其他欄位未變。p3 audio 欄仍未接，不代表播放或 App 可用。待獨立複核。
+
+2026-12-18 補 6 段 p3 音檔引用，draft-p3 為新稿 ID 提案，role／speaker 未猜；[證據](cal-p3-audio-link-evidence.json) SHA `6b88bd7b3490905a355f5619bf376ae227a43f36a394bc43922abaa4691afb7b`，scene SHA `82b2b1c90d8dc55d24f2d42fe3e530af9dad4738acea11bd6541fb6a041285da`。移除本輪 p3 id/audio 可逐 bytes 還原前版；[驗證前](validator-cal-p3-before.log) exit 1、[驗證後](validator-cal-p3-after.log) exit 1；仍不可發布，盲測／權利／進度與 App 待驗。

@@ -60,7 +60,9 @@
           "text": "転入の届け出でよろしいですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ward-office-move-in.move-01.draft-p3",
+          "audio": "ward-office-move-in.move-01.draft-p3.mp3"
         }
       ],
       "response": {
@@ -122,7 +124,9 @@
           "text": "在留カードをお預かりできますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ward-office-move-in.move-02.draft-p3",
+          "audio": "ward-office-move-in.move-02.draft-p3.mp3"
         }
       ],
       "response": {
@@ -187,7 +191,9 @@
           "text": "新しいご住所をここにお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ward-office-move-in.move-03.draft-p3",
+          "audio": "ward-office-move-in.move-03.draft-p3.mp3"
         }
       ],
       "response": {
@@ -249,7 +255,9 @@
           "text": "ご本人が世帯主でよろしいですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ward-office-move-in.move-04.draft-p3",
+          "audio": "ward-office-move-in.move-04.draft-p3.mp3"
         }
       ],
       "response": {
@@ -311,7 +319,9 @@
           "text": "国民健康保険については、あちらでお手続きください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ward-office-move-in.move-05.draft-p3",
+          "audio": "ward-office-move-in.move-05.draft-p3.mp3"
         }
       ],
       "response": {
@@ -373,7 +383,9 @@
           "text": "マイナンバーカードの申請の説明は必要ですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ward-office-move-in.move-06.draft-p3",
+          "audio": "ward-office-move-in.move-06.draft-p3.mp3"
         }
       ],
       "response": {

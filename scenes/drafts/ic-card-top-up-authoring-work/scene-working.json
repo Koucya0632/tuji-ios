@@ -302,7 +302,9 @@
           "text": "チャージでしたら隣の機械をご利用ください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "id": "ic-card-top-up.topup-06.draft-p3",
+          "audio": "ic-card-top-up.topup-06.draft-p3.mp3"
         }
       ],
       "response": {
