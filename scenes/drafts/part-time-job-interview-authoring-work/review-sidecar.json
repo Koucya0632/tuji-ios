@@ -2445,5 +2445,13 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "residence_oral_content_direction_2026_12_18": {
+    "working_file": "residence-oral-working-2026-12-18.json",
+    "working_sha256": "ea7a23871095463ded0a44a48f7fdff1b62654a22ce3a184ec4d4253072f33d6",
+    "source_sha256": "418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f",
+    "authorization": "使用者授權先按建議處理；僅作隔離內容工作版本，不代表使用者聽審或第三方審核。",
+    "historical_retained": "part-time-job-interview.residence",
+    "prior_sidecar_sha256": "d527bbfc7fb42d6d8077a29a69d8b542d7c4063883b9713016d8ff163962c465"
   }
 }

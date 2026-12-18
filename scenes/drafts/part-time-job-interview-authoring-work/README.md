@@ -48,3 +48,5 @@
 2026-12-18 B 方向補成[完整新題候選](../jp-interview-oral-residence-question-candidate-2026-12-18.md)，SHA `418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f`；僅隔離草稿，原題及原音不改，新 ID、音訊、使用者／母語／專業及防洩答均待審。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `ab92f639503605a04e1af8c5e103a6aa937942b528fe86c4eeaacd62f61d2390`、本版 SHA `d527bbfc7fb42d6d8077a29a69d8b542d7c4063883b9713016d8ff163962c465`；待獨立審查。既有必要安全與加價顯示不變。
+
+2026-12-18 使用者授權依建議先處理口頭確認新題；[結構化隔離工作稿](residence-oral-working-2026-12-18.json) SHA `ea7a23871095463ded0a44a48f7fdff1b62654a22ce3a184ec4d4253072f33d6`，依固定候選逐字編入，不覆蓋歷史題或音。新版[側車](review-sidecar.json) SHA `e4f1a8d651685e1dc9861969a4114ea26a449f0632eeb3df54dd7a85f7366c16`（前版 `d527bbfc7fb42d6d8077a29a69d8b542d7c4063883b9713016d8ff163962c465`）；新 ID、語音、母語／專業、防洩答與正式 schema／App 待核，不代表逐字聽審或發布。待獨立審查。
