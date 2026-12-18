@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 3,
+  "id": "first-shift",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "first-shift.clockin",
+      "goal": {
+        "en": "You are holding a staff card in front of the time clock.",
+        "zh-Hans": "你手持员工卡，站在打卡机前。",
+        "zh-Hant": "你手持員工卡，站在打卡機前。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "experiment-615e9aeb55828c1dc90e67c4db36e629186ce21428d7ce728ee49ed3837be938",
+          "text": {
+            "en": "Tap the staff card to clock in",
+            "zh-Hans": "用员工卡打上班卡",
+            "zh-Hant": "以員工卡打上班卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-9e2f82815a45a90949cb914d5f80c1d05b7596c06e6a4444ad07082fba00beff",
+          "text": {
+            "en": "Tap the staff card to clock out",
+            "zh-Hans": "用员工卡打下班卡",
+            "zh-Hant": "以員工卡打下班卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-83e2bcffe86fafdd2d8316b995e6d956018b1cbf0ae0e18aa831732344a8aaf4",
+          "text": {
+            "en": "Tap the staff card to record the start of a break",
+            "zh-Hans": "用员工卡记录休息开始",
+            "zh-Hant": "以員工卡記錄休息開始"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "まず、社員カードを機械にタッチして出勤を打刻してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "最初に社員カードを機械にかざして、出勤を打刻してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Tap the staff card on the machine to clock in",
+        "zh-Hans": "用员工卡感应机器打上班卡",
+        "zh-Hant": "以員工卡感應機器打上班卡"
+      },
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "first-shift.uniform",
+      "goal": {
+        "en": "You are new at a fictional shop. The manager speaks.",
+        "zh-Hans": "你是虚构店铺新人，店长开始说话。",
+        "zh-Hant": "你是虛構店舖新人，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Instruct you to change into uniform in the changing room",
+            "zh-Hans": "指示到更衣室换制服",
+            "zh-Hant": "指示到更衣室換制服"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Instruct you to hand a uniform to a customer",
+            "zh-Hans": "指示把制服交给客人",
+            "zh-Hant": "指示把制服交給客人"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Instruct you to clean seats first",
+            "zh-Hans": "指示先打扫座位",
+            "zh-Hant": "指示先打掃座位"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "更衣室で制服に着替えてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "制服は更衣室で着替えてくださいね。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "まず更衣室で制服に着替えましょう。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Instruct you to change into uniform in the changing room",
+        "zh-Hans": "指示到更衣室换制服",
+        "zh-Hant": "指示到更衣室換制服"
+      },
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "first-shift.locker",
+      "goal": {
+        "en": "You have changed into uniform; the manager points to a locker and speaks.",
+        "zh-Hans": "你换好制服，店长指向一个置物柜并开始说话。",
+        "zh-Hant": "你換好制服，店長指向一個置物櫃並開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "experiment-81f91942a479c0bba451b500e1ef3a23a5c5520f383b9b784b599f5d9ffdadc8",
+          "text": {
+            "en": "Put your belongings in this locker",
+            "zh-Hans": "把私人物品放进这个置物柜",
+            "zh-Hant": "把私人物品放進這個置物櫃"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-920c745c35199c45f83ed316c045ccf17915379af68ab4b8d960f905b153e4d1",
+          "text": {
+            "en": "Take your belongings out of this locker",
+            "zh-Hans": "把私人物品从这个置物柜取出",
+            "zh-Hant": "把私人物品從這個置物櫃取出"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-44dda4e70df7210f3a2ecd52a16726e55a8f6c8a35da04197cb2e4fac611bccf",
+          "text": {
+            "en": "Put your belongings beside this locker",
+            "zh-Hans": "把私人物品放在这个置物柜旁边",
+            "zh-Hant": "把私人物品放在這個置物櫃旁邊"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "荷物はこのロッカーに入れてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "私物はこのロッカーを使ってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "荷物はこちらのロッカーへお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Instruct you to put your belongings in the indicated locker",
+        "zh-Hans": "指示把私人物品放进指定置物柜",
+        "zh-Hant": "指示把私人物品放進指定置物櫃"
+      },
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "first-shift.break",
+      "goal": {
+        "en": "You are a new employee; the manager explains this shift.",
+        "zh-Hans": "你是新人，主管在说明这一班的安排。",
+        "zh-Hant": "你是新人，主管在說明這一班的安排。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Say the break is thirty minutes for this shift",
+            "zh-Hans": "说明本次休息三十分钟",
+            "zh-Hant": "說明本次休息三十分鐘"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Say the break is ten minutes",
+            "zh-Hans": "说明休息十分钟",
+            "zh-Hant": "說明休息十分鐘"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Say there is no break",
+            "zh-Hans": "说明不休息",
+            "zh-Hant": "說明不休息"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "休憩は三十分です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "休憩時間は三十分取ってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "休憩は三十分取れます。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "分かりました。"
+      },
+      "explanation": {
+        "zh-Hant": "說明本次休息三十分鐘",
+        "zh-Hans": "说明本次休息三十分钟",
+        "en": "Say the break is thirty minutes for this shift"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "first-shift.observe",
+      "goal": {
+        "en": "You are at a fictional shop. A colleague is demonstrating a task.",
+        "zh-Hans": "你在虚构店铺，前辈正在示范一项工作。",
+        "zh-Hant": "你在虛構店舖，前輩正在示範一項工作。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "experiment-0470ac6cba7867b1bee39602c86addb87b9e1210e95333f184f2edf79c1d3883",
+          "text": {
+            "en": "First watch the colleague work beside them",
+            "zh-Hans": "先在旁观看前辈操作",
+            "zh-Hant": "先在旁觀看前輩操作"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-2c69593c6c66c01a2479c7aa6501b7e10b266342f4f972bd1f18672d5061f09f",
+          "text": {
+            "en": "Work independently yourself",
+            "zh-Hans": "自己独立完成工作",
+            "zh-Hant": "自己獨立完成工作"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-72ee428cb5b437baec909d7ce00effb190aad19abb5a7bd40397d46be3e07b29",
+          "text": {
+            "en": "Tell the colleague to watch you work",
+            "zh-Hans": "指示前辈观看你的操作",
+            "zh-Hant": "指示前輩觀看你的操作"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "最初は横で見ていてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "まずは隣でやり方を見てください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "最初はそばで見ていてね。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Instruct you to observe first",
+        "zh-Hans": "指示先在旁观看",
+        "zh-Hant": "指示先在旁觀看"
+      },
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "first-shift.ask",
+      "goal": {
+        "en": "You are new; a colleague explains whom to ask for help.",
+        "zh-Hans": "你是新人，前辈正在说明求助方式。",
+        "zh-Hant": "你是新人，前輩正在說明求助方式。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "experiment-37fa7e16ac096d12e2e4e0536a21f56d8ca88edd945b2683de4835bb359c0177",
+          "text": {
+            "en": "Ask Tanaka when unsure",
+            "zh-Hans": "不懂时问田中",
+            "zh-Hant": "不懂時問田中"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-f91752da577a25f0f7db5e2adfb845a3b8d3d8557f8ec91803e55acd6d5d9220",
+          "text": {
+            "en": "Ask Suzuki when unsure",
+            "zh-Hans": "不懂时问铃木",
+            "zh-Hant": "不懂時問鈴木"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-d154baefa48dd2684404eaed1f6b5724b0622e6e5f3ffc3f6f76eefc1b8dc202",
+          "text": {
+            "en": "Ask Sato when unsure",
+            "zh-Hans": "不懂时问佐藤",
+            "zh-Hant": "不懂時問佐藤"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "分からないことは田中さんに聞いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "分からないことは田中さんに聞いてね。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "分からなければ田中さんに確認してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask Tanaka if you do not understand",
+        "zh-Hans": "不懂时问田中",
+        "zh-Hant": "不懂時問田中"
+      },
+      "response": {
+        "text": "田中さんですね。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "first-shift.leaving",
+      "goal": {
+        "en": "You are at work and colleagues are still there.",
+        "zh-Hans": "你在店里工作，同事还在店内。",
+        "zh-Hant": "你在店裡工作，同事還在店內。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The manager says you may finish your shift",
+            "zh-Hans": "主管表示你今天可以下班",
+            "zh-Hant": "主管表示你今天可以下班"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The manager asks you to start a new shift",
+            "zh-Hans": "主管要求你立刻开始新班次",
+            "zh-Hant": "主管要求你立刻開始新班次"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The manager asks you to work until tomorrow",
+            "zh-Hans": "主管要求你延长工作到明天",
+            "zh-Hant": "主管要求你延長工作到明天"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "今日はもう上がって大丈夫です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "今日はもう仕事を終えていいですよ。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "今日の勤務はこれで終わりです。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "お先に失礼します。"
+      },
+      "explanation": {
+        "zh-Hant": "主管表示你今天可以下班",
+        "zh-Hans": "主管表示你今天可以下班",
+        "en": "The manager says you may finish your shift"
+      },
+      "kind": "listening"
+    }
+  ],
+  "title": {
+    "zh-Hant": "上班第一天",
+    "zh-Hans": "上班第一天",
+    "en": "The first shift"
+  },
+  "summary": {
+    "zh-Hant": "在日本以新員工身分，練習理解有關打卡、制服與休息的對話與提示。",
+    "zh-Hans": "在日本以新员工身份，练习理解有关打卡、制服与休息的对话和提示。",
+    "en": "As a new employee in Japan, practise understanding dialogue and prompts about clocking in, uniforms and breaks."
+  }
+}

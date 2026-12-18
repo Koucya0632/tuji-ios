@@ -40,3 +40,6 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `3158e571b99e49129f4235ae49ab2190e9b792ca7cf66f1ee0b8be13a0dfe705`，現行 SHA `a6e287604d1cfa599b70f1fd890bb7de1e896d66015e7a1276b7361e2e3420b6`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `72be4877aa5c6b2c4b9f648039604c877234ab0222ae6d3199020c42a48be9fe`，exit 1。不可發布，仍須獨立複核。
+
+
+2026-12-18 問法 ID 僅為本工作稿提案，未證原有穩定 ID 或跨版本進度相容。詳見 [問法證據](phrasing-id-evidence-2026-12-18.json)；待獨立複核。
