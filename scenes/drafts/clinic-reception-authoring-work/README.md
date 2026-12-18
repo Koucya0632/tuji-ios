@@ -44,3 +44,5 @@
 英文標題／摘要線索：側車補記直接對應唯一正選主題的英文詞語、正誤選項及保守題前顯示建議；詞語未必給完整答案，盲測與 App 時序待審。側車前版 SHA `15469f5301788d347f8d3b6bdc148f6a8ef9fb7e0d1d6b3ec1f45f4f731fe4ca`，現行 SHA `e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b`；待獨立複核。
 
 2026-12-18 題前摘要語義線索見[側車](review-sidecar.json)，僅為保守內容建議，盲測與實際時序待驗；前側車 SHA `e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b`、本版 SHA `5b5638987084d54415502542b17d4a3d7948b4a00d396c987e5359d25faca5d1`。
+
+2026-12-18：insurance 題三問法均為「資格確認書」，依固定日本詞庫填 `health-insurance-eligibility-certificate`；[原工作稿證據](wordids-eligibility-evidence-2026-12-18.json)與[已接受 p2 隔離版證據](accepted-p2-isolated-2026-12-18/wordids-eligibility-evidence-2026-12-18.json)分別固定前後版本和驗證。兩版 validator 均由 94 行降至 93 行、exit 1，仍不可發布。詞條只指文件，不表示資格確認或文件已出示；僅答後候選，防洩答與 App 時序待驗。音檔均未修改。

@@ -135,7 +135,10 @@
         "zh-Hans": "出示资格确认书；其他人可使用适用的マイナ保険証。",
         "en": "Show the qualification certificate; others may use an applicable My Number health insurance card."
       },
-      "kind": "listening"
+      "kind": "listening",
+      "wordIds": [
+        "health-insurance-eligibility-certificate"
+      ]
     },
     {
       "id": "clinic-reception.form",
