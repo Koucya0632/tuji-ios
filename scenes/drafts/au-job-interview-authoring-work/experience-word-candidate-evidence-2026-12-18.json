@@ -1,0 +1,11 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "before_sha256": "d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417",
+  "after_sha256": "9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81",
+  "question_id": "au-job-interview.experience",
+  "word_id": "restaurant",
+  "public_api_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "rationale": "All three phrasings refer to restaurant; the pre-question context and all three options already identify restaurant, while word does not determine whether work experience exists. It is a venue concept, not evidence of employment.",
+  "limitations": "actual UI timing, image, regional suitability, rights, accessibility and validation remain unverified; do not claim blind-test success"
+}

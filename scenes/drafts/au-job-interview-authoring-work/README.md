@@ -45,3 +45,8 @@
 ## 2026-12-18 p3 引用與既有證據
 
 本次 p3 前版場面 SHA `d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6` 為歷史版本，現行 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。 到職日 A 決定仍依原始收件；p2 的 earliest 與 p3 的 how soon 和 p1 不保證完全等義，須母語／內容複核。
+
+
+## 2026-12-18 面試經驗圖鑑候選
+
+前場面 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417` 為歷史，現行 SHA `9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81`；面試經驗題的三句問法均提 restaurant，題前與三個選項亦都已提餐廳，不以地點暗示有無工作經驗。固定公開英語詞庫的 `restaurant`（餐廳）已加為詞條候選，非工作經驗本身。[語義及範圍](experience-word-candidate-evidence-2026-12-18.json)、[原決定重綁](experience-word-prior-rebinding-2026-12-18.json)。圖片、地區、權利、可及性與實際題前時序未驗；到職日 A 及原音保持，待獨立複核。

@@ -234,7 +234,10 @@
         "text": "Yes, six months.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-job-interview.experience.response.mp3"
-      }
+      },
+      "wordIds": [
+        "restaurant"
+      ]
     },
     {
       "id": "au-job-interview.work-rights",
