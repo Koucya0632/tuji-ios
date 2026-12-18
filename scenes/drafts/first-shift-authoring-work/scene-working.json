@@ -78,7 +78,9 @@
         "zh-Hant": "以員工卡感應機器打上班卡"
       },
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "first-shift.clockin.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -149,7 +151,9 @@
         "zh-Hant": "指示到更衣室換制服"
       },
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "first-shift.uniform.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -220,7 +224,9 @@
         "zh-Hant": "指示把私人物品放進指定置物櫃"
       },
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "first-shift.locker.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -286,7 +292,9 @@
         }
       ],
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "first-shift.break.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "說明本次休息三十分鐘",
@@ -362,7 +370,9 @@
         "zh-Hant": "指示先在旁觀看"
       },
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "first-shift.observe.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -433,7 +443,9 @@
         "zh-Hant": "不懂時問田中"
       },
       "response": {
-        "text": "田中さんですね。"
+        "text": "田中さんですね。",
+        "audio": "first-shift.ask.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -499,7 +511,9 @@
         }
       ],
       "response": {
-        "text": "お先に失礼します。"
+        "text": "お先に失礼します。",
+        "audio": "first-shift.leaving.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "explanation": {
         "zh-Hant": "主管表示你今天可以下班",

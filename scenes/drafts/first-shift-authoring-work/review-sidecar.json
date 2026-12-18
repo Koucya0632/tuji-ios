@@ -2690,5 +2690,19 @@
       },
       "clinic_new_id_evidence": null
     }
-  ]
+  ],
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "2b4be0915a958831126da2aea57a3a377b40112f34f32e3e1543bce251b04ca4",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36",
+        "current_scene_sha256": "5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  }
 }

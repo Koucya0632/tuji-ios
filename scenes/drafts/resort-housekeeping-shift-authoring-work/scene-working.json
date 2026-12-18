@@ -71,7 +71,9 @@
         }
       ],
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "resort-housekeeping-shift.checkout.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -142,7 +144,9 @@
         }
       ],
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "resort-housekeeping-shift.stayover.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -213,7 +217,9 @@
         }
       ],
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "resort-housekeeping-shift.supplies.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -284,7 +290,9 @@
         }
       ],
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "resort-housekeeping-shift.futon.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -358,7 +366,9 @@
         }
       ],
       "response": {
-        "text": "かしこまりました。"
+        "text": "かしこまりました。",
+        "audio": "resort-housekeeping-shift.towel.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -437,7 +447,9 @@
         "zh-Hant": "房客詢問大浴場開放到何時"
       },
       "response": {
-        "text": "二十三時までです。"
+        "text": "二十三時までです。",
+        "audio": "resort-housekeeping-shift.bath.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "wordIds": [

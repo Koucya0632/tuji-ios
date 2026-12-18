@@ -78,7 +78,9 @@
         "zh-Hant": "詢問何時可開始工作"
       },
       "response": {
-        "text": "来週の月曜日からです。"
+        "text": "来週の月曜日からです。",
+        "audio": "part-time-job-interview.start.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -149,7 +151,9 @@
         "zh-Hant": "詢問每週可上幾天及星期幾"
       },
       "response": {
-        "text": "週二日、火曜日と金曜日です。"
+        "text": "週二日、火曜日と金曜日です。",
+        "audio": "part-time-job-interview.availability.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -220,7 +224,9 @@
         "zh-Hant": "詢問日文能力"
       },
       "response": {
-        "text": "日常会話ができます。"
+        "text": "日常会話ができます。",
+        "audio": "part-time-job-interview.japanese.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -291,7 +297,9 @@
         "zh-Hant": "詢問是否有餐飲店工作經驗"
       },
       "response": {
-        "text": "飲食店での経験はありません。"
+        "text": "飲食店での経験はありません。",
+        "audio": "part-time-job-interview.experience.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -425,7 +433,9 @@
         "zh-Hant": "詢問如何通勤"
       },
       "response": {
-        "text": "電車で来ます。"
+        "text": "電車で来ます。",
+        "audio": "part-time-job-interview.commute.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     }

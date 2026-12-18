@@ -73,7 +73,9 @@
         }
       ],
       "response": {
-        "text": "生ビールを一つですね。"
+        "text": "生ビールを一つですね。",
+        "audio": "izakaya-floor-shift.drink.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -147,7 +149,9 @@
         }
       ],
       "response": {
-        "text": "枝豆をもう一つですね。"
+        "text": "枝豆をもう一つですね。",
+        "audio": "izakaya-floor-shift.extra.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -218,7 +222,9 @@
         }
       ],
       "response": {
-        "text": "かしこまりました。"
+        "text": "かしこまりました。",
+        "audio": "izakaya-floor-shift.plates.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -289,7 +295,9 @@
         }
       ],
       "response": {
-        "text": "かしこまりました。"
+        "text": "かしこまりました。",
+        "audio": "izakaya-floor-shift.water.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -360,7 +368,9 @@
         }
       ],
       "response": {
-        "text": "確認いたします。"
+        "text": "確認いたします。",
+        "audio": "izakaya-floor-shift.wrong.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -436,7 +446,9 @@
         "zh-Hant": "客人要求結帳"
       },
       "response": {
-        "text": "かしこまりました。"
+        "text": "かしこまりました。",
+        "audio": "izakaya-floor-shift.bill.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -502,7 +514,9 @@
         }
       ],
       "response": {
-        "text": "三番テーブルですね。"
+        "text": "三番テーブルですね。",
+        "audio": "izakaya-floor-shift.deliver.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {

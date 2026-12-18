@@ -3560,5 +3560,19 @@
       },
       "new_choice_id_evidence": null
     }
-  ]
+  ],
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "1ffffd4c2da31d62d7e2ea5ad79c0f72a994e874b1faff6e7807ae6be24fddb5",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "df6e4d260700f67baa2466f3f0340966f85483023ad4defab8542adefbb27314",
+        "current_scene_sha256": "73b86a58aa844e6ddff15443e7c6eef0b904c7fe12030eec0502de1fe76034b8"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  }
 }

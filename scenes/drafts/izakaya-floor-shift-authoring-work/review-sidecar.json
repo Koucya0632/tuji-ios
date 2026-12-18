@@ -4197,5 +4197,19 @@
       "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
       "scene_working_sha256": "5e7307b9774be292f12a8267450d14039a8fd0c6ec2365b71f2abb2e2b29b0c4"
     }
-  ]
+  ],
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "b9a61af46a6dfebd0619eec2b8023006ee538d193785e07b7122c82a4d4b18e6",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "9b543d554a54b1cc3015458022d2741ac0102c868a37b7b7fba87305bd2c6ae5",
+        "current_scene_sha256": "e2c91b62afb5050609e5ea751da3588f7657faa984cbdf7e88f98a61fa03c167"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  }
 }

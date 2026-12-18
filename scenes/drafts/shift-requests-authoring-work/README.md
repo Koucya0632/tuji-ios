@@ -44,3 +44,8 @@
 2026-12-18 依固定 v4 聲線及 fast-mix-v5 字面、聲線、音床與 bytes 逐題核對，補 6 筆 p3 speed／ambience；[證據](fast-mix-evidence-2026-12-18.json) SHA `6bbdbe6a7d668ab4f2124926ec38891b9cce3298bea859ec786591b7a90d838b`、scene SHA `ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7`。隔離 validator 前後 exit 1／1，仍不可發布；未證聽審、權利、母語或 App。
 
 2026-12-18 為 phone 題另製[電話聯絡詞條文字候選](contact-by-phone-atlas-text-candidate-2026-12-18.json)，SHA `32cfd38b1216eb151c418cb097201fa968e35c7ff9534fdb35e3196726713ad4`；對應電話聯絡行為而非電話機，僅答後候選。有限快照詞形查重、母語／程度／圖音／權利及 App 均待核，未發布。
+
+
+回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7，現版 c80fc83ed1506963eb37979d44429b868132ac0252e9cb5a21d8b17171a49cc6。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 2750fd609c14ecdd7c9b9e42e2a16fde7dc8dd141ad0fb3bcc14ae3a65a0a78a）；側車 `review-sidecar.json` SHA-256 e22ef5f8e90ac0010c558e8b88dcee50955099366961c50a1f0e3365314aab8a。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。

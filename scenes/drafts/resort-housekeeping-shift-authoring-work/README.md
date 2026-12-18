@@ -40,3 +40,8 @@
 2026-12-18 補 18 筆問法 role／音軌；draft-p ID 為新稿提案，非歷史 ID；逐筆來源見[證據](role-audio-batch-evidence.json) SHA `27af1554c30a8bac2d576ae062d9160e64b41a6b985f2742829821289285f25e`，場面 SHA `da922ecd6264aca26080127b227c3d725ee052710001e1663f4928aa9de00cc5`。前後隔離 validator exit 1／1（[前](validator-role-audio-batch-before.log)、[後](validator-role-audio-batch-after.log)），權利、母語、進度與 App 待驗，不可發布。
 
 2026-12-18 依固定 v4 聲線及 fast-mix-v5 字面、聲線、音床與 bytes 逐題核對，補 6 筆 p3 speed／ambience；[證據](fast-mix-evidence-2026-12-18.json) SHA `0ebe98f04bf0ce85c9eb8d477ad0f00d4643cf05472b388826e484bfbd6b83f3`、scene SHA `df6e4d260700f67baa2466f3f0340966f85483023ad4defab8542adefbb27314`。隔離 validator 前後 exit 1／1，仍不可發布；未證聽審、權利、母語或 App。
+
+
+回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 df6e4d260700f67baa2466f3f0340966f85483023ad4defab8542adefbb27314，現版 73b86a58aa844e6ddff15443e7c6eef0b904c7fe12030eec0502de1fe76034b8。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 1ffffd4c2da31d62d7e2ea5ad79c0f72a994e874b1faff6e7807ae6be24fddb5）；側車 `review-sidecar.json` SHA-256 a8fd1de0d8923c8da1402951b3022a9f13595471b56aeb0faae57d1c69ffc6da。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。

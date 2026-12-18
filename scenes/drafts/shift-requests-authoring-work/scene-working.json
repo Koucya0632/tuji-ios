@@ -78,7 +78,9 @@
         "zh-Hant": "交出下週希望班表"
       },
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "shift-requests.submit.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -144,7 +146,9 @@
         }
       ],
       "response": {
-        "text": "土曜日は入れます。"
+        "text": "土曜日は入れます。",
+        "audio": "shift-requests.day.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -220,7 +224,9 @@
         "zh-Hant": "詢問週三能否代班"
       },
       "response": {
-        "text": "水曜日、代われます。"
+        "text": "水曜日、代われます。",
+        "audio": "shift-requests.cover.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -286,7 +292,9 @@
         }
       ],
       "response": {
-        "text": "分かりました。"
+        "text": "分かりました。",
+        "audio": "shift-requests.advance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {
@@ -362,7 +370,9 @@
         "zh-Hant": "遲到或缺勤時打電話聯絡"
       },
       "response": {
-        "text": "電話で連絡します。"
+        "text": "電話で連絡します。",
+        "audio": "shift-requests.phone.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening"
     },
@@ -428,7 +438,9 @@
         }
       ],
       "response": {
-        "text": "金曜日の十七時ですね。"
+        "text": "金曜日の十七時ですね。",
+        "audio": "shift-requests.roster.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {

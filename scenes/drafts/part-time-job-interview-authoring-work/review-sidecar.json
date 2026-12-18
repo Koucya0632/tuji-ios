@@ -2453,5 +2453,19 @@
     "authorization": "使用者授權先按建議處理；僅作隔離內容工作版本，不代表使用者聽審或第三方審核。",
     "historical_retained": "part-time-job-interview.residence",
     "prior_sidecar_sha256": "d527bbfc7fb42d6d8077a29a69d8b542d7c4063883b9713016d8ff163962c465"
+  },
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "f630660a6d3468358c662ed5062539e20321d912ff712ad75fa5f726bc536009",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "ee49f89503204ab923434b8ff491db9d2e19c0f46190a3c303af8796e2317829",
+        "current_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
   }
 }
