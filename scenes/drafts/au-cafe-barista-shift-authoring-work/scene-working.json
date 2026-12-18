@@ -55,7 +55,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-01.p1",
+          "audio": "au-cafe-barista-shift.cafe-01.p1.mp3"
         },
         {
           "role": "review",
@@ -63,7 +65,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-01.p2",
+          "audio": "au-cafe-barista-shift.cafe-01.p2.mp3"
         },
         {
           "role": "review",
@@ -124,7 +128,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-02.p1",
+          "audio": "au-cafe-barista-shift.cafe-02.p1.mp3"
         },
         {
           "role": "review",
@@ -132,7 +138,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-02.p2",
+          "audio": "au-cafe-barista-shift.cafe-02.p2.mp3"
         },
         {
           "role": "review",
@@ -193,7 +201,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-03.p1",
+          "audio": "au-cafe-barista-shift.cafe-03.p1.mp3"
         },
         {
           "role": "review",
@@ -201,7 +211,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-03.p2",
+          "audio": "au-cafe-barista-shift.cafe-03.p2.mp3"
         },
         {
           "role": "review",
@@ -262,7 +274,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-04.p1",
+          "audio": "au-cafe-barista-shift.cafe-04.p1.mp3"
         },
         {
           "role": "review",
@@ -270,7 +284,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-04.p2",
+          "audio": "au-cafe-barista-shift.cafe-04.p2.mp3"
         },
         {
           "role": "review",
@@ -331,7 +347,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-05.p1",
+          "audio": "au-cafe-barista-shift.cafe-05.p1.mp3"
         },
         {
           "role": "review",
@@ -339,7 +357,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-05.p2",
+          "audio": "au-cafe-barista-shift.cafe-05.p2.mp3"
         },
         {
           "role": "review",
@@ -400,7 +420,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-06.p1",
+          "audio": "au-cafe-barista-shift.cafe-06.p1.mp3"
         },
         {
           "role": "review",
@@ -408,7 +430,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-06.p2",
+          "audio": "au-cafe-barista-shift.cafe-06.p2.mp3"
         },
         {
           "role": "review",

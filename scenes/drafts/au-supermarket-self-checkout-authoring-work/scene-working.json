@@ -273,7 +273,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-supermarket-self-checkout.help.p1",
+          "audio": "au-supermarket-self-checkout.help.p1.mp3"
         },
         {
           "role": "review",
@@ -282,7 +284,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-supermarket-self-checkout.help.p2",
+          "audio": "au-supermarket-self-checkout.help.p2.mp3"
         },
         {
           "role": "review",

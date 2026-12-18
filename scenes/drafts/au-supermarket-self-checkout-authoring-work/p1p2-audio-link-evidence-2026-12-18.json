@@ -1,0 +1,24 @@
+{
+  "releaseable": false,
+  "before_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b",
+  "after_sha256": "5628d2bcd2cf336c5e248a858cf0b472640d59d4720508ccfce6231895b21e8d",
+  "source_audio_evidence_sha256": "34d8a8a37c7a05bce8f1701c0cb6aebb1ca7f70b47a056d07e2c6ba80f87f67c",
+  "normalized_sha256": "6b1864c6c8278a912a2aabd68144e82fb4e3a9e13c808449d500ab2fe98d978d",
+  "entries": [
+    {
+      "id": "au-supermarket-self-checkout.help.p1",
+      "source_sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+      "candidate_track_id": "tuji-track-sha256:0b97228bd64c69c04784686bd0ce5f04bd478a79c2be1231ab996830e1cdf446",
+      "source_speaker": "clerk",
+      "working_original": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1.mp3"
+    },
+    {
+      "id": "au-supermarket-self-checkout.help.p2",
+      "source_sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+      "candidate_track_id": "tuji-track-sha256:29b45ec764b93337adae5b5faf35ea3b3896b02b006e84e187146dd264e1a68a",
+      "source_speaker": "clerk",
+      "working_original": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker recorded but formal mapping not inferred; no p3, playback, decoding, rights or release approval implied"
+}
