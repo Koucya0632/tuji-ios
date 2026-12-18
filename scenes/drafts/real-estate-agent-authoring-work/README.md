@@ -70,3 +70,5 @@
 ## 2026-12-18 初期費用 p1/p2 候選引用
 
 前版 SHA `c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc` 為歷史，現行 SHA `79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f`。同題逐字比對固定候選清冊、raw 與工作音檔 SHA 後，僅加 p1/p2 ID/audio；[來源](initial-fees-p1p2-link-evidence-2026-12-18.json) 和 [前版重綁](initial-fees-p1p2-prior-rebinding-2026-12-18.json)。候選未聽審，不推用戶採用、權利、歷史 ID 相容或 App 可用；保留原 p3 及其他決定。前後格式驗證均未通過，待獨立複核。
+
+2026-12-18 補[初期費用答後說明候選](initial-cost-explanation-candidate-2026-12-18.json) SHA `00f063a0a4991ee5797dea45ccbd8f149251352c7fd3fb0c5bef0c0fd81daa0c`，針對繁簡「禮金是禮金」未解釋對象而補收受者；原稿、聲音不變，母語／專業／使用者待審。
