@@ -30,3 +30,8 @@
 ## 2026-12-18 標題摘要
 
 使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `39993e100521e5e930b413013150c8643a88745f53aabe1ec734e2f06602bdc9`，現行 SHA `204bd7a043f996cd65f0455f566800dd6907c2a05b5a007e57a245df089d76ac`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `01360213bace521191e463f6c1a3685924cdfccabcd370da0bcb39ec8d98f50f`，exit 1。不可發布，待獨立複核。
+
+
+## 2026-12-18 p3 最終混音版本
+
+前版場面 SHA `bd7d5a0b56531483529ef618f9474b51e72ed3cb5245c0d3e50c9053faaee05f` 為歷史，現行 SHA `c77cf9a095239455ae8ce3b2a3a9bfcc9c5b0750a842154baeb3be2d492a6776`；[既有證據重綁](p3-calibration-prior-rebinding-2026-12-18.json) 核對逐題反向移除新增 ID/audio 可還原前稿，保留原收件與原音。依使用者既有決定，最終混音不需再聽；來源權利、母語、App 及實際播放未驗。待獨立複核。

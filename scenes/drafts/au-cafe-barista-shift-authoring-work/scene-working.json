@@ -75,7 +75,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-01.p3",
+          "audio": "au-cafe-barista-shift.cafe-01.p3.mp3"
         }
       ],
       "response": {
@@ -148,7 +150,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-02.p3",
+          "audio": "au-cafe-barista-shift.cafe-02.p3.mp3"
         }
       ],
       "response": {
@@ -221,7 +225,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-03.p3",
+          "audio": "au-cafe-barista-shift.cafe-03.p3.mp3"
         }
       ],
       "response": {
@@ -294,7 +300,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-04.p3",
+          "audio": "au-cafe-barista-shift.cafe-04.p3.mp3"
         }
       ],
       "response": {
@@ -367,7 +375,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-05.p3",
+          "audio": "au-cafe-barista-shift.cafe-05.p3.mp3"
         }
       ],
       "response": {
@@ -440,7 +450,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-06.p3",
+          "audio": "au-cafe-barista-shift.cafe-06.p3.mp3"
         }
       ],
       "response": {

@@ -315,7 +315,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.tfn.p3",
+          "audio": "au-bank-account.tfn.p3.mp3"
         }
       ],
       "response": {

@@ -75,7 +75,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.tfn.p3",
+          "audio": "au-onboarding-paperwork.tfn.p3.mp3"
         }
       ],
       "response": {
@@ -151,7 +153,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.declaration.p3",
+          "audio": "au-onboarding-paperwork.declaration.p3.mp3"
         }
       ],
       "response": {
@@ -224,7 +228,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.p3",
+          "audio": "au-onboarding-paperwork.super.p3.mp3"
         }
       ],
       "response": {

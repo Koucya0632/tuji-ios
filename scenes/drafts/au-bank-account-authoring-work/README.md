@@ -46,3 +46,8 @@
 ## 2026-12-18 student p3 版本與原證據
 
 p3 引用前工作稿 SHA `cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351` 為歷史版本，現行 SHA `77abaa8f9326ea35d230ff7ffeb41b66acb33e4ed8fdfefe19c68a3a26aa77c9`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。
+
+
+## 2026-12-18 補查 p3 followup
+
+前版工作稿 SHA `77abaa8f9326ea35d230ff7ffeb41b66acb33e4ed8fdfefe19c68a3a26aa77c9` 為歷史版本，現行 SHA `17b942a4407ec5aac7c441f341b171c1dc46febe6a58d6fdf6ca524c8b638cfa`。[followup 音訊證據](p3-followup-link-evidence-2026-12-18.json) 逐題固定同一 manifest 的文字、聲線、乾聲與最終混音 SHA；製作註記描述 1.25 倍及合成背景，沒有獨立中間音檔 SHA 或另行 verification pin。[前版證據版本綁定](p3-followup-prior-rebinding-2026-12-18.json) 可反向還原前版。原音、決議及題文保留；未播放或生成，母語、聽審、權利、App 與時序仍待驗。
