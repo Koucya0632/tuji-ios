@@ -51,3 +51,8 @@ p1/p2 補入後當時 scene-working SHA `ea60857a5b763b889a9ad6b3bf1dbdb4fb400db
 ## 2026-12-18 問法角色來源
 
 前版 SHA `9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31` 為歷史，現行 `f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2`。依固定未發布 candidate，逐題對照問句、聲線及音檔 SHA 後，補入 18 個問法的 first/review role 及來源記載的速度、環境音欄位；[證據](beach-role-source-evidence-2026-12-18.json) 與 [前版重綁](beach-role-prior-rebinding-2026-12-18.json)。來源 speaker 為 lifeguard，現行正式映射尚未證實，未填 speaker；不把 source 候選推為用戶新採用或 App 可用。安全補充在答對、答錯、跳過後立即顯示仍為既有要求，實際 UI 未驗。
+
+
+## 2026-12-18 回應音訊候選引用
+
+前場面 SHA `f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2` 為歷史，現行 SHA `408d78037ab7620fd4484ee68db5692ff818c56f86efa81da6b0478ab875d3de`。六題回應逐筆對應未發布 native candidate、v1/v2 清冊的文字、聲線及實際音檔 SHA；[來源](response-link-evidence-2026-12-18.json)、[前版重綁](response-link-prior-rebinding-2026-12-18.json)。原問法、題文、答案、舊收件與安全補充未變；不推定新增聽審、用戶採用、權利或 App。答對、答錯、跳過後立即顯示安全補充仍是既有要求，實際時序未驗；role speaker、格式與獨立複核待完成。

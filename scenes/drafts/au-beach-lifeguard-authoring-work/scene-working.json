@@ -79,7 +79,9 @@
         }
       ],
       "response": {
-        "text": "Okay."
+        "text": "Okay.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-beach-lifeguard.between-flags.response.mp3"
       }
     },
     {
@@ -149,7 +151,9 @@
         }
       ],
       "response": {
-        "text": "Okay, thanks."
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-beach-lifeguard.rip-warning.response.mp3"
       }
     },
     {
@@ -219,7 +223,9 @@
         }
       ],
       "response": {
-        "text": "Okay."
+        "text": "Okay.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-beach-lifeguard.closed.response.mp3"
       }
     },
     {
@@ -289,7 +295,9 @@
         }
       ],
       "response": {
-        "text": "Okay."
+        "text": "Okay.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-beach-lifeguard.help.response.mp3"
       }
     },
     {
@@ -359,7 +367,9 @@
         }
       ],
       "response": {
-        "text": "Okay."
+        "text": "Okay.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-beach-lifeguard.return-flags.response.mp3"
       }
     },
     {
@@ -429,7 +439,9 @@
         }
       ],
       "response": {
-        "text": "Okay, thanks."
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-beach-lifeguard.safety-signs.response.mp3"
       }
     }
   ],
