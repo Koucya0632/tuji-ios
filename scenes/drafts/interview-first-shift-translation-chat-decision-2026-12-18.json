@@ -1,0 +1,115 @@
+{
+  "record_type": "chat_decision_for_snapshot",
+  "decision_source": "使用者對話：面試與首日上班回應譯文（13 項）通過",
+  "decision": "candidate_approved",
+  "scope": "僅此清單列出之面試與首日上班 13 項回應譯文候選；不代表音訊、App 實作、其他項目或發布獲准",
+  "snapshot_sha256": "35d522a9507907ba8177c657eeff954194440e90db9f790674eee272540175e8",
+  "page_version": "2026-12-18-v9",
+  "manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "items": [
+    {
+      "id": "response-part-time-job-interview.start",
+      "candidate_metadata": {
+        "source_sha256": "de0e389599cd3dab1a3c16f3ff70eabaff36ecdac2268ca0cab8373767b29d83",
+        "scene_id": "part-time-job-interview",
+        "question_id": "part-time-job-interview.start"
+      }
+    },
+    {
+      "id": "response-part-time-job-interview.availability",
+      "candidate_metadata": {
+        "source_sha256": "de0e389599cd3dab1a3c16f3ff70eabaff36ecdac2268ca0cab8373767b29d83",
+        "scene_id": "part-time-job-interview",
+        "question_id": "part-time-job-interview.availability"
+      }
+    },
+    {
+      "id": "response-part-time-job-interview.japanese",
+      "candidate_metadata": {
+        "source_sha256": "de0e389599cd3dab1a3c16f3ff70eabaff36ecdac2268ca0cab8373767b29d83",
+        "scene_id": "part-time-job-interview",
+        "question_id": "part-time-job-interview.japanese"
+      }
+    },
+    {
+      "id": "response-part-time-job-interview.experience",
+      "candidate_metadata": {
+        "source_sha256": "de0e389599cd3dab1a3c16f3ff70eabaff36ecdac2268ca0cab8373767b29d83",
+        "scene_id": "part-time-job-interview",
+        "question_id": "part-time-job-interview.experience"
+      }
+    },
+    {
+      "id": "response-part-time-job-interview.residence",
+      "candidate_metadata": {
+        "source_sha256": "de0e389599cd3dab1a3c16f3ff70eabaff36ecdac2268ca0cab8373767b29d83",
+        "scene_id": "part-time-job-interview",
+        "question_id": "part-time-job-interview.residence"
+      }
+    },
+    {
+      "id": "response-part-time-job-interview.commute",
+      "candidate_metadata": {
+        "source_sha256": "de0e389599cd3dab1a3c16f3ff70eabaff36ecdac2268ca0cab8373767b29d83",
+        "scene_id": "part-time-job-interview",
+        "question_id": "part-time-job-interview.commute"
+      }
+    },
+    {
+      "id": "response-first-shift.clockin",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.clockin"
+      }
+    },
+    {
+      "id": "response-first-shift.uniform",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.uniform"
+      }
+    },
+    {
+      "id": "response-first-shift.locker",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.locker"
+      }
+    },
+    {
+      "id": "response-first-shift.break",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.break"
+      }
+    },
+    {
+      "id": "response-first-shift.observe",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.observe"
+      }
+    },
+    {
+      "id": "response-first-shift.ask",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.ask"
+      }
+    },
+    {
+      "id": "response-first-shift.leaving",
+      "candidate_metadata": {
+        "source_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+        "scene_id": "first-shift",
+        "question_id": "first-shift.leaving"
+      }
+    }
+  ]
+}
