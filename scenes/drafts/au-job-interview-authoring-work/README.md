@@ -40,3 +40,8 @@
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `bb7713c9404bd88ee6ab1024ae05506334df9900dd78bafa8e1a19e0b84e9913`、本版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
 
 獨審修正：au-job-interview.availability 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`、現行 SHA `363406c506d7e1e839056aec60359e0a9a3a55d2caa0c5d605c5d39998bad627`，待原審複核。
+
+
+## 2026-12-18 p3 引用與既有證據
+
+本次 p3 前版場面 SHA `d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6` 為歷史版本，現行 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。 到職日 A 決定仍依原始收件；p2 的 earliest 與 p3 的 how soon 和 p1 不保證完全等義，須母語／內容複核。

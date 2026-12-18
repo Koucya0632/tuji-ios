@@ -34,3 +34,8 @@
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `7d9d8b208a068e09a117be81139f26f0d7e8c1d5f29688dfebf9435b8dd19313`，現行 SHA `e24355cf48578afb10fb9d97f2e80fd767ed13623b6e11a8fec303143daec1f2`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2277c58e49928cd99f411f1f02bf1be47b15a2edf3548e26119b38572c234849`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `fb88ceed0fb26a5a890b294d03ae30c84ac6be05d7177d6518d0be7c1c3e767d`、本版 SHA `dd87848b68d3f0c2d48cc71386474b119ae9377eaf0a756d9e144215e915c59d`；待獨立審查。既有必要安全與加價顯示不變。
+
+
+## 2026-12-18 p3 引用與既有證據
+
+本次 p3 前版場面 SHA `48f3a95920b3b3048dd7df9400947594f1ed765c1ca3d96173dea28be84d9ced` 為歷史版本，現行 SHA `6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。

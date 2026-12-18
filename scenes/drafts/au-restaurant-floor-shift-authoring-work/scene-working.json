@@ -75,7 +75,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.party-size.p3",
+          "audio": "au-restaurant-floor-shift.party-size.p3.mp3"
         }
       ],
       "response": {
@@ -148,7 +150,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.menu.p3",
+          "audio": "au-restaurant-floor-shift.menu.p3.mp3"
         }
       ],
       "response": {
@@ -224,7 +228,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.ready.p3",
+          "audio": "au-restaurant-floor-shift.ready.p3.mp3"
         }
       ],
       "response": {
@@ -297,7 +303,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.tap-water.p3",
+          "audio": "au-restaurant-floor-shift.tap-water.p3.mp3"
         }
       ],
       "response": {
@@ -370,7 +378,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.split-bill.p3",
+          "audio": "au-restaurant-floor-shift.split-bill.p3.mp3"
         }
       ],
       "response": {
@@ -443,7 +453,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.gluten.p3",
+          "audio": "au-restaurant-floor-shift.gluten.p3.mp3"
         }
       ],
       "response": {
@@ -516,7 +528,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-restaurant-floor-shift.table-ready.p3",
+          "audio": "au-restaurant-floor-shift.table-ready.p3.mp3"
         }
       ],
       "response": {

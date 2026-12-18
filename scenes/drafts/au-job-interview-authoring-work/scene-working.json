@@ -75,7 +75,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-job-interview.availability.p3",
+          "audio": "au-job-interview.availability.p3.mp3"
         }
       ],
       "response": {
@@ -148,7 +150,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-job-interview.weekend.p3",
+          "audio": "au-job-interview.weekend.p3.mp3"
         }
       ],
       "response": {
@@ -221,7 +225,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-job-interview.experience.p3",
+          "audio": "au-job-interview.experience.p3.mp3"
         }
       ],
       "response": {
@@ -294,7 +300,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-job-interview.work-rights.p3",
+          "audio": "au-job-interview.work-rights.p3.mp3"
         }
       ],
       "response": {
@@ -367,7 +375,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-job-interview.start-date.p3",
+          "audio": "au-job-interview.start-date.p3.mp3"
         }
       ],
       "response": {
@@ -440,7 +450,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-job-interview.trial.p3",
+          "audio": "au-job-interview.trial.p3.mp3"
         }
       ],
       "response": {

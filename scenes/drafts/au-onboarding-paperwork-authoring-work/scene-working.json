@@ -297,7 +297,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.bank-details.p3",
+          "audio": "au-onboarding-paperwork.bank-details.p3.mp3"
         }
       ],
       "response": {
@@ -370,7 +372,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.emergency.p3",
+          "audio": "au-onboarding-paperwork.emergency.p3.mp3"
         }
       ],
       "response": {
@@ -443,7 +447,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.pay-cycle.p3",
+          "audio": "au-onboarding-paperwork.pay-cycle.p3.mp3"
         }
       ],
       "response": {

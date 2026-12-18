@@ -36,3 +36,8 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `1f9b48342852ea589db56cbdde45f4259aecf227bada591eab1548e96138e27d`，現行 SHA `4d10d4d70bdc5683c75caab340fdf271e635450a1598d59486d75485278acec3`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `68aa02d5afd00000e03f7f24a5e2f4f2910377732654b6847e327f8f96dc3f36`，exit 1。不可發布，仍須獨立複核。
+
+
+## 2026-12-18 p3 引用與既有證據
+
+本次 p3 前版場面 SHA `f93c04263697c725e53829c0ee7f3823f3142e69356877c9973b030098a2852a` 為歷史版本，現行 SHA `6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。

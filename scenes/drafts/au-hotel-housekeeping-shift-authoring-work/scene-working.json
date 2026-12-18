@@ -73,7 +73,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.checkout-first.p3",
+          "audio": "au-hotel-housekeeping-shift.checkout-first.p3.mp3"
         }
       ],
       "response": {
@@ -146,7 +148,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.stayover.p3",
+          "audio": "au-hotel-housekeeping-shift.stayover.p3.mp3"
         }
       ],
       "response": {
@@ -219,7 +223,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.dnd.p3",
+          "audio": "au-hotel-housekeeping-shift.dnd.p3.mp3"
         }
       ],
       "response": {
@@ -292,7 +298,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.broken.p3",
+          "audio": "au-hotel-housekeeping-shift.broken.p3.mp3"
         }
       ],
       "response": {
@@ -365,7 +373,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.towel.p3",
+          "audio": "au-hotel-housekeeping-shift.towel.p3.mp3"
         }
       ],
       "response": {
@@ -441,7 +451,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "fast",
           "ambience": true,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.later.p3",
+          "audio": "au-hotel-housekeeping-shift.later.p3.mp3"
         }
       ],
       "response": {
