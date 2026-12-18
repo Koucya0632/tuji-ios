@@ -2141,5 +2141,19 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+  },
+  "role_proposal_2026_12_18": {
+    "evidence": "role-proposal-evidence-2026-12-18.json",
+    "evidence_sha256": "a56aed6ffb0cb8cf59de75596e16b995dd3e4b5690071f43ef878ec02e09723f",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "aee5c9e441a14706fbb2c18e41b10f2329a2d6a6ea0f023a2cf50862fec09020",
+        "after_sha256": "1af1a0aa6c483d78b979091a2fe048f58c20608b6eca81c43aa88e9940d99382"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "station、guarantor、initial-cost-names：問法或新版本待核；real-estate-agent.budget：前提待確認",
+    "p1_audio_limitation": "p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。"
   }
 }

@@ -52,13 +52,15 @@
           "text": "いつごろ入居したいですか。",
           "id": "real-estate-agent.move-in.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.move-in.p1.mp3"
+          "audio": "real-estate-agent.move-in.p1.mp3",
+          "role": "first"
         },
         {
           "text": "ご入居はいつごろをご希望ですか。",
           "id": "real-estate-agent.move-in.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.move-in.p2.mp3"
+          "audio": "real-estate-agent.move-in.p2.mp3",
+          "role": "review"
         },
         {
           "text": "ご入居の時期はいつごろをお考えですか。",
@@ -66,7 +68,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.move-in.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
@@ -265,13 +268,15 @@
           "text": "間取りはどのようなものをご希望ですか。",
           "id": "real-estate-agent.layout.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.layout.p1.mp3"
+          "audio": "real-estate-agent.layout.p1.mp3",
+          "role": "first"
         },
         {
           "text": "ご希望の間取りはありますか。",
           "id": "real-estate-agent.layout.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.layout.p2.mp3"
+          "audio": "real-estate-agent.layout.p2.mp3",
+          "role": "review"
         },
         {
           "text": "どんな間取りのお部屋をお探しですか。",
@@ -279,7 +284,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.layout.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
@@ -405,13 +411,15 @@
           "text": "内見に行きますか。",
           "id": "real-estate-agent.viewing.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.viewing.p1.mp3"
+          "audio": "real-estate-agent.viewing.p1.mp3",
+          "role": "first"
         },
         {
           "text": "お部屋を見に行きますか。",
           "id": "real-estate-agent.viewing.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.viewing.p2.mp3"
+          "audio": "real-estate-agent.viewing.p2.mp3",
+          "role": "review"
         },
         {
           "text": "内見をご希望ですか。",
@@ -419,7 +427,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.viewing.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {

@@ -50,13 +50,15 @@
           "text": "在留カードのコピーを提出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.residence-copy.draft-p1",
-          "audio": "university-international-office.residence-copy.draft-p1.mp3"
+          "audio": "university-international-office.residence-copy.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "在留カードの写しを出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.residence-copy.draft-p2",
-          "audio": "university-international-office.residence-copy.draft-p2.mp3"
+          "audio": "university-international-office.residence-copy.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "在留カードのコピーをお願いします。",
@@ -64,7 +66,8 @@
           "id": "university-international-office.residence-copy.p3",
           "audio": "university-international-office.residence-copy.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
@@ -196,13 +199,15 @@
           "text": "日本での住所を登録してください。",
           "id": "university-international-office.address.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.address.p1.mp3"
+          "audio": "university-international-office.address.p1.mp3",
+          "role": "first"
         },
         {
           "text": "日本の住所を登録してください。",
           "id": "university-international-office.address.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.address.p2.mp3"
+          "audio": "university-international-office.address.p2.mp3",
+          "role": "review"
         },
         {
           "text": "日本で住んでいる住所を登録してください。",
@@ -210,7 +215,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.address.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {
@@ -334,13 +340,15 @@
           "text": "学生向け保険の説明を聞きますか。",
           "id": "university-international-office.student-insurance.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.student-insurance.p1.mp3"
+          "audio": "university-international-office.student-insurance.p1.mp3",
+          "role": "first"
         },
         {
           "text": "学生保険について説明を聞きたいですか。",
           "id": "university-international-office.student-insurance.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.student-insurance.p2.mp3"
+          "audio": "university-international-office.student-insurance.p2.mp3",
+          "role": "review"
         },
         {
           "text": "学生保険の案内をお聞きになりますか。",
@@ -348,7 +356,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.student-insurance.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "explanation": {

@@ -1,0 +1,42 @@
+{
+  "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "aee5c9e441a14706fbb2c18e41b10f2329a2d6a6ea0f023a2cf50862fec09020",
+      "after_sha256": "1af1a0aa6c483d78b979091a2fe048f58c20608b6eca81c43aa88e9940d99382",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "real-estate-agent.move-in",
+          "phrases": [
+            "いつごろ入居したいですか。",
+            "ご入居はいつごろをご希望ですか。",
+            "ご入居の時期はいつごろをお考えですか。"
+          ]
+        },
+        {
+          "id": "real-estate-agent.layout",
+          "phrases": [
+            "間取りはどのようなものをご希望ですか。",
+            "ご希望の間取りはありますか。",
+            "どんな間取りのお部屋をお探しですか。"
+          ]
+        },
+        {
+          "id": "real-estate-agent.viewing",
+          "phrases": [
+            "内見に行きますか。",
+            "お部屋を見に行きますか。",
+            "内見をご希望ですか。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    }
+  ],
+  "excluded": "station、guarantor、initial-cost-names：問法或新版本待核；real-estate-agent.budget：前提待確認",
+  "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
+}

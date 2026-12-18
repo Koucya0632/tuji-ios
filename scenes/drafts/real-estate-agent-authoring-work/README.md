@@ -82,3 +82,9 @@
 回應音檔接線（主稿）：1 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 8237db9756a7761fa6885f41a787242baf7cad88bfd5dc0a7e70a5fa048e06bb，現版 aee5c9e441a14706fbb2c18e41b10f2329a2d6a6ea0f023a2cf50862fec09020。詳見 `response-audio-extra-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-extra-rebind-2026-12-18.json`（SHA-256 f0bc77cd2c152f9a1e446e4e06fd84dbf8c415cbc9a6a0e8de5f683fdfadb528）；側車 `review-sidecar.json` SHA-256 11037371568e41f4e71d3e0dbf83570b9f5708168061ce281527ee492d291840。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。
+
+real-estate-agent 三題首練／複習為內容部新提案，不是來源標記，部分題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 a56aed6ffb0cb8cf59de75596e16b995dd3e4b5690071f43ef878ec02e09723f，側車 SHA-256 f941da5197fc7005c1672edae47ddbac268e3f31c84d6fa0ffd1eca8bbe73910。可反向還原，母語、聽審與正式 App 未驗。
+
+p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。
+
+獨立複核後移除 real-estate-agent.budget 的角色提案，相關前提仍待確認；其餘三題保留。

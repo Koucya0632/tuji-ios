@@ -58,3 +58,9 @@
 回應音檔接線（主稿）：5 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 055a7b6461e60dd229fd73535340e82d9d106232a635dc7c9b64f332b5edaba5，現版 1d24c6c72a3bde079284ac75a046637633b31891f8a7ff7647bc7be84e90e0cb。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 dcd60c6ec51843c482c1bb90d45fc936cd0e8f8f99de83575934fddfb4a9ca0a）；側車 `review-sidecar.json` SHA-256 ccaea242b70cc0b0ed9911b8a546b773c78f6f1fa9e915416da8e234da5495a5。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
+
+university-international-office 三題首練／複習為內容部新提案，不是來源標記，部分題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 9db1a8ffbb389425aae7848265db7384685d75ea2663affc2b75e88295f91f57，側車 SHA-256 5d1fbdf75772fc708e71d7113b90a9249b78a00f8fa9611163023d180c106686。可反向還原，母語、聽審與正式 App 未驗。
+
+p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。
+
+獨立複核後移除 university-international-office.photo 的角色提案，相關前提仍待確認；其餘三題保留。
