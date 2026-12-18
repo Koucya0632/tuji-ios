@@ -1,0 +1,18 @@
+{
+  "mix_manifest_sha256": "d6e235bc6f26af82043bd5495a5d8a9baacaf4e06b21f036bc2ab86cf5f9d8c0",
+  "fast_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+  "selection_manifest_sha256": "43a0cdb2e5d1d83d006d377bafaa0bdb44dd5a699feddc7ddb339d633e9e4c21",
+  "before_scene_sha256": "0dd92f7d7265e236f16b5235651ba7f498a7e6f805170d1b4bc45d4784b1388e",
+  "after_scene_sha256": "4780c61ad2cdde28343008c99550e898bead106a240ae64b4bdb6a27461830b3",
+  "records": [
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "text": "チャージでしたら隣の機械をご利用ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42",
+      "bed_sha256": "eaf7664e0b0dd2a96cb1e455f4e28872b236593b10dd23b4ce1e947a4c633ec5",
+      "fast_sha256": "4fdcd4669d0515796663c731b11fb847d10eb2470a8a415c61fa92c40e22863f"
+    }
+  ],
+  "scope": "已接受混音僅承接原免重聽範圍；bytes 與製作紀錄不證新聽審、權利或 App。"
+}

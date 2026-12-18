@@ -39,4 +39,8 @@
 
 ## 2026-12-18 標題摘要
 
-使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`，現行 SHA `c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `5a1e9ed109e3434e9cf07cb1db64f5a89abc5769a1eff70c1c75f395a123d902`，exit 1。不可發布，待獨立複核。
+使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `c3296890a04ca1347cd17ced23ca8bd880f8edd979141411c9dcb1d58c814513`，當時 SHA `c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328`（後續 p3 屬性更新見下文）；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `5a1e9ed109e3434e9cf07cb1db64f5a89abc5769a1eff70c1c75f395a123d902`，exit 1。不可發布，待獨立複核。
+
+2026-12-18 核定混音與快速來源後補 6 段 p3 屬性；[證據](fast-calibration-evidence.json) SHA `8db6664c4b9ed14ecd136a16714d9e8365c9c0e0c13342caa440c5e09666055b`、場面 SHA `491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52`；隔離 validator 前後 exit 1／1，仍不可發布。舊音與免重聽範圍保留，未播放或新增聽審。
+
+版本綁定補核：現行 scene SHA `491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52`。移除固定證據所列 6 筆 p3 speed/ambience 可逐 bytes 還原先前 scene SHA `c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328`；標題、用戶決議、詞條及其他欄位未變。p3 audio 欄仍未接，不代表播放或 App 可用。待獨立複核。

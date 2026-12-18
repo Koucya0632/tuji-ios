@@ -58,7 +58,9 @@
         },
         {
           "text": "転入の届け出でよろしいですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -118,7 +120,9 @@
         },
         {
           "text": "在留カードをお預かりできますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -181,7 +185,9 @@
         },
         {
           "text": "新しいご住所をここにお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -241,7 +247,9 @@
         },
         {
           "text": "ご本人が世帯主でよろしいですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -301,7 +309,9 @@
         },
         {
           "text": "国民健康保険については、あちらでお手続きください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -361,7 +371,9 @@
         },
         {
           "text": "マイナンバーカードの申請の説明は必要ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

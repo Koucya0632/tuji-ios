@@ -300,7 +300,9 @@
         },
         {
           "text": "チャージでしたら隣の機械をご利用ください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
