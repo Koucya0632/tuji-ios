@@ -1,0 +1,58 @@
+{
+  "releaseable": false,
+  "original_scene_sha256": "974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf",
+  "new_scene_sha256": "13b29d0a2f8e46a6b8f3f9c8674666f257b8cf393b10f089aadd8bae731039b1",
+  "binding_sha256": "29cf675eaad45c53b7f8c37828e4c69e5dde8e972a3dd75d389b911b1a762044",
+  "changes": [
+    {
+      "id": "airport-bus.destination.p2",
+      "old_audio_sha256": "d631d2b235d595050f1077999b9bf88e4bd3a6a85eedbeb80b4f194f8dcbd186",
+      "new_audio_sha256": "ee1987dd16dde8dda31446626769879671bee92db84075753ed85a39213a7963",
+      "candidate": "review-voice-candidates-2026-12-17/audio/airport-bus.destination.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "airport-bus.departure-time.p2",
+      "old_audio_sha256": "7ffab774fbea3420ce82600f0bc7a3f8b09cc55e9b815fd726ac26b026466b8f",
+      "new_audio_sha256": "23f6510b5f428967ba9d14113aed26dd17f1eeef3fd10bba0b196c1f6a93833a",
+      "candidate": "review-voice-candidates-2026-12-17/audio/airport-bus.departure-time.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "airport-bus.party-size.p2",
+      "old_audio_sha256": "bc40d55929c39d6c89355da5f739c3e5bb61118d021797b9458cc9b17cca90ba",
+      "new_audio_sha256": "08ccc730dbbd80f3b427fa445b14b59a06130f68c8c0eef2d7cfa85ed4c0af4f",
+      "candidate": "review-voice-candidates-2026-12-17/audio/airport-bus.party-size.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "airport-bus.one-way.p2",
+      "old_audio_sha256": "5eaa64118deefd25bad577817c8dabf870210b0f030308f78f32dd723f4c0a5e",
+      "new_audio_sha256": "c5c5e7a7cfd2354e554def2a7507f8e0674c2f613a886467d1f6b37db1396ac0",
+      "candidate": "review-voice-candidates-2026-12-17/audio/airport-bus.one-way.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "airport-bus.boarding-point.p2",
+      "old_audio_sha256": "04247b3b6fb19441499e152694117fbc9f254979230de5725c2a50b758209abc",
+      "new_audio_sha256": "8a1a7a1a0af5dace6ff1f21b5a8c5eef15a9903dd9c1c608782d76d397c9f5fb",
+      "candidate": "review-voice-candidates-2026-12-17/audio/airport-bus.boarding-point.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "airport-bus.luggage.p2",
+      "old_audio_sha256": "06943ed69ea9db33f8ac7ee554d0403f524561449756a98909ca03e169de6db6",
+      "new_audio_sha256": "5d3eb5d683b16f25b33d4306067ed5e8c717ac7116b94863617111033ce7d669",
+      "candidate": "review-voice-candidates-2026-12-17/audio/airport-bus.luggage.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    }
+  ],
+  "p3": "original retained; accepted p3 dry candidate has not been mixed or integrated",
+  "note": "Only isolated candidate changed; original scene and audio retained in parent. Some scene fields may remain incomplete."
+}
