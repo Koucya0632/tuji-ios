@@ -95,3 +95,5 @@
 2026-12-18 accepted-p2-isolated-2026-12-18 依同題固定來源逐字、voice 及 bytes 補 2 段 id/audio，role/speaker 未猜；[證據](accepted-p2-isolated-2026-12-18/followup-audio-link-evidence.json) SHA `eaa5f04eedf3efc75429df94e582a854be53329599c616791b328c8c4feff89b`，scene SHA `24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781`。逆向移除本輪 id/audio 逐 bytes 還原前版；validator 前後 exit 1/1，仍不可發布。
 
 card-delivery p1/p2 加入後，[最終主／p2 副本綁定](followup-final-rebind-evidence.json) SHA `517359e48b90e4a6f37f6e2e422cc23994b3a26725f46ed23a1b9a2ffef666a7`，主稿 `128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393`、副本 `24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781`；僅兩段 Kore p2 有聲線差異，原審範圍與 p3 待審不變。
+
+2026-12-18 合入已接受 2 段 Kore p2 至主稿，保留原 Aoede 音檔及 p3；新 ID 為提案，進度相容待驗。[證據](kore-p2-main-merge-evidence.json) SHA `4471a251b3377602c0f912d03b9495305a89c34d1977401692dfd84d58909ef9`、scene SHA `fa96bcc4ab8632901097c852f8302a704db7317b5c390b95d780653be821f000`，移回 evidence 所列原 phrasing 可逐 bytes 還原前版；隔離 validator 前後 exit 1/1，仍不可發布。
