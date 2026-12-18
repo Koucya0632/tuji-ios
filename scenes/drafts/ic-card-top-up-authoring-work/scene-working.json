@@ -312,7 +312,9 @@
         }
       ],
       "response": {
-        "text": "隣の機械ですね。"
+        "text": "隣の機械ですね。",
+        "audio": "ic-card-top-up.topup-06.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
       "kind": "listening",
       "explanation": {

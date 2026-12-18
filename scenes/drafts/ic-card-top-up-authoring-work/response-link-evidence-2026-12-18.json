@@ -1,0 +1,21 @@
+{
+  "status": "isolated candidate; independent review pending; not releaseable",
+  "question_id": "ic-card-top-up.topup-06",
+  "text": "隣の機械ですね。",
+  "voice": "ja-JP-Chirp3-HD-Orus",
+  "audio_sha256": "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c",
+  "audio_file": "ic-card-top-up.topup-06.response.mp3",
+  "source_audio": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3/topup-06-reply.mp3",
+  "source_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3-manifest.json",
+  "source_manifest_sha256": "41686fff823cb208826684fc212a5eaad750df19b66248155ffa0ae6a430ea2f",
+  "native_candidate": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/native-jp-ic-isolated-candidate-2026-12-15/DO-NOT-SHIP-candidate/scene.json",
+  "native_candidate_sha256": "004cba8aa1941127a6766bd24f9df2fcb4191e8f7e383b39462beed351c66574",
+  "prior_scene_sha256": "b65e4991fdaf4f80382e8dedf159af9c379bb568a3a857eea5a08485b4b10d3d",
+  "current_scene_sha256": "8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985",
+  "prior_wordids_evidence": "wordids-ic-evidence-v4-2026-12-18.json",
+  "prior_wordids_evidence_sha256": "eb361f44925b50af5252cc69ad3e5b5a3b8d7678bdc4ff811d265565911cd48e",
+  "reverse_check": "remove only response.audio and response.voice to recover prior scene as JSON; exact prior bytes preserved in backup",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "limitations": "Source association is not final selection approval. No listening, native-language review, rights, response timing, UI or app verification."
+}
