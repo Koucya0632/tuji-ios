@@ -51,17 +51,23 @@
         {
           "text": "まず、社員カードを機械にタッチして出勤を打刻してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.clockin.p1"
+          "id": "first-shift.clockin.p1",
+          "role": "first",
+          "audio": "first-shift.clockin.p1.mp3"
         },
         {
           "text": "最初に社員カードを機械にかざして、出勤を打刻してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.clockin.p2"
+          "id": "first-shift.clockin.p2",
+          "role": "review",
+          "audio": "first-shift.clockin.p2.mp3"
         },
         {
           "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.clockin.p3"
+          "id": "first-shift.clockin.p3",
+          "role": "review",
+          "audio": "first-shift.clockin.p3.mp3"
         }
       ],
       "explanation": {
@@ -114,17 +120,23 @@
         {
           "text": "更衣室で制服に着替えてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.uniform.p1"
+          "id": "first-shift.uniform.p1",
+          "role": "first",
+          "audio": "first-shift.uniform.p1.mp3"
         },
         {
           "text": "制服は更衣室で着替えてくださいね。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.uniform.p2"
+          "id": "first-shift.uniform.p2",
+          "role": "review",
+          "audio": "first-shift.uniform.p2.mp3"
         },
         {
           "text": "まず更衣室で制服に着替えましょう。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.uniform.p3"
+          "id": "first-shift.uniform.p3",
+          "role": "review",
+          "audio": "first-shift.uniform.p3.mp3"
         }
       ],
       "explanation": {
@@ -177,17 +189,23 @@
         {
           "text": "荷物はこのロッカーに入れてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.locker.p1"
+          "id": "first-shift.locker.p1",
+          "role": "first",
+          "audio": "first-shift.locker.p1.mp3"
         },
         {
           "text": "私物はこのロッカーを使ってください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.locker.p2"
+          "id": "first-shift.locker.p2",
+          "role": "review",
+          "audio": "first-shift.locker.p2.mp3"
         },
         {
           "text": "荷物はこちらのロッカーへお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.locker.p3"
+          "id": "first-shift.locker.p3",
+          "role": "review",
+          "audio": "first-shift.locker.p3.mp3"
         }
       ],
       "explanation": {
@@ -240,17 +258,23 @@
         {
           "text": "休憩は三十分です。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.break.p1"
+          "id": "first-shift.break.p1",
+          "role": "first",
+          "audio": "first-shift.break.p1.mp3"
         },
         {
           "text": "休憩時間は三十分取ってください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.break.p2"
+          "id": "first-shift.break.p2",
+          "role": "review",
+          "audio": "first-shift.break.p2.mp3"
         },
         {
           "text": "休憩は三十分取れます。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.break.p3"
+          "id": "first-shift.break.p3",
+          "role": "review",
+          "audio": "first-shift.break.p3.mp3"
         }
       ],
       "response": {
@@ -303,17 +327,23 @@
         {
           "text": "最初は横で見ていてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.observe.p1"
+          "id": "first-shift.observe.p1",
+          "role": "first",
+          "audio": "first-shift.observe.p1.mp3"
         },
         {
           "text": "まずは隣でやり方を見てください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.observe.p2"
+          "id": "first-shift.observe.p2",
+          "role": "review",
+          "audio": "first-shift.observe.p2.mp3"
         },
         {
           "text": "最初はそばで見ていてね。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.observe.p3"
+          "id": "first-shift.observe.p3",
+          "role": "review",
+          "audio": "first-shift.observe.p3.mp3"
         }
       ],
       "explanation": {
@@ -366,17 +396,23 @@
         {
           "text": "分からないことは田中さんに聞いてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.ask.p1"
+          "id": "first-shift.ask.p1",
+          "role": "first",
+          "audio": "first-shift.ask.p1.mp3"
         },
         {
           "text": "分からないことは田中さんに聞いてね。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.ask.p2"
+          "id": "first-shift.ask.p2",
+          "role": "review",
+          "audio": "first-shift.ask.p2.mp3"
         },
         {
           "text": "分からなければ田中さんに確認してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.ask.p3"
+          "id": "first-shift.ask.p3",
+          "role": "review",
+          "audio": "first-shift.ask.p3.mp3"
         }
       ],
       "explanation": {
@@ -429,17 +465,23 @@
         {
           "text": "今日はもう上がって大丈夫です。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.leaving.p1"
+          "id": "first-shift.leaving.p1",
+          "role": "first",
+          "audio": "first-shift.leaving.p1.mp3"
         },
         {
           "text": "今日はもう仕事を終えていいですよ。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.leaving.p2"
+          "id": "first-shift.leaving.p2",
+          "role": "review",
+          "audio": "first-shift.leaving.p2.mp3"
         },
         {
           "text": "今日の勤務はこれで終わりです。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "first-shift.leaving.p3"
+          "id": "first-shift.leaving.p3",
+          "role": "review",
+          "audio": "first-shift.leaving.p3.mp3"
         }
       ],
       "response": {

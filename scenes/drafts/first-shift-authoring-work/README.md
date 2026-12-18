@@ -43,3 +43,5 @@
 
 
 2026-12-18 問法 ID 僅為本工作稿提案，未證原有穩定 ID 或跨版本進度相容。詳見 [問法證據](phrasing-id-evidence-2026-12-18.json)；待獨立複核。
+
+2026-12-18 依固定逐題稿 first／review／review-fast 及音軌文字與 SHA，補 21 筆 role 和音檔引用，未推定 speaker，原 ID 與原音保留；[證據](role-audio-evidence-2026-12-18.json) SHA `0fd1bac16fe46fac0194791c5ee11258bf40f7d080001bd7b446e452c1821d30`、場面 SHA `2d3e537e3ee9696e77007e8f29bbd30c9498d4dc77cc253b2652ff961979c25d`。[驗證前](validator-role-audio-before-2026-12-18.log) exit 1、[驗證後](validator-role-audio-after-2026-12-18.log) exit 1；ID 歷史相容、聲音及 App 待驗，不可發布。
