@@ -1,11 +1,11 @@
 {
   "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
-  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認；service/seal 經限定獨審在固定前提下可共同支持正選，母語語用及實際聲音清晰度仍未核。",
   "versions": [
     {
       "file": "scene-working.json",
       "before_sha256": "9a15631a971d5be9a65cf8be363eea1fc0b64ef1de9e13592c44b95b1c20d974",
-      "after_sha256": "83e9a78aa98ab436295d8238707fd1755c88cc45371b20e6f2aeb88e715388a4",
+      "after_sha256": "e1c43c61ab3093048d2a3332391b96c16fd79cde9ccadb6a96711621d53dcea4",
       "validator_before_exit": 1,
       "validator_after_exit": 1,
       "questions": [
@@ -23,6 +23,22 @@
             "こちらに住所と電話番号をご記入ください。",
             "ご住所と電話番号をここに書いてください。",
             "住所と電話番号をこちらにご記入ください。"
+          ]
+        },
+        {
+          "id": "bank-account-opening.service",
+          "phrases": [
+            "本日はどのようなお手続きですか。",
+            "今日はどんなお手続きでしょうか。",
+            "本日のお手続きをお伺いできますか。"
+          ]
+        },
+        {
+          "id": "bank-account-opening.seal-signature-guidance",
+          "phrases": [
+            "印鑑をお持ちください。サインについては確認いたします。",
+            "印鑑をご用意ください。サインが使えるかは確認します。",
+            "印鑑をお願いします。署名を使えるかどうかは確認いたします。"
           ]
         }
       ],
@@ -31,7 +47,7 @@
     {
       "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
       "before_sha256": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013",
-      "after_sha256": "95629f3c2b72204367b967c08eb4badb501faa32fa7864fc06406c5829c2fc1b",
+      "after_sha256": "85c497d690748833d30518333efad004017464828600c7ca13b5751c0fc4bca4",
       "validator_before_exit": 1,
       "validator_after_exit": 1,
       "questions": [
@@ -50,11 +66,27 @@
             "ご住所と電話番号をここに書いてください。",
             "住所と電話番号をこちらにご記入ください。"
           ]
+        },
+        {
+          "id": "bank-account-opening.service",
+          "phrases": [
+            "本日はどのようなお手続きですか。",
+            "今日はどんなお手続きでしょうか。",
+            "本日のお手続きをお伺いできますか。"
+          ]
+        },
+        {
+          "id": "bank-account-opening.seal-signature-guidance",
+          "phrases": [
+            "印鑑をお持ちください。サインについては確認いたします。",
+            "印鑑をご用意ください。サインが使えるかは確認します。",
+            "印鑑をお願いします。署名を使えるかどうかは確認いたします。"
+          ]
         }
       ],
       "reverse_sha_verified": true
     }
   ],
-  "excluded": "service、seal-signature-guidance 與 card-delivery 的語用或版本待核；purpose 開戶與使用目的語用待核",
+  "excluded": "purpose 開戶與使用目的語用待核；card-delivery p3 待審",
   "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
 }

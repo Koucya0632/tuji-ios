@@ -114,8 +114,10 @@ card-delivery p1/p2 加入後，[最終主／p2 副本綁定](followup-final-reb
 
 回應接線後版本重綁：`response-audio-extra-rebind-2026-12-18.json`（SHA-256 a810254ff3b06f0c51a5b858aa553b7b52147c4062f9a555ae8426ac9b5b440e）；側車 `review-sidecar.json` SHA-256 d8951014a86cc4dd3233a1f6f1c695826cef07e50e5e5c3158343bdc4b2879bb。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。
 
-銀行兩題首練／複習為內容部新提案，不是來源標記，其他題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 7dc3cd5539adc9b53ace737e466afc68ba16e283052a7ef483da69ff15f64c69，側車 SHA-256 c716c01bd89e6c4425c2033e8cb554e2386437818dd36d082007b30858d6127c。兩版均可反向還原，母語、聽審與正式 App 未驗。
+銀行四題首練／複習為內容部新提案，不是來源標記，其他題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 88535951e78314c1f3edb7f4b54b9f0987ade57ee9fd21485431d83d22e357fb，側車 SHA-256 b15e520863268c7ffd77bffa6bf8e674ff83917a83077d86ac99e2bf78b73853。兩版均可反向還原，母語、聽審與正式 App 未驗。
 
 p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。寄卡 p3 仍待審。
 
 獨立複核後撤回 purpose 角色提案；開戶與使用目的語用仍待核。
+
+service／seal 保留原句並增加內容排序提案；限定獨審可共同支持正選，母語語用及音訊實際清晰度仍待核。purpose 與寄卡維持待審。

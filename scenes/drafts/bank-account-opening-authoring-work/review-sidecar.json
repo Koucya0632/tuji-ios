@@ -1755,21 +1755,21 @@
   },
   "role_proposal_2026_12_18": {
     "evidence": "role-proposal-evidence-2026-12-18.json",
-    "evidence_sha256": "7dc3cd5539adc9b53ace737e466afc68ba16e283052a7ef483da69ff15f64c69",
+    "evidence_sha256": "88535951e78314c1f3edb7f4b54b9f0987ade57ee9fd21485431d83d22e357fb",
     "versions": [
       {
         "file": "scene-working.json",
         "before_sha256": "9a15631a971d5be9a65cf8be363eea1fc0b64ef1de9e13592c44b95b1c20d974",
-        "after_sha256": "83e9a78aa98ab436295d8238707fd1755c88cc45371b20e6f2aeb88e715388a4"
+        "after_sha256": "e1c43c61ab3093048d2a3332391b96c16fd79cde9ccadb6a96711621d53dcea4"
       },
       {
         "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
         "before_sha256": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013",
-        "after_sha256": "95629f3c2b72204367b967c08eb4badb501faa32fa7864fc06406c5829c2fc1b"
+        "after_sha256": "85c497d690748833d30518333efad004017464828600c7ca13b5751c0fc4bca4"
       }
     ],
     "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
-    "excluded": "service、seal-signature-guidance 與 card-delivery 的語用或版本待核；purpose 開戶與使用目的語用待核",
+    "excluded": "purpose 開戶與使用目的語用待核；card-delivery p3 待審",
     "p1_audio_limitation": "p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。"
   }
 }
