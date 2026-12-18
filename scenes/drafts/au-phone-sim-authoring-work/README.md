@@ -28,3 +28,10 @@
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `1fe01784fdff8df9c414a97da5b30974e17713be980ed95734f62b0a54c6affd`，現行 SHA `a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `fa029f2e9d461b6b3a96e76c6f62d8805fcc5bae3393445a4f4610888d2b0870`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `73760e8edd8aa555a1673193b26213c1bbb5a5f192498666ee458bd988701320`、本版 SHA `b636ab048b6c838a98c0587db8bfc878e78f0ad69ca911e51f4944b4010ad0ef`；待獨立審查。既有必要安全與加價顯示不變。
+
+
+## 2026-12-18 詞條與音檔合併
+
+舊 [atlas-binding-isolated 基底](atlas-binding-isolated-2026-12-18/evidence.json) 已因 p1／p2 工作稿更新而過時，保留作歷史證據，不能以舊副本覆蓋現行稿。現行 [scene-working.json](scene-working.json) 已合併 `mobile-data` 與既有 12 筆 p1／p2 音檔引用；[逐項合併證據](atlas-audio-merge-evidence-2026-12-18.json)固定原基底、詞條候選、音檔來源與 SHA。現行場面 SHA `a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68cdb4dd619f8f`。
+
+這是澳洲英語隔離工作稿，英文內容不寫入正式日文場面；不是正式 App 或可發布資料。詞卡限答後的實際時序、圖像與素材權利、母語審查、裝置驗證及未完成格式仍待查。合併前後 validator 均未通過，舊紀錄只適用其固定版本；本次合併仍待獨立複核。

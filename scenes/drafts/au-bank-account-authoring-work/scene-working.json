@@ -56,7 +56,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.id-documents.p1",
+          "audio": "au-bank-account.id-documents.p1.mp3"
         },
         {
           "role": "review",
@@ -65,7 +67,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.id-documents.p2",
+          "audio": "au-bank-account.id-documents.p2.mp3"
         },
         {
           "role": "review",
@@ -131,7 +135,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.address.p1",
+          "audio": "au-bank-account.address.p1.mp3"
         },
         {
           "role": "review",
@@ -140,7 +146,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.address.p2",
+          "audio": "au-bank-account.address.p2.mp3"
         },
         {
           "role": "review",
@@ -203,7 +211,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.account-type.p1",
+          "audio": "au-bank-account.account-type.p1.mp3"
         },
         {
           "role": "review",
@@ -212,7 +222,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.account-type.p2",
+          "audio": "au-bank-account.account-type.p2.mp3"
         },
         {
           "role": "review",
@@ -275,7 +287,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.tfn.p1",
+          "audio": "au-bank-account.tfn.p1.mp3"
         },
         {
           "role": "review",
@@ -284,7 +298,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.tfn.p2",
+          "audio": "au-bank-account.tfn.p2.mp3"
         },
         {
           "role": "review",
@@ -300,7 +316,10 @@
         "text": "Not yet.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-bank-account.tfn.response.mp3"
-      }
+      },
+      "wordIds": [
+        "tax-file-number"
+      ]
     },
     {
       "id": "au-bank-account.card-delivery",
@@ -347,7 +366,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.card-delivery.p1",
+          "audio": "au-bank-account.card-delivery.p1.mp3"
         },
         {
           "role": "review",
@@ -356,7 +377,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.card-delivery.p2",
+          "audio": "au-bank-account.card-delivery.p2.mp3"
         },
         {
           "role": "review",
@@ -419,7 +442,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.app.p1",
+          "audio": "au-bank-account.app.p1.mp3"
         },
         {
           "role": "review",
@@ -428,7 +453,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-bank-account.app.p2",
+          "audio": "au-bank-account.app.p2.mp3"
         },
         {
           "role": "review",

@@ -57,7 +57,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.plan.p1",
+          "audio": "au-phone-sim.plan.p1.mp3"
         },
         {
           "role": "review",
@@ -66,7 +68,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.plan.p2",
+          "audio": "au-phone-sim.plan.p2.mp3"
         },
         {
           "role": "review",
@@ -129,7 +133,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.data.p1",
+          "audio": "au-phone-sim.data.p1.mp3"
         },
         {
           "role": "review",
@@ -138,7 +144,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.data.p2",
+          "audio": "au-phone-sim.data.p2.mp3"
         },
         {
           "role": "review",
@@ -154,7 +162,10 @@
         "text": "Twenty gigabytes, please.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-phone-sim.data.response.mp3"
-      }
+      },
+      "wordIds": [
+        "mobile-data"
+      ]
     },
     {
       "id": "au-phone-sim.identity",
@@ -201,7 +212,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.identity.p1",
+          "audio": "au-phone-sim.identity.p1.mp3"
         },
         {
           "role": "review",
@@ -210,7 +223,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.identity.p2",
+          "audio": "au-phone-sim.identity.p2.mp3"
         },
         {
           "role": "review",
@@ -273,7 +288,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.number.p1",
+          "audio": "au-phone-sim.number.p1.mp3"
         },
         {
           "role": "review",
@@ -282,7 +299,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.number.p2",
+          "audio": "au-phone-sim.number.p2.mp3"
         },
         {
           "role": "review",
@@ -345,7 +364,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.recharge.p1",
+          "audio": "au-phone-sim.recharge.p1.mp3"
         },
         {
           "role": "review",
@@ -354,7 +375,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.recharge.p2",
+          "audio": "au-phone-sim.recharge.p2.mp3"
         },
         {
           "role": "review",
@@ -417,7 +440,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.activation.p1",
+          "audio": "au-phone-sim.activation.p1.mp3"
         },
         {
           "role": "review",
@@ -426,7 +451,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-phone-sim.activation.p2",
+          "audio": "au-phone-sim.activation.p2.mp3"
         },
         {
           "role": "review",
