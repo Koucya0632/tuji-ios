@@ -1,0 +1,13 @@
+{
+  "status": "unreviewed_proposal",
+  "releaseable": false,
+  "before_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+  "candidate_sha256": "8eb6d88cf974407a119134da22b6b548ad7d66b8cfe54e08d136ec5a54e029c8",
+  "question_id": "au-onboarding-paperwork.tfn",
+  "source": "https://www.ato.gov.au/api/public/content/0-ce0c8514-5f26-4f69-aa47-843364e94c7a#page=6",
+  "checked_at": "2026-12-18",
+  "rationale": "ATO 紙本 TFN declaration 官方 HTML 的 Question 1 建議僅在開始為付款方工作後提供 TFN（should only）；此處依其建議明示虛構場景已開始工作，不將建議表述為法律硬性規定，也不暗示有提供義務或已完成交易。",
+  "scope": "only two goal strings; no pre-answer TFN mention; no audio/answer changes; user, independent and native review pending; not legal eligibility advice",
+  "source_html": "https://www.ato.gov.au/forms-and-instructions/tfn-declaration/paper-tfn-declaration-form-for-payees",
+  "review_limit": "獨立審查者無法直接存取官方來源正文，來源核對尚待可讀正文後複核；候選、母語及使用者審查仍待完成。"
+}

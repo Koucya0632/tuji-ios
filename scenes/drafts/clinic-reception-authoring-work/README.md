@@ -65,3 +65,5 @@
 2026-12-18 合入已接受 2 段 Kore p2 至主稿，保留原 Aoede 音檔及 p3；新 ID 為提案，進度相容待驗。[證據](kore-p2-main-merge-evidence.json) SHA `fcf8d3292e288203a533d42c5c8eb02c7e1b9645b2842b5a52eeb5176659ccba`、scene SHA `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`，移回 evidence 所列原 phrasing 可逐 bytes 還原前版；隔離 validator 前後 exit 1/1，仍不可發布。
 
 合流後側車版本綁定：[可逆證據](kore-p2-sidecar-rebind.json) SHA `3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0`；現行 scene `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`、側車 `84ccac2643ae22ccfb24759edd8b39f633e46ca39ec0efdaffd5f2b39528d09e`。此前各 pin／receipt 均為固定歷史版本，使用者決議範圍不擴張；題前答後及其他已決未改。
+
+2026-12-18 官方一手來源核對：資格確認書與マイナ保険証並非必然互斥；[三語答後修訂候選](insurance-explanation-overlap-candidate-2026-12-18.json) SHA `8fece59bbc220f2a3d353057cd9a4bb42ec6a9f910da9ad9152d9195afbfbacf` 避免「其他人」排他暗示，原已審文字與音訊不改。限日本相關條件，專業、使用者及母語仍待審。
