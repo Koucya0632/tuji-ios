@@ -38,3 +38,8 @@
 [側車](review-sidecar.json) 記錄同字直接指向唯一正選的題目及答前不可展示摘要的限制；顯示時點未經使用者決定，仍須防洩答與 UI 驗證。側車修改前 SHA `eb134d2e4e34f19b1c13884ea2fb3eb9311a9a8a4f1551e67d663793f8db641f`，本版 SHA `f64a5b0bce9be5c433611f3022c55431204a40990eb607d177eb759a9257c642`；既有審查只適用其固定舊版本。本次待獨立複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `f64a5b0bce9be5c433611f3022c55431204a40990eb607d177eb759a9257c642`、本版 SHA `5cc5aa5c37c82e0b75e8ce81d2fa9a3a90c839a304c2fd515d70f75ef2b5fe2e`；待獨立審查。既有必要安全與加價顯示不變。
+
+
+## 2026-12-18 詞條與音檔合併
+
+舊 [atlas-binding-isolated](atlas-binding-isolated-2026-12-18/evidence.json) 因 p1/p2 更新而過時，保留歷史證據，不可覆蓋現行稿。現行 [scene-working.json](scene-working.json) 已合併 orientation 與 12 筆 p1/p2 引用；[合併證據](atlas-audio-merge-evidence-2026-12-18.json) 固定原基底、候選和音檔 SHA。澳洲英語內容僅為隔離稿，不寫入正式日文場面。p3 與原音未改；圖像、權利、母語、UI 時序及裝置仍未驗，前後 validator 均未通過，待獨立複核。

@@ -54,7 +54,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.student-number.p1",
+          "audio": "au-university-enrolment.student-number.p1.mp3"
         },
         {
           "role": "review",
@@ -63,7 +65,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.student-number.p2",
+          "audio": "au-university-enrolment.student-number.p2.mp3"
         },
         {
           "role": "review",
@@ -126,7 +130,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.enrolment-proof.p1",
+          "audio": "au-university-enrolment.enrolment-proof.p1.mp3"
         },
         {
           "role": "review",
@@ -135,7 +141,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.enrolment-proof.p2",
+          "audio": "au-university-enrolment.enrolment-proof.p2.mp3"
         },
         {
           "role": "review",
@@ -201,7 +209,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.photo.p1",
+          "audio": "au-university-enrolment.photo.p1.mp3"
         },
         {
           "role": "review",
@@ -210,7 +220,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.photo.p2",
+          "audio": "au-university-enrolment.photo.p2.mp3"
         },
         {
           "role": "review",
@@ -273,7 +285,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.oshc.p1",
+          "audio": "au-university-enrolment.oshc.p1.mp3"
         },
         {
           "role": "review",
@@ -282,7 +296,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.oshc.p2",
+          "audio": "au-university-enrolment.oshc.p2.mp3"
         },
         {
           "role": "review",
@@ -345,7 +361,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.address.p1",
+          "audio": "au-university-enrolment.address.p1.mp3"
         },
         {
           "role": "review",
@@ -354,7 +372,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.address.p2",
+          "audio": "au-university-enrolment.address.p2.mp3"
         },
         {
           "role": "review",
@@ -417,7 +437,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.orientation.p1",
+          "audio": "au-university-enrolment.orientation.p1.mp3"
         },
         {
           "role": "review",
@@ -426,7 +448,9 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-university-enrolment.orientation.p2",
+          "audio": "au-university-enrolment.orientation.p2.mp3"
         },
         {
           "role": "review",
@@ -442,7 +466,10 @@
         "text": "Monday at ten.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-university-enrolment.orientation.response.mp3"
-      }
+      },
+      "wordIds": [
+        "orientation"
+      ]
     }
   ],
   "title": {

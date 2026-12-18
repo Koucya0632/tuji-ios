@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 3,
+  "id": "au-hostel-check-in",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-hostel-check-in.passport",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。",
+        "zh-Hans": "你是预订房客，正在虚构旅馆柜台。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "出示護照",
+            "zh-Hans": "出示护照"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供信用卡密碼",
+            "zh-Hans": "提供银行卡密码"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "填寫菜單",
+            "zh-Hans": "填写菜单"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "出示護照。",
+        "zh-Hans": "出示护照。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could I see your passport, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "May I see your passport?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Can you show me your passport, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Here it is.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-hostel-check-in.passport.response.mp3"
+      },
+      "wordIds": [
+        "passport"
+      ]
+    },
+    {
+      "id": "au-hostel-check-in.key-deposit",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。",
+        "zh-Hans": "你是预订房客，正在虚构旅馆柜台。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "房卡押金為 20 澳元",
+            "zh-Hans": "房卡押金为 20 澳元"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "房租為 20 澳元",
+            "zh-Hans": "房租为 20 澳元"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "早餐為 20 澳元",
+            "zh-Hans": "早餐为 20 澳元"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "本例房卡押金為 20 澳元，歸還房卡時退還；其他旅館可能不同。",
+        "zh-Hans": "本例房卡押金为 20 澳元，归还房卡时退还；其他旅馆可能不同。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "There’s a twenty-dollar deposit for the key card.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "The key card has a twenty-dollar deposit.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "We take a twenty-dollar key-card deposit.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-hostel-check-in.key-deposit.response.mp3"
+      }
+    },
+    {
+      "id": "au-hostel-check-in.checkout",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "入住時櫃台說明離店時間。",
+        "zh-Hans": "入住时柜台说明退房时间。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "早上十點前退房",
+            "zh-Hans": "上午十点前退房"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "晚上十點前退房",
+            "zh-Hans": "晚上十点前退房"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "中午十二點前退房",
+            "zh-Hans": "中午十二点前退房"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "早上十點前退房。",
+        "zh-Hans": "上午十点前退房。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Check-out is at ten a.m.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "You need to check out by ten in the morning.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Check-out time is ten a.m.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Ten a.m., thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-hostel-check-in.checkout.response.mp3"
+      }
+    },
+    {
+      "id": "au-hostel-check-in.bed",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "櫃台正告知你的虛構床位。",
+        "zh-Hans": "柜台正告知你的虚构床位。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "四號房下舖",
+            "zh-Hans": "四号房下铺"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "四號房上舖",
+            "zh-Hans": "四号房上铺"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "二號房下舖",
+            "zh-Hans": "二号房下铺"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "四號房下舖。",
+        "zh-Hans": "四号房下铺。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "You’re in room four, bottom bunk.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Your bed is the bottom bunk in room four.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "Room four, bottom bunk is yours.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Room four, bottom bunk.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-hostel-check-in.bed.response.mp3"
+      }
+    },
+    {
+      "id": "au-hostel-check-in.wifi",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正問櫃台網路資訊。",
+        "zh-Hans": "你正问柜台网络信息。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "Wi-Fi 密碼寫在卡上",
+            "zh-Hans": "Wi-Fi 密码写在卡上"
+          }
+        },
+        {
+          "id": "desk",
+          "correct": false,
+          "text": {
+            "zh-Hant": "Wi-Fi 密碼寫在櫃台告示上",
+            "zh-Hans": "Wi-Fi 密码写在柜台告示上"
+          }
+        },
+        {
+          "id": "email",
+          "correct": false,
+          "text": {
+            "zh-Hant": "Wi-Fi 密碼寫在電子郵件中",
+            "zh-Hans": "Wi-Fi 密码写在电子邮件中"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "Wi-Fi 密碼寫在卡上。",
+        "zh-Hans": "Wi-Fi 密码写在卡上。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The Wi-Fi password is on the card.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "You’ll find the Wi-Fi password on the card.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "The password for Wi-Fi is on your card.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-hostel-check-in.wifi.response.mp3"
+      }
+    },
+    {
+      "id": "au-hostel-check-in.kitchen",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "櫃台正說明共用廚房開放時間。",
+        "zh-Hans": "柜台正说明共用厨房开放时间。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "廚房晚上十點關閉",
+            "zh-Hans": "厨房晚上十点关闭"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "廚房早上十點關閉",
+            "zh-Hans": "厨房上午十点关闭"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "廚房晚上八點關閉",
+            "zh-Hans": "厨房晚上八点关闭"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "廚房晚上十點關閉。",
+        "zh-Hans": "厨房晚上十点关闭。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The kitchen closes at ten p.m.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "The kitchen shuts at ten p.m.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff"
+        },
+        {
+          "role": "review",
+          "text": "The kitchen closes at ten in the evening.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Ten p.m., thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-hostel-check-in.kitchen.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "青年旅館入住",
+    "zh-Hans": "青年旅舍入住"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以旅客身分，練習理解有關證件、鑰匙與旅館設施的對話與提示。",
+    "zh-Hans": "在悉尼以旅客身份，练习理解有关证件、钥匙与旅舍设施的对话和提示。"
+  }
+}
