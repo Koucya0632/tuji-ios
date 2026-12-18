@@ -1,0 +1,24 @@
+{
+  "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+  "versions": [
+    {
+      "working_file": "scene-working.json",
+      "prior_scene_sha256": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+      "current_scene_sha256": "8237db9756a7761fa6885f41a787242baf7cad88bfd5dc0a7e70a5fa048e06bb",
+      "evidence": "response-audio-link-2026-12-18-evidence.json",
+      "evidence_sha256": "ff5a3161ddd294db3c7a6911ae8fd5e4bef3f024807ab8e9a61cac21eb356251",
+      "reversal": "remove response.audio and response.voice only for listed question IDs; JSON serialize UTF-8, ensure_ascii=false, indent=2, trailing newline",
+      "question_ids": [
+        "real-estate-agent.budget",
+        "real-estate-agent.guarantor",
+        "real-estate-agent.layout",
+        "real-estate-agent.move-in",
+        "real-estate-agent.station",
+        "real-estate-agent.viewing"
+      ],
+      "previous_sha256_verified_by_reversal": true
+    }
+  ],
+  "main_vs_p2_branch_differences": [],
+  "limitations": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+}

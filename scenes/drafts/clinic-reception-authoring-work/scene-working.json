@@ -75,7 +75,9 @@
         "zh-Hant": "告知第一次來。"
       },
       "response": {
-        "text": "初めてです。"
+        "text": "初めてです。",
+        "audio": "clinic-reception.first-visit.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -138,7 +140,9 @@
         }
       ],
       "response": {
-        "text": "こちらです。"
+        "text": "こちらです。",
+        "audio": "clinic-reception.insurance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "出示資格確認書；其他人可使用適用的マイナ保険証。",
@@ -214,7 +218,9 @@
         "zh-Hant": "填寫問診表；不回答醫療問題。"
       },
       "response": {
-        "text": "わかりました。"
+        "text": "わかりました。",
+        "audio": "clinic-reception.form.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -353,7 +359,9 @@
         "zh-Hant": "等叫名字；每間診所方式不同。"
       },
       "response": {
-        "text": "わかりました。"
+        "text": "わかりました。",
+        "audio": "clinic-reception.wait.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -416,7 +424,9 @@
         }
       ],
       "response": {
-        "text": "千円ですね。"
+        "text": "千円ですね。",
+        "audio": "clinic-reception.payment.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "本例結帳一千日圓；不推算診療費。",
@@ -489,7 +499,9 @@
         "zh-Hant": "回應要預約，診療決定不在練習範圍。"
       },
       "response": {
-        "text": "お願いします。"
+        "text": "お願いします。",
+        "audio": "clinic-reception.next.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     }

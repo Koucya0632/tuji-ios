@@ -1,0 +1,70 @@
+{
+  "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+  "versions": [
+    {
+      "working_file": "scene-working.json",
+      "prior_scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+      "current_scene_sha256": "d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6",
+      "evidence": "response-audio-link-2026-12-18-evidence.json",
+      "evidence_sha256": "5e9fb09510636e8e8d87e47e015f0ae917ca3f54bd0c5b189c729ba0659f73a7",
+      "reversal": "remove response.audio and response.voice only for listed question IDs; JSON serialize UTF-8, ensure_ascii=false, indent=2, trailing newline",
+      "question_ids": [
+        "clinic-reception.first-visit",
+        "clinic-reception.form",
+        "clinic-reception.insurance",
+        "clinic-reception.next",
+        "clinic-reception.payment",
+        "clinic-reception.wait"
+      ],
+      "previous_sha256_verified_by_reversal": true
+    },
+    {
+      "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+      "prior_scene_sha256": "81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5",
+      "current_scene_sha256": "b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733",
+      "evidence": "accepted-p2-isolated-2026-12-18/response-audio-link-2026-12-18-evidence.json",
+      "evidence_sha256": "1a6f44a25937c4a5ad472b530ad25ebe7d4e40faebb7f218753fafa4d7a09cf6",
+      "reversal": "remove response.audio and response.voice only for listed question IDs; JSON serialize UTF-8, ensure_ascii=false, indent=2, trailing newline",
+      "question_ids": [
+        "clinic-reception.first-visit",
+        "clinic-reception.form",
+        "clinic-reception.insurance",
+        "clinic-reception.next",
+        "clinic-reception.payment",
+        "clinic-reception.wait"
+      ],
+      "previous_sha256_verified_by_reversal": true
+    }
+  ],
+  "main_vs_p2_branch_differences": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_index": 1,
+      "field": "audio",
+      "main": "clinic-reception.first-visit.accepted-kore-p2.mp3",
+      "p2_branch": "clinic-reception.first-visit.p2.mp3"
+    },
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_index": 1,
+      "field": "id",
+      "main": "clinic-reception.first-visit.accepted-kore-p2",
+      "p2_branch": "clinic-reception.first-visit.p2"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "phrasing_index": 1,
+      "field": "audio",
+      "main": "clinic-reception.form.accepted-kore-p2.mp3",
+      "p2_branch": "clinic-reception.form.p2.mp3"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "phrasing_index": 1,
+      "field": "id",
+      "main": "clinic-reception.form.accepted-kore-p2",
+      "p2_branch": "clinic-reception.form.p2"
+    }
+  ],
+  "limitations": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+}

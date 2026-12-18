@@ -1714,5 +1714,24 @@
     "prior_bank_rebind_sha256": "517359e48b90e4a6f37f6e2e422cc23994b3a26725f46ed23a1b9a2ffef666a7",
     "prior_sidecar_sha256": "cfc173c5c7fb1f54ac1466b9a7896276c30fc628d93c620383b1fa91b856bbcf",
     "scope": "兩段 Kore p2 已按聲音收件合入；新 ID 為提案，usedPhrasingIds 相容待核；card p3 待審及既有免重聽範圍不變。"
+  },
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "d89c2aae726dcde4ebeda6bab78ce415a241925adfbe18fe05c5cfdde93c4db5",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "fa96bcc4ab8632901097c852f8302a704db7317b5c390b95d780653be821f000",
+        "current_scene_sha256": "0d7d73f2ea5db302e22ebf0634b77f9c4566ef1aaa37d9fa6c6f6066ea8398fd"
+      },
+      {
+        "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "prior_scene_sha256": "24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781",
+        "current_scene_sha256": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
   }
 }

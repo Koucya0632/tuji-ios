@@ -75,7 +75,9 @@
         "zh-Hant": "回答預計入住時間。"
       },
       "response": {
-        "text": "四月ごろです。"
+        "text": "四月ごろです。",
+        "audio": "real-estate-agent.move-in.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -143,7 +145,9 @@
         "zh-Hant": "回答每月租金預算。"
       },
       "response": {
-        "text": "月七万円です。"
+        "text": "月七万円です。",
+        "audio": "real-estate-agent.budget.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -211,7 +215,9 @@
         "zh-Hant": "告知希望的車站。"
       },
       "response": {
-        "text": "青葉駅の近くです。"
+        "text": "青葉駅の近くです。",
+        "audio": "real-estate-agent.station.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening",
       "wordIds": [
@@ -282,7 +288,9 @@
         "zh-Hant": "告知期望格局。"
       },
       "response": {
-        "text": "1LDKがいいです。"
+        "text": "1LDKがいいです。",
+        "audio": "real-estate-agent.layout.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -350,7 +358,9 @@
         "zh-Hant": "選擇個人保證人或保證公司；條件與審核因物件而異。"
       },
       "response": {
-        "text": "保証会社を利用します。"
+        "text": "保証会社を利用します。",
+        "audio": "real-estate-agent.guarantor.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -418,7 +428,9 @@
         "zh-Hant": "答應看房，不代表簽約。"
       },
       "response": {
-        "text": "お願いします。"
+        "text": "お願いします。",
+        "audio": "real-estate-agent.viewing.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },

@@ -72,3 +72,8 @@
 前版 SHA `c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc` 為歷史，現行 SHA `79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f`。同題逐字比對固定候選清冊、raw 與工作音檔 SHA 後，僅加 p1/p2 ID/audio；[來源](initial-fees-p1p2-link-evidence-2026-12-18.json) 和 [前版重綁](initial-fees-p1p2-prior-rebinding-2026-12-18.json)。候選未聽審，不推用戶採用、權利、歷史 ID 相容或 App 可用；保留原 p3 及其他決定。前後格式驗證均未通過，待獨立複核。
 
 2026-12-18 補[初期費用答後說明候選](initial-cost-explanation-candidate-2026-12-18.json) SHA `00f063a0a4991ee5797dea45ccbd8f149251352c7fd3fb0c5bef0c0fd81daa0c`，針對繁簡「禮金是禮金」未解釋對象而補收受者；原稿、聲音不變，母語／專業／使用者待審。
+
+
+回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f，現版 8237db9756a7761fa6885f41a787242baf7cad88bfd5dc0a7e70a5fa048e06bb。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 e8ed263596da7eee5fe037a36e9fcc3cc2da254ad1aba3464bb97016c232af25）；側車 `review-sidecar.json` SHA-256 a6c45ff392049c863caf11d7fe32da962d2174442abc2e1d692b04aebb286d92。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。

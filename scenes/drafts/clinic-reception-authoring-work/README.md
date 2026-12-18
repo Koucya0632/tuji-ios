@@ -67,3 +67,11 @@
 合流後側車版本綁定：[可逆證據](kore-p2-sidecar-rebind.json) SHA `3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0`；現行 scene `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`、側車 `84ccac2643ae22ccfb24759edd8b39f633e46ca39ec0efdaffd5f2b39528d09e`。此前各 pin／receipt 均為固定歷史版本，使用者決議範圍不擴張；題前答後及其他已決未改。
 
 2026-12-18 官方一手來源核對：資格確認書與マイナ保険証並非必然互斥；[三語答後修訂候選](insurance-explanation-overlap-candidate-2026-12-18.json) SHA `8fece59bbc220f2a3d353057cd9a4bb42ec6a9f910da9ad9152d9195afbfbacf` 避免「其他人」排他暗示，原已審文字與音訊不改。限日本相關條件，專業、使用者及母語仍待審。
+
+
+回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2，現版 d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+
+回應音檔接線（已接受 p2 隔離副本）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5，現版 b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733。詳見 `accepted-p2-isolated-2026-12-18/response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 1a5b46774b2ba15f17a3b450c24f936074695bedbb0c44d349e41c9ce76561f5）；側車 `review-sidecar.json` SHA-256 4efc7c6cf2af63530be3fa6aa8df3e5b96b7ce0d68a6210add9237b5574144f6。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。

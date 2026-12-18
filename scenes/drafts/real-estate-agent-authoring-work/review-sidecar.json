@@ -2113,5 +2113,19 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "e8ed263596da7eee5fe037a36e9fcc3cc2da254ad1aba3464bb97016c232af25",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+        "current_scene_sha256": "8237db9756a7761fa6885f41a787242baf7cad88bfd5dc0a7e70a5fa048e06bb"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
   }
 }

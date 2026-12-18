@@ -2053,5 +2053,24 @@
     "evidence_sha256": "3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0",
     "current_scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
     "previous_sidecar_sha256": "5b5638987084d54415502542b17d4a3d7948b4a00d396c987e5359d25faca5d1"
+  },
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "1a5b46774b2ba15f17a3b450c24f936074695bedbb0c44d349e41c9ce76561f5",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+        "current_scene_sha256": "d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6"
+      },
+      {
+        "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "prior_scene_sha256": "81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5",
+        "current_scene_sha256": "b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
   }
 }

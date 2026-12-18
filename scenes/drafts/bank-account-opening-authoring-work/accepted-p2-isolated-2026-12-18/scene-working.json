@@ -70,7 +70,9 @@
         }
       ],
       "response": {
-        "text": "口座を開きたいです。"
+        "text": "口座を開きたいです。",
+        "audio": "bank-account-opening.service.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "辦理開戶。",
@@ -143,7 +145,9 @@
         "zh-Hant": "出示在留卡與學生證。"
       },
       "response": {
-        "text": "こちらです。"
+        "text": "こちらです。",
+        "audio": "bank-account-opening.documents.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening",
       "wordIds": [
@@ -210,7 +214,9 @@
         }
       ],
       "response": {
-        "text": "はい、印鑑を持っています。"
+        "text": "はい、印鑑を持っています。",
+        "audio": "bank-account-opening.seal-signature-guidance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。",
@@ -354,7 +360,9 @@
         "zh-Hant": "說明生活費用途。"
       },
       "response": {
-        "text": "生活費のためです。"
+        "text": "生活費のためです。",
+        "audio": "bank-account-opening.purpose.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
