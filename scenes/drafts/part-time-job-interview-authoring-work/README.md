@@ -53,3 +53,5 @@
 
 
 2026-12-18 問法 ID 僅為本工作稿提案，未證原有穩定 ID 或跨版本進度相容。面試 residence 為舊示卡題，不可當作口頭確認新題，舊題採用不轉移至新題。詳見 [問法證據](phrasing-id-evidence-2026-12-18.json)；待獨立複核。
+
+2026-12-18 依固定逐題稿 first／review／review-fast 及音軌文字與 SHA，補 15 筆 role（不含 residence 舊題） 和音檔引用，未推定 speaker，原 ID 與原音保留；[證據](role-audio-evidence-2026-12-18.json) SHA `dd918926b9765f55408314ae75a35e84b51b4133c78068a65ffe16d9dbd3f7f2`、場面 SHA `b02cf3d1c61b655db973bffcafddff6e1b0e58d2ed53eb1cb41d76b61919f8f0`。[驗證前](validator-role-audio-before-2026-12-18.log) exit 1、[驗證後](validator-role-audio-after-2026-12-18.log) exit 1；ID 歷史相容、聲音及 App 待驗，不可發布。
