@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "before_scene_sha256": "cca21845c18c75d01a17a44a6f478d6e4a311754471d6d9d6d28cf4ce823e1fd",
+  "after_scene_sha256": "17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05",
+  "records": [
+    {
+      "question_id": "university-class.roll-call",
+      "text": "林さん、来ていますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+      "dry_sha256": "88e5fd9ff1d38ceca6c58003be713dcd4366ba8502aa5591f0e6966b6a19df58",
+      "bed_sha256": "e5cea2271b35295f1e2cb0ed70cd444822429a29535757c75c8948928658f84e"
+    },
+    {
+      "question_id": "university-class.handouts",
+      "text": "講義のプリントを後ろへ回してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446",
+      "dry_sha256": "39d52e2fa81793535f4552b1eee50e18b032a24f155ca63ba87be7a736fccc39",
+      "bed_sha256": "e5cea2271b35295f1e2cb0ed70cd444822429a29535757c75c8948928658f84e"
+    },
+    {
+      "question_id": "university-class.page",
+      "text": "教科書の十二ページを開きましょう。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+      "dry_sha256": "d5165ba284b2ef1725175f374ef41d304fa7c12f1589d3a350eacfa0efe1c945",
+      "bed_sha256": "e5cea2271b35295f1e2cb0ed70cd444822429a29535757c75c8948928658f84e"
+    },
+    {
+      "question_id": "university-class.pairs",
+      "text": "二人でペアを作ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d",
+      "dry_sha256": "065ab024e2c2c9b245cb6f49f154f62ea220e18899154564feaa14b15c62c8dd",
+      "bed_sha256": "e5cea2271b35295f1e2cb0ed70cd444822429a29535757c75c8948928658f84e"
+    },
+    {
+      "question_id": "university-class.submission",
+      "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+      "dry_sha256": "88c78006ba30432c94e43779a7837d8bd54cda606b44842632383804ee09e666",
+      "bed_sha256": "e5cea2271b35295f1e2cb0ed70cd444822429a29535757c75c8948928658f84e"
+    },
+    {
+      "question_id": "university-class.questions",
+      "text": "質問があれば、授業後にお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+      "dry_sha256": "cce463961c65b7227423fe2d287a4f93b497aa547893b5c4bbf37095986e7632",
+      "bed_sha256": "e5cea2271b35295f1e2cb0ed70cd444822429a29535757c75c8948928658f84e"
+    }
+  ],
+  "scope": "僅證來源紀錄與 bytes，不證音訊聽審、真實語速、權利、母語或 App。"
+}

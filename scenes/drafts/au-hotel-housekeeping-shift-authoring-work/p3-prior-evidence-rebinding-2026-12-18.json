@@ -1,0 +1,19 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "d2e890b1f530d9cd43cfa36968a4adb1b96a23e875badb0c0708ac3aea17da8d",
+  "new_scene_sha256": "7da5e9c4d0f4f3788cad5edae1a9e5143e74e795ef88ad650346e5982f48e888",
+  "prior_evidence": "p1p2-audio-link-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "f192cf23e4660cc70712d69b34e9ea88c270f03c0e5043d9b794c2e242ecfdc8",
+  "p3_evidence_sha256": "f734812da7b7e3110b7f5095a0dfb79ad480d68a33cae09725b6086f80286085",
+  "question_ids": [
+    "au-hotel-housekeeping-shift.checkout-first",
+    "au-hotel-housekeeping-shift.stayover",
+    "au-hotel-housekeeping-shift.dnd",
+    "au-hotel-housekeeping-shift.broken",
+    "au-hotel-housekeeping-shift.towel",
+    "au-hotel-housekeeping-shift.later"
+  ],
+  "comparison": "remove specified p3 id/audio to recover exact old scene; mixed bytes verified",
+  "scope": "does not expand prior user decision, individual listening, rights, App or timing approval"
+}

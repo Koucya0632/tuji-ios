@@ -1,0 +1,21 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "prior_binding_sha256": "62077cf9d9681979d6d7749574bd3a64d58d1e529c78c1a4b9f7c773c9ade4a8",
+  "original_sidecar_sha256": "0277475aba79f1e92b81c2362f9feae8ad7d8c9e1e81a953ba41c418bab81eca",
+  "old_scene_sha256": "3f003e2294fd77c85eacb24fe803b4b756b59cb9f598b6142c60bfc3a67b240a",
+  "new_scene_sha256": "22abf6fc5c539d1809af46ce9cbdc2488f031e791c41144f194b77491ea80509",
+  "p3_evidence_sha256": "9d4fc9e14049bf32ac74b4837a382e35fe20bc4b77412802a29c5dc3c6d66c42",
+  "question_ids": [
+    "au-cafe-order.surcharge-pending",
+    "au-cafe-order.order",
+    "au-cafe-order.size",
+    "au-cafe-order.milk",
+    "au-cafe-order.takeaway",
+    "au-cafe-order.name"
+  ],
+  "comparison": "all fields unchanged except listed p3 id/audio references; actual bytes match evidence",
+  "scope": "existing sidecar scope only; no expansion of screenshot decisions, voice acceptance, app, timing, rights or listening",
+  "mobile_44_receipt_sha256": null,
+  "mobile_scope": null
+}

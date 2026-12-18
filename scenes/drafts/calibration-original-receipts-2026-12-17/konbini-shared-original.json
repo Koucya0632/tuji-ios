@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-konbini-shared-review-v1",
+  "exported_at": "2026-12-03T12:57:57.380Z",
+  "entries": [
+    {
+      "question_id": "konbini-cashier-shift.konbini-01",
+      "version_sha256": "6d3ef2da52b825999506e0e1b17ad9ec200e6964ab2d6d5a2c932409e1c1da2a",
+      "source_version": "dce97fd73ab3ebe1aef007ef3c40bc2587ce401285b96a105832f9b6aaf85629",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-03T12:56:02.330Z"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-02",
+      "version_sha256": "19d693c31ce2e89a00fc8eddcef9d00409fa3eecc17c1f1e1a719194917376f8",
+      "source_version": "cde4945cac5e5e7a1e569f95ead90a5d6c88486bd09ec4d37469d8e524458d77",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-03T12:56:19.580Z"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-03",
+      "version_sha256": "28dd732456c23648123b49705aa645d7360981f6322b96966865a2e9ab681eb6",
+      "source_version": "dd123cad162f81662cb7cea63a201456489cbe12a2439651c72baaaac8add340",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-03T12:56:36.313Z"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-04",
+      "version_sha256": "68896e3c6ebcee9bf6830c7ad710ffa61c4ba84239ecc4b20abdd2b141fc164b",
+      "source_version": "482766b7ee7c2e8bb61f6b4112c06aa2e9b7f5f34a7defd7cfaff47eac0d9200",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-03T12:56:50.596Z"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-05",
+      "version_sha256": "863a82a74508af053a30cfd8f08a2f9133b11e4ab9b4430c6d4e0eea0ab1c804",
+      "source_version": "5a35edef1745a1a4cd83eb04d5ba428d98540b4e25919f364012843a1dd06693",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-03T12:57:29.496Z"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-06",
+      "version_sha256": "9dbac59416ef711db2cae3532e814729e07a4afa80a6c569f8c9179bc66eef9e",
+      "source_version": "bdb8c4996ed219fcc4ab797a08e888db1e2e3ef759f1a5663b235fdb1723482a",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-03T12:57:53.780Z"
+    }
+  ]
+}

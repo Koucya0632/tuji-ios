@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636",
+  "before_scene_sha256": "947d1702d94f29578afaf446ac39621120c515751b54da26887d645c3eb6aa47",
+  "after_scene_sha256": "e87dcb6578cc894bdf357d5ad2e8e0f0f8b5f00414107bd344487d4016d3c2e6",
+  "records": [
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 0,
+      "proposal_id": "bank-account-opening.documents.draft-p1",
+      "text": "在留カードと学生証を見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f"
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 1,
+      "proposal_id": "bank-account-opening.documents.draft-p2",
+      "text": "在留カードと学生証をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7"
+    }
+  ],
+  "limitations": "新 draft ID 為提案；role／speaker 不猜。既有修音決定與權利範圍不擴張，App 及進度相容待驗。"
+}

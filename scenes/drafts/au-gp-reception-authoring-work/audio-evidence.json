@@ -1,0 +1,244 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:63aafdfb4c42046e12ab873a75d8e3f2ed97e5a6fc892d034fb9088ffc5815d3",
+      "question_id": "au-gp-reception.first-visit",
+      "text": "Is this your first visit to the clinic?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p1.mp3",
+      "working_file": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ad9eae0058018b5706c004b101fd1a21725a1540d1ba8fd6300d9b40f65373c9",
+      "question_id": "au-gp-reception.first-visit",
+      "text": "Is it your first time at this clinic?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p2.mp3",
+      "working_file": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:054192159dd9d17f94cafe215cbc3dd2850f2e6ce97aae78592ecd447a081278",
+      "question_id": "au-gp-reception.first-visit",
+      "text": "Is this your first visit here?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p3-fast-mix.mp3",
+      "working_file": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-gp-reception.first-visit",
+      "text": "This is my first visit.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.response.mp3",
+      "working_file": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9.mp3",
+      "schema_alias": "au-gp-reception.first-visit.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ab38f08c3f4057f651066f7d529e1d57f07a9e4bc4c9345cc07bbab82bf2fe7a",
+      "question_id": "au-gp-reception.insurance",
+      "text": "Do you have Medicare or OSHC?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p1.mp3",
+      "working_file": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f14c2b6657908ae042ef14560a0dce58acc51209d1d94b94fb251e3bcc102f63",
+      "question_id": "au-gp-reception.insurance",
+      "text": "Are you covered by Medicare or OSHC?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p2.mp3",
+      "working_file": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7795cc672a58262e56854119b93311000d0ab847ab36a2344ca4e17f49a0d1a6",
+      "question_id": "au-gp-reception.insurance",
+      "text": "Do you have Medicare or overseas student health cover?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p3-fast-mix.mp3",
+      "working_file": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-gp-reception.insurance",
+      "text": "I have OSHC.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.response.mp3",
+      "working_file": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a.mp3",
+      "schema_alias": "au-gp-reception.insurance.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:df6bfd200d08b394dcd796379cc7863d53a3718a442741bb940a6d4c9fda76f3",
+      "question_id": "au-gp-reception.new-patient-form",
+      "text": "Please fill in this new patient form.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p1.mp3",
+      "working_file": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1dca85c7ac6957174666a25fe14d49767c2843f915e6a62cb6357357bddbe201",
+      "question_id": "au-gp-reception.new-patient-form",
+      "text": "Could you complete this new patient form?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p2.mp3",
+      "working_file": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:78d5f27955fd72dad5d28c6530c6a7ac8aa12c60a1e293024e1cbda629a94472",
+      "question_id": "au-gp-reception.new-patient-form",
+      "text": "Please complete the form for new patients.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p3-fast-mix.mp3",
+      "working_file": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-gp-reception.new-patient-form",
+      "text": "Okay.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.response.mp3",
+      "working_file": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99.mp3",
+      "schema_alias": "au-gp-reception.new-patient-form.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:569a2614cf3f2061b5f6f588edc0dc0a41c6a09021c2ca74d573281b29e1c12a",
+      "question_id": "au-gp-reception.delay",
+      "text": "The doctor is running about twenty minutes late.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p1.mp3",
+      "working_file": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7fd1230fa5b0e4d70815b5f9e54ca32e80d4afdbdc37df7add5002d3541fcc06",
+      "question_id": "au-gp-reception.delay",
+      "text": "The doctor is about twenty minutes behind schedule.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p2.mp3",
+      "working_file": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:469a39caaa06e250c59ba5ae1298600f653522f0480e2435cabe3e99aff49d03",
+      "question_id": "au-gp-reception.delay",
+      "text": "There’s about a twenty-minute delay for the doctor.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p3-fast-mix.mp3",
+      "working_file": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-gp-reception.delay",
+      "text": "Twenty minutes, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.response.mp3",
+      "working_file": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274.mp3",
+      "schema_alias": "au-gp-reception.delay.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fae87c3548c6d6a20705ad7fb2f065560864d9cab5072c1af2e8901ae0815966",
+      "question_id": "au-gp-reception.fees",
+      "text": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p1.mp3",
+      "working_file": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:d2e69a254a0548ed383947313add5ebf474fd78d46f77f77e4d91c4e3f7af780",
+      "question_id": "au-gp-reception.fees",
+      "text": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p2.mp3",
+      "working_file": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e23e3815278c0fb1461e38fec533271ee8a939155ba1b354595d9520b76f6665",
+      "question_id": "au-gp-reception.fees",
+      "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p3-fast-mix.mp3",
+      "working_file": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-gp-reception.fees",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.response.mp3",
+      "working_file": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc.mp3",
+      "schema_alias": "au-gp-reception.fees.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:15708318180a62fe5969d0310540723cdfb9c20470562f4820b93e4668511781",
+      "question_id": "au-gp-reception.wait",
+      "text": "Please take a seat and wait.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p1.mp3",
+      "working_file": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7c954af66383a4dcfe12f49c4246f0c204e503e9d6e3a4223bfed94b8dc79641",
+      "question_id": "au-gp-reception.wait",
+      "text": "Please have a seat and wait here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p2.mp3",
+      "working_file": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:57dfed57eaffcfd01cb9d25bc3c0ac19701870621169db64984b2eea1562d033",
+      "question_id": "au-gp-reception.wait",
+      "text": "Take a seat and wait here, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p3-fast-mix.mp3",
+      "working_file": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-gp-reception.wait",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.response.mp3",
+      "working_file": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6.mp3",
+      "schema_alias": "au-gp-reception.wait.response.mp3"
+    }
+  ]
+}

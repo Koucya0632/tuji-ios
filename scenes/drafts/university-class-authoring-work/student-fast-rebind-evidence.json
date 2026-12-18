@@ -1,0 +1,14 @@
+{
+  "scene_sha256": "17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05",
+  "previous_scene_sha256": "cca21845c18c75d01a17a44a6f478d6e4a311754471d6d9d6d28cf4ce823e1fd",
+  "fast_evidence_sha256": "e666c745097b52fc7b1f421eca6066eb1b3915af04e704d81229411ba0bfe1d6",
+  "prior_evidence": [
+    {
+      "file": "student-audio-link-evidence.json",
+      "sha256": "bf1b394c27721d624cefcd1303c9239e3db8265d15ec43644afa836554635f32",
+      "status": "historical fixed evidence; scope unchanged"
+    }
+  ],
+  "reverse_proof": "移除該清冊記錄的 p3 speed/ambience，可逐 bytes 還原前版；因此其他題文、用戶決議、詞條、p2、ID 與音軌引用不變。",
+  "limitations": "p2 僅限各自已接受副本；混音 bytes 非新聽審、權利、母語或 App 驗收。"
+}

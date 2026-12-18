@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "questions": {
+    "move-01": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "a7763be550e91b7a090e39bf8444b6f784cf4225a9e08f26d03141de058faf7f"
+      }
+    },
+    "move-02": {
+      "status": "done",
+      "note": "在留カード是ざいりゅうかーど",
+      "candidate_sources": {
+        "move-02": {
+          "manifest_sha256": "63c7ce0c73e757cc06df59e9b85279658e2ecf87ee1812b1e2a2106a1eeccc8c",
+          "status": "候選未聽審；不替換原音，快版背景未定"
+        },
+        "fast-p3": {
+          "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+          "status": "30 題新快版乾音未聽審，背景未定"
+        }
+      },
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7"
+      }
+    },
+    "move-03": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "d17ecdff539f21368bb8610280578476a8ee4c309cf6c054614509bfcacc67bb"
+      }
+    },
+    "move-04": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "606a1d9113df659f4b8816f91fd84ca2d161206253fea8fe5682bd9f05770c51"
+      }
+    },
+    "move-05": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "590c4235ae9c813c36288664bafebb34dd45eed14b68bf6423b21f0b27f658c9"
+      }
+    },
+    "move-06": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "f78c1fd45c8f534b40e7987afc028c1603b7394b7a3c8b609ae8714cafd9fc46"
+      }
+    },
+    "konbini-01": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "14aa535a33b47f101390d26a6493e29a9795cf339eeef5553ae9a75fe5c6e086"
+      }
+    },
+    "konbini-02": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "c878faefea00e64d1a09363a77f5d966d13a5008cc8ef2ce8b43fda683984a8d"
+      }
+    },
+    "konbini-03": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "2dfa32c902651fefb08be8d5edaf20e5b3f5cf9c13c8b1450b6204fb4f61b0d2"
+      }
+    },
+    "konbini-04": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "d3102662db20b1a26e5d22206ff8e843fe6e5c47e703684a0ccfc097255ea088"
+      }
+    },
+    "konbini-05": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "3d99d6e812674c628eaf16841584b09ae1b1b6c06b66ed3a3ab82b23fb81ddf0"
+      }
+    },
+    "konbini-06": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "b9c6d232ad9985839ef8a1532168a564ecd823ff117bc1275c0d7647c39f1c24"
+      }
+    },
+    "topup-01": {
+      "status": "done",
+      "note": ""
+    },
+    "topup-03": {
+      "status": "done",
+      "note": ""
+    },
+    "topup-04": {
+      "status": "done",
+      "note": ""
+    },
+    "topup-05": {
+      "status": "done",
+      "note": ""
+    },
+    "topup-02": {
+      "status": "done",
+      "note": ""
+    },
+    "topup-06": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "4fdcd4669d0515796663c731b11fb847d10eb2470a8a415c61fa92c40e22863f"
+      }
+    },
+    "tutorial-01": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "958597ddcf50648e8d790036f2e319dbbc18ad58f104af711f3134a654d93789"
+      }
+    },
+    "tutorial-02": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "e57dab703779e1017c58e497e8a87aeee607e7e311038abf81c27a01fe3eae5c"
+      }
+    },
+    "tutorial-03": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "ce0cf38cb02c6961d7cf42b4c435aef96e5c6cf2b9fcdf5dde8f917940c1ef01"
+      }
+    },
+    "tutorial-04": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "a9883770b458fd1e14045963d215df5b7de12b4a37134ee179d46049a5af2ea0"
+      }
+    },
+    "tutorial-05": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "c8b129ed428e2cb28c24fd0460e94d2e3af3d45925606fc54d23b89a0adbebad"
+      }
+    },
+    "tutorial-06": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "56dddd6ff683e653ac37b1d09714f578a5a47a18c53e70f250410354afa6f533"
+      }
+    },
+    "cafe-01": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "8756c40dad5620bfe12bccd9a62fa424131f4f8ed97d2b239a4036684ef9e624"
+      }
+    },
+    "cafe-02": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "6c57c3fb1e81600cb7bca0ef9ff09383e9d8756fb4941cbf665fcd3223085dd6"
+      }
+    },
+    "cafe-03": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "50d7cbfadb0f5dcda9e63a81b9ad2b4fc4b941ee47349dddab1831e750503d6e"
+      }
+    },
+    "cafe-04": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "70d75553e8cf98e19efc7ee0e61e4ba61cc4c4fe9dee70270abfaadb209f6a10"
+      }
+    },
+    "cafe-05": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "d5d5ce2c4f834e45b0f0a08e438089fe5ac94d7d0644df4b6df374b1f67275a4"
+      }
+    },
+    "cafe-06": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "a93dabf0a7fa413509c4f2bce88e5e3b8cfbabce42e05359913abe67d3028391"
+      }
+    },
+    "airport-01": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "a469c516788a3ff9422d3f734e4ec8bfd1ed23f34ecedc9c9e9ed96650a86ce5"
+      }
+    },
+    "airport-02": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "8247906ef9ac1f4ef9fd34f254cca675a19e68a5bf4e0591f5ed33c555c61bd9"
+      }
+    },
+    "airport-03": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "c25daba35ddd83974b68128b5d280a91369072ad99f315e9b0e531906e17dc40"
+      }
+    },
+    "airport-04": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "42ac1b2a4389ff8416ab9ad395e35473e60581399024dfb8e3685c843d0dfbf3"
+      }
+    },
+    "airport-05": {
+      "status": "done",
+      "note": "",
+      "fast_review_history": [],
+      "fast_review": {
+        "status": "accepted",
+        "note": "",
+        "manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "file_sha256": "ab28bbd129888d2a6b07c45b90c5cfc92df69e0b3712f43196c5898af73cc593"
+      }
+    },
+    "airport-06": {
+      "status": "done",
+      "note": ""
+    }
+  },
+  "source_hashes": {
+    "draft": "584079201e6bd31070d9c24b47fbab123a335d1e1000192e12d8901bbdd6e762",
+    "audio": "f24173736b06fba5f4e0a7c15a605fc981cffdf8a300a2a763fdc22ec973c2a1",
+    "screens": "ddf61a87dd7e484a807e01f86c58c1ec9a30f14214fb6ae9f1841065582dc528",
+    "spec": "bae7b06bef97ec707fffc2daa466f38847e923a562bce013cf1e4e9904d38bda",
+    "choices": "bfd428108f6a844d6581d7503531d17633fb203edcd030fb4ba5b744e288d11e",
+    "contexts": "8f85a8f7d5d8593be2e5d06e563f7958d204b75a3b3e1d33ef5d9c91df5f139b"
+  }
+}

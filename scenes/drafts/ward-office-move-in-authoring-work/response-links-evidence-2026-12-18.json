@@ -1,0 +1,59 @@
+{
+  "status": "isolated candidate; independent review pending; not releaseable",
+  "prior_scene_sha256": "2b669c45b867aebae9122f79a11de8c67535b111941d08ce4449ba9fc6fc8685",
+  "current_scene_sha256": "f28aa17c1fd364cee287d71d794815f12dbd3d5d22c40c5224a122af2ecc52c2",
+  "prior_backup": "scene-working-before-response-links-2026-12-18.json",
+  "reversal": "remove added response.audio and response.voice for the five listed questions; JSON equals prior backup",
+  "prior_p12_evidence_sha256": "eb76c4f10a6a2621b49f3d6334f97247bc95877fa4fffaf21dfb1263c579e654",
+  "review_sidecar_sha256": "3c0efcfd260ec0bf8b03bd9364fbaf16f954f0f65757ec0df4f81bc8a9d8750b",
+  "sidecar_binding": "staging_scene_sha256 is historical staging source, not a direct current scene pin; preserved unchanged",
+  "candidate": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/native-jp-ward-lightweight-2026-12-11/DO-NOT-SHIP-candidate.json",
+  "candidate_sha256": "d4314e504b877fb2ee040a975f196dfddc4693225323bb85338a1ddb222cf09d",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3-manifest.json",
+  "manifest_sha256": "41686fff823cb208826684fc212a5eaad750df19b66248155ffa0ae6a430ea2f",
+  "records": [
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "text": "転入の届け出です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d",
+      "source_file": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3/move-01-reply.mp3",
+      "working_file": "ward-office-move-in.move-01.response.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "text": "こちらです。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7",
+      "source_file": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3/move-02-reply.mp3",
+      "working_file": "ward-office-move-in.move-02.response.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "text": "私が世帯主です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2",
+      "source_file": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3/move-04-reply.mp3",
+      "working_file": "ward-office-move-in.move-04.response.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "text": "あちらですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88",
+      "source_file": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3/move-05-reply.mp3",
+      "working_file": "ward-office-move-in.move-05.response.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "text": "お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1",
+      "source_file": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/assets/audio-v3/move-06-reply.mp3",
+      "working_file": "ward-office-move-in.move-06.response.mp3"
+    }
+  ],
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "limitations": "No listening, final selection approval, native language review, rights, response display timing, app or release verification. Historical user decisions unchanged."
+}

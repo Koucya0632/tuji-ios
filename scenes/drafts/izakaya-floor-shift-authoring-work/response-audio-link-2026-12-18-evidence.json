@@ -1,0 +1,77 @@
+{
+  "scene": "izakaya-floor-shift",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "9b543d554a54b1cc3015458022d2741ac0102c868a37b7b7fba87305bd2c6ae5",
+  "scene_sha256_after": "e2c91b62afb5050609e5ea751da3588f7657faa984cbdf7e88f98a61fa03c167",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-wh-01/audio-draft-v4-manifest.json",
+  "manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "selected_evidence_sha256": "55c6b3189fdc1e736176b91c900296e236004ebdd013e971de8162c352e2d9df",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "text": "生ビールを一つですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/83",
+      "audio": "izakaya-floor-shift.drink.response.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "text": "枝豆をもう一つですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/87",
+      "audio": "izakaya-floor-shift.extra.response.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/91",
+      "audio": "izakaya-floor-shift.plates.response.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+      "selection_pointer": "/clips/15",
+      "manifest_pointer": "/jobs/95",
+      "audio": "izakaya-floor-shift.water.response.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "text": "確認いたします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+      "selection_pointer": "/clips/19",
+      "manifest_pointer": "/jobs/99",
+      "audio": "izakaya-floor-shift.wrong.response.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+      "selection_pointer": "/clips/23",
+      "manifest_pointer": "/jobs/103",
+      "audio": "izakaya-floor-shift.bill.response.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "text": "三番テーブルですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+      "selection_pointer": "/clips/27",
+      "manifest_pointer": "/jobs/107",
+      "audio": "izakaya-floor-shift.deliver.response.mp3"
+    }
+  ]
+}

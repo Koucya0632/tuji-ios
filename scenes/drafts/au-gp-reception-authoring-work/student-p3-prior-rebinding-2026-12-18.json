@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "6214ed6d3942604d3dd9a4cf78d30288933baafe1e4bd3cdfd08ab809de1271b",
+  "new_scene_sha256": "934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19",
+  "prior_evidence": "p1p2-audio-link-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "0920e594884f91dc7725e2c319ed5fc18659c7fba92c27be80dc6be3f26ba792",
+  "p3_evidence_sha256": "2942139648d612ccf67ddfddeb1c85461ebcd40c3d50e66a9aa0ebac5bda99eb",
+  "sidecar_sha256": "006966cb56f0a2a1411228c121d15af8f106a4549baecae6f6b082ce2d2912dc",
+  "question_ids": [
+    "au-gp-reception.first-visit",
+    "au-gp-reception.insurance",
+    "au-gp-reception.new-patient-form",
+    "au-gp-reception.delay",
+    "au-gp-reception.fees",
+    "au-gp-reception.wait"
+  ],
+  "comparison": "remove listed p3 id/audio and recover exact prior scene; final mix bytes verified",
+  "scope": "does not expand prior decisions, hearing, rights, App or timing approval"
+}

@@ -1,0 +1,81 @@
+{
+  "releaseable": false,
+  "before_sha256": "99e3cf4228ec9722ab163a66eacc14055b57d73498eb922e1493dc05a80e137f",
+  "after_sha256": "218001c5b8f995ec337f5d0c9242ced0f9814ede44e12a827fed6b1466cf3488",
+  "source_audio_evidence_sha256": "9187d2359f2efbe15414fa2c225ee8b4085b01b2caac15a7241fe8b0660fa668",
+  "entries": [
+    {
+      "id": "au-university-enrolment.student-number.p1",
+      "source_sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p1.mp3",
+      "working_original": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb.mp3"
+    },
+    {
+      "id": "au-university-enrolment.student-number.p2",
+      "source_sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p2.mp3",
+      "working_original": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d.mp3"
+    },
+    {
+      "id": "au-university-enrolment.enrolment-proof.p1",
+      "source_sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p1.mp3",
+      "working_original": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6.mp3"
+    },
+    {
+      "id": "au-university-enrolment.enrolment-proof.p2",
+      "source_sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p2.mp3",
+      "working_original": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c.mp3"
+    },
+    {
+      "id": "au-university-enrolment.photo.p1",
+      "source_sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p1.mp3",
+      "working_original": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff.mp3"
+    },
+    {
+      "id": "au-university-enrolment.photo.p2",
+      "source_sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p2.mp3",
+      "working_original": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd.mp3"
+    },
+    {
+      "id": "au-university-enrolment.oshc.p1",
+      "source_sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p1.mp3",
+      "working_original": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7.mp3"
+    },
+    {
+      "id": "au-university-enrolment.oshc.p2",
+      "source_sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p2.mp3",
+      "working_original": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002.mp3"
+    },
+    {
+      "id": "au-university-enrolment.address.p1",
+      "source_sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p1.mp3",
+      "working_original": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5.mp3"
+    },
+    {
+      "id": "au-university-enrolment.address.p2",
+      "source_sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p2.mp3",
+      "working_original": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c.mp3"
+    },
+    {
+      "id": "au-university-enrolment.orientation.p1",
+      "source_sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p1.mp3",
+      "working_original": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee.mp3"
+    },
+    {
+      "id": "au-university-enrolment.orientation.p2",
+      "source_sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p2.mp3",
+      "working_original": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source candidate is not automatically accepted; no p3, listening, decoding, rights or release approval implied"
+}

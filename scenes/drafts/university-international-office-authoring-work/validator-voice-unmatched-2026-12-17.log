@@ -1,0 +1,72 @@
+university-international-office.json: title must be { zh-Hant, zh-Hans, en }
+university-international-office.json: summary must be { zh-Hant, zh-Hans, en }
+university-international-office.residence-copy.phrasings[?]: phrasing id missing
+university-international-office.residence-copy.phrasings[?]: phrasing id missing
+university-international-office.residence-copy.phrasings[?]: phrasing id missing
+university-international-office.residence-copy: needs exactly 1 first phrasing, has 0
+university-international-office.residence-copy: needs at least 2 review phrasings, has 0
+university-international-office.residence-copy: needs a review phrasing with speed fast and ambience true
+university-international-office.residence-copy: wordIds must be an array
+university-international-office.photo.phrasings[?]: phrasing id missing
+university-international-office.photo.phrasings[?]: phrasing id missing
+university-international-office.photo.phrasings[?]: phrasing id missing
+university-international-office.photo: needs exactly 1 first phrasing, has 0
+university-international-office.photo: needs at least 2 review phrasings, has 0
+university-international-office.photo: needs a review phrasing with speed fast and ambience true
+university-international-office.photo: wordIds must be an array
+university-international-office.address.p1: role must be one of first | review, got undefined
+university-international-office.address.p1: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.address.p1: speed must be one of normal | fast, got undefined
+university-international-office.address.p1: ambience must be true or false
+university-international-office.address.p2: role must be one of first | review, got undefined
+university-international-office.address.p2: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.address.p2: speed must be one of normal | fast, got undefined
+university-international-office.address.p2: ambience must be true or false
+university-international-office.address.p3: role must be one of first | review, got undefined
+university-international-office.address.p3: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.address.p3: speed must be one of normal | fast, got undefined
+university-international-office.address.p3: ambience must be true or false
+university-international-office.address: needs exactly 1 first phrasing, has 0
+university-international-office.address: needs at least 2 review phrasings, has 0
+university-international-office.address: needs a review phrasing with speed fast and ambience true
+university-international-office.address: response.text is empty
+university-international-office.address: wordIds must be an array
+university-international-office.health-insurance.p1: role must be one of first | review, got undefined
+university-international-office.health-insurance.p1: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.health-insurance.p1: speed must be one of normal | fast, got undefined
+university-international-office.health-insurance.p1: ambience must be true or false
+university-international-office.health-insurance.p2: role must be one of first | review, got undefined
+university-international-office.health-insurance.p2: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.health-insurance.p2: speed must be one of normal | fast, got undefined
+university-international-office.health-insurance.p2: ambience must be true or false
+university-international-office.health-insurance.p3: role must be one of first | review, got undefined
+university-international-office.health-insurance.p3: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.health-insurance.p3: speed must be one of normal | fast, got undefined
+university-international-office.health-insurance.p3: ambience must be true or false
+university-international-office.health-insurance: needs exactly 1 first phrasing, has 0
+university-international-office.health-insurance: needs at least 2 review phrasings, has 0
+university-international-office.health-insurance: needs a review phrasing with speed fast and ambience true
+university-international-office.health-insurance: wordIds must be an array
+university-international-office.student-insurance.p1: role must be one of first | review, got undefined
+university-international-office.student-insurance.p1: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.student-insurance.p1: speed must be one of normal | fast, got undefined
+university-international-office.student-insurance.p1: ambience must be true or false
+university-international-office.student-insurance.p2: role must be one of first | review, got undefined
+university-international-office.student-insurance.p2: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.student-insurance.p2: speed must be one of normal | fast, got undefined
+university-international-office.student-insurance.p2: ambience must be true or false
+university-international-office.student-insurance.p3: role must be one of first | review, got undefined
+university-international-office.student-insurance.p3: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.student-insurance.p3: speed must be one of normal | fast, got undefined
+university-international-office.student-insurance.p3: ambience must be true or false
+university-international-office.student-insurance: needs exactly 1 first phrasing, has 0
+university-international-office.student-insurance: needs at least 2 review phrasings, has 0
+university-international-office.student-insurance: needs a review phrasing with speed fast and ambience true
+university-international-office.student-insurance: wordIds must be an array
+university-international-office.orientation.phrasings[?]: phrasing id missing
+university-international-office.orientation.phrasings[?]: phrasing id missing
+university-international-office.orientation.phrasings[?]: phrasing id missing
+university-international-office.orientation: needs exactly 1 first phrasing, has 0
+university-international-office.orientation: needs at least 2 review phrasings, has 0
+university-international-office.orientation: needs a review phrasing with speed fast and ambience true
+university-international-office.orientation: wordIds must be an array

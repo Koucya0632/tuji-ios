@@ -1,0 +1,391 @@
+{
+  "scope": "只補本批清冊聲線紀錄，不證聽審、權利或正式生成；不改既有音軌；不可發布",
+  "previous_evidence_sha256": "87d80e9973bd8b7623fe54eb78a6404c240f37f7ae4fd5db5c9985641751b670",
+  "sources": {
+    "pronunciation": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/manifest.json",
+      "sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636",
+      "status": "candidate_not_listened"
+    },
+    "bank": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/source-followup-audio-v1/manifest.json",
+      "sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb",
+      "status": "candidate only; independent review and listening required"
+    },
+    "rent": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/rent-fees-candidate-2026-12-02/manifest.json",
+      "sha256": "7ae07720efffefb4c6aee07cc988b82e34374c5e84bf1caff7e960118fa959b0",
+      "status": "candidate_not_listened"
+    }
+  },
+  "changes": [
+    {
+      "question_id": "first-shift.locker",
+      "index": 1,
+      "text": "私物はこのロッカーを使ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5",
+      "audio_evidence": {
+        "index": 1,
+        "question_id": "first-shift.locker",
+        "text": "私物はこのロッカーを使ってください。",
+        "voice": null,
+        "sha256": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/first-shift.locker.p2.mp3",
+        "working_file": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5.mp3"
+      },
+      "receipt": {
+        "question_id": "first-shift.locker",
+        "version_sha256": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4",
+        "source_version": "917a0b8effafc0242e10b84e538573cc3d0e32fe9938545930bd7ff21a5d905e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:01.711Z"
+      },
+      "source_version": "917a0b8effafc0242e10b84e538573cc3d0e32fe9938545930bd7ff21a5d905e",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/9",
+          "records": [
+            {
+              "question_id": "first-shift.locker",
+              "batch": "scenes-jp-wh-01",
+              "review_version_sha256": "dd3bd659dfae75334c91b4825bb31a3ca19dcb82ff8c13cb7090b895ab5ade5d",
+              "role": "review",
+              "display_text": "私物はこのロッカーを使ってください。",
+              "tts_input": "しぶつはこのロッカーを使ってください。",
+              "requested_reading": "しぶつ",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-wh-01/audio-draft-v1/first-shift.locker.p2.mp3",
+              "original_sha256": "d894778f89a57f6fda6645f811787a469b58b6e9ea2b8cb44f3ea0426d66a2b3",
+              "raw_path": "raw/first-shift.locker.p2.mp3",
+              "raw_sha256": "b6868f182e727f6ce967299e02ad5b4fdcb347ddaafce6e413a66064b1864a95",
+              "candidate_path": "audio/first-shift.locker.p2.mp3",
+              "candidate_sha256": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5",
+              "samples": 140544,
+              "true_peak_dbtp": -8.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "index": 0,
+      "text": "在留カードを見せていただけますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8",
+      "audio_evidence": {
+        "index": 0,
+        "question_id": "part-time-job-interview.residence",
+        "text": "在留カードを見せていただけますか。",
+        "voice": null,
+        "sha256": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/part-time-job-interview.residence.p1.mp3",
+        "working_file": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8.mp3"
+      },
+      "receipt": {
+        "question_id": "part-time-job-interview.residence",
+        "version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+        "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:28.658Z"
+      },
+      "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/6",
+          "records": [
+            {
+              "question_id": "part-time-job-interview.residence",
+              "batch": "scenes-jp-wh-01",
+              "review_version_sha256": "0e21a3ac16b26240eb3ff5faf06a3099344b778954594c2f4b33650ba71578b5",
+              "role": "first",
+              "display_text": "在留カードを見せていただけますか。",
+              "tts_input": "ざいりゅうカードを見せていただけますか。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.residence.p1.mp3",
+              "original_sha256": "d744caceebca6a8348aba63e9c7cdf3979f2d33f0f56161bb7866b4c3c72a6f9",
+              "raw_path": "raw/part-time-job-interview.residence.p1.mp3",
+              "raw_sha256": "68a45096427dbe2621811a9fd5672881c4a85506cefd0f6a585faac5d516fcdf",
+              "candidate_path": "audio/part-time-job-interview.residence.p1.mp3",
+              "candidate_sha256": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8",
+              "samples": 108288,
+              "true_peak_dbtp": -3.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "index": 1,
+      "text": "在留カードを確認してもよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b",
+      "audio_evidence": {
+        "index": 1,
+        "question_id": "part-time-job-interview.residence",
+        "text": "在留カードを確認してもよろしいですか。",
+        "voice": null,
+        "sha256": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/part-time-job-interview.residence.p2.mp3",
+        "working_file": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b.mp3"
+      },
+      "receipt": {
+        "question_id": "part-time-job-interview.residence",
+        "version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+        "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:28.658Z"
+      },
+      "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/7",
+          "records": [
+            {
+              "question_id": "part-time-job-interview.residence",
+              "batch": "scenes-jp-wh-01",
+              "review_version_sha256": "0e21a3ac16b26240eb3ff5faf06a3099344b778954594c2f4b33650ba71578b5",
+              "role": "review",
+              "display_text": "在留カードを確認してもよろしいですか。",
+              "tts_input": "ざいりゅうカードを確認してもよろしいですか。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.residence.p2.mp3",
+              "original_sha256": "fa4ade78febeb7e40b9488915aebf2c0778f08fa974252f5c707968b932ea05d",
+              "raw_path": "raw/part-time-job-interview.residence.p2.mp3",
+              "raw_sha256": "fc5b487cd23918835e5378d15d6a9bd2c650b2d32414be03f8dd49e3d5808f85",
+              "candidate_path": "audio/part-time-job-interview.residence.p2.mp3",
+              "candidate_sha256": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b",
+              "samples": 165888,
+              "true_peak_dbtp": -7.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "index": 2,
+      "text": "在留カードを拝見できますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69",
+      "audio_evidence": {
+        "index": 2,
+        "question_id": "part-time-job-interview.residence",
+        "text": "在留カードを拝見できますか。",
+        "voice": null,
+        "sha256": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/part-time-job-interview.residence.p3.mp3",
+        "working_file": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69.mp3"
+      },
+      "receipt": {
+        "question_id": "part-time-job-interview.residence",
+        "version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+        "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:28.658Z"
+      },
+      "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/8",
+          "records": [
+            {
+              "question_id": "part-time-job-interview.residence",
+              "batch": "scenes-jp-wh-01",
+              "review_version_sha256": "0e21a3ac16b26240eb3ff5faf06a3099344b778954594c2f4b33650ba71578b5",
+              "role": "review-fast",
+              "display_text": "在留カードを拝見できますか。",
+              "tts_input": "ざいりゅうカードを拝見できますか。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-wh-01/fast-mix-v5/part-time-job-interview.residence.p3.mp3",
+              "original_sha256": "662a18436c453f2f0ad22b65c7fc894a9f80eaa86239ce7f3a37bfd248db2efd",
+              "raw_path": "raw/part-time-job-interview.residence.p3.mp3",
+              "raw_sha256": "91526d2a0ce593bdfce841de11f2b8d012350b8575d423ee7b98aa8284bc3f2a",
+              "candidate_path": "audio/part-time-job-interview.residence.p3.mp3",
+              "candidate_sha256": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69",
+              "samples": 129644,
+              "true_peak_dbtp": -4.7,
+              "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "atempo": 1.25,
+              "padding_seconds": 0.3,
+              "bed_rms_relative_db": -22,
+              "voice_samples": 100844
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "states": {
+    "first-shift": {
+      "before": "a9f1218d797764840e0e7d5766429d94e55aae45237cc89c375fb76cefbbf841",
+      "old_log": "9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe",
+      "sidecar": "054f2f7e72a4767e5db38863bf1e8a594297ccd52b617b7ccc17155b3ae0ce6e",
+      "audio_evidence": "b9ee1d0272b1ed15b021976d9150217597772498c542b9dd3ff49aed416ff7d0",
+      "after": "d2de0d2cecd18837eff9eec124b8dd7728008e49d4a73a91339189658d6bf842",
+      "same_voice_reviews_conditional": [
+        {
+          "question_id": "first-shift.clockin",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.clockin",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.uniform",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.uniform",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.locker",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.locker",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.break",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.break",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.observe",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.observe",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.ask",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.ask",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.leaving",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "first-shift.leaving",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 51,
+      "validator_sha": "9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe"
+    },
+    "part-time-job-interview": {
+      "before": "4198691c8cc5a837da390569a1046885797445f1e66f91787b67bde4598f59dd",
+      "old_log": "cf393033954992d0c7c3d69686d4206ad990c7f408f01a473c89580bdb15668c",
+      "sidecar": "fd28b9c116d8bf9d411e7660c9ea83c126b41f3e59cb89aef5c6874f73fe89be",
+      "audio_evidence": "a9ae6bb3c8eafd65d14e89ef2a332d2bb0ab4cf01033ba9bc8c170a4972d1385",
+      "after": "1d1c97c7df00f497f07fd118f8d10ff888206f2e8a7bef9ea7bf487d6069f6bf",
+      "same_voice_reviews_conditional": [
+        {
+          "question_id": "part-time-job-interview.start",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.start",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.availability",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.availability",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.japanese",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.japanese",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.experience",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.experience",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.residence",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.residence",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.commute",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "part-time-job-interview.commute",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 44,
+      "validator_sha": "cf393033954992d0c7c3d69686d4206ad990c7f408f01a473c89580bdb15668c"
+    }
+  },
+  "sea18": "海灘 18 筆同版收件未證，未觸及。"
+}

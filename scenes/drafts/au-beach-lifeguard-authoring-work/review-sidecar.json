@@ -1,0 +1,929 @@
+{
+  "integrated_data_sha256": "f661f7f78a204dc72b4ded81f201bcaf388bd737c35a4f55f8ae02c90b9ac343",
+  "manifest": {
+    "releaseable": false,
+    "may_render_in_app": false,
+    "source_files": {
+      "background.png": "e3b0f85f981a05d1275208cb8d370ad390bf4b4c5c18ed14827e86289411de78",
+      "flags.svg": "c69135ed6ff6bcffb38e0483319a59d1a82e1cf58f7efe4483d762936ec1ec3d",
+      "point.svg": "8a5b78743d61fd7f95e263232ccb79b8f341852cdb5ca7ccf70d2b11450f1396",
+      "sign.svg": "041243347f0531b6b9569e911db50cf0c41e51f3295757e76ff2d8314f923c9b",
+      "swimmer.svg": "2dce961b4df7ff0e05ac849cd565749e91d074d50c6587cadb0ccc3aafe5a6a2",
+      "index.html": "d1cf660a4c52c03ff90dd032ecb84d57fe28c7652b28bc170db42accae6d8b37",
+      "app.js": "1271e7834b0ad9a2980bc09d3c897138087f67ae83539a9116af635e069e077e",
+      "data.json": "32a847fdcfe7dec28df4092b289d5a57f6b77ed99764ba2343575a3360497db2"
+    },
+    "source_data_sha256": "32a847fdcfe7dec28df4092b289d5a57f6b77ed99764ba2343575a3360497db2",
+    "proposal_sha256": "0584495808cab8379ad5f3f6e757085d067bd5eac1894864b9b1cd6171932f0f",
+    "audio_verified": 24,
+    "files": {
+      "point.svg": "8a5b78743d61fd7f95e263232ccb79b8f341852cdb5ca7ccf70d2b11450f1396",
+      "sign.svg": "041243347f0531b6b9569e911db50cf0c41e51f3295757e76ff2d8314f923c9b",
+      "index.html": "d1cf660a4c52c03ff90dd032ecb84d57fe28c7652b28bc170db42accae6d8b37",
+      "swimmer.svg": "2dce961b4df7ff0e05ac849cd565749e91d074d50c6587cadb0ccc3aafe5a6a2",
+      "background.png": "e3b0f85f981a05d1275208cb8d370ad390bf4b4c5c18ed14827e86289411de78",
+      "data.json": "f661f7f78a204dc72b4ded81f201bcaf388bd737c35a4f55f8ae02c90b9ac343",
+      "flags.svg": "c69135ed6ff6bcffb38e0483319a59d1a82e1cf58f7efe4483d762936ec1ec3d",
+      "app.js": "ff260fc5f585deb76e08304521348376396316fd92620ac43fea454fbe955291"
+    }
+  },
+  "original_historical_receipt_sha256": "063d7dd7b524e3a210939cba1ec30a0bc49c16df414a4bfe208ed97bc3292c18",
+  "role_intake_sha256": "49e33965a4dcbd003e08ce8beefec59f68ab42d7d0a4cc91ca6d82c0f38e6fbb",
+  "role_intake": {
+    "schema": "content-intake-not-runtime-v1",
+    "releaseable": false,
+    "may_render": false,
+    "exports": {
+      "beach": {
+        "sha256": "a178ea7c67af8eced9ba5aec2898b90392c4743038e795bcb2b339854713d4ad",
+        "schema": "tuji-au-beach-safety-accepted-review-v1",
+        "exported_at": "2026-12-15T05:44:04.064Z",
+        "copy": "original-beach.json"
+      },
+      "roles": {
+        "sha256": "f680ccd7b839d507018990a7e1097682373a6b12b6c647c2e9f6813d00714b00",
+        "schema": "tuji-role-copy-review-v1",
+        "copy": "original-role.json",
+        "notice": "此為本頁畫面內容"
+      }
+    },
+    "source_pins": {
+      "beach_data": {
+        "path": "beach-safety-accepted-integration-2026-12-15/data.json",
+        "sha256": "f661f7f78a204dc72b4ded81f201bcaf388bd737c35a4f55f8ae02c90b9ac343"
+      },
+      "role_data": {
+        "path": "native-role-copy-user-review-2026-12-15/data.json",
+        "sha256": "bb9145be9139e76f796ee4df6fa710ea5aa44cf92373e58d3c941c5acf24d7cf",
+        "role_source_version": "bb9145be9139e76f796ee4df6fa710ea5aa44cf92373e58d3c941c5acf24d7cf"
+      }
+    },
+    "beach_decisions": [
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.between-flags",
+          "version_sha256": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4",
+          "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:41:45.335Z"
+        },
+        "source_question_id": "au-beach-lifeguard.between-flags",
+        "current_question_version": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4",
+        "current_source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.between-flags]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.rip-warning",
+          "version_sha256": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e",
+          "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:42:17.218Z"
+        },
+        "source_question_id": "au-beach-lifeguard.rip-warning",
+        "current_question_version": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e",
+        "current_source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.rip-warning]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.closed",
+          "version_sha256": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed",
+          "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:42:35.000Z"
+        },
+        "source_question_id": "au-beach-lifeguard.closed",
+        "current_question_version": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed",
+        "current_source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.closed]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.help",
+          "version_sha256": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a",
+          "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:42:50.934Z"
+        },
+        "source_question_id": "au-beach-lifeguard.help",
+        "current_question_version": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a",
+        "current_source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.help]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.return-flags",
+          "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+          "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:08.216Z"
+        },
+        "source_question_id": "au-beach-lifeguard.return-flags",
+        "current_question_version": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+        "current_source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.return-flags]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.safety-signs",
+          "version_sha256": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec",
+          "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:26.432Z"
+        },
+        "source_question_id": "au-beach-lifeguard.safety-signs",
+        "current_question_version": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec",
+        "current_source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.safety-signs]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.safety-signs",
+          "version_sha256": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec",
+          "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:32.448Z"
+        },
+        "source_question_id": "au-beach-lifeguard.safety-signs",
+        "current_question_version": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec",
+        "current_source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.safety-signs]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.return-flags",
+          "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+          "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:39.065Z"
+        },
+        "source_question_id": "au-beach-lifeguard.return-flags",
+        "current_question_version": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+        "current_source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.return-flags]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.help",
+          "version_sha256": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a",
+          "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:44.216Z"
+        },
+        "source_question_id": "au-beach-lifeguard.help",
+        "current_question_version": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a",
+        "current_source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.help]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.closed",
+          "version_sha256": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed",
+          "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:53.398Z"
+        },
+        "source_question_id": "au-beach-lifeguard.closed",
+        "current_question_version": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed",
+        "current_source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.closed]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.rip-warning",
+          "version_sha256": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e",
+          "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:43:57.864Z"
+        },
+        "source_question_id": "au-beach-lifeguard.rip-warning",
+        "current_question_version": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e",
+        "current_source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.rip-warning]"
+      },
+      {
+        "export_entry": {
+          "question_id": "au-beach-lifeguard.between-flags",
+          "version_sha256": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4",
+          "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-15T05:44:02.514Z"
+        },
+        "source_question_id": "au-beach-lifeguard.between-flags",
+        "current_question_version": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4",
+        "current_source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+        "matching_exact_version_and_locale": true,
+        "scope": "only the exact question version and locale; does not prove audio, native, safety, rights or App acceptance",
+        "source_pointer": "questions[id=au-beach-lifeguard.between-flags]"
+      }
+    ],
+    "role_decisions": [
+      {
+        "export_entry": {
+          "title": "新增角色與中性提示",
+          "source": "native-au-speaker-extensions-2026-12-11/使用者待確認.md",
+          "sha256": "426510e3ea21e9ee14bbfbfab104177fb09c414aa77e04d35750f58993a6a383",
+          "decision": "採用",
+          "comment": ""
+        },
+        "source_text": "# 澳洲場面新增角色文字\n\n這兩組是新加的介面文字，請由使用者確認；不是正式場面資料，也不代表內容已經上線。\n\n| 原稿角色 | 繁體中文 | 簡體中文 | 英文 | 日文 |\n| --- | --- | --- | --- | --- |\n| 合租主租客 | 主租客 | 主租客 | Head tenant | 主たる借り手 |\n| 餐廳經理 | 餐廳經理 | 餐厅经理 | Restaurant manager | レストランのマネージャー |\n\n兩種角色的 iOS 聽辨提示採「對方說了什麼？」（简中：对方说了什么？；英文：What did they say?；日文：何と言いましたか？），可涵蓋提問與陳述。餐廳其餘六題沿用已存在的「客人」角色。既有「店長」文字及既有審稿保留。\n",
+        "matching_source_sha256": true,
+        "scope": "item-level decision on this exact four-language source, not separate per-language reviews or App release",
+        "source_pointer": "data.json[title=新增角色與中性提示]"
+      },
+      {
+        "export_entry": {
+          "title": "客人聽辨提示",
+          "source": "native-customer-prompt-fix-2026-12-11/README.md",
+          "sha256": "5040d05014c1c2a43ac898430a641f0a1a99ee3428e5e77c5092685e45a24244",
+          "decision": "採用",
+          "comment": ""
+        },
+        "source_text": "iOS 非 staged `customer` 的提示改為中性的「客人說了什麼？」；四語新文案為繁中「客人說了什麼？」、簡中「顾客说了什么？」、英文 “What did the customer say?”、日文「お客さんは何と言いましたか？」。這是待使用者確認的新增文案；舊字串保留，既有角色未改。",
+        "matching_source_sha256": true,
+        "scope": "item-level decision on this exact four-language source, not separate per-language reviews or App release",
+        "source_pointer": "data.json[title=客人聽辨提示]"
+      },
+      {
+        "export_entry": {
+          "title": "救生員角色標籤與提示",
+          "source": "native-au-lifeguard-words-draft-2026-12-11/review.html",
+          "sha256": "5c972b428fdd704141c42264eeef1caabe6885356c9c2b34e0d1a80cad1b96cb",
+          "decision": "採用",
+          "comment": ""
+        },
+        "source_text": "{\n  \"label_zh-Hant\": \"救生員\",\n  \"label_zh-Hans\": \"救生员\",\n  \"label_en\": \"Lifeguard\",\n  \"label_ja\": \"ライフセーバー\",\n  \"prompt_zh-Hant\": \"救生員說了什麼？\",\n  \"prompt_zh-Hans\": \"救生员说了什么？\",\n  \"prompt_en\": \"What did the lifeguard say?\",\n  \"prompt_ja\": \"ライフセーバーは何と言いましたか？\"\n}",
+        "matching_source_sha256": true,
+        "scope": "item-level decision on this exact four-language source, not separate per-language reviews or App release",
+        "source_pointer": "data.json[title=救生員角色標籤與提示]"
+      },
+      {
+        "export_entry": {
+          "title": "雪梨合租看房開場",
+          "source": "native-au-share-house-intro-draft-2026-12-11/DO-NOT-SHIP-intro-draft.json",
+          "sha256": "e59317fda1eda5affc854551ac3d9e98442cd33b65857714de728b6e0ca85fe3",
+          "decision": "採用",
+          "comment": ""
+        },
+        "source_text": "{\n  \"zh-Hant\": \"在這個虛構的雪梨合租看房場面，你會和主租客討論入住與費用。在新南威爾斯州（NSW），不同合租安排的適用規則可能不同；本例不判定你的租賃身分。\",\n  \"zh-Hans\": \"在这个虚构的悉尼合租看房场景中，你会和主租客讨论入住与费用。在新南威尔士州（NSW），不同合租安排的适用规则可能不同；本例不判定你的租赁身份。\",\n  \"ja\": \"この架空のシドニーのシェアハウス内見場面では、入居や費用についてヘッドテナント（主たる借主）と話します。ニューサウスウェールズ州（NSW）では、シェアの形態によって適用されるルールが異なる場合があります。この例では、あなたの賃貸上の立場を判断しません。\",\n  \"en\": \"In this fictional Sydney share-house viewing, you discuss moving in and costs with the head tenant. In New South Wales (NSW), the applicable rules may differ depending on the sharing arrangement. This example does not determine your tenancy status.\"\n}",
+        "matching_source_sha256": true,
+        "scope": "item-level decision on this exact four-language source, not separate per-language reviews or App release",
+        "source_pointer": "data.json[title=雪梨合租看房開場]"
+      }
+    ],
+    "isolated_mismatches": [],
+    "blockers": [
+      "scope is version- and locale-specific; not a source mutation or release",
+      "do not infer native/safety/voice/rights/App approval; no audio replay",
+      "existing beach safety supplement remains adopted and cross-question timing remains open",
+      "role decisions are at item level, not separate per-language proof"
+    ]
+  },
+  "normalized_working_sha256": "06eaefe86f068241063fe859af9754a9df3064b1612c6263d3b72e9622959a03",
+  "normalized_working_text": "# au-beach-lifeguard：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `f661f7f78a204dc72b4ded81f201bcaf388bd737c35a4f55f8ae02c90b9ac343`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n## 已採用角色及安全時序\n\n- 角色與提示整項採用（非逐語聽審、非 UI 接線）：{\n  \"label_zh-Hant\": \"救生員\",\n  \"label_zh-Hans\": \"救生员\",\n  \"label_en\": \"Lifeguard\",\n  \"label_ja\": \"ライフセーバー\",\n  \"prompt_zh-Hant\": \"救生員說了什麼？\",\n  \"prompt_zh-Hans\": \"救生员说了什么？\",\n  \"prompt_en\": \"What did the lifeguard say?\",\n  \"prompt_ja\": \"ライフセーバーは何と言いましたか？\"\n}\n- return-flags 的安全補充在答對、答錯與跳過後立即顯示，不得延遲；答前隱藏。跨題提示與跳過進度方案待決。六題繁簡收件限對應版本，安全專業與正式 UI 未驗。\n\n## au-beach-lifeguard.between-flags\n\n- 題級繁簡採用來源版 `a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff`，本版 `01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4`。\n- 題前繁簡：{\"zh-Hans\": \"海滩有救生员巡逻，红黄旗已设置。\", \"zh-Hant\": \"海灘有救生員巡邏，紅黃旗已設置。\"}\n- 選項繁簡：[{\"id\": \"a\", \"zh-Hans\": \"在红黄旗之间游泳\", \"zh-Hant\": \"在紅黃旗之間游泳\"}, {\"id\": \"b\", \"zh-Hans\": \"在两旗外游泳\", \"zh-Hant\": \"在兩旗外游泳\"}, {\"id\": \"c\", \"zh-Hans\": \"沿岩石旁游泳\", \"zh-Hant\": \"沿岩石旁游泳\"}]\n- 正選 ID：`a`。\n- 答後繁簡：{\"zh-Hans\": \"在红黄旗之间游泳。\", \"zh-Hant\": \"在紅黃旗之間游泳。\"}\n- 答後個案：null\n- 回應：{\"action_zh-Hant\": \"只在紅黃旗之間游泳\", \"spoken_en_AU\": \"Okay.\", \"zh-Hans\": \"好的。\", \"zh-Hant\": \"好的。\"}\n- 問法／回應：Please swim between the red and yellow flags.；音檔 SHA `e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566`。\n- 問法／回應：Stay between the red and yellow flags when you swim.；音檔 SHA `040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3`。\n- 問法／回應：Swim in between those red and yellow flags, please.；音檔 SHA `d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2`。\n- 問法／回應：Okay.；音檔 SHA `2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425`。\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"赤と黄色の旗の間で泳いでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"泳ぐときは赤と黄色の旗の間にいてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"あの赤と黄色の旗の間で泳いでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-beach-lifeguard.rip-warning\n\n- 題級繁簡採用來源版 `807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4`，本版 `ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e`。\n- 題前繁簡：{\"zh-Hans\": \"救生员指着海中一处，正在警告危险。\", \"zh-Hant\": \"救生員指著海中一處，正在警告危險。\"}\n- 選項繁簡：[{\"id\": \"a\", \"zh-Hans\": \"那边有离岸流\", \"zh-Hant\": \"那邊有離岸流\"}, {\"id\": \"jellyfish\", \"zh-Hans\": \"那边有水母\", \"zh-Hant\": \"那邊有水母\"}, {\"id\": \"submerged-rocks\", \"zh-Hans\": \"那边有暗礁\", \"zh-Hant\": \"那邊有暗礁\"}]\n- 正選 ID：`a`。\n- 答後繁簡：{\"zh-Hans\": \"那边有离岸流。\", \"zh-Hant\": \"那邊有離岸流。\"}\n- 答後個案：null\n- 回應：{\"action_zh-Hant\": \"避開救生員指示的危險區\", \"spoken_en_AU\": \"Okay, thanks.\", \"zh-Hans\": \"好的，谢谢。\", \"zh-Hant\": \"好的，謝謝。\"}\n- 問法／回應：There’s a rip over there.；音檔 SHA `95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412`。\n- 問法／回應：There’s a rip current over there.；音檔 SHA `c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538`。\n- 問法／回應：That area over there has a rip.；音檔 SHA `8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d`。\n- 問法／回應：Okay, thanks.；音檔 SHA `827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3`。\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"あそこに離岸流があります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"あそこに離岸流があります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"あの辺りに離岸流があります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-beach-lifeguard.closed\n\n- 題級繁簡採用來源版 `65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd`，本版 `b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed`。\n- 題前繁簡：{\"zh-Hans\": \"救生员在海滩入口发出指示。\", \"zh-Hant\": \"救生員在海灘入口發出指示。\"}\n- 選項繁簡：[{\"id\": \"a\", \"zh-Hans\": \"海滩关闭，不要下水\", \"zh-Hant\": \"海灘關閉，不要下水\"}, {\"id\": \"b\", \"zh-Hans\": \"海滩开放，可以下水\", \"zh-Hant\": \"海灘開放，可以下水\"}, {\"id\": \"c\", \"zh-Hans\": \"只有游客中心关闭\", \"zh-Hant\": \"只有遊客中心關閉\"}]\n- 正選 ID：`a`。\n- 答後繁簡：{\"zh-Hans\": \"海滩关闭，不要下水。\", \"zh-Hant\": \"海灘關閉，不要下水。\"}\n- 答後個案：null\n- 回應：{\"action_zh-Hant\": \"留在岸上，不下水\", \"spoken_en_AU\": \"Okay.\", \"zh-Hans\": \"好的。\", \"zh-Hant\": \"好的。\"}\n- 問法／回應：The beach is closed. Please don’t enter the water.；音檔 SHA `c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3`。\n- 問法／回應：The beach is closed, so stay out of the water.；音檔 SHA `7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2`。\n- 問法／回應：The beach is closed. Don’t go into the water.；音檔 SHA `153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787`。\n- 問法／回應：Okay.；音檔 SHA `f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e`。\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"ビーチは閉鎖されています。海に入らないでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ビーチは閉鎖されているので、海に入らないでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ビーチは閉鎖されています。海に入らないでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-beach-lifeguard.help\n\n- 題級繁簡採用來源版 `62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284`，本版 `e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a`。\n- 題前繁簡：{\"zh-Hans\": \"救生员正在说明万一需要救援的求救方式。\", \"zh-Hant\": \"救生員正在說明萬一需要救援的求救方式。\"}\n- 選項繁簡：[{\"id\": \"a\", \"zh-Hans\": \"需要帮助时举手并呼救\", \"zh-Hant\": \"需要幫忙時舉手並呼救\"}, {\"id\": \"raise-only\", \"zh-Hans\": \"需要帮助时举手但不要呼救\", \"zh-Hant\": \"需要幫忙時舉手但不要呼救\"}, {\"id\": \"call-only\", \"zh-Hans\": \"需要帮助时呼救但不要举手\", \"zh-Hant\": \"需要幫忙時呼救但不要舉手\"}]\n- 正選 ID：`a`。\n- 答後繁簡：{\"zh-Hans\": \"需要帮助时举手并呼救。\", \"zh-Hant\": \"需要幫忙時舉手並呼救。\"}\n- 答後個案：null\n- 回應：{\"action_zh-Hant\": \"需要幫忙時舉手並呼救\", \"spoken_en_AU\": \"Okay.\", \"zh-Hans\": \"好的。\", \"zh-Hant\": \"好的。\"}\n- 問法／回應：If you need help, raise your arm and call out.；音檔 SHA `a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1`。\n- 問法／回應：Raise your arm and call out if you need help.；音檔 SHA `c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c`。\n- 問法／回應：If you need help, put your arm up and call out.；音檔 SHA `a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64`。\n- 問法／回應：Okay.；音檔 SHA `bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624`。\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"助けが必要なときは、腕を上げて、大声で助けを呼んでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"助けが必要なときは、腕を上げて、大声で助けを呼んでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"助けが必要なときは、腕を上げて、大声で助けを呼んでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-beach-lifeguard.return-flags\n\n- 題級繁簡採用來源版 `ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667`，本版 `4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495`。\n- 題前繁簡：{\"zh-Hans\": \"你在海边水中，救生员向你说话。\", \"zh-Hant\": \"你在海邊水中，救生員向你說話。\"}\n- 選項繁簡：[{\"id\": \"a\", \"zh-Hans\": \"回到旗子之间\", \"zh-Hant\": \"回到旗子之間\"}, {\"id\": \"b\", \"zh-Hans\": \"往旗子外游\", \"zh-Hant\": \"往旗子外游\"}, {\"id\": \"c\", \"zh-Hans\": \"往岩石区游\", \"zh-Hant\": \"往岩石區游\"}]\n- 正選 ID：`a`。\n- 答後繁簡：{\"zh-Hans\": \"回到旗子之间。\", \"zh-Hant\": \"回到旗子之間。\"}\n- 答後個案：null\n- 回應：{\"action_zh-Hant\": \"依指示返回旗子之間\", \"spoken_en_AU\": \"Okay.\", \"zh-Hans\": \"好的。\", \"zh-Hant\": \"好的。\"}\n- 問法／回應：Please come back between the flags.；音檔 SHA `81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6`。\n- 問法／回應：Come back to the area between the flags, please.；音檔 SHA `4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584`。\n- 問法／回應：Please return to the area between the flags.；音檔 SHA `5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938`。\n- 問法／回應：Okay.；音檔 SHA `7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405`。\n- **已採用答後安全補充（答對、答錯、跳過後立即顯示）：** {\"zh-Hans\": \"这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。\", \"zh-Hant\": \"這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。\"}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"旗の間に戻ってください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"旗の間の区域に戻ってください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"旗の間の区域に戻ってください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-beach-lifeguard.safety-signs\n\n- 題級繁簡採用來源版 `418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3`，本版 `806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec`。\n- 題前繁簡：{\"zh-Hans\": \"你想下水，救生员提醒你先确认环境。\", \"zh-Hant\": \"你想下水，救生員提醒你先確認環境。\"}\n- 選項繁簡：[{\"id\": \"a\", \"zh-Hans\": \"下水前看安全标示\", \"zh-Hant\": \"下水前看安全標示\"}, {\"id\": \"water-temperature\", \"zh-Hans\": \"下水前查看水温信息\", \"zh-Hant\": \"下水前查看水溫資訊\"}, {\"id\": \"patrol-hours\", \"zh-Hans\": \"下水前查看救生员巡逻时间\", \"zh-Hant\": \"下水前查看救生員巡邏時間\"}]\n- 正選 ID：`a`。\n- 答後繁簡：{\"zh-Hans\": \"下水前看安全标示。\", \"zh-Hant\": \"下水前看安全標示。\"}\n- 答後個案：null\n- 回應：{\"action_zh-Hant\": \"入水前查看安全標示\", \"spoken_en_AU\": \"Okay, thanks.\", \"zh-Hans\": \"好的，谢谢。\", \"zh-Hant\": \"好的，謝謝。\"}\n- 問法／回應：Check the safety signs before you go in.；音檔 SHA `8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7`。\n- 問法／回應：Please read the safety signs before entering the water.；音檔 SHA `1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927`。\n- 問法／回應：Before you go in, check the beach safety signs.；音檔 SHA `7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620`。\n- 問法／回應：Okay, thanks.；音檔 SHA `af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611`。\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"入る前に安全標識を確認してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"海に入る前に安全標識を読んでください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"入る前にビーチの安全標識を確認してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611\", \"source_sha256\": \"4df9cf0a0a1a9a06cb1b42e090a88a78cef853a4ca4d38e0bee57ad0738f9e91\", \"source_version\": \"418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-beach-lifeguard.between-flags",
+      "integrated_question": {
+        "id": "au-beach-lifeguard.between-flags",
+        "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+        "context": {
+          "zh-Hans": "海滩有救生员巡逻，红黄旗已设置。",
+          "zh-Hant": "海灘有救生員巡邏，紅黃旗已設置。"
+        },
+        "before": {
+          "zh-Hans": "海滩有救生员巡逻，红黄旗已设置。",
+          "zh-Hant": "海灘有救生員巡邏，紅黃旗已設置。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "在红黄旗之间游泳",
+            "zh-Hant": "在紅黃旗之間游泳"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "在两旗外游泳",
+            "zh-Hant": "在兩旗外游泳"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "沿岩石旁游泳",
+            "zh-Hant": "沿岩石旁游泳"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "在红黄旗之间游泳。",
+          "zh-Hant": "在紅黃旗之間游泳。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": "只在紅黃旗之間游泳",
+          "spoken_en_AU": "Okay.",
+          "zh-Hans": "好的。",
+          "zh-Hant": "好的。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 Please swim between the red and yellow flags.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-p1.mp3",
+            "sha256": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566",
+            "transcript_verified": "Please swim between the red and yellow flags.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-p1.mp3"
+          },
+          {
+            "label": "p2 Stay between the red and yellow flags when you swim.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-p2.mp3",
+            "sha256": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3",
+            "transcript_verified": "Stay between the red and yellow flags when you swim.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-p2.mp3"
+          },
+          {
+            "label": "p3_mix Swim in between those red and yellow flags, please.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.between-flags-p3.mp3",
+            "sha256": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2",
+            "transcript_verified": "Swim in between those red and yellow flags, please.",
+            "url": "../../scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.between-flags-p3.mp3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-response.mp3",
+            "sha256": "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425",
+            "transcript_verified": "Okay.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-response.mp3"
+          }
+        ],
+        "version_sha256": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4"
+      },
+      "historical_v4_receipt": [
+        {
+          "question_id": "au-beach-lifeguard.between-flags",
+          "version_sha256": "2725f6f6c9843815d46c19481bbe6baca1c32edb2d22bd8fd8808c3883e68e22",
+          "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:35.120Z"
+        },
+        {
+          "question_id": "au-beach-lifeguard.between-flags",
+          "version_sha256": "2725f6f6c9843815d46c19481bbe6baca1c32edb2d22bd8fd8808c3883e68e22",
+          "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:31.184Z"
+        }
+      ],
+      "receipt_same_source_version_not_same_visual_version": true
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning",
+      "integrated_question": {
+        "id": "au-beach-lifeguard.rip-warning",
+        "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+        "context": {
+          "zh-Hans": "救生员指着海中一处，正在警告危险。",
+          "zh-Hant": "救生員指著海中一處，正在警告危險。"
+        },
+        "before": {
+          "zh-Hans": "救生员指着海中一处，正在警告危险。",
+          "zh-Hant": "救生員指著海中一處，正在警告危險。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "那边有离岸流",
+            "zh-Hant": "那邊有離岸流"
+          },
+          {
+            "id": "jellyfish",
+            "zh-Hans": "那边有水母",
+            "zh-Hant": "那邊有水母"
+          },
+          {
+            "id": "submerged-rocks",
+            "zh-Hans": "那边有暗礁",
+            "zh-Hant": "那邊有暗礁"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "那边有离岸流。",
+          "zh-Hant": "那邊有離岸流。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": "避開救生員指示的危險區",
+          "spoken_en_AU": "Okay, thanks.",
+          "zh-Hans": "好的，谢谢。",
+          "zh-Hant": "好的，謝謝。"
+        },
+        "localized_action": {
+          "zh-Hans": "避开救生员指示的危险区",
+          "zh-Hant": "避開救生員指示的危險區"
+        },
+        "audio": [
+          {
+            "label": "p1 There’s a rip over there.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-p1.mp3",
+            "sha256": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412",
+            "transcript_verified": "There’s a rip over there.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-p1.mp3"
+          },
+          {
+            "label": "p2 There’s a rip current over there.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-p2.mp3",
+            "sha256": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538",
+            "transcript_verified": "There’s a rip current over there.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-p2.mp3"
+          },
+          {
+            "label": "p3_mix That area over there has a rip.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.rip-warning-p3.mp3",
+            "sha256": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d",
+            "transcript_verified": "That area over there has a rip.",
+            "url": "../../scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.rip-warning-p3.mp3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-response.mp3",
+            "sha256": "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3",
+            "transcript_verified": "Okay, thanks.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-response.mp3"
+          }
+        ],
+        "version_sha256": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e"
+      },
+      "historical_v4_receipt": [
+        {
+          "question_id": "au-beach-lifeguard.rip-warning",
+          "version_sha256": "3d53c6b6321f3402fb18fe2392b38b7acfe4a1156f56ceca812404d75536f818",
+          "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:42.502Z"
+        },
+        {
+          "question_id": "au-beach-lifeguard.rip-warning",
+          "version_sha256": "3d53c6b6321f3402fb18fe2392b38b7acfe4a1156f56ceca812404d75536f818",
+          "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:27.268Z"
+        }
+      ],
+      "receipt_same_source_version_not_same_visual_version": true
+    },
+    {
+      "id": "au-beach-lifeguard.closed",
+      "integrated_question": {
+        "id": "au-beach-lifeguard.closed",
+        "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+        "context": {
+          "zh-Hans": "救生员在海滩入口发出指示。",
+          "zh-Hant": "救生員在海灘入口發出指示。"
+        },
+        "before": {
+          "zh-Hans": "救生员在海滩入口发出指示。",
+          "zh-Hant": "救生員在海灘入口發出指示。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "海滩关闭，不要下水",
+            "zh-Hant": "海灘關閉，不要下水"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "海滩开放，可以下水",
+            "zh-Hant": "海灘開放，可以下水"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "只有游客中心关闭",
+            "zh-Hant": "只有遊客中心關閉"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "海滩关闭，不要下水。",
+          "zh-Hant": "海灘關閉，不要下水。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": "留在岸上，不下水",
+          "spoken_en_AU": "Okay.",
+          "zh-Hans": "好的。",
+          "zh-Hant": "好的。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 The beach is closed. Please don’t enter the water.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-p1.mp3",
+            "sha256": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3",
+            "transcript_verified": "The beach is closed. Please don’t enter the water.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-p1.mp3"
+          },
+          {
+            "label": "p2 The beach is closed, so stay out of the water.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-p2.mp3",
+            "sha256": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2",
+            "transcript_verified": "The beach is closed, so stay out of the water.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-p2.mp3"
+          },
+          {
+            "label": "p3_mix The beach is closed. Don’t go into the water.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.closed-p3.mp3",
+            "sha256": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787",
+            "transcript_verified": "The beach is closed. Don’t go into the water.",
+            "url": "../../scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.closed-p3.mp3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-response.mp3",
+            "sha256": "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e",
+            "transcript_verified": "Okay.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-response.mp3"
+          }
+        ],
+        "version_sha256": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed"
+      },
+      "historical_v4_receipt": [
+        {
+          "question_id": "au-beach-lifeguard.closed",
+          "version_sha256": "e39312e2b15948ba2a8281f2217db9e6aa07c12aedb35739384dc08e96e82438",
+          "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:46.719Z"
+        },
+        {
+          "question_id": "au-beach-lifeguard.closed",
+          "version_sha256": "e39312e2b15948ba2a8281f2217db9e6aa07c12aedb35739384dc08e96e82438",
+          "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:22.551Z"
+        }
+      ],
+      "receipt_same_source_version_not_same_visual_version": true
+    },
+    {
+      "id": "au-beach-lifeguard.help",
+      "integrated_question": {
+        "id": "au-beach-lifeguard.help",
+        "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+        "context": {
+          "zh-Hans": "救生员正在说明万一需要救援的求救方式。",
+          "zh-Hant": "救生員正在說明萬一需要救援的求救方式。"
+        },
+        "before": {
+          "zh-Hans": "救生员正在说明万一需要救援的求救方式。",
+          "zh-Hant": "救生員正在說明萬一需要救援的求救方式。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "需要帮助时举手并呼救",
+            "zh-Hant": "需要幫忙時舉手並呼救"
+          },
+          {
+            "id": "raise-only",
+            "zh-Hans": "需要帮助时举手但不要呼救",
+            "zh-Hant": "需要幫忙時舉手但不要呼救"
+          },
+          {
+            "id": "call-only",
+            "zh-Hans": "需要帮助时呼救但不要举手",
+            "zh-Hant": "需要幫忙時呼救但不要舉手"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "需要帮助时举手并呼救。",
+          "zh-Hant": "需要幫忙時舉手並呼救。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": "需要幫忙時舉手並呼救",
+          "spoken_en_AU": "Okay.",
+          "zh-Hans": "好的。",
+          "zh-Hant": "好的。"
+        },
+        "localized_action": {
+          "zh-Hans": "需要帮助时举手并呼救",
+          "zh-Hant": "需要幫忙時舉手並呼救"
+        },
+        "audio": [
+          {
+            "label": "p1 If you need help, raise your arm and call out.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-p1.mp3",
+            "sha256": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1",
+            "transcript_verified": "If you need help, raise your arm and call out.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-p1.mp3"
+          },
+          {
+            "label": "p2 Raise your arm and call out if you need help.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-p2.mp3",
+            "sha256": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c",
+            "transcript_verified": "Raise your arm and call out if you need help.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-p2.mp3"
+          },
+          {
+            "label": "p3_mix If you need help, put your arm up and call out.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.help-p3.mp3",
+            "sha256": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64",
+            "transcript_verified": "If you need help, put your arm up and call out.",
+            "url": "../../scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.help-p3.mp3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-response.mp3",
+            "sha256": "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624",
+            "transcript_verified": "Okay.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-response.mp3"
+          }
+        ],
+        "version_sha256": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a"
+      },
+      "historical_v4_receipt": [
+        {
+          "question_id": "au-beach-lifeguard.help",
+          "version_sha256": "7867d84a4fe122c633137cfd1745cb83ac8cf209ff94ac46fc321fc24c0dff37",
+          "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:51.219Z"
+        },
+        {
+          "question_id": "au-beach-lifeguard.help",
+          "version_sha256": "7867d84a4fe122c633137cfd1745cb83ac8cf209ff94ac46fc321fc24c0dff37",
+          "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:19.018Z"
+        }
+      ],
+      "receipt_same_source_version_not_same_visual_version": true
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags",
+      "integrated_question": {
+        "id": "au-beach-lifeguard.return-flags",
+        "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+        "context": {
+          "zh-Hans": "你在海边水中，救生员向你说话。",
+          "zh-Hant": "你在海邊水中，救生員向你說話。"
+        },
+        "before": {
+          "zh-Hans": "你在海边水中，救生员向你说话。",
+          "zh-Hant": "你在海邊水中，救生員向你說話。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "回到旗子之间",
+            "zh-Hant": "回到旗子之間"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "往旗子外游",
+            "zh-Hant": "往旗子外游"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "往岩石区游",
+            "zh-Hant": "往岩石區游"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "回到旗子之间。",
+          "zh-Hant": "回到旗子之間。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": "依指示返回旗子之間",
+          "spoken_en_AU": "Okay.",
+          "zh-Hans": "好的。",
+          "zh-Hant": "好的。"
+        },
+        "localized_action": null,
+        "audio": [
+          {
+            "label": "p1 Please come back between the flags.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-p1.mp3",
+            "sha256": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6",
+            "transcript_verified": "Please come back between the flags.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-p1.mp3"
+          },
+          {
+            "label": "p2 Come back to the area between the flags, please.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-p2.mp3",
+            "sha256": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584",
+            "transcript_verified": "Come back to the area between the flags, please.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-p2.mp3"
+          },
+          {
+            "label": "p3_mix Please return to the area between the flags.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.return-flags-p3.mp3",
+            "sha256": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938",
+            "transcript_verified": "Please return to the area between the flags.",
+            "url": "../../scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.return-flags-p3.mp3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-response.mp3",
+            "sha256": "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405",
+            "transcript_verified": "Okay.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-response.mp3"
+          }
+        ],
+        "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+        "safety_after_question": {
+          "zh-Hans": "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。",
+          "zh-Hant": "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。"
+        }
+      },
+      "historical_v4_receipt": [
+        {
+          "question_id": "au-beach-lifeguard.return-flags",
+          "version_sha256": "9a353527837f0dc82a6e797264faeb29b7106884d314f6f61b123f0e127d42ad",
+          "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:57:55.668Z"
+        },
+        {
+          "question_id": "au-beach-lifeguard.return-flags",
+          "version_sha256": "9a353527837f0dc82a6e797264faeb29b7106884d314f6f61b123f0e127d42ad",
+          "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:14.385Z"
+        }
+      ],
+      "receipt_same_source_version_not_same_visual_version": true
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs",
+      "integrated_question": {
+        "id": "au-beach-lifeguard.safety-signs",
+        "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+        "context": {
+          "zh-Hans": "你想下水，救生员提醒你先确认环境。",
+          "zh-Hant": "你想下水，救生員提醒你先確認環境。"
+        },
+        "before": {
+          "zh-Hans": "你想下水，救生员提醒你先确认环境。",
+          "zh-Hant": "你想下水，救生員提醒你先確認環境。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "下水前看安全标示",
+            "zh-Hant": "下水前看安全標示"
+          },
+          {
+            "id": "water-temperature",
+            "zh-Hans": "下水前查看水温信息",
+            "zh-Hant": "下水前查看水溫資訊"
+          },
+          {
+            "id": "patrol-hours",
+            "zh-Hans": "下水前查看救生员巡逻时间",
+            "zh-Hant": "下水前查看救生員巡邏時間"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "下水前看安全标示。",
+          "zh-Hant": "下水前看安全標示。"
+        },
+        "after_correct_case": null,
+        "response": {
+          "action_zh-Hant": "入水前查看安全標示",
+          "spoken_en_AU": "Okay, thanks.",
+          "zh-Hans": "好的，谢谢。",
+          "zh-Hant": "好的，謝謝。"
+        },
+        "localized_action": {
+          "zh-Hans": "入水前查看安全标示",
+          "zh-Hant": "入水前查看安全標示"
+        },
+        "audio": [
+          {
+            "label": "p1 Check the safety signs before you go in.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-p1.mp3",
+            "sha256": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7",
+            "transcript_verified": "Check the safety signs before you go in.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-p1.mp3"
+          },
+          {
+            "label": "p2 Please read the safety signs before entering the water.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-p2.mp3",
+            "sha256": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927",
+            "transcript_verified": "Please read the safety signs before entering the water.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-p2.mp3"
+          },
+          {
+            "label": "p3_mix Before you go in, check the beach safety signs.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.safety-signs-p3.mp3",
+            "sha256": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620",
+            "transcript_verified": "Before you go in, check the beach safety signs.",
+            "url": "../../scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.safety-signs-p3.mp3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-response.mp3",
+            "sha256": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+            "transcript_verified": "Okay, thanks.",
+            "url": "../../scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-response.mp3"
+          }
+        ],
+        "version_sha256": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec"
+      },
+      "historical_v4_receipt": [
+        {
+          "question_id": "au-beach-lifeguard.safety-signs",
+          "version_sha256": "034d6e591e773ad408ec48ddb2a38bfd4f4cb744b8188a83e2da8b230fef707b",
+          "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:05.652Z"
+        },
+        {
+          "question_id": "au-beach-lifeguard.safety-signs",
+          "version_sha256": "034d6e591e773ad408ec48ddb2a38bfd4f4cb744b8188a83e2da8b230fef707b",
+          "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:58:10.285Z"
+        }
+      ],
+      "receipt_same_source_version_not_same_visual_version": true
+    }
+  ],
+  "required_safety_timing": "return-flags 答對、答錯、跳過後立即顯示已採繁簡安全補充；不可刪改、延遲或題前展示；skip 進度與跨題時序待決。"
+}

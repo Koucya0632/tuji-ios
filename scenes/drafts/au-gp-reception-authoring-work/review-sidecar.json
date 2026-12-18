@@ -1,0 +1,1512 @@
+{
+  "source_data_sha256": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "91a5b03a14e9c718358f90069aae16efa9ce04250590c6d98f18eadaa39622cc",
+      "form.png": "35459618c9dfffd2c75c2d1242d30a5320683ebfea17ef5c798aca90f84b1d01",
+      "index.html": "e52b840d5bc45ed1df8a40528be0ff1ab3446194b5b60feb4cfffc428f7d70aa",
+      "app.js": "443dbc9440eca45bf02a2ec6605f9dc615cdadacbaa1ab39c36a6450d8df5a6d",
+      "data.json": "92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f"
+    },
+    "versions": {
+      "au-gp-reception.first-visit": "bd8ee067b429918c1da62e53a7f98b8dec19521f8470f61bd0cf125d5b293e2e",
+      "au-gp-reception.insurance": "520dfd3b9369d67bf17e37262fd46e57c241c1fb5b601b10253f77e353b77fd1",
+      "au-gp-reception.new-patient-form": "2097856549eae9b0eb26c357e818f65faec29b4710894e5af7ce8758b760a096",
+      "au-gp-reception.delay": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd",
+      "au-gp-reception.fees": "b7330b83f7461f6e3a2851ebe474e4e5706871dc2d380e4ec6aa69b5a43c0c8d",
+      "au-gp-reception.wait": "c5448abca25018fff344a400ddb661b24068c63581ba9b0c51058a09b0ecfbeb"
+    }
+  },
+  "source_readme": "# au-gp-reception｜獨立音訊互斥 v2\n\n保留 [v1](../au-gp-reception-realistic-2026-12-04/README.md) 與使用者意見；同頁播放另一段音訊時暫停前一段，切題前暫停舊題。六題原稿及圖片不變，音訊沿用原來源；因頁面程式變更，各題候選版本重新計算，不自動承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-gp-reception-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-gp-reception-realistic-2026-12-04-v2`，正式匯出 `tuji-au-gp-reception-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n`python3 build.py` 與 `python3 -O build.py` 驗證 v1 清冊、背景、固定逐題及採用匯出，同版來源及版本相符，既有產物若不同拒絕覆寫。`python3 test.py` 驗六題原欄位與全部音訊 HTTP 雜湊；`node test-review.js` 驗本頁語言與隔離模擬匯出。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-audit-2026-12-04/test-fixed.py`，以暫存 Chrome profile 驗證四個新候選全部題目音訊來源、播放進度、播放器兩兩互斥及切題；使用靜音與自動播放允許旗標，不是主觀聽審。待另一位獨立審查及使用者確認，不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-gp-reception-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src=q.id==='au-gp-reception.new-patient-form'?'form.png':'background.png';img.alt=q.id==='au-gp-reception.new-patient-form'?'虛構診所櫃台遞出無字表單。':'虛構澳洲診所服務櫃台。';pic.append(img);if(q.id==='au-gp-reception.wait'){let state=make('div');state.className='registration-state';state.setAttribute('aria-label','虛構診所已完成登記；虚构诊所已完成登记');state.append(make('div','虛構診所 · 已完成登記'),make('div','虚构诊所 · 已完成登记'));pic.append(state)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const rt=q.review_text||{};function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',rt.phrasings||[]);lines('選項',(rt.choices||[]).map(c=>c.id+'：'+c['zh-Hant']+' / '+c['zh-Hans']));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.after_feedback?.['zh-Hant'],rt.after_feedback?.['zh-Hans']]);lines('答後個案',[rt.after_correct_case?.['zh-Hant'],rt.after_correct_case?.['zh-Hans']]);lines('回應',[rt.response?.spoken_en_AU,rt.response?.['zh-Hant'],rt.response?.['zh-Hans'],rt.response?.action]);lines('註記',[rt.note]);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-gp-reception-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-gp-reception-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-gp-reception-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲 GP 診所櫃台｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.registration-state{position:absolute;left:4%;bottom:5%;background:#fff;color:#152d31;border:2px solid #245c54;border-radius:8px;padding:.4rem .6rem;font-size:clamp(14px,2vw,18px);font-weight:700;line-height:1.45}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲 GP 診所櫃台｜實景風格候選</h1><p>虛構澳洲 GP 診所櫃台；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">本例為虛構診所；選項與答後內容僅供審稿，圖像及答案不代表交易或手續已完成。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+  "candidate_sha256": "c64b6789bd50b3fea6a90340c9248632e2445ce332b49243ce7cb8463dd479da",
+  "normalized_working_sha256": "b5806ca28717fe6c3d6b10c523e5a88c1de7bc9690a8190ce3dd38d5bba3fcf5",
+  "normalized_working_text": "# au-gp-reception：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `c64b6789bd50b3fea6a90340c9248632e2445ce332b49243ce7cb8463dd479da`；題級證據 SHA `68f0dc07231304469ae245d890ac61936c7eba906b5252c2ccef75b02d496cf1`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- 保險 have／covered 與費用 claim 語義須母語及專業核對；持有保險不代表具體項目必獲賠，不推所有人均有 Medicare。\n\n## au-gp-reception.first-visit\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の診療所の受付にいます。\", \"zh-Hans\": \"你在虚构诊所柜台。\", \"zh-Hant\": \"你在虛構診所櫃台。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"初めての受診か聞く\", \"zh-Hans\": \"询问是否初次到诊所\", \"zh-Hant\": \"詢問是否初次到診所\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"電話を持っているか聞く\", \"zh-Hans\": \"询问是否有电话\", \"zh-Hant\": \"詢問是否有電話\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"近くに住んでいるか聞く\", \"zh-Hans\": \"询问是否住在附近\", \"zh-Hant\": \"詢問是否住在附近\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9.mp3\", \"text\": \"This is my first visit.\", \"translation\": {\"ja\": \"初めてです。\", \"zh-Hans\": \"这是我第一次来。\", \"zh-Hant\": \"這是我第一次來。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"この診療所に初めて来たかを聞いています。\", \"zh-Hans\": \"询问是否初次到诊所。\", \"zh-Hant\": \"詢問是否初次到診所。\"}\n- 問法／畫面 tuji-track-sha256:63aafdfb4c42046e12ab873a75d8e3f2ed97e5a6fc892d034fb9088ffc5815d3：{\"audio_sha_if_named\": \"139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a\", \"screen\": null, \"text\": \"Is this your first visit to the clinic?\"}\n- 問法／畫面 tuji-track-sha256:ad9eae0058018b5706c004b101fd1a21725a1540d1ba8fd6300d9b40f65373c9：{\"audio_sha_if_named\": \"b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4\", \"screen\": null, \"text\": \"Is it your first time at this clinic?\"}\n- 問法／畫面 tuji-track-sha256:054192159dd9d17f94cafe215cbc3dd2850f2e6ce97aae78592ecd447a081278：{\"audio_sha_if_named\": \"a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723\", \"screen\": null, \"text\": \"Is this your first visit here?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe\"}, \"source_version\": \"4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"このクリニックは初めてですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"このクリニックは初めてですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"こちらは初めてですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"初めてです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-gp-reception.insurance\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の診療所の受付にいます。\", \"zh-Hans\": \"你在虚构诊所柜台。\", \"zh-Hant\": \"你在虛構診所櫃台。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"Medicare または OSHC を持っているか聞く\", \"zh-Hans\": \"询问持有 Medicare 或 OSHC\", \"zh-Hant\": \"詢問持有 Medicare 或 OSHC\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"パスポートまたは運転免許証を持っているか聞く\", \"zh-Hans\": \"询问是否有护照或驾照\", \"zh-Hant\": \"詢問是否有護照或駕照\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"学生証または部屋の鍵を持っているか聞く\", \"zh-Hans\": \"询问是否有学生证或房卡\", \"zh-Hant\": \"詢問是否有學生證或房卡\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a.mp3\", \"text\": \"I have OSHC.\", \"translation\": {\"ja\": \"OSHC に加入しています。\", \"zh-Hans\": \"我有 OSHC。\", \"zh-Hant\": \"我有 OSHC。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"Medicare または OSHC を持っているか聞いています。\", \"zh-Hans\": \"询问持有 Medicare 或 OSHC。\", \"zh-Hant\": \"詢問持有 Medicare 或 OSHC。\"}\n- 問法／畫面 tuji-track-sha256:ab38f08c3f4057f651066f7d529e1d57f07a9e4bc4c9345cc07bbab82bf2fe7a：{\"audio_sha_if_named\": \"d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c\", \"screen\": null, \"text\": \"Do you have Medicare or OSHC?\"}\n- 問法／畫面 tuji-track-sha256:f14c2b6657908ae042ef14560a0dce58acc51209d1d94b94fb251e3bcc102f63：{\"audio_sha_if_named\": \"d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538\", \"screen\": null, \"text\": \"Are you covered by Medicare or OSHC?\"}\n- 問法／畫面 tuji-track-sha256:7795cc672a58262e56854119b93311000d0ab847ab36a2344ca4e17f49a0d1a6：{\"audio_sha_if_named\": \"1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b\", \"screen\": null, \"text\": \"Do you have Medicare or overseas student health cover?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4\"}, \"source_version\": \"6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"メディケアか OSHC に加入していますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"メディケアか OSHC の補償を受けていますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"メディケアか留学生健康保険に加入していますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"OSHC に加入しています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-gp-reception.new-patient-form\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"受付が架空の用紙を渡します。\", \"zh-Hans\": \"柜台递出一张虚构表格。\", \"zh-Hant\": \"櫃台遞出一張虛構表單。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"新患用フォームに記入する\", \"zh-Hans\": \"填写新病人表格\", \"zh-Hant\": \"填寫新病人表單\"}}, {\"correct\": false, \"id\": \"insurance-claim\", \"text\": {\"ja\": \"保険請求書に記入する\", \"zh-Hans\": \"填写保险理赔表\", \"zh-Hant\": \"填寫保險理賠表\"}}, {\"correct\": false, \"id\": \"appointment-change\", \"text\": {\"ja\": \"予約変更フォームに記入する\", \"zh-Hans\": \"填写预约更改表\", \"zh-Hant\": \"填寫預約更改表\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99.mp3\", \"text\": \"Okay.\", \"translation\": {\"ja\": \"分かりました。\", \"zh-Hans\": \"好的。\", \"zh-Hant\": \"好的。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"新患用フォームに記入します。\", \"zh-Hans\": \"填写新病人表格。\", \"zh-Hant\": \"填寫新病人表單。\"}\n- 問法／畫面 tuji-track-sha256:df6bfd200d08b394dcd796379cc7863d53a3718a442741bb940a6d4c9fda76f3：{\"audio_sha_if_named\": \"cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7\", \"screen\": null, \"text\": \"Please fill in this new patient form.\"}\n- 問法／畫面 tuji-track-sha256:1dca85c7ac6957174666a25fe14d49767c2843f915e6a62cb6357357bddbe201：{\"audio_sha_if_named\": \"28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2\", \"screen\": null, \"text\": \"Could you complete this new patient form?\"}\n- 問法／畫面 tuji-track-sha256:78d5f27955fd72dad5d28c6530c6a7ac8aa12c60a1e293024e1cbda629a94472：{\"audio_sha_if_named\": \"ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc\", \"screen\": null, \"text\": \"Please complete the form for new patients.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655\"}, \"source_version\": \"8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"架空の情報を記入する\", \"zh-Hans\": \"填写虚构资料\", \"zh-Hant\": \"填寫虛構資料\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"この初診患者用の用紙に記入してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"この初診患者用の用紙に記入していただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"初診患者用の用紙に記入してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-gp-reception.delay\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"予約済みで、架空の診療所の受付に診察予定を聞いています。\", \"zh-Hans\": \"你已预约，向虚构诊所柜台询问目前看诊安排。\", \"zh-Hant\": \"你已預約，向虛構診所櫃台詢問目前看診安排。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"医師の診察は約20分遅れている\", \"zh-Hans\": \"医生约晚二十分钟\", \"zh-Hant\": \"醫師約晚二十分鐘\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"約20分早まっている\", \"zh-Hans\": \"医生提前二十分钟\", \"zh-Hant\": \"醫師提早二十分鐘\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"予約が明日に変更された\", \"zh-Hans\": \"预约改到明天\", \"zh-Hant\": \"預約改到明天\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274.mp3\", \"text\": \"Twenty minutes, thanks.\", \"translation\": {\"ja\": \"20分ですね。ありがとうございます。\", \"zh-Hans\": \"二十分钟，谢谢。\", \"zh-Hant\": \"二十分鐘，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"医師の診察は約20分遅れています。\", \"zh-Hans\": \"医生约晚二十分钟。\", \"zh-Hant\": \"醫師約晚二十分鐘。\"}\n- 問法／畫面 tuji-track-sha256:569a2614cf3f2061b5f6f588edc0dc0a41c6a09021c2ca74d573281b29e1c12a：{\"audio_sha_if_named\": \"39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57\", \"screen\": null, \"text\": \"The doctor is running about twenty minutes late.\"}\n- 問法／畫面 tuji-track-sha256:7fd1230fa5b0e4d70815b5f9e54ca32e80d4afdbdc37df7add5002d3541fcc06：{\"audio_sha_if_named\": \"3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d\", \"screen\": null, \"text\": \"The doctor is about twenty minutes behind schedule.\"}\n- 問法／畫面 tuji-track-sha256:469a39caaa06e250c59ba5ae1298600f653522f0480e2435cabe3e99aff49d03：{\"audio_sha_if_named\": \"3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa\", \"screen\": null, \"text\": \"There’s about a twenty-minute delay for the doctor.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074\"}, \"source_version\": \"146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"医師の診察が約20分遅れています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"医師の診察が予定より約20分遅れています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"医師の診察が約20分遅れています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"20分ですね。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-gp-reception.fees\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の診療所で今回の診察費と保険の扱いを聞いています。\", \"zh-Hans\": \"你在虚构诊所询问本次就诊的费用与保险安排。\", \"zh-Hant\": \"你在虛構診所詢問本次看診的費用與保險安排。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"80ドル支払ってから OSHC 保険会社に請求する\", \"zh-Hans\": \"付 80 元后向 OSHC 保险公司申请理赔\", \"zh-Hant\": \"付 80 元後向 OSHC 保險公司申請理賠\"}}, {\"correct\": false, \"id\": \"claim-school\", \"text\": {\"ja\": \"80ドル支払ってから学校に請求する\", \"zh-Hans\": \"付 80 元后向学校申请理赔\", \"zh-Hant\": \"付 80 元後向學校申請理賠\"}}, {\"correct\": false, \"id\": \"claim-first\", \"text\": {\"ja\": \"保険会社に請求してから診療所に支払う\", \"zh-Hans\": \"先向保险公司申请理赔，再付款给诊所\", \"zh-Hant\": \"先向保險公司申請理賠，再付款給診所\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc.mp3\", \"text\": \"Okay, thanks.\", \"translation\": {\"ja\": \"分かりました。ありがとうございます。\", \"zh-Hans\": \"好的，谢谢。\", \"zh-Hant\": \"好的，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"この例では先に80豪ドルを払い、後で OSHC 保険会社に請求します。請求できるかと金額は保険契約によります。他の診療所では直接精算できる場合もあります。\", \"zh-Hans\": \"此例需先付 80 澳元，再向 OSHC 保险公司申请理赔。能否理赔及金额由保单决定，其他诊所也可能直接结算。\", \"zh-Hant\": \"此例需先付 80 澳元，再向 OSHC 保險公司申請理賠。可理賠與否及金額由保單決定，其他診所也可能直接結算。\"}\n- 問法／畫面 tuji-track-sha256:fae87c3548c6d6a20705ad7fb2f065560864d9cab5072c1af2e8901ae0815966：{\"audio_sha_if_named\": \"02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c\", \"screen\": null, \"text\": \"The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.\"}\n- 問法／畫面 tuji-track-sha256:d2e69a254a0548ed383947313add5ebf474fd78d46f77f77e4d91c4e3f7af780：{\"audio_sha_if_named\": \"6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1\", \"screen\": null, \"text\": \"The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.\"}\n- 問法／畫面 tuji-track-sha256:e23e3815278c0fb1461e38fec533271ee8a939155ba1b354595d9520b76f6665：{\"audio_sha_if_named\": \"73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe\", \"screen\": null, \"text\": \"You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f\"}, \"source_version\": \"e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"診察料は80ドルです。まずこちらで支払い、その後 OSHC の保険会社に請求してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"料金は80ドルです。まずここで支払い、その後 OSHC の保険会社に請求してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ここで80ドルを支払った後、OSHC の保険会社に請求できます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-gp-reception.wait\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"受付が登録を終えて話しかけます。\", \"zh-Hans\": \"柜台完成登记后对你说话。\", \"zh-Hant\": \"櫃台完成登記後對你說話。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"座って待つ\", \"zh-Hans\": \"坐下等候\", \"zh-Hant\": \"坐下等候\"}}, {\"correct\": false, \"id\": \"standing\", \"text\": {\"ja\": \"ここで立って待つ\", \"zh-Hans\": \"站着在这里等候\", \"zh-Hant\": \"站著在這裡等候\"}}, {\"correct\": false, \"id\": \"leave\", \"text\": {\"ja\": \"少し座った後、待たずに帰る\", \"zh-Hans\": \"坐一下就可离开，不用等候\", \"zh-Hant\": \"坐一下就可離開，不用等候\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6.mp3\", \"text\": \"Okay, thanks.\", \"translation\": {\"ja\": \"分かりました。ありがとうございます。\", \"zh-Hans\": \"好的，谢谢。\", \"zh-Hant\": \"好的，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"座って待ちます。\", \"zh-Hans\": \"坐下等候。\", \"zh-Hant\": \"坐下等候。\"}\n- 問法／畫面 tuji-track-sha256:15708318180a62fe5969d0310540723cdfb9c20470562f4820b93e4668511781：{\"audio_sha_if_named\": \"873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293\", \"screen\": null, \"text\": \"Please take a seat and wait.\"}\n- 問法／畫面 tuji-track-sha256:7c954af66383a4dcfe12f49c4246f0c204e503e9d6e3a4223bfed94b8dc79641：{\"audio_sha_if_named\": \"108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be\", \"screen\": null, \"text\": \"Please have a seat and wait here.\"}\n- 問法／畫面 tuji-track-sha256:57dfed57eaffcfd01cb9d25bc3c0ac19701870621169db64984b2eea1562d033：{\"audio_sha_if_named\": \"ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d\", \"screen\": null, \"text\": \"Take a seat and wait here, please.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828\"}, \"source_version\": \"cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"待合エリアに座る\", \"zh-Hans\": \"坐在等候区\", \"zh-Hant\": \"坐在等候區\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"座ってお待ちください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ここに座ってお待ちください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ここに座ってお待ちください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6\", \"source_sha256\": \"4db6463f1d213c560953bf59d10908a0679b17d10aec28269b7a06911109a166\", \"source_version\": \"cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-gp-reception.first-visit",
+      "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+      "version_sha256": "bd8ee067b429918c1da62e53a7f98b8dec19521f8470f61bd0cf125d5b293e2e",
+      "receipt": {
+        "question_id": "au-gp-reception.first-visit",
+        "version_sha256": "bd8ee067b429918c1da62e53a7f98b8dec19521f8470f61bd0cf125d5b293e2e",
+        "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:51:14.500Z"
+      },
+      "source_question": {
+        "id": "au-gp-reception.first-visit",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构诊所柜台。",
+          "zh-Hant": "你在虛構診所櫃台。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p1.mp3",
+            "sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+            "transcript_verified": "Is this your first visit to the clinic?",
+            "url": "/media/139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p2.mp3",
+            "sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+            "transcript_verified": "Is it your first time at this clinic?",
+            "url": "/media/b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p3-fast-mix.mp3",
+            "sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+            "transcript_verified": "Is this your first visit here?",
+            "url": "/media/a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.response.mp3",
+            "sha256": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+            "transcript_verified": "This is my first visit.",
+            "url": "/media/56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你到虚构诊所柜台，这是你第一次来。",
+            "zh-Hant": "你到虛構診所櫃台，這是你第一次來。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问是否初次到诊所。",
+            "zh-Hant": "詢問是否初次到診所。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构诊所柜台。",
+            "zh-Hant": "你在虛構診所櫃台。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问是否初次到诊所",
+              "zh-Hant": "詢問是否初次到診所"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问是否有电话",
+              "zh-Hant": "詢問是否有電話"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问是否住在附近",
+              "zh-Hant": "詢問是否住在附近"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-gp-reception.first-visit",
+          "internal_situation": {
+            "zh-Hans": "你已到虚构诊所柜台，这是你第一次来。",
+            "zh-Hant": "你已到虛構診所櫃台，這是你第一次來。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问是否初次到诊所",
+          "meaning_zh-Hant": "詢問是否初次到診所",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-gp-reception.first-visit.p1.mp3",
+            "p2": "au-gp-reception.first-visit.p2.mp3",
+            "p3": "au-gp-reception.first-visit.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-gp-reception.first-visit.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "三句都詢問是否第一次來；回應用完整內容句。",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.first-visit.before.svg",
+              "sha256": "50106b5eae8356345178cfee3c52a47006693c833b4ed16ac92e7212b74479e8",
+              "url": "/media/50106b5eae8356345178cfee3c52a47006693c833b4ed16ac92e7212b74479e8"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.first-visit.after.svg",
+              "sha256": "0a41e63b41098f09e334047d0275262430321cd93ae51d87103a2e05b5f3283c",
+              "url": "/media/0a41e63b41098f09e334047d0275262430321cd93ae51d87103a2e05b5f3283c"
+            }
+          ],
+          "phrasings": [
+            "Is this your first visit to the clinic?",
+            "Is it your first time at this clinic?",
+            "Is this your first visit here?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "This is my first visit.",
+            "zh-Hans": "这是我第一次来。",
+            "zh-Hant": "這是我第一次來。"
+          },
+          "speaker": "receptionist",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "4693ae2883edd8057f3bd0b8a7d810684bd400fba6031df095c02c4105d3c1fe",
+        "version_sha256": "bd8ee067b429918c1da62e53a7f98b8dec19521f8470f61bd0cf125d5b293e2e"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "初めての受診か聞く",
+              "zh-Hans": "询问是否初次到诊所",
+              "zh-Hant": "詢問是否初次到診所"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "電話を持っているか聞く",
+              "zh-Hans": "询问是否有电话",
+              "zh-Hant": "詢問是否有電話"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "近くに住んでいるか聞く",
+              "zh-Hans": "询问是否住在附近",
+              "zh-Hant": "詢問是否住在附近"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この診療所に初めて来たかを聞いています。",
+          "zh-Hans": "询问是否初次到诊所。",
+          "zh-Hant": "詢問是否初次到診所。"
+        },
+        "goal": {
+          "ja": "架空の診療所の受付にいます。",
+          "zh-Hans": "你在虚构诊所柜台。",
+          "zh-Hant": "你在虛構診所櫃台。"
+        },
+        "id": "au-gp-reception.first-visit",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a.mp3",
+            "id": "tuji-track-sha256:63aafdfb4c42046e12ab873a75d8e3f2ed97e5a6fc892d034fb9088ffc5815d3",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Is this your first visit to the clinic?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4.mp3",
+            "id": "tuji-track-sha256:ad9eae0058018b5706c004b101fd1a21725a1540d1ba8fd6300d9b40f65373c9",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Is it your first time at this clinic?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723.mp3",
+            "id": "tuji-track-sha256:054192159dd9d17f94cafe215cbc3dd2850f2e6ce97aae78592ecd447a081278",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Is this your first visit here?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9.mp3",
+          "text": "This is my first visit.",
+          "translation": {
+            "ja": "初めてです。",
+            "zh-Hans": "这是我第一次来。",
+            "zh-Hant": "這是我第一次來。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空の診療所の受付に来ています。ここを訪れるのは初めてです。",
+            "zh-Hans": "你到虚构诊所柜台，这是你第一次来。",
+            "zh-Hant": "你到虛構診所櫃台，這是你第一次來。"
+          },
+          "before": {
+            "ja": "架空の診療所の受付にいます。",
+            "zh-Hans": "你在虚构诊所柜台。",
+            "zh-Hant": "你在虛構診所櫃台。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-gp-reception.insurance",
+      "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+      "version_sha256": "520dfd3b9369d67bf17e37262fd46e57c241c1fb5b601b10253f77e353b77fd1",
+      "receipt": {
+        "question_id": "au-gp-reception.insurance",
+        "version_sha256": "520dfd3b9369d67bf17e37262fd46e57c241c1fb5b601b10253f77e353b77fd1",
+        "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:51:23.165Z"
+      },
+      "source_question": {
+        "id": "au-gp-reception.insurance",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构诊所柜台。",
+          "zh-Hant": "你在虛構診所櫃台。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p1.mp3",
+            "sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+            "transcript_verified": "Do you have Medicare or OSHC?",
+            "url": "/media/d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p2.mp3",
+            "sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+            "transcript_verified": "Are you covered by Medicare or OSHC?",
+            "url": "/media/d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p3-fast-mix.mp3",
+            "sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+            "transcript_verified": "Do you have Medicare or overseas student health cover?",
+            "url": "/media/1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.response.mp3",
+            "sha256": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+            "transcript_verified": "I have OSHC.",
+            "url": "/media/f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "此例你有 OSHC、没有 Medicare。",
+            "zh-Hant": "此例你有 OSHC、沒有 Medicare。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问持有 Medicare 或 OSHC。",
+            "zh-Hant": "詢問持有 Medicare 或 OSHC。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构诊所柜台。",
+            "zh-Hant": "你在虛構診所櫃台。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问持有 Medicare 或 OSHC",
+              "zh-Hant": "詢問持有 Medicare 或 OSHC"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问是否有护照或驾照",
+              "zh-Hant": "詢問是否有護照或駕照"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问是否有学生证或房卡",
+              "zh-Hant": "詢問是否有學生證或房卡"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-gp-reception.insurance",
+          "internal_situation": {
+            "zh-Hans": "此例你有 OSHC、没有 Medicare。",
+            "zh-Hant": "此例你有 OSHC、沒有 Medicare。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问持有 Medicare 或 OSHC",
+          "meaning_zh-Hant": "詢問持有 Medicare 或 OSHC",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-gp-reception.insurance.p1.mp3",
+            "p2": "au-gp-reception.insurance.p2.mp3",
+            "p3": "au-gp-reception.insurance.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-gp-reception.insurance.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "Medicare 是否可用取決資格，不能由國際學生身分一概判定。",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.insurance.before.svg",
+              "sha256": "88c948b585aac77bdace806c487f6d97c6b6e088f0879b2616c7d2e21fbb752f",
+              "url": "/media/88c948b585aac77bdace806c487f6d97c6b6e088f0879b2616c7d2e21fbb752f"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.insurance.after.svg",
+              "sha256": "a6feee13062b64d71f7600b64e72b2562196b527bc0af649279c506708239b39",
+              "url": "/media/a6feee13062b64d71f7600b64e72b2562196b527bc0af649279c506708239b39"
+            }
+          ],
+          "phrasings": [
+            "Do you have Medicare or OSHC?",
+            "Are you covered by Medicare or OSHC?",
+            "Do you have Medicare or overseas student health cover?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "I have OSHC.",
+            "zh-Hans": "我有 OSHC。",
+            "zh-Hant": "我有 OSHC。"
+          },
+          "speaker": "receptionist",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "6c1b699cdf767b86f20e2eb078a2d6ec0f3cdd77338e2169bebfaf847be056e4",
+        "version_sha256": "520dfd3b9369d67bf17e37262fd46e57c241c1fb5b601b10253f77e353b77fd1"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "Medicare または OSHC を持っているか聞く",
+              "zh-Hans": "询问持有 Medicare 或 OSHC",
+              "zh-Hant": "詢問持有 Medicare 或 OSHC"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "パスポートまたは運転免許証を持っているか聞く",
+              "zh-Hans": "询问是否有护照或驾照",
+              "zh-Hant": "詢問是否有護照或駕照"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "学生証または部屋の鍵を持っているか聞く",
+              "zh-Hans": "询问是否有学生证或房卡",
+              "zh-Hant": "詢問是否有學生證或房卡"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "Medicare または OSHC を持っているか聞いています。",
+          "zh-Hans": "询问持有 Medicare 或 OSHC。",
+          "zh-Hant": "詢問持有 Medicare 或 OSHC。"
+        },
+        "goal": {
+          "ja": "架空の診療所の受付にいます。",
+          "zh-Hans": "你在虚构诊所柜台。",
+          "zh-Hant": "你在虛構診所櫃台。"
+        },
+        "id": "au-gp-reception.insurance",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c.mp3",
+            "id": "tuji-track-sha256:ab38f08c3f4057f651066f7d529e1d57f07a9e4bc4c9345cc07bbab82bf2fe7a",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Do you have Medicare or OSHC?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538.mp3",
+            "id": "tuji-track-sha256:f14c2b6657908ae042ef14560a0dce58acc51209d1d94b94fb251e3bcc102f63",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Are you covered by Medicare or OSHC?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b.mp3",
+            "id": "tuji-track-sha256:7795cc672a58262e56854119b93311000d0ab847ab36a2344ca4e17f49a0d1a6",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Do you have Medicare or overseas student health cover?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a.mp3",
+          "text": "I have OSHC.",
+          "translation": {
+            "ja": "OSHC に加入しています。",
+            "zh-Hans": "我有 OSHC。",
+            "zh-Hant": "我有 OSHC。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "この例では OSHC を持っていますが、Medicare は持っていません。",
+            "zh-Hans": "此例你有 OSHC、没有 Medicare。",
+            "zh-Hant": "此例你有 OSHC、沒有 Medicare。"
+          },
+          "before": {
+            "ja": "架空の診療所の受付にいます。",
+            "zh-Hans": "你在虚构诊所柜台。",
+            "zh-Hant": "你在虛構診所櫃台。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-gp-reception.new-patient-form",
+      "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+      "version_sha256": "2097856549eae9b0eb26c357e818f65faec29b4710894e5af7ce8758b760a096",
+      "receipt": {
+        "question_id": "au-gp-reception.new-patient-form",
+        "version_sha256": "2097856549eae9b0eb26c357e818f65faec29b4710894e5af7ce8758b760a096",
+        "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:51:28.232Z"
+      },
+      "source_question": {
+        "id": "au-gp-reception.new-patient-form",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "柜台递出一张虚构表格。",
+          "zh-Hant": "櫃台遞出一張虛構表單。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p1.mp3",
+            "sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+            "transcript_verified": "Please fill in this new patient form.",
+            "url": "/media/cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p2.mp3",
+            "sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+            "transcript_verified": "Could you complete this new patient form?",
+            "url": "/media/28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p3-fast-mix.mp3",
+            "sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+            "transcript_verified": "Please complete the form for new patients.",
+            "url": "/media/ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.response.mp3",
+            "sha256": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+            "transcript_verified": "Okay.",
+            "url": "/media/db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "填写新病人表格。",
+            "zh-Hant": "填寫新病人表單。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "柜台递出一张虚构表格。",
+            "zh-Hant": "櫃台遞出一張虛構表單。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "填写新病人表格",
+              "zh-Hant": "填寫新病人表單"
+            },
+            {
+              "id": "insurance-claim",
+              "zh-Hans": "填写保险理赔表",
+              "zh-Hant": "填寫保險理賠表"
+            },
+            {
+              "id": "appointment-change",
+              "zh-Hans": "填写预约更改表",
+              "zh-Hant": "填寫預約更改表"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-gp-reception.new-patient-form",
+          "internal_situation": {
+            "zh-Hans": "柜台递出虚构新病人表格。",
+            "zh-Hant": "櫃台遞出虛構新病人表單。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": "填写虚构资料",
+            "zh-Hant": "填寫虛構資料"
+          },
+          "meaning_zh-Hans": "填写新病人表格",
+          "meaning_zh-Hant": "填寫新病人表單",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-gp-reception.new-patient-form.p1.mp3",
+            "p2": "au-gp-reception.new-patient-form.p2.mp3",
+            "p3": "au-gp-reception.new-patient-form.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-gp-reception.new-patient-form.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "phrasings": [
+            "Please fill in this new patient form.",
+            "Could you complete this new patient form?",
+            "Please complete the form for new patients."
+          ],
+          "response": {
+            "action": "填寫虛構資料",
+            "spoken_en_AU": "Okay.",
+            "zh-Hans": "好的。",
+            "zh-Hant": "好的。"
+          },
+          "speaker": "receptionist",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "8e714c023c2d8b602f2620ba77ebd0e59ef6104fb5e7eb9a853bad150f96b655",
+        "version_sha256": "2097856549eae9b0eb26c357e818f65faec29b4710894e5af7ce8758b760a096"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "新患用フォームに記入する",
+              "zh-Hans": "填写新病人表格",
+              "zh-Hant": "填寫新病人表單"
+            }
+          },
+          {
+            "correct": false,
+            "id": "insurance-claim",
+            "text": {
+              "ja": "保険請求書に記入する",
+              "zh-Hans": "填写保险理赔表",
+              "zh-Hant": "填寫保險理賠表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "appointment-change",
+            "text": {
+              "ja": "予約変更フォームに記入する",
+              "zh-Hans": "填写预约更改表",
+              "zh-Hant": "填寫預約更改表"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "新患用フォームに記入します。",
+          "zh-Hans": "填写新病人表格。",
+          "zh-Hant": "填寫新病人表單。"
+        },
+        "goal": {
+          "ja": "受付が架空の用紙を渡します。",
+          "zh-Hans": "柜台递出一张虚构表格。",
+          "zh-Hant": "櫃台遞出一張虛構表單。"
+        },
+        "id": "au-gp-reception.new-patient-form",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7.mp3",
+            "id": "tuji-track-sha256:df6bfd200d08b394dcd796379cc7863d53a3718a442741bb940a6d4c9fda76f3",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Please fill in this new patient form.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2.mp3",
+            "id": "tuji-track-sha256:1dca85c7ac6957174666a25fe14d49767c2843f915e6a62cb6357357bddbe201",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could you complete this new patient form?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc.mp3",
+            "id": "tuji-track-sha256:78d5f27955fd72dad5d28c6530c6a7ac8aa12c60a1e293024e1cbda629a94472",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Please complete the form for new patients.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99.mp3",
+          "text": "Okay.",
+          "translation": {
+            "ja": "分かりました。",
+            "zh-Hans": "好的。",
+            "zh-Hant": "好的。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "受付が架空の用紙を渡します。",
+            "zh-Hans": "柜台递出一张虚构表格。",
+            "zh-Hant": "櫃台遞出一張虛構表單。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-gp-reception.delay",
+      "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+      "version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd",
+      "receipt": {
+        "question_id": "au-gp-reception.delay",
+        "version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd",
+        "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:51:35.148Z"
+      },
+      "source_question": {
+        "id": "au-gp-reception.delay",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。",
+          "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p1.mp3",
+            "sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+            "transcript_verified": "The doctor is running about twenty minutes late.",
+            "url": "/media/39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p2.mp3",
+            "sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+            "transcript_verified": "The doctor is about twenty minutes behind schedule.",
+            "url": "/media/3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p3-fast-mix.mp3",
+            "sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+            "transcript_verified": "There’s about a twenty-minute delay for the doctor.",
+            "url": "/media/3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.response.mp3",
+            "sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+            "transcript_verified": "Twenty minutes, thanks.",
+            "url": "/media/4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你已预约，并询问医生目前的延迟情况。",
+            "zh-Hant": "你已預約，並詢問醫師目前的延遲情況。"
+          },
+          "after_feedback": {
+            "zh-Hans": "医生约晚二十分钟。",
+            "zh-Hant": "醫師約晚二十分鐘。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。",
+            "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "医生约晚二十分钟",
+              "zh-Hant": "醫師約晚二十分鐘"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "医生提前二十分钟",
+              "zh-Hant": "醫師提早二十分鐘"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "预约改到明天",
+              "zh-Hant": "預約改到明天"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-gp-reception.delay",
+          "internal_situation": {
+            "zh-Hans": "你已预约且询问医生延迟情况；本例延迟约 20 分钟。",
+            "zh-Hant": "你已預約且詢問醫師延遲情況；本例延遲約 20 分鐘。"
+          },
+          "localized_action_candidate": null,
+          "meaning_zh-Hans": "医生约晚二十分钟",
+          "meaning_zh-Hant": "醫師約晚二十分鐘",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-gp-reception.delay.p1.mp3",
+            "p2": "au-gp-reception.delay.p2.mp3",
+            "p3": "au-gp-reception.delay.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-gp-reception.delay.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.delay.before.svg",
+              "sha256": "2cf01a6b8fdeb415c033d129d7fc469581f34fb9ace96efddc28c7ffb9a31665",
+              "url": "/media/2cf01a6b8fdeb415c033d129d7fc469581f34fb9ace96efddc28c7ffb9a31665"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.delay.after.svg",
+              "sha256": "87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1",
+              "url": "/media/87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1"
+            }
+          ],
+          "phrasings": [
+            "The doctor is running about twenty minutes late.",
+            "The doctor is about twenty minutes behind schedule.",
+            "There’s about a twenty-minute delay for the doctor."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Twenty minutes, thanks.",
+            "zh-Hans": "二十分钟，谢谢。",
+            "zh-Hant": "二十分鐘，謝謝。"
+          },
+          "speaker": "receptionist",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+        "version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "医師の診察は約20分遅れている",
+              "zh-Hans": "医生约晚二十分钟",
+              "zh-Hant": "醫師約晚二十分鐘"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "約20分早まっている",
+              "zh-Hans": "医生提前二十分钟",
+              "zh-Hant": "醫師提早二十分鐘"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "予約が明日に変更された",
+              "zh-Hans": "预约改到明天",
+              "zh-Hant": "預約改到明天"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "医師の診察は約20分遅れています。",
+          "zh-Hans": "医生约晚二十分钟。",
+          "zh-Hant": "醫師約晚二十分鐘。"
+        },
+        "goal": {
+          "ja": "予約済みで、架空の診療所の受付に診察予定を聞いています。",
+          "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。",
+          "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。"
+        },
+        "id": "au-gp-reception.delay",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57.mp3",
+            "id": "tuji-track-sha256:569a2614cf3f2061b5f6f588edc0dc0a41c6a09021c2ca74d573281b29e1c12a",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The doctor is running about twenty minutes late.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d.mp3",
+            "id": "tuji-track-sha256:7fd1230fa5b0e4d70815b5f9e54ca32e80d4afdbdc37df7add5002d3541fcc06",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The doctor is about twenty minutes behind schedule.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa.mp3",
+            "id": "tuji-track-sha256:469a39caaa06e250c59ba5ae1298600f653522f0480e2435cabe3e99aff49d03",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "There’s about a twenty-minute delay for the doctor.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274.mp3",
+          "text": "Twenty minutes, thanks.",
+          "translation": {
+            "ja": "20分ですね。ありがとうございます。",
+            "zh-Hans": "二十分钟，谢谢。",
+            "zh-Hant": "二十分鐘，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "予約済みで、医師の現在の遅れについて聞いています。",
+            "zh-Hans": "你已预约，并询问医生目前的延迟情况。",
+            "zh-Hant": "你已預約，並詢問醫師目前的延遲情況。"
+          },
+          "before": {
+            "ja": "予約済みで、架空の診療所の受付に診察予定を聞いています。",
+            "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。",
+            "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-gp-reception.fees",
+      "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+      "version_sha256": "b7330b83f7461f6e3a2851ebe474e4e5706871dc2d380e4ec6aa69b5a43c0c8d",
+      "receipt": {
+        "question_id": "au-gp-reception.fees",
+        "version_sha256": "b7330b83f7461f6e3a2851ebe474e4e5706871dc2d380e4ec6aa69b5a43c0c8d",
+        "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:51:42.765Z"
+      },
+      "source_question": {
+        "id": "au-gp-reception.fees",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构诊所询问本次就诊的费用与保险安排。",
+          "zh-Hant": "你在虛構診所詢問本次看診的費用與保險安排。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p1.mp3",
+            "sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+            "transcript_verified": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+            "url": "/media/02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p2.mp3",
+            "sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+            "transcript_verified": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+            "url": "/media/6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p3-fast-mix.mp3",
+            "sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+            "transcript_verified": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+            "url": "/media/73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.response.mp3",
+            "sha256": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+            "transcript_verified": "Okay, thanks.",
+            "url": "/media/3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "此例需先付 80 澳元，再向 OSHC 保险公司申请理赔。能否理赔及金额由保单决定，其他诊所也可能直接结算。",
+            "zh-Hant": "此例需先付 80 澳元，再向 OSHC 保險公司申請理賠。可理賠與否及金額由保單決定，其他診所也可能直接結算。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构诊所询问本次就诊的费用与保险安排。",
+            "zh-Hant": "你在虛構診所詢問本次看診的費用與保險安排。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "付 80 元后向 OSHC 保险公司申请理赔",
+              "zh-Hant": "付 80 元後向 OSHC 保險公司申請理賠"
+            },
+            {
+              "id": "claim-school",
+              "zh-Hans": "付 80 元后向学校申请理赔",
+              "zh-Hant": "付 80 元後向學校申請理賠"
+            },
+            {
+              "id": "claim-first",
+              "zh-Hans": "先向保险公司申请理赔，再付款给诊所",
+              "zh-Hant": "先向保險公司申請理賠，再付款給診所"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-gp-reception.fees",
+          "internal_situation": {
+            "zh-Hans": "此虚构诊所说明本例付款及自行申请理赔的安排；金额为 80 澳元。",
+            "zh-Hant": "此虛構診所說明本例付費與自行申請理賠的安排；金額為 80 澳元。"
+          },
+          "meaning_zh-Hans": "付 80 元后向 OSHC 保险公司申请理赔",
+          "meaning_zh-Hant": "付 80 元後向 OSHC 保險公司申請理賠",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-gp-reception.fees.p1.mp3",
+            "p2": "au-gp-reception.fees.p2.mp3",
+            "p3": "au-gp-reception.fees.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-gp-reception.fees.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "理賠可否及金額由保單和保險公司決定；不同診所可能直接結算。",
+          "phrasings": [
+            "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+            "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+            "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Okay, thanks.",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "speaker": "receptionist",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "e15836f6a5b6f73b828091d3296b88f1332ca96143d46f7c5b4a9d65f0d4b42f",
+        "version_sha256": "b7330b83f7461f6e3a2851ebe474e4e5706871dc2d380e4ec6aa69b5a43c0c8d"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "80ドル支払ってから OSHC 保険会社に請求する",
+              "zh-Hans": "付 80 元后向 OSHC 保险公司申请理赔",
+              "zh-Hant": "付 80 元後向 OSHC 保險公司申請理賠"
+            }
+          },
+          {
+            "correct": false,
+            "id": "claim-school",
+            "text": {
+              "ja": "80ドル支払ってから学校に請求する",
+              "zh-Hans": "付 80 元后向学校申请理赔",
+              "zh-Hant": "付 80 元後向學校申請理賠"
+            }
+          },
+          {
+            "correct": false,
+            "id": "claim-first",
+            "text": {
+              "ja": "保険会社に請求してから診療所に支払う",
+              "zh-Hans": "先向保险公司申请理赔，再付款给诊所",
+              "zh-Hant": "先向保險公司申請理賠，再付款給診所"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この例では先に80豪ドルを払い、後で OSHC 保険会社に請求します。請求できるかと金額は保険契約によります。他の診療所では直接精算できる場合もあります。",
+          "zh-Hans": "此例需先付 80 澳元，再向 OSHC 保险公司申请理赔。能否理赔及金额由保单决定，其他诊所也可能直接结算。",
+          "zh-Hant": "此例需先付 80 澳元，再向 OSHC 保險公司申請理賠。可理賠與否及金額由保單決定，其他診所也可能直接結算。"
+        },
+        "goal": {
+          "ja": "架空の診療所で今回の診察費と保険の扱いを聞いています。",
+          "zh-Hans": "你在虚构诊所询问本次就诊的费用与保险安排。",
+          "zh-Hant": "你在虛構診所詢問本次看診的費用與保險安排。"
+        },
+        "id": "au-gp-reception.fees",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c.mp3",
+            "id": "tuji-track-sha256:fae87c3548c6d6a20705ad7fb2f065560864d9cab5072c1af2e8901ae0815966",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1.mp3",
+            "id": "tuji-track-sha256:d2e69a254a0548ed383947313add5ebf474fd78d46f77f77e4d91c4e3f7af780",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe.mp3",
+            "id": "tuji-track-sha256:e23e3815278c0fb1461e38fec533271ee8a939155ba1b354595d9520b76f6665",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc.mp3",
+          "text": "Okay, thanks.",
+          "translation": {
+            "ja": "分かりました。ありがとうございます。",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空の診療所で今回の診察費と保険の扱いを聞いています。",
+            "zh-Hans": "你在虚构诊所询问本次就诊的费用与保险安排。",
+            "zh-Hant": "你在虛構診所詢問本次看診的費用與保險安排。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-gp-reception.wait",
+      "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+      "version_sha256": "c5448abca25018fff344a400ddb661b24068c63581ba9b0c51058a09b0ecfbeb",
+      "receipt": {
+        "question_id": "au-gp-reception.wait",
+        "version_sha256": "c5448abca25018fff344a400ddb661b24068c63581ba9b0c51058a09b0ecfbeb",
+        "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:51:49.248Z"
+      },
+      "source_question": {
+        "id": "au-gp-reception.wait",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "柜台完成登记后对你说话。",
+          "zh-Hant": "櫃台完成登記後對你說話。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p1.mp3",
+            "sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+            "transcript_verified": "Please take a seat and wait.",
+            "url": "/media/873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p2.mp3",
+            "sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+            "transcript_verified": "Please have a seat and wait here.",
+            "url": "/media/108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p3-fast-mix.mp3",
+            "sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+            "transcript_verified": "Take a seat and wait here, please.",
+            "url": "/media/ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.response.mp3",
+            "sha256": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+            "transcript_verified": "Okay, thanks.",
+            "url": "/media/37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "坐下等候。",
+            "zh-Hant": "坐下等候。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "柜台完成登记后对你说话。",
+            "zh-Hant": "櫃台完成登記後對你說話。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "坐下等候",
+              "zh-Hant": "坐下等候"
+            },
+            {
+              "id": "standing",
+              "zh-Hans": "站着在这里等候",
+              "zh-Hant": "站著在這裡等候"
+            },
+            {
+              "id": "leave",
+              "zh-Hans": "坐一下就可离开，不用等候",
+              "zh-Hant": "坐一下就可離開，不用等候"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-gp-reception.wait",
+          "internal_situation": {
+            "zh-Hans": "登记已完成，柜台请你等候。",
+            "zh-Hant": "登記已完成，櫃台請你等待。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": "坐在等候区",
+            "zh-Hant": "坐在等候區"
+          },
+          "meaning_zh-Hans": "坐下等候",
+          "meaning_zh-Hant": "坐下等候",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-gp-reception.wait.p1.mp3",
+            "p2": "au-gp-reception.wait.p2.mp3",
+            "p3": "au-gp-reception.wait.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-gp-reception.wait.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "phrasings": [
+            "Please take a seat and wait.",
+            "Please have a seat and wait here.",
+            "Take a seat and wait here, please."
+          ],
+          "response": {
+            "action": "坐在等候區",
+            "spoken_en_AU": "Okay, thanks.",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "speaker": "receptionist",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "cd85b57ea1a18e189a04771d1893fda3912b468dd50c5b38ee5ca5f7439ad828",
+        "version_sha256": "c5448abca25018fff344a400ddb661b24068c63581ba9b0c51058a09b0ecfbeb"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "座って待つ",
+              "zh-Hans": "坐下等候",
+              "zh-Hant": "坐下等候"
+            }
+          },
+          {
+            "correct": false,
+            "id": "standing",
+            "text": {
+              "ja": "ここで立って待つ",
+              "zh-Hans": "站着在这里等候",
+              "zh-Hant": "站著在這裡等候"
+            }
+          },
+          {
+            "correct": false,
+            "id": "leave",
+            "text": {
+              "ja": "少し座った後、待たずに帰る",
+              "zh-Hans": "坐一下就可离开，不用等候",
+              "zh-Hant": "坐一下就可離開，不用等候"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "座って待ちます。",
+          "zh-Hans": "坐下等候。",
+          "zh-Hant": "坐下等候。"
+        },
+        "goal": {
+          "ja": "受付が登録を終えて話しかけます。",
+          "zh-Hans": "柜台完成登记后对你说话。",
+          "zh-Hant": "櫃台完成登記後對你說話。"
+        },
+        "id": "au-gp-reception.wait",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293.mp3",
+            "id": "tuji-track-sha256:15708318180a62fe5969d0310540723cdfb9c20470562f4820b93e4668511781",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Please take a seat and wait.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be.mp3",
+            "id": "tuji-track-sha256:7c954af66383a4dcfe12f49c4246f0c204e503e9d6e3a4223bfed94b8dc79641",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Please have a seat and wait here.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d.mp3",
+            "id": "tuji-track-sha256:57dfed57eaffcfd01cb9d25bc3c0ac19701870621169db64984b2eea1562d033",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Take a seat and wait here, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6.mp3",
+          "text": "Okay, thanks.",
+          "translation": {
+            "ja": "分かりました。ありがとうございます。",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "受付が登録を終えて話しかけます。",
+            "zh-Hans": "柜台完成登记后对你说话。",
+            "zh-Hant": "櫃台完成登記後對你說話。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "title_summary_semantic_hints_2026_12_18": {
+    "records": [
+      {
+        "question_id": "au-gp-reception.first-visit",
+        "language": "zh-Hant",
+        "accepted_summary": "在雪梨以就診者身分，練習理解有關初診、保險與等候的對話與提示。",
+        "summary_phrase": "初診",
+        "correct_phrase": "初次到診所",
+        "correct_choice": "詢問是否初次到診所",
+        "distractors": [
+          "詢問是否有電話",
+          "詢問是否住在附近"
+        ],
+        "reason": "前者與唯一正選所問主題語義對應，並未給出完整個案答案；不表示已通過盲測。",
+        "recommendation": "建議本題答前不顯示該摘要，實際時序與盲測仍待驗。"
+      },
+      {
+        "question_id": "au-gp-reception.first-visit",
+        "language": "zh-Hans",
+        "accepted_summary": "在悉尼以就诊者身份，练习理解有关初诊、保险与等候的对话和提示。",
+        "summary_phrase": "初诊",
+        "correct_phrase": "初次到诊所",
+        "correct_choice": "询问是否初次到诊所",
+        "distractors": [
+          "询问是否有电话",
+          "询问是否住在附近"
+        ],
+        "reason": "前者與唯一正選所問主題語義對應，並未給出完整個案答案；不表示已通過盲測。",
+        "recommendation": "建議本題答前不顯示該摘要，實際時序與盲測仍待驗。"
+      }
+    ],
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "scene_sha256": "85ea08173906baa5f9b7cf2e1285aac261665812ef275983cb2e7d2f8401741d",
+    "prior_sidecar_sha256": "09d1da6b24cc0b8d9113ed65a75488ffff0e1d56a32292a3e76b8c5434d556f8",
+    "status": "pending_independent_review"
+  }
+}

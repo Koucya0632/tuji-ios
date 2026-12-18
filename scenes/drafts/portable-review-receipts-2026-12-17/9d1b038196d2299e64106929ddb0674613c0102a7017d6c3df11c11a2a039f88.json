@@ -1,0 +1,62 @@
+{
+  "schema": "tuji-jp-clinic-realistic-review-v2",
+  "exported_at": "2026-12-07T14:32:46.233Z",
+  "entries": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+      "source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:31:21.434Z"
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+      "source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:31:58.983Z"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "version_sha256": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+      "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:32:08.999Z"
+    },
+    {
+      "question_id": "clinic-reception.temperature",
+      "version_sha256": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+      "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:32:16.916Z"
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "version_sha256": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+      "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:32:27.099Z"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "version_sha256": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+      "source_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:32:37.349Z"
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+      "source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:32:43.633Z"
+    }
+  ]
+}

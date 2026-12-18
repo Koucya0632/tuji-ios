@@ -1,0 +1,1775 @@
+{
+  "source_directory": "jp-bank-realistic-v3-2026-12-04",
+  "source_data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "bfc974d22d51105498edc1d360e1a72925b5d1eca0537103eccca4f72873079d",
+      "index.html": "7ea7f63b246ff2406e5a4458a63445b0dbeb874d4fbc21ca68b4c93865b3561b",
+      "app.js": "f80955f5f3de06dbef71875bb7f76b0a47ce6c2b44276e098ea399eb979b790f",
+      "data.json": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0"
+    },
+    "versions": {
+      "bank-account-opening.service": "031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc",
+      "bank-account-opening.documents": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+      "bank-account-opening.seal-signature-guidance": "f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501",
+      "bank-account-opening.address": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46",
+      "bank-account-opening.purpose": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674",
+      "bank-account-opening.card-delivery": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca"
+    }
+  },
+  "manifest_sha256": "0ea259353b611c31d3efed70310ff48597f8693122863a82d4c01d22f87bf26f",
+  "source_readme": "# jp-bank-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../jp-bank-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題或切換語言前停止舊題。原題、圖片、狀態與音訊保留；介面改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-bank-realistic-2026-12-04-v3`，正式匯出 `tuji-jp-bank-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片及固定來源；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-5-2026-12-04/verify-change.py`、`test-fixed.py` 及 `test-states.py`，核四頁精確變更、暫存 Chrome 逐題音訊來源／互斥／切題、逐題合成意見 JSON 匯出，並回歸 Pub 決定和海灘圖層／跳過狀態。靜音與自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-bank-realistic-2026-12-04-v3';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構日本銀行窗口與櫃檯，供各題共用。';pic.append(img);\nif(q.id==='bank-account-opening.address'){let holder=make('div');holder.className='form';holder.setAttribute('role','img');holder.setAttribute('aria-label','虛構空白表單與筆；沒有填入個人資料。');holder.innerHTML='<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"10\" y=\"8\" width=\"150\" height=\"120\" rx=\"3\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"3\"/><path d=\"M25 35h105 M25 57h110 M25 79h105 M25 101h110\" stroke=\"#a2aab0\" stroke-width=\"3\"/><path d=\"M150 115L190 24\" stroke=\"#283b4c\" stroke-width=\"8\"/><path d=\"M150 115l-3 13 10-9\" fill=\"#283b4c\"/></svg>';pic.append(holder)}\nlet panel=make('div');if(q.id==='bank-account-opening.address')panel.append(make('p','虛構空白表單與筆的位置示意；沒有真實個資。'));panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}show(q.review_text);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-bank-realistic-review-v3',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-bank-realistic-v3-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-bank-realistic-v3-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本銀行開戶｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本銀行開戶｜實景風格候選 v2</h1><p>虛構銀行窗口；題前與答後並列供審稿，非學習呈現時序。制度以單一窗口規則為例，實際請向銀行確認。</p><p class=\"help\">印章與簽名題：請備印章，簽名可否另行確認；不代表已接受或拒絕。留學生文件來源的現行性仍待核實。原有審稿與已確認音檔保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "97b2bee8ac52f0ebf4a10cea07244795794b9a0a0709ff2a2631da56cf12997e",
+  "normalized_working_text": "# bank-account-opening：逐題內容工作稿\n\n**不可發布、非盲測。** 本稿以使用者題級可採用的固定實景版本為基底，以下是題前、選項、問法、回應與答後的審閱整理；採用不推逐語逐段聽審、更新候選、聲音權利或 App。題前與答後分開，畫面不得從內部前提揭答案。\n\n來源 `jp-bank-realistic-v3-2026-12-04/data.json` SHA `68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0`；使用者匯出 SHA `7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a`、題級收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`、素材清冊 SHA `0ea259353b611c31d3efed70310ff48597f8693122863a82d4c01d22f87bf26f`。內容原件及完整素材欄位見同場原稿；版本號逐題記錄。\n\n## bank-account-opening.service\n\n- 已收題版 `031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc`；來源版 `76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd`；題級可採用，未記逐語審核。\n- 日本銀行日文介面工作譯稿尚未採用；不以候選取代此版或推開戶成功。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": {\"before\": \"You are at a bank counter. The teller begins speaking.\", \"correct_feedback\": \"Ask to open an account.\", \"correct_feedback_after_incorrect\": \"Ask to open an account.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你在银行柜台，工作人员开始说话。\", \"correct_feedback\": \"办理开户。\", \"correct_feedback_after_incorrect\": \"办理开户。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你在銀行窗口，行員開始說話。\", \"correct_feedback\": \"辦理開戶。\", \"correct_feedback_after_incorrect\": \"辦理開戶。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"本日はどのようなお手続きですか。／今日はどんなお手続きでしょうか。／本日のお手続きをお伺いできますか。\"\n- 三語選項：[\"詢問要辦什麼 / 詢問住哪裡 / 詢問幾點離開\", \"询问要办什么 / 询问住在哪里 / 询问几点离开\", \"Ask what you want to do / Ask where you live / Ask when you leave\"]\n- 回應：\"口座を開きたいです。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"答後示範情境（三語）\": {\"en\": \"In this example, you want to open an account for living expenses.\", \"zh-Hans\": \"在这个例子中，你想开一个生活费账户。\", \"zh-Hant\": \"在這個例子中，你想開一個生活費帳戶。\"}, \"解說\": \"辦理開戶。／办理开户。／Ask to open an account.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 本日はどのようなお手続きですか。\", \"sha256\": \"dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18\", \"text\": \"本日はどのようなお手続きですか。\"}, {\"label\": \"p2 今日はどんなお手続きでしょうか。\", \"sha256\": \"ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561\", \"text\": \"今日はどんなお手続きでしょうか。\"}, {\"label\": \"p3 本日のお手続きをお伺いできますか。\", \"sha256\": \"87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d\", \"text\": \"本日のお手続きをお伺いできますか。\"}, {\"label\": \"response 口座を開きたいです。\", \"sha256\": \"61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f\", \"text\": \"口座を開きたいです。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## bank-account-opening.documents\n\n- 已收題版 `b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19`；來源版 `2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b`；題級可採用，未記逐語審核。\n- 日本銀行日文介面工作譯稿尚未採用；不以候選取代此版或推開戶成功。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"You are at a bank counter. The teller begins speaking.\", \"zh-Hans\": \"你在银行柜台，工作人员开始说话。\", \"zh-Hant\": \"你在銀行窗口，行員開始說話。\"}\n- 三語選項（來源未標穩定 ID）：[\"要在留卡和學生證 / 只要護照 / 要房租收據\", \"要在留卡和学生证 / 只要护照 / 要房租收据\", \"Request residence card and student ID / Request only a passport / Request a rent receipt\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"Present both documents.\", \"after_example\": \"You have your residence card and student ID with you.\", \"before\": \"You are at a bank counter. The teller begins speaking.\", \"correct_feedback\": \"Show both your residence card and student ID.\", \"original_context\": \"You have your residence card and student ID with you.\", \"response\": \"こちらです。\"}, \"zh-Hans\": {\"action\": \"出示两张证件。\", \"after_example\": \"你带着自己的在留卡和学生证。\", \"before\": \"你在银行柜台，工作人员开始说话。\", \"correct_feedback\": \"出示在留卡与学生证。\", \"original_context\": \"你带着自己的在留卡和学生证。\", \"response\": \"こちらです。\"}, \"zh-Hant\": {\"action\": \"出示兩張證件。\", \"after_example\": \"你帶著自己的在留卡和學生證。\", \"before\": \"你在銀行窗口，行員開始說話。\", \"correct_feedback\": \"出示在留卡與學生證。\", \"original_context\": \"你帶著自己的在留卡和學生證。\", \"response\": \"こちらです。\"}}\n- 答後解說：{\"en\": \"Show both your residence card and student ID.\", \"zh-Hans\": \"出示在留卡与学生证。\", \"zh-Hant\": \"出示在留卡與學生證。\"}\n- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 在留カードと学生証を見せてください。\", \"sha256\": \"3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f\", \"text\": \"在留カードと学生証を見せてください。\"}, {\"label\": \"p2 在留カードと学生証をお願いします。\", \"sha256\": \"392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7\", \"text\": \"在留カードと学生証をお願いします。\"}, {\"label\": \"p3 在留カードと学生証をご提示ください。\", \"sha256\": \"57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7\", \"text\": \"在留カードと学生証をご提示ください。\"}, {\"label\": \"response こちらです。\", \"sha256\": \"7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549\", \"text\": \"こちらです。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## bank-account-opening.seal-signature-guidance\n\n- 已收題版 `f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501`；來源版 `b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc`；題級可採用，未記逐語審核。\n- 日本銀行日文介面工作譯稿尚未採用；不以候選取代此版或推開戶成功。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": {\"before\": \"You have a seal and have asked the teller whether a signature can be used.\", \"correct_feedback\": \"Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused.\", \"correct_feedback_after_incorrect\": \"Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你带着印章，先向柜台询问过签名是否可用。\", \"correct_feedback\": \"请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。\", \"correct_feedback_after_incorrect\": \"请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你帶著印章，先向窗口詢問過簽名是否可用。\", \"correct_feedback\": \"請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。\", \"correct_feedback_after_incorrect\": \"請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"印鑑をお持ちください。サインについては確認いたします。／印鑑をご用意ください。サインが使えるかは確認します。／印鑑をお願いします。署名を使えるかどうかは確認いたします。\"\n- 三語選項：[\"請備印章，簽名可否待確認 / 請備印章，簽名已被拒絕 / 只要簽名，不需印章\", \"请准备印章，签名是否可用待确认 / 请准备印章，签名已被拒绝 / 只需签名，不需印章\", \"Bring a seal; signature use will be checked / Bring a seal; signature use has been refused / Only a signature is needed; no seal is required\"]\n- 回應：\"はい、印鑑を持っています。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。／请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。／Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 印鑑をお持ちください。サインについては確認いたします。\", \"sha256\": \"07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02\", \"text\": \"印鑑をお持ちください。サインについては確認いたします。\"}, {\"label\": \"p2 印鑑をご用意ください。サインが使えるかは確認します。\", \"sha256\": \"eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf\", \"text\": \"印鑑をご用意ください。サインが使えるかは確認します。\"}, {\"label\": \"p3 印鑑をお願いします。署名を使えるかどうかは確認いたします。\", \"sha256\": \"1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f\", \"text\": \"印鑑をお願いします。署名を使えるかどうかは確認いたします。\"}, {\"label\": \"response はい、印鑑を持っています。\", \"sha256\": \"7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd\", \"text\": \"はい、印鑑を持っています。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## bank-account-opening.address\n\n- 已收題版 `33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46`；來源版 `9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287`；題級可採用，未記逐語審核。\n- 日本銀行日文介面工作譯稿尚未採用；不以候選取代此版或推開戶成功。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"A fictional form and pen are in front of you.\", \"zh-Hans\": \"面前有虚构表单与笔。\", \"zh-Hant\": \"面前有虛構表單與筆。\"}\n- 三語選項（來源未標穩定 ID）：[\"填住址及電話 / 填學校名稱 / 填護照號碼\", \"填地址及电话 / 填学校名称 / 填护照号码\", \"Write address and phone number / Write school name / Write passport number\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"Demonstrate writing an address and phone number with fictional information; do not enter real personal data.\", \"after_example\": \"A fictional form and pen are in front of you.\", \"before\": \"A fictional form and pen are in front of you.\", \"correct_feedback\": \"Write the address and phone number.\", \"original_context\": \"A fictional form and pen are in front of you.\", \"response\": \"\", \"response_translation\": \"\"}, \"zh-Hans\": {\"action\": \"以虚构资料示意填写地址和电话，不输入真实个人信息。\", \"after_example\": \"面前有虚构表单与笔。\", \"before\": \"面前有虚构表单与笔。\", \"correct_feedback\": \"填写地址和电话。\", \"original_context\": \"面前有虚构表格和笔。\", \"response\": \"\", \"response_translation\": \"\"}, \"zh-Hant\": {\"action\": \"以虛構資料示意填寫住址及電話，不輸入真實個資。\", \"after_example\": \"面前有虛構表單與筆。\", \"before\": \"面前有虛構表單與筆。\", \"correct_feedback\": \"填住址與電話。\", \"original_context\": \"面前有虛構表單與筆。\", \"response\": \"\", \"response_translation\": \"\"}}\n- 答後解說：{\"en\": \"Write the address and phone number.\", \"zh-Hans\": \"填写地址和电话。\", \"zh-Hant\": \"填住址與電話。\"}\n- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 こちらに住所と電話番号をご記入ください。\", \"sha256\": \"131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d\", \"text\": \"こちらに住所と電話番号をご記入ください。\"}, {\"label\": \"p2 ご住所と電話番号をここに書いてください。\", \"sha256\": \"31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88\", \"text\": \"ご住所と電話番号をここに書いてください。\"}, {\"label\": \"p3 住所と電話番号をこちらにご記入ください。\", \"sha256\": \"1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0\", \"text\": \"住所と電話番号をこちらにご記入ください。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## bank-account-opening.purpose\n\n- 已收題版 `4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674`；來源版 `0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902`；題級可採用，未記逐語審核。\n- 日本銀行日文介面工作譯稿尚未採用；不以候選取代此版或推開戶成功。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"You are at a bank counter. The teller begins speaking.\", \"zh-Hans\": \"你在银行柜台，工作人员开始说话。\", \"zh-Hant\": \"你在銀行窗口，行員開始說話。\"}\n- 三語選項（來源未標穩定 ID）：[\"問開戶用途 / 問房間格局 / 問下課時間\", \"问开户用途 / 问房间户型 / 问下课时间\", \"Ask the purpose of the account / Ask the room layout / Ask when class ends\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"\", \"after_example\": \"The account is intended for living expenses.\", \"before\": \"You are at a bank counter. The teller begins speaking.\", \"correct_feedback\": \"Say the account is for living expenses.\", \"original_context\": \"The account is intended for living expenses.\", \"response\": \"生活費のためです。\"}, \"zh-Hans\": {\"action\": \"\", \"after_example\": \"这个账户预备用于生活费。\", \"before\": \"你在银行柜台，工作人员开始说话。\", \"correct_feedback\": \"说明生活费用途。\", \"original_context\": \"这个账户预备用于生活费。\", \"response\": \"生活費のためです。\"}, \"zh-Hant\": {\"action\": \"\", \"after_example\": \"這個帳戶預定用於生活費。\", \"before\": \"你在銀行窗口，行員開始說話。\", \"correct_feedback\": \"說明生活費用途。\", \"original_context\": \"這個帳戶預定用於生活費。\", \"response\": \"生活費のためです。\"}}\n- 答後解說：{\"en\": \"Say the account is for living expenses.\", \"zh-Hans\": \"说明生活费用途。\", \"zh-Hant\": \"說明生活費用途。\"}\n- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 口座は何にお使いになりますか。\", \"sha256\": \"6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db\", \"text\": \"口座は何にお使いになりますか。\"}, {\"label\": \"p2 口座を開く目的を教えてください。\", \"sha256\": \"088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7\", \"text\": \"口座を開く目的を教えてください。\"}, {\"label\": \"p3 この口座のご利用目的は何ですか。\", \"sha256\": \"c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52\", \"text\": \"この口座のご利用目的は何ですか。\"}, {\"label\": \"response 生活費のためです。\", \"sha256\": \"a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc\", \"text\": \"生活費のためです。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## bank-account-opening.card-delivery\n\n- 已收題版 `90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca`；來源版 `44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251`；題級可採用，未記逐語審核。\n- 日本銀行日文介面工作譯稿尚未採用；不以候選取代此版或推開戶成功。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": {\"before\": \"Your current home address matches your registered address.\", \"correct_feedback\": \"In this example, the card will be mailed to the registered address; check with your bank for actual arrangements.\", \"correct_feedback_after_incorrect\": \"In this example, the card will be mailed to the registered address; check with your bank for actual arrangements.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你的现居地址与银行登记地址相同。\", \"correct_feedback\": \"本例卡片会寄到登记地址；实际以银行通知为准。\", \"correct_feedback_after_incorrect\": \"本例卡片会寄到登记地址；实际以银行通知为准。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你的現居住址與銀行登記住址相同。\", \"correct_feedback\": \"本例卡片會寄到登記住址；實際以銀行通知為準。\", \"correct_feedback_after_incorrect\": \"本例卡片會寄到登記住址；實際以銀行通知為準。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"キャッシュカードはご住所に郵送します。／カードはご登録の住所へお送りします。／キャッシュカードはご自宅にお届けします。\"\n- 三語選項：[\"卡寄至登記住址 / 當場領卡 / 卡寄至學校\", \"卡寄至登记地址 / 当场领卡 / 卡寄至学校\", \"Card will be mailed to the registered address / Collect it immediately / Card will be mailed to school\"]\n- 回應：\"わかりました。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"本例卡片會寄到登記住址；實際以銀行通知為準。／本例卡片会寄到登记地址；实际以银行通知为准。／In this example, the card will be mailed to the registered address; check with your bank for actual arrangements.\"}\n- 正選穩定 ID：此受審欄本身未明示；v6 跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 キャッシュカードはご住所に郵送します。\", \"sha256\": \"55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6\", \"text\": \"キャッシュカードはご住所に郵送します。\"}, {\"label\": \"p2 カードはご登録の住所へお送りします。\", \"sha256\": \"e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864\", \"text\": \"カードはご登録の住所へお送りします。\"}, {\"label\": \"p3-fast-mix キャッシュカードはご自宅にお届けします。\", \"sha256\": \"bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a\", \"text\": \"キャッシュカードはご自宅にお届けします。\"}, {\"label\": \"response わかりました。\", \"sha256\": \"d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196\", \"text\": \"わかりました。\"}]\n- **可證正選 ID（僅內部）：`a`。** v6 正選、三語選項與快照來源／題版及同版收件一致；見 `jp-student-correct-id-evidence-2026-12-17.json`，不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## 尚待整合\n\n- 素材 SHA 僅作來源證據，不代表圖片或聲音已複製、合法使用或正式可載入；不播放或重聽既有免重聽音。\n- 本場使用者題級收件及較新明確採用只限各自版本，不推定未匯出決定；題前、答後、UI、母語、權利及防洩答仍待獨立核對。\n- 現行 App schema 與本稿表示不等同，未更改正式 index 或 App。\n",
+  "staging_scene_sha256": "db297d04cca13f7288d70e700efb5d6445e6067054c8a17b390eaf13e3e688dd",
+  "questions": [
+    {
+      "id": "bank-account-opening.service",
+      "version_sha256": "031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc",
+      "source_version": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+      "receipt": {
+        "question_id": "bank-account-opening.service",
+        "version_sha256": "031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc",
+        "source_version": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:09:35.841Z"
+      },
+      "context": {
+        "en": {
+          "before": "You are at a bank counter. The teller begins speaking.",
+          "correct_feedback": "Ask to open an account.",
+          "correct_feedback_after_incorrect": "Ask to open an account.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你在银行柜台，工作人员开始说话。",
+          "correct_feedback": "办理开户。",
+          "correct_feedback_after_incorrect": "办理开户。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你在銀行窗口，行員開始說話。",
+          "correct_feedback": "辦理開戶。",
+          "correct_feedback_after_incorrect": "辦理開戶。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "本日はどのようなお手続きですか。／今日はどんなお手続きでしょうか。／本日のお手続きをお伺いできますか。",
+        "回應": "口座を開きたいです。",
+        "答後示範情境（三語）": {
+          "en": "In this example, you want to open an account for living expenses.",
+          "zh-Hans": "在这个例子中，你想开一个生活费账户。",
+          "zh-Hant": "在這個例子中，你想開一個生活費帳戶。"
+        },
+        "解說": "辦理開戶。／办理开户。／Ask to open an account.",
+        "選項": [
+          "詢問要辦什麼 / 詢問住哪裡 / 詢問幾點離開",
+          "询问要办什么 / 询问住在哪里 / 询问几点离开",
+          "Ask what you want to do / Ask where you live / Ask when you leave"
+        ]
+      },
+      "warning": "題前改為中性情境，答後呈現個案示範；此新版須重新審稿。原音保留；畫面不代表正式 App 時序。",
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask what you want to do",
+              "zh-Hans": "询问要办什么",
+              "zh-Hant": "詢問要辦什麼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask where you live",
+              "zh-Hans": "询问住在哪里",
+              "zh-Hant": "詢問住哪裡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask when you leave",
+              "zh-Hans": "询问几点离开",
+              "zh-Hant": "詢問幾點離開"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are at a bank counter. The teller begins speaking.",
+          "zh-Hans": "你在银行柜台，工作人员开始说话。",
+          "zh-Hant": "你在銀行窗口，行員開始說話。"
+        },
+        "id": "bank-account-opening.service",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "本日はどのようなお手続きですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "今日はどんなお手続きでしょうか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "本日のお手続きをお伺いできますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "口座を開きたいです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "bank-account-opening",
+          "join_question_id": "bank-account-opening.service",
+          "join_scene": "bank-account-opening"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.service.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.service.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.service.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.service.response.mp3",
+              "audio_sha256": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "口座を開きたいです。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/0/audio/3",
+              "source_review_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a",
+              "speaker": null,
+              "speed": null,
+              "text": "口座を開きたいです。",
+              "visual_question_version_sha256": "031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.service.response.mp3",
+              "audio_pointer": "/0/scenes/0/questions/0/audio/3",
+              "audio_sha256": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/0/questions/0/review_text/回應",
+              "status": "evidence_linked",
+              "text": "口座を開きたいです。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "bank-account-opening.documents",
+      "version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+      "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+      "receipt": {
+        "question_id": "bank-account-opening.documents",
+        "version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+        "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:09:47.255Z"
+      },
+      "context": {
+        "en": "You are at a bank counter. The teller begins speaking.",
+        "zh-Hans": "你在银行柜台，工作人员开始说话。",
+        "zh-Hant": "你在銀行窗口，行員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "在留カードと学生証を見せてください。",
+          "在留カードと学生証をお願いします。",
+          "在留カードと学生証をご提示ください。"
+        ],
+        "原題資料": {
+          "三種問法": "在留カードと学生証を見せてください。／在留カードと学生証をお願いします。／在留カードと学生証をご提示ください。",
+          "回應": "こちらです。並遞上兩證件",
+          "解說": "出示在留卡與學生證。／出示在留卡与学生证。／Show both your residence card and student ID.",
+          "選項": [
+            "要在留卡和學生證 / 只要護照 / 要房租收據",
+            "要在留卡和学生证 / 只要护照 / 要房租收据",
+            "Request residence card and student ID / Request only a passport / Request a rent receipt"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Present both documents.",
+            "after_example": "You have your residence card and student ID with you.",
+            "before": "You are at a bank counter. The teller begins speaking.",
+            "correct_feedback": "Show both your residence card and student ID.",
+            "original_context": "You have your residence card and student ID with you.",
+            "response": "こちらです。"
+          },
+          "zh-Hans": {
+            "action": "出示两张证件。",
+            "after_example": "你带着自己的在留卡和学生证。",
+            "before": "你在银行柜台，工作人员开始说话。",
+            "correct_feedback": "出示在留卡与学生证。",
+            "original_context": "你带着自己的在留卡和学生证。",
+            "response": "こちらです。"
+          },
+          "zh-Hant": {
+            "action": "出示兩張證件。",
+            "after_example": "你帶著自己的在留卡和學生證。",
+            "before": "你在銀行窗口，行員開始說話。",
+            "correct_feedback": "出示在留卡與學生證。",
+            "original_context": "你帶著自己的在留卡和學生證。",
+            "response": "こちらです。"
+          }
+        },
+        "解說": {
+          "en": "Show both your residence card and student ID.",
+          "zh-Hans": "出示在留卡与学生证。",
+          "zh-Hant": "出示在留卡與學生證。"
+        },
+        "選項": [
+          "要在留卡和學生證 / 只要護照 / 要房租收據",
+          "要在留卡和学生证 / 只要护照 / 要房租收据",
+          "Request residence card and student ID / Request only a passport / Request a rent receipt"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Request residence card and student ID",
+              "zh-Hans": "要在留卡和学生证",
+              "zh-Hant": "要在留卡和學生證"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Request only a passport",
+              "zh-Hans": "只要护照",
+              "zh-Hant": "只要護照"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Request a rent receipt",
+              "zh-Hans": "要房租收据",
+              "zh-Hant": "要房租收據"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Show both your residence card and student ID.",
+          "zh-Hans": "出示在留卡与学生证。",
+          "zh-Hant": "出示在留卡與學生證。"
+        },
+        "goal": {
+          "en": "You are at a bank counter. The teller begins speaking.",
+          "zh-Hans": "你在银行柜台，工作人员开始说话。",
+          "zh-Hant": "你在銀行窗口，行員開始說話。"
+        },
+        "id": "bank-account-opening.documents",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードと学生証を見せてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードと学生証をお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードと学生証をご提示ください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "こちらです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You have your residence card and student ID with you.",
+            "zh-Hans": "你带着自己的在留卡和学生证。",
+            "zh-Hant": "你帶著自己的在留卡和學生證。"
+          },
+          "before": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "bank-account-opening.documents",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+          "visual_source": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "bank-account-opening",
+          "join_question_id": "bank-account-opening.documents",
+          "join_scene": "bank-account-opening"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.response.mp3",
+              "audio_pointer": "/0/scenes/0/questions/1/audio/3",
+              "audio_sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/0/questions/1/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "こちらです。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/data.json",
+          "data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/manifest.json",
+          "manifest_sha256": "0ea259353b611c31d3efed70310ff48597f8693122863a82d4c01d22f87bf26f",
+          "question_id": "bank-account-opening.documents",
+          "question_version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance",
+      "version_sha256": "f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501",
+      "source_version": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+      "receipt": {
+        "question_id": "bank-account-opening.seal-signature-guidance",
+        "version_sha256": "f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501",
+        "source_version": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:09:56.490Z"
+      },
+      "context": {
+        "en": {
+          "before": "You have a seal and have asked the teller whether a signature can be used.",
+          "correct_feedback": "Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused.",
+          "correct_feedback_after_incorrect": "Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你带着印章，先向柜台询问过签名是否可用。",
+          "correct_feedback": "请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。",
+          "correct_feedback_after_incorrect": "请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你帶著印章，先向窗口詢問過簽名是否可用。",
+          "correct_feedback": "請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。",
+          "correct_feedback_after_incorrect": "請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "印鑑をお持ちください。サインについては確認いたします。／印鑑をご用意ください。サインが使えるかは確認します。／印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+        "回應": "はい、印鑑を持っています。",
+        "解說": "請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。／请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。／Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused.",
+        "選項": [
+          "請備印章，簽名可否待確認 / 請備印章，簽名已被拒絕 / 只要簽名，不需印章",
+          "请准备印章，签名是否可用待确认 / 请准备印章，签名已被拒绝 / 只需签名，不需印章",
+          "Bring a seal; signature use will be checked / Bring a seal; signature use has been refused / Only a signature is needed; no seal is required"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Bring a seal; signature use will be checked",
+              "zh-Hans": "请准备印章，签名是否可用待确认",
+              "zh-Hant": "請備印章，簽名可否待確認"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Bring a seal; signature use has been refused",
+              "zh-Hans": "请准备印章，签名已被拒绝",
+              "zh-Hant": "請備印章，簽名已被拒絕"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Only a signature is needed; no seal is required",
+              "zh-Hans": "只需签名，不需印章",
+              "zh-Hant": "只要簽名，不需印章"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You have a seal and have asked the teller whether a signature can be used.",
+          "zh-Hans": "你带着印章，先向柜台询问过签名是否可用。",
+          "zh-Hant": "你帶著印章，先向窗口詢問過簽名是否可用。"
+        },
+        "id": "bank-account-opening.seal-signature-guidance",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "印鑑をお持ちください。サインについては確認いたします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "はい、印鑑を持っています。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You have a seal and have asked the teller whether a signature can be used.",
+            "zh-Hans": "你带着印章，先向柜台询问过签名是否可用。",
+            "zh-Hant": "你帶著印章，先向窗口詢問過簽名是否可用。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "bank-account-opening",
+          "join_question_id": "bank-account-opening.seal-signature-guidance",
+          "join_scene": "bank-account-opening"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.response.mp3",
+              "audio_sha256": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "はい、印鑑を持っています。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/2/audio/3",
+              "source_review_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a",
+              "speaker": null,
+              "speed": null,
+              "text": "はい、印鑑を持っています。",
+              "visual_question_version_sha256": "f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.response.mp3",
+              "audio_pointer": "/0/scenes/0/questions/2/audio/3",
+              "audio_sha256": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/0/questions/2/review_text/回應",
+              "status": "evidence_linked",
+              "text": "はい、印鑑を持っています。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "bank-account-opening.address",
+      "version_sha256": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46",
+      "source_version": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+      "receipt": {
+        "question_id": "bank-account-opening.address",
+        "version_sha256": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46",
+        "source_version": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:01.607Z"
+      },
+      "context": {
+        "en": "A fictional form and pen are in front of you.",
+        "zh-Hans": "面前有虚构表单与笔。",
+        "zh-Hant": "面前有虛構表單與筆。"
+      },
+      "review_text": {
+        "三種問法": [
+          "こちらに住所と電話番号をご記入ください。",
+          "ご住所と電話番号をここに書いてください。",
+          "住所と電話番号をこちらにご記入ください。"
+        ],
+        "原題資料": {
+          "三種問法": "こちらに住所と電話番号をご記入ください。／ご住所と電話番号をここに書いてください。／住所と電話番号をこちらにご記入ください。",
+          "回應": "在虛構表單填住址及電話",
+          "解說": "填住址與電話。／填写地址和电话。／Write the address and phone number.",
+          "選項": [
+            "填住址及電話 / 填學校名稱 / 填護照號碼",
+            "填地址及电话 / 填学校名称 / 填护照号码",
+            "Write address and phone number / Write school name / Write passport number"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Demonstrate writing an address and phone number with fictional information; do not enter real personal data.",
+            "after_example": "A fictional form and pen are in front of you.",
+            "before": "A fictional form and pen are in front of you.",
+            "correct_feedback": "Write the address and phone number.",
+            "original_context": "A fictional form and pen are in front of you.",
+            "response": "",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "action": "以虚构资料示意填写地址和电话，不输入真实个人信息。",
+            "after_example": "面前有虚构表单与笔。",
+            "before": "面前有虚构表单与笔。",
+            "correct_feedback": "填写地址和电话。",
+            "original_context": "面前有虚构表格和笔。",
+            "response": "",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "action": "以虛構資料示意填寫住址及電話，不輸入真實個資。",
+            "after_example": "面前有虛構表單與筆。",
+            "before": "面前有虛構表單與筆。",
+            "correct_feedback": "填住址與電話。",
+            "original_context": "面前有虛構表單與筆。",
+            "response": "",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "Write the address and phone number.",
+          "zh-Hans": "填写地址和电话。",
+          "zh-Hant": "填住址與電話。"
+        },
+        "選項": [
+          "填住址及電話 / 填學校名稱 / 填護照號碼",
+          "填地址及电话 / 填学校名称 / 填护照号码",
+          "Write address and phone number / Write school name / Write passport number"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Write address and phone number",
+              "zh-Hans": "填地址及电话",
+              "zh-Hant": "填住址及電話"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Write school name",
+              "zh-Hans": "填学校名称",
+              "zh-Hant": "填學校名稱"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Write passport number",
+              "zh-Hans": "填护照号码",
+              "zh-Hant": "填護照號碼"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Write the address and phone number.",
+          "zh-Hans": "填写地址和电话。",
+          "zh-Hant": "填住址與電話。"
+        },
+        "goal": {
+          "en": "A fictional form and pen are in front of you.",
+          "zh-Hans": "面前有虚构表单与笔。",
+          "zh-Hant": "面前有虛構表單與筆。"
+        },
+        "id": "bank-account-opening.address",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "bank-account-opening.address.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "こちらに住所と電話番号をご記入ください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "bank-account-opening.address.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "ご住所と電話番号をここに書いてください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "bank-account-opening.address.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "住所と電話番号をこちらにご記入ください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": {
+            "en": "A fictional form and pen are in front of you.",
+            "zh-Hans": "面前有虚构表单与笔。",
+            "zh-Hant": "面前有虛構表單與筆。"
+          },
+          "before": {
+            "en": "A fictional form and pen are in front of you.",
+            "zh-Hans": "面前有虚构表单与笔。",
+            "zh-Hant": "面前有虛構表單與筆。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "bank-account-opening.address",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46",
+          "visual_source": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "bank-account-opening",
+          "join_question_id": "bank-account-opening.address",
+          "join_scene": "bank-account-opening"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.address.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.address.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.address.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": []
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/data.json",
+          "data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/manifest.json",
+          "manifest_sha256": "0ea259353b611c31d3efed70310ff48597f8693122863a82d4c01d22f87bf26f",
+          "question_id": "bank-account-opening.address",
+          "question_version_sha256": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "version_sha256": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674",
+      "source_version": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+      "receipt": {
+        "question_id": "bank-account-opening.purpose",
+        "version_sha256": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674",
+        "source_version": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:09.023Z"
+      },
+      "context": {
+        "en": "You are at a bank counter. The teller begins speaking.",
+        "zh-Hans": "你在银行柜台，工作人员开始说话。",
+        "zh-Hant": "你在銀行窗口，行員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "口座は何にお使いになりますか。",
+          "口座を開く目的を教えてください。",
+          "この口座のご利用目的は何ですか。"
+        ],
+        "原題資料": {
+          "三種問法": "口座は何にお使いになりますか。／口座を開く目的を教えてください。／この口座のご利用目的は何ですか。",
+          "回應": "生活費のためです。",
+          "解說": "說明生活費用途。／说明生活费用途。／Say the account is for living expenses.",
+          "選項": [
+            "問開戶用途 / 問房間格局 / 問下課時間",
+            "问开户用途 / 问房间户型 / 问下课时间",
+            "Ask the purpose of the account / Ask the room layout / Ask when class ends"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "The account is intended for living expenses.",
+            "before": "You are at a bank counter. The teller begins speaking.",
+            "correct_feedback": "Say the account is for living expenses.",
+            "original_context": "The account is intended for living expenses.",
+            "response": "生活費のためです。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "这个账户预备用于生活费。",
+            "before": "你在银行柜台，工作人员开始说话。",
+            "correct_feedback": "说明生活费用途。",
+            "original_context": "这个账户预备用于生活费。",
+            "response": "生活費のためです。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "這個帳戶預定用於生活費。",
+            "before": "你在銀行窗口，行員開始說話。",
+            "correct_feedback": "說明生活費用途。",
+            "original_context": "這個帳戶預定用於生活費。",
+            "response": "生活費のためです。"
+          }
+        },
+        "解說": {
+          "en": "Say the account is for living expenses.",
+          "zh-Hans": "说明生活费用途。",
+          "zh-Hant": "說明生活費用途。"
+        },
+        "選項": [
+          "問開戶用途 / 問房間格局 / 問下課時間",
+          "问开户用途 / 问房间户型 / 问下课时间",
+          "Ask the purpose of the account / Ask the room layout / Ask when class ends"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask the purpose of the account",
+              "zh-Hans": "问开户用途",
+              "zh-Hant": "問開戶用途"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask the room layout",
+              "zh-Hans": "问房间户型",
+              "zh-Hant": "問房間格局"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask when class ends",
+              "zh-Hans": "问下课时间",
+              "zh-Hant": "問下課時間"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Say the account is for living expenses.",
+          "zh-Hans": "说明生活费用途。",
+          "zh-Hant": "說明生活費用途。"
+        },
+        "goal": {
+          "en": "You are at a bank counter. The teller begins speaking.",
+          "zh-Hans": "你在银行柜台，工作人员开始说话。",
+          "zh-Hant": "你在銀行窗口，行員開始說話。"
+        },
+        "id": "bank-account-opening.purpose",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "bank-account-opening.purpose.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "口座は何にお使いになりますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "bank-account-opening.purpose.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "口座を開く目的を教えてください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "bank-account-opening.purpose.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "この口座のご利用目的は何ですか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "生活費のためです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "The account is intended for living expenses.",
+            "zh-Hans": "这个账户预备用于生活费。",
+            "zh-Hant": "這個帳戶預定用於生活費。"
+          },
+          "before": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "bank-account-opening.purpose",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674",
+          "visual_source": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "bank-account-opening",
+          "join_question_id": "bank-account-opening.purpose",
+          "join_scene": "bank-account-opening"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.response.mp3",
+              "audio_pointer": "/0/scenes/0/questions/4/audio/3",
+              "audio_sha256": "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/0/questions/4/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "生活費のためです。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/data.json",
+          "data_sha256": "68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/manifest.json",
+          "manifest_sha256": "0ea259353b611c31d3efed70310ff48597f8693122863a82d4c01d22f87bf26f",
+          "question_id": "bank-account-opening.purpose",
+          "question_version_sha256": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "bank-account-opening.card-delivery",
+      "version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+      "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+      "receipt": {
+        "question_id": "bank-account-opening.card-delivery",
+        "version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+        "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:15.723Z"
+      },
+      "context": {
+        "en": {
+          "before": "Your current home address matches your registered address.",
+          "correct_feedback": "In this example, the card will be mailed to the registered address; check with your bank for actual arrangements.",
+          "correct_feedback_after_incorrect": "In this example, the card will be mailed to the registered address; check with your bank for actual arrangements.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你的现居地址与银行登记地址相同。",
+          "correct_feedback": "本例卡片会寄到登记地址；实际以银行通知为准。",
+          "correct_feedback_after_incorrect": "本例卡片会寄到登记地址；实际以银行通知为准。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你的現居住址與銀行登記住址相同。",
+          "correct_feedback": "本例卡片會寄到登記住址；實際以銀行通知為準。",
+          "correct_feedback_after_incorrect": "本例卡片會寄到登記住址；實際以銀行通知為準。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "キャッシュカードはご住所に郵送します。／カードはご登録の住所へお送りします。／キャッシュカードはご自宅にお届けします。",
+        "回應": "わかりました。",
+        "解說": "本例卡片會寄到登記住址；實際以銀行通知為準。／本例卡片会寄到登记地址；实际以银行通知为准。／In this example, the card will be mailed to the registered address; check with your bank for actual arrangements.",
+        "選項": [
+          "卡寄至登記住址 / 當場領卡 / 卡寄至學校",
+          "卡寄至登记地址 / 当场领卡 / 卡寄至学校",
+          "Card will be mailed to the registered address / Collect it immediately / Card will be mailed to school"
+        ]
+      },
+      "warning": "限定銀行案例；內容與音訊待審，正式 App 與音訊使用權尚未驗證。",
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Card will be mailed to the registered address",
+              "zh-Hans": "卡寄至登记地址",
+              "zh-Hant": "卡寄至登記住址"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Collect it immediately",
+              "zh-Hans": "当场领卡",
+              "zh-Hant": "當場領卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Card will be mailed to school",
+              "zh-Hans": "卡寄至学校",
+              "zh-Hant": "卡寄至學校"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "Your current home address matches your registered address.",
+          "zh-Hans": "你的现居地址与银行登记地址相同。",
+          "zh-Hant": "你的現居住址與銀行登記住址相同。"
+        },
+        "id": "bank-account-opening.card-delivery",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "キャッシュカードはご住所に郵送します。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "カードはご登録の住所へお送りします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "キャッシュカードはご自宅にお届けします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "わかりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "Your current home address matches your registered address.",
+            "zh-Hans": "你的现居地址与银行登记地址相同。",
+            "zh-Hant": "你的現居住址與銀行登記住址相同。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "bank-account-opening",
+          "join_question_id": "bank-account-opening.card-delivery",
+          "join_scene": "bank-account-opening"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p3-fast-mix.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.response.mp3",
+              "audio_sha256": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "わかりました。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-bank-realistic-v3-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/5/audio/3",
+              "source_review_sha256": "7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a",
+              "speaker": null,
+              "speed": null,
+              "text": "わかりました。",
+              "visual_question_version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.response.mp3",
+              "audio_pointer": "/0/scenes/0/questions/5/audio/3",
+              "audio_sha256": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/0/questions/5/review_text/回應",
+              "status": "evidence_linked",
+              "text": "わかりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    }
+  ],
+  "accepted_ja_interface_2026_12_18": {
+    "authorization": "使用者在對話中確認日本銀行日文介面六項通過；僅限固定候選各題介面文字，原候選文件內歷史 status 不代表後續回覆無效。",
+    "source_file": "accepted-ja-interface-source-2026-12-18.json",
+    "source_sha256": "6face8a50a7a83e1bfd2bd2d059772df63e0615e7d87b28312f6609a725095f8",
+    "prior_sidecar_sha256": "18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179",
+    "questions": [
+      {
+        "question_id": "bank-account-opening.service",
+        "version_sha256": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+        "before_ja": "銀行の窓口で、行員が話し始めます。",
+        "choices": [
+          {
+            "id": null,
+            "text_ja": "何の手続きをするか尋ねている"
+          },
+          {
+            "id": null,
+            "text_ja": "どこに住んでいるか尋ねている"
+          },
+          {
+            "id": null,
+            "text_ja": "何時に出発するか尋ねている"
+          }
+        ],
+        "correct_choice_id": null,
+        "correct_feedback_ja": "口座を開きたいと伝えます。",
+        "incorrect_prefix_ja": "今回は不正解です。",
+        "correct_feedback_after_incorrect_ja": "口座を開きたいと伝えます。",
+        "after_correct_context_ja": "この例では、生活費用の口座を開きたいと考えています。",
+        "action_ja": null,
+        "spoken_response_original_ja": "口座を開きたいです。",
+        "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+        "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+        "historical_nested_choice_ids": [],
+        "historical_nested_correct_choice_id": null
+      },
+      {
+        "question_id": "bank-account-opening.documents",
+        "version_sha256": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "before_ja": "銀行の窓口で、行員が話し始めます。",
+        "choices": [
+          {
+            "id": null,
+            "text_ja": "在留カードと学生証を求めている"
+          },
+          {
+            "id": null,
+            "text_ja": "パスポートだけを求めている"
+          },
+          {
+            "id": null,
+            "text_ja": "家賃の領収書を求めている"
+          }
+        ],
+        "correct_choice_id": null,
+        "correct_feedback_ja": "在留カードと学生証を提示します。",
+        "incorrect_prefix_ja": null,
+        "correct_feedback_after_incorrect_ja": null,
+        "after_correct_context_ja": "自分の在留カードと学生証を持っています。",
+        "action_ja": "両方の証明書を提示します。",
+        "spoken_response_original_ja": "こちらです。",
+        "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+        "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+        "historical_nested_choice_ids": [],
+        "historical_nested_correct_choice_id": null
+      },
+      {
+        "question_id": "bank-account-opening.seal-signature-guidance",
+        "version_sha256": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+        "before_ja": "印鑑を持参し、あらかじめ窓口にサインが使えるか尋ねました。",
+        "choices": [
+          {
+            "id": null,
+            "text_ja": "印鑑を用意し、サインが使えるかは確認待ち"
+          },
+          {
+            "id": null,
+            "text_ja": "印鑑を用意し、サインは既に断られた"
+          },
+          {
+            "id": null,
+            "text_ja": "サインだけでよく、印鑑は不要"
+          }
+        ],
+        "correct_choice_id": null,
+        "correct_feedback_ja": "印鑑を用意してください。サインが使えるかは別途確認します。サインが認められた、または断られたという意味ではありません。",
+        "incorrect_prefix_ja": "今回は不正解です。",
+        "correct_feedback_after_incorrect_ja": "印鑑を用意してください。サインが使えるかは別途確認します。サインが認められた、または断られたという意味ではありません。",
+        "after_correct_context_ja": null,
+        "action_ja": null,
+        "spoken_response_original_ja": "はい、印鑑を持っています。",
+        "timing_note": "原資料未提供具體動作或答後例子。",
+        "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+        "historical_nested_choice_ids": [],
+        "historical_nested_correct_choice_id": null
+      },
+      {
+        "question_id": "bank-account-opening.address",
+        "version_sha256": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+        "before_ja": "目の前に架空の書類とペンがあります。",
+        "choices": [
+          {
+            "id": null,
+            "text_ja": "住所と電話番号を記入する"
+          },
+          {
+            "id": null,
+            "text_ja": "学校名を記入する"
+          },
+          {
+            "id": null,
+            "text_ja": "パスポート番号を記入する"
+          }
+        ],
+        "correct_choice_id": null,
+        "correct_feedback_ja": "住所と電話番号を記入します。",
+        "incorrect_prefix_ja": null,
+        "correct_feedback_after_incorrect_ja": null,
+        "after_correct_context_ja": "目の前に架空の書類とペンがあります。",
+        "action_ja": "架空の情報で住所と電話番号を記入する様子を示します。実際の個人情報は入力しません。",
+        "spoken_response_original_ja": null,
+        "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+        "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+        "historical_nested_choice_ids": [],
+        "historical_nested_correct_choice_id": null
+      },
+      {
+        "question_id": "bank-account-opening.purpose",
+        "version_sha256": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+        "before_ja": "銀行の窓口で、行員が話し始めます。",
+        "choices": [
+          {
+            "id": null,
+            "text_ja": "口座開設の目的を尋ねている"
+          },
+          {
+            "id": null,
+            "text_ja": "部屋の間取りを尋ねている"
+          },
+          {
+            "id": null,
+            "text_ja": "授業が終わる時間を尋ねている"
+          }
+        ],
+        "correct_choice_id": null,
+        "correct_feedback_ja": "生活費のためと説明します。",
+        "incorrect_prefix_ja": null,
+        "correct_feedback_after_incorrect_ja": null,
+        "after_correct_context_ja": "この口座は生活費に使う予定です。",
+        "action_ja": null,
+        "spoken_response_original_ja": "生活費のためです。",
+        "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+        "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+        "historical_nested_choice_ids": [],
+        "historical_nested_correct_choice_id": null
+      },
+      {
+        "question_id": "bank-account-opening.card-delivery",
+        "version_sha256": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "before_ja": "現在の住所は銀行に登録した住所と同じです。",
+        "choices": [
+          {
+            "id": null,
+            "text_ja": "カードは登録住所に郵送される"
+          },
+          {
+            "id": null,
+            "text_ja": "その場でカードを受け取る"
+          },
+          {
+            "id": null,
+            "text_ja": "カードは学校に郵送される"
+          }
+        ],
+        "correct_choice_id": null,
+        "correct_feedback_ja": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
+        "incorrect_prefix_ja": "今回は不正解です。",
+        "correct_feedback_after_incorrect_ja": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
+        "after_correct_context_ja": null,
+        "action_ja": null,
+        "spoken_response_original_ja": "わかりました。",
+        "timing_note": "原資料未提供具體動作或答後例子。",
+        "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+        "historical_nested_choice_ids": [],
+        "historical_nested_correct_choice_id": null
+      }
+    ],
+    "limitations": "三語題級、日文介面、音訊、實際時序、身份資格及 App 各自保留邊界；正選 ID 不以日文選項順序推定。schema3 無日文選項或題前答後分離欄位，不寫成已接正式 UI。"
+  },
+  "final_audio_rebind_2026_12_18": {
+    "evidence": "final-student-audio-rebind-2026-12-18.json",
+    "evidence_sha256": "3d27becfd94a7b7b465219f5ed6e1aa2ea8d17cc2171e655435b9b37d9a96669",
+    "main_scene_sha256": "14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c",
+    "accepted_p2_scene_sha256": "3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2",
+    "previous_sidecar_sha256": "a0fca76a865d063e49e55cc32aa41e56c9a2df600ecfd289695c56a7be231979",
+    "scope": "僅 documents p1/p2 與既有接受 Kore p2；card-delivery p3 待審，不擴大免重聽。"
+  },
+  "followup_final_rebind_2026_12_18": {
+    "evidence": "followup-final-rebind-evidence.json",
+    "sha256": "517359e48b90e4a6f37f6e2e422cc23994b3a26725f46ed23a1b9a2ffef666a7",
+    "main_scene_sha256": "128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393",
+    "p2_scene_sha256": "24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781",
+    "prior_sidecar_sha256": "655864607d0f05b9e57088cb2c23e65aa29480bd152cc7226855b3cb2d893e5c",
+    "scope": "card-delivery p1/p2 音檔接線；p3 待審、Kore p2 原決定不外推。"
+  },
+  "kore_p2_main_final_rebind_2026_12_18": {
+    "scene_sha256": "fa96bcc4ab8632901097c852f8302a704db7317b5c390b95d780653be821f000",
+    "prior_scene_sha256": "128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393",
+    "merge_evidence_sha256": "4471a251b3377602c0f912d03b9495305a89c34d1977401692dfd84d58909ef9",
+    "prior_bank_rebind_sha256": "517359e48b90e4a6f37f6e2e422cc23994b3a26725f46ed23a1b9a2ffef666a7",
+    "prior_sidecar_sha256": "cfc173c5c7fb1f54ac1466b9a7896276c30fc628d93c620383b1fa91b856bbcf",
+    "scope": "兩段 Kore p2 已按聲音收件合入；新 ID 為提案，usedPhrasingIds 相容待核；card p3 待審及既有免重聽範圍不變。"
+  },
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "d89c2aae726dcde4ebeda6bab78ce415a241925adfbe18fe05c5cfdde93c4db5",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "fa96bcc4ab8632901097c852f8302a704db7317b5c390b95d780653be821f000",
+        "current_scene_sha256": "0d7d73f2ea5db302e22ebf0634b77f9c4566ef1aaa37d9fa6c6f6066ea8398fd"
+      },
+      {
+        "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "prior_scene_sha256": "24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781",
+        "current_scene_sha256": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+  },
+  "response_audio_extra_rebind_2026_12_18": {
+    "evidence": "response-audio-extra-rebind-2026-12-18.json",
+    "evidence_sha256": "a810254ff3b06f0c51a5b858aa553b7b52147c4062f9a555ae8426ac9b5b440e",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "0d7d73f2ea5db302e22ebf0634b77f9c4566ef1aaa37d9fa6c6f6066ea8398fd",
+        "current_scene_sha256": "9a15631a971d5be9a65cf8be363eea1fc0b64ef1de9e13592c44b95b1c20d974"
+      },
+      {
+        "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "prior_scene_sha256": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7",
+        "current_scene_sha256": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+  },
+  "role_proposal_2026_12_18": {
+    "evidence": "role-proposal-evidence-2026-12-18.json",
+    "evidence_sha256": "88535951e78314c1f3edb7f4b54b9f0987ade57ee9fd21485431d83d22e357fb",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "9a15631a971d5be9a65cf8be363eea1fc0b64ef1de9e13592c44b95b1c20d974",
+        "after_sha256": "e1c43c61ab3093048d2a3332391b96c16fd79cde9ccadb6a96711621d53dcea4"
+      },
+      {
+        "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "before_sha256": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013",
+        "after_sha256": "85c497d690748833d30518333efad004017464828600c7ca13b5751c0fc4bca4"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "purpose 開戶與使用目的語用待核；card-delivery p3 待審",
+    "p1_audio_limitation": "p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。"
+  }
+}

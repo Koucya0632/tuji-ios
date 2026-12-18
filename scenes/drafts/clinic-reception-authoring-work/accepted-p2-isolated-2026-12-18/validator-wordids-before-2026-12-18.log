@@ -1,0 +1,94 @@
+clinic-reception.first-visit.p1: role must be one of first | review, got undefined
+clinic-reception.first-visit.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.first-visit.p1: speed must be one of normal | fast, got undefined
+clinic-reception.first-visit.p1: ambience must be true or false
+clinic-reception.first-visit.p2: role must be one of first | review, got undefined
+clinic-reception.first-visit.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.first-visit.p2: speed must be one of normal | fast, got undefined
+clinic-reception.first-visit.p2: ambience must be true or false
+clinic-reception.first-visit.p3: role must be one of first | review, got undefined
+clinic-reception.first-visit.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.first-visit.p3: speed must be one of normal | fast, got undefined
+clinic-reception.first-visit.p3: ambience must be true or false
+clinic-reception.first-visit: needs exactly 1 first phrasing, has 0
+clinic-reception.first-visit: needs at least 2 review phrasings, has 0
+clinic-reception.first-visit: needs a review phrasing with speed fast and ambience true
+clinic-reception.first-visit: wordIds must be an array
+clinic-reception.insurance.phrasings[?]: phrasing id missing
+clinic-reception.insurance.phrasings[?]: phrasing id missing
+clinic-reception.insurance.phrasings[?]: phrasing id missing
+clinic-reception.insurance: needs exactly 1 first phrasing, has 0
+clinic-reception.insurance: needs at least 2 review phrasings, has 0
+clinic-reception.insurance: needs a review phrasing with speed fast and ambience true
+clinic-reception.insurance: wordIds must be an array
+clinic-reception.form.p1: role must be one of first | review, got undefined
+clinic-reception.form.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form.p1: speed must be one of normal | fast, got undefined
+clinic-reception.form.p1: ambience must be true or false
+clinic-reception.form.p2: role must be one of first | review, got undefined
+clinic-reception.form.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form.p2: speed must be one of normal | fast, got undefined
+clinic-reception.form.p2: ambience must be true or false
+clinic-reception.form.p3: role must be one of first | review, got undefined
+clinic-reception.form.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form.p3: speed must be one of normal | fast, got undefined
+clinic-reception.form.p3: ambience must be true or false
+clinic-reception.form: needs exactly 1 first phrasing, has 0
+clinic-reception.form: needs at least 2 review phrasings, has 0
+clinic-reception.form: needs a review phrasing with speed fast and ambience true
+clinic-reception.form: wordIds must be an array
+clinic-reception.temperature.p1: role must be one of first | review, got undefined
+clinic-reception.temperature.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.temperature.p1: speed must be one of normal | fast, got undefined
+clinic-reception.temperature.p1: ambience must be true or false
+clinic-reception.temperature.p2: role must be one of first | review, got undefined
+clinic-reception.temperature.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.temperature.p2: speed must be one of normal | fast, got undefined
+clinic-reception.temperature.p2: ambience must be true or false
+clinic-reception.temperature.p3: role must be one of first | review, got undefined
+clinic-reception.temperature.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.temperature.p3: speed must be one of normal | fast, got undefined
+clinic-reception.temperature.p3: ambience must be true or false
+clinic-reception.temperature: needs exactly 1 first phrasing, has 0
+clinic-reception.temperature: needs at least 2 review phrasings, has 0
+clinic-reception.temperature: needs a review phrasing with speed fast and ambience true
+clinic-reception.temperature: response.text is empty
+clinic-reception.wait.p1: role must be one of first | review, got undefined
+clinic-reception.wait.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.wait.p1: speed must be one of normal | fast, got undefined
+clinic-reception.wait.p1: ambience must be true or false
+clinic-reception.wait.p2: role must be one of first | review, got undefined
+clinic-reception.wait.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.wait.p2: speed must be one of normal | fast, got undefined
+clinic-reception.wait.p2: ambience must be true or false
+clinic-reception.wait.p3: role must be one of first | review, got undefined
+clinic-reception.wait.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.wait.p3: speed must be one of normal | fast, got undefined
+clinic-reception.wait.p3: ambience must be true or false
+clinic-reception.wait: needs exactly 1 first phrasing, has 0
+clinic-reception.wait: needs at least 2 review phrasings, has 0
+clinic-reception.wait: needs a review phrasing with speed fast and ambience true
+clinic-reception.wait: wordIds must be an array
+clinic-reception.payment.phrasings[?]: phrasing id missing
+clinic-reception.payment.phrasings[?]: phrasing id missing
+clinic-reception.payment.phrasings[?]: phrasing id missing
+clinic-reception.payment: needs exactly 1 first phrasing, has 0
+clinic-reception.payment: needs at least 2 review phrasings, has 0
+clinic-reception.payment: needs a review phrasing with speed fast and ambience true
+clinic-reception.payment: wordIds must be an array
+clinic-reception.next.p1: role must be one of first | review, got undefined
+clinic-reception.next.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.next.p1: speed must be one of normal | fast, got undefined
+clinic-reception.next.p1: ambience must be true or false
+clinic-reception.next.p2: role must be one of first | review, got undefined
+clinic-reception.next.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.next.p2: speed must be one of normal | fast, got undefined
+clinic-reception.next.p2: ambience must be true or false
+clinic-reception.next.p3: role must be one of first | review, got undefined
+clinic-reception.next.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.next.p3: speed must be one of normal | fast, got undefined
+clinic-reception.next.p3: ambience must be true or false
+clinic-reception.next: needs exactly 1 first phrasing, has 0
+clinic-reception.next: needs at least 2 review phrasings, has 0
+clinic-reception.next: needs a review phrasing with speed fast and ambience true
+clinic-reception.next: wordIds must be an array

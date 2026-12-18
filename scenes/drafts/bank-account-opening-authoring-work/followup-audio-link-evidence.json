@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb",
+  "prior_scene_sha256": "14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c",
+  "scene_sha256": "128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393",
+  "records": [
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 0,
+      "proposal_id": "bank-account-opening.card-delivery.draft-p1",
+      "text": "キャッシュカードはご住所に郵送します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6"
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 1,
+      "proposal_id": "bank-account-opening.card-delivery.draft-p2",
+      "text": "カードはご登録の住所へお送りします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864"
+    }
+  ],
+  "limitations": "draft ID 為提案；role/speaker 未猜。舊聲音保留，候選聽審與權利範圍不擴張。"
+}

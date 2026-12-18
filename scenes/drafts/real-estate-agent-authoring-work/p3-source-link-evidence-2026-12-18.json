@@ -1,0 +1,18 @@
+{
+  "releaseable": false,
+  "before_sha256": "3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498",
+  "after_sha256": "c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc",
+  "normalized_sha256": "d429da45c3c5feac12aa985465dc017bff4de7a9b4cfe88a84f80f930cae2af4",
+  "audio_evidence_sha256": "cd4d26a6355360eee954534f0110d0b0a970f53a13aaa5fcf5e4894e0800b4f5",
+  "entries": [
+    {
+      "id": "real-estate-agent.initial-cost-names.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/rent-fees-candidate-2026-12-02/manifest.json",
+      "manifest_sha256": "7ae07720efffefb4c6aee07cc988b82e34374c5e84bf1caff7e960118fa959b0",
+      "raw_sha256": "5d660c865972bb059342e570f3ff9a8ca8134d9ef933402d505c09537bdbe063",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "mix_sha256": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52"
+    }
+  ],
+  "scope": "candidate ID only; no assertion of historical ID/progress compatibility, user hearing acceptance, rights or App; prior audio retained"
+}

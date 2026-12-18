@@ -1,0 +1,27 @@
+{
+  "status": "content_candidate_not_adopted",
+  "question_id": "clinic-reception.insurance",
+  "source_scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+  "original_explanation": {
+    "zh-Hant": "出示資格確認書；其他人可使用適用的マイナ保険証。",
+    "zh-Hans": "出示资格确认书；其他人可使用适用的マイナ保険証。",
+    "en": "Show the qualification certificate; others may use an applicable My Number health insurance card."
+  },
+  "candidate_explanation": {
+    "zh-Hant": "本例請出示資格確認書；依個人情況，也可能使用適用的マイナ保険証。",
+    "zh-Hans": "本例请出示资格确认书；依个人情况，也可能使用适用的マイナ保険証。",
+    "en": "In this example, show the qualification certificate. Depending on the individual situation, an applicable My Number health insurance card may also be used."
+  },
+  "reason": "原文「其他人」可能暗示兩類人互不重疊；厚勞省明示符合特定條件者可能同時持有兩者。候選只消除排他暗示，不判個人資格或適用文件。",
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/10200000/001523536.pdf",
+    "section": "第 5 頁",
+    "checked_at": "2026-12-18 Asia/Tokyo",
+    "scope": "日本健康保險資格確認；文件所述同時持有須符合特定申請條件"
+  },
+  "limitations": [
+    "既有採用原文及音軌不改，候選須使用者／專業與母語複核",
+    "不推所有人都可持有或使用兩者",
+    "非個人資格判斷、正式 UI 或醫療制度驗收"
+  ]
+}

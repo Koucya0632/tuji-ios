@@ -1,0 +1,1064 @@
+{
+  "status": "isolated_review_draft",
+  "source_snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "records": [
+    {
+      "candidate_key": "party-size",
+      "status": "text_draft_not_published",
+      "headword": {
+        "en": "party size",
+        "en_ipa": "/ˈpɑːrti saɪz/",
+        "ja": "人数",
+        "ja_reading": "にんずう",
+        "ja_reading_segments": [
+          {
+            "text": "人数",
+            "reading": "にんずう"
+          }
+        ],
+        "zh-Hant": "人數"
+      },
+      "definition": {
+        "en": "The number of guests dining together as one party.",
+        "ja": "飲食店で同じ組として食事をする客の人数。",
+        "zh-Hant": "在餐廳同一組一起用餐的客人人數。"
+      },
+      "cefr": "A2（工作估計，待母語與教學複核）",
+      "examples": [
+        {
+          "en": "The party size is two.",
+          "ja": "人数は二人です。",
+          "zh-Hant": "人數是兩位。",
+          "en_spans": [
+            {
+              "text": "The ",
+              "tappable": false
+            },
+            {
+              "text": "party size",
+              "tappable": true,
+              "gloss": {
+                "en": "number of people",
+                "ja": "人数",
+                "zh-Hant": "人數"
+              }
+            },
+            {
+              "text": " is ",
+              "tappable": false
+            },
+            {
+              "text": "two",
+              "tappable": true,
+              "gloss": {
+                "en": "two people",
+                "ja": "二人",
+                "zh-Hant": "兩位"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "人数",
+              "tappable": true,
+              "gloss": {
+                "en": "number of people",
+                "ja": "人の数",
+                "zh-Hant": "人數"
+              },
+              "kana": "にんずう"
+            },
+            {
+              "text": "は",
+              "tappable": false
+            },
+            {
+              "text": "二人",
+              "tappable": true,
+              "gloss": {
+                "en": "two people",
+                "ja": "二名",
+                "zh-Hant": "兩位"
+              },
+              "kana": "ふたり"
+            },
+            {
+              "text": "です。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "Please tell us your party size before we find a table.",
+          "ja": "席を探す前に、人数を教えてください。",
+          "zh-Hant": "找座位前，請告訴我們人數。",
+          "en_spans": [
+            {
+              "text": "Please tell us",
+              "tappable": true,
+              "gloss": {
+                "en": "please tell us",
+                "ja": "教えてください",
+                "zh-Hant": "請告訴我們"
+              }
+            },
+            {
+              "text": " your ",
+              "tappable": false
+            },
+            {
+              "text": "party size",
+              "tappable": true,
+              "gloss": {
+                "en": "number of people",
+                "ja": "人数",
+                "zh-Hant": "人數"
+              }
+            },
+            {
+              "text": " before we ",
+              "tappable": false
+            },
+            {
+              "text": "find a table",
+              "tappable": true,
+              "gloss": {
+                "en": "find seating",
+                "ja": "席を探す",
+                "zh-Hant": "找座位"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "席",
+              "tappable": true,
+              "gloss": {
+                "en": "seat",
+                "ja": "座る場所",
+                "zh-Hant": "座位"
+              },
+              "kana": "せき"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "探す",
+              "tappable": true,
+              "gloss": {
+                "en": "look for",
+                "ja": "見つけようとする",
+                "zh-Hant": "尋找"
+              },
+              "kana": "さがす"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "、",
+              "tappable": false
+            },
+            {
+              "text": "人数",
+              "tappable": true,
+              "gloss": {
+                "en": "number of people",
+                "ja": "人の数",
+                "zh-Hant": "人數"
+              },
+              "kana": "にんずう"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "教えてください",
+              "tappable": true,
+              "gloss": {
+                "en": "please tell",
+                "ja": "知らせてください",
+                "zh-Hant": "請告訴"
+              },
+              "kana": "おしえてください"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "現有快照有限去重，不保證完整語義去重",
+        "母語、教學程度、圖片、音訊及權利待審",
+        "非正式 ID、未發布或接入 App",
+        "日語「人数」可泛指人數；本詞條限定餐廳用餐人數語境。"
+      ]
+    },
+    {
+      "candidate_key": "reservation",
+      "status": "text_draft_not_published",
+      "headword": {
+        "en": "reservation",
+        "en_ipa": "/ˌrezərˈveɪʃən/",
+        "ja": "予約",
+        "ja_reading": "よやく",
+        "ja_reading_segments": [
+          {
+            "text": "予約",
+            "reading": "よやく"
+          }
+        ],
+        "zh-Hant": "預約"
+      },
+      "definition": {
+        "en": "An arrangement made in advance to use a service or place.",
+        "ja": "店やサービスを前もって申し込むこと。",
+        "zh-Hant": "事先安排使用服務或場所。"
+      },
+      "cefr": "A2（工作估計，待母語與教學複核）",
+      "examples": [
+        {
+          "en": "I have booked the restaurant.",
+          "ja": "店を予約しています。",
+          "zh-Hant": "我已預訂這家餐廳。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "have booked",
+              "tappable": true,
+              "gloss": {
+                "en": "have reserved",
+                "ja": "予約している",
+                "zh-Hant": "已預訂"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "restaurant",
+              "tappable": true,
+              "gloss": {
+                "en": "restaurant",
+                "ja": "飲食店",
+                "zh-Hant": "餐廳"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "店",
+              "tappable": true,
+              "gloss": {
+                "en": "restaurant",
+                "ja": "飲食店",
+                "zh-Hant": "餐廳"
+              },
+              "kana": "みせ"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "予約しています",
+              "tappable": true,
+              "gloss": {
+                "en": "have booked",
+                "ja": "前もって予約している",
+                "zh-Hant": "已預訂"
+              },
+              "kana": "よやくしています"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I checked my reservation before leaving home.",
+          "ja": "家を出る前に予約を確認しました。",
+          "zh-Hant": "出門前我確認了預約。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "checked",
+              "tappable": true,
+              "gloss": {
+                "en": "checked",
+                "ja": "確認した",
+                "zh-Hant": "確認了"
+              }
+            },
+            {
+              "text": " my ",
+              "tappable": false
+            },
+            {
+              "text": "reservation",
+              "tappable": true,
+              "gloss": {
+                "en": "booking",
+                "ja": "予約",
+                "zh-Hant": "預約"
+              }
+            },
+            {
+              "text": " before ",
+              "tappable": false
+            },
+            {
+              "text": "leaving home",
+              "tappable": true,
+              "gloss": {
+                "en": "leaving home",
+                "ja": "家を出る",
+                "zh-Hant": "出門"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "家",
+              "tappable": true,
+              "gloss": {
+                "en": "home",
+                "ja": "住んでいる所",
+                "zh-Hant": "家"
+              },
+              "kana": "いえ"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "出る",
+              "tappable": true,
+              "gloss": {
+                "en": "leave",
+                "ja": "出発する",
+                "zh-Hant": "離開"
+              },
+              "kana": "でる"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "予約",
+              "tappable": true,
+              "gloss": {
+                "en": "reservation",
+                "ja": "事前の申し込み",
+                "zh-Hant": "預約"
+              },
+              "kana": "よやく"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "確認しました",
+              "tappable": true,
+              "gloss": {
+                "en": "checked",
+                "ja": "確かめた",
+                "zh-Hant": "確認了"
+              },
+              "kana": "かくにんしました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "現有快照有限去重，不保證完整語義去重",
+        "母語、教學程度、圖片、音訊及權利待審",
+        "非正式 ID、未發布或接入 App"
+      ]
+    },
+    {
+      "candidate_key": "name",
+      "status": "text_draft_not_published",
+      "headword": {
+        "en": "name",
+        "en_ipa": "/neɪm/",
+        "ja": "名前",
+        "ja_reading": "なまえ",
+        "ja_reading_segments": [
+          {
+            "text": "名前",
+            "reading": "なまえ"
+          }
+        ],
+        "zh-Hant": "名字"
+      },
+      "definition": {
+        "en": "A word used to identify a person.",
+        "ja": "人を呼んだり区別したりするための言葉。",
+        "zh-Hant": "用來稱呼或辨識一個人的名稱。"
+      },
+      "cefr": "A2（工作估計，待母語與教學複核）",
+      "examples": [
+        {
+          "en": "My name is Mei.",
+          "ja": "私の名前はメイです。",
+          "zh-Hant": "我的名字是梅。",
+          "en_spans": [
+            {
+              "text": "My ",
+              "tappable": false
+            },
+            {
+              "text": "name",
+              "tappable": true,
+              "gloss": {
+                "en": "name",
+                "ja": "名前",
+                "zh-Hant": "名字"
+              }
+            },
+            {
+              "text": " is ",
+              "tappable": false
+            },
+            {
+              "text": "Mei",
+              "tappable": true,
+              "gloss": {
+                "en": "a fictional name",
+                "ja": "架空の名前",
+                "zh-Hant": "虛構名字"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "私",
+              "tappable": true,
+              "gloss": {
+                "en": "I",
+                "ja": "自分",
+                "zh-Hant": "我"
+              },
+              "kana": "わたし"
+            },
+            {
+              "text": "の",
+              "tappable": false
+            },
+            {
+              "text": "名前",
+              "tappable": true,
+              "gloss": {
+                "en": "name",
+                "ja": "人の名前",
+                "zh-Hant": "名字"
+              },
+              "kana": "なまえ"
+            },
+            {
+              "text": "は",
+              "tappable": false
+            },
+            {
+              "text": "メイ",
+              "tappable": true,
+              "gloss": {
+                "en": "a fictional name",
+                "ja": "架空の名前",
+                "zh-Hant": "虛構名字"
+              },
+              "kana": "めい"
+            },
+            {
+              "text": "です。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "Please write your name on the list.",
+          "ja": "一覧表に名前を書いてください。",
+          "zh-Hant": "請在名單上寫下名字。",
+          "en_spans": [
+            {
+              "text": "Please write",
+              "tappable": true,
+              "gloss": {
+                "en": "please write",
+                "ja": "書いてください",
+                "zh-Hant": "請寫"
+              }
+            },
+            {
+              "text": " your ",
+              "tappable": false
+            },
+            {
+              "text": "name",
+              "tappable": true,
+              "gloss": {
+                "en": "name",
+                "ja": "名前",
+                "zh-Hant": "名字"
+              }
+            },
+            {
+              "text": " on the ",
+              "tappable": false
+            },
+            {
+              "text": "list",
+              "tappable": true,
+              "gloss": {
+                "en": "list",
+                "ja": "一覧表",
+                "zh-Hant": "名單"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "一覧表",
+              "tappable": true,
+              "gloss": {
+                "en": "list",
+                "ja": "項目を並べた表",
+                "zh-Hant": "名單"
+              },
+              "kana": "いちらんひょう"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "名前",
+              "tappable": true,
+              "gloss": {
+                "en": "name",
+                "ja": "人の名前",
+                "zh-Hant": "名字"
+              },
+              "kana": "なまえ"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "書いてください",
+              "tappable": true,
+              "gloss": {
+                "en": "please write",
+                "ja": "書いてほしい",
+                "zh-Hant": "請寫"
+              },
+              "kana": "かいてください"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "現有快照有限去重，不保證完整語義去重",
+        "母語、教學程度、圖片、音訊及權利待審",
+        "非正式 ID、未發布或接入 App"
+      ]
+    },
+    {
+      "candidate_key": "waiting-time",
+      "status": "text_draft_not_published",
+      "headword": {
+        "en": "waiting time",
+        "en_ipa": "/ˈweɪtɪŋ taɪm/",
+        "ja": "待ち時間",
+        "ja_reading": "まちじかん",
+        "ja_reading_segments": [
+          {
+            "text": "待ち",
+            "reading": "まち"
+          },
+          {
+            "text": "時間",
+            "reading": "じかん"
+          }
+        ],
+        "zh-Hant": "等候時間"
+      },
+      "definition": {
+        "en": "The amount of time spent waiting.",
+        "ja": "待っている時間の長さ。",
+        "zh-Hant": "等候所花的時間。"
+      },
+      "cefr": "A2（工作估計，待母語與教學複核）",
+      "examples": [
+        {
+          "en": "The waiting time is short.",
+          "ja": "待ち時間は短いです。",
+          "zh-Hant": "等候時間很短。",
+          "en_spans": [
+            {
+              "text": "The ",
+              "tappable": false
+            },
+            {
+              "text": "waiting time",
+              "tappable": true,
+              "gloss": {
+                "en": "time spent waiting",
+                "ja": "待ち時間",
+                "zh-Hant": "等候時間"
+              }
+            },
+            {
+              "text": " is ",
+              "tappable": false
+            },
+            {
+              "text": "short",
+              "tappable": true,
+              "gloss": {
+                "en": "short",
+                "ja": "短い",
+                "zh-Hant": "短"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "待ち時間",
+              "tappable": true,
+              "gloss": {
+                "en": "waiting time",
+                "ja": "待つ時間",
+                "zh-Hant": "等候時間"
+              },
+              "kana": "まちじかん"
+            },
+            {
+              "text": "は",
+              "tappable": false
+            },
+            {
+              "text": "短い",
+              "tappable": true,
+              "gloss": {
+                "en": "short",
+                "ja": "長くない",
+                "zh-Hant": "短"
+              },
+              "kana": "みじかい"
+            },
+            {
+              "text": "です。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "We checked the waiting time before joining the queue.",
+          "ja": "列に並ぶ前に待ち時間を確認しました。",
+          "zh-Hant": "排隊前我們確認了等候時間。",
+          "en_spans": [
+            {
+              "text": "We ",
+              "tappable": false
+            },
+            {
+              "text": "checked",
+              "tappable": true,
+              "gloss": {
+                "en": "checked",
+                "ja": "確認した",
+                "zh-Hant": "確認了"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "waiting time",
+              "tappable": true,
+              "gloss": {
+                "en": "time spent waiting",
+                "ja": "待ち時間",
+                "zh-Hant": "等候時間"
+              }
+            },
+            {
+              "text": " before ",
+              "tappable": false
+            },
+            {
+              "text": "joining the queue",
+              "tappable": true,
+              "gloss": {
+                "en": "joining the line",
+                "ja": "列に並ぶ",
+                "zh-Hant": "排隊"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "列",
+              "tappable": true,
+              "gloss": {
+                "en": "queue",
+                "ja": "並んだ人の列",
+                "zh-Hant": "隊伍"
+              },
+              "kana": "れつ"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "並ぶ",
+              "tappable": true,
+              "gloss": {
+                "en": "join the queue",
+                "ja": "列に入る",
+                "zh-Hant": "排隊"
+              },
+              "kana": "ならぶ"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "待ち時間",
+              "tappable": true,
+              "gloss": {
+                "en": "waiting time",
+                "ja": "待つ時間",
+                "zh-Hant": "等候時間"
+              },
+              "kana": "まちじかん"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "確認しました",
+              "tappable": true,
+              "gloss": {
+                "en": "checked",
+                "ja": "確かめた",
+                "zh-Hant": "確認了"
+              },
+              "kana": "かくにんしました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "現有快照有限去重，不保證完整語義去重",
+        "母語、教學程度、圖片、音訊及權利待審",
+        "非正式 ID、未發布或接入 App"
+      ]
+    },
+    {
+      "candidate_key": "nearby",
+      "status": "text_draft_not_published",
+      "headword": {
+        "en": "nearby",
+        "en_ipa": "/ˌnɪrˈbaɪ/",
+        "ja": "近く",
+        "ja_reading": "ちかく",
+        "ja_reading_segments": [
+          {
+            "text": "近く",
+            "reading": "ちかく"
+          }
+        ],
+        "zh-Hant": "附近"
+      },
+      "definition": {
+        "en": "In or to a place not far away.",
+        "ja": "距離があまり離れていない場所。",
+        "zh-Hant": "距離不遠的地方。"
+      },
+      "cefr": "A2（工作估計，待母語與教學複核）",
+      "examples": [
+        {
+          "en": "There is a café nearby.",
+          "ja": "近くにカフェがあります。",
+          "zh-Hant": "附近有一家咖啡店。",
+          "en_spans": [
+            {
+              "text": "There is a ",
+              "tappable": false
+            },
+            {
+              "text": "café",
+              "tappable": true,
+              "gloss": {
+                "en": "café",
+                "ja": "カフェ",
+                "zh-Hant": "咖啡店"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "nearby",
+              "tappable": true,
+              "gloss": {
+                "en": "not far away",
+                "ja": "近くに",
+                "zh-Hant": "附近"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "近く",
+              "tappable": true,
+              "gloss": {
+                "en": "nearby",
+                "ja": "遠くない場所",
+                "zh-Hant": "附近"
+              },
+              "kana": "ちかく"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "カフェ",
+              "tappable": true,
+              "gloss": {
+                "en": "café",
+                "ja": "喫茶店",
+                "zh-Hant": "咖啡店"
+              },
+              "kana": "かふぇ"
+            },
+            {
+              "text": "が",
+              "tappable": false
+            },
+            {
+              "text": "あります",
+              "tappable": true,
+              "gloss": {
+                "en": "there is",
+                "ja": "存在する",
+                "zh-Hant": "有"
+              },
+              "kana": "あります"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "We waited nearby until the shop opened.",
+          "ja": "店が開くまで近くで待ちました。",
+          "zh-Hant": "我們在附近等到店開門。",
+          "en_spans": [
+            {
+              "text": "We ",
+              "tappable": false
+            },
+            {
+              "text": "waited",
+              "tappable": true,
+              "gloss": {
+                "en": "waited",
+                "ja": "待った",
+                "zh-Hant": "等候"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "nearby",
+              "tappable": true,
+              "gloss": {
+                "en": "not far away",
+                "ja": "近くで",
+                "zh-Hant": "附近"
+              }
+            },
+            {
+              "text": " until the ",
+              "tappable": false
+            },
+            {
+              "text": "shop opened",
+              "tappable": true,
+              "gloss": {
+                "en": "shop opened",
+                "ja": "店が開いた",
+                "zh-Hant": "店開門"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "店",
+              "tappable": true,
+              "gloss": {
+                "en": "shop",
+                "ja": "店舗",
+                "zh-Hant": "店"
+              },
+              "kana": "みせ"
+            },
+            {
+              "text": "が",
+              "tappable": false
+            },
+            {
+              "text": "開く",
+              "tappable": true,
+              "gloss": {
+                "en": "open",
+                "ja": "営業を始める",
+                "zh-Hant": "開門"
+              },
+              "kana": "あく"
+            },
+            {
+              "text": "まで",
+              "tappable": false
+            },
+            {
+              "text": "近く",
+              "tappable": true,
+              "gloss": {
+                "en": "nearby",
+                "ja": "遠くない場所",
+                "zh-Hant": "附近"
+              },
+              "kana": "ちかく"
+            },
+            {
+              "text": "で",
+              "tappable": false
+            },
+            {
+              "text": "待ちました",
+              "tappable": true,
+              "gloss": {
+                "en": "waited",
+                "ja": "待った",
+                "zh-Hant": "等候"
+              },
+              "kana": "まちました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "現有快照有限去重，不保證完整語義去重",
+        "母語、教學程度、圖片、音訊及權利待審",
+        "非正式 ID、未發布或接入 App"
+      ]
+    }
+  ]
+}

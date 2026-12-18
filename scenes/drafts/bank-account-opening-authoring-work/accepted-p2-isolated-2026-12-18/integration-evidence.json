@@ -1,0 +1,26 @@
+{
+  "releaseable": false,
+  "original_scene_sha256": "9decdc4ab094567439bcc178351451348cd6d709d886cc5155e6c72061f4006b",
+  "new_scene_sha256": "34bce20b2519642ae1e8ffc9479d1738c380813d94286de0e379c50154b682a9",
+  "binding_sha256": "bfbf4596ed03c458fcaaaa34ac376a50390bc5c35ce3eae5dafc1a97211e4d3e",
+  "changes": [
+    {
+      "id": "bank-account-opening.service.p2",
+      "old_audio_sha256": null,
+      "new_audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+      "candidate": "review-voice-candidates-2026-12-17/audio/bank-account-opening.service.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "not set: original phrasing schema incomplete"
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance.p2",
+      "old_audio_sha256": null,
+      "new_audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+      "candidate": "review-voice-candidates-2026-12-17/audio/bank-account-opening.seal-signature-guidance.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "not set: original phrasing schema incomplete"
+    }
+  ],
+  "p3": "original retained; accepted p3 dry not mixed or integrated",
+  "note": "Only isolated candidate changed; original scene and audio retained in parent. Some scene fields may remain incomplete."
+}

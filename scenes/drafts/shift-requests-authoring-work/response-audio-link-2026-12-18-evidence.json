@@ -1,0 +1,68 @@
+{
+  "scene": "shift-requests",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7",
+  "scene_sha256_after": "c80fc83ed1506963eb37979d44429b868132ac0252e9cb5a21d8b17171a49cc6",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-wh-01/audio-draft-v4-manifest.json",
+  "manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "selected_evidence_sha256": "6249093c9fbda36e8d82f05bd5c23e8e747b8adbdb465b28d3cbd834ebdb78fd",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "shift-requests.submit",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/59",
+      "audio": "shift-requests.submit.response.mp3"
+    },
+    {
+      "question_id": "shift-requests.day",
+      "text": "土曜日は入れます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/63",
+      "audio": "shift-requests.day.response.mp3"
+    },
+    {
+      "question_id": "shift-requests.cover",
+      "text": "水曜日、代われます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/67",
+      "audio": "shift-requests.cover.response.mp3"
+    },
+    {
+      "question_id": "shift-requests.advance",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+      "selection_pointer": "/clips/15",
+      "manifest_pointer": "/jobs/71",
+      "audio": "shift-requests.advance.response.mp3"
+    },
+    {
+      "question_id": "shift-requests.phone",
+      "text": "電話で連絡します。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6",
+      "selection_pointer": "/clips/19",
+      "manifest_pointer": "/jobs/75",
+      "audio": "shift-requests.phone.response.mp3"
+    },
+    {
+      "question_id": "shift-requests.roster",
+      "text": "金曜日の十七時ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16",
+      "selection_pointer": "/clips/23",
+      "manifest_pointer": "/jobs/79",
+      "audio": "shift-requests.roster.response.mp3"
+    }
+  ]
+}

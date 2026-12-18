@@ -1,0 +1,59 @@
+{
+  "record_type": "chat_decision_for_snapshot",
+  "decision_source": "使用者對話：日本銀行日文介面（6 項）通過",
+  "decision": "candidate_approved",
+  "scope": "僅六題固定頁面之日文介面候選；不代表音訊、App 實作、其他項目或發布獲准",
+  "snapshot_sha256": "35d522a9507907ba8177c657eeff954194440e90db9f790674eee272540175e8",
+  "page_version": "2026-12-18-v9",
+  "manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "items": [
+    {
+      "id": "bank-account-opening.service",
+      "candidate_metadata": {
+        "source_sha256": "37f7b9e7a2f639b9dd10a2c077170660b37f23c47aabfd810d2002c256bc0930",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.service"
+      }
+    },
+    {
+      "id": "bank-account-opening.documents",
+      "candidate_metadata": {
+        "source_sha256": "37f7b9e7a2f639b9dd10a2c077170660b37f23c47aabfd810d2002c256bc0930",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.documents"
+      }
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance",
+      "candidate_metadata": {
+        "source_sha256": "37f7b9e7a2f639b9dd10a2c077170660b37f23c47aabfd810d2002c256bc0930",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.seal-signature-guidance"
+      }
+    },
+    {
+      "id": "bank-account-opening.address",
+      "candidate_metadata": {
+        "source_sha256": "37f7b9e7a2f639b9dd10a2c077170660b37f23c47aabfd810d2002c256bc0930",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.address"
+      }
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "candidate_metadata": {
+        "source_sha256": "37f7b9e7a2f639b9dd10a2c077170660b37f23c47aabfd810d2002c256bc0930",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.purpose"
+      }
+    },
+    {
+      "id": "bank-account-opening.card-delivery",
+      "candidate_metadata": {
+        "source_sha256": "37f7b9e7a2f639b9dd10a2c077170660b37f23c47aabfd810d2002c256bc0930",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.card-delivery"
+      }
+    }
+  ]
+}

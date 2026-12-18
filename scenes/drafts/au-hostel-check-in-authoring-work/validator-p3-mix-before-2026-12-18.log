@@ -1,0 +1,24 @@
+exit 1
+au-hostel-check-in.passport.phrasings[?]: phrasing id missing
+au-hostel-check-in.passport.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-hostel-check-in.key-deposit.phrasings[?]: phrasing id missing
+au-hostel-check-in.key-deposit.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-hostel-check-in.key-deposit: wordIds must be an array
+au-hostel-check-in.checkout.phrasings[?]: phrasing id missing
+au-hostel-check-in.checkout.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-hostel-check-in.checkout: wordIds must be an array
+au-hostel-check-in.bed.phrasings[?]: phrasing id missing
+au-hostel-check-in.bed.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-hostel-check-in.bed: wordIds must be an array
+au-hostel-check-in.wifi.phrasings[?]: phrasing id missing
+au-hostel-check-in.wifi.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-hostel-check-in.wifi: wordIds must be an array
+au-hostel-check-in.kitchen.phrasings[?]: phrasing id missing
+au-hostel-check-in.kitchen.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-hostel-check-in.kitchen: wordIds must be an array

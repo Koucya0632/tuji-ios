@@ -1,0 +1,211 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "university-international-office.residence-copy",
+      "text": "在留カードのコピーを提出してください。",
+      "voice": null,
+      "sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+      "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/university-international-office.residence-copy.p1.mp3",
+      "working_file": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-international-office.residence-copy",
+      "text": "在留カードの写しを出してください。",
+      "voice": null,
+      "sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+      "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/university-international-office.residence-copy.p2.mp3",
+      "working_file": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-international-office.residence-copy",
+      "text": "在留カードのコピーをお願いします。",
+      "voice": null,
+      "sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+      "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/university-international-office.residence-copy.p3.mp3",
+      "working_file": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d.mp3"
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "type": "response",
+      "text": "こちらです。",
+      "voice": null,
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.response.mp3",
+      "working_file": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-international-office.photo",
+      "text": "学生証用の写真を提出してください。",
+      "voice": null,
+      "sha256": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.photo.p1.mp3",
+      "working_file": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-international-office.photo",
+      "text": "学生証に使う写真を出してください。",
+      "voice": null,
+      "sha256": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.photo.p2.mp3",
+      "working_file": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-international-office.photo",
+      "text": "学生証に使う写真をお願いします。",
+      "voice": null,
+      "sha256": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.photo.p3.mp3",
+      "working_file": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14.mp3"
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "type": "response",
+      "text": "こちらです。",
+      "voice": null,
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.photo.response.mp3",
+      "working_file": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-international-office.address",
+      "text": "日本での住所を登録してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.address.p1.mp3",
+      "working_file": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-international-office.address",
+      "text": "日本の住所を登録してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.address.p2.mp3",
+      "working_file": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-international-office.address",
+      "text": "日本で住んでいる住所を登録してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.address.p3.mp3",
+      "working_file": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-international-office.health-insurance",
+      "text": "国民健康保険には加入していますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.health-insurance.p1.mp3",
+      "working_file": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-international-office.health-insurance",
+      "text": "国保にはもう入りましたか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.health-insurance.p2.mp3",
+      "working_file": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-international-office.health-insurance",
+      "text": "国民健康保険への加入はお済みですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.health-insurance.p3.mp3",
+      "working_file": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e.mp3"
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "type": "response",
+      "text": "加入しています。",
+      "voice": null,
+      "sha256": "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.health-insurance.response.mp3",
+      "working_file": "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-international-office.student-insurance",
+      "text": "学生向け保険の説明を聞きますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.student-insurance.p1.mp3",
+      "working_file": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-international-office.student-insurance",
+      "text": "学生保険について説明を聞きたいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.student-insurance.p2.mp3",
+      "working_file": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-international-office.student-insurance",
+      "text": "学生保険の案内をお聞きになりますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.student-insurance.p3.mp3",
+      "working_file": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041.mp3"
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "type": "response",
+      "text": "お願いします。",
+      "voice": null,
+      "sha256": "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.student-insurance.response.mp3",
+      "working_file": "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "university-international-office.orientation",
+      "text": "オリエンテーションは月曜日の午前十時です。",
+      "voice": null,
+      "sha256": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.orientation.p1.mp3",
+      "working_file": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "university-international-office.orientation",
+      "text": "説明会は月曜の午前十時に始まります。",
+      "voice": null,
+      "sha256": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.orientation.p2.mp3",
+      "working_file": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "university-international-office.orientation",
+      "text": "月曜日の午前十時から説明会があります。",
+      "voice": null,
+      "sha256": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.orientation.p3.mp3",
+      "working_file": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86.mp3"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "type": "response",
+      "text": "月曜日の午前十時ですね。",
+      "voice": null,
+      "sha256": "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba",
+      "source": "scenes-jp-student-01/media-v1/audio/university-international-office.orientation.response.mp3",
+      "working_file": "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba.mp3"
+    }
+  ]
+}

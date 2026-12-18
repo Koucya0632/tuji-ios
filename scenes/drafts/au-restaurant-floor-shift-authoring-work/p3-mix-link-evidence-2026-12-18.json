@@ -1,0 +1,87 @@
+{
+  "releaseable": false,
+  "before_sha256": "f93c04263697c725e53829c0ee7f3823f3142e69356877c9973b030098a2852a",
+  "after_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+  "normalized_sha256": "62691ddabc118f003729d894c75e1f57b0ea8512a82286e9a5d322bfd1ddaa5c",
+  "audio_evidence_sha256": "cac32eb34aa65cca47acdfb101a98a1412da9e502321e2fceea6cd58be6d1436",
+  "entries": [
+    {
+      "id": "au-restaurant-floor-shift.party-size.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "619be4f5d0d828ed5ec5ed0c2a8496f6e943874fca41541129ff24d229f27083",
+      "fast_sha256": "27ea6071938be38b189c2f08de34fe5d93de44606bf1d7f366723797f7fc942b",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "52e2949fd944b6bd8ab2eae946b6b5605734b82d7dcfac6ebcc000f2092fd51b"
+    },
+    {
+      "id": "au-restaurant-floor-shift.menu.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "0d9c88cb78b5ef26a59d06ae7049d45a931bf6867b36eaa983ba07568ce1a4a4",
+      "fast_sha256": "b500f0b69f97abff8804a193ef39f75198c351f359c86e15396a72e92274bd15",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "58793a2304c95a6fef23a1a9a47c65b064eb0069fa64cbe311c2b8e5439e93b6"
+    },
+    {
+      "id": "au-restaurant-floor-shift.ready.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "ecd25834e29fe274e846a4538d62399078776fcdfcff185722c4199753f17949",
+      "fast_sha256": "ca130a236d3ac26b2187f63df6e557cdebba8c394537dee54ae59098fc370de8",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "f987ceba1027283bcaa2dbf53fc67f18a3eb7fc8ef60f91861847325e1334d3d"
+    },
+    {
+      "id": "au-restaurant-floor-shift.tap-water.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "89158d99bdd0aaaa45b152be03ce5cafd5e50603d8652900edd743c8c2f740c5",
+      "fast_sha256": "08e4dfbba1adc59dea3e1f6e6c3d1a3b6800272b397bb82ecb29660a7dc0ce23",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "4e08626dc04f55bbe97a7cf459f3c5bfb91931c8296c184b1ab24c10d8f7075e"
+    },
+    {
+      "id": "au-restaurant-floor-shift.split-bill.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "00b37707b8d3c9875c7508d1b55ffdfa8f7dd4bc1031ca869df3e156b03d9fb9",
+      "fast_sha256": "9dc0dc2713c1e8c999961f903811ca5ba99c3d381f1af3e51338854eab6437f0",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "d786d22aab98a3bd914d5049bd82b5b326e054aadab89b9613fc8eaad94437b5"
+    },
+    {
+      "id": "au-restaurant-floor-shift.gluten.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "1b4b964c729c2b5246741ffaaee9fd6d54fbf3cdaa6ef565e469183b4e9e336d",
+      "fast_sha256": "b8591a562cce8985fc8fc7c6dd278c71182c5d930c54e3c99d39b651037de003",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "9f9ca5d6de2833e27f17bc9d6d2d75ba81c32123f8283f4353690b67348faca7"
+    },
+    {
+      "id": "au-restaurant-floor-shift.table-ready.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "3710debe2280ac9af1db9f823200cb8313ea642edc924b69695ae443f6920613",
+      "fast_sha256": "6b12d370df215ecf69e70f24e880eebf8fa61887651da8440f7d9637f35500f4",
+      "bed_sha256": "f71e5ea777bf638095ec6c1e728f8f270811d89d365c90dbf108edb875a55d03",
+      "mix_sha256": "20f7bb3df8fac48638909fe0ae3c38638de5b948fc74dc741d017ef807197b5c"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

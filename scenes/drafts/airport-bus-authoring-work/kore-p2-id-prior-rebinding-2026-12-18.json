@@ -1,0 +1,8 @@
+{
+  "releaseable": false,
+  "old_scene_sha256": "ff1aca7d1be8aba66043db75175d5b241cc07815eb5483e1843e510ac38f332d",
+  "new_scene_sha256": "6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f",
+  "prior_rebinding_sha256": "649ebff5f4686f1842fd49d979197414b2fc876552c06319f7748b70407a8b81",
+  "id_evidence_sha256": "74d6b99000f95fdabc9992d761fdbd335cf416fb47e10a69b9758305d90c8065",
+  "scope": "only proposal IDs changed; usedPhrasingIds and prior progress compatibility unverified"
+}

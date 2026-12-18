@@ -1,0 +1,68 @@
+{
+  "status": "unreviewed_isolated_not_releasable",
+  "sourceSceneSha256": "fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d",
+  "provider": "Google Cloud Text-to-Speech",
+  "locale": "ja-JP",
+  "voice": "ja-JP-Chirp3-HD-Kore",
+  "encoding": "MP3",
+  "background": "none",
+  "cost": "unknown",
+  "records": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_index": 1,
+      "source_label": "p2",
+      "text": "こちらのクリニックは初めてですか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/clinic-reception.first-visit.p2.new-kore.mp3",
+      "bytes": 9984,
+      "sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_index": 2,
+      "source_label": "p3",
+      "text": "当院の受診は初めてでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/clinic-reception.first-visit.p3.new-kore.mp3",
+      "bytes": 7968,
+      "sha256": "0bddcb2b6d9e3ad3a399aa45d9c21429f51061bee4b5f3711fb6e6a963ef903e",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "phrasing_index": 1,
+      "source_label": "p2",
+      "text": "問診票に記入をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/clinic-reception.form.p2.new-kore.mp3",
+      "bytes": 9504,
+      "sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "phrasing_index": 2,
+      "source_label": "p3",
+      "text": "この問診票をお書きください。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/clinic-reception.form.p3.new-kore.mp3",
+      "bytes": 7104,
+      "sha256": "3b9f848aa05fc3b11c6a051103cd40611833d7219c3c42a655c5f1100e6e2a54",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    }
+  ]
+}

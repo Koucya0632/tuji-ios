@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-resort-housekeeping-realistic-review-v1",
+  "exported_at": "2026-12-07T13:15:53.429Z",
+  "entries": [
+    {
+      "question_id": "resort-housekeeping-shift.checkout",
+      "version_sha256": "fdcf3bc5a9e09191a5961378428b6f64fa1f3e45134b2bd444544cbb8ee94f62",
+      "source_version": "5f2d63124d808f7a700494349e5d362dc68b745da5cf1bb4a3f4db8332622340",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:13:54.881Z"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.stayover",
+      "version_sha256": "8fc5c1d74addd92c6ea61e53f95e414b86ca229afd899fde1922f9daffcfa97b",
+      "source_version": "ffaea545459c242e08e6491ee362f3234a7d3fafa2576a3093bcd43d8236358e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:14:13.880Z"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.supplies",
+      "version_sha256": "e009f1ec3c3c663f280af030ff53ed95eb4ecd61d630046c1119e9534e651a02",
+      "source_version": "600a040561d26c311fa24fd744b086e58b10a7cad859309178a4ac4f47c62f31",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:14:44.596Z"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.futon",
+      "version_sha256": "b0c994b448462472f35b7d040f67caa171c0649504e8d07833fe801923cdf65b",
+      "source_version": "3e6d308fffb1275b5dba3ebb779b3b628243782834dcb1e243920b3b1b0d1e5c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:15:00.546Z"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.towel",
+      "version_sha256": "eb9a2ca19ec48066debb39f33c79594787522313612f0816d3c344aeea2d78c4",
+      "source_version": "b5754a02290437be2da3a46d2c509da044022c66871433342acb0409afbc45b5",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:15:33.579Z"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.bath",
+      "version_sha256": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526",
+      "source_version": "5f509d3e579b5ff99a91c2cf8618700885a1cc18fd1fcb2c89660436c41fae95",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:15:48.645Z"
+    }
+  ]
+}

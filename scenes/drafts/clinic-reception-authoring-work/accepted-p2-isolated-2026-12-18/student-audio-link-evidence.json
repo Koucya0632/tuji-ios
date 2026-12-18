@@ -1,0 +1,70 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "normalized_sha256": "9e94aaa9147221b48e712c65a53ad6d3e90b34163052d9f78a0cc00818422390",
+  "audio_evidence_sha256": "afe4f5b5c6ceafc454df7d3e70a8cc92e4755538b1d689a868f5f71a6002633f",
+  "before_scene_sha256": "2dd75667ce53d03396efa82860ef1b7980c098dac471eee76dfbdf250ec1fc7f",
+  "scene_sha256": "f767a9cf97e9897de247c5922537f5ab49a9a9f1ebd8d389aad148bc60b6c127",
+  "records": [
+    {
+      "question_id": "clinic-reception.insurance",
+      "index": 0,
+      "phrasing_id": "clinic-reception.insurance.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "資格確認書を見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+      "source_file": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/audio/86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb.mp3"
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "index": 1,
+      "phrasing_id": "clinic-reception.insurance.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "資格確認書をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+      "source_file": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/audio/3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a.mp3"
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "index": 2,
+      "phrasing_id": "clinic-reception.insurance.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "資格確認書をご提示ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+      "source_file": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/audio/d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa.mp3"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "index": 0,
+      "phrasing_id": "clinic-reception.payment.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "お会計は千円です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+      "source_file": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/audio/e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc.mp3"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "index": 1,
+      "phrasing_id": "clinic-reception.payment.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "お支払いは千円になります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+      "source_file": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/audio/d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87.mp3"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "index": 2,
+      "phrasing_id": "clinic-reception.payment.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "お会計、千円をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+      "source_file": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/audio/4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574.mp3"
+    }
+  ],
+  "limitations": "role/speaker 不猜；提案 ID 不代表歷史已發布；bytes 不等同聽審、權利或 App 驗收。"
+}

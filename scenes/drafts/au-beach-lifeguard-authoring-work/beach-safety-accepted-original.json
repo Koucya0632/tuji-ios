@@ -1,0 +1,114 @@
+{
+  "schema": "tuji-au-beach-safety-accepted-review-v1",
+  "exported_at": "2026-12-15T05:44:04.064Z",
+  "entries": [
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "version_sha256": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4",
+      "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:41:45.335Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "version_sha256": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e",
+      "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:42:17.218Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "version_sha256": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed",
+      "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:42:35.000Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "version_sha256": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a",
+      "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:42:50.934Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+      "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:08.216Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "version_sha256": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec",
+      "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:26.432Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "version_sha256": "806b09970a42abc03934b6bd6b3759f9e059918a439dee85ec765afa5893e1ec",
+      "source_version": "418333fc48eb95aec5d03ea6b3490d99554fba16d91fef610b7516c63949fdd3",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:32.448Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+      "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:39.065Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "version_sha256": "e78b67283a411599d7e09a3d188f449f132f2f85948cb71c5efb941916a64b5a",
+      "source_version": "62916e5d621173f91255da3ebdbabb887aad01a3f301387969a0978205fa9284",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:44.216Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "version_sha256": "b42d931f1586aff31b11bd36ede4fb37dc1694aa96371003bbd1622b5ac1f5ed",
+      "source_version": "65683bfd1f2e00702a5d2efdead0e6779f62b90fb06f3a834c8af5ef02836cdd",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:53.398Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "version_sha256": "ca3423ec0910d61aa051b195faba7c8a5e5a673e9b35c17cf054ef0d8673f34e",
+      "source_version": "807eb15c3fa29b90df64756aecb4f87d270efcfc795fe2e99bae6d5d37d71cc4",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:43:57.864Z"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "version_sha256": "01c4082cbd6924bf609bb980a81edd25d63def2472bea2fe08df977e75f83ab4",
+      "source_version": "a5ea34de5a0bc6ee3a5b73b25bd91c10c7fe0b653e860f100ce2f57c833fc1ff",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-15T05:44:02.514Z"
+    }
+  ]
+}

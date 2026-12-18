@@ -1,0 +1,59 @@
+{
+  "scene": "university-international-office",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "055a7b6461e60dd229fd73535340e82d9d106232a635dc7c9b64f332b5edaba5",
+  "scene_sha256_after": "1d24c6c72a3bde079284ac75a046637633b31891f8a7ff7647bc7be84e90e0cb",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/media-v1/manifest.json",
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "selected_evidence_sha256": "e7b023d5d1539183b950fe3f12cd85e74b55987b260c0b5b3e50915c7ee083ac",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "university-international-office.residence-copy",
+      "text": "こちらです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/109",
+      "audio": "university-international-office.residence-copy.response.mp3"
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "text": "こちらです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/105",
+      "audio": "university-international-office.photo.response.mp3"
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "text": "加入しています。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd",
+      "selection_pointer": "/clips/14",
+      "manifest_pointer": "/jobs/97",
+      "audio": "university-international-office.health-insurance.response.mp3"
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "text": "お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc",
+      "selection_pointer": "/clips/18",
+      "manifest_pointer": "/jobs/113",
+      "audio": "university-international-office.student-insurance.response.mp3"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "text": "月曜日の午前十時ですね。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba",
+      "selection_pointer": "/clips/22",
+      "manifest_pointer": "/jobs/101",
+      "audio": "university-international-office.orientation.response.mp3"
+    }
+  ]
+}

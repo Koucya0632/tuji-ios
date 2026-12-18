@@ -1,0 +1,50 @@
+shift-requests.json: title must be { zh-Hant, zh-Hans, en }
+shift-requests.json: summary must be { zh-Hant, zh-Hans, en }
+shift-requests.submit.phrasings[?]: phrasing id missing
+shift-requests.submit.phrasings[?]: phrasing id missing
+shift-requests.submit.phrasings[?]: phrasing id missing
+shift-requests.submit: needs exactly 1 first phrasing, has 0
+shift-requests.submit: needs at least 2 review phrasings, has 0
+shift-requests.submit: needs a review phrasing with speed fast and ambience true
+shift-requests.submit: wordIds must be an array
+shift-requests.day.phrasings[?]: phrasing id missing
+shift-requests.day.phrasings[?]: phrasing id missing
+shift-requests.day.phrasings[?]: phrasing id missing
+shift-requests.day: needs exactly 1 first phrasing, has 0
+shift-requests.day: needs at least 2 review phrasings, has 0
+shift-requests.day: needs a review phrasing with speed fast and ambience true
+shift-requests.day: wordIds must be an array
+shift-requests.cover.phrasings[?]: phrasing id missing
+shift-requests.cover.phrasings[?]: phrasing id missing
+shift-requests.cover.phrasings[?]: phrasing id missing
+shift-requests.cover: needs exactly 1 first phrasing, has 0
+shift-requests.cover: needs at least 2 review phrasings, has 0
+shift-requests.cover: needs a review phrasing with speed fast and ambience true
+shift-requests.cover: wordIds must be an array
+shift-requests.advance.phrasings[?]: phrasing id missing
+shift-requests.advance.phrasings[?]: phrasing id missing
+shift-requests.advance.phrasings[?]: phrasing id missing
+shift-requests.advance: needs exactly 1 first phrasing, has 0
+shift-requests.advance: needs at least 2 review phrasings, has 0
+shift-requests.advance: needs a review phrasing with speed fast and ambience true
+shift-requests.advance: wordIds must be an array
+shift-requests.phone.phrasings[?]: phrasing id missing
+shift-requests.phone.phrasings[?]: phrasing id missing
+shift-requests.phone.phrasings[?]: phrasing id missing
+shift-requests.phone: needs exactly 1 first phrasing, has 0
+shift-requests.phone: needs at least 2 review phrasings, has 0
+shift-requests.phone: needs a review phrasing with speed fast and ambience true
+shift-requests.phone: wordIds must be an array
+shift-requests.roster.phrasings[?]: phrasing id missing
+shift-requests.roster.phrasings[?]: phrasing id missing
+shift-requests.roster.phrasings[?]: phrasing id missing
+shift-requests.roster: needs exactly 1 first phrasing, has 0
+shift-requests.roster: needs at least 2 review phrasings, has 0
+shift-requests.roster: needs a review phrasing with speed fast and ambience true
+shift-requests.roster: wordIds must be an array
+shift-requests.read-roster: needs at least 3 phrasings, has 0
+shift-requests.read-roster: needs exactly 1 first phrasing, has 0
+shift-requests.read-roster: needs at least 2 review phrasings, has 0
+shift-requests.read-roster: needs a review phrasing with speed fast and ambience true
+shift-requests.read-roster: response.text is empty
+shift-requests.read-roster: wordIds must be an array

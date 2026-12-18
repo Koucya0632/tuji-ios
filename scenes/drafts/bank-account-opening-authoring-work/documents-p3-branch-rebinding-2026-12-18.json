@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "main_before_sha256": "b93be1690891f644c3276a47fcf92cdddd47e02a3bd75a21d5060e6ccbeedbde",
+  "main_after_sha256": "947d1702d94f29578afaf446ac39621120c515751b54da26887d645c3eb6aa47",
+  "branch_before_sha256": "3c315a6e30a3d267cee94f2ac3d774a16370c7bb029070cf0a1a2720812d6d27",
+  "branch_after_sha256": "ea1cded427add2c537f3bb1d13c774b07269b69d91657b7c23384723d8c8cbc6",
+  "documents_p3_sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+  "scope": "card-delivery p3 removed from main pending direct review; orphan audio file retained. documents p3 linked on branch; previously accepted p2 audio preserved; no playback or acceptance expansion."
+}

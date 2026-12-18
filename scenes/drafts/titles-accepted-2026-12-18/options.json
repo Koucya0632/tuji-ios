@@ -1,0 +1,2318 @@
+{
+  "source_working_sha256": "0636d26f2bc696e49aa091a177cf2273114587c32dbf8db0c5d468e3a7a5552b",
+  "finding_files": [
+    {
+      "path": "jp-student-findings-v2.json",
+      "sha256": "c6cd23bbd9ad692811b51dc21dff812a868dc0bbac25198b8794bf9060c19705"
+    },
+    {
+      "path": "jp-wh-findings-v3.json",
+      "sha256": "7ae1f63dd403ad6271a58641994a83a6e4f3dabd8267b23810c932dfd75a5ede"
+    },
+    {
+      "path": "jp-travel-findings.json",
+      "sha256": "f0ec8cfb52d38447b86ccf49544fed03bb0a5984c882f809e51749eb6dbb9bdd"
+    },
+    {
+      "path": "au-student-findings.json",
+      "sha256": "46ff8b8e17f51acc5007a8fe7c09d70f8a6cc7b716baa8422bce853637e930bb"
+    },
+    {
+      "path": "au-wh-findings.json",
+      "sha256": "824e2adff309c3fdaf323affc5adc015931e40e364356170638fdfe8f7c297ca"
+    },
+    {
+      "path": "au-travel-findings.json",
+      "sha256": "d14a10e49be4a38d488a723f0b979c555e9ae186a3c8e7cadef76d1785e0a459"
+    }
+  ],
+  "status": "draft_not_reviewed_not_adopted",
+  "scenes": [
+    {
+      "scene_id": "bank-account-opening",
+      "batch": "日本留學生",
+      "original_source_title": "銀行開戶",
+      "old": {
+        "zh-Hant": {
+          "title": "銀行窗口",
+          "summary": "在日本以辦事者身分，練習理解有關窗口提問、文件與卡片寄送的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "银行柜台",
+          "summary": "在日本以办事者身份，练习理解有关柜台提问、文件与卡片寄送的对话和提示。"
+        },
+        "en": {
+          "title": "At the bank counter",
+          "summary": "As a visitor in Japan, practise understanding dialogue and prompts about counter questions, documents and card delivery."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "銀行窗口",
+          "summary": "在日本銀行窗口，以辦事者身分練習聽懂行員的話。"
+        },
+        "zh-Hans": {
+          "title": "银行柜台",
+          "summary": "在日本银行柜台，以办事者身份练习听懂银行职员的话。"
+        },
+        "en": {
+          "title": "At the bank counter",
+          "summary": "At a bank counter in Japan, practise understanding staff as a visitor."
+        }
+      },
+      "question_ids": [
+        "bank-account-opening.service",
+        "bank-account-opening.documents",
+        "bank-account-opening.seal-signature-guidance",
+        "bank-account-opening.address",
+        "bank-account-opening.purpose",
+        "bank-account-opening.card-delivery"
+      ],
+      "previous_findings": [
+        {
+          "id": "bank-account-opening.service",
+          "finding": "有限比較未見直接線索",
+          "reason": "問句詢問辦什麼手續；選項為「詢問要辦什麼」。解說的「辦理開戶」是擬答；摘要僅指銀行窗口，未指明所問事項。"
+        },
+        {
+          "id": "bank-account-opening.documents",
+          "finding": "可能提示",
+          "reason": "摘要「文件」指向文件類，但未給出在留卡與學生證的組合。"
+        },
+        {
+          "id": "bank-account-opening.seal-signature-guidance",
+          "finding": "可能提示",
+          "reason": "摘要「文件」可能引導至備妥材料，但未決定印章或簽名條件。"
+        },
+        {
+          "id": "bank-account-opening.address",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定應填住址及電話。"
+        },
+        {
+          "id": "bank-account-opening.purpose",
+          "finding": "可能提示",
+          "reason": "問句詢問帳戶用途；選項為「問開戶用途」。解說生活費是擬答；銀行窗口可能提示帳戶脈絡，但摘要未指定所問用途。"
+        },
+        {
+          "id": "bank-account-opening.card-delivery",
+          "finding": "可能提示",
+          "reason": "摘要「卡片寄送」與正項寄送主題重疊，但未指明寄到登記地址。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "university-international-office",
+      "batch": "日本留學生",
+      "original_source_title": "大學留學生窗口報到",
+      "old": {
+        "zh-Hant": {
+          "title": "大學留學生窗口",
+          "summary": "在日本以學生身分，練習理解有關報到文件與迎新安排的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "大学留学生窗口",
+          "summary": "在日本以学生身份，练习理解有关报到文件与迎新安排的对话和提示。"
+        },
+        "en": {
+          "title": "At the university international office",
+          "summary": "As a student in Japan, practise understanding dialogue and prompts about enrolment documents and orientation."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "大學留學生窗口",
+          "summary": "在日本虛構大學，以學生身分練習聽懂留學生窗口人員的話。"
+        },
+        "zh-Hans": {
+          "title": "大学留学生窗口",
+          "summary": "在日本虚构大学，以学生身份练习听懂留学生服务窗口人员的话。"
+        },
+        "en": {
+          "title": "At the university international office",
+          "summary": "As a student at a fictional Japanese university, practise understanding international office staff."
+        }
+      },
+      "question_ids": [
+        "university-international-office.residence-copy",
+        "university-international-office.photo",
+        "university-international-office.address",
+        "university-international-office.health-insurance",
+        "university-international-office.student-insurance",
+        "university-international-office.orientation"
+      ],
+      "previous_findings": [
+        {
+          "id": "university-international-office.residence-copy",
+          "finding": "可能提示",
+          "reason": "摘要「報到文件」可能提示文件類，未指定在留卡影本。"
+        },
+        {
+          "id": "university-international-office.photo",
+          "finding": "可能提示",
+          "reason": "摘要「報到文件」可能提示文件類，未指定照片用途。"
+        },
+        {
+          "id": "university-international-office.address",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定登記日本住址。"
+        },
+        {
+          "id": "university-international-office.health-insurance",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明國民健康保險或是否加入。"
+        },
+        {
+          "id": "university-international-office.student-insurance",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明學生保險或是否聽介紹。"
+        },
+        {
+          "id": "university-international-office.orientation",
+          "finding": "可能提示",
+          "reason": "摘要「迎新安排」與說明會主題重疊，未指出星期與時間。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "university-class",
+      "batch": "日本留學生",
+      "original_source_title": "大學課堂",
+      "old": {
+        "zh-Hant": {
+          "title": "大學課堂",
+          "summary": "在日本以學生身分，練習理解有關教材與課堂活動的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "大学课堂",
+          "summary": "在日本以学生身份，练习理解有关教材与课堂活动的对话和提示。"
+        },
+        "en": {
+          "title": "At a university class",
+          "summary": "As a student in Japan, practise understanding dialogue and prompts about classroom materials and activities."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "大學課堂",
+          "summary": "在日本虛構大學，以學生身分練習理解課堂上的指示。"
+        },
+        "zh-Hans": {
+          "title": "大学课堂",
+          "summary": "在日本虚构大学，以学生身份练习理解课堂上的指示。"
+        },
+        "en": {
+          "title": "At a university class",
+          "summary": "As a student at a fictional Japanese university, practise understanding classroom instructions."
+        }
+      },
+      "question_ids": [
+        "university-class.roll-call",
+        "university-class.handouts",
+        "university-class.page",
+        "university-class.pairs",
+        "university-class.submission",
+        "university-class.questions"
+      ],
+      "previous_findings": [
+        {
+          "id": "university-class.roll-call",
+          "finding": "有限比較未見直接線索",
+          "reason": "新版摘要未提點名，亦未指明林是否在場。"
+        },
+        {
+          "id": "university-class.handouts",
+          "finding": "可能提示",
+          "reason": "摘要「教材」與講義相關，但未指定往後傳。"
+        },
+        {
+          "id": "university-class.page",
+          "finding": "可能提示",
+          "reason": "摘要「教材」可能聯想到頁面，未指出頁碼。"
+        },
+        {
+          "id": "university-class.pairs",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要「課堂活動」範圍廣，未指明兩人一組。"
+        },
+        {
+          "id": "university-class.submission",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明繳交方式或期限。"
+        },
+        {
+          "id": "university-class.questions",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明提問時機。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "real-estate-agent",
+      "batch": "日本留學生",
+      "original_source_title": "real-estate-agent",
+      "old": {
+        "zh-Hant": {
+          "title": "不動產公司",
+          "summary": "在日本以找房者身分，練習理解有關入住時間、預算與看房的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "房产中介",
+          "summary": "在日本以找房者身份，练习理解有关入住时间、预算与看房的对话和提示。"
+        },
+        "en": {
+          "title": "At the real estate agency",
+          "summary": "As a housing seeker in Japan, practise understanding dialogue and prompts about move-in timing, budget and viewings."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "不動產公司",
+          "summary": "在日本不動產公司，以找房者身分練習聽懂店員的話。"
+        },
+        "zh-Hans": {
+          "title": "房产中介",
+          "summary": "在日本房产中介，以找房者身份练习听懂店员的话。"
+        },
+        "en": {
+          "title": "At the real estate agency",
+          "summary": "At a real estate agency in Japan, practise understanding staff as someone looking for housing."
+        }
+      },
+      "question_ids": [
+        "real-estate-agent.move-in",
+        "real-estate-agent.budget",
+        "real-estate-agent.station",
+        "real-estate-agent.layout",
+        "real-estate-agent.guarantor",
+        "real-estate-agent.viewing",
+        "real-estate-agent.initial-cost-names"
+      ],
+      "previous_findings": [
+        {
+          "id": "real-estate-agent.move-in",
+          "finding": "明確重疊",
+          "reason": "摘要「入住時間」直接涉及詢問何時入住，可能排除其他主題選項。"
+        },
+        {
+          "id": "real-estate-agent.budget",
+          "finding": "明確重疊",
+          "reason": "摘要「預算」直接涉及房租預算，可能排除入住日期與車站。"
+        },
+        {
+          "id": "real-estate-agent.station",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明希望靠近哪站。"
+        },
+        {
+          "id": "real-estate-agent.layout",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明格局。"
+        },
+        {
+          "id": "real-estate-agent.guarantor",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明保證人或保證公司。"
+        },
+        {
+          "id": "real-estate-agent.viewing",
+          "finding": "明確重疊",
+          "reason": "標題及摘要「看房」直接涉及是否看房，可能排除簽約或退房。"
+        },
+        {
+          "id": "real-estate-agent.initial-cost-names",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未列敷金、礼金與仲介手數料的組合。"
+        }
+      ],
+      "title_risk": "來源原名 real-estate-agent 不含可判讀場名；候選「不動產公司」和看房題的情境關聯待判定。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "clinic-reception",
+      "batch": "日本留學生",
+      "original_source_title": "診所受付",
+      "old": {
+        "zh-Hant": {
+          "title": "診所櫃台",
+          "summary": "在日本以就診者身分，練習理解有關初診、表格與等候的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "诊所柜台",
+          "summary": "在日本以就诊者身份，练习理解有关初诊、表格与等候的对话和提示。"
+        },
+        "en": {
+          "title": "At the clinic reception",
+          "summary": "As a visitor in Japan, practise understanding dialogue and prompts about first visits, forms and waiting."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "診所櫃台",
+          "summary": "在日本診所櫃台，以就診者身分練習聽懂職員的話。"
+        },
+        "zh-Hans": {
+          "title": "诊所柜台",
+          "summary": "在日本诊所前台，以就诊者身份练习听懂工作人员的话。"
+        },
+        "en": {
+          "title": "At the clinic reception",
+          "summary": "At a clinic reception in Japan, practise understanding staff as a visitor."
+        }
+      },
+      "question_ids": [
+        "clinic-reception.first-visit",
+        "clinic-reception.insurance",
+        "clinic-reception.form",
+        "clinic-reception.temperature",
+        "clinic-reception.wait",
+        "clinic-reception.payment",
+        "clinic-reception.next"
+      ],
+      "previous_findings": [
+        {
+          "id": "clinic-reception.first-visit",
+          "finding": "明確重疊",
+          "reason": "摘要「初診」直接涉及是否第一次就診，可能排除付款與看房。"
+        },
+        {
+          "id": "clinic-reception.insurance",
+          "finding": "有限比較未見直接線索",
+          "reason": "問句要求出示資格確認書；摘要為初診、表格與等候，未提保險、資格確認書或學生證。"
+        },
+        {
+          "id": "clinic-reception.form",
+          "finding": "可能提示",
+          "reason": "摘要「表格」可能提示填問診表，相對結帳與車票形成線索。"
+        },
+        {
+          "id": "clinic-reception.temperature",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明量體溫而非身高體重。"
+        },
+        {
+          "id": "clinic-reception.wait",
+          "finding": "可能提示",
+          "reason": "摘要「等候」可能提示等叫名字，未指定叫名字。"
+        },
+        {
+          "id": "clinic-reception.payment",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未給出一千日圓。"
+        },
+        {
+          "id": "clinic-reception.next",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提再次預約。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "part-time-job-interview",
+      "batch": "日本打工",
+      "original_source_title": "打工面試",
+      "old": {
+        "zh-Hant": {
+          "title": "打工面試",
+          "summary": "在日本以應徵者身分，練習理解有關到職時間、班次與經驗的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "打工面试",
+          "summary": "在日本以应聘者身份，练习理解有关入职时间、班次与经验的对话和提示。"
+        },
+        "en": {
+          "title": "A part-time job interview",
+          "summary": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "打工面試",
+          "summary": "在日本虛構餐飲店，以應徵者身分練習聽懂面試官的話。"
+        },
+        "zh-Hans": {
+          "title": "打工面试",
+          "summary": "在日本虚构餐饮店，以应聘者身份练习听懂面试官的话。"
+        },
+        "en": {
+          "title": "A part-time job interview",
+          "summary": "At a fictional restaurant in Japan, practise understanding an interviewer as a job applicant."
+        }
+      },
+      "question_ids": [
+        "part-time-job-interview.start",
+        "part-time-job-interview.availability",
+        "part-time-job-interview.japanese",
+        "part-time-job-interview.experience",
+        "part-time-job-interview.residence",
+        "part-time-job-interview.commute"
+      ],
+      "previous_findings": [
+        {
+          "id": "part-time-job-interview.start",
+          "finding": "明確重疊",
+          "reason": "到職時間與詢問何時開始工作同主題，可能排除其他問法。"
+        },
+        {
+          "id": "part-time-job-interview.availability",
+          "finding": "可能提示",
+          "reason": "班次與可上班天數相關，未指出星期及天數。"
+        },
+        {
+          "id": "part-time-job-interview.japanese",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提日文能力。"
+        },
+        {
+          "id": "part-time-job-interview.experience",
+          "finding": "明確重疊",
+          "reason": "摘要提到經驗，與餐飲工作經驗問題直接同主題。"
+        },
+        {
+          "id": "part-time-job-interview.residence",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提在留卡。"
+        },
+        {
+          "id": "part-time-job-interview.commute",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提通勤方式。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "first-shift",
+      "batch": "日本打工",
+      "original_source_title": "上班第一天",
+      "old": {
+        "zh-Hant": {
+          "title": "上班第一天",
+          "summary": "在日本以新員工身分，練習理解有關打卡、制服與休息的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "上班第一天",
+          "summary": "在日本以新员工身份，练习理解有关打卡、制服与休息的对话和提示。"
+        },
+        "en": {
+          "title": "The first shift",
+          "summary": "As a new employee in Japan, practise understanding dialogue and prompts about clocking in, uniforms and breaks."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "上班第一天",
+          "summary": "在日本虛構店舖，以新員工身分練習理解同事與主管的話。"
+        },
+        "zh-Hans": {
+          "title": "上班第一天",
+          "summary": "在日本虚构店铺，以新员工身份练习理解同事和主管的话。"
+        },
+        "en": {
+          "title": "The first shift",
+          "summary": "At a fictional shop in Japan, practise understanding colleagues and supervisors as a new employee."
+        }
+      },
+      "question_ids": [
+        "first-shift.clockin",
+        "first-shift.uniform",
+        "first-shift.locker",
+        "first-shift.break",
+        "first-shift.observe",
+        "first-shift.ask",
+        "first-shift.leaving"
+      ],
+      "previous_findings": [
+        {
+          "id": "first-shift.clockin",
+          "finding": "明確重疊",
+          "reason": "摘要「打卡」與出勤打卡正項直接同主題；未說明員工卡操作。"
+        },
+        {
+          "id": "first-shift.uniform",
+          "finding": "明確重疊",
+          "reason": "摘要「制服」與換制服正項直接同詞；另一錯項亦提制服，不能推定唯一正選。"
+        },
+        {
+          "id": "first-shift.locker",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提置物櫃或私人物品。"
+        },
+        {
+          "id": "first-shift.break",
+          "finding": "明確重疊",
+          "reason": "摘要「休息」與休息時間正項直接同主題；未給三十分鐘。"
+        },
+        {
+          "id": "first-shift.observe",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指出先觀察。"
+        },
+        {
+          "id": "first-shift.ask",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定詢問田中。"
+        },
+        {
+          "id": "first-shift.leaving",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明可下班。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "shift-requests",
+      "batch": "日本打工",
+      "original_source_title": "排班與請假",
+      "old": {
+        "zh-Hant": {
+          "title": "排班與請假",
+          "summary": "在日本以員工身分，練習理解有關交班表、代班與請假的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "排班与请假",
+          "summary": "在日本以员工身份，练习理解有关提交班表、代班与请假的对话和提示。"
+        },
+        "en": {
+          "title": "Rosters and leave",
+          "summary": "As an employee in Japan, practise understanding dialogue and prompts about roster submissions, shift cover and leave."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "排班與請假",
+          "summary": "在日本虛構店舖，以員工身分練習聽懂主管的話與閱讀畫面提示。"
+        },
+        "zh-Hans": {
+          "title": "排班与请假",
+          "summary": "在日本虚构店铺，以员工身份练习听懂主管的话并阅读画面提示。"
+        },
+        "en": {
+          "title": "Rosters and leave",
+          "summary": "At a fictional shop in Japan, practise understanding a supervisor and reading on-screen prompts as an employee."
+        }
+      },
+      "question_ids": [
+        "shift-requests.submit",
+        "shift-requests.day",
+        "shift-requests.cover",
+        "shift-requests.advance",
+        "shift-requests.phone",
+        "shift-requests.roster",
+        "shift-requests.read-roster"
+      ],
+      "previous_findings": [
+        {
+          "id": "shift-requests.submit",
+          "finding": "明確重疊",
+          "reason": "摘要交班表與提交下週希望班次同主題。"
+        },
+        {
+          "id": "shift-requests.day",
+          "finding": "可能提示",
+          "reason": "摘要班表可能提示工作日期，但未指出星期六。"
+        },
+        {
+          "id": "shift-requests.cover",
+          "finding": "明確重疊",
+          "reason": "摘要代班與詢問是否代星期三同主題，未給日期。"
+        },
+        {
+          "id": "shift-requests.advance",
+          "finding": "明確重疊",
+          "reason": "摘要「請假」與請假時提前通知正項直接同主題；未指定何時通知。"
+        },
+        {
+          "id": "shift-requests.phone",
+          "finding": "可能提示",
+          "reason": "摘要請假可能提示缺勤，但未指定以電話聯絡。"
+        },
+        {
+          "id": "shift-requests.roster",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要班表未指明週五十七點。"
+        },
+        {
+          "id": "shift-requests.read-roster",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要班表未指明週五十七點。"
+        }
+      ],
+      "title_risk": "標題「排班與請假」與 submit、cover、advance 等題目主題相交；具體線索與時序待判定。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "izakaya-floor-shift",
+      "batch": "日本打工",
+      "original_source_title": "居酒屋外場",
+      "old": {
+        "zh-Hant": {
+          "title": "居酒屋外場",
+          "summary": "在日本以外場店員身分，練習理解有關飲品、加點與結帳的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "居酒屋前厅",
+          "summary": "在日本以前厅店员身份，练习理解有关饮品、加点与结账的对话和提示。"
+        },
+        "en": {
+          "title": "Izakaya floor staff",
+          "summary": "As a floor staff member in Japan, practise understanding dialogue and prompts about drinks, additional orders and the bill."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "居酒屋外場",
+          "summary": "在日本虛構居酒屋，以外場店員身分練習理解客人與主管的話。"
+        },
+        "zh-Hans": {
+          "title": "居酒屋前厅",
+          "summary": "在日本虚构居酒屋，以前厅店员身份练习理解顾客和主管的话。"
+        },
+        "en": {
+          "title": "Izakaya floor staff",
+          "summary": "At a fictional izakaya in Japan, practise understanding guests and supervisors as floor staff."
+        }
+      },
+      "question_ids": [
+        "izakaya-floor-shift.drink",
+        "izakaya-floor-shift.extra",
+        "izakaya-floor-shift.plates",
+        "izakaya-floor-shift.water",
+        "izakaya-floor-shift.wrong",
+        "izakaya-floor-shift.bill",
+        "izakaya-floor-shift.deliver"
+      ],
+      "previous_findings": [
+        {
+          "id": "izakaya-floor-shift.drink",
+          "finding": "可能提示",
+          "reason": "摘要飲品可能提示飲料類，未指出生啤或數量。"
+        },
+        {
+          "id": "izakaya-floor-shift.extra",
+          "finding": "明確重疊",
+          "reason": "摘要加點與追加一份毛豆同主題，未指定品項。"
+        },
+        {
+          "id": "izakaya-floor-shift.plates",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定小碟子。"
+        },
+        {
+          "id": "izakaya-floor-shift.water",
+          "finding": "可能提示",
+          "reason": "摘要飲品可能提示飲料類，未指出冰水。"
+        },
+        {
+          "id": "izakaya-floor-shift.wrong",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明送錯菜或未點這道菜。"
+        },
+        {
+          "id": "izakaya-floor-shift.bill",
+          "finding": "明確重疊",
+          "reason": "摘要結帳與客人要求帳單直接同主題。"
+        },
+        {
+          "id": "izakaya-floor-shift.deliver",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定送餐桌號。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "resort-housekeeping-shift",
+      "batch": "日本打工",
+      "original_source_title": "度假村旅館房務",
+      "old": {
+        "zh-Hant": {
+          "title": "旅館房務",
+          "summary": "在日本以房務員身分，練習理解有關房間打掃順序與備品的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "旅馆客房服务",
+          "summary": "在日本以客房服务员身份，练习理解有关房间打扫顺序与备品的对话和提示。"
+        },
+        "en": {
+          "title": "Hotel housekeeping",
+          "summary": "As a housekeeping worker in Japan, practise understanding dialogue and prompts about room-cleaning priorities and supplies."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "旅館房務",
+          "summary": "在日本虛構旅館，以房務員身分練習理解工作中的對話。"
+        },
+        "zh-Hans": {
+          "title": "旅馆客房服务",
+          "summary": "在日本虚构旅馆，以客房服务员身份练习理解工作中的对话。"
+        },
+        "en": {
+          "title": "Hotel housekeeping",
+          "summary": "At a fictional inn in Japan, practise understanding workplace conversations as a housekeeper."
+        }
+      },
+      "question_ids": [
+        "resort-housekeeping-shift.checkout",
+        "resort-housekeeping-shift.stayover",
+        "resort-housekeeping-shift.supplies",
+        "resort-housekeeping-shift.futon",
+        "resort-housekeeping-shift.towel",
+        "resort-housekeeping-shift.bath"
+      ],
+      "previous_findings": [
+        {
+          "id": "resort-housekeeping-shift.checkout",
+          "finding": "明確重疊",
+          "reason": "摘要「打掃順序」與先清退房房間正項直接同主題；未指定房型。"
+        },
+        {
+          "id": "resort-housekeeping-shift.stayover",
+          "finding": "可能提示",
+          "reason": "摘要打掃順序與續住房打掃有關，未指明簡單整理。"
+        },
+        {
+          "id": "resort-housekeeping-shift.supplies",
+          "finding": "明確重疊",
+          "reason": "摘要備品與補充客房備品同主題，可能排除移除選項。"
+        },
+        {
+          "id": "resort-housekeeping-shift.futon",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指出鋪被或收被。"
+        },
+        {
+          "id": "resort-housekeeping-shift.towel",
+          "finding": "可能提示",
+          "reason": "摘要備品可能涉及毛巾，但未指明追加一條。"
+        },
+        {
+          "id": "resort-housekeeping-shift.bath",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明公共浴場或關閉時間。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "airport-bus",
+      "batch": "日本旅遊",
+      "original_source_title": "機場巴士買票",
+      "old": {
+        "zh-Hant": {
+          "title": "機場巴士售票櫃台",
+          "summary": "在日本以乘客身分，練習理解有關目的地、車次與行李的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "机场巴士售票柜台",
+          "summary": "在日本以乘客身份，练习理解有关目的地、车次与行李的对话和提示。"
+        },
+        "en": {
+          "title": "At the airport bus ticket counter",
+          "summary": "As a passenger in Japan, practise understanding dialogue and prompts about destinations, departures and luggage."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "機場巴士售票櫃台",
+          "summary": "在日本機場巴士售票櫃台，以乘客身分練習聽懂售票員的話。"
+        },
+        "zh-Hans": {
+          "title": "机场巴士售票柜台",
+          "summary": "在日本机场巴士售票柜台，以乘客身份练习听懂售票员的话。"
+        },
+        "en": {
+          "title": "At the airport bus ticket counter",
+          "summary": "At an airport bus ticket counter in Japan, practise understanding staff as a passenger."
+        }
+      },
+      "question_ids": [
+        "airport-bus.destination",
+        "airport-bus.departure-time",
+        "airport-bus.party-size",
+        "airport-bus.one-way",
+        "airport-bus.boarding-point",
+        "airport-bus.luggage"
+      ],
+      "previous_findings": [
+        {
+          "id": "airport-bus.destination",
+          "finding": "明確重疊",
+          "reason": "摘要「目的地」與詢問要去哪裡同主題，選項另含行李與付款。"
+        },
+        {
+          "id": "airport-bus.departure-time",
+          "finding": "可能提示",
+          "reason": "摘要「車次」可能提示班次，但未指出幾點。"
+        },
+        {
+          "id": "airport-bus.party-size",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提乘車人數。"
+        },
+        {
+          "id": "airport-bus.one-way",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提單程或來回。"
+        },
+        {
+          "id": "airport-bus.boarding-point",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定三號乘車處。"
+        },
+        {
+          "id": "airport-bus.luggage",
+          "finding": "可能提示",
+          "reason": "摘要「行李」涉及大行李，但未指定交員工或行李艙。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "station-transfer",
+      "batch": "日本旅遊",
+      "original_source_title": "向站務員問轉乘",
+      "old": {
+        "zh-Hant": {
+          "title": "車站轉乘詢問",
+          "summary": "在日本以乘客身分，練習理解有關目的地、月台與轉乘的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "车站换乘询问",
+          "summary": "在日本以乘客身份，练习理解有关目的地、站台与换乘的对话和提示。"
+        },
+        "en": {
+          "title": "Asking about a transfer",
+          "summary": "As a passenger in Japan, practise understanding dialogue and prompts about destinations, platforms and transfers."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "車站轉乘詢問",
+          "summary": "在日本車站，以乘客身分練習聽懂站務員的話。"
+        },
+        "zh-Hans": {
+          "title": "车站换乘询问",
+          "summary": "在日本车站，以乘客身份练习听懂站务员的话。"
+        },
+        "en": {
+          "title": "Asking about a transfer",
+          "summary": "At a station in Japan, practise understanding station staff as a passenger."
+        }
+      },
+      "question_ids": [
+        "station-transfer.destination",
+        "station-transfer.platform",
+        "station-transfer.stops-here",
+        "station-transfer.transfer-station",
+        "station-transfer.gate",
+        "station-transfer.direction"
+      ],
+      "previous_findings": [
+        {
+          "id": "station-transfer.destination",
+          "finding": "明確重疊",
+          "reason": "摘要「目的地」與詢問目的站同主題。"
+        },
+        {
+          "id": "station-transfer.platform",
+          "finding": "可能提示",
+          "reason": "摘要「月台」涉及站台位置，未指定青線二號。"
+        },
+        {
+          "id": "station-transfer.stops-here",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明列車是否停靠桜町。"
+        },
+        {
+          "id": "station-transfer.transfer-station",
+          "finding": "可能提示",
+          "reason": "標題及摘要「轉乘」與換線相關，未指定桜町及綠線。"
+        },
+        {
+          "id": "station-transfer.gate",
+          "finding": "可能提示",
+          "reason": "摘要「轉乘」可能提示換乘情境，未指定閘內或閘外。"
+        },
+        {
+          "id": "station-transfer.direction",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明右側上樓梯。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "city-bus",
+      "batch": "日本旅遊",
+      "original_source_title": "搭公車",
+      "old": {
+        "zh-Hant": {
+          "title": "搭公車",
+          "summary": "在日本以乘客身分，練習理解有關上下車、車資與停車提示的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "搭公交车",
+          "summary": "在日本以乘客身份，练习理解有关上下车、车费与停车提示的对话和提示。"
+        },
+        "en": {
+          "title": "Taking the bus",
+          "summary": "As a passenger in Japan, practise understanding dialogue and prompts about boarding, fares and stop requests."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "搭公車",
+          "summary": "在日本，以乘客身分練習理解公車司機與車上提示。"
+        },
+        "zh-Hans": {
+          "title": "搭公交车",
+          "summary": "在日本，以乘客身份练习理解公交司机和车上的提示。"
+        },
+        "en": {
+          "title": "Taking the bus",
+          "summary": "In Japan, practise understanding a bus driver and on-board prompts as a passenger."
+        }
+      },
+      "question_ids": [
+        "city-bus.front-door",
+        "city-bus.numbered-ticket",
+        "city-bus.ic-reader",
+        "city-bus.next-stop",
+        "city-bus.stop-button",
+        "city-bus.change-when-stopped"
+      ],
+      "previous_findings": [
+        {
+          "id": "city-bus.front-door",
+          "finding": "可能提示",
+          "reason": "摘要「上下車」涉及上車，未指明前門或後門。"
+        },
+        {
+          "id": "city-bus.numbered-ticket",
+          "finding": "可能提示",
+          "reason": "摘要「車資」可能提示付費情境，未指明取整理券。"
+        },
+        {
+          "id": "city-bus.ic-reader",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定上車處讀卡機。"
+        },
+        {
+          "id": "city-bus.next-stop",
+          "finding": "可能提示",
+          "reason": "摘要「停車提示」可能與站名廣義相關，但未指定桜公園。"
+        },
+        {
+          "id": "city-bus.stop-button",
+          "finding": "可能提示",
+          "reason": "摘要「停車提示」可能提示停車請求，但未指定按鈕。"
+        },
+        {
+          "id": "city-bus.change-when-stopped",
+          "finding": "可能提示",
+          "reason": "摘要「車資」可能提示換零錢，但未指定停車後。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "restaurant-waitlist",
+      "batch": "日本旅遊",
+      "original_source_title": "餐廳候位",
+      "old": {
+        "zh-Hant": {
+          "title": "餐廳候位",
+          "summary": "在日本以客人身分，練習理解有關人數、預約與候位的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "餐厅候位",
+          "summary": "在日本以顾客身份，练习理解有关人数、预约与候位的对话和提示。"
+        },
+        "en": {
+          "title": "Waiting for a restaurant table",
+          "summary": "As a guest in Japan, practise understanding dialogue and prompts about party size, reservations and waiting."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "餐廳候位",
+          "summary": "在日本餐廳接待處，以客人身分練習聽懂店員的話。"
+        },
+        "zh-Hans": {
+          "title": "餐厅候位",
+          "summary": "在日本餐厅接待处，以顾客身份练习听懂店员的话。"
+        },
+        "en": {
+          "title": "Waiting for a restaurant table",
+          "summary": "At a restaurant reception in Japan, practise understanding staff as a guest."
+        }
+      },
+      "question_ids": [
+        "restaurant-waitlist.party-size",
+        "restaurant-waitlist.reservation",
+        "restaurant-waitlist.write-name",
+        "restaurant-waitlist.estimated-wait",
+        "restaurant-waitlist.stay-nearby",
+        "restaurant-waitlist.counter-seat"
+      ],
+      "previous_findings": [
+        {
+          "id": "restaurant-waitlist.party-size",
+          "finding": "明確重疊",
+          "reason": "摘要「人數」與詢問人數直接同主題。"
+        },
+        {
+          "id": "restaurant-waitlist.reservation",
+          "finding": "明確重疊",
+          "reason": "摘要「預約」與詢問是否預約直接同主題。"
+        },
+        {
+          "id": "restaurant-waitlist.write-name",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指定紙上寫姓名。"
+        },
+        {
+          "id": "restaurant-waitlist.estimated-wait",
+          "finding": "可能提示",
+          "reason": "摘要「候位」可能提示等候，未指定二十分鐘。"
+        },
+        {
+          "id": "restaurant-waitlist.stay-nearby",
+          "finding": "可能提示",
+          "reason": "摘要「候位」可能提示等待，未指明附近叫號。"
+        },
+        {
+          "id": "restaurant-waitlist.counter-seat",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提吧台座位。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "timed-entry-tickets",
+      "batch": "日本旅遊",
+      "original_source_title": "景點售票入場",
+      "old": {
+        "zh-Hant": {
+          "title": "景點售票窗口",
+          "summary": "在日本以訪客身分，練習理解有關時段、票券與入場的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "景点售票窗口",
+          "summary": "在日本以访客身份，练习理解有关时段、票券与入场的对话和提示。"
+        },
+        "en": {
+          "title": "At an attraction ticket counter",
+          "summary": "As a visitor in Japan, practise understanding dialogue and prompts about entry times, tickets and admission."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "景點售票窗口",
+          "summary": "在日本虛構展館，以訪客身分練習聽懂售票人員的話。"
+        },
+        "zh-Hans": {
+          "title": "景点售票窗口",
+          "summary": "在日本虚构展馆，以访客身份练习听懂售票人员的话。"
+        },
+        "en": {
+          "title": "At an attraction ticket counter",
+          "summary": "At a fictional venue in Japan, practise understanding ticket staff as a visitor."
+        }
+      },
+      "question_ids": [
+        "timed-entry-tickets.time-slot",
+        "timed-entry-tickets.ticket-count",
+        "timed-entry-tickets.ticket-type",
+        "timed-entry-tickets.show-qr",
+        "timed-entry-tickets.no-reentry",
+        "timed-entry-tickets.large-luggage"
+      ],
+      "previous_findings": [
+        {
+          "id": "timed-entry-tickets.time-slot",
+          "finding": "明確重疊",
+          "reason": "摘要「時段」與詢問入場時段直接同主題。"
+        },
+        {
+          "id": "timed-entry-tickets.ticket-count",
+          "finding": "可能提示",
+          "reason": "摘要「票券」涉及票券，未指定張數。"
+        },
+        {
+          "id": "timed-entry-tickets.ticket-type",
+          "finding": "可能提示",
+          "reason": "摘要「票券」可能提示票種，未指定成人及學生數。"
+        },
+        {
+          "id": "timed-entry-tickets.show-qr",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明出示 QR 碼。"
+        },
+        {
+          "id": "timed-entry-tickets.no-reentry",
+          "finding": "可能提示",
+          "reason": "摘要「入場」可能提示入場情境，未指定不可再入場。"
+        },
+        {
+          "id": "timed-entry-tickets.large-luggage",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明行李放置物櫃。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-university-enrolment",
+      "batch": "澳洲留學生",
+      "original_source_title": "開學報到",
+      "old": {
+        "zh-Hant": {
+          "title": "大學報到窗口",
+          "summary": "在雪梨以學生身分，練習理解有關學號、文件與迎新的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "大学报到柜台",
+          "summary": "在悉尼以学生身份，练习理解有关学号、文件与迎新的对话和提示。"
+        },
+        "en": {
+          "title": "At university enrolment",
+          "summary": "As a student in Sydney, practise understanding dialogue and prompts about student numbers, documents and orientation."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "大學報到窗口",
+          "summary": "在雪梨虛構大學，以學生身分練習聽懂窗口人員的話。"
+        },
+        "zh-Hans": {
+          "title": "大学报到柜台",
+          "summary": "在悉尼虚构大学，以学生身份练习听懂柜台人员的话。"
+        },
+        "en": {
+          "title": "At university enrolment",
+          "summary": "At a fictional Sydney university, practise understanding staff as a student."
+        }
+      },
+      "question_ids": [
+        "au-university-enrolment.student-number",
+        "au-university-enrolment.enrolment-proof",
+        "au-university-enrolment.photo",
+        "au-university-enrolment.oshc",
+        "au-university-enrolment.address",
+        "au-university-enrolment.orientation"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-university-enrolment.student-number",
+          "finding": "明確重疊",
+          "reason": "摘要學號與詢問學號同主題。"
+        },
+        {
+          "id": "au-university-enrolment.enrolment-proof",
+          "finding": "可能提示",
+          "reason": "摘要文件與在學證明相關，未指明證明種類。"
+        },
+        {
+          "id": "au-university-enrolment.photo",
+          "finding": "可能提示",
+          "reason": "摘要文件可能聯想到學生證，但未提照相。"
+        },
+        {
+          "id": "au-university-enrolment.oshc",
+          "finding": "可能提示",
+          "reason": "摘要文件可能涉及保險資料，未提 OSHC。"
+        },
+        {
+          "id": "au-university-enrolment.address",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明澳洲住址。"
+        },
+        {
+          "id": "au-university-enrolment.orientation",
+          "finding": "明確重疊",
+          "reason": "摘要迎新與說明會同主題，但未指定時間。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-bank-account",
+      "batch": "澳洲留學生",
+      "original_source_title": "銀行開戶",
+      "old": {
+        "zh-Hant": {
+          "title": "銀行窗口",
+          "summary": "在雪梨以辦事者身分，練習理解有關身分文件、帳戶與寄卡的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "银行柜台",
+          "summary": "在悉尼以办事者身份，练习理解有关身份证明、账户与寄卡的对话和提示。"
+        },
+        "en": {
+          "title": "At the bank counter",
+          "summary": "As a visitor in Sydney, practise understanding dialogue and prompts about identity documents, accounts and card delivery."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "銀行窗口",
+          "summary": "在雪梨虛構銀行，以辦事者身分練習聽懂窗口人員的話。"
+        },
+        "zh-Hans": {
+          "title": "银行柜台",
+          "summary": "在悉尼虚构银行，以办事者身份练习听懂柜台人员的话。"
+        },
+        "en": {
+          "title": "At the bank counter",
+          "summary": "At a fictional Sydney bank, practise understanding counter staff as a visitor."
+        }
+      },
+      "question_ids": [
+        "au-bank-account.id-documents",
+        "au-bank-account.address",
+        "au-bank-account.account-type",
+        "au-bank-account.tfn",
+        "au-bank-account.card-delivery",
+        "au-bank-account.app"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-bank-account.id-documents",
+          "finding": "明確重疊",
+          "reason": "摘要身分文件與護照、簽證資料同主題，未列具體證件。"
+        },
+        {
+          "id": "au-bank-account.address",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明澳洲地址。"
+        },
+        {
+          "id": "au-bank-account.account-type",
+          "finding": "明確重疊",
+          "reason": "摘要帳戶與詢問帳戶類別同主題。"
+        },
+        {
+          "id": "au-bank-account.tfn",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提稅務檔案號碼。"
+        },
+        {
+          "id": "au-bank-account.card-delivery",
+          "finding": "明確重疊",
+          "reason": "摘要寄卡與金融卡寄至地址同主題，未指出收件地。"
+        },
+        {
+          "id": "au-bank-account.app",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提銀行 app 設定。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-phone-sim",
+      "batch": "澳洲留學生",
+      "original_source_title": "手機 SIM 申辦",
+      "old": {
+        "zh-Hant": {
+          "title": "電信門市",
+          "summary": "在雪梨以顧客身分，練習理解有關方案、流量與啟用的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "电信营业厅",
+          "summary": "在悉尼以顾客身份，练习理解有关套餐、流量与启用的对话和提示。"
+        },
+        "en": {
+          "title": "At the phone shop",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about plans, data and activation."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "電信門市",
+          "summary": "在雪梨虛構電信門市，以顧客身分練習聽懂店員的話。"
+        },
+        "zh-Hans": {
+          "title": "电信营业厅",
+          "summary": "在悉尼虚构电信门店，以顾客身份练习听懂店员的话。"
+        },
+        "en": {
+          "title": "At the phone shop",
+          "summary": "At a fictional Sydney phone shop, practise understanding staff as a customer."
+        }
+      },
+      "question_ids": [
+        "au-phone-sim.plan",
+        "au-phone-sim.data",
+        "au-phone-sim.identity",
+        "au-phone-sim.number",
+        "au-phone-sim.recharge",
+        "au-phone-sim.activation"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-phone-sim.plan",
+          "finding": "明確重疊",
+          "reason": "摘要方案與預付或月租同主題。"
+        },
+        {
+          "id": "au-phone-sim.data",
+          "finding": "明確重疊",
+          "reason": "摘要流量與詢問數據量同主題。"
+        },
+        {
+          "id": "au-phone-sim.identity",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提身分證明。"
+        },
+        {
+          "id": "au-phone-sim.number",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提沿用號碼。"
+        },
+        {
+          "id": "au-phone-sim.recharge",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提 app 儲值。"
+        },
+        {
+          "id": "au-phone-sim.activation",
+          "finding": "明確重疊",
+          "reason": "摘要啟用與協助開通 SIM 同主題。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-share-house-inspection",
+      "batch": "澳洲留學生",
+      "original_source_title": "合租看房",
+      "old": {
+        "zh-Hant": {
+          "title": "合租看房",
+          "summary": "在雪梨以找房者身分，練習理解有關入住、租金與合住條件的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "合租看房",
+          "summary": "在悉尼以找房者身份，练习理解有关入住、租金与合住条件的对话和提示。"
+        },
+        "en": {
+          "title": "Viewing a share house",
+          "summary": "As a prospective housemate in Sydney, practise understanding dialogue and prompts about move-in timing, rent and shared living."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "合租看房",
+          "summary": "在雪梨虛構合租屋，以找房者身分練習聽懂主租客的話。"
+        },
+        "zh-Hans": {
+          "title": "合租看房",
+          "summary": "在悉尼虚构合租屋，以找房者身份练习听懂主租客的话。"
+        },
+        "en": {
+          "title": "Viewing a share house",
+          "summary": "At a fictional Sydney share house, practise understanding the head tenant as a prospective housemate."
+        }
+      },
+      "question_ids": [
+        "au-share-house-inspection.move-in",
+        "au-share-house-inspection.stay-length",
+        "au-share-house-inspection.weekly-rent",
+        "au-share-house-inspection.included",
+        "au-share-house-inspection.bond",
+        "au-share-house-inspection.residents"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-share-house-inspection.move-in",
+          "finding": "明確重疊",
+          "reason": "摘要入住與詢問何時搬入同主題。"
+        },
+        {
+          "id": "au-share-house-inspection.stay-length",
+          "finding": "可能提示",
+          "reason": "摘要合住條件可能涉及住多久，未指定長度。"
+        },
+        {
+          "id": "au-share-house-inspection.weekly-rent",
+          "finding": "明確重疊",
+          "reason": "摘要租金與每週租金同主題，未給金額。"
+        },
+        {
+          "id": "au-share-house-inspection.included",
+          "finding": "可能提示",
+          "reason": "摘要合住條件可能提示租金包含項目，但未列水電網路。"
+        },
+        {
+          "id": "au-share-house-inspection.bond",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提押金或金額。"
+        },
+        {
+          "id": "au-share-house-inspection.residents",
+          "finding": "可能提示",
+          "reason": "摘要合住條件可能涉及同住人，未指定兩人。"
+        }
+      ],
+      "title_risk": "標題「合租看房」與看房及入住情境相交，具體線索待判定。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-gp-reception",
+      "batch": "澳洲留學生",
+      "original_source_title": "GP 診所櫃台",
+      "old": {
+        "zh-Hant": {
+          "title": "GP 診所櫃台",
+          "summary": "在雪梨以就診者身分，練習理解有關初診、保險與等候的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "GP 诊所柜台",
+          "summary": "在悉尼以就诊者身份，练习理解有关初诊、保险与等候的对话和提示。"
+        },
+        "en": {
+          "title": "At a GP reception",
+          "summary": "As a visitor in Sydney, practise understanding dialogue and prompts about first visits, insurance and waiting."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "GP 診所櫃台",
+          "summary": "在雪梨虛構診所櫃台，以就診者身分練習聽懂職員的話。"
+        },
+        "zh-Hans": {
+          "title": "GP 诊所柜台",
+          "summary": "在悉尼虚构诊所前台，以就诊者身份练习听懂工作人员的话。"
+        },
+        "en": {
+          "title": "At a GP reception",
+          "summary": "At a fictional Sydney clinic, practise understanding reception staff as a visitor."
+        }
+      },
+      "question_ids": [
+        "au-gp-reception.first-visit",
+        "au-gp-reception.insurance",
+        "au-gp-reception.new-patient-form",
+        "au-gp-reception.delay",
+        "au-gp-reception.fees",
+        "au-gp-reception.wait"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-gp-reception.first-visit",
+          "finding": "明確重疊",
+          "reason": "摘要初診與詢問是否初次就診同主題。"
+        },
+        {
+          "id": "au-gp-reception.insurance",
+          "finding": "明確重疊",
+          "reason": "摘要保險與詢問持有 Medicare 或 OSHC 同主題。"
+        },
+        {
+          "id": "au-gp-reception.new-patient-form",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提新病人表單。"
+        },
+        {
+          "id": "au-gp-reception.delay",
+          "finding": "可能提示",
+          "reason": "摘要等候可能提示延遲，但未指定醫師遲到二十分鐘。"
+        },
+        {
+          "id": "au-gp-reception.fees",
+          "finding": "可能提示",
+          "reason": "摘要保險可能提示理賠，但未給金額或對象。"
+        },
+        {
+          "id": "au-gp-reception.wait",
+          "finding": "明確重疊",
+          "reason": "摘要等候與坐下等候同主題，未指定坐姿。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-job-interview",
+      "batch": "澳洲打工",
+      "original_source_title": "打工面試",
+      "old": {
+        "zh-Hant": {
+          "title": "打工面試",
+          "summary": "在雪梨以應徵者身分，練習理解有關可上班時間、經驗與到職的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "打工面试",
+          "summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。"
+        },
+        "en": {
+          "title": "A job interview",
+          "summary": "As an applicant in Sydney, practise understanding dialogue and prompts about availability, experience and starting work."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "打工面試",
+          "summary": "在雪梨虛構餐廳，以應徵者身分練習聽懂面試官的話。"
+        },
+        "zh-Hans": {
+          "title": "打工面试",
+          "summary": "在悉尼虚构餐厅，以应聘者身份练习听懂面试官的话。"
+        },
+        "en": {
+          "title": "A job interview",
+          "summary": "At a fictional Sydney restaurant, practise understanding an interviewer as a job applicant."
+        }
+      },
+      "question_ids": [
+        "au-job-interview.availability",
+        "au-job-interview.weekend",
+        "au-job-interview.experience",
+        "au-job-interview.work-rights",
+        "au-job-interview.start-date",
+        "au-job-interview.trial"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-job-interview.availability",
+          "finding": "明確重疊",
+          "reason": "摘要可上班時間與詢問可工作的日子直接同主題。"
+        },
+        {
+          "id": "au-job-interview.weekend",
+          "finding": "可能提示",
+          "reason": "摘要可上班時間涉及週末，未指明能否上班。"
+        },
+        {
+          "id": "au-job-interview.experience",
+          "finding": "明確重疊",
+          "reason": "摘要經驗與餐廳工作經驗直接同主題。"
+        },
+        {
+          "id": "au-job-interview.work-rights",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提簽證或工作權。"
+        },
+        {
+          "id": "au-job-interview.start-date",
+          "finding": "明確重疊",
+          "reason": "摘要入職時間與何時開始上班直接同主題。"
+        },
+        {
+          "id": "au-job-interview.trial",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提試工。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-onboarding-paperwork",
+      "batch": "澳洲打工",
+      "original_source_title": "入職文件",
+      "old": {
+        "zh-Hant": {
+          "title": "入職文件",
+          "summary": "在雪梨以新員工身分，練習理解有關入職資料、薪資與聯絡人的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "入职文件",
+          "summary": "在悉尼以新员工身份，练习理解有关入职资料、薪资与联系人的对话和提示。"
+        },
+        "en": {
+          "title": "Starting employment paperwork",
+          "summary": "As a new employee in Sydney, practise understanding dialogue and prompts about onboarding details, pay and contacts."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "入職文件",
+          "summary": "在雪梨虛構工作場所，以新員工身分練習聽懂工作人員的話。"
+        },
+        "zh-Hans": {
+          "title": "入职文件",
+          "summary": "在悉尼虚构工作场所，以新员工身份练习听懂工作人员的话。"
+        },
+        "en": {
+          "title": "Starting employment paperwork",
+          "summary": "At a fictional Sydney workplace, practise understanding staff as a new employee."
+        }
+      },
+      "question_ids": [
+        "au-onboarding-paperwork.tfn",
+        "au-onboarding-paperwork.declaration",
+        "au-onboarding-paperwork.super",
+        "au-onboarding-paperwork.bank-details",
+        "au-onboarding-paperwork.emergency",
+        "au-onboarding-paperwork.pay-cycle"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-onboarding-paperwork.tfn",
+          "finding": "可能提示",
+          "reason": "摘要入職資料可能提示提供資料，但未指明稅號。"
+        },
+        {
+          "id": "au-onboarding-paperwork.declaration",
+          "finding": "可能提示",
+          "reason": "摘要入職資料可能提示表格，但未指明稅號申報表。"
+        },
+        {
+          "id": "au-onboarding-paperwork.super",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提退休金基金。"
+        },
+        {
+          "id": "au-onboarding-paperwork.bank-details",
+          "finding": "可能提示",
+          "reason": "摘要入職資料可能提示銀行資料，但未指明 BSB 和帳號。"
+        },
+        {
+          "id": "au-onboarding-paperwork.emergency",
+          "finding": "明確重疊",
+          "reason": "摘要聯絡人與緊急聯絡人直接同主題。"
+        },
+        {
+          "id": "au-onboarding-paperwork.pay-cycle",
+          "finding": "明確重疊",
+          "reason": "摘要薪資與發薪頻率同主題，但未指定每兩週。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-first-shift",
+      "batch": "澳洲打工",
+      "original_source_title": "第一班",
+      "old": {
+        "zh-Hant": {
+          "title": "第一班",
+          "summary": "在雪梨以新員工身分，練習理解有關打卡、班表與求助的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "第一班",
+          "summary": "在悉尼以新员工身份，练习理解有关打卡、班表与求助的对话和提示。"
+        },
+        "en": {
+          "title": "The first shift",
+          "summary": "As a new employee in Sydney, practise understanding dialogue and prompts about clocking in, rosters and asking for help."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "第一班",
+          "summary": "在雪梨虛構工作場所，以新員工身分練習理解同事與主管的話。"
+        },
+        "zh-Hans": {
+          "title": "第一班",
+          "summary": "在悉尼虚构工作场所，以新员工身份练习理解同事和主管的话。"
+        },
+        "en": {
+          "title": "The first shift",
+          "summary": "At a fictional Sydney workplace, practise understanding colleagues and supervisors as a new employee."
+        }
+      },
+      "question_ids": [
+        "au-first-shift.clock-in",
+        "au-first-shift.roster",
+        "au-first-shift.break",
+        "au-first-shift.register",
+        "au-first-shift.closing",
+        "au-first-shift.help"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-first-shift.clock-in",
+          "finding": "明確重疊",
+          "reason": "摘要打卡與 app 上班打卡直接同主題。"
+        },
+        {
+          "id": "au-first-shift.roster",
+          "finding": "明確重疊",
+          "reason": "摘要班表與查看 app 班表直接同主題。"
+        },
+        {
+          "id": "au-first-shift.break",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提本班休息三十分鐘。"
+        },
+        {
+          "id": "au-first-shift.register",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提接手收銀台。"
+        },
+        {
+          "id": "au-first-shift.closing",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提打烊前擦桌子。"
+        },
+        {
+          "id": "au-first-shift.help",
+          "finding": "明確重疊",
+          "reason": "摘要求助與需要幫忙告知同事直接同主題。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-restaurant-floor-shift",
+      "batch": "澳洲打工",
+      "original_source_title": "餐廳外場（店員）",
+      "old": {
+        "zh-Hant": {
+          "title": "餐廳外場",
+          "summary": "在雪梨以外場店員身分，練習理解有關帶位、點餐與客人需求的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "餐厅前厅",
+          "summary": "在悉尼以前厅店员身份，练习理解有关带位、点餐与顾客需求的对话和提示。"
+        },
+        "en": {
+          "title": "Restaurant floor staff",
+          "summary": "As a floor staff member in Sydney, practise understanding dialogue and prompts about seating, orders and customer requests."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "餐廳外場",
+          "summary": "在雪梨虛構餐廳，以外場店員身分練習理解客人與同事的話。"
+        },
+        "zh-Hans": {
+          "title": "餐厅前厅",
+          "summary": "在悉尼虚构餐厅，以前厅店员身份练习理解顾客和同事的话。"
+        },
+        "en": {
+          "title": "Restaurant floor staff",
+          "summary": "At a fictional Sydney restaurant, practise understanding guests and colleagues as floor staff."
+        }
+      },
+      "question_ids": [
+        "au-restaurant-floor-shift.party-size",
+        "au-restaurant-floor-shift.menu",
+        "au-restaurant-floor-shift.ready",
+        "au-restaurant-floor-shift.tap-water",
+        "au-restaurant-floor-shift.split-bill",
+        "au-restaurant-floor-shift.gluten",
+        "au-restaurant-floor-shift.table-ready"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-restaurant-floor-shift.party-size",
+          "finding": "可能提示",
+          "reason": "摘要帶位可能提示客人人數，但未指出兩位。"
+        },
+        {
+          "id": "au-restaurant-floor-shift.menu",
+          "finding": "可能提示",
+          "reason": "摘要點餐可能關聯菜單，未指定客人要求菜單。"
+        },
+        {
+          "id": "au-restaurant-floor-shift.ready",
+          "finding": "明確重疊",
+          "reason": "摘要點餐與客人準備點餐直接同主題。"
+        },
+        {
+          "id": "au-restaurant-floor-shift.tap-water",
+          "finding": "可能提示",
+          "reason": "摘要客人需求泛指多種需求，未指定自來水。"
+        },
+        {
+          "id": "au-restaurant-floor-shift.split-bill",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提分開付款。"
+        },
+        {
+          "id": "au-restaurant-floor-shift.gluten",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要客人需求泛指多種需求，未提麩質。"
+        },
+        {
+          "id": "au-restaurant-floor-shift.table-ready",
+          "finding": "明確重疊",
+          "reason": "摘要點餐與準備點餐同主題，但未指定四號桌。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-hotel-housekeeping-shift",
+      "batch": "澳洲打工",
+      "original_source_title": "飯店房務（店員）",
+      "old": {
+        "zh-Hant": {
+          "title": "飯店房務",
+          "summary": "在雪梨以房務員身分，練習理解有關清房、備品與房務通報的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "酒店客房服务",
+          "summary": "在悉尼以客房服务员身份，练习理解有关清房、备品与客房问题报告的对话和提示。"
+        },
+        "en": {
+          "title": "Hotel housekeeping",
+          "summary": "As a housekeeping worker in Sydney, practise understanding dialogue and prompts about room cleaning, supplies and reporting issues."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "飯店房務",
+          "summary": "在雪梨虛構飯店，以房務員身分練習理解工作中的對話。"
+        },
+        "zh-Hans": {
+          "title": "酒店客房服务",
+          "summary": "在悉尼虚构酒店，以客房服务员身份练习理解工作中的对话。"
+        },
+        "en": {
+          "title": "Hotel housekeeping",
+          "summary": "At a fictional Sydney hotel, practise understanding workplace conversations as a housekeeper."
+        }
+      },
+      "question_ids": [
+        "au-hotel-housekeeping-shift.checkout-first",
+        "au-hotel-housekeeping-shift.stayover",
+        "au-hotel-housekeeping-shift.dnd",
+        "au-hotel-housekeeping-shift.broken",
+        "au-hotel-housekeeping-shift.towel",
+        "au-hotel-housekeeping-shift.later"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-hotel-housekeeping-shift.checkout-first",
+          "finding": "可能提示",
+          "reason": "摘要清房涉及房間清潔，未指定三樓退房房間優先。"
+        },
+        {
+          "id": "au-hotel-housekeeping-shift.stayover",
+          "finding": "可能提示",
+          "reason": "摘要清房涉及房間清潔，未指定續住房簡單整理。"
+        },
+        {
+          "id": "au-hotel-housekeeping-shift.dnd",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提勿擾牌。"
+        },
+        {
+          "id": "au-hotel-housekeeping-shift.broken",
+          "finding": "明確重疊",
+          "reason": "摘要房務通報與回報損壞物品同主題，未指定損壞物。"
+        },
+        {
+          "id": "au-hotel-housekeeping-shift.towel",
+          "finding": "可能提示",
+          "reason": "摘要備品可能涉及毛巾，未指明追加一條。"
+        },
+        {
+          "id": "au-hotel-housekeeping-shift.later",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提稍後再來。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "batch": "澳洲旅遊",
+      "original_source_title": "咖啡店點餐",
+      "old": {
+        "zh-Hant": {
+          "title": "咖啡店點餐",
+          "summary": "在雪梨以客人身分，練習理解有關附加費、飲品與外帶的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "咖啡店点餐",
+          "summary": "在悉尼以顾客身份，练习理解有关附加费、饮品与外带的对话和提示。"
+        },
+        "en": {
+          "title": "Ordering at a café",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about surcharges, drinks and takeaway."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "咖啡店點餐",
+          "summary": "在雪梨虛構咖啡店，以客人身分練習聽懂店員的話。"
+        },
+        "zh-Hans": {
+          "title": "咖啡店点餐",
+          "summary": "在悉尼虚构咖啡店，以顾客身份练习听懂店员的话。"
+        },
+        "en": {
+          "title": "Ordering at a café",
+          "summary": "At a fictional Sydney café, practise understanding staff as a customer."
+        }
+      },
+      "question_ids": [
+        "au-cafe-order.surcharge-pending",
+        "au-cafe-order.order",
+        "au-cafe-order.size",
+        "au-cafe-order.milk",
+        "au-cafe-order.takeaway",
+        "au-cafe-order.name"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-cafe-order.surcharge-pending",
+          "finding": "明確重疊",
+          "reason": "摘要附加費與是否接受附加費同主題，未指明選擇或金額。"
+        },
+        {
+          "id": "au-cafe-order.order",
+          "finding": "明確重疊",
+          "reason": "標題點餐與詢問點什麼同主題。"
+        },
+        {
+          "id": "au-cafe-order.size",
+          "finding": "可能提示",
+          "reason": "摘要飲品可能提示杯量情境，未指出杯量。"
+        },
+        {
+          "id": "au-cafe-order.milk",
+          "finding": "可能提示",
+          "reason": "摘要飲品可能涉及牛奶，未直接提奶類。"
+        },
+        {
+          "id": "au-cafe-order.takeaway",
+          "finding": "明確重疊",
+          "reason": "摘要外帶與堂食或外帶同主題。"
+        },
+        {
+          "id": "au-cafe-order.name",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提訂單名字。"
+        }
+      ],
+      "title_risk": "標題「咖啡店點餐」與 order 題主題相交，具體線索待判定。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-pub-order",
+      "batch": "澳洲旅遊",
+      "original_source_title": "Pub 點餐",
+      "old": {
+        "zh-Hant": {
+          "title": "Pub 點餐",
+          "summary": "在雪梨以客人身分，練習理解有關附加費、點餐與證件的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "Pub 点餐",
+          "summary": "在悉尼以顾客身份，练习理解有关附加费、点餐与证件的对话和提示。"
+        },
+        "en": {
+          "title": "Ordering at a pub",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about surcharges, ordering and identification."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "Pub 點餐",
+          "summary": "在雪梨虛構酒吧，以客人身分練習聽懂店員的話。"
+        },
+        "zh-Hans": {
+          "title": "Pub 点餐",
+          "summary": "在悉尼虚构酒吧，以顾客身份练习听懂店员的话。"
+        },
+        "en": {
+          "title": "Ordering at a pub",
+          "summary": "At a fictional Sydney pub, practise understanding staff as a customer."
+        }
+      },
+      "question_ids": [
+        "au-pub-order.surcharge-pending",
+        "au-pub-order.at-bar",
+        "au-pub-order.table-number",
+        "au-pub-order.tab",
+        "au-pub-order.id",
+        "au-pub-order.deliver"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-pub-order.surcharge-pending",
+          "finding": "明確重疊",
+          "reason": "摘要附加費與是否接受附加費同主題，未指明接受與否。"
+        },
+        {
+          "id": "au-pub-order.at-bar",
+          "finding": "明確重疊",
+          "reason": "摘要點餐與到吧台點餐同主題，未指定吧台。"
+        },
+        {
+          "id": "au-pub-order.table-number",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提桌號。"
+        },
+        {
+          "id": "au-pub-order.tab",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提開 tab 累計消費。"
+        },
+        {
+          "id": "au-pub-order.id",
+          "finding": "明確重疊",
+          "reason": "摘要證件與要求出示證件直接同主題。"
+        },
+        {
+          "id": "au-pub-order.deliver",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明餐點送至桌上。"
+        }
+      ],
+      "title_risk": "標題「Pub 點餐」與 at-bar 題的點餐主題相交，具體線索待判定。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-supermarket-self-checkout",
+      "batch": "澳洲旅遊",
+      "original_source_title": "超市自助結帳",
+      "old": {
+        "zh-Hant": {
+          "title": "超市自助結帳",
+          "summary": "在雪梨以顧客身分，練習理解有關會員、裝袋與付款的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "超市自助结账",
+          "summary": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。"
+        },
+        "en": {
+          "title": "Supermarket self-checkout",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about membership, bagging and payment."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "超市自助結帳",
+          "summary": "在雪梨虛構超市，以顧客身分練習理解機台與店員提示。"
+        },
+        "zh-Hans": {
+          "title": "超市自助结账",
+          "summary": "在悉尼虚构超市，以顾客身份练习理解机器和店员提示。"
+        },
+        "en": {
+          "title": "Supermarket self-checkout",
+          "summary": "At a fictional Sydney supermarket, practise understanding machine and staff prompts as a customer."
+        }
+      },
+      "question_ids": [
+        "au-supermarket-self-checkout.loyalty",
+        "au-supermarket-self-checkout.bagging",
+        "au-supermarket-self-checkout.unexpected",
+        "au-supermarket-self-checkout.bags",
+        "au-supermarket-self-checkout.payment",
+        "au-supermarket-self-checkout.help"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-supermarket-self-checkout.loyalty",
+          "finding": "明確重疊",
+          "reason": "摘要會員與掃描會員卡或略過同主題。"
+        },
+        {
+          "id": "au-supermarket-self-checkout.bagging",
+          "finding": "明確重疊",
+          "reason": "摘要裝袋與放到裝袋區同主題。"
+        },
+        {
+          "id": "au-supermarket-self-checkout.unexpected",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提等待店員協助。"
+        },
+        {
+          "id": "au-supermarket-self-checkout.bags",
+          "finding": "可能提示",
+          "reason": "摘要裝袋可能關聯袋數，未指明袋數選擇。"
+        },
+        {
+          "id": "au-supermarket-self-checkout.payment",
+          "finding": "明確重疊",
+          "reason": "摘要付款與選付款方式同主題。"
+        },
+        {
+          "id": "au-supermarket-self-checkout.help",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未提是否需要幫忙。"
+        }
+      ],
+      "title_risk": "標題「超市自助結帳」與付款等機台情境相交，具體線索待判定。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-hostel-check-in",
+      "batch": "澳洲旅遊",
+      "original_source_title": "青年旅館入住",
+      "old": {
+        "zh-Hant": {
+          "title": "青年旅館入住",
+          "summary": "在雪梨以旅客身分，練習理解有關證件、鑰匙與旅館設施的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "青年旅舍入住",
+          "summary": "在悉尼以旅客身份，练习理解有关证件、钥匙与旅舍设施的对话和提示。"
+        },
+        "en": {
+          "title": "Checking in at a hostel",
+          "summary": "As a guest in Sydney, practise understanding dialogue and prompts about identification, keys and hostel facilities."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "青年旅館入住",
+          "summary": "在雪梨虛構青年旅館，以旅客身分練習聽懂櫃台人員的話。"
+        },
+        "zh-Hans": {
+          "title": "青年旅舍入住",
+          "summary": "在悉尼虚构青年旅舍，以旅客身份练习听懂前台人员的话。"
+        },
+        "en": {
+          "title": "Checking in at a hostel",
+          "summary": "At a fictional Sydney hostel, practise understanding reception staff as a guest."
+        }
+      },
+      "question_ids": [
+        "au-hostel-check-in.passport",
+        "au-hostel-check-in.key-deposit",
+        "au-hostel-check-in.checkout",
+        "au-hostel-check-in.bed",
+        "au-hostel-check-in.wifi",
+        "au-hostel-check-in.kitchen"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-hostel-check-in.passport",
+          "finding": "可能提示",
+          "reason": "摘要證件與出示護照主題相關，未指明護照。"
+        },
+        {
+          "id": "au-hostel-check-in.key-deposit",
+          "finding": "可能提示",
+          "reason": "摘要鑰匙與房卡押金有關，未提押金金額。"
+        },
+        {
+          "id": "au-hostel-check-in.checkout",
+          "finding": "有限比較未見直接線索",
+          "reason": "標題入住未直接指出早上十點前退房。"
+        },
+        {
+          "id": "au-hostel-check-in.bed",
+          "finding": "有限比較未見直接線索",
+          "reason": "摘要未指明四號房下舖。"
+        },
+        {
+          "id": "au-hostel-check-in.wifi",
+          "finding": "可能提示",
+          "reason": "摘要旅館設施可能包含 Wi-Fi，但未指定密碼位置。"
+        },
+        {
+          "id": "au-hostel-check-in.kitchen",
+          "finding": "可能提示",
+          "reason": "摘要旅館設施可能包含廚房，但未指定關閉時間。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    },
+    {
+      "scene_id": "au-beach-lifeguard",
+      "batch": "澳洲旅遊",
+      "original_source_title": "海灘救生員指示",
+      "old": {
+        "zh-Hant": {
+          "title": "海灘救生員指示",
+          "summary": "在雪梨以海灘訪客身分，練習理解有關海灘環境與安全提示的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "海滩救生员指示",
+          "summary": "在悉尼以海滩访客身份，练习理解有关海滩环境与安全提示的对话和提示。"
+        },
+        "en": {
+          "title": "Lifeguard instructions at the beach",
+          "summary": "As a beach visitor in Sydney, practise understanding dialogue and prompts about the beach environment and safety notices."
+        }
+      },
+      "new": {
+        "zh-Hant": {
+          "title": "海灘救生員指示",
+          "summary": "在雪梨海灘，以訪客身分練習理解救生員的安全提示。"
+        },
+        "zh-Hans": {
+          "title": "海滩救生员指示",
+          "summary": "在悉尼海滩，以访客身份练习理解救生员的安全提示。"
+        },
+        "en": {
+          "title": "Lifeguard instructions at the beach",
+          "summary": "At a Sydney beach, practise understanding a lifeguard’s safety messages as a visitor."
+        }
+      },
+      "question_ids": [
+        "au-beach-lifeguard.between-flags",
+        "au-beach-lifeguard.rip-warning",
+        "au-beach-lifeguard.closed",
+        "au-beach-lifeguard.help",
+        "au-beach-lifeguard.return-flags",
+        "au-beach-lifeguard.safety-signs"
+      ],
+      "previous_findings": [
+        {
+          "id": "au-beach-lifeguard.between-flags",
+          "finding": "可能提示",
+          "reason": "摘要安全提示可能與旗幟有關，未指明紅黃旗之間。"
+        },
+        {
+          "id": "au-beach-lifeguard.rip-warning",
+          "finding": "可能提示",
+          "reason": "摘要海灘環境與安全提示可能關聯海況，未指出離岸流。"
+        },
+        {
+          "id": "au-beach-lifeguard.closed",
+          "finding": "可能提示",
+          "reason": "摘要安全提示未指明海灘關閉或不要下水。"
+        },
+        {
+          "id": "au-beach-lifeguard.help",
+          "finding": "可能提示",
+          "reason": "摘要安全提示可能關聯求助，未指明舉手並呼救。"
+        },
+        {
+          "id": "au-beach-lifeguard.return-flags",
+          "finding": "可能提示",
+          "reason": "摘要安全提示可能關聯旗幟，未指明回旗子之間。"
+        },
+        {
+          "id": "au-beach-lifeguard.safety-signs",
+          "finding": "明確重疊",
+          "reason": "摘要安全提示與看安全標示同主題，未指定下水前。"
+        }
+      ],
+      "title_risk": "保留既有候選標題；與逐題選項的關聯及可見時機仍待判定，未改既有採用名稱。",
+      "status": "新候選未採用；較中性意圖，仍待逐題語意和呈現時序複核"
+    }
+  ]
+}

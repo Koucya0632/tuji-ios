@@ -1,0 +1,23 @@
+{
+  "prior_scene_sha256": "34bce20b2519642ae1e8ffc9479d1738c380813d94286de0e379c50154b682a9",
+  "scene_sha256": "850744b72ba7bf3eee4c951f924a5b200e694c1edfe5e75c252cf4ccdf3870e9",
+  "manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "records": [
+    {
+      "question_id": "bank-account-opening.service",
+      "candidate_id": "bank-account-opening.service.draft-p2",
+      "text": "今日はどんなお手続きでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "candidate_id": "bank-account-opening.seal-signature-guidance.draft-p2",
+      "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01"
+    }
+  ],
+  "limitation": "ID 為提案，role/speaker 不猜；p3 乾聲未混音，權利、母語、App 未驗。"
+}

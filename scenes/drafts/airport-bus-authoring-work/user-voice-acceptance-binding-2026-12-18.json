@@ -1,0 +1,135 @@
+{
+  "status": "user_accepted_specified_dry_candidates_only",
+  "releaseable": false,
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "interactive_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "limitations": [
+    "p3 mix pending",
+    "native language review pending",
+    "rights pending",
+    "formal schema and integration pending",
+    "previous accepted original voice scope preserved; no replacement performed"
+  ],
+  "items": [
+    {
+      "id": "airport-bus.destination.p2",
+      "question_id": "airport-bus.destination",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.destination.p2.new-kore.mp3",
+      "audio_sha256": "ee1987dd16dde8dda31446626769879671bee92db84075753ed85a39213a7963",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.destination.p3",
+      "question_id": "airport-bus.destination",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.destination.p3.new-kore.mp3",
+      "audio_sha256": "3e68f9d6375cd09e68f3987326acdacfc0520748f4ecff7978e130ab2ee31f1b",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.departure-time.p2",
+      "question_id": "airport-bus.departure-time",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.departure-time.p2.new-kore.mp3",
+      "audio_sha256": "23f6510b5f428967ba9d14113aed26dd17f1eeef3fd10bba0b196c1f6a93833a",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.departure-time.p3",
+      "question_id": "airport-bus.departure-time",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.departure-time.p3.new-kore.mp3",
+      "audio_sha256": "006f1cdd89a8e62d9fd16d6526d81e977b7e897bdce5cfa8a6eec7aa2a07c3d5",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.party-size.p2",
+      "question_id": "airport-bus.party-size",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.party-size.p2.new-kore.mp3",
+      "audio_sha256": "08ccc730dbbd80f3b427fa445b14b59a06130f68c8c0eef2d7cfa85ed4c0af4f",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.party-size.p3",
+      "question_id": "airport-bus.party-size",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.party-size.p3.new-kore.mp3",
+      "audio_sha256": "25b0a1794fee4738fb4ba23d8830d6b641ee1287d951d6b3e30c9b08f5b5da27",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.one-way.p2",
+      "question_id": "airport-bus.one-way",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.one-way.p2.new-kore.mp3",
+      "audio_sha256": "c5c5e7a7cfd2354e554def2a7507f8e0674c2f613a886467d1f6b37db1396ac0",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.one-way.p3",
+      "question_id": "airport-bus.one-way",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.one-way.p3.new-kore.mp3",
+      "audio_sha256": "1a4f41288a3d18bc422f4cf6498441d3fa521c6865bda78343ab89240bac1e83",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.boarding-point.p2",
+      "question_id": "airport-bus.boarding-point",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.boarding-point.p2.new-kore.mp3",
+      "audio_sha256": "8a1a7a1a0af5dace6ff1f21b5a8c5eef15a9903dd9c1c608782d76d397c9f5fb",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.boarding-point.p3",
+      "question_id": "airport-bus.boarding-point",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.boarding-point.p3.new-kore.mp3",
+      "audio_sha256": "526d9672ebcb26fe0f85c787745f1a2de8e2794d21a8f3e3d8bf907ec3314b6f",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.luggage.p2",
+      "question_id": "airport-bus.luggage",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.luggage.p2.new-kore.mp3",
+      "audio_sha256": "5d3eb5d683b16f25b33d4306067ed5e8c717ac7116b94863617111033ce7d669",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    },
+    {
+      "id": "airport-bus.luggage.p3",
+      "question_id": "airport-bus.luggage",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/airport-bus.luggage.p3.new-kore.mp3",
+      "audio_sha256": "5532c64dff368ea5868081350835bf2905fa490e3c6c694324aea0b9012ac37b",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "review_item_source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad"
+    }
+  ]
+}

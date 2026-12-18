@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "before_sha256": "f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2",
+  "after_sha256": "408d78037ab7620fd4484ee68db5692ff818c56f86efa81da6b0478ab875d3de",
+  "prior_rebinding_sha256": "0e41ad609bb1a915ebd0ecdc02b0a686830cd6b4c136a2182b419d20f083cf8a",
+  "response_evidence_sha256": "ce7ae322d5182189af9e5a2453aad6484536180e1b580d739f8afd8f4d13cc78",
+  "safety_sidecar_sha256": "505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b",
+  "scope": "only six response voice/audio fields; safety timing remains a requirement, runtime unverified"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-job-interview-realistic-review-v2",
+  "exported_at": "2026-12-07T04:52:53.204Z",
+  "entries": [
+    {
+      "question_id": "au-job-interview.availability",
+      "version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+      "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:52:11.339Z"
+    },
+    {
+      "question_id": "au-job-interview.weekend",
+      "version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+      "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:52:19.279Z"
+    },
+    {
+      "question_id": "au-job-interview.experience",
+      "version_sha256": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec",
+      "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:52:25.332Z"
+    },
+    {
+      "question_id": "au-job-interview.work-rights",
+      "version_sha256": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae",
+      "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:52:30.951Z"
+    },
+    {
+      "question_id": "au-job-interview.start-date",
+      "version_sha256": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927",
+      "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:52:36.319Z"
+    },
+    {
+      "question_id": "au-job-interview.trial",
+      "version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b",
+      "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:52:44.736Z"
+    }
+  ]
+}

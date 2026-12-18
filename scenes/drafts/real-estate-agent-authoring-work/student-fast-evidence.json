@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "before_scene_sha256": "cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1",
+  "after_scene_sha256": "3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498",
+  "records": [
+    {
+      "question_id": "real-estate-agent.move-in",
+      "text": "ご入居の時期はいつごろをお考えですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "5e5109ffdd850d8fbc69b694058284d27f7799ddcdc6325bbf04ee6c82cc0333",
+      "dry_sha256": "07822ac7d12252c67df23a251ff4b00d211f28e0eec25c4c763119be588a0260",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "real-estate-agent.budget",
+      "text": "家賃の予算を教えてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "40102e0a6dbdbcfd023c60d9444dc63bc587cc74368e082f3e7cc110e2628dc7",
+      "dry_sha256": "329620f812bf1317248cdcc28b92bf3492c9c7d183afcdae87f4f983f8c7a674",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "real-estate-agent.station",
+      "text": "何駅の近くでお探しですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "d02eb5f8a0a486c794064bc0d983c424270b0f76c1ee2fd7dded8507e0c11e91",
+      "dry_sha256": "a18650aff383907f775d4560fab6222b2b31d3fdff18376eb31a748f83a43a42",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "real-estate-agent.layout",
+      "text": "どんな間取りのお部屋をお探しですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "0fdc859d7973f2bab097fd6765f6756feac24c3db35574b14531f36da1c2d993",
+      "dry_sha256": "e71c0abfe0915b4f08a5ccd68ade8c050cbea92650c1a74f7792c402dd07ab88",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "real-estate-agent.guarantor",
+      "text": "連帯保証人と保証会社のどちらをお考えですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "378d5e630e6ba07845f1bd472c5f2021458313fdadf039e747bed2328e09e648",
+      "dry_sha256": "b5191d94733e67a350f7cdea15d723117e82e55dd10fc484a8305fe0a7a2c690",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "real-estate-agent.viewing",
+      "text": "内見をご希望ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "15bcca9ebd277a1e2bb074a91fc91d01efa0ea811618e8bb4500b4ac52e6054d",
+      "dry_sha256": "fab42f7331b416cc7f84dde5901107e42f1b9b66f31b54960f1a3d3bd4af5a70",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    }
+  ],
+  "scope": "僅證來源紀錄與 bytes，不證音訊聽審、真實語速、權利、母語或 App。"
+}

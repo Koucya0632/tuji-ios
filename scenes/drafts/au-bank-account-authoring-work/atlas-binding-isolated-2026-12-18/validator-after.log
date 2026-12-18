@@ -1,0 +1,35 @@
+exit 1
+au-bank-account.id-documents.phrasings[?]: phrasing id missing
+au-bank-account.id-documents.phrasings[?]: phrasing id missing
+au-bank-account.id-documents.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.address.phrasings[?]: phrasing id missing
+au-bank-account.address.phrasings[?]: phrasing id missing
+au-bank-account.address.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.address: wordIds must be an array
+au-bank-account.account-type.phrasings[?]: phrasing id missing
+au-bank-account.account-type.phrasings[?]: phrasing id missing
+au-bank-account.account-type.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.account-type: wordIds must be an array
+au-bank-account.tfn.phrasings[?]: phrasing id missing
+au-bank-account.tfn.phrasings[?]: phrasing id missing
+au-bank-account.tfn.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.card-delivery.phrasings[?]: phrasing id missing
+au-bank-account.card-delivery.phrasings[?]: phrasing id missing
+au-bank-account.card-delivery.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.card-delivery: wordIds must be an array
+au-bank-account.app.phrasings[?]: phrasing id missing
+au-bank-account.app.phrasings[?]: phrasing id missing
+au-bank-account.app.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.app: wordIds must be an array

@@ -1,0 +1,23 @@
+{
+  "releaseable": false,
+  "before_sha256": "c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc",
+  "after_sha256": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+  "source_manifest_sha256": "7ae07720efffefb4c6aee07cc988b82e34374c5e84bf1caff7e960118fa959b0",
+  "audio_evidence_sha256": "cd4d26a6355360eee954534f0110d0b0a970f53a13aaa5fcf5e4894e0800b4f5",
+  "normalized_sha256": "d429da45c3c5feac12aa985465dc017bff4de7a9b4cfe88a84f80f930cae2af4",
+  "entries": [
+    {
+      "id": "real-estate-agent.initial-cost-names.p1",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "raw_sha256": "8f8a18f579e8b2b401dfff81d8907e8324301f3c848ba8fe7f9ef075134904c6",
+      "audio_sha256": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e"
+    },
+    {
+      "id": "real-estate-agent.initial-cost-names.p2",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "raw_sha256": "8123fcba9d80b8786902754c80c86cd1e44cac361cfad62f3d94d4e9042bbc26",
+      "audio_sha256": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c"
+    }
+  ],
+  "scope": "candidate only; no new listening or user approval, source rights or runtime claims; formal speaker/role remain unproven"
+}

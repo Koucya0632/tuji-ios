@@ -1,0 +1,54 @@
+{
+  "mix_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+  "voice_manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "prior_scene_sha256": "b02cf3d1c61b655db973bffcafddff6e1b0e58d2ed53eb1cb41d76b61919f8f0",
+  "scene_sha256": "ee49f89503204ab923434b8ff491db9d2e19c0f46190a3c303af8796e2317829",
+  "records": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "mix_job_id": "part-time-job-interview.start.p3",
+      "text": "勤務開始はいつから可能ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "48a9e417380953a836936af628180e168d549134adbb45c241923d4e8ee4d592"
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "mix_job_id": "part-time-job-interview.availability.p3",
+      "text": "週何日で、入れる曜日はいつですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "3195aba835a020eb5f8474d7c257d5b5b1246dd806b4c9ad77f8a9de3f95a18f"
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "mix_job_id": "part-time-job-interview.japanese.p3",
+      "text": "日本語での会話はどのくらいできますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "11e9ea186e4cb09de2dd230c6911aa6d91f8e3458c9274cfee00a2f41a7b25da"
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "mix_job_id": "part-time-job-interview.experience.p3",
+      "text": "飲食店のお仕事は経験がありますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "3252c5f429835f1a22b73525b36d4b292c3355c7d88e6b3c6c63fd8ec58fbd3e"
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "mix_job_id": "part-time-job-interview.commute.p3",
+      "text": "お店まではどうやって通いますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "6a92185d2751282f0beb50528cf3bdcddbccebae4b0a36053d56f13d78171416"
+    }
+  ],
+  "limitations": "來源記錄及 bytes 只證可追溯混音與參數，不證聽審、實際語速、權利、聲線多樣性或 App。"
+}

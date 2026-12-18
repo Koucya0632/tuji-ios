@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 3,
+  "id": "au-share-house-inspection",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "au-share-house-inspection.move-in",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在與主租客看虛構合租屋。",
+        "zh-Hans": "你正在与主租客看虚构合租屋。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问想何时搬入",
+            "zh-Hant": "詢問想何時搬入"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问何时搬离旧办公室",
+            "zh-Hant": "詢問何時搬離舊辦公室"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问何时开始上课",
+            "zh-Hant": "詢問何時開始上課"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问想何时搬入。",
+        "zh-Hant": "詢問想何時搬入。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "When are you looking to move in?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.move-in.p1",
+          "audio": "au-share-house-inspection.move-in.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "When would you like to move in?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.move-in.p2",
+          "audio": "au-share-house-inspection.move-in.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What date are you hoping to move in?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-share-house-inspection.move-in.p3",
+          "audio": "au-share-house-inspection.move-in.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "On 10 January.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-share-house-inspection.move-in.response.mp3"
+      }
+    },
+    {
+      "id": "au-share-house-inspection.stay-length",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在與主租客看虛構合租屋。",
+        "zh-Hans": "你正在与主租客看虚构合租屋。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问预计住多久",
+            "zh-Hant": "詢問預計住多久"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问每周上班几天",
+            "zh-Hant": "詢問每週上班幾天"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问参观要多久",
+            "zh-Hant": "詢問參觀要多久"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问预计住多久。",
+        "zh-Hant": "詢問預計住多久。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "How long are you planning to stay?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.stay-length.p1",
+          "audio": "au-share-house-inspection.stay-length.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "How long do you plan to live here?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.stay-length.p2",
+          "audio": "au-share-house-inspection.stay-length.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "How long are you looking to stay for?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-share-house-inspection.stay-length.p3",
+          "audio": "au-share-house-inspection.stay-length.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "About six months.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-share-house-inspection.stay-length.response.mp3"
+      }
+    },
+    {
+      "id": "au-share-house-inspection.weekly-rent",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已詢問這間虛構房源的每週租金。",
+        "zh-Hans": "你已询问这间虚构房源的每周租金。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "每周租金 300 澳元",
+            "zh-Hant": "每週租金 300 澳元"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "每周租金 250 澳元",
+            "zh-Hant": "每週租金 250 澳元"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "每周租金 350 澳元",
+            "zh-Hant": "每週租金 350 澳元"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "每周租金 300 澳元。",
+        "zh-Hant": "每週租金 300 澳元。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The rent is three hundred dollars a week.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.weekly-rent.p1",
+          "audio": "au-share-house-inspection.weekly-rent.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "It’s three hundred dollars per week in rent.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.weekly-rent.p2",
+          "audio": "au-share-house-inspection.weekly-rent.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "The weekly rent is three hundred dollars.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-share-house-inspection.weekly-rent.p3",
+          "audio": "au-share-house-inspection.weekly-rent.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Three hundred a week.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-share-house-inspection.weekly-rent.response.mp3"
+      }
+    },
+    {
+      "id": "au-share-house-inspection.included",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已詢問這間虛構房源的租金包含哪些帳單。",
+        "zh-Hans": "你已询问这间虚构房源的租金包含哪些账单。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "水：有；电：有；网络：有",
+            "zh-Hant": "水：有；電：有；網路：有"
+          }
+        },
+        {
+          "correct": false,
+          "id": "water-only",
+          "text": {
+            "zh-Hans": "水：有；电：无；网络：无",
+            "zh-Hant": "水：有；電：無；網路：無"
+          }
+        },
+        {
+          "correct": false,
+          "id": "electricity-only",
+          "text": {
+            "zh-Hans": "水：无；电：有；网络：无",
+            "zh-Hant": "水：無；電：有；網路：無"
+          }
+        },
+        {
+          "correct": false,
+          "id": "internet-only",
+          "text": {
+            "zh-Hans": "水：无；电：无；网络：有",
+            "zh-Hant": "水：無；電：無；網路：有"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "租金包含水、电及网络。",
+        "zh-Hant": "租金包含水、電及網路。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The rent includes electricity, water and internet.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.included.p1",
+          "audio": "au-share-house-inspection.included.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Electricity, water and internet are included in the rent.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.included.p2",
+          "audio": "au-share-house-inspection.included.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "The rent covers water, electricity and internet.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-share-house-inspection.included.p3",
+          "audio": "au-share-house-inspection.included.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Water, electricity and internet.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-share-house-inspection.included.response.mp3"
+      }
+    },
+    {
+      "id": "au-share-house-inspection.bond",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已詢問這間虛構房源的押金。",
+        "zh-Hans": "你已询问这间虚构房源的押金。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "押金是 600 澳元",
+            "zh-Hant": "押金是 600 澳元"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "押金是 300 澳元",
+            "zh-Hant": "押金是 300 澳元"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "押金是 1,200 澳元",
+            "zh-Hant": "押金是 1,200 澳元"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "此例报价的押金是 600 澳元；合租的法律关系及适用押金规定应依实际安排确认，本题不作判定。",
+        "zh-Hant": "此例報價的押金是 600 澳元；合租的法律關係及適用押金規定應依實際安排確認，本題不判定。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "The bond is six hundred dollars.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.bond.p1",
+          "audio": "au-share-house-inspection.bond.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "The rental bond is six hundred dollars.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.bond.p2",
+          "audio": "au-share-house-inspection.bond.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "It’s a six-hundred-dollar bond.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-share-house-inspection.bond.p3",
+          "audio": "au-share-house-inspection.bond.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Six hundred dollars.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-share-house-inspection.bond.response.mp3"
+      },
+      "wordIds": [
+        "rental-bond"
+      ]
+    },
+    {
+      "id": "au-share-house-inspection.residents",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你看房時已知主租客住在此處，並問除了主租客還有誰住在這裡。主租客回答。",
+        "zh-Hans": "你看房时已知主租客住在这里，并问除了主租客还有谁住在这里。主租客回答。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hant": "除主租客外，另有兩人住這裡",
+            "zh-Hans": "除主租客外，另有两人住这里"
+          }
+        },
+        {
+          "correct": false,
+          "id": "other-one",
+          "text": {
+            "zh-Hant": "除主租客外，另有一人住這裡",
+            "zh-Hans": "除主租客外，另有一人住这里"
+          }
+        },
+        {
+          "correct": false,
+          "id": "other-three",
+          "text": {
+            "zh-Hant": "除主租客外，另有三人住這裡",
+            "zh-Hans": "除主租客外，另有三人住这里"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "除主租客外，另有兩人住這裡。",
+        "zh-Hans": "除主租客外，另有两人住这里。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Two other people live here.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.residents.p1",
+          "audio": "au-share-house-inspection.residents.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "There are two other people living here.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-share-house-inspection.residents.p2",
+          "audio": "au-share-house-inspection.residents.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Two other people live in this house.",
+          "speed": "fast",
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Two other people.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-share-house-inspection.residents.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "合租看房",
+    "zh-Hans": "合租看房"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以找房者身分，練習理解有關入住、租金與合住條件的對話與提示。",
+    "zh-Hans": "在悉尼以找房者身份，练习理解有关入住、租金与合住条件的对话和提示。"
+  }
+}

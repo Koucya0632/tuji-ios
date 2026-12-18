@@ -1,0 +1,38 @@
+{
+  "releaseable": false,
+  "before_sha256": "6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112",
+  "after_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+  "manifest_sha256": "4c73768dfdeb508a0afac0dea1f03ce2a7b7411fcaa45caff41887af800b3ed8",
+  "normalized_sha256": "d882b242f959949e14fc61363f4a8b21b707a4d16f10e52ccb7a9a99599303f5",
+  "audio_evidence_sha256": "594d8d0e002ec34fb5d59f5608bfa659225ad805196a9e060a36b66332aa0868",
+  "entries": [
+    {
+      "id": "au-onboarding-paperwork.tfn.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "text": "Please give us your tax file number.",
+      "dry_sha256": "e3f6918e3d9133d4daf0b083f492e9e046355350c16b54998b91dc070b953d34",
+      "mix_sha256": "2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8",
+      "manifest_source_draft_sha256": "1ac6d02fe952609afcfbee2000ca83991bc156319a5e71a2644a157890bcf45f",
+      "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening"
+    },
+    {
+      "id": "au-onboarding-paperwork.declaration.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "text": "Can you complete this TFN declaration form?",
+      "dry_sha256": "a06616ca1ad9dcdc309fb6543df254cb4fbc3c2a0c16832ea7f4826d347b8e50",
+      "mix_sha256": "7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e",
+      "manifest_source_draft_sha256": "1ac6d02fe952609afcfbee2000ca83991bc156319a5e71a2644a157890bcf45f",
+      "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening"
+    },
+    {
+      "id": "au-onboarding-paperwork.super.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "text": "Do you already have a super account?",
+      "dry_sha256": "65f101a5b4595fe36c9fc9857bde69fd6b9943670ba3264ea184e43d3787ca61",
+      "mix_sha256": "d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4",
+      "manifest_source_draft_sha256": "1ac6d02fe952609afcfbee2000ca83991bc156319a5e71a2644a157890bcf45f",
+      "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening"
+    }
+  ],
+  "limitations": "Single manifest directly binds dry and final mix source SHA; processing description includes fast/bed but no independent intermediate SHA or separate verification pin; no new audio, decoding, listening, rights, historical ID or App validation."
+}

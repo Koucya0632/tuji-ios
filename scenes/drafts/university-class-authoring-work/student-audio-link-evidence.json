@@ -1,0 +1,160 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "normalized_sha256": "dd27631e315ea82cf03b876469952eef18995a28e8e0eebf825d94fa65269fe5",
+  "audio_evidence_sha256": "fbe0640461afda0255eb98a934d11428639044b10b5177009a6be880f3b278a9",
+  "before_scene_sha256": "6bddc53abf013cedc31ec4ce7eaa1082f08411372a7c547332f46e62a1a1f4f6",
+  "scene_sha256": "cca21845c18c75d01a17a44a6f478d6e4a311754471d6d9d6d28cf4ce823e1fd",
+  "records": [
+    {
+      "question_id": "university-class.roll-call",
+      "index": 0,
+      "phrasing_id": "university-class.roll-call.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "林さん、いますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb.mp3"
+    },
+    {
+      "question_id": "university-class.roll-call",
+      "index": 1,
+      "phrasing_id": "university-class.roll-call.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "林さん、出席していますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8.mp3"
+    },
+    {
+      "question_id": "university-class.roll-call",
+      "index": 2,
+      "phrasing_id": "university-class.roll-call.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "林さん、来ていますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc.mp3"
+    },
+    {
+      "question_id": "university-class.page",
+      "index": 0,
+      "phrasing_id": "university-class.page.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "十二ページを開いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c.mp3"
+    },
+    {
+      "question_id": "university-class.page",
+      "index": 1,
+      "phrasing_id": "university-class.page.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "十二ページを開けてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67.mp3"
+    },
+    {
+      "question_id": "university-class.page",
+      "index": 2,
+      "phrasing_id": "university-class.page.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "教科書の十二ページを開きましょう。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf.mp3"
+    },
+    {
+      "question_id": "university-class.pairs",
+      "index": 0,
+      "phrasing_id": "university-class.pairs.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "二人一組になってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493.mp3"
+    },
+    {
+      "question_id": "university-class.pairs",
+      "index": 1,
+      "phrasing_id": "university-class.pairs.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "二人ずつ組んでください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd.mp3"
+    },
+    {
+      "question_id": "university-class.pairs",
+      "index": 2,
+      "phrasing_id": "university-class.pairs.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "二人でペアを作ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d.mp3"
+    },
+    {
+      "question_id": "university-class.submission",
+      "index": 0,
+      "phrasing_id": "university-class.submission.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "レポートは金曜日の午後五時までにポータルに出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789.mp3"
+    },
+    {
+      "question_id": "university-class.submission",
+      "index": 1,
+      "phrasing_id": "university-class.submission.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "金曜の午後五時までにポータルからレポートを提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18.mp3"
+    },
+    {
+      "question_id": "university-class.submission",
+      "index": 2,
+      "phrasing_id": "university-class.submission.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877.mp3"
+    },
+    {
+      "question_id": "university-class.questions",
+      "index": 0,
+      "phrasing_id": "university-class.questions.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "質問は授業の後でお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066.mp3"
+    },
+    {
+      "question_id": "university-class.questions",
+      "index": 1,
+      "phrasing_id": "university-class.questions.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "質問は授業が終わってから聞いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9.mp3"
+    },
+    {
+      "question_id": "university-class.questions",
+      "index": 2,
+      "phrasing_id": "university-class.questions.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "質問があれば、授業後にお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+      "source_file": "scenes/drafts/university-class-authoring-work/audio/e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096.mp3"
+    }
+  ],
+  "limitations": "role/speaker 不猜；提案 ID 不代表歷史已發布；bytes 不等同聽審、權利或 App 驗收。"
+}

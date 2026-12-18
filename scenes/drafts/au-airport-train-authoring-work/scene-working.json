@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 3,
+  "id": "au-airport-train",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student",
+      "working-holiday"
+    ],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-airport-train.airport-01",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "持可用卡在進站閘門前",
+        "zh-Hans": "你持卡站在进站闸机前。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "卡碰讀卡機進站",
+            "zh-Hans": "卡碰读卡器进站"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "投現金入閘門",
+            "zh-Hans": "投现金入闸机"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在售票機取回護照",
+            "zh-Hans": "在售票机取回护照"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "請用卡在讀卡機感應進站。",
+        "zh-Hans": "用卡碰读卡器进站；仅为示意，不会扣款。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Tap your card to enter.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-01.p1",
+          "audio": "au-airport-train.airport-01.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Please tap on at the gate.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-01.p2",
+          "audio": "au-airport-train.airport-01.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Tap your card at the reader to go in.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-airport-train.airport-01.p3",
+          "audio": "au-airport-train.airport-01.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": ""
+      }
+    },
+    {
+      "id": "au-airport-train.airport-02",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "本例使用成人非接觸式卡，這張卡本週首次在機場站進出閘。聽站務員說明費用，選擇意思。",
+        "zh-Hans": "本例使用成人非接触式卡，这张卡本周首次在机场站进出闸。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "這趟的機場站費另加於車資",
+            "zh-Hans": "这趟的机场站费另加于车费"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "這趟的站費已包含於車資",
+            "zh-Hans": "这趟的车站费已包含于车费"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "這趟完全不收車資",
+            "zh-Hans": "这趟完全不收车费"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "此例機場站費另加於車資；實際扣款受每週上限等條件影響。",
+        "zh-Hans": "此例站费另加于车费；实际扣款受每周上限及其他条件影响。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "For this trip, there's a station access fee on top of the train fare.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-02.p1",
+          "audio": "au-airport-train.airport-02.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "For your trip, the airport station fee is extra to the train fare.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-02.p2",
+          "audio": "au-airport-train.airport-02.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "This trip also has an airport station access fee on top of the fare.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-airport-train.airport-02.p3",
+          "audio": "au-airport-train.airport-02.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I understand.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-airport-train.airport-02.response.mp3"
+      }
+    },
+    {
+      "id": "au-airport-train.airport-03",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "目標目的地已顯示 Parramatta",
+        "zh-Hans": "画面显示目的地 Parramatta。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "Parramatta",
+            "zh-Hans": "Parramatta"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "Central",
+            "zh-Hans": "Central"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "Airport",
+            "zh-Hans": "Airport"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "此例目的地是 Parramatta。",
+        "zh-Hans": "回答 Parramatta。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Where are you travelling to?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-03.p1",
+          "audio": "au-airport-train.airport-03.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Which station are you going to?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-03.p2",
+          "audio": "au-airport-train.airport-03.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Where would you like to go?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-airport-train.airport-03.p3",
+          "audio": "au-airport-train.airport-03.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Parramatta.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-airport-train.airport-03.response.mp3"
+      }
+    },
+    {
+      "id": "au-airport-train.airport-04",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "目的地是 Parramatta；你向站務員詢問轉乘。聽指示，選擇換車地點。",
+        "zh-Hans": "目的地是 Parramatta；你向站务员询问换乘。听指示，选择换车地点。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "在 Central 換車",
+            "zh-Hans": "在 Central 换车"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在 Central 出站結束行程",
+            "zh-Hans": "在 Central 出站结束行程"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在機場原地等候",
+            "zh-Hans": "在机场原地等候"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "此例請在 Central 換車；實際行程請查官方資訊。",
+        "zh-Hans": "本例在 Central 换车；出发前须查看实际行程。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Change trains at Central.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-04.p1",
+          "audio": "au-airport-train.airport-04.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You'll need to change at Central.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-04.p2",
+          "audio": "au-airport-train.airport-04.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "At Central, transfer to the other train.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-airport-train.airport-04.p3",
+          "audio": "au-airport-train.airport-04.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Change at Central.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-airport-train.airport-04.response.mp3"
+      }
+    },
+    {
+      "id": "au-airport-train.airport-05",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "到最終目的地閘門；卡與進站相同",
+        "zh-Hans": "你已到最终目的地的闸机，手上是进站使用的同一张卡。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "用同一卡感應出站",
+            "zh-Hans": "用同一卡感应出站"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "換另一張卡",
+            "zh-Hans": "换另一张卡"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "不感應直接離站",
+            "zh-Hans": "不感应直接离站"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "出站時請使用與進站相同的卡或裝置感應。",
+        "zh-Hans": "用同一卡感应出站；需要通过其他闸线时也应依指示感应。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Remember to tap off when you leave the station.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-05.p1",
+          "audio": "au-airport-train.airport-05.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Tap off at the exit gate.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-airport-train.airport-05.p2",
+          "audio": "au-airport-train.airport-05.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Don't forget to tap off as you exit.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-airport-train.airport-05.p3",
+          "audio": "au-airport-train.airport-05.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": ""
+      }
+    },
+    {
+      "id": "au-airport-train.airport-06",
+      "kind": "screen",
+      "goal": {
+        "zh-Hant": "你持卡站在虛構的進站閘門前。請閱讀畫面並選擇下一步。",
+        "zh-Hans": "你持卡站在虚构的进站闸机前。请阅读屏幕并选择下一步。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "用卡感應進站",
+            "zh-Hans": "用卡感应进站"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "放入現金",
+            "zh-Hans": "放入现金"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "按取消不進站",
+            "zh-Hans": "按取消不进站"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "請用卡感應進站。",
+        "zh-Hans": "用卡感应进站；仅为示意，不会扣款。"
+      },
+      "phrasings": [],
+      "response": {
+        "text": ""
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "機場進城搭火車",
+    "zh-Hans": "机场进城搭火车"
+  },
+  "summary": {
+    "zh-Hant": "以乘客身分，練習在雪梨機場火車站聽懂站務員及閱讀閘門提示。",
+    "zh-Hans": "以乘客身份，练习在悉尼机场火车站听懂站务员并阅读闸机提示。"
+  }
+}

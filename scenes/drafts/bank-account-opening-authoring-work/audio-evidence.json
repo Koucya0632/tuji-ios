@@ -1,0 +1,211 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "bank-account-opening.service",
+      "text": "本日はどのようなお手続きですか。",
+      "voice": null,
+      "sha256": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.service.p1.mp3",
+      "working_file": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "bank-account-opening.service",
+      "text": "今日はどんなお手続きでしょうか。",
+      "voice": null,
+      "sha256": "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.service.p2.mp3",
+      "working_file": "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "bank-account-opening.service",
+      "text": "本日のお手続きをお伺いできますか。",
+      "voice": null,
+      "sha256": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.service.p3.mp3",
+      "working_file": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.service",
+      "type": "response",
+      "text": "口座を開きたいです。",
+      "voice": null,
+      "sha256": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.service.response.mp3",
+      "working_file": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "bank-account-opening.documents",
+      "text": "在留カードと学生証を見せてください。",
+      "voice": null,
+      "sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+      "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p1.mp3",
+      "working_file": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "bank-account-opening.documents",
+      "text": "在留カードと学生証をお願いします。",
+      "voice": null,
+      "sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+      "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p2.mp3",
+      "working_file": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "bank-account-opening.documents",
+      "text": "在留カードと学生証をご提示ください。",
+      "voice": null,
+      "sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+      "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p3.mp3",
+      "working_file": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "type": "response",
+      "text": "こちらです。",
+      "voice": null,
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.response.mp3",
+      "working_file": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "text": "印鑑をお持ちください。サインについては確認いたします。",
+      "voice": null,
+      "sha256": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.p1.mp3",
+      "working_file": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+      "voice": null,
+      "sha256": "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.p2.mp3",
+      "working_file": "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+      "voice": null,
+      "sha256": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.p3.mp3",
+      "working_file": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "type": "response",
+      "text": "はい、印鑑を持っています。",
+      "voice": null,
+      "sha256": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.seal-signature-guidance.response.mp3",
+      "working_file": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "bank-account-opening.address",
+      "text": "こちらに住所と電話番号をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.address.p1.mp3",
+      "working_file": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "bank-account-opening.address",
+      "text": "ご住所と電話番号をここに書いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.address.p2.mp3",
+      "working_file": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "bank-account-opening.address",
+      "text": "住所と電話番号をこちらにご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.address.p3.mp3",
+      "working_file": "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "bank-account-opening.purpose",
+      "text": "口座は何にお使いになりますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.p1.mp3",
+      "working_file": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "bank-account-opening.purpose",
+      "text": "口座を開く目的を教えてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.p2.mp3",
+      "working_file": "088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "bank-account-opening.purpose",
+      "text": "この口座のご利用目的は何ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.p3.mp3",
+      "working_file": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "type": "response",
+      "text": "生活費のためです。",
+      "voice": null,
+      "sha256": "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc",
+      "source": "scenes-jp-student-01/media-v1/audio/bank-account-opening.purpose.response.mp3",
+      "working_file": "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "bank-account-opening.card-delivery",
+      "text": "キャッシュカードはご住所に郵送します。",
+      "voice": null,
+      "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+      "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p1.mp3",
+      "working_file": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "bank-account-opening.card-delivery",
+      "text": "カードはご登録の住所へお送りします。",
+      "voice": null,
+      "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+      "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p2.mp3",
+      "working_file": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "bank-account-opening.card-delivery",
+      "text": "キャッシュカードはご自宅にお届けします。",
+      "voice": null,
+      "sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+      "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p3-fast-mix.mp3",
+      "working_file": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "type": "response",
+      "text": "わかりました。",
+      "voice": null,
+      "sha256": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+      "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.response.mp3",
+      "working_file": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196.mp3"
+    }
+  ]
+}

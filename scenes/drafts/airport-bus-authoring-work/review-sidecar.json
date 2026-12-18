@@ -1,0 +1,1243 @@
+{
+  "questions": [
+    {
+      "id": "airport-bus.destination",
+      "version_sha256": "23f982196f676090733e36dcf9d342f74e125e23e7780cb1528af6f8293d8206",
+      "source_version": "490a11451f0723af591982405f3ca45631f193bc890df99a3d27a280d5cdaa2d",
+      "receipt": {
+        "question_id": "airport-bus.destination",
+        "version_sha256": "23f982196f676090733e36dcf9d342f74e125e23e7780cb1528af6f8293d8206",
+        "source_version": "490a11451f0723af591982405f3ca45631f193bc890df99a3d27a280d5cdaa2d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:12:01.090Z"
+      },
+      "context": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "どちらまでですか。",
+          "行き先はどちらですか。",
+          "どちらへ行かれますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "公車站",
+                "headword": "バス停",
+                "id": "bus-stop",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "條件候選：只有實際圖像呈一般巴士站牌時才用；不可代替機場巴士乘車處"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "airport",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks where you are going",
+                "zh-Hans": "问要去哪里",
+                "zh-Hant": "問要去哪裡"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks how many bags you have",
+                "zh-Hans": "问有几件行李",
+                "zh-Hant": "問有幾件行李"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks where you will pay",
+                "zh-Hans": "问在哪里付款",
+                "zh-Hant": "問在哪裡付款"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "行き先 means your destination.",
+            "zh-Hans": "行き先是目的地。",
+            "zh-Hant": "行き先是目的地。"
+          },
+          "followup_action": null,
+          "id": "airport-bus.destination",
+          "learner_context": {
+            "en": "You want to go to Chuo Station; the clerk asks your destination.",
+            "zh-Hans": "你要去中央站，售票员询问目的地。",
+            "zh-Hant": "你要去中央站，售票員詢問目的地。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "airport-bus.destination.p1.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.destination.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "どちらまでですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.destination.p2.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.destination.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "行き先はどちらですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.destination.p3.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.destination.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "どちらへ行かれますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "中央駅までです。",
+          "response_audio": {
+            "id": "airport-bus.destination.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "To Chuo Station.",
+            "zh-Hans": "到中央站。",
+            "zh-Hant": "到中央站。"
+          },
+          "short_id": "destination",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You want to go to Chuo Station; the clerk asks your destination.",
+            "before": "You are at the airport bus ticket counter. The clerk speaks.",
+            "correct_feedback": "行き先 means your destination.",
+            "original_context": "You want to go to Chuo Station; the clerk asks your destination.",
+            "response": "中央駅までです。",
+            "response_translation": "To Chuo Station."
+          },
+          "zh-Hans": {
+            "after_example": "你要去中央站，售票员询问目的地。",
+            "before": "你在机场巴士售票柜台，售票员开始说话。",
+            "correct_feedback": "行き先是目的地。",
+            "original_context": "你要去中央站，售票员询问目的地。",
+            "response": "中央駅までです。",
+            "response_translation": "到中央站。"
+          },
+          "zh-Hant": {
+            "after_example": "你要去中央站，售票員詢問目的地。",
+            "before": "你在機場巴士售票櫃台，售票員開始說話。",
+            "correct_feedback": "行き先是目的地。",
+            "original_context": "你要去中央站，售票員詢問目的地。",
+            "response": "中央駅までです。",
+            "response_translation": "到中央站。"
+          }
+        },
+        "解說": {
+          "en": "行き先 means your destination.",
+          "zh-Hans": "行き先是目的地。",
+          "zh-Hant": "行き先是目的地。"
+        },
+        "選項": [
+          "問要去哪裡 / 問有幾件行李 / 問在哪裡付款",
+          "问要去哪里 / 问有几件行李 / 问在哪里付款",
+          "Asks where you are going / Asks how many bags you have / Asks where you will pay"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You want to go to Chuo Station; the clerk asks your destination.",
+          "zh-Hans": "你要去中央站，售票员询问目的地。",
+          "zh-Hant": "你要去中央站，售票員詢問目的地。"
+        },
+        "before": {
+          "en": "You are at the airport bus ticket counter. The clerk speaks.",
+          "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+          "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "airport-bus.departure-time",
+      "version_sha256": "6d5b67a18ec3b47be5ad60769a325a6f51c561e6790226ecc16d4c7ba39643ab",
+      "source_version": "63ad72fb7f779fa728a91c4fe169e35abc33cf65a3c6d1478e9f26a6497c445b",
+      "receipt": {
+        "question_id": "airport-bus.departure-time",
+        "version_sha256": "6d5b67a18ec3b47be5ad60769a325a6f51c561e6790226ecc16d4c7ba39643ab",
+        "source_version": "63ad72fb7f779fa728a91c4fe169e35abc33cf65a3c6d1478e9f26a6497c445b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:12:12.223Z"
+      },
+      "context": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "何時のバスになさいますか。",
+          "ご希望の便は何時ですか。",
+          "何時の便をご利用ですか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "公車站",
+                "headword": "バス停",
+                "id": "bus-stop",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "條件候選：只有實際圖像呈一般巴士站牌時才用；不可代替機場巴士乘車處"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks which departure time you want",
+                "zh-Hans": "询问想搭几点的车",
+                "zh-Hant": "詢問想搭幾點的車"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks which platform you want",
+                "zh-Hans": "询问想去几号月台",
+                "zh-Hant": "詢問想去幾號月台"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks how long the trip takes",
+                "zh-Hans": "询问车程要多久",
+                "zh-Hant": "詢問車程要多久"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "便 means a scheduled service here.",
+            "zh-Hans": "便在这里指班次。",
+            "zh-Hant": "便在這裡指巴士班次。"
+          },
+          "followup_action": null,
+          "id": "airport-bus.departure-time",
+          "learner_context": {
+            "en": "There are 10:00 and 11:00 buses; you want the 10:00 bus.",
+            "zh-Hans": "有十点和十一点两班；你想搭十点。",
+            "zh-Hant": "有十點和十一點兩班；你想搭十點。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "airport-bus.departure-time.p1.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.departure-time.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "何時のバスになさいますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.departure-time.p2.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.departure-time.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "ご希望の便は何時ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.departure-time.p3.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.departure-time.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "何時の便をご利用ですか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "10時の便をお願いします。",
+          "response_audio": {
+            "id": "airport-bus.departure-time.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "The 10:00 service, please.",
+            "zh-Hans": "请给我十点的班次。",
+            "zh-Hant": "請給我十點的班次。"
+          },
+          "short_id": "departure-time",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "There are 10:00 and 11:00 buses; you want the 10:00 bus.",
+            "before": "You are at the airport bus ticket counter. The clerk speaks.",
+            "correct_feedback": "便 means a scheduled service here.",
+            "original_context": "There are 10:00 and 11:00 buses; you want the 10:00 bus.",
+            "response": "10時の便をお願いします。",
+            "response_translation": "The 10:00 service, please."
+          },
+          "zh-Hans": {
+            "after_example": "有十点和十一点两班；你想搭十点。",
+            "before": "你在机场巴士售票柜台，售票员开始说话。",
+            "correct_feedback": "便在这里指班次。",
+            "original_context": "有十点和十一点两班；你想搭十点。",
+            "response": "10時の便をお願いします。",
+            "response_translation": "请给我十点的班次。"
+          },
+          "zh-Hant": {
+            "after_example": "有十點和十一點兩班；你想搭十點。",
+            "before": "你在機場巴士售票櫃台，售票員開始說話。",
+            "correct_feedback": "便在這裡指巴士班次。",
+            "original_context": "有十點和十一點兩班；你想搭十點。",
+            "response": "10時の便をお願いします。",
+            "response_translation": "請給我十點的班次。"
+          }
+        },
+        "解說": {
+          "en": "便 means a scheduled service here.",
+          "zh-Hans": "便在这里指班次。",
+          "zh-Hant": "便在這裡指巴士班次。"
+        },
+        "選項": [
+          "詢問想搭幾點的車 / 詢問想去幾號月台 / 詢問車程要多久",
+          "询问想搭几点的车 / 询问想去几号月台 / 询问车程要多久",
+          "Asks which departure time you want / Asks which platform you want / Asks how long the trip takes"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "There are 10:00 and 11:00 buses; you want the 10:00 bus.",
+          "zh-Hans": "有十点和十一点两班；你想搭十点。",
+          "zh-Hant": "有十點和十一點兩班；你想搭十點。"
+        },
+        "before": {
+          "en": "You are at the airport bus ticket counter. The clerk speaks.",
+          "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+          "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "airport-bus.party-size",
+      "version_sha256": "1d7f5ea64ede0f462d268c54ff9e870be41362621bbaabfd851dc2e28b08fb30",
+      "source_version": "2958891817ce6978d5ebdaad900a2b0646000d377eac5b2009ed309c9b642698",
+      "receipt": {
+        "question_id": "airport-bus.party-size",
+        "version_sha256": "1d7f5ea64ede0f462d268c54ff9e870be41362621bbaabfd851dc2e28b08fb30",
+        "source_version": "2958891817ce6978d5ebdaad900a2b0646000d377eac5b2009ed309c9b642698",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:12:19.756Z"
+      },
+      "context": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "何名様ですか。",
+          "ご乗車は何名様ですか。",
+          "お客様は何名様でしょうか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks how many people are travelling",
+                "zh-Hans": "询问乘车人数",
+                "zh-Hant": "詢問乘車人數"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks the departure time",
+                "zh-Hans": "询问班次时间",
+                "zh-Hant": "詢問班次時間"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks the number of bags",
+                "zh-Hans": "询问行李数量",
+                "zh-Hant": "詢問行李數量"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "二人 is read ふたり.",
+            "zh-Hans": "二人读作ふたり。",
+            "zh-Hant": "二人讀作ふたり。"
+          },
+          "followup_action": null,
+          "id": "airport-bus.party-size",
+          "learner_context": {
+            "en": "You and a friend are travelling: two adults in total.",
+            "zh-Hans": "你和朋友一起乘车，共两位成人。",
+            "zh-Hant": "你和朋友一起搭車，總共兩位大人。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "airport-bus.party-size.p1.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.party-size.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "何名様ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.party-size.p2.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.party-size.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "ご乗車は何名様ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.party-size.p3.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.party-size.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "お客様は何名様でしょうか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "大人二人です。",
+          "response_audio": {
+            "id": "airport-bus.party-size.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Two adults.",
+            "zh-Hans": "两位成人。",
+            "zh-Hant": "兩位大人。"
+          },
+          "short_id": "party-size",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You and a friend are travelling: two adults in total.",
+            "before": "You are at the airport bus ticket counter. The clerk speaks.",
+            "correct_feedback": "二人 is read ふたり.",
+            "original_context": "You and a friend are travelling: two adults in total.",
+            "response": "大人二人です。",
+            "response_translation": "Two adults."
+          },
+          "zh-Hans": {
+            "after_example": "你和朋友一起乘车，共两位成人。",
+            "before": "你在机场巴士售票柜台，售票员开始说话。",
+            "correct_feedback": "二人读作ふたり。",
+            "original_context": "你和朋友一起乘车，共两位成人。",
+            "response": "大人二人です。",
+            "response_translation": "两位成人。"
+          },
+          "zh-Hant": {
+            "after_example": "你和朋友一起搭車，總共兩位大人。",
+            "before": "你在機場巴士售票櫃台，售票員開始說話。",
+            "correct_feedback": "二人讀作ふたり。",
+            "original_context": "你和朋友一起搭車，總共兩位大人。",
+            "response": "大人二人です。",
+            "response_translation": "兩位大人。"
+          }
+        },
+        "解說": {
+          "en": "二人 is read ふたり.",
+          "zh-Hans": "二人读作ふたり。",
+          "zh-Hant": "二人讀作ふたり。"
+        },
+        "選項": [
+          "詢問乘車人數 / 詢問班次時間 / 詢問行李數量",
+          "询问乘车人数 / 询问班次时间 / 询问行李数量",
+          "Asks how many people are travelling / Asks the departure time / Asks the number of bags"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You and a friend are travelling: two adults in total.",
+          "zh-Hans": "你和朋友一起乘车，共两位成人。",
+          "zh-Hant": "你和朋友一起搭車，總共兩位大人。"
+        },
+        "before": {
+          "en": "You are at the airport bus ticket counter. The clerk speaks.",
+          "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+          "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "airport-bus.one-way",
+      "version_sha256": "61494c0186666bcd4bfdfc0110e4e43a784e949405d502f3949b6b308205852c",
+      "source_version": "fd41396f6a9e615fcfe94e9761257d093474a67974872c2ed0a15531f254c654",
+      "receipt": {
+        "question_id": "airport-bus.one-way",
+        "version_sha256": "61494c0186666bcd4bfdfc0110e4e43a784e949405d502f3949b6b308205852c",
+        "source_version": "fd41396f6a9e615fcfe94e9761257d093474a67974872c2ed0a15531f254c654",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:12:27.673Z"
+      },
+      "context": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "片道ですか、往復ですか。",
+          "片道と往復、どちらになさいますか。",
+          "片道か往復か、どちらですか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "one-way-ticket",
+                "type": "待查而非斷言新詞"
+              },
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "round-trip-ticket",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks one-way or return",
+                "zh-Hans": "问单程还是往返",
+                "zh-Hant": "問單程還是來回"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks cash or card",
+                "zh-Hans": "问现金还是刷卡",
+                "zh-Hant": "問現金還是刷卡"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks adult or child",
+                "zh-Hans": "问成人还是儿童",
+                "zh-Hant": "問成人還是兒童"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "片道 is one-way; 往復 is return.",
+            "zh-Hans": "片道是单程，往復是往返。",
+            "zh-Hant": "片道是單程，往復是來回。"
+          },
+          "followup_action": null,
+          "id": "airport-bus.one-way",
+          "learner_context": {
+            "en": "You need a one-way ticket only.",
+            "zh-Hans": "只买去程，不买回程。",
+            "zh-Hant": "只買去程，不買回程。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "airport-bus.one-way.p1.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.one-way.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "片道ですか、往復ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.one-way.p2.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.one-way.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "片道と往復、どちらになさいますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.one-way.p3.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.one-way.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "片道か往復か、どちらですか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "片道でお願いします。",
+          "response_audio": {
+            "id": "airport-bus.one-way.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "One way, please.",
+            "zh-Hans": "单程，谢谢。",
+            "zh-Hant": "單程，謝謝。"
+          },
+          "short_id": "one-way",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You need a one-way ticket only.",
+            "before": "You are at the airport bus ticket counter. The clerk speaks.",
+            "correct_feedback": "片道 is one-way; 往復 is return.",
+            "original_context": "You need a one-way ticket only.",
+            "response": "片道でお願いします。",
+            "response_translation": "One way, please."
+          },
+          "zh-Hans": {
+            "after_example": "只买去程，不买回程。",
+            "before": "你在机场巴士售票柜台，售票员开始说话。",
+            "correct_feedback": "片道是单程，往復是往返。",
+            "original_context": "只买去程，不买回程。",
+            "response": "片道でお願いします。",
+            "response_translation": "单程，谢谢。"
+          },
+          "zh-Hant": {
+            "after_example": "只買去程，不買回程。",
+            "before": "你在機場巴士售票櫃台，售票員開始說話。",
+            "correct_feedback": "片道是單程，往復是來回。",
+            "original_context": "只買去程，不買回程。",
+            "response": "片道でお願いします。",
+            "response_translation": "單程，謝謝。"
+          }
+        },
+        "解說": {
+          "en": "片道 is one-way; 往復 is return.",
+          "zh-Hans": "片道是单程，往復是往返。",
+          "zh-Hant": "片道是單程，往復是來回。"
+        },
+        "選項": [
+          "問單程還是來回 / 問現金還是刷卡 / 問成人還是兒童",
+          "问单程还是往返 / 问现金还是刷卡 / 问成人还是儿童",
+          "Asks one-way or return / Asks cash or card / Asks adult or child"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You need a one-way ticket only.",
+          "zh-Hans": "只买去程，不买回程。",
+          "zh-Hant": "只買去程，不買回程。"
+        },
+        "before": {
+          "en": "You are at the airport bus ticket counter. The clerk speaks.",
+          "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+          "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "airport-bus.boarding-point",
+      "version_sha256": "eb541e12e1226c2078c1c85df5bfdfafeb3ec4f32e5cbb96dab1ffa625792a78",
+      "source_version": "4157d5cff7f30082e95b5eae25c3d1fd2cc11e4cdeef3e412b08787e89301b20",
+      "receipt": {
+        "question_id": "airport-bus.boarding-point",
+        "version_sha256": "eb541e12e1226c2078c1c85df5bfdfafeb3ec4f32e5cbb96dab1ffa625792a78",
+        "source_version": "4157d5cff7f30082e95b5eae25c3d1fd2cc11e4cdeef3e412b08787e89301b20",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:12:36.539Z"
+      },
+      "context": {
+        "en": "You have your ticket; the clerk points out where to board.",
+        "zh-Hans": "已取票，售票员指着标识牌，告知乘车位置。",
+        "zh-Hant": "已取票，售票員指向標示牌，告知乘車位置。"
+      },
+      "review_text": {
+        "三種問法": [
+          "バスは３番乗り場から出ます。",
+          "乗り場は３番です。",
+          "３番乗り場からご乗車ください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "公車站",
+                "headword": "バス停",
+                "id": "bus-stop",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "條件候選：只有實際圖像呈一般巴士站牌時才用；不可代替機場巴士乘車處"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Board at stop 3",
+                "zh-Hans": "从三号乘车处乘车",
+                "zh-Hant": "從三號乘車處搭車"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Board at stop 2",
+                "zh-Hans": "从二号乘车处乘车",
+                "zh-Hant": "從二號乘車處搭車"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Depart at 3:00",
+                "zh-Hans": "三点出发",
+                "zh-Hant": "三點出發"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "乗り場 is a boarding point; this example is number 3.",
+            "zh-Hans": "乗り場是乘车处；本例是三号。",
+            "zh-Hant": "乗り場是乘車處；本例號碼是三。"
+          },
+          "followup_action": null,
+          "id": "airport-bus.boarding-point",
+          "learner_context": {
+            "en": "You have your ticket; the clerk points out where to board.",
+            "zh-Hans": "已取票，售票员指着标识牌，告知乘车位置。",
+            "zh-Hant": "已取票，售票員指向標示牌，告知乘車位置。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "airport-bus.boarding-point.p1.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.boarding-point.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "バスは３番乗り場から出ます。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.boarding-point.p2.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.boarding-point.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "乗り場は３番です。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.boarding-point.p3.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.boarding-point.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "３番乗り場からご乗車ください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "３番ですね。",
+          "response_audio": {
+            "id": "airport-bus.boarding-point.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Number three, right?",
+            "zh-Hans": "三号，对吧。",
+            "zh-Hant": "三號，對吧。"
+          },
+          "short_id": "boarding-point",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You have your ticket; the clerk points out where to board.",
+            "before": "You have your ticket; the clerk points out where to board.",
+            "correct_feedback": "乗り場 is a boarding point; this example is number 3.",
+            "original_context": "You have your ticket; the clerk points out where to board.",
+            "response": "３番ですね。",
+            "response_translation": "Number three, right?"
+          },
+          "zh-Hans": {
+            "after_example": "已取票，售票员指着标识牌，告知乘车位置。",
+            "before": "已取票，售票员指着标识牌，告知乘车位置。",
+            "correct_feedback": "乗り場是乘车处；本例是三号。",
+            "original_context": "已取票，售票员指着标识牌，告知乘车位置。",
+            "response": "３番ですね。",
+            "response_translation": "三号，对吧。"
+          },
+          "zh-Hant": {
+            "after_example": "已取票，售票員指向標示牌，告知乘車位置。",
+            "before": "已取票，售票員指向標示牌，告知乘車位置。",
+            "correct_feedback": "乗り場是乘車處；本例號碼是三。",
+            "original_context": "已取票，售票員指向標示牌，告知乘車位置。",
+            "response": "３番ですね。",
+            "response_translation": "三號，對吧。"
+          }
+        },
+        "解說": {
+          "en": "乗り場 is a boarding point; this example is number 3.",
+          "zh-Hans": "乗り場是乘车处；本例是三号。",
+          "zh-Hant": "乗り場是乘車處；本例號碼是三。"
+        },
+        "選項": [
+          "從三號乘車處搭車 / 從二號乘車處搭車 / 三點出發",
+          "从三号乘车处乘车 / 从二号乘车处乘车 / 三点出发",
+          "Board at stop 3 / Board at stop 2 / Depart at 3:00"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You have your ticket; the clerk points to a sign and tells you where to board.",
+          "zh-Hans": "已取票，售票员指着标识牌，告知乘车位置。",
+          "zh-Hant": "已取票，售票員指向標示牌，告知乘車位置。"
+        },
+        "before": {
+          "en": "You have your ticket; the clerk points to a sign and tells you where to board.",
+          "zh-Hans": "已取票，售票员指着标识牌，告知乘车位置。",
+          "zh-Hant": "已取票，售票員指向標示牌，告知乘車位置。"
+        }
+      }
+    },
+    {
+      "id": "airport-bus.luggage",
+      "version_sha256": "a1285e6f4b0eb95123c142e20ba0d18738e9ba98db523788950184e2f9352090",
+      "source_version": "856a8836ac1ef5bea0512dcdeb1ed20c2cffa48a77220fb8114c857630f1c2d0",
+      "receipt": {
+        "question_id": "airport-bus.luggage",
+        "version_sha256": "a1285e6f4b0eb95123c142e20ba0d18738e9ba98db523788950184e2f9352090",
+        "source_version": "856a8836ac1ef5bea0512dcdeb1ed20c2cffa48a77220fb8114c857630f1c2d0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:12:48.521Z"
+      },
+      "context": {
+        "en": "With one large suitcase, you are speaking with staff beside the bus.",
+        "zh-Hans": "你带着一件大行李，在巴士旁与工作人员对话。",
+        "zh-Hant": "你帶著一件大行李，在巴士旁與工作人員對話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "大きなお荷物はトランクにお預けください。",
+          "大きい荷物はトランクへお願いします。",
+          "大きなお荷物はこちらのトランクにお預けください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "行李箱",
+                "headword": "スーツケース",
+                "id": "suitcase",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Give the large bag to staff for the luggage compartment",
+                "zh-Hans": "大行李交给工作人员放进行李舱",
+                "zh-Hant": "大行李交給工作人員放進行李艙"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Take the bag to your seat",
+                "zh-Hans": "把行李带上座位",
+                "zh-Hant": "把行李帶上座位"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Leave the bag at the ticket counter",
+                "zh-Hans": "把行李留在售票柜台",
+                "zh-Hant": "把行李留在售票櫃台"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "トランク is the luggage compartment under the bus.",
+            "zh-Hans": "トランク指车身下方的行李舱。",
+            "zh-Hant": "トランク在此指車身下方的行李艙。"
+          },
+          "followup_action": {
+            "en": "Give the large bag to staff for the luggage compartment.",
+            "zh-Hans": "将大行李交给工作人员放进行李舱。",
+            "zh-Hant": "將大行李交給工作人員放進行李艙。"
+          },
+          "id": "airport-bus.luggage",
+          "learner_context": {
+            "en": "You have one large suitcase; staff point to the luggage compartment.",
+            "zh-Hans": "你带着一件大行李，工作人员指着巴士下方行李舱。",
+            "zh-Hant": "你帶著一件大行李，工作人員指著巴士下方行李艙。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "airport-bus.luggage.p1.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.luggage.p1",
+              "role": "first",
+              "speaker": "乘車處工作人員",
+              "speed": "normal",
+              "text": "大きなお荷物はトランクにお預けください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.luggage.p2.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.luggage.p2",
+              "role": "review",
+              "speaker": "乘車處工作人員",
+              "speed": "normal",
+              "text": "大きい荷物はトランクへお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "airport-bus.luggage.p3.mp3",
+              "audio_status": "未製作",
+              "id": "airport-bus.luggage.p3",
+              "role": "review",
+              "speaker": "乘車處工作人員",
+              "speed": "fast_and_ambience_pending",
+              "text": "大きなお荷物はこちらのトランクにお預けください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "お願いします。",
+          "response_audio": {
+            "id": "airport-bus.luggage.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Yes, please.",
+            "zh-Hans": "麻烦您了。",
+            "zh-Hant": "麻煩您了。"
+          },
+          "short_id": "luggage",
+          "speaker": "乘車處工作人員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": "顯示與說話者指示一致的物件或方向；不得只以聲音中的こちら卻缺少指向。",
+            "required_pointer": true,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You have one large suitcase; staff point to the luggage compartment.",
+            "before": "With one large suitcase, you are speaking with staff beside the bus.",
+            "correct_feedback": "トランク is the luggage compartment under the bus.",
+            "original_context": "You have one large suitcase; staff point to the luggage compartment.",
+            "response": "お願いします。",
+            "response_translation": "Yes, please."
+          },
+          "zh-Hans": {
+            "after_example": "你带着一件大行李，工作人员指着巴士下方行李舱。",
+            "before": "你带着一件大行李，在巴士旁与工作人员对话。",
+            "correct_feedback": "トランク指车身下方的行李舱。",
+            "original_context": "你带着一件大行李，工作人员指着巴士下方行李舱。",
+            "response": "お願いします。",
+            "response_translation": "麻烦您了。"
+          },
+          "zh-Hant": {
+            "after_example": "你帶著一件大行李，工作人員指著巴士下方行李艙。",
+            "before": "你帶著一件大行李，在巴士旁與工作人員對話。",
+            "correct_feedback": "トランク在此指車身下方的行李艙。",
+            "original_context": "你帶著一件大行李，工作人員指著巴士下方行李艙。",
+            "response": "お願いします。",
+            "response_translation": "麻煩您了。"
+          }
+        },
+        "解說": {
+          "en": "トランク is the luggage compartment under the bus.",
+          "zh-Hans": "トランク指车身下方的行李舱。",
+          "zh-Hant": "トランク在此指車身下方的行李艙。"
+        },
+        "選項": [
+          "大行李交給工作人員放進行李艙 / 從行李艙取出已寄放的大行李 / 把小型隨身物品交給工作人員放進行李艙",
+          "大行李交给工作人员放进行李舱 / 从行李舱取出已寄放的大行李 / 把小型随身物品交给工作人员放进行李舱",
+          "Give the large bag to staff for the luggage compartment / Retrieve the large bag from the luggage compartment / Give a small carry-on item to staff for the luggage compartment"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You have one large suitcase; staff point to the luggage compartment.",
+          "zh-Hans": "你带着一件大行李，工作人员指着巴士下方行李舱。",
+          "zh-Hant": "你帶著一件大行李，工作人員指著巴士下方行李艙。"
+        },
+        "before": {
+          "en": "With one large suitcase, you are speaking with staff beside the bus.",
+          "zh-Hans": "你带着一件大行李，在巴士旁与工作人员对话。",
+          "zh-Hant": "你帶著一件大行李，在巴士旁與工作人員對話。"
+        }
+      }
+    }
+  ],
+  "fictional_document_requirement": {
+    "status": "原需求制度類規則保守套用於本旅遊場面票券；素材逐一待核",
+    "source": {
+      "path": "docs/content/scenes-three-audiences-request.md",
+      "line": 51,
+      "sha256": "82b4b10d16043c3868ac5d08cf66ca931ec3e8decd3368e92b8f184756e8bbdd"
+    },
+    "requirement": "表單、證件、帳單、票券一律虛構資料。",
+    "application": "本場是旅遊場面；將制度類段落中的虛構資料原則保守套用於本場票券及相關道具，並非原文直接將本場歸類為制度類。不得把真實個資放入示意。",
+    "unresolved": "此處未逐一核對既有圖像、票券具體內容或授權，不能宣稱其已符合要求；原受審題目、視覺版本及顯示時序不變。"
+  },
+  "accepted_title_summary_english_overlap_2026_12_18": [
+    {
+      "question_id": "airport-bus.departure-time",
+      "language": "en",
+      "accepted_title": "At the airport bus ticket counter",
+      "accepted_summary": "As a passenger in Japan, practise understanding dialogue and prompts about destinations, departures and luggage.",
+      "matched_text": "departure",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Asks which departure time you want",
+          "zh-Hans": "询问想搭几点的车",
+          "zh-Hant": "詢問想搭幾點的車"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks which platform you want",
+            "zh-Hans": "询问想去几号月台",
+            "zh-Hant": "詢問想去幾號月台"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks how long the trip takes",
+            "zh-Hans": "询问车程要多久",
+            "zh-Hant": "詢問車程要多久"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf"
+    }
+  ],
+  "title_summary_semantic_hints_2026_12_18": {
+    "records": [
+      {
+        "question_id": "airport-bus.destination",
+        "language": "zh-Hant",
+        "accepted_summary": "在日本以乘客身分，練習理解有關目的地、車次與行李的對話與提示。",
+        "summary_phrase": "目的地",
+        "correct_phrase": "去哪裡",
+        "correct_choice": "問要去哪裡",
+        "distractors": [
+          "問有幾件行李",
+          "問在哪裡付款"
+        ],
+        "reason": "前者與唯一正選所問主題語義對應，並未給出完整個案答案；不表示已通過盲測。",
+        "recommendation": "建議本題答前不顯示該摘要，實際時序與盲測仍待驗。"
+      },
+      {
+        "question_id": "airport-bus.destination",
+        "language": "zh-Hans",
+        "accepted_summary": "在日本以乘客身份，练习理解有关目的地、车次与行李的对话和提示。",
+        "summary_phrase": "目的地",
+        "correct_phrase": "去哪里",
+        "correct_choice": "问要去哪里",
+        "distractors": [
+          "问有几件行李",
+          "问在哪里付款"
+        ],
+        "reason": "前者與唯一正選所問主題語義對應，並未給出完整個案答案；不表示已通過盲測。",
+        "recommendation": "建議本題答前不顯示該摘要，實際時序與盲測仍待驗。"
+      }
+    ],
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "scene_sha256": "974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf",
+    "prior_sidecar_sha256": "84bbbb173d47797b18aedb1e939d9f81102256cebabed06a59a558b99069fe2d",
+    "status": "pending_independent_review"
+  }
+}

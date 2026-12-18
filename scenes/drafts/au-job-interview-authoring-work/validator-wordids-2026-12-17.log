@@ -1,0 +1,25 @@
+au-job-interview.json: title must be { zh-Hant, zh-Hans }
+au-job-interview.json: summary must be { zh-Hant, zh-Hans }
+au-job-interview.availability.phrasings[?]: phrasing id missing
+au-job-interview.availability.phrasings[?]: phrasing id missing
+au-job-interview.availability.phrasings[?]: phrasing id missing
+au-job-interview.availability: wordIds must be an array
+au-job-interview.weekend.phrasings[?]: phrasing id missing
+au-job-interview.weekend.phrasings[?]: phrasing id missing
+au-job-interview.weekend.phrasings[?]: phrasing id missing
+au-job-interview.weekend: wordIds must be an array
+au-job-interview.experience.phrasings[?]: phrasing id missing
+au-job-interview.experience.phrasings[?]: phrasing id missing
+au-job-interview.experience.phrasings[?]: phrasing id missing
+au-job-interview.experience: wordIds must be an array
+au-job-interview.work-rights.phrasings[?]: phrasing id missing
+au-job-interview.work-rights.phrasings[?]: phrasing id missing
+au-job-interview.work-rights.phrasings[?]: phrasing id missing
+au-job-interview.work-rights: wordIds must be an array
+au-job-interview.start-date.phrasings[?]: phrasing id missing
+au-job-interview.start-date.phrasings[?]: phrasing id missing
+au-job-interview.start-date.phrasings[?]: phrasing id missing
+au-job-interview.start-date: wordIds must be an array
+au-job-interview.trial.phrasings[?]: phrasing id missing
+au-job-interview.trial.phrasings[?]: phrasing id missing
+au-job-interview.trial.phrasings[?]: phrasing id missing

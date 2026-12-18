@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-university-enrolment-realistic-review-v3",
+  "exported_at": "2026-12-07T04:55:55.734Z",
+  "entries": [
+    {
+      "question_id": "au-university-enrolment.student-number",
+      "version_sha256": "0355ab18f5b1506a7e8e212947185be98e49944d8b5dfe74bcce501c7f8070e9",
+      "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:55:05.452Z"
+    },
+    {
+      "question_id": "au-university-enrolment.enrolment-proof",
+      "version_sha256": "1dba1b61a028451c06dbed5d18c04145d6ae0a6b81600f5229d9b494668d7a8b",
+      "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:55:11.268Z"
+    },
+    {
+      "question_id": "au-university-enrolment.photo",
+      "version_sha256": "aacf460ff7bb6480972fa4f1882245d8179c258e0e767104a650ffdebb985efc",
+      "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:55:15.885Z"
+    },
+    {
+      "question_id": "au-university-enrolment.oshc",
+      "version_sha256": "5f41a407c05376526bf4001f902167ae6fe783e6d08d31d7eea0e5aa7615c010",
+      "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:55:22.801Z"
+    },
+    {
+      "question_id": "au-university-enrolment.address",
+      "version_sha256": "32b4c5ef8ef4ec1bb0e34a371be802579ed0c0ed178bfe96f4c324d47b0bafea",
+      "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:55:28.468Z"
+    },
+    {
+      "question_id": "au-university-enrolment.orientation",
+      "version_sha256": "59e92963427ad2ef817e762fae1078e4a5d5aff8605d23a1fb9cb012c4c4f227",
+      "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:55:35.734Z"
+    }
+  ]
+}

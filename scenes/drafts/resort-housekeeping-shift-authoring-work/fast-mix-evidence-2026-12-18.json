@@ -1,0 +1,63 @@
+{
+  "mix_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+  "voice_manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "prior_scene_sha256": "da922ecd6264aca26080127b227c3d725ee052710001e1663f4928aa9de00cc5",
+  "scene_sha256": "df6e4d260700f67baa2466f3f0340966f85483023ad4defab8542adefbb27314",
+  "records": [
+    {
+      "question_id": "resort-housekeeping-shift.checkout",
+      "mix_job_id": "resort-housekeeping-shift.checkout.p3",
+      "text": "まずチェックアウト後の部屋を掃除してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "f7deb71fa62529af069f449e32e29d02111db382c4a9d20ed65811856ddb900d"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.stayover",
+      "mix_job_id": "resort-housekeeping-shift.stayover.p3",
+      "text": "連泊のお部屋は簡単にお掃除してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "beef5130df4e6fbc9d03fc0aadbc89297a9384c5206f1207e65dd1623374314e"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.supplies",
+      "mix_job_id": "resort-housekeeping-shift.supplies.p3",
+      "text": "お部屋のアメニティを補充してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "c46781d938c780c934e895453a11428192c7e69694ceb0b0d670685508297f2e"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.futon",
+      "mix_job_id": "resort-housekeeping-shift.futon.p3",
+      "text": "布団を用意して敷いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "65288ec53dd520e06e3ccb52e4a7ac2fd4380d6ddd42185dbb1c29310a0f94bb"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.towel",
+      "mix_job_id": "resort-housekeeping-shift.towel.p3",
+      "text": "タオルをもう一枚いただけますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "62597c7888d33739fdf5651814130ca86ffc1eab2d48ae9c8a8c1cd8fdc7245c"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.bath",
+      "mix_job_id": "resort-housekeeping-shift.bath.p3",
+      "text": "大浴場は何時まで利用できますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "5af1be90b7ecfe1d3d5559dc27fc07a01c5a7f30c56bf5251035588891831813"
+    }
+  ],
+  "limitations": "來源記錄及 bytes 只證可追溯混音與參數，不證聽審、實際語速、權利、聲線多樣性或 App。"
+}

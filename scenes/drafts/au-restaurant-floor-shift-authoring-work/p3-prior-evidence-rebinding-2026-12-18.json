@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "f93c04263697c725e53829c0ee7f3823f3142e69356877c9973b030098a2852a",
+  "new_scene_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+  "prior_evidence": "p1p2-audio-link-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "3fd9c0ae90eac077ed3c37424b51e759a7b8408fbf7d0c702429ac6137518207",
+  "p3_evidence_sha256": "48290f0fd04b9eaffe8c5a8542a473ef95404d17eaaf656481d6bb2045c94abe",
+  "question_ids": [
+    "au-restaurant-floor-shift.party-size",
+    "au-restaurant-floor-shift.menu",
+    "au-restaurant-floor-shift.ready",
+    "au-restaurant-floor-shift.tap-water",
+    "au-restaurant-floor-shift.split-bill",
+    "au-restaurant-floor-shift.gluten",
+    "au-restaurant-floor-shift.table-ready"
+  ],
+  "comparison": "remove specified p3 id/audio to recover exact old scene; mixed bytes verified",
+  "scope": "does not expand prior user decision, individual listening, rights, App or timing approval"
+}

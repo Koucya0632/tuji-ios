@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 3,
+  "id": "au-university-enrolment",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "au-university-enrolment.student-number",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構大學櫃台報到。",
+        "zh-Hans": "你在虚构大学柜台报到。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问学号",
+            "zh-Hant": "詢問學號"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问电话号码",
+            "zh-Hant": "詢問電話號碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问班级人数",
+            "zh-Hant": "詢問班級人數"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问学号。",
+        "zh-Hant": "詢問學號。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What’s your student number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.student-number.p1",
+          "audio": "au-university-enrolment.student-number.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could I have your student ID number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.student-number.p2",
+          "audio": "au-university-enrolment.student-number.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you tell me your student number, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.student-number.p3",
+          "audio": "au-university-enrolment.student-number.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "It’s 482731.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-university-enrolment.student-number.response.mp3"
+      }
+    },
+    {
+      "id": "au-university-enrolment.enrolment-proof",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已登入虛構大學系統，櫃台有事要確認。",
+        "zh-Hans": "你已登录虚构大学系统，柜台有事要确认。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "出示在学证明",
+            "zh-Hant": "出示在學證明"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "打印缴费收据",
+            "zh-Hant": "列印繳費收據"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "上传护照照片",
+            "zh-Hant": "上傳護照照片"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "出示在学证明。",
+        "zh-Hant": "出示在學證明。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Can I see your proof of enrolment?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.enrolment-proof.p1",
+          "audio": "au-university-enrolment.enrolment-proof.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you show me your proof of enrolment?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.enrolment-proof.p2",
+          "audio": "au-university-enrolment.enrolment-proof.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "May I have a look at your proof of enrolment?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.enrolment-proof.p3",
+          "audio": "au-university-enrolment.enrolment-proof.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Here it is.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-university-enrolment.enrolment-proof.response.mp3"
+      },
+      "wordIds": [
+        "proof-of-enrolment"
+      ]
+    },
+    {
+      "id": "au-university-enrolment.photo",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構大學櫃台報到。",
+        "zh-Hans": "你在虚构大学柜台报到。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "现在拍学生证照片",
+            "zh-Hant": "現在拍學生證照片"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "现在领取毕业证书",
+            "zh-Hant": "現在領取畢業證書"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "现在上传作业",
+            "zh-Hant": "現在上傳作業"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "现在拍学生证照片。",
+        "zh-Hant": "現在拍學生證照片。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "We’ll take your photo for your student card now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.photo.p1",
+          "audio": "au-university-enrolment.photo.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We’re going to take your student card photo now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.photo.p2",
+          "audio": "au-university-enrolment.photo.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Let’s take the photo for your student card now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.photo.p3",
+          "audio": "au-university-enrolment.photo.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sure.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-university-enrolment.photo.response.mp3"
+      }
+    },
+    {
+      "id": "au-university-enrolment.oshc",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構大學櫃台報到。",
+        "zh-Hans": "你在虚构大学柜台报到。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "出示海外学生健康保险资料",
+            "zh-Hant": "出示海外學生健康保險資料"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "出示租房合同",
+            "zh-Hant": "出示租屋合約"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "出示手机充值凭证",
+            "zh-Hant": "出示手機儲值憑證"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "对方要确认 OSHC 资料。是否需要 OSHC 有例外，请依签证条件及保单确认。",
+        "zh-Hant": "對方要確認 OSHC 資料。是否需要 OSHC 有例外，請依簽證條件及保單確認。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could you show me your OSHC details?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.oshc.p1",
+          "audio": "au-university-enrolment.oshc.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I see your overseas student health cover details?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.oshc.p2",
+          "audio": "au-university-enrolment.oshc.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "May I check your OSHC information?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.oshc.p3",
+          "audio": "au-university-enrolment.oshc.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Here are my OSHC details.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-university-enrolment.oshc.response.mp3"
+      }
+    },
+    {
+      "id": "au-university-enrolment.address",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構大學櫃台報到。",
+        "zh-Hans": "你在虚构大学柜台报到。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "提供在澳住址",
+            "zh-Hant": "提供在澳住址"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "提供海外银行账号",
+            "zh-Hant": "提供海外銀行帳號"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "提供专业代码",
+            "zh-Hant": "提供科系代碼"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "对方在询问你目前在澳洲的住址。若你的签证附有 8533 条件，请依规定通知教育机构并核查个人签证条件。",
+        "zh-Hant": "對方在詢問你目前在澳洲的住址。若你的簽證附有 8533 條件，請依規定通知教育機構並查核個人簽證條件。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What’s your address in Australia?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.address.p1",
+          "audio": "au-university-enrolment.address.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you tell me your Australian address?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.address.p2",
+          "audio": "au-university-enrolment.address.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I have your current address in Australia?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.address.p3",
+          "audio": "au-university-enrolment.address.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "It’s on this form.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-university-enrolment.address.response.mp3"
+      }
+    },
+    {
+      "id": "au-university-enrolment.orientation",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "櫃台說明虛構大學的新生行程。",
+        "zh-Hans": "柜台说明虚构大学的新生活动安排。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "周一上午十点开始说明会",
+            "zh-Hant": "週一上午十點開始說明會"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "周二上午十点开始说明会",
+            "zh-Hant": "週二上午十點開始說明會"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "周一下午三点开始说明会",
+            "zh-Hant": "週一下午三點開始說明會"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "周一上午十点开始说明会。",
+        "zh-Hant": "週一上午十點開始說明會。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Orientation starts at ten on Monday morning.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.orientation.p1",
+          "audio": "au-university-enrolment.orientation.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Your orientation begins at 10 a.m. on Monday.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.orientation.p2",
+          "audio": "au-university-enrolment.orientation.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "The orientation starts Monday at ten in the morning.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-university-enrolment.orientation.p3",
+          "audio": "au-university-enrolment.orientation.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Monday at ten.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-university-enrolment.orientation.response.mp3"
+      },
+      "wordIds": [
+        "orientation"
+      ]
+    }
+  ],
+  "title": {
+    "zh-Hant": "大學報到窗口",
+    "zh-Hans": "大学报到柜台"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以學生身分，練習理解有關學號、文件與迎新的對話與提示。",
+    "zh-Hans": "在悉尼以学生身份，练习理解有关学号、文件与迎新的对话和提示。"
+  }
+}

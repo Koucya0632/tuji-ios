@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-hotel-housekeeping-realistic-v3-review-v1",
+  "exported_at": "2026-12-07T04:13:25.721Z",
+  "entries": [
+    {
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "version_sha256": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447",
+      "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:12:33.206Z"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "version_sha256": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac",
+      "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:12:40.989Z"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "version_sha256": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25",
+      "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:12:51.188Z"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "version_sha256": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713",
+      "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:12:57.438Z"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "version_sha256": "8745999fa54fd45e565dbe0ec8d2ea1925d0021124cee85c2028cb64343abcaa",
+      "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:13:04.655Z"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "version_sha256": "393c78b267b5ebea0444f9c25423286683d1b1621a8ada9f0b5bfaaae6a94676",
+      "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:13:11.737Z"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "tuji-role-copy-review-v1",
+  "notice": "此為本頁畫面內容",
+  "source_version": "bb9145be9139e76f796ee4df6fa710ea5aa44cf92373e58d3c941c5acf24d7cf",
+  "entries": [
+    {
+      "title": "新增角色與中性提示",
+      "source": "native-au-speaker-extensions-2026-12-11/使用者待確認.md",
+      "sha256": "426510e3ea21e9ee14bbfbfab104177fb09c414aa77e04d35750f58993a6a383",
+      "decision": "採用",
+      "comment": ""
+    },
+    {
+      "title": "客人聽辨提示",
+      "source": "native-customer-prompt-fix-2026-12-11/README.md",
+      "sha256": "5040d05014c1c2a43ac898430a641f0a1a99ee3428e5e77c5092685e45a24244",
+      "decision": "採用",
+      "comment": ""
+    },
+    {
+      "title": "救生員角色標籤與提示",
+      "source": "native-au-lifeguard-words-draft-2026-12-11/review.html",
+      "sha256": "5c972b428fdd704141c42264eeef1caabe6885356c9c2b34e0d1a80cad1b96cb",
+      "decision": "採用",
+      "comment": ""
+    },
+    {
+      "title": "雪梨合租看房開場",
+      "source": "native-au-share-house-intro-draft-2026-12-11/DO-NOT-SHIP-intro-draft.json",
+      "sha256": "e59317fda1eda5affc854551ac3d9e98442cd33b65857714de728b6e0ca85fe3",
+      "decision": "採用",
+      "comment": ""
+    }
+  ]
+}

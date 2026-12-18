@@ -1,0 +1,26 @@
+au-cafe-barista-shift.json: title must be { zh-Hant, zh-Hans }
+au-cafe-barista-shift.json: summary must be { zh-Hant, zh-Hans }
+au-cafe-barista-shift.cafe-01.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-01.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-01.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-01: wordIds must be an array
+au-cafe-barista-shift.cafe-02.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-02.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-02.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-02: wordIds must be an array
+au-cafe-barista-shift.cafe-03.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-03.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-03.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-03: wordIds must be an array
+au-cafe-barista-shift.cafe-04.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-04.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-04.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-04: wordIds must be an array
+au-cafe-barista-shift.cafe-05.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-05.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-05.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-05: wordIds must be an array
+au-cafe-barista-shift.cafe-06.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-06.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-06.phrasings[?]: phrasing id missing
+au-cafe-barista-shift.cafe-06: wordIds must be an array

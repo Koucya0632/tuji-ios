@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-onboarding-paperwork-realistic-v3-review-v1",
+  "exported_at": "2026-12-07T04:22:03.671Z",
+  "entries": [
+    {
+      "question_id": "au-onboarding-paperwork.tfn",
+      "version_sha256": "eeef060044456c282d1cd9c4ab35247fddf86e00b783187af163494795ef9538",
+      "source_version": "9f8bba475e75f59bc8f37726754cc4923c196dfb6f58fda4ee11f375fd2a61e5",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:20:41.557Z"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.declaration",
+      "version_sha256": "c6ec63e898071930d6ff2941aed52b4bc95b0b64305d5adfeec3950eb86e61f2",
+      "source_version": "30bf230f44f229d9cc8970c13f6f038c1492c7a85135a998b7fb6748ab744013",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:21:14.673Z"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.super",
+      "version_sha256": "018a4b583ee1921307f6da60ba001d4b7d59d6a8feb22a2cd3874de5f4c2d9fc",
+      "source_version": "71892b6025b05516d81d7254a4d8d689ae3a7abb8e5f90cfff231c2c775218ef",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:21:24.339Z"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.bank-details",
+      "version_sha256": "5e6ede5e044152b850bf08c66411f48b0f8f36abd640a10198436c30695bd488",
+      "source_version": "704136dfa54cc70665fe8dc1c7ea2991b953a492d599253abdfe9a6282e3b1ec",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:21:37.739Z"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.emergency",
+      "version_sha256": "4aa024e99f6e0077cab64c556267071c9f48332253d1920a632aeb167ddf7e22",
+      "source_version": "7efd6ee64c6aad4410f9d0a45222d94f76b221b3b63f53b576448dd8f13634ac",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:21:48.621Z"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.pay-cycle",
+      "version_sha256": "cbb509f5e0698fa62833d7bbd1ccaf478df50b669cb3ae597d3acd78b371d600",
+      "source_version": "a2806b054f5675783556cfbb5a73de5d8ebc7b21d1bad5e9f72418445e782e5c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:21:58.321Z"
+    }
+  ]
+}

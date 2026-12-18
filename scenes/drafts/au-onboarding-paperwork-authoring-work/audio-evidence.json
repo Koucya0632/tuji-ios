@@ -1,0 +1,238 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:dafc752436897b465b52408b2fd486fd2891489d066c6d8dc3de767bec91abe6",
+      "question_id": "au-onboarding-paperwork.tfn",
+      "text": "Could you provide your tax file number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p1.mp3",
+      "working_file": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ea5a2797a1b28a1f2e18dc254844f455603ec20df7dd4aae9f0fe368e0906f67",
+      "question_id": "au-onboarding-paperwork.tfn",
+      "text": "Can I have your TFN, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p2.mp3",
+      "working_file": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:cefc5c987303d8a88adeff4acb1f76c48fc190466abb120d3d90a9d7bcc6942e",
+      "question_id": "au-onboarding-paperwork.tfn",
+      "text": "Please give us your tax file number.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p3-fast-mix.mp3",
+      "working_file": "2230d0962adc734209e1bc0c729333f33e94c058ea823463c88b3de9d1d0bae8.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-onboarding-paperwork.tfn",
+      "text": "I can provide it securely.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "a1c75b2cacd52f41877b2647d748bb8376108a755ca90e18481636e148cded58",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.response.mp3",
+      "working_file": "au-onboarding-paperwork.tfn.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e6b9fb8721892bc7ee4b741fe27eaf267c010d7b1793635edf60257dbb4a3179",
+      "question_id": "au-onboarding-paperwork.declaration",
+      "text": "Please complete the TFN declaration.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p1.mp3",
+      "working_file": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:3d7c7a4a5078622e9fefee507450db39d4609a0382c91442ec78a9ec8b947b1e",
+      "question_id": "au-onboarding-paperwork.declaration",
+      "text": "Could you fill in the tax file number declaration?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p2.mp3",
+      "working_file": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:452a7f1a3e556d9213e966c6e619b80c9b31accd689ec6b40a5ee47a3577f77c",
+      "question_id": "au-onboarding-paperwork.declaration",
+      "text": "Can you complete this TFN declaration form?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p3-fast-mix.mp3",
+      "working_file": "7bbf32cb29d2692759313d74e9ae876544b30f8442c4f17d045091d34f7f5c9e.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-onboarding-paperwork.declaration",
+      "text": "I’ll fill it in.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "fd8a70316116fbfe7edb5b90298328bca14ce42ec0c5cf5d908a389e2df7cdff",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.response.mp3",
+      "working_file": "au-onboarding-paperwork.declaration.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ea63342c0aa0aaa33b8cc2023c82332efc3b3ca7ea22d64936516f0e7f8ba586",
+      "question_id": "au-onboarding-paperwork.super",
+      "text": "Do you have a super fund?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p1.mp3",
+      "working_file": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7d8b1a149608b82ae43879324ed425f4fa57bd9cb9bf780ddcf30f18011d654c",
+      "question_id": "au-onboarding-paperwork.super",
+      "text": "Have you got a superannuation fund?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p2.mp3",
+      "working_file": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:0ffde84e40339ab1ad4734402a5bbcd144c2714dda425fa71cda28d9b6bb9211",
+      "question_id": "au-onboarding-paperwork.super",
+      "text": "Do you already have a super account?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p3-fast-mix.mp3",
+      "working_file": "d429e80ef0080af3cbed77fede7b2f90d77cdc2091390c850ff6fdf6b19699e4.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-onboarding-paperwork.super",
+      "text": "Yes, I have a super fund.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "7a2623f044fb1bb97687efd73f19c616ea9da615ce754f7258c6118580e11bf0",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.response.mp3",
+      "working_file": "au-onboarding-paperwork.super.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:03dc75c345e901e9591255dee6bc8c089470f38085b1f1177ce02ef311994a97",
+      "question_id": "au-onboarding-paperwork.bank-details",
+      "text": "Could you provide your BSB and account number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p1.mp3",
+      "working_file": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:36258756243d8435ac405ff109b1ac918b9145d1a2dda23a98f660a5509a00f6",
+      "question_id": "au-onboarding-paperwork.bank-details",
+      "text": "Can I have your BSB and bank account number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p2.mp3",
+      "working_file": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fa02d1c7b24f975c10878d4ba97e26134fd515912f8928359ed3c0bc09ab7069",
+      "question_id": "au-onboarding-paperwork.bank-details",
+      "text": "Please give us your bank BSB and account number.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.bank-details.p3.mix.mp3",
+      "working_file": "4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-onboarding-paperwork.bank-details",
+      "text": "I’ll provide them securely.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "503e8cd8c9f6e48c4cda77dbfb273b6dd92e5f5c35ae2e4256b677f554422dda",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.response.mp3",
+      "working_file": "au-onboarding-paperwork.bank-details.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f6773989aca5be7842b52a77efb573f7ca78dc252011da748229f910b83c8780",
+      "question_id": "au-onboarding-paperwork.emergency",
+      "text": "Who is your emergency contact?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p1.mp3",
+      "working_file": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ef826700310abb37989951b740eb3cef4ce22dd0e46bb7fb5c944b658530de19",
+      "question_id": "au-onboarding-paperwork.emergency",
+      "text": "Can you give us an emergency contact?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p2.mp3",
+      "working_file": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:577aad15888fceba88f9dd7aff5b44eb84d3a91c4a3c28f8ad08cc5edc15747c",
+      "question_id": "au-onboarding-paperwork.emergency",
+      "text": "Please provide the name of your emergency contact.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.emergency.p3.mix.mp3",
+      "working_file": "1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-onboarding-paperwork.emergency",
+      "text": "I’ll provide their details.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "f488e602c39bcad0b14b02b2d1fedce9293dde135568333a0620b2659b46c054",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.response.mp3",
+      "working_file": "au-onboarding-paperwork.emergency.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e87e42457e45f336d1265d3df7334b7621a61ce1fa057c8f30fd3cb219b161a2",
+      "question_id": "au-onboarding-paperwork.pay-cycle",
+      "text": "You’ll be paid fortnightly.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p1.mp3",
+      "working_file": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:eb3f1f451fd28c36cb0f42b3e90fc931ed18ae05490eefc153e7df9ddb28adb9",
+      "question_id": "au-onboarding-paperwork.pay-cycle",
+      "text": "We pay every two weeks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p2.mp3",
+      "working_file": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1cfe5c37929624d6a0fbc49e978788bf52b2860b883c7152181bdcded7b52644",
+      "question_id": "au-onboarding-paperwork.pay-cycle",
+      "text": "Your pay is fortnightly, every two weeks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "manager",
+      "sha256": "8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086",
+      "source": "scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork.pay-cycle.p3.mix.mp3",
+      "working_file": "8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-onboarding-paperwork.pay-cycle",
+      "text": "Every two weeks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "be69d48ac10a27049736ffa77a767ac0c5e4106579e7ff48286506408e68ab5a",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.response.mp3",
+      "working_file": "au-onboarding-paperwork.pay-cycle.response.mp3"
+    }
+  ]
+}

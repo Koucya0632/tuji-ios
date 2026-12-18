@@ -1,0 +1,177 @@
+{
+  "normalized_sha256": "8c8234a75f91acb0b8417955b2f5e07a32dee5b85ce4353cfd132a0064378ee5",
+  "audio_evidence_sha256": "55c6b3189fdc1e736176b91c900296e236004ebdd013e971de8162c352e2d9df",
+  "before_scene_sha256": "5e7307b9774be292f12a8267450d14039a8fd0c6ec2365b71f2abb2e2b29b0c4",
+  "after_scene_sha256": "bdf02d0c478a22e05a874e58fadc87b116d12beafdf01746764305b43a03e68c",
+  "entries": [
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "candidate_phrasing_id": "izakaya-floor-shift.drink.draft-p1",
+      "source_role": "first",
+      "text": "生ビールを一つください。",
+      "source_file": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94.mp3",
+      "audio_sha256": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94"
+    },
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "candidate_phrasing_id": "izakaya-floor-shift.drink.draft-p2",
+      "source_role": "review",
+      "text": "生ビール、一つお願いします。",
+      "source_file": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c.mp3",
+      "audio_sha256": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c"
+    },
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "candidate_phrasing_id": "izakaya-floor-shift.drink.draft-p3",
+      "source_role": "review-fast",
+      "text": "生ビールを一つお願いします。",
+      "source_file": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d.mp3",
+      "audio_sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "candidate_phrasing_id": "izakaya-floor-shift.extra.draft-p1",
+      "source_role": "first",
+      "text": "枝豆をもう一つください。",
+      "source_file": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803.mp3",
+      "audio_sha256": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "candidate_phrasing_id": "izakaya-floor-shift.extra.draft-p2",
+      "source_role": "review",
+      "text": "枝豆を一つ追加でお願いします。",
+      "source_file": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9.mp3",
+      "audio_sha256": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "candidate_phrasing_id": "izakaya-floor-shift.extra.draft-p3",
+      "source_role": "review-fast",
+      "text": "枝豆、もう一皿お願いします。",
+      "source_file": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391.mp3",
+      "audio_sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "candidate_phrasing_id": "izakaya-floor-shift.plates.draft-p1",
+      "source_role": "first",
+      "text": "取り皿をください。",
+      "source_file": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d.mp3",
+      "audio_sha256": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "candidate_phrasing_id": "izakaya-floor-shift.plates.draft-p2",
+      "source_role": "review",
+      "text": "取り皿をお願いします。",
+      "source_file": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d.mp3",
+      "audio_sha256": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "candidate_phrasing_id": "izakaya-floor-shift.plates.draft-p3",
+      "source_role": "review-fast",
+      "text": "取り皿をもらえますか。",
+      "source_file": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983.mp3",
+      "audio_sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "candidate_phrasing_id": "izakaya-floor-shift.water.draft-p1",
+      "source_role": "first",
+      "text": "氷入りのお水をください。",
+      "source_file": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d.mp3",
+      "audio_sha256": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "candidate_phrasing_id": "izakaya-floor-shift.water.draft-p2",
+      "source_role": "review",
+      "text": "お水に氷を入れてください。",
+      "source_file": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959.mp3",
+      "audio_sha256": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "candidate_phrasing_id": "izakaya-floor-shift.water.draft-p3",
+      "source_role": "review-fast",
+      "text": "氷を入れたお水をお願いします。",
+      "source_file": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94.mp3",
+      "audio_sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "candidate_phrasing_id": "izakaya-floor-shift.wrong.draft-p1",
+      "source_role": "first",
+      "text": "これ、頼んでいません。",
+      "source_file": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f.mp3",
+      "audio_sha256": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "candidate_phrasing_id": "izakaya-floor-shift.wrong.draft-p2",
+      "source_role": "review",
+      "text": "この料理は注文していないです。",
+      "source_file": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b.mp3",
+      "audio_sha256": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "candidate_phrasing_id": "izakaya-floor-shift.wrong.draft-p3",
+      "source_role": "review-fast",
+      "text": "こちらは頼んでいないんですが。",
+      "source_file": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0.mp3",
+      "audio_sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "candidate_phrasing_id": "izakaya-floor-shift.bill.draft-p1",
+      "source_role": "first",
+      "text": "お会計をお願いします。",
+      "source_file": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd.mp3",
+      "audio_sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "candidate_phrasing_id": "izakaya-floor-shift.bill.draft-p2",
+      "source_role": "review",
+      "text": "お勘定をお願いします。",
+      "source_file": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd.mp3",
+      "audio_sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "candidate_phrasing_id": "izakaya-floor-shift.bill.draft-p3",
+      "source_role": "review-fast",
+      "text": "すみません、お会計をお願いします。",
+      "source_file": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed.mp3",
+      "audio_sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "candidate_phrasing_id": "izakaya-floor-shift.deliver.draft-p1",
+      "source_role": "first",
+      "text": "この料理を三番テーブルに運んでください。",
+      "source_file": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17.mp3",
+      "audio_sha256": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "candidate_phrasing_id": "izakaya-floor-shift.deliver.draft-p2",
+      "source_role": "review",
+      "text": "これ、三番テーブルにお願いします。",
+      "source_file": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df.mp3",
+      "audio_sha256": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "candidate_phrasing_id": "izakaya-floor-shift.deliver.draft-p3",
+      "source_role": "review-fast",
+      "text": "この料理、三番へ持っていってください。",
+      "source_file": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad.mp3",
+      "audio_sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad"
+    }
+  ],
+  "limitations": "draft-p ID 為新提案非歷史 ID，speaker、voice、ambience 不猜；素材權利、母語及 App 待驗。"
+}

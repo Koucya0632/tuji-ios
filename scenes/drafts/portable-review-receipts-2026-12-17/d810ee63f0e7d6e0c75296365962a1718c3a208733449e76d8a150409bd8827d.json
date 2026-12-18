@@ -1,0 +1,62 @@
+{
+  "schema": "tuji-jp-izakaya-floor-realistic-review-v1",
+  "exported_at": "2026-12-07T13:19:22.958Z",
+  "entries": [
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "version_sha256": "d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2",
+      "source_version": "cc2dbe2a085e5a377f713682550b204bf24856c65caf4e5c8d83d3de61ad11f5",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:18:20.177Z"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "version_sha256": "7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1",
+      "source_version": "9246285af2f90f9b9952c3117ebc1d1f9cb1c17d08aad7d345b83fd55780d21d",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:18:37.542Z"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "version_sha256": "b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2",
+      "source_version": "657dc0bd0e92cf75245c482215ab75befb44ee148bd4e529b7318afcd26bb4b3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:18:48.076Z"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "version_sha256": "d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51",
+      "source_version": "cca8daf54cbf4413cf4e7e075eaeaebd9569cb607d44d0dcce18d6286e284c5b",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:18:53.109Z"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "version_sha256": "093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890",
+      "source_version": "f4f7e553395e28486348ee81ad4e33d998279abc376b25731c2b469120bef58c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:19:04.192Z"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "version_sha256": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+      "source_version": "70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:19:10.991Z"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "version_sha256": "bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5",
+      "source_version": "aa17c3a51c914dc700da5c9d107bbf8994eae32fb009f98a5e7724254f19f40c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:19:19.592Z"
+    }
+  ]
+}
