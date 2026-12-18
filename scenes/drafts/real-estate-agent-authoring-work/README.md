@@ -65,3 +65,8 @@
 ## 2026-12-18 原始 p3 混音引用
 
 前版工作稿 SHA `3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498` 為歷史，現行 SHA `c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc`。[來源證據](p3-source-link-evidence-2026-12-18.json) 與[前版重綁](p3-source-prior-rebinding-2026-12-18.json) 核對文字與清冊及實際音檔；新增 ID 為工作稿提案，不證歷史進度相容。原收件/原音保留，未播放、解碼或生成，聽審、權利及 App 驗證仍待完成。
+
+
+## 2026-12-18 初期費用 p1/p2 候選引用
+
+前版 SHA `c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc` 為歷史，現行 SHA `79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f`。同題逐字比對固定候選清冊、raw 與工作音檔 SHA 後，僅加 p1/p2 ID/audio；[來源](initial-fees-p1p2-link-evidence-2026-12-18.json) 和 [前版重綁](initial-fees-p1p2-prior-rebinding-2026-12-18.json)。候選未聽審，不推用戶採用、權利、歷史 ID 相容或 App 可用；保留原 p3 及其他決定。前後格式驗證均未通過，待獨立複核。
