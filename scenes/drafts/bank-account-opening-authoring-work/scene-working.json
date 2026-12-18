@@ -64,7 +64,9 @@
           "text": "本日のお手続きをお伺いできますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.service.draft-p3",
-          "audio": "bank-account-opening.service.draft-p3.mp3"
+          "audio": "bank-account-opening.service.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -194,7 +196,9 @@
           "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.seal-signature-guidance.draft-p3",
-          "audio": "bank-account-opening.seal-signature-guidance.draft-p3.mp3"
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -263,7 +267,9 @@
           "text": "住所と電話番号をこちらにご記入ください。",
           "id": "bank-account-opening.address.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "bank-account-opening.address.p3.mp3"
+          "audio": "bank-account-opening.address.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -329,7 +335,9 @@
           "text": "この口座のご利用目的は何ですか。",
           "id": "bank-account-opening.purpose.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "bank-account-opening.purpose.p3.mp3"
+          "audio": "bank-account-opening.purpose.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {

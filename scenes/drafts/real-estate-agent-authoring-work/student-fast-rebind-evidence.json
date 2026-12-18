@@ -1,0 +1,8 @@
+{
+  "scene_sha256": "3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498",
+  "previous_scene_sha256": "cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1",
+  "fast_evidence_sha256": "b869f321245bb635d01dc11e81a06e8730d807277b02ddca7f54115b66a5e5ff",
+  "prior_evidence": [],
+  "reverse_proof": "移除該清冊記錄的 p3 speed/ambience，可逐 bytes 還原前版；因此其他題文、用戶決議、詞條、p2、ID 與音軌引用不變。",
+  "limitations": "p2 僅限各自已接受副本；混音 bytes 非新聽審、權利、母語或 App 驗收。"
+}

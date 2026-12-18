@@ -40,3 +40,9 @@
 2026-12-18 依使用者授權按內容建議處理：page 第三句保留「教科書の十二ページを開きましょう。」，[替代候選](page-phrasing-alternative-2026-12-18.json) SHA `7446dd73410f93e31b9be54ab210e3c05be6087fce33c7d89eba680dfe44353b` 未採用。課堂邀請語氣與正選未證矛盾，母語及情境仍待審；原稿及原音不變，未擴大音訊或 App 驗收。
 
 2026-12-18 university-class-authoring-work：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 15 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/university-class-authoring-work/student-audio-link-evidence.json` SHA `bf1b394c27721d624cefcd1303c9239e3db8265d15ec43644afa836554635f32`；工作稿 SHA `cca21845c18c75d01a17a44a6f478d6e4a311754471d6d9d6d28cf4ce823e1fd`，前後 validator exit 1/1，待獨審不可發布。
+
+2026-12-18 university-class-authoring-work 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 6 筆 p3 speed/ambience；證據 `scenes/drafts/university-class-authoring-work/student-fast-evidence.json` SHA `e666c745097b52fc7b1f421eca6066eb1b3915af04e704d81229411ba0bfe1d6`、scene SHA `17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 p3 屬性後版本綁定：
+- university-class-authoring-work：scene `17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05`；[可逆綁定](student-fast-rebind-evidence.json) SHA `6559bacc3a3d680e2ed9ddb3595963d880f9efd57f427f8335f27a838555f7d2`。
+歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。

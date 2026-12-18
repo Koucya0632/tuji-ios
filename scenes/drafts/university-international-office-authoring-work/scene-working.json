@@ -125,7 +125,9 @@
           "text": "学生証に使う写真をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.photo.draft-p3",
-          "audio": "university-international-office.photo.draft-p3.mp3"
+          "audio": "university-international-office.photo.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -194,7 +196,9 @@
           "text": "日本で住んでいる住所を登録してください。",
           "id": "university-international-office.address.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.address.p3.mp3"
+          "audio": "university-international-office.address.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -260,7 +264,9 @@
           "text": "国民健康保険への加入はお済みですか。",
           "id": "university-international-office.health-insurance.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.health-insurance.p3.mp3"
+          "audio": "university-international-office.health-insurance.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -326,7 +332,9 @@
           "text": "学生保険の案内をお聞きになりますか。",
           "id": "university-international-office.student-insurance.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.student-insurance.p3.mp3"
+          "audio": "university-international-office.student-insurance.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -392,7 +400,9 @@
           "text": "月曜日の午前十時から説明会があります。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.orientation.draft-p3",
-          "audio": "university-international-office.orientation.draft-p3.mp3"
+          "audio": "university-international-office.orientation.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

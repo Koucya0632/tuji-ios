@@ -62,7 +62,9 @@
           "text": "林さん、来ていますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.roll-call.draft-p3",
-          "audio": "university-class.roll-call.draft-p3.mp3"
+          "audio": "university-class.roll-call.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -128,7 +130,9 @@
           "text": "講義のプリントを後ろへ回してください。",
           "id": "university-class.handouts.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-class.handouts.p3.mp3"
+          "audio": "university-class.handouts.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -194,7 +198,9 @@
           "text": "教科書の十二ページを開きましょう。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.page.draft-p3",
-          "audio": "university-class.page.draft-p3.mp3"
+          "audio": "university-class.page.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -263,7 +269,9 @@
           "text": "二人でペアを作ってください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.pairs.draft-p3",
-          "audio": "university-class.pairs.draft-p3.mp3"
+          "audio": "university-class.pairs.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -329,7 +337,9 @@
           "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.submission.draft-p3",
-          "audio": "university-class.submission.draft-p3.mp3"
+          "audio": "university-class.submission.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -395,7 +405,9 @@
           "text": "質問があれば、授業後にお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.questions.draft-p3",
-          "audio": "university-class.questions.draft-p3.mp3"
+          "audio": "university-class.questions.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

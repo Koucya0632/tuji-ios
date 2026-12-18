@@ -45,7 +45,7 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `ae80257039632df7314fed74535b5469fdc80332741448a98b5eb69c96d75c6e`，現行 SHA `cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2a5aa81cc8e04a6490348852230f108e4654b8391934844b6555674221a719af`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `ae80257039632df7314fed74535b5469fdc80332741448a98b5eb69c96d75c6e`，當時 SHA `cd0bd96c596c32d3b47632cd26472f349e2d4a2074cde529ac3cdb2a24b7c4b1`（後續 p3 屬性見下）；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2a5aa81cc8e04a6490348852230f108e4654b8391934844b6555674221a719af`，exit 1。不可發布，仍須獨立複核。
 
 ## 已接受摘要的答前限制
 
@@ -54,3 +54,9 @@
 找房 move-in／budget 修正：摘要同時對應正選與另一干擾選項，屬可能線索，不可稱整份摘要唯一指向正選；保守題前限制及盲測待審，App 時序未決。側車前版 SHA `b0b2c00c673e55dd8062e40abcdd1aa5c0bc3083cfae8846f24bd029bea5a6e6`，現行 SHA `c8582d4a5d0833354cf05916754199cb0b2ba3454e2a4dc6bdac6c3a9bd512d5`；本版待原審複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `c8582d4a5d0833354cf05916754199cb0b2ba3454e2a4dc6bdac6c3a9bd512d5`、本版 SHA `c32c48095c283271d508935a269bb9a31d540f1bf6fe8d56c94ee86a5d38304d`；待獨立審查。既有必要安全與加價顯示不變。
+
+2026-12-18 real-estate-agent-authoring-work 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 6 筆 p3 speed/ambience；證據 `scenes/drafts/real-estate-agent-authoring-work/student-fast-evidence.json` SHA `b869f321245bb635d01dc11e81a06e8730d807277b02ddca7f54115b66a5e5ff`、scene SHA `3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 p3 屬性後版本綁定：
+- real-estate-agent-authoring-work：scene `3c3be5a3462d7dfc5767bc403ae92a91aa4f3e892cb76d46167935a81708b498`；[可逆綁定](student-fast-rebind-evidence.json) SHA `6db7e8df12027333f5385f1eb558602a4f190238b8cb8450e9e56e9a5fffda0a`。
+歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。

@@ -64,7 +64,9 @@
           "text": "当院の受診は初めてでしょうか。",
           "id": "clinic-reception.first-visit.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.first-visit.p3.mp3"
+          "audio": "clinic-reception.first-visit.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -130,7 +132,9 @@
           "text": "資格確認書をご提示ください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "clinic-reception.insurance.draft-p3",
-          "audio": "clinic-reception.insurance.draft-p3.mp3"
+          "audio": "clinic-reception.insurance.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -199,7 +203,9 @@
           "text": "この問診票をお書きください。",
           "id": "clinic-reception.form.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.form.p3.mp3"
+          "audio": "clinic-reception.form.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -265,7 +271,9 @@
           "text": "体温測定をお願いします。",
           "id": "clinic-reception.temperature.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.temperature.p3.mp3"
+          "audio": "clinic-reception.temperature.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -334,7 +342,9 @@
           "text": "お名前をお呼びしますので、お待ちください。",
           "id": "clinic-reception.wait.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.wait.p3.mp3"
+          "audio": "clinic-reception.wait.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -400,7 +410,9 @@
           "text": "お会計、千円をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "clinic-reception.payment.draft-p3",
-          "audio": "clinic-reception.payment.draft-p3.mp3"
+          "audio": "clinic-reception.payment.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -466,7 +478,9 @@
           "text": "次回のご予約をなさいますか。",
           "id": "clinic-reception.next.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.next.p3.mp3"
+          "audio": "clinic-reception.next.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {

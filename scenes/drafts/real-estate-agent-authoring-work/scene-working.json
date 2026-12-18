@@ -64,7 +64,9 @@
           "text": "ご入居の時期はいつごろをお考えですか。",
           "id": "real-estate-agent.move-in.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.move-in.p3.mp3"
+          "audio": "real-estate-agent.move-in.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -130,7 +132,9 @@
           "text": "家賃の予算を教えてください。",
           "id": "real-estate-agent.budget.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.budget.p3.mp3"
+          "audio": "real-estate-agent.budget.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -196,7 +200,9 @@
           "text": "何駅の近くでお探しですか。",
           "id": "real-estate-agent.station.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.station.p3.mp3"
+          "audio": "real-estate-agent.station.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -265,7 +271,9 @@
           "text": "どんな間取りのお部屋をお探しですか。",
           "id": "real-estate-agent.layout.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.layout.p3.mp3"
+          "audio": "real-estate-agent.layout.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -331,7 +339,9 @@
           "text": "連帯保証人と保証会社のどちらをお考えですか。",
           "id": "real-estate-agent.guarantor.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.guarantor.p3.mp3"
+          "audio": "real-estate-agent.guarantor.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -397,7 +407,9 @@
           "text": "内見をご希望ですか。",
           "id": "real-estate-agent.viewing.p3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.viewing.p3.mp3"
+          "audio": "real-estate-agent.viewing.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {

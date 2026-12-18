@@ -1,0 +1,40 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "before_scene_sha256": "af7ea463cddf48521ce0e926d40cde5b15156aac39d0cf3a4be58aa0a8477bd4",
+  "after_scene_sha256": "3c315a6e30a3d267cee94f2ac3d774a16370c7bb029070cf0a1a2720812d6d27",
+  "records": [
+    {
+      "question_id": "bank-account-opening.service",
+      "text": "本日のお手続きをお伺いできますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d",
+      "dry_sha256": "aba8a7b11711b6aa102f8ff3b0e29d1810a241f687c3ac1a8db981a8f4f53117",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f",
+      "dry_sha256": "28cd1acd2c86c217712d177f4faaed23439acad9391f23d3229fb1bf65b9750c",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "bank-account-opening.address",
+      "text": "住所と電話番号をこちらにご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0",
+      "dry_sha256": "65fa5b3c8ac614cb159f9456c0be710206d034ebcf9b1b9fc0ecc30b7cbaf377",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "text": "この口座のご利用目的は何ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52",
+      "dry_sha256": "574ea392ebf3a387a1f62880153bd104373f33c36a6253ce449e6209d3d63a73",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    }
+  ],
+  "scope": "僅證來源紀錄與 bytes，不證音訊聽審、真實語速、權利、母語或 App。"
+}

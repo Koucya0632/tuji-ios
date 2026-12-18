@@ -52,3 +52,12 @@
 2026-12-18 accepted-p2-isolated-2026-12-18：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 6 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/student-audio-link-evidence.json` SHA `d6bc250eef6dd6cdf2560a78e626698518f9c44a747afd2cfc14b268fbacdd94`；工作稿 SHA `f767a9cf97e9897de247c5922537f5ab49a9a9f1ebd8d389aad148bc60b6c127`，前後 validator exit 1/1，待獨審不可發布。
 
 2026-12-18 主稿與已接受 p2 副本重新綁定：[可逆證據](scene-p2-rebind-evidence-2026-12-18.json) SHA `c269f52731ca834a4dca20f1e7ba963b93a53680477de3f09fc22e005411c183`；除兩題 p2 聲線及音檔 bytes 外，其餘場面欄位一致。各自本輪 id/audio 逆向還原至固定前版；既有詞條與用戶決議保留。僅限已審 p2 範圍，p3／母語／權利／App 仍待驗。
+
+2026-12-18 clinic-reception-authoring-work 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 7 筆 p3 speed/ambience；證據 `scenes/drafts/clinic-reception-authoring-work/student-fast-evidence.json` SHA `0bd7e64b2161ce84a6880e73d85f1c146f3d1b132e93eb53ef4f2c7ead72fe31`、scene SHA `e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 accepted-p2-isolated-2026-12-18 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 7 筆 p3 speed/ambience；證據 `scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/student-fast-evidence.json` SHA `4aa8984ad73ba47ec84aee2f40ce0cd25ec5da927f1f5be367a5133c8e4595d3`、scene SHA `81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 p3 屬性後版本綁定：
+- clinic-reception-authoring-work：scene `e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb`；[可逆綁定](student-fast-rebind-evidence.json) SHA `aeb9bc315b907704cdd915162994bf53864be759be70d9aa3d7e8e19800ad00d`。
+- accepted-p2-isolated-2026-12-18：scene `81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5`；[可逆綁定](accepted-p2-isolated-2026-12-18/student-fast-rebind-evidence.json) SHA `a1eb90dcf5040fc0cb566c0fb2ca550d9aef34be3a7fb94439750ebc755ffe53`。
+歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。

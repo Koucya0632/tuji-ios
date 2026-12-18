@@ -59,3 +59,12 @@
 2026-12-18 accepted-p2-isolated-2026-12-18：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 4 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/student-audio-link-evidence.json` SHA `78819050111b7376c0eafe7f36a8fc5c64e90b043369179afc73d8d1e292413f`；工作稿 SHA `af7ea463cddf48521ce0e926d40cde5b15156aac39d0cf3a4be58aa0a8477bd4`，前後 validator exit 1/1，待獨審不可發布。
 
 2026-12-18 主稿與已接受 p2 副本重新綁定：[可逆證據](scene-p2-rebind-evidence-2026-12-18.json) SHA `c4f5e3754d1dde5dbd5dbb1d74af94aed7a213f832dec5bc4533c603b58b0f0a`；除兩題 p2 聲線及音檔 bytes 外，其餘場面欄位一致。各自本輪 id/audio 逆向還原至固定前版；既有詞條與用戶決議保留。僅限已審 p2 範圍，p3／母語／權利／App 仍待驗。
+
+2026-12-18 bank-account-opening-authoring-work 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 4 筆 p3 speed/ambience；證據 `scenes/drafts/bank-account-opening-authoring-work/student-fast-evidence.json` SHA `b12ebc3559d7339d0b92b4ea99a94cc09c21a485bbd2c03653cfd507ef1585ec`、scene SHA `a455c689592437ac8e1c3d204008a8b12173cb4b7351d4d61d9a8d83a0da00f2`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 accepted-p2-isolated-2026-12-18 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 4 筆 p3 speed/ambience；證據 `scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/student-fast-evidence.json` SHA `fe0c9f826839f3ec152f6a5cfb90b68be60daaac7710845da60fd78798b3a1b2`、scene SHA `3c315a6e30a3d267cee94f2ac3d774a16370c7bb029070cf0a1a2720812d6d27`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 p3 屬性後版本綁定：
+- bank-account-opening-authoring-work：scene `a455c689592437ac8e1c3d204008a8b12173cb4b7351d4d61d9a8d83a0da00f2`；[可逆綁定](student-fast-rebind-evidence.json) SHA `2a104d57059ecbe22bcecb11d7b4522ebe6313f4cf0fdc6f3c19088570b2dd55`。
+- accepted-p2-isolated-2026-12-18：scene `3c315a6e30a3d267cee94f2ac3d774a16370c7bb029070cf0a1a2720812d6d27`；[可逆綁定](accepted-p2-isolated-2026-12-18/student-fast-rebind-evidence.json) SHA `544bdc9785562d00885e25b16b540a6d3fd56979b05ce778c6fd8f0fee138a77`。
+歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。

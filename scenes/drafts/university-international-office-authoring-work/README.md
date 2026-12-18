@@ -40,3 +40,9 @@
 2026-12-18 填入既有日本詞庫精確詞頭，逐題來源與使用限制見[證據](wordids-jp-exact-2026-12-18.json) SHA `ef45dde7d010caae601a2bd121a213c2bde931a0381299b21ce28f5ae6899c88`；工作稿前 SHA `62eaa652a0140bddcffa4de6f9c7bfc8f099558400cd04c0f0dcc0bf392c4831`、現行 SHA `ac960feae5fea12a7ab015d435a52d3242481ef54fb3b3e64dd3ed4b16be234c`。[前驗證](validator-jp-wordids-before-2026-12-18.log) exit 1、[後驗證](validator-jp-wordids-after-2026-12-18.log) exit 1；僅答後候選，防洩答、權利及 App 仍待驗，不可發布。
 
 2026-12-18 university-international-office-authoring-work：依固定製音清冊、逐題稿與選用音檔字詞、聲線、bytes SHA 補 6 個 id/audio，role/speaker 未猜；證據 `scenes/drafts/university-international-office-authoring-work/student-audio-link-evidence.json` SHA `5475107dcca84fa0bd767d7dd88eb881e5713ab302562237abc57fb438147851`；工作稿 SHA `25db15382f0711f906a66ded26f7cfd96933895fce845ce711e6188a0dc9cabe`，前後 validator exit 1/1，待獨審不可發布。
+
+2026-12-18 university-international-office-authoring-work 依 media-v1 同題逐字、voice、加速、乾音／音床／混音 bytes 補 5 筆 p3 speed/ambience；證據 `scenes/drafts/university-international-office-authoring-work/student-fast-evidence.json` SHA `be618f72f26c67bbbde74cd3db195a3192f0a8fc55d20491dbf6a44829e3a4c3`、scene SHA `9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a`；前後 validator exit 1/1。未證聽審／權利或 App，仍不可發布。
+
+2026-12-18 p3 屬性後版本綁定：
+- university-international-office-authoring-work：scene `9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a`；[可逆綁定](student-fast-rebind-evidence.json) SHA `a3f083be49448cbe22c74f64931f0346fe735be1b47595f81c051c2f3635e969`。
+歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。
