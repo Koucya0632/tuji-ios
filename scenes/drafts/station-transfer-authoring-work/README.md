@@ -42,3 +42,13 @@
 已將 direction 的既有 station-platform 同步至[五段 p2 隔離版](accepted-p2-isolated-2026-12-18/scene-working.json)，SHA `698e20b0ae6df47823eaec7e781d228474ee6ebc7b1a1b2fce7f95423a614fab`；[整合證據](accepted-p2-isolated-2026-12-18/wordids-integration-evidence-2026-12-18.json) SHA `8373dbea88cab44fae9aed286caedbb10a6d59234ebd38b7e93f688889648989`。音檔逐 bytes 前後一致；隔離 validator exit 1、11 行，仍不可發布，待獨立複核。
 
 2026-12-18 依固定日本詞庫，問句含「電車」之 1 題補入 `train`；只指車輛，不代表時刻／站點或已乘車，僅答後候選，防洩答與 App 時序待驗。主稿及已接受 p2 副本均附 wordids-vehicle-evidence.json 和前後驗證；未改音訊，仍不可發布、待獨審。
+
+
+## 2026-12-18 已接受 Kore p2 合流候選
+
+現行場面 SHA `f5e102a200dbeedaca9e380b6fb83ac048d82ed6380685f7f20c4f52ccdf59b0`，p2 合流前 `4b3d1544ef72ffcd39ffb5c56ff0a45a9d2cf5e13b553304c2799337969ccb72` 為歷史；[逐筆來源](kore-p2-main-merge-evidence-2026-12-18.json) 與[前版重綁](kore-p2-main-prior-rebinding-2026-12-18.json)保留使用者指定乾聲及原 Aoede bytes。僅變更指定 p2 voice/audio，未變 p3、內容與詞條。新檔名為保留原音的隔離候選，與現行 validator 指定固定檔名不符；尚不可作 App 資源，格式、權利及實機待處理，待獨立複核。
+
+
+### 已接受 Kore 問法 ID 提案
+
+前述合流 SHA `f5e102a200dbeedaca9e380b6fb83ac048d82ed6380685f7f20c4f52ccdf59b0` 為歷史；現行 SHA `fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422`。為符合現行 validator 音檔須與問法 ID 同名，採獨立 `.p2.accepted-kore` 問法 ID 並保留原 Aoede 檔，使用者接受的 Kore bytes 未變。[反向重綁](kore-p2-id-prior-rebinding-2026-12-18.json)僅修改提案 ID。舊隔離副本為歷史，不可覆蓋現行稿；usedPhrasingIds 與舊進度相容尚待工程處理，不能宣稱向後相容。其他格式及 App、權利、時序仍待驗。

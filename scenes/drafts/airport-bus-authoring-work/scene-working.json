@@ -67,15 +67,15 @@
           "audio": "airport-bus.destination.p1.mp3"
         },
         {
-          "id": "airport-bus.destination.p2",
+          "id": "airport-bus.destination.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "行き先はどちらですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "airport-bus.destination.p2.mp3"
+          "audio": "airport-bus.destination.p2.accepted-kore.mp3"
         },
         {
           "id": "airport-bus.destination.p3",
@@ -150,15 +150,15 @@
           "audio": "airport-bus.departure-time.p1.mp3"
         },
         {
-          "id": "airport-bus.departure-time.p2",
+          "id": "airport-bus.departure-time.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "ご希望の便は何時ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "airport-bus.departure-time.p2.mp3"
+          "audio": "airport-bus.departure-time.p2.accepted-kore.mp3"
         },
         {
           "id": "airport-bus.departure-time.p3",
@@ -233,15 +233,15 @@
           "audio": "airport-bus.party-size.p1.mp3"
         },
         {
-          "id": "airport-bus.party-size.p2",
+          "id": "airport-bus.party-size.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "ご乗車は何名様ですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "airport-bus.party-size.p2.mp3"
+          "audio": "airport-bus.party-size.p2.accepted-kore.mp3"
         },
         {
           "id": "airport-bus.party-size.p3",
@@ -316,15 +316,15 @@
           "audio": "airport-bus.one-way.p1.mp3"
         },
         {
-          "id": "airport-bus.one-way.p2",
+          "id": "airport-bus.one-way.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "片道と往復、どちらになさいますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "airport-bus.one-way.p2.mp3"
+          "audio": "airport-bus.one-way.p2.accepted-kore.mp3"
         },
         {
           "id": "airport-bus.one-way.p3",
@@ -399,15 +399,15 @@
           "audio": "airport-bus.boarding-point.p1.mp3"
         },
         {
-          "id": "airport-bus.boarding-point.p2",
+          "id": "airport-bus.boarding-point.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "乗り場は３番です。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "airport-bus.boarding-point.p2.mp3"
+          "audio": "airport-bus.boarding-point.p2.accepted-kore.mp3"
         },
         {
           "id": "airport-bus.boarding-point.p3",
@@ -482,15 +482,15 @@
           "audio": "airport-bus.luggage.p1.mp3"
         },
         {
-          "id": "airport-bus.luggage.p2",
+          "id": "airport-bus.luggage.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "大きい荷物はトランクへお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "airport-bus.luggage.p2.mp3"
+          "audio": "airport-bus.luggage.p2.accepted-kore.mp3"
         },
         {
           "id": "airport-bus.luggage.p3",

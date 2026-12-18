@@ -67,15 +67,15 @@
           "audio": "station-transfer.destination.p1.mp3"
         },
         {
-          "id": "station-transfer.destination.p2",
+          "id": "station-transfer.destination.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "行き先の駅はどちらですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "station-transfer.destination.p2.mp3"
+          "audio": "station-transfer.destination.p2.accepted-kore.mp3"
         },
         {
           "id": "station-transfer.destination.p3",
@@ -150,15 +150,15 @@
           "audio": "station-transfer.platform.p1.mp3"
         },
         {
-          "id": "station-transfer.platform.p2",
+          "id": "station-transfer.platform.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "青線なら２番線からです。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "station-transfer.platform.p2.mp3"
+          "audio": "station-transfer.platform.p2.accepted-kore.mp3"
         },
         {
           "id": "station-transfer.platform.p3",
@@ -236,15 +236,15 @@
           "audio": "station-transfer.stops-here.p1.mp3"
         },
         {
-          "id": "station-transfer.stops-here.p2",
+          "id": "station-transfer.stops-here.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "桜町にはこの電車が停車します。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "station-transfer.stops-here.p2.mp3"
+          "audio": "station-transfer.stops-here.p2.accepted-kore.mp3"
         },
         {
           "id": "station-transfer.stops-here.p3",
@@ -322,15 +322,15 @@
           "audio": "station-transfer.transfer-station.p1.mp3"
         },
         {
-          "id": "station-transfer.transfer-station.p2",
+          "id": "station-transfer.transfer-station.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "緑線には桜町でお乗り換えください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "station-transfer.transfer-station.p2.mp3"
+          "audio": "station-transfer.transfer-station.p2.accepted-kore.mp3"
         },
         {
           "id": "station-transfer.transfer-station.p3",
@@ -405,15 +405,15 @@
           "audio": "station-transfer.gate.p1.mp3"
         },
         {
-          "id": "station-transfer.gate.p2",
+          "id": "station-transfer.gate.p2.accepted-kore",
           "role": "review",
           "speaker": "staff",
           "text": "改札の外に出なくても乗り換えできます。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "voice": "ja-JP-Chirp3-HD-Kore",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "station-transfer.gate.p2.mp3"
+          "audio": "station-transfer.gate.p2.accepted-kore.mp3"
         },
         {
           "id": "station-transfer.gate.p3",

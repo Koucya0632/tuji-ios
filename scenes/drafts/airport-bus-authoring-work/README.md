@@ -42,3 +42,13 @@
 英文標題／摘要線索：側車補記直接對應唯一正選主題的英文詞語、正誤選項及保守題前顯示建議；詞語未必給完整答案，盲測與 App 時序待審。側車前版 SHA `345de33a760f3fc01cc01c84815d55d8b2dbf479e67c6a434aa7f81dfd217ec9`，現行 SHA `84bbbb173d47797b18aedb1e939d9f81102256cebabed06a59a558b99069fe2d`；待獨立複核。
 
 2026-12-18 題前摘要語義線索見[側車](review-sidecar.json)，僅為保守內容建議，盲測與實際時序待驗；前側車 SHA `84bbbb173d47797b18aedb1e939d9f81102256cebabed06a59a558b99069fe2d`、本版 SHA `bd071ba24f9feb9e267f308fbc63fb53fd01272049d19513e5077adbac3ed9b3`。
+
+
+## 2026-12-18 已接受 Kore p2 合流候選
+
+現行場面 SHA `ff1aca7d1be8aba66043db75175d5b241cc07815eb5483e1843e510ac38f332d`，p2 合流前 `974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf` 為歷史；[逐筆來源](kore-p2-main-merge-evidence-2026-12-18.json) 與[前版重綁](kore-p2-main-prior-rebinding-2026-12-18.json)保留使用者指定乾聲及原 Aoede bytes。僅變更指定 p2 voice/audio，未變 p3、內容與詞條。新檔名為保留原音的隔離候選，與現行 validator 指定固定檔名不符；尚不可作 App 資源，格式、權利及實機待處理，待獨立複核。
+
+
+### 已接受 Kore 問法 ID 提案
+
+前述合流 SHA `ff1aca7d1be8aba66043db75175d5b241cc07815eb5483e1843e510ac38f332d` 為歷史；現行 SHA `6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f`。為符合現行 validator 音檔須與問法 ID 同名，採獨立 `.p2.accepted-kore` 問法 ID 並保留原 Aoede 檔，使用者接受的 Kore bytes 未變。[反向重綁](kore-p2-id-prior-rebinding-2026-12-18.json)僅修改提案 ID。舊隔離副本為歷史，不可覆蓋現行稿；usedPhrasingIds 與舊進度相容尚待工程處理，不能宣稱向後相容。其他格式及 App、權利、時序仍待驗。
