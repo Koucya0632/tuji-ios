@@ -53,3 +53,8 @@
 前版工作稿 SHA `9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a` 為歷史，現行 SHA `fffa42d0d2b51eeccf7ceca105f2f18f747c65ac55b8f30f5ae866019e95d6e4`。[來源證據](p3-source-link-evidence-2026-12-18.json) 與[前版重綁](p3-source-prior-rebinding-2026-12-18.json) 核對文字與清冊及實際音檔；新增 ID 為工作稿提案，不證歷史進度相容。原收件/原音保留，未播放、解碼或生成，聽審、權利及 App 驗證仍待完成。
 
 2026-12-18 university-international-office-authoring-work 根據同題修音清冊逐字／voice／選用 bytes 補 2 段 id/audio，提案 ID 不當歷史 ID，role/speaker 未猜。證據 `scenes/drafts/university-international-office-authoring-work/pronunciation-audio-link-evidence.json` SHA `bbd995996490f88981637c293acb6544f826422416e18687acf133326cce3d2d`，scene SHA `055a7b6461e60dd229fd73535340e82d9d106232a635dc7c9b64f332b5edaba5`；前後 validator exit 1/1，仍不可發布。
+
+
+回應音檔接線（主稿）：5 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 055a7b6461e60dd229fd73535340e82d9d106232a635dc7c9b64f332b5edaba5，現版 1d24c6c72a3bde079284ac75a046637633b31891f8a7ff7647bc7be84e90e0cb。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 dcd60c6ec51843c482c1bb90d45fc936cd0e8f8f99de83575934fddfb4a9ca0a）；側車 `review-sidecar.json` SHA-256 ccaea242b70cc0b0ed9911b8a546b773c78f6f1fa9e915416da8e234da5495a5。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。

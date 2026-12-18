@@ -73,7 +73,9 @@
         "zh-Hant": "提交在留卡影本。"
       },
       "response": {
-        "text": "こちらです。"
+        "text": "こちらです。",
+        "audio": "university-international-office.residence-copy.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening",
       "wordIds": [
@@ -139,7 +141,9 @@
         }
       ],
       "response": {
-        "text": "こちらです。"
+        "text": "こちらです。",
+        "audio": "university-international-office.photo.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "交學生證用照片。",
@@ -283,7 +287,9 @@
         "zh-Hant": "告知本例已加入；實際資格向窗口確認。"
       },
       "response": {
-        "text": "加入しています。"
+        "text": "加入しています。",
+        "audio": "university-international-office.health-insurance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -351,7 +357,9 @@
         "zh-Hant": "要聽學生保險說明，不表示必須加入。"
       },
       "response": {
-        "text": "お願いします。"
+        "text": "お願いします。",
+        "audio": "university-international-office.student-insurance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "kind": "listening"
     },
@@ -414,7 +422,9 @@
         }
       ],
       "response": {
-        "text": "月曜日の午前十時ですね。"
+        "text": "月曜日の午前十時ですね。",
+        "audio": "university-international-office.orientation.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "說明會週一上午十點。",

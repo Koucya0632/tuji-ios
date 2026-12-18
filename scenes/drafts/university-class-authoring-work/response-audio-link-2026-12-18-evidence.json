@@ -1,0 +1,41 @@
+{
+  "scene": "university-class",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05",
+  "scene_sha256_after": "781ea7ba4da1f04fdacab47a6b5b4cd13dd7f2c521d762ef90b19d7a6739cb55",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/media-v1/manifest.json",
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "selected_evidence_sha256": "fbe0640461afda0255eb98a934d11428639044b10b5177009a6be880f3b278a9",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "university-class.roll-call",
+      "text": "はい、います。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/86",
+      "audio": "university-class.roll-call.response.mp3"
+    },
+    {
+      "question_id": "university-class.submission",
+      "text": "金曜日の午後五時までにポータルですね。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb",
+      "selection_pointer": "/clips/16",
+      "manifest_pointer": "/jobs/90",
+      "audio": "university-class.submission.response.mp3"
+    },
+    {
+      "question_id": "university-class.questions",
+      "text": "わかりました。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+      "selection_pointer": "/clips/20",
+      "manifest_pointer": "/jobs/82",
+      "audio": "university-class.questions.response.mp3"
+    }
+  ]
+}

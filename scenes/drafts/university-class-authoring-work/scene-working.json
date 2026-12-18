@@ -68,7 +68,9 @@
         }
       ],
       "response": {
-        "text": "はい、います。"
+        "text": "はい、います。",
+        "audio": "university-class.roll-call.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "聽到自己名字時回應在。",
@@ -343,7 +345,9 @@
         }
       ],
       "response": {
-        "text": "金曜日の午後五時までにポータルですね。"
+        "text": "金曜日の午後五時までにポータルですね。",
+        "audio": "university-class.submission.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "在 portal 於週五下午五點前交報告。",
@@ -411,7 +415,9 @@
         }
       ],
       "response": {
-        "text": "わかりました。"
+        "text": "わかりました。",
+        "audio": "university-class.questions.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
         "zh-Hant": "有問題課後再問。",

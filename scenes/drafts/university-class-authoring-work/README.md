@@ -46,3 +46,8 @@
 2026-12-18 p3 屬性後版本綁定：
 - university-class-authoring-work：scene `17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05`；[可逆綁定](student-fast-rebind-evidence.json) SHA `6559bacc3a3d680e2ed9ddb3595963d880f9efd57f427f8335f27a838555f7d2`。
 歷史證據保留原版；獨立 p2 決定不外推其他音訊。母語、權利、盲測及 App 未驗。
+
+
+回應音檔接線（主稿）：3 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05，現版 781ea7ba4da1f04fdacab47a6b5b4cd13dd7f2c521d762ef90b19d7a6739cb55。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+
+回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 eb0a347a9bb17382a0a2c48b04ff4773b090d3bffedb0eef8e897b86d2a42356）；側車 `review-sidecar.json` SHA-256 14998ad0a4dc01af219640f353927ac590ca9a587094f4b1d2d35cabdbd83968。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
