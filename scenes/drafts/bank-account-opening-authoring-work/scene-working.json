@@ -397,11 +397,15 @@
       "phrasings": [
         {
           "text": "キャッシュカードはご住所に郵送します。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.card-delivery.draft-p1",
+          "audio": "bank-account-opening.card-delivery.draft-p1.mp3"
         },
         {
           "text": "カードはご登録の住所へお送りします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.card-delivery.draft-p2",
+          "audio": "bank-account-opening.card-delivery.draft-p2.mp3"
         },
         {
           "text": "キャッシュカードはご自宅にお届けします。",

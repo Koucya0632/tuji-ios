@@ -89,3 +89,9 @@
 經獨立查核清冊同題 dry→mix 直接指向，寄卡 p3 作未審候選重新接入主稿和已接受 p2 旁支；此步之前的撤回與原始證據保留歷史。主稿目前 SHA `14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c`，旁支 SHA `3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2`；[來源及限制](card-delivery-p3-relink-evidence-2026-12-18.json)、[前版證據重綁](card-delivery-p3-prior-rebinding-2026-12-18.json)。清冊記 reviewer approval pending，最終混音免重聽是否適用本候選未知；無獨立 fast/bed 檔雜湊，聲音聽感、權利及 App 均未驗，未擴展任何既有採用。
 
 2026-12-18 最終版綁定：[可逆證據](final-student-audio-rebind-2026-12-18.json) SHA `3d27becfd94a7b7b465219f5ed6e1aa2ea8d17cc2171e655435b9b37d9a96669`；主 scene `14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c`、已接受 p2 旁支 `3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2`。documents p1/p2 保留，card-delivery p3 仍待審，不擴張免重聽；母語／權利／App 待驗。
+
+2026-12-18 bank-account-opening-authoring-work 依同題固定來源逐字、voice 及 bytes 補 2 段 id/audio，role/speaker 未猜；[證據](followup-audio-link-evidence.json) SHA `ed121653a4e5e6924a4b42c601c4a1835abc0ea3fbc4c48347fdac685e107bae`，scene SHA `128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393`。逆向移除本輪 id/audio 逐 bytes 還原前版；validator 前後 exit 1/1，仍不可發布。
+
+2026-12-18 accepted-p2-isolated-2026-12-18 依同題固定來源逐字、voice 及 bytes 補 2 段 id/audio，role/speaker 未猜；[證據](accepted-p2-isolated-2026-12-18/followup-audio-link-evidence.json) SHA `eaa5f04eedf3efc75429df94e582a854be53329599c616791b328c8c4feff89b`，scene SHA `24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781`。逆向移除本輪 id/audio 逐 bytes 還原前版；validator 前後 exit 1/1，仍不可發布。
+
+card-delivery p1/p2 加入後，[最終主／p2 副本綁定](followup-final-rebind-evidence.json) SHA `517359e48b90e4a6f37f6e2e422cc23994b3a26725f46ed23a1b9a2ffef666a7`，主稿 `128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393`、副本 `24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781`；僅兩段 Kore p2 有聲線差異，原審範圍與 p3 待審不變。

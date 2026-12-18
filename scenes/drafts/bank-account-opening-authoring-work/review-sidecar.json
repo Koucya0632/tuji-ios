@@ -1698,5 +1698,13 @@
     "accepted_p2_scene_sha256": "3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2",
     "previous_sidecar_sha256": "a0fca76a865d063e49e55cc32aa41e56c9a2df600ecfd289695c56a7be231979",
     "scope": "僅 documents p1/p2 與既有接受 Kore p2；card-delivery p3 待審，不擴大免重聽。"
+  },
+  "followup_final_rebind_2026_12_18": {
+    "evidence": "followup-final-rebind-evidence.json",
+    "sha256": "517359e48b90e4a6f37f6e2e422cc23994b3a26725f46ed23a1b9a2ffef666a7",
+    "main_scene_sha256": "128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393",
+    "p2_scene_sha256": "24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781",
+    "prior_sidecar_sha256": "655864607d0f05b9e57088cb2c23e65aa29480bd152cc7226855b3cb2d893e5c",
+    "scope": "card-delivery p1/p2 音檔接線；p3 待審、Kore p2 原決定不外推。"
   }
 }
