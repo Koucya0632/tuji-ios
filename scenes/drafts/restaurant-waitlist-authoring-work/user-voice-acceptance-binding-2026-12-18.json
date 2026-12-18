@@ -1,0 +1,75 @@
+{
+  "status": "user_accepted_specified_dry_candidates_only",
+  "releaseable": false,
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "interactive_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "limitations": [
+    "p3 mix pending",
+    "native language review pending",
+    "rights pending",
+    "formal schema and integration pending",
+    "previous accepted original voice scope preserved; no replacement performed"
+  ],
+  "items": [
+    {
+      "id": "restaurant-waitlist.party-size.p2",
+      "question_id": "restaurant-waitlist.party-size",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/restaurant-waitlist.party-size.p2.new-kore.mp3",
+      "audio_sha256": "7c3e77592c74ffef01f418f113080b3d1a2152384fec67f4a0b09ff61f59bf12",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "review_item_source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6"
+    },
+    {
+      "id": "restaurant-waitlist.party-size.p3",
+      "question_id": "restaurant-waitlist.party-size",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/restaurant-waitlist.party-size.p3.new-kore.mp3",
+      "audio_sha256": "8c3dafc9c516aedfa1b10e2b53b081cdefa6d9aa12883527da64507a15b438a1",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "review_item_source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p2",
+      "question_id": "restaurant-waitlist.reservation",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/restaurant-waitlist.reservation.p2.new-kore.mp3",
+      "audio_sha256": "b1e84beab76b84b967fb665107db8bdc3db64b75c8d3268456dd82362c445044",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "review_item_source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p3",
+      "question_id": "restaurant-waitlist.reservation",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/restaurant-waitlist.reservation.p3.new-kore.mp3",
+      "audio_sha256": "d8c92c4bbfd8fbb44ead9e03fe029059ed6489d790777be42e4b4ea5ce8964cf",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "review_item_source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p2",
+      "question_id": "restaurant-waitlist.write-name",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/restaurant-waitlist.write-name.p2.new-kore.mp3",
+      "audio_sha256": "b0b0effcdba4b5b09276a6fa159af091f791d97b78dc22b9267745faa28223b4",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "review_item_source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p3",
+      "question_id": "restaurant-waitlist.write-name",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/restaurant-waitlist.write-name.p3.new-kore.mp3",
+      "audio_sha256": "a5c96cf973f269744f4eb8bccecca0d3ce4712227f5e79fbd1538ce30b0dd603",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "review_item_source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6"
+    }
+  ]
+}
