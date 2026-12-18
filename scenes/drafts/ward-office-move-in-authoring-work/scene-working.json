@@ -195,13 +195,15 @@
           "text": "新しい住所をこちらに書いてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-03.draft-p1",
-          "audio": "ward-office-move-in.move-03.draft-p1.mp3"
+          "audio": "ward-office-move-in.move-03.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "こちらに新住所をご記入ください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-03.draft-p2",
-          "audio": "ward-office-move-in.move-03.draft-p2.mp3"
+          "audio": "ward-office-move-in.move-03.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "新しいご住所をここにお願いします。",
@@ -209,7 +211,8 @@
           "speed": "fast",
           "ambience": true,
           "id": "ward-office-move-in.move-03.draft-p3",
-          "audio": "ward-office-move-in.move-03.draft-p3.mp3"
+          "audio": "ward-office-move-in.move-03.draft-p3.mp3",
+          "role": "review"
         }
       ],
       "response": {
@@ -263,13 +266,15 @@
           "text": "世帯主はご本人ですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-04.draft-p1",
-          "audio": "ward-office-move-in.move-04.draft-p1.mp3"
+          "audio": "ward-office-move-in.move-04.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "世帯主はあなたご自身ですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-04.draft-p2",
-          "audio": "ward-office-move-in.move-04.draft-p2.mp3"
+          "audio": "ward-office-move-in.move-04.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "ご本人が世帯主でよろしいですか。",
@@ -277,7 +282,8 @@
           "speed": "fast",
           "ambience": true,
           "id": "ward-office-move-in.move-04.draft-p3",
-          "audio": "ward-office-move-in.move-04.draft-p3.mp3"
+          "audio": "ward-office-move-in.move-04.draft-p3.mp3",
+          "role": "review"
         }
       ],
       "response": {
@@ -403,13 +409,15 @@
           "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-06.draft-p1",
-          "audio": "ward-office-move-in.move-06.draft-p1.mp3"
+          "audio": "ward-office-move-in.move-06.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "マイナンバーカードの申請方法をご案内しましょうか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-06.draft-p2",
-          "audio": "ward-office-move-in.move-06.draft-p2.mp3"
+          "audio": "ward-office-move-in.move-06.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "マイナンバーカードの申請の説明は必要ですか。",
@@ -417,7 +425,8 @@
           "speed": "fast",
           "ambience": true,
           "id": "ward-office-move-in.move-06.draft-p3",
-          "audio": "ward-office-move-in.move-06.draft-p3.mp3"
+          "audio": "ward-office-move-in.move-06.draft-p3.mp3",
+          "role": "review"
         }
       ],
       "response": {
