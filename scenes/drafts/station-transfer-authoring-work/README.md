@@ -40,3 +40,5 @@
 2026-12-18 填入既有日本詞庫精確詞頭，逐題來源與使用限制見[證據](wordids-jp-exact-2026-12-18.json) SHA `241c68fc4dd550393216a7ee887560be56d42231d94a6cce6b48b9ea32f6ac62`；工作稿前 SHA `1543e581c989740215264e67a3c165d1c6c307bf12982f55efa6da680af66809`、現行 SHA `e1bd69412bc63976b3acd29b2e20c0fdcbf73304ada639f8a3fb149faa4a7652`。[前驗證](validator-jp-wordids-before-2026-12-18.log) exit 1、[後驗證](validator-jp-wordids-after-2026-12-18.log) exit 1；僅答後候選，防洩答、權利及 App 仍待驗，不可發布。
 
 已將 direction 的既有 station-platform 同步至[五段 p2 隔離版](accepted-p2-isolated-2026-12-18/scene-working.json)，SHA `698e20b0ae6df47823eaec7e781d228474ee6ebc7b1a1b2fce7f95423a614fab`；[整合證據](accepted-p2-isolated-2026-12-18/wordids-integration-evidence-2026-12-18.json) SHA `8373dbea88cab44fae9aed286caedbb10a6d59234ebd38b7e93f688889648989`。音檔逐 bytes 前後一致；隔離 validator exit 1、11 行，仍不可發布，待獨立複核。
+
+2026-12-18 依固定日本詞庫，問句含「電車」之 1 題補入 `train`；只指車輛，不代表時刻／站點或已乘車，僅答後候選，防洩答與 App 時序待驗。主稿及已接受 p2 副本均附 wordids-vehicle-evidence.json 和前後驗證；未改音訊，仍不可發布、待獨審。

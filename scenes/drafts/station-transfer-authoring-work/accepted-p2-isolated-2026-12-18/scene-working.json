@@ -262,7 +262,10 @@
         "text": "ありがとうございます。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "station-transfer.stops-here.response.mp3"
-      }
+      },
+      "wordIds": [
+        "train"
+      ]
     },
     {
       "id": "station-transfer.transfer-station",
