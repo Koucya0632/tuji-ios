@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 3,
+  "id": "au-beach-lifeguard",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student",
+      "working-holiday"
+    ],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-beach-lifeguard.between-flags",
+      "kind": "listening",
+      "goal": {
+        "zh-Hans": "海滩有救生员巡逻，红黄旗已设置。",
+        "zh-Hant": "海灘有救生員巡邏，紅黃旗已設置。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "zh-Hant": "在紅黃旗之間游泳",
+            "zh-Hans": "在红黄旗之间游泳"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "zh-Hant": "在兩旗外游泳",
+            "zh-Hans": "在两旗外游泳"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "zh-Hant": "沿岩石旁游泳",
+            "zh-Hans": "沿岩石旁游泳"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "在红黄旗之间游泳。",
+        "zh-Hant": "在紅黃旗之間游泳。"
+      },
+      "phrasings": [
+        {
+          "text": "Please swim between the red and yellow flags.",
+          "id": "au-beach-lifeguard.between-flags.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.between-flags.p1.mp3"
+        },
+        {
+          "text": "Stay between the red and yellow flags when you swim.",
+          "id": "au-beach-lifeguard.between-flags.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.between-flags.p2.mp3"
+        },
+        {
+          "text": "Swim in between those red and yellow flags, please."
+        }
+      ],
+      "response": {
+        "text": "Okay."
+      }
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning",
+      "kind": "listening",
+      "goal": {
+        "zh-Hans": "救生员指着海中一处，正在警告危险。",
+        "zh-Hant": "救生員指著海中一處，正在警告危險。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "zh-Hant": "那邊有離岸流",
+            "zh-Hans": "那边有离岸流"
+          },
+          "correct": true
+        },
+        {
+          "id": "jellyfish",
+          "text": {
+            "zh-Hant": "那邊有水母",
+            "zh-Hans": "那边有水母"
+          },
+          "correct": false
+        },
+        {
+          "id": "submerged-rocks",
+          "text": {
+            "zh-Hant": "那邊有暗礁",
+            "zh-Hans": "那边有暗礁"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "那边有离岸流。",
+        "zh-Hant": "那邊有離岸流。"
+      },
+      "phrasings": [
+        {
+          "text": "There’s a rip over there.",
+          "id": "au-beach-lifeguard.rip-warning.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.rip-warning.p1.mp3"
+        },
+        {
+          "text": "There’s a rip current over there.",
+          "id": "au-beach-lifeguard.rip-warning.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.rip-warning.p2.mp3"
+        },
+        {
+          "text": "That area over there has a rip."
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks."
+      }
+    },
+    {
+      "id": "au-beach-lifeguard.closed",
+      "kind": "listening",
+      "goal": {
+        "zh-Hans": "救生员在海滩入口发出指示。",
+        "zh-Hant": "救生員在海灘入口發出指示。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "zh-Hant": "海灘關閉，不要下水",
+            "zh-Hans": "海滩关闭，不要下水"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "zh-Hant": "海灘開放，可以下水",
+            "zh-Hans": "海滩开放，可以下水"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "zh-Hant": "只有遊客中心關閉",
+            "zh-Hans": "只有游客中心关闭"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "海滩关闭，不要下水。",
+        "zh-Hant": "海灘關閉，不要下水。"
+      },
+      "phrasings": [
+        {
+          "text": "The beach is closed. Please don’t enter the water.",
+          "id": "au-beach-lifeguard.closed.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.closed.p1.mp3"
+        },
+        {
+          "text": "The beach is closed, so stay out of the water.",
+          "id": "au-beach-lifeguard.closed.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.closed.p2.mp3"
+        },
+        {
+          "text": "The beach is closed. Don’t go into the water."
+        }
+      ],
+      "response": {
+        "text": "Okay."
+      }
+    },
+    {
+      "id": "au-beach-lifeguard.help",
+      "kind": "listening",
+      "goal": {
+        "zh-Hans": "救生员正在说明万一需要救援的求救方式。",
+        "zh-Hant": "救生員正在說明萬一需要救援的求救方式。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "zh-Hant": "需要幫忙時舉手並呼救",
+            "zh-Hans": "需要帮助时举手并呼救"
+          },
+          "correct": true
+        },
+        {
+          "id": "raise-only",
+          "text": {
+            "zh-Hant": "需要幫忙時舉手但不要呼救",
+            "zh-Hans": "需要帮助时举手但不要呼救"
+          },
+          "correct": false
+        },
+        {
+          "id": "call-only",
+          "text": {
+            "zh-Hant": "需要幫忙時呼救但不要舉手",
+            "zh-Hans": "需要帮助时呼救但不要举手"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "需要帮助时举手并呼救。",
+        "zh-Hant": "需要幫忙時舉手並呼救。"
+      },
+      "phrasings": [
+        {
+          "text": "If you need help, raise your arm and call out.",
+          "id": "au-beach-lifeguard.help.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.help.p1.mp3"
+        },
+        {
+          "text": "Raise your arm and call out if you need help.",
+          "id": "au-beach-lifeguard.help.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.help.p2.mp3"
+        },
+        {
+          "text": "If you need help, put your arm up and call out."
+        }
+      ],
+      "response": {
+        "text": "Okay."
+      }
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags",
+      "kind": "listening",
+      "goal": {
+        "zh-Hans": "你在海边水中，救生员向你说话。",
+        "zh-Hant": "你在海邊水中，救生員向你說話。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "zh-Hant": "回到旗子之間",
+            "zh-Hans": "回到旗子之间"
+          },
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "zh-Hant": "往旗子外游",
+            "zh-Hans": "往旗子外游"
+          },
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": {
+            "zh-Hant": "往岩石區游",
+            "zh-Hans": "往岩石区游"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "回到旗子之间。",
+        "zh-Hant": "回到旗子之間。"
+      },
+      "phrasings": [
+        {
+          "text": "Please come back between the flags.",
+          "id": "au-beach-lifeguard.return-flags.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.return-flags.p1.mp3"
+        },
+        {
+          "text": "Come back to the area between the flags, please.",
+          "id": "au-beach-lifeguard.return-flags.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.return-flags.p2.mp3"
+        },
+        {
+          "text": "Please return to the area between the flags."
+        }
+      ],
+      "response": {
+        "text": "Okay."
+      }
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs",
+      "kind": "listening",
+      "goal": {
+        "zh-Hans": "你想下水，救生员提醒你先确认环境。",
+        "zh-Hant": "你想下水，救生員提醒你先確認環境。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {
+            "zh-Hant": "下水前看安全標示",
+            "zh-Hans": "下水前看安全标示"
+          },
+          "correct": true
+        },
+        {
+          "id": "water-temperature",
+          "text": {
+            "zh-Hant": "下水前查看水溫資訊",
+            "zh-Hans": "下水前查看水温信息"
+          },
+          "correct": false
+        },
+        {
+          "id": "patrol-hours",
+          "text": {
+            "zh-Hant": "下水前查看救生員巡邏時間",
+            "zh-Hans": "下水前查看救生员巡逻时间"
+          },
+          "correct": false
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "下水前看安全标示。",
+        "zh-Hant": "下水前看安全標示。"
+      },
+      "phrasings": [
+        {
+          "text": "Check the safety signs before you go in.",
+          "id": "au-beach-lifeguard.safety-signs.p1",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.safety-signs.p1.mp3"
+        },
+        {
+          "text": "Please read the safety signs before entering the water.",
+          "id": "au-beach-lifeguard.safety-signs.p2",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.safety-signs.p2.mp3"
+        },
+        {
+          "text": "Before you go in, check the beach safety signs."
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks."
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "海灘救生員指示",
+    "zh-Hans": "海滩救生员指示"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以海灘訪客身分，練習理解有關海灘環境與安全提示的對話與提示。",
+    "zh-Hans": "在悉尼以海滩访客身份，练习理解有关海滩环境与安全提示的对话和提示。"
+  }
+}

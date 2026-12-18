@@ -1,0 +1,60 @@
+{
+  "releaseable": false,
+  "before_sha256": "ea60857a5b763b889a9ad6b3bf1dbdb4fb400db5e9292456032c8c2fa1fea077",
+  "after_sha256": "9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31",
+  "v2_manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+  "v1_manifest_sha256": "f4856579d0dee1c95443beab7a31caaa5eadb8ac536b31b4b24b04c8a870608c",
+  "normalized_sha256": "06eaefe86f068241063fe859af9754a9df3064b1612c6263d3b72e9622959a03",
+  "audio_evidence_sha256": "32201e0c5760d7085212ab3d6cf28d82d8b623db983ba33b1badd24f43ab157a",
+  "entries": [
+    {
+      "id": "au-beach-lifeguard.between-flags.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "mix_sha256": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2",
+      "bed_sha256": "a5c1b6c26225295638276e554dd9112725b7b5999a6abf4772fa597e7b9b9a20",
+      "fast_sha256": "0766650da8468a1ee12f0da50ec983e66e5820277287d0b5bc5a14463f53b45d",
+      "dry_sha256": "a2911f8dc8e145b59caeb43e00ec94a4dd554d88c3c581e6d31aa0af8f404303"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "mix_sha256": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d",
+      "bed_sha256": "a5c1b6c26225295638276e554dd9112725b7b5999a6abf4772fa597e7b9b9a20",
+      "fast_sha256": "b1a382b367d3992a0af18f64f1adb122abd3f85be7c9e4d031bd109d97d6e723",
+      "dry_sha256": "729b75937d3861fae5f033d326e16ee983803a581aa358dcf6801d9e99cfd599"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "mix_sha256": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787",
+      "bed_sha256": "a5c1b6c26225295638276e554dd9112725b7b5999a6abf4772fa597e7b9b9a20",
+      "fast_sha256": "7ee5384475b9530dd1772c4fd0d01ecdac8ec9019b04aef9e992d0bbfcc22379",
+      "dry_sha256": "eb5aedb0a9915438824bce63b35729f7312922f266949e11b8b0d69944af6f08"
+    },
+    {
+      "id": "au-beach-lifeguard.help.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "mix_sha256": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64",
+      "bed_sha256": "a5c1b6c26225295638276e554dd9112725b7b5999a6abf4772fa597e7b9b9a20",
+      "fast_sha256": "a39951d9997df5a5717deee1162ef08d16a47f4b6ec66621b9b576f4f5bf507f",
+      "dry_sha256": "2deb0b48ce441e4889eb9ce3ccde314ef053579d119f0d32fa5e17dddd1247c9"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "mix_sha256": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938",
+      "bed_sha256": "a5c1b6c26225295638276e554dd9112725b7b5999a6abf4772fa597e7b9b9a20",
+      "fast_sha256": "a9129470b59f21e5b6cce5de818506b2180b27874d1a87e081651176c06f11d7",
+      "dry_sha256": "50c7868a8513049a1e1e77a0f7edb26e3b1254fe941a4dc8909db8b3f9958424"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "mix_sha256": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620",
+      "bed_sha256": "a5c1b6c26225295638276e554dd9112725b7b5999a6abf4772fa597e7b9b9a20",
+      "fast_sha256": "21ea0819c4fc276750e6e926bb9946e5866614d3df1504bfff8b44b88dc19b51",
+      "dry_sha256": "72ddbc8427f407a9e13f8698e0fe3352ab9d496daa9ab279e732bc6e1f3d3a5f"
+    }
+  ],
+  "scope": "manifest-derived links only; ID is proposal, not historical identity; original source remains; no playback, decoding, subjective review, speaker mapping, rights or runtime validation"
+}

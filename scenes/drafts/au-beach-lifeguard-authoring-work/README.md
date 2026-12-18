@@ -38,6 +38,11 @@
 
 ## 2026-12-18 p1/p2 聲線來源補齊
 
-現行 scene-working SHA `ea60857a5b763b889a9ad6b3bf1dbdb4fb400db5e9292456032c8c2fa1fea077`；[來源證據](voice-links-evidence-2026-12-18.json) 固定清冊及逐筆 SHA。逐題反向移除 12 筆新增問法 ID、voice 和音檔引用後，與上列當時版本完全一致，音檔引用逐筆核對 bytes；所有其他題文、選項、決議與原安全資料不變。新增 ID 僅工作稿提案，不證歷史 ID 或進度相容；來源聲線不代表聽審或權利完成。
+p1/p2 補入後當時 scene-working SHA `ea60857a5b763b889a9ad6b3bf1dbdb4fb400db5e9292456032c8c2fa1fea077`；[來源證據](voice-links-evidence-2026-12-18.json) 固定清冊及逐筆 SHA。逐題反向移除 12 筆新增問法 ID、voice 和音檔引用後，與上列當時版本完全一致，音檔引用逐筆核對 bytes；所有其他題文、選項、決議與原安全資料不變。新增 ID 僅工作稿提案，不證歷史 ID 或進度相容；來源聲線不代表聽審或權利完成。
 
 原 review-sidecar SHA `505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b` 及原安全收件 SHA `a178ea7c67af8eced9ba5aec2898b90392c4743038e795bcb2b339854713d4ad` 均保留；其記錄各自的原始內容及題版，並無此 scene-working SHA 的直接 pin，不改寫或重綁原收件。側車仍要求 return-flags 繁簡安全補充答對、答錯、跳過後立即顯示；此為交接要求，實際 App 顯示與時間仍未驗，skip 進度和跨題時序待決。待獨立複核。
+
+
+## 2026-12-18 p3 快速混音引用
+
+現行 scene-working SHA `9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31`；六題 p3 依固定製音清冊核對文字、乾聲、加速來源、環境音床、混音與工作音檔 SHA，補入工作稿提案 ID、聲線、fast 與 ambience。詳見 [p3 混音證據](p3-mix-link-evidence-2026-12-18.json)；原音、原題與安全側車保留。未播放、解碼或生成聲音，主觀聽審、角色映射、權利、實際 App 播放及安全提示時序仍未驗；前後格式驗證未通過，待獨立複核。

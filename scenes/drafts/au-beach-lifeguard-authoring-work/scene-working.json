@@ -63,7 +63,12 @@
           "audio": "au-beach-lifeguard.between-flags.p2.mp3"
         },
         {
-          "text": "Swim in between those red and yellow flags, please."
+          "text": "Swim in between those red and yellow flags, please.",
+          "id": "au-beach-lifeguard.between-flags.p3",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.between-flags.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -121,7 +126,12 @@
           "audio": "au-beach-lifeguard.rip-warning.p2.mp3"
         },
         {
-          "text": "That area over there has a rip."
+          "text": "That area over there has a rip.",
+          "id": "au-beach-lifeguard.rip-warning.p3",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.rip-warning.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -179,7 +189,12 @@
           "audio": "au-beach-lifeguard.closed.p2.mp3"
         },
         {
-          "text": "The beach is closed. Don’t go into the water."
+          "text": "The beach is closed. Don’t go into the water.",
+          "id": "au-beach-lifeguard.closed.p3",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.closed.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -237,7 +252,12 @@
           "audio": "au-beach-lifeguard.help.p2.mp3"
         },
         {
-          "text": "If you need help, put your arm up and call out."
+          "text": "If you need help, put your arm up and call out.",
+          "id": "au-beach-lifeguard.help.p3",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.help.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -295,7 +315,12 @@
           "audio": "au-beach-lifeguard.return-flags.p2.mp3"
         },
         {
-          "text": "Please return to the area between the flags."
+          "text": "Please return to the area between the flags.",
+          "id": "au-beach-lifeguard.return-flags.p3",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.return-flags.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -353,7 +378,12 @@
           "audio": "au-beach-lifeguard.safety-signs.p2.mp3"
         },
         {
-          "text": "Before you go in, check the beach safety signs."
+          "text": "Before you go in, check the beach safety signs.",
+          "id": "au-beach-lifeguard.safety-signs.p3",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "audio": "au-beach-lifeguard.safety-signs.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
