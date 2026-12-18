@@ -48,15 +48,21 @@
       "phrasings": [
         {
           "text": "林さん、いますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.roll-call.draft-p1",
+          "audio": "university-class.roll-call.draft-p1.mp3"
         },
         {
           "text": "林さん、出席していますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.roll-call.draft-p2",
+          "audio": "university-class.roll-call.draft-p2.mp3"
         },
         {
           "text": "林さん、来ていますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.roll-call.draft-p3",
+          "audio": "university-class.roll-call.draft-p3.mp3"
         }
       ],
       "response": {
@@ -174,15 +180,21 @@
       "phrasings": [
         {
           "text": "十二ページを開いてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.page.draft-p1",
+          "audio": "university-class.page.draft-p1.mp3"
         },
         {
           "text": "十二ページを開けてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.page.draft-p2",
+          "audio": "university-class.page.draft-p2.mp3"
         },
         {
           "text": "教科書の十二ページを開きましょう。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.page.draft-p3",
+          "audio": "university-class.page.draft-p3.mp3"
         }
       ],
       "response": {
@@ -237,15 +249,21 @@
       "phrasings": [
         {
           "text": "二人一組になってください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.pairs.draft-p1",
+          "audio": "university-class.pairs.draft-p1.mp3"
         },
         {
           "text": "二人ずつ組んでください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.pairs.draft-p2",
+          "audio": "university-class.pairs.draft-p2.mp3"
         },
         {
           "text": "二人でペアを作ってください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.pairs.draft-p3",
+          "audio": "university-class.pairs.draft-p3.mp3"
         }
       ],
       "response": {
@@ -297,15 +315,21 @@
       "phrasings": [
         {
           "text": "レポートは金曜日の午後五時までにポータルに出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.submission.draft-p1",
+          "audio": "university-class.submission.draft-p1.mp3"
         },
         {
           "text": "金曜の午後五時までにポータルからレポートを提出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.submission.draft-p2",
+          "audio": "university-class.submission.draft-p2.mp3"
         },
         {
           "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.submission.draft-p3",
+          "audio": "university-class.submission.draft-p3.mp3"
         }
       ],
       "response": {
@@ -357,15 +381,21 @@
       "phrasings": [
         {
           "text": "質問は授業の後でお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.questions.draft-p1",
+          "audio": "university-class.questions.draft-p1.mp3"
         },
         {
           "text": "質問は授業が終わってから聞いてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.questions.draft-p2",
+          "audio": "university-class.questions.draft-p2.mp3"
         },
         {
           "text": "質問があれば、授業後にお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.questions.draft-p3",
+          "audio": "university-class.questions.draft-p3.mp3"
         }
       ],
       "response": {

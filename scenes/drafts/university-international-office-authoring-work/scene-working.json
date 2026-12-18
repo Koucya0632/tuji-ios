@@ -111,15 +111,21 @@
       "phrasings": [
         {
           "text": "学生証用の写真を提出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.photo.draft-p1",
+          "audio": "university-international-office.photo.draft-p1.mp3"
         },
         {
           "text": "学生証に使う写真を出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.photo.draft-p2",
+          "audio": "university-international-office.photo.draft-p2.mp3"
         },
         {
           "text": "学生証に使う写真をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.photo.draft-p3",
+          "audio": "university-international-office.photo.draft-p3.mp3"
         }
       ],
       "response": {
@@ -372,15 +378,21 @@
       "phrasings": [
         {
           "text": "オリエンテーションは月曜日の午前十時です。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.orientation.draft-p1",
+          "audio": "university-international-office.orientation.draft-p1.mp3"
         },
         {
           "text": "説明会は月曜の午前十時に始まります。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.orientation.draft-p2",
+          "audio": "university-international-office.orientation.draft-p2.mp3"
         },
         {
           "text": "月曜日の午前十時から説明会があります。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.orientation.draft-p3",
+          "audio": "university-international-office.orientation.draft-p3.mp3"
         }
       ],
       "response": {
