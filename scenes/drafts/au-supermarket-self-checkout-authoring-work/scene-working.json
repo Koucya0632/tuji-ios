@@ -295,7 +295,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "clerk"
+          "speaker": "clerk",
+          "id": "au-supermarket-self-checkout.help.p3",
+          "audio": "au-supermarket-self-checkout.help.p3.mp3"
         }
       ],
       "response": {

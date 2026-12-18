@@ -78,7 +78,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-pub-order.surcharge-pending.p3",
+          "audio": "au-pub-order.surcharge-pending.p3.mp3"
         }
       ],
       "response": {
@@ -154,7 +156,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-pub-order.at-bar.p3",
+          "audio": "au-pub-order.at-bar.p3.mp3"
         }
       ],
       "response": {
@@ -230,7 +234,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-pub-order.table-number.p3",
+          "audio": "au-pub-order.table-number.p3.mp3"
         }
       ],
       "response": {
@@ -306,7 +312,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-pub-order.tab.p3",
+          "audio": "au-pub-order.tab.p3.mp3"
         }
       ],
       "response": {
@@ -382,7 +390,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-pub-order.id.p3",
+          "audio": "au-pub-order.id.p3.mp3"
         }
       ],
       "response": {
@@ -458,7 +468,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-pub-order.deliver.p3",
+          "audio": "au-pub-order.deliver.p3.mp3"
         }
       ],
       "response": {

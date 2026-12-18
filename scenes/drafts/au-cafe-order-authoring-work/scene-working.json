@@ -79,7 +79,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-cafe-order.surcharge-pending.p3",
+          "audio": "au-cafe-order.surcharge-pending.p3.mp3"
         }
       ],
       "response": {
@@ -155,7 +157,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-cafe-order.order.p3",
+          "audio": "au-cafe-order.order.p3.mp3"
         }
       ],
       "response": {
@@ -231,7 +235,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-cafe-order.size.p3",
+          "audio": "au-cafe-order.size.p3.mp3"
         }
       ],
       "response": {
@@ -307,7 +313,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-cafe-order.milk.p3",
+          "audio": "au-cafe-order.milk.p3.mp3"
         }
       ],
       "response": {
@@ -383,7 +391,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-cafe-order.takeaway.p3",
+          "audio": "au-cafe-order.takeaway.p3.mp3"
         }
       ],
       "response": {
@@ -459,7 +469,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-cafe-order.name.p3",
+          "audio": "au-cafe-order.name.p3.mp3"
         }
       ],
       "response": {

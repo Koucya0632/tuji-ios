@@ -78,7 +78,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-hostel-check-in.passport.p3",
+          "audio": "au-hostel-check-in.passport.p3.mp3"
         }
       ],
       "response": {
@@ -157,7 +159,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-hostel-check-in.key-deposit.p3",
+          "audio": "au-hostel-check-in.key-deposit.p3.mp3"
         }
       ],
       "response": {
@@ -233,7 +237,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-hostel-check-in.checkout.p3",
+          "audio": "au-hostel-check-in.checkout.p3.mp3"
         }
       ],
       "response": {
@@ -309,7 +315,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-hostel-check-in.bed.p3",
+          "audio": "au-hostel-check-in.bed.p3.mp3"
         }
       ],
       "response": {
@@ -385,7 +393,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-hostel-check-in.wifi.p3",
+          "audio": "au-hostel-check-in.wifi.p3.mp3"
         }
       ],
       "response": {
@@ -461,7 +471,9 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-hostel-check-in.kitchen.p3",
+          "audio": "au-hostel-check-in.kitchen.p3.mp3"
         }
       ],
       "response": {
