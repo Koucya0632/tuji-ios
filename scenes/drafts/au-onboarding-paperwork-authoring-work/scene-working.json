@@ -55,7 +55,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.tfn.p1",
+          "audio": "au-onboarding-paperwork.tfn.p1.mp3"
         },
         {
           "role": "review",
@@ -63,7 +65,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.tfn.p2",
+          "audio": "au-onboarding-paperwork.tfn.p2.mp3"
         },
         {
           "role": "review",
@@ -127,7 +131,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.declaration.p1",
+          "audio": "au-onboarding-paperwork.declaration.p1.mp3"
         },
         {
           "role": "review",
@@ -135,7 +141,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.declaration.p2",
+          "audio": "au-onboarding-paperwork.declaration.p2.mp3"
         },
         {
           "role": "review",
@@ -196,7 +204,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.p1",
+          "audio": "au-onboarding-paperwork.super.p1.mp3"
         },
         {
           "role": "review",
@@ -204,7 +214,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.p2",
+          "audio": "au-onboarding-paperwork.super.p2.mp3"
         },
         {
           "role": "review",
@@ -265,7 +277,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.bank-details.p1",
+          "audio": "au-onboarding-paperwork.bank-details.p1.mp3"
         },
         {
           "role": "review",
@@ -273,7 +287,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.bank-details.p2",
+          "audio": "au-onboarding-paperwork.bank-details.p2.mp3"
         },
         {
           "role": "review",
@@ -334,7 +350,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.emergency.p1",
+          "audio": "au-onboarding-paperwork.emergency.p1.mp3"
         },
         {
           "role": "review",
@@ -342,7 +360,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.emergency.p2",
+          "audio": "au-onboarding-paperwork.emergency.p2.mp3"
         },
         {
           "role": "review",
@@ -403,7 +423,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.pay-cycle.p1",
+          "audio": "au-onboarding-paperwork.pay-cycle.p1.mp3"
         },
         {
           "role": "review",
@@ -411,7 +433,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.pay-cycle.p2",
+          "audio": "au-onboarding-paperwork.pay-cycle.p2.mp3"
         },
         {
           "role": "review",

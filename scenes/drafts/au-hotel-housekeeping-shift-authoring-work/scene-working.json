@@ -53,7 +53,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.checkout-first.p1",
+          "audio": "au-hotel-housekeeping-shift.checkout-first.p1.mp3"
         },
         {
           "role": "review",
@@ -61,7 +63,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.checkout-first.p2",
+          "audio": "au-hotel-housekeeping-shift.checkout-first.p2.mp3"
         },
         {
           "role": "review",
@@ -122,7 +126,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.stayover.p1",
+          "audio": "au-hotel-housekeeping-shift.stayover.p1.mp3"
         },
         {
           "role": "review",
@@ -130,7 +136,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.stayover.p2",
+          "audio": "au-hotel-housekeeping-shift.stayover.p2.mp3"
         },
         {
           "role": "review",
@@ -191,7 +199,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.dnd.p1",
+          "audio": "au-hotel-housekeeping-shift.dnd.p1.mp3"
         },
         {
           "role": "review",
@@ -199,7 +209,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.dnd.p2",
+          "audio": "au-hotel-housekeeping-shift.dnd.p2.mp3"
         },
         {
           "role": "review",
@@ -260,7 +272,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.broken.p1",
+          "audio": "au-hotel-housekeeping-shift.broken.p1.mp3"
         },
         {
           "role": "review",
@@ -268,7 +282,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.broken.p2",
+          "audio": "au-hotel-housekeeping-shift.broken.p2.mp3"
         },
         {
           "role": "review",
@@ -329,7 +345,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.towel.p1",
+          "audio": "au-hotel-housekeeping-shift.towel.p1.mp3"
         },
         {
           "role": "review",
@@ -337,7 +355,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.towel.p2",
+          "audio": "au-hotel-housekeeping-shift.towel.p2.mp3"
         },
         {
           "role": "review",
@@ -401,7 +421,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.later.p1",
+          "audio": "au-hotel-housekeeping-shift.later.p1.mp3"
         },
         {
           "role": "review",
@@ -409,7 +431,9 @@
           "voice": "en-AU-Chirp3-HD-Aoede",
           "speed": "normal",
           "ambience": false,
-          "screen": null
+          "screen": null,
+          "id": "au-hotel-housekeeping-shift.later.p2",
+          "audio": "au-hotel-housekeeping-shift.later.p2.mp3"
         },
         {
           "role": "review",

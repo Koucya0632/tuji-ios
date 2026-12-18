@@ -1,0 +1,93 @@
+{
+  "releaseable": false,
+  "before_sha256": "aae33732dbcc7976cf0d7c5c66dfc57e65ce21e1cbdc1dd0e913746e57e6f1af",
+  "after_sha256": "bbea4df1f9e3d44d45b4619d79be66470a7041dde0c4b026b8d68fa485eec1eb",
+  "source_audio_evidence_sha256": "f9e3c2e7821db1a46627412dfce813788c672830b98c7e2aff604ddf79a89473",
+  "entries": [
+    {
+      "id": "au-share-house-inspection.move-in.p1",
+      "source_sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p1.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.move-in.p2",
+      "source_sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p2.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.stay-length.p1",
+      "source_sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p1.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.stay-length.p2",
+      "source_sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p2.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.weekly-rent.p1",
+      "source_sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p1.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.weekly-rent.p2",
+      "source_sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p2.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.included.p1",
+      "source_sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p1.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.included.p2",
+      "source_sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p2.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.bond.p1",
+      "source_sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p1.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.bond.p2",
+      "source_sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p2.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.residents.p1",
+      "source_sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p1.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c.mp3"
+    },
+    {
+      "id": "au-share-house-inspection.residents.p2",
+      "source_sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p2.mp3",
+      "source_speaker": "head-tenant",
+      "working_original": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker preserved in evidence only, no formal mapping inferred; prior candidate not automatically accepted; no p3, playback, decoding, rights or release approval implied"
+}

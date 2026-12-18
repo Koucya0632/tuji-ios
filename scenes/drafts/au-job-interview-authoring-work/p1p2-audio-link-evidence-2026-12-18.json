@@ -1,0 +1,93 @@
+{
+  "releaseable": false,
+  "before_sha256": "249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf",
+  "after_sha256": "0a8482d2c539f7bdf7473e20870012f8ed7038c5e34d386b9f0ea2a5d14e21b1",
+  "source_audio_evidence_sha256": "2b1b6412b2a2a9c7d10c46c7beb668d533f4d46bfe7453fd218079b44145802e",
+  "entries": [
+    {
+      "id": "au-job-interview.availability.p1",
+      "source_sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a.mp3"
+    },
+    {
+      "id": "au-job-interview.availability.p2",
+      "source_sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331.mp3"
+    },
+    {
+      "id": "au-job-interview.weekend.p1",
+      "source_sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d.mp3"
+    },
+    {
+      "id": "au-job-interview.weekend.p2",
+      "source_sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd.mp3"
+    },
+    {
+      "id": "au-job-interview.experience.p1",
+      "source_sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf.mp3"
+    },
+    {
+      "id": "au-job-interview.experience.p2",
+      "source_sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9.mp3"
+    },
+    {
+      "id": "au-job-interview.work-rights.p1",
+      "source_sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009.mp3"
+    },
+    {
+      "id": "au-job-interview.work-rights.p2",
+      "source_sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc.mp3"
+    },
+    {
+      "id": "au-job-interview.start-date.p1",
+      "source_sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082.mp3"
+    },
+    {
+      "id": "au-job-interview.start-date.p2",
+      "source_sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7.mp3"
+    },
+    {
+      "id": "au-job-interview.trial.p1",
+      "source_sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210.mp3"
+    },
+    {
+      "id": "au-job-interview.trial.p2",
+      "source_sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker preserved in evidence only, no formal mapping inferred; prior candidate not automatically accepted; no p3, playback, decoding, rights or release approval implied"
+}
