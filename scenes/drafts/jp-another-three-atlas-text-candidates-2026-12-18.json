@@ -1,0 +1,634 @@
+{
+  "status": "unpublished_text_candidates",
+  "records": [
+    {
+      "key": "preferred-shifts",
+      "qid": "shift-requests.submit",
+      "ja": "希望シフト",
+      "kana": "きぼうシフト",
+      "en": "preferred shifts",
+      "ipa": "/prɪˈfɜːrd ʃɪfts/",
+      "zh": "希望班次",
+      "defs": {
+        "en": "Work shifts a person would like to take.",
+        "ja": "働く人が入りたいと希望するシフト。",
+        "zh-Hant": "工作者希望安排的班次。"
+      },
+      "examples": [
+        {
+          "en": "I submit my preferred shifts.",
+          "ja": "希望シフトを提出します。",
+          "zh-Hant": "我提交希望班次。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "submit",
+              "tappable": true,
+              "gloss": {
+                "en": "submit",
+                "ja": "提出する",
+                "zh-Hant": "提交"
+              }
+            },
+            {
+              "text": " my ",
+              "tappable": false
+            },
+            {
+              "text": "preferred shifts",
+              "tappable": true,
+              "gloss": {
+                "en": "desired work shifts",
+                "ja": "希望シフト",
+                "zh-Hant": "希望班次"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "希望シフト",
+              "tappable": true,
+              "gloss": {
+                "en": "preferred shifts",
+                "ja": "入りたいシフト",
+                "zh-Hant": "希望班次"
+              },
+              "kana": "きぼうしふと"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "提出します",
+              "tappable": true,
+              "gloss": {
+                "en": "submit",
+                "ja": "差し出す",
+                "zh-Hant": "提交"
+              },
+              "kana": "ていしゅつします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I check my preferred shifts before submitting them.",
+          "ja": "提出する前に希望シフトを確認します。",
+          "zh-Hant": "提交前我確認希望班次。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "check",
+              "tappable": true,
+              "gloss": {
+                "en": "check",
+                "ja": "確認する",
+                "zh-Hant": "確認"
+              }
+            },
+            {
+              "text": " my ",
+              "tappable": false
+            },
+            {
+              "text": "preferred shifts",
+              "tappable": true,
+              "gloss": {
+                "en": "desired work shifts",
+                "ja": "希望シフト",
+                "zh-Hant": "希望班次"
+              }
+            },
+            {
+              "text": " before ",
+              "tappable": false
+            },
+            {
+              "text": "submitting",
+              "tappable": true,
+              "gloss": {
+                "en": "submitting",
+                "ja": "提出する",
+                "zh-Hant": "提交"
+              }
+            },
+            {
+              "text": " them",
+              "tappable": false
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "提出する",
+              "tappable": true,
+              "gloss": {
+                "en": "submit",
+                "ja": "差し出す",
+                "zh-Hant": "提交"
+              },
+              "kana": "ていしゅつする"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "希望シフト",
+              "tappable": true,
+              "gloss": {
+                "en": "preferred shifts",
+                "ja": "入りたいシフト",
+                "zh-Hant": "希望班次"
+              },
+              "kana": "きぼうしふと"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "確認します",
+              "tappable": true,
+              "gloss": {
+                "en": "check",
+                "ja": "確かめる",
+                "zh-Hant": "確認"
+              },
+              "kana": "かくにんします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "shift-requests.submit",
+        "scene_sha256": "ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7",
+        "phrasings": [
+          "来週のシフト希望を出してください。",
+          "来週の希望シフトを提出してください。",
+          "来週のシフト希望、出してね。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "dedup": {
+        "visible_hits": [],
+        "scope": "固定日語詞頭有限查詢，非完整語義與別名或即時庫查重"
+      },
+      "ja_reading_segments": [
+        {
+          "text": "希望シフト",
+          "reading": "きぼうシフト"
+        }
+      ],
+      "cefr": "A2（工作估計，待審）",
+      "ipa_status": "工作估計，可靠來源及母語待核",
+      "limitations": [
+        "僅答後候選；不代表已提交／抵達／付款",
+        "非正式 ID，母語、圖片、音訊、權利及 App 均待審"
+      ]
+    },
+    {
+      "key": "destination",
+      "qid": "station-transfer.destination",
+      "ja": "行き先",
+      "kana": "いきさき",
+      "en": "destination",
+      "ipa": "/ˌdestɪˈneɪʃən/",
+      "zh": "目的地",
+      "defs": {
+        "en": "The place someone is travelling to.",
+        "ja": "これから行く場所。",
+        "zh-Hant": "要前往的地方。"
+      },
+      "examples": [
+        {
+          "en": "My destination is Midoridai.",
+          "ja": "行き先はみどり台です。",
+          "zh-Hant": "我的目的地是綠台。",
+          "en_spans": [
+            {
+              "text": "My ",
+              "tappable": false
+            },
+            {
+              "text": "destination",
+              "tappable": true,
+              "gloss": {
+                "en": "place I am travelling to",
+                "ja": "行き先",
+                "zh-Hant": "目的地"
+              }
+            },
+            {
+              "text": " is ",
+              "tappable": false
+            },
+            {
+              "text": "Midoridai",
+              "tappable": true,
+              "gloss": {
+                "en": "fictional place name",
+                "ja": "架空の地名",
+                "zh-Hant": "虛構地名"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "行き先",
+              "tappable": true,
+              "gloss": {
+                "en": "destination",
+                "ja": "向かう場所",
+                "zh-Hant": "目的地"
+              },
+              "kana": "いきさき"
+            },
+            {
+              "text": "は",
+              "tappable": false
+            },
+            {
+              "text": "みどり台",
+              "tappable": true,
+              "gloss": {
+                "en": "fictional place name",
+                "ja": "架空の地名",
+                "zh-Hant": "虛構地名"
+              },
+              "kana": "みどりだい"
+            },
+            {
+              "text": "です。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I tell the station staff my destination.",
+          "ja": "駅員に行き先を伝えます。",
+          "zh-Hant": "我向站務員告知目的地。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "tell",
+              "tappable": true,
+              "gloss": {
+                "en": "tell",
+                "ja": "伝える",
+                "zh-Hant": "告知"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "station staff",
+              "tappable": true,
+              "gloss": {
+                "en": "station staff",
+                "ja": "駅員",
+                "zh-Hant": "站務員"
+              }
+            },
+            {
+              "text": " my ",
+              "tappable": false
+            },
+            {
+              "text": "destination",
+              "tappable": true,
+              "gloss": {
+                "en": "place I am travelling to",
+                "ja": "行き先",
+                "zh-Hant": "目的地"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "駅員",
+              "tappable": true,
+              "gloss": {
+                "en": "station staff",
+                "ja": "駅の職員",
+                "zh-Hant": "站務員"
+              },
+              "kana": "えきいん"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "行き先",
+              "tappable": true,
+              "gloss": {
+                "en": "destination",
+                "ja": "向かう場所",
+                "zh-Hant": "目的地"
+              },
+              "kana": "いきさき"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "伝えます",
+              "tappable": true,
+              "gloss": {
+                "en": "tell",
+                "ja": "知らせる",
+                "zh-Hant": "告知"
+              },
+              "kana": "つたえます"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "station-transfer.destination",
+        "scene_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422",
+        "phrasings": [
+          "どちらの駅へ行かれますか。",
+          "行き先の駅はどちらですか。",
+          "どちらの駅までですか。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "dedup": {
+        "visible_hits": [],
+        "scope": "固定日語詞頭有限查詢，非完整語義與別名或即時庫查重"
+      },
+      "ja_reading_segments": [
+        {
+          "text": "行き先",
+          "reading": "いきさき"
+        }
+      ],
+      "cefr": "A2（工作估計，待審）",
+      "ipa_status": "工作估計，可靠來源及母語待核",
+      "limitations": [
+        "僅答後候選；不代表已提交／抵達／付款",
+        "非正式 ID，母語、圖片、音訊、權利及 App 均待審"
+      ]
+    },
+    {
+      "key": "request-the-bill",
+      "qid": "izakaya-floor-shift.bill",
+      "ja": "お会計をお願いする",
+      "kana": "おかいけいをおねがいする",
+      "en": "ask for the bill",
+      "ipa": "/æsk fər ðə bɪl/",
+      "zh": "要求結帳",
+      "defs": {
+        "en": "To ask restaurant staff to bring or arrange the bill.",
+        "ja": "飲食店で代金の精算を店員にお願いする。",
+        "zh-Hant": "向餐廳店員提出結帳請求。"
+      },
+      "examples": [
+        {
+          "en": "I ask for the bill.",
+          "ja": "お会計をお願いします。",
+          "zh-Hant": "我請店員結帳。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "ask for",
+              "tappable": true,
+              "gloss": {
+                "en": "request",
+                "ja": "お願いする",
+                "zh-Hant": "請求"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "bill",
+              "tappable": true,
+              "gloss": {
+                "en": "bill",
+                "ja": "会計",
+                "zh-Hant": "帳單"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "お会計",
+              "tappable": true,
+              "gloss": {
+                "en": "bill or payment",
+                "ja": "代金の精算",
+                "zh-Hant": "結帳"
+              },
+              "kana": "おかいけい"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "お願いします",
+              "tappable": true,
+              "gloss": {
+                "en": "please arrange",
+                "ja": "頼む",
+                "zh-Hant": "請求"
+              },
+              "kana": "おねがいします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "After dinner, I ask for the bill.",
+          "ja": "夕食の後でお会計をお願いします。",
+          "zh-Hant": "晚餐後我請店員結帳。",
+          "en_spans": [
+            {
+              "text": "After ",
+              "tappable": false
+            },
+            {
+              "text": "dinner",
+              "tappable": true,
+              "gloss": {
+                "en": "evening meal",
+                "ja": "夕食",
+                "zh-Hant": "晚餐"
+              }
+            },
+            {
+              "text": ", I ",
+              "tappable": false
+            },
+            {
+              "text": "ask for",
+              "tappable": true,
+              "gloss": {
+                "en": "request",
+                "ja": "お願いする",
+                "zh-Hant": "請求"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "bill",
+              "tappable": true,
+              "gloss": {
+                "en": "bill",
+                "ja": "会計",
+                "zh-Hant": "帳單"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "夕食",
+              "tappable": true,
+              "gloss": {
+                "en": "dinner",
+                "ja": "夜の食事",
+                "zh-Hant": "晚餐"
+              },
+              "kana": "ゆうしょく"
+            },
+            {
+              "text": "の",
+              "tappable": false
+            },
+            {
+              "text": "後で",
+              "tappable": true,
+              "gloss": {
+                "en": "after",
+                "ja": "その後に",
+                "zh-Hant": "之後"
+              },
+              "kana": "あとで"
+            },
+            {
+              "text": "お会計",
+              "tappable": true,
+              "gloss": {
+                "en": "bill or payment",
+                "ja": "代金の精算",
+                "zh-Hant": "結帳"
+              },
+              "kana": "おかいけい"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "お願いします",
+              "tappable": true,
+              "gloss": {
+                "en": "please arrange",
+                "ja": "頼む",
+                "zh-Hant": "請求"
+              },
+              "kana": "おねがいします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "izakaya-floor-shift.bill",
+        "scene_sha256": "9b543d554a54b1cc3015458022d2741ac0102c868a37b7b7fba87305bd2c6ae5",
+        "phrasings": [
+          "お会計をお願いします。",
+          "お勘定をお願いします。",
+          "すみません、お会計をお願いします。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "dedup": {
+        "visible_hits": [],
+        "scope": "固定日語詞頭有限查詢，非完整語義與別名或即時庫查重"
+      },
+      "ja_reading_segments": [
+        {
+          "text": "お会計をお願いする",
+          "reading": "おかいけいをおねがいする"
+        }
+      ],
+      "cefr": "A2（工作估計，待審）",
+      "ipa_status": "工作估計，可靠來源及母語待核",
+      "limitations": [
+        "僅答後候選；不代表已提交／抵達／付款",
+        "非正式 ID，母語、圖片、音訊、權利及 App 均待審"
+      ]
+    }
+  ]
+}
