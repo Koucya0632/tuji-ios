@@ -49,3 +49,5 @@
 ## 2026-12-18 標題與摘要
 
 依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `0d5350bf5808d94fd3e22d53f11b45843b9a95da0413b70fb89c84833c8300b7`，現行 SHA `9decdc4ab094567439bcc178351451348cd6d709d886cc5155e6c72061f4006b`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2649f9a3ea5a985a269170f7f5fd011536ff48af64f0e8ac5a3f22145d940c6b`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 使用者於對話確認銀行日文介面六項通過；逐題候選原文已放[側車](review-sidecar.json)，保留[來源原件](accepted-ja-interface-source-2026-12-18.json) SHA `6face8a50a7a83e1bfd2bd2d059772df63e0615e7d87b28312f6609a725095f8`。側車前 SHA `18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179`，現行 SHA `a0fca76a865d063e49e55cc32aa41e56c9a2df600ecfd289695c56a7be231979`。schema3 不支援將該六題日文介面及題前／答後完整分離，本次不偷塞欄位或聲稱 App 接入；舊題與音訊未改，時序、母語／專業與權利保留原有範圍。待獨立複核。
