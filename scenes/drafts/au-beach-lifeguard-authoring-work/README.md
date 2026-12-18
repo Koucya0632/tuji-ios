@@ -46,3 +46,8 @@ p1/p2 補入後當時 scene-working SHA `ea60857a5b763b889a9ad6b3bf1dbdb4fb400db
 ## 2026-12-18 p3 快速混音引用
 
 現行 scene-working SHA `9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31`；六題 p3 依固定製音清冊核對文字、乾聲、加速來源、環境音床、混音與工作音檔 SHA，補入工作稿提案 ID、聲線、fast 與 ambience。詳見 [p3 混音證據](p3-mix-link-evidence-2026-12-18.json)；原音、原題與安全側車保留。未播放、解碼或生成聲音，主觀聽審、角色映射、權利、實際 App 播放及安全提示時序仍未驗；前後格式驗證未通過，待獨立複核。
+
+
+## 2026-12-18 問法角色來源
+
+前版 SHA `9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31` 為歷史，現行 `f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2`。依固定未發布 candidate，逐題對照問句、聲線及音檔 SHA 後，補入 18 個問法的 first/review role 及來源記載的速度、環境音欄位；[證據](beach-role-source-evidence-2026-12-18.json) 與 [前版重綁](beach-role-prior-rebinding-2026-12-18.json)。來源 speaker 為 lifeguard，現行正式映射尚未證實，未填 speaker；不把 source 候選推為用戶新採用或 App 可用。安全補充在答對、答錯、跳過後立即顯示仍為既有要求，實際 UI 未驗。
