@@ -118,11 +118,15 @@
       "phrasings": [
         {
           "text": "在留カードと学生証を見せてください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.documents.draft-p1",
+          "audio": "bank-account-opening.documents.draft-p1.mp3"
         },
         {
           "text": "在留カードと学生証をお願いします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.documents.draft-p2",
+          "audio": "bank-account-opening.documents.draft-p2.mp3"
         },
         {
           "text": "在留カードと学生証をご提示ください。",
@@ -401,7 +405,11 @@
         },
         {
           "text": "キャッシュカードはご自宅にお届けします。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.card-delivery.p3",
+          "audio": "bank-account-opening.card-delivery.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

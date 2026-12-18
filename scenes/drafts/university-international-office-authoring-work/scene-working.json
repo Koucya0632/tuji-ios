@@ -48,11 +48,15 @@
       "phrasings": [
         {
           "text": "在留カードのコピーを提出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.residence-copy.draft-p1",
+          "audio": "university-international-office.residence-copy.draft-p1.mp3"
         },
         {
           "text": "在留カードの写しを出してください。",
-          "voice": "ja-JP-Chirp3-HD-Aoede"
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.residence-copy.draft-p2",
+          "audio": "university-international-office.residence-copy.draft-p2.mp3"
         },
         {
           "text": "在留カードのコピーをお願いします。",

@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636",
+  "before_scene_sha256": "fffa42d0d2b51eeccf7ceca105f2f18f747c65ac55b8f30f5ae866019e95d6e4",
+  "after_scene_sha256": "055a7b6461e60dd229fd73535340e82d9d106232a635dc7c9b64f332b5edaba5",
+  "records": [
+    {
+      "question_id": "university-international-office.residence-copy",
+      "index": 0,
+      "proposal_id": "university-international-office.residence-copy.draft-p1",
+      "text": "在留カードのコピーを提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f"
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "index": 1,
+      "proposal_id": "university-international-office.residence-copy.draft-p2",
+      "text": "在留カードの写しを出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa"
+    }
+  ],
+  "limitations": "新 draft ID 為提案；role／speaker 不猜。既有修音決定與權利範圍不擴張，App 及進度相容待驗。"
+}

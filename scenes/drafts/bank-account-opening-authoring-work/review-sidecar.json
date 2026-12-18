@@ -1690,5 +1690,13 @@
       }
     ],
     "limitations": "三語題級、日文介面、音訊、實際時序、身份資格及 App 各自保留邊界；正選 ID 不以日文選項順序推定。schema3 無日文選項或題前答後分離欄位，不寫成已接正式 UI。"
+  },
+  "final_audio_rebind_2026_12_18": {
+    "evidence": "final-student-audio-rebind-2026-12-18.json",
+    "evidence_sha256": "3d27becfd94a7b7b465219f5ed6e1aa2ea8d17cc2171e655435b9b37d9a96669",
+    "main_scene_sha256": "14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c",
+    "accepted_p2_scene_sha256": "3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2",
+    "previous_sidecar_sha256": "a0fca76a865d063e49e55cc32aa41e56c9a2df600ecfd289695c56a7be231979",
+    "scope": "僅 documents p1/p2 與既有接受 Kore p2；card-delivery p3 待審，不擴大免重聽。"
   }
 }
