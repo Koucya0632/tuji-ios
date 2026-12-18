@@ -67,7 +67,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.submit.draft-p3",
           "role": "review",
-          "audio": "shift-requests.submit.draft-p3.mp3"
+          "audio": "shift-requests.submit.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -136,7 +138,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.day.draft-p3",
           "role": "review",
-          "audio": "shift-requests.day.draft-p3.mp3"
+          "audio": "shift-requests.day.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -205,7 +209,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.cover.draft-p3",
           "role": "review",
-          "audio": "shift-requests.cover.draft-p3.mp3"
+          "audio": "shift-requests.cover.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -274,7 +280,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.advance.draft-p3",
           "role": "review",
-          "audio": "shift-requests.advance.draft-p3.mp3"
+          "audio": "shift-requests.advance.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -343,7 +351,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.phone.draft-p3",
           "role": "review",
-          "audio": "shift-requests.phone.draft-p3.mp3"
+          "audio": "shift-requests.phone.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -412,7 +422,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.roster.draft-p3",
           "role": "review",
-          "audio": "shift-requests.roster.draft-p3.mp3"
+          "audio": "shift-requests.roster.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

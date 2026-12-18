@@ -67,7 +67,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.start.p3",
           "role": "review",
-          "audio": "part-time-job-interview.start.p3.mp3"
+          "audio": "part-time-job-interview.start.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -136,7 +138,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.availability.p3",
           "role": "review",
-          "audio": "part-time-job-interview.availability.p3.mp3"
+          "audio": "part-time-job-interview.availability.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -205,7 +209,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.japanese.p3",
           "role": "review",
-          "audio": "part-time-job-interview.japanese.p3.mp3"
+          "audio": "part-time-job-interview.japanese.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -274,7 +280,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.experience.p3",
           "role": "review",
-          "audio": "part-time-job-interview.experience.p3.mp3"
+          "audio": "part-time-job-interview.experience.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -406,7 +414,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.commute.p3",
           "role": "review",
-          "audio": "part-time-job-interview.commute.p3.mp3"
+          "audio": "part-time-job-interview.commute.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {

@@ -5,3 +5,5 @@
 [譯文側車 v2](response-translation-sidecar-v2.json) 已逐題核對新版工作稿日文回應未變並重新綁定；v1 保留供追溯。仍待複核。
 
 [譯文側車 v3](response-translation-sidecar-v3.json) 逐題核對七題回應原文不變，重綁問法 role/audio 更新後工作稿；保留 v2 和採用範圍，待獨立複核。
+
+[譯文側車 v4](response-translation-sidecar-v4.json) SHA `027164c4aee127ca3861cb339b7866616b6d392f4db5daa99a93c28c0c1d70ba`：p3 屬性更新後逐題確認回應文字未變並固定新版場面；仍僅答後、非 App 驗收。

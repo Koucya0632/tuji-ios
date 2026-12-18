@@ -65,7 +65,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.checkout.draft-p3",
           "role": "review",
-          "audio": "resort-housekeeping-shift.checkout.draft-p3.mp3"
+          "audio": "resort-housekeeping-shift.checkout.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -134,7 +136,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.stayover.draft-p3",
           "role": "review",
-          "audio": "resort-housekeeping-shift.stayover.draft-p3.mp3"
+          "audio": "resort-housekeeping-shift.stayover.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -203,7 +207,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.supplies.draft-p3",
           "role": "review",
-          "audio": "resort-housekeeping-shift.supplies.draft-p3.mp3"
+          "audio": "resort-housekeeping-shift.supplies.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -272,7 +278,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.futon.draft-p3",
           "role": "review",
-          "audio": "resort-housekeeping-shift.futon.draft-p3.mp3"
+          "audio": "resort-housekeeping-shift.futon.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -344,7 +352,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.towel.draft-p3",
           "role": "review",
-          "audio": "resort-housekeeping-shift.towel.draft-p3.mp3"
+          "audio": "resort-housekeeping-shift.towel.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -416,7 +426,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.bath.draft-p3",
           "role": "review",
-          "audio": "resort-housekeeping-shift.bath.draft-p3.mp3"
+          "audio": "resort-housekeeping-shift.bath.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {

@@ -67,7 +67,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.drink.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.drink.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.drink.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -139,7 +141,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.extra.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.extra.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.extra.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -208,7 +212,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.plates.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.plates.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.plates.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -277,7 +283,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.water.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.water.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.water.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -346,7 +354,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.wrong.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.wrong.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.wrong.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -415,7 +425,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.bill.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.bill.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.bill.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -484,7 +496,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.deliver.draft-p3",
           "role": "review",
-          "audio": "izakaya-floor-shift.deliver.draft-p3.mp3"
+          "audio": "izakaya-floor-shift.deliver.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {

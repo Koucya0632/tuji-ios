@@ -67,7 +67,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.clockin.p3",
           "role": "review",
-          "audio": "first-shift.clockin.p3.mp3"
+          "audio": "first-shift.clockin.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -136,7 +138,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.uniform.p3",
           "role": "review",
-          "audio": "first-shift.uniform.p3.mp3"
+          "audio": "first-shift.uniform.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -205,7 +209,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.locker.p3",
           "role": "review",
-          "audio": "first-shift.locker.p3.mp3"
+          "audio": "first-shift.locker.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -274,7 +280,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.break.p3",
           "role": "review",
-          "audio": "first-shift.break.p3.mp3"
+          "audio": "first-shift.break.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
@@ -343,7 +351,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.observe.p3",
           "role": "review",
-          "audio": "first-shift.observe.p3.mp3"
+          "audio": "first-shift.observe.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -412,7 +422,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.ask.p3",
           "role": "review",
-          "audio": "first-shift.ask.p3.mp3"
+          "audio": "first-shift.ask.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "explanation": {
@@ -481,7 +493,9 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.leaving.p3",
           "role": "review",
-          "audio": "first-shift.leaving.p3.mp3"
+          "audio": "first-shift.leaving.p3.mp3",
+          "speed": "fast",
+          "ambience": true
         }
       ],
       "response": {
