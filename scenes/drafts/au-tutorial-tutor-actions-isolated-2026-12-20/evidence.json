@@ -1,0 +1,75 @@
+{
+  "status": "isolated action proposal; not published; no expanded user approval",
+  "source_tutor": "../au-tutorial-tutor-schema4-isolated-2026-12-20/candidate-schema4.json",
+  "source_tutor_sha256": "eef07ff19efbeb6d317e183cbab22e522a0afb325a70d56398477cd7f4a58f82",
+  "source_tutor_evidence": "../au-tutorial-tutor-schema4-isolated-2026-12-20/evidence.json",
+  "source_tutor_evidence_sha256": "1ceb109eacfe3d7a44b01520276d14981db5611a66a932b6bda30d0295595070",
+  "review_sidecar": "../au-tutorial-authoring-work/review-sidecar.json",
+  "review_sidecar_sha256": "7144bdfa62b63a6ecc345f9df71f73194b51e4e827d285ecf158f94e96b959ee",
+  "receipt": "../portable-review-receipts-2026-12-17/40e57e89305d204bedc8c8fb1f86f730e2fc67fb3697f3b945dd2e9cba7a9f21.json",
+  "receipt_sha256": "40e57e89305d204bedc8c8fb1f86f730e2fc67fb3697f3b945dd2e9cba7a9f21",
+  "candidate_sha256": "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53",
+  "validator": "iOS branch scripts/scenes/validate-scenes.mjs --allow-schema4",
+  "validator_sha256": "01cc96d460da971ece510d5250af750b7fa334f9b12b331a8bb0ae50475b4485",
+  "before_log_sha256": "46dfbd2f1cdcd6426e5f955cae55da53d6a41dd7241434c0dfdff1ecab84fe22",
+  "after_log_sha256": "e1393d9d22f90c8ae1fb9ced0bb30e96c33a484fec225ed9d48371a7d1b215fa",
+  "revert_responses_equals_tutor_source": true,
+  "entries": [
+    {
+      "question_id": "au-tutorial.tutorial-01",
+      "choice_id": "a",
+      "action": {
+        "zh-Hant": "與另外兩人組隊",
+        "zh-Hans": "与另外两人组队"
+      },
+      "source_question_pointer": "/questions/0/original_review_question/languages",
+      "source_choice_id": "a",
+      "receipt_version_sha256": "c7fc1c34784fd34d370191cde867b37156549161f93f1269c30ca6c3c5aa4eaa",
+      "receipt_source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt_status": "可採用",
+      "mapping": "內容編製：原已審正選原字作答後動作提示，非用戶對新欄位或顯示時序另行批准"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-02",
+      "choice_id": "a",
+      "action": {
+        "zh-Hant": "看第 4 張",
+        "zh-Hans": "看第 4 张"
+      },
+      "source_question_pointer": "/questions/1/original_review_question/languages",
+      "source_choice_id": "a",
+      "receipt_version_sha256": "c43a1866e6f0637e5f24ce25dadbb4a295cd13ff54e578fec47904f3329e6fa1",
+      "receipt_source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt_status": "可採用",
+      "mapping": "內容編製：原已審正選原字作答後動作提示，非用戶對新欄位或顯示時序另行批准"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-03",
+      "choice_id": "a",
+      "action": {
+        "zh-Hant": "上傳至 student portal",
+        "zh-Hans": "上传至 student portal"
+      },
+      "source_question_pointer": "/questions/2/original_review_question/languages",
+      "source_choice_id": "a",
+      "receipt_version_sha256": "76b9b9c4e4a8b4c40699158440c9cd0acb9c1f4400cf9974d98495fc417f8502",
+      "receipt_source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt_status": "可採用",
+      "mapping": "內容編製：原已審正選原字作答後動作提示，非用戶對新欄位或顯示時序另行批准"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-05",
+      "choice_id": "a",
+      "action": {
+        "zh-Hant": "透過 portal 申請延期",
+        "zh-Hans": "通过 portal 申请延期"
+      },
+      "source_question_pointer": "/questions/4/original_review_question/languages",
+      "source_choice_id": "a",
+      "receipt_version_sha256": "e62bd194e5828979db670db1702bdc0163d63625c7b4de5bd7a5d47133015a27",
+      "receipt_source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt_status": "可採用",
+      "mapping": "內容編製：原已審正選原字作答後動作提示，非用戶對新欄位或顯示時序另行批准"
+    }
+  ]
+}
