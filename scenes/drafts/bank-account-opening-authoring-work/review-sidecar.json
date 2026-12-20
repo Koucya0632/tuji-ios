@@ -1824,5 +1824,22 @@
       }
     ],
     "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
+  },
+  "staff_speaker_proposal_2026_12_18": {
+    "evidence": "staff-speaker-proposal-2026-12-18/evidence.json",
+    "evidence_sha256": "8dc020db1912b729ff618b7e928e8b7866f048c3b8a3e1d690ef435cf34be2b0",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "475c89ab879fb4dac116f017a2cf06d8345ed0f237e45d53977e61377e58417f",
+        "after_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55"
+      },
+      {
+        "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "before_sha256": "91b7c8af9d9391ae726d06ff3d787d408d25d4f5045bafe188e7a9d4f966474b",
+        "after_sha256": "6cdfe3f4a4d86b59614b96ae848bf3fae1027694aa28c356aaf5707e7c0c5724"
+      }
+    ],
+    "status": "內容提案，非使用者指定、非原始逐句 enum 事實；需獨立複核"
   }
 }

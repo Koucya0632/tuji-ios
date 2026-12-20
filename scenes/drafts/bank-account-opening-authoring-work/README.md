@@ -139,3 +139,5 @@ service／seal 保留原句並增加內容排序提案；限定獨審可共同�
 已接受 p2 旁支現行 SHA `91b7c8af9d9391ae726d06ff3d787d408d25d4f5045bafe188e7a9d4f966474b`；本輪新增 `bank-account-opening.purpose.draft-new-0d07b7517296`，移除該 ID 可還原原版 JSON。
 
 現行 [review-sidecar.json](review-sidecar.json) SHA `9c229aa6903a46c9611b36c741e102da0535e210dc4dca69a959b8de0afa2bf5`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
+
+銀行 service/documents 的 staff 為內容提案（非來源 enum 或使用者指定）；需工程與語用核查。p1 清晰、母語、聲音權利/App 未驗；purpose 新 p2 已有 draft-new-0d07b7517296 草稿 ID、尚無新音，正式與進度相容未驗。證據 `staff-speaker-proposal-2026-12-18/evidence.json` SHA-256 8dc020db1912b729ff618b7e928e8b7866f048c3b8a3e1d690ef435cf34be2b0，側車 SHA-256 700a103c51cc687f7e505ab6e609d99c2aec7f3a85c2fe6178f28b1b0ebde954；舊 pin 保留歷史。

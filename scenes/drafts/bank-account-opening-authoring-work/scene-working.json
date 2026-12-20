@@ -53,14 +53,16 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.service.draft-p1",
           "audio": "bank-account-opening.service.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speaker": "staff"
         },
         {
           "text": "今日はどんなお手続きでしょうか。",
           "voice": "ja-JP-Chirp3-HD-Kore",
           "id": "bank-account-opening.service.accepted-kore-p2",
           "audio": "bank-account-opening.service.accepted-kore-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         },
         {
           "text": "本日のお手続きをお伺いできますか。",
@@ -69,7 +71,8 @@
           "audio": "bank-account-opening.service.draft-p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "response": {
@@ -126,14 +129,16 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.documents.draft-p1",
           "audio": "bank-account-opening.documents.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speaker": "staff"
         },
         {
           "text": "在留カードと学生証をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.documents.draft-p2",
           "audio": "bank-account-opening.documents.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         },
         {
           "text": "在留カードと学生証をご提示ください。",
@@ -142,7 +147,8 @@
           "audio": "bank-account-opening.documents.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "explanation": {
