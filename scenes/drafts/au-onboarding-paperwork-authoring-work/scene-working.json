@@ -224,7 +224,8 @@
         },
         {
           "text": "Have you already got a super fund?",
-          "screen": null
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.draft-new-228e92cf37b1"
         }
       ],
       "response": {

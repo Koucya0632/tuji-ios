@@ -129,3 +129,13 @@ service／seal 保留原句並增加內容排序提案；限定獨審可共同�
 寄卡收件補記後側車現行 SHA-256 7a26c7f05d0111c3d8d8ae102eb96d33c9fed720b9eb4b753c2e8eedfa86ce50；前述側車 SHA 為寄卡補記前歷史值。
 
 寄卡送達用語依使用者本次決定落入主稿及 p2 副本，證據 `card-delivery-adopted-2026-12-18/evidence.json` SHA-256 0d447b1930003f1f7695f76e092b00b2767e3abfd7f5f8c06f079c53fb5bcb17；側車現行 SHA-256 5f6ecc32436b156e3f3a634763d55dbff18ef803deda3ba46c73ab024b7e7a9f。舊 pin 為歷史，日文新版本尚未接 UI；p1 清晰度未逐段聽審，排序僅內容提案。
+
+### 12/20 新問法草稿 ID 與現版綁定
+
+四句的[整合及反向還原證據](../four-phrasing-draft-id-integration-2026-12-20/evidence.json) SHA `bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1`；此前各工作稿及側車 pin 均屬各自歷史版本，保留原證據，不自動擴大審稿範圍。
+
+主工作稿現行 SHA `475c89ab879fb4dac116f017a2cf06d8345ed0f237e45d53977e61377e58417f`；本輪新增 `bank-account-opening.purpose.draft-new-0d07b7517296`，移除該 ID 可還原原版 JSON。
+
+已接受 p2 旁支現行 SHA `91b7c8af9d9391ae726d06ff3d787d408d25d4f5045bafe188e7a9d4f966474b`；本輪新增 `bank-account-opening.purpose.draft-new-0d07b7517296`，移除該 ID 可還原原版 JSON。
+
+現行 [review-sidecar.json](review-sidecar.json) SHA `9c229aa6903a46c9611b36c741e102da0535e210dc4dca69a959b8de0afa2bf5`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。

@@ -1513,5 +1513,19 @@
     "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
     "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
     "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "draft_phrasing_id_integration_2026_12_20": {
+    "status": "isolated draft only; old sidecar scene pins and review receipts remain historical",
+    "integration_evidence": "../four-phrasing-draft-id-integration-2026-12-20/evidence.json",
+    "integration_evidence_sha256": "bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1",
+    "scene_versions": [
+      {
+        "path": "scenes/drafts/au-gp-reception-authoring-work/scene-working.json",
+        "sha256": "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc",
+        "question_id": "au-gp-reception.fees",
+        "draft_phrasing_id": "au-gp-reception.fees.draft-new-91f25bbc468f"
+      }
+    ],
+    "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
   }
 }

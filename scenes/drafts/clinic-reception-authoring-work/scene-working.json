@@ -357,7 +357,8 @@
           "audio": "clinic-reception.wait.p2.mp3"
         },
         {
-          "text": "お名前をお呼びするまで、こちらでお待ちください。"
+          "text": "お名前をお呼びするまで、こちらでお待ちください。",
+          "id": "clinic-reception.wait.draft-new-1d1fd0bca17a"
         }
       ],
       "explanation": {

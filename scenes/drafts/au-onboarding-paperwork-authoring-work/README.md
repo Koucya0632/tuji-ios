@@ -46,3 +46,11 @@
 前版工作稿 SHA `6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112` 為歷史版本，現行 SHA `e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e`。[followup 音訊證據](p3-followup-link-evidence-2026-12-18.json) 逐題固定同一 manifest 的文字、聲線、乾聲與最終混音 SHA；製作註記描述 1.25 倍及合成背景，沒有獨立中間音檔 SHA 或另行 verification pin。[前版證據版本綁定](p3-followup-prior-rebinding-2026-12-18.json) 可反向還原前版。原音、決議及題文保留；未播放或生成，母語、聽審、權利、App 與時序仍待驗。
 
 11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 939ddc58e971e98b30abcc07410d7663f0c4c19921be825df81bce73aa5bfe10。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+### 12/20 新問法草稿 ID 與現版綁定
+
+四句的[整合及反向還原證據](../four-phrasing-draft-id-integration-2026-12-20/evidence.json) SHA `bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1`；此前各工作稿及側車 pin 均屬各自歷史版本，保留原證據，不自動擴大審稿範圍。
+
+主工作稿現行 SHA `3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6`；本輪新增 `au-onboarding-paperwork.super.draft-new-228e92cf37b1`，移除該 ID 可還原原版 JSON。
+
+現行 [review-sidecar.json](review-sidecar.json) SHA `b7159fb5657cdc33da6897207a139455d99e8f8fb6624d9f5f4e48cdace5d804`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。

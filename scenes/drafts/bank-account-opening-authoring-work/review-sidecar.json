@@ -1804,5 +1804,25 @@
       }
     ],
     "status": "固定現居地址等於登記地址，p1明示郵寄，p2/p3僅送達；保留音檔與既有 p3 接受範圍，未擴 App"
+  },
+  "draft_phrasing_id_integration_2026_12_20": {
+    "status": "isolated draft only; old sidecar scene pins and review receipts remain historical",
+    "integration_evidence": "../four-phrasing-draft-id-integration-2026-12-20/evidence.json",
+    "integration_evidence_sha256": "bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1",
+    "scene_versions": [
+      {
+        "path": "scenes/drafts/bank-account-opening-authoring-work/scene-working.json",
+        "sha256": "475c89ab879fb4dac116f017a2cf06d8345ed0f237e45d53977e61377e58417f",
+        "question_id": "bank-account-opening.purpose",
+        "draft_phrasing_id": "bank-account-opening.purpose.draft-new-0d07b7517296"
+      },
+      {
+        "path": "scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+        "sha256": "91b7c8af9d9391ae726d06ff3d787d408d25d4f5045bafe188e7a9d4f966474b",
+        "question_id": "bank-account-opening.purpose",
+        "draft_phrasing_id": "bank-account-opening.purpose.draft-new-0d07b7517296"
+      }
+    ],
+    "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
   }
 }

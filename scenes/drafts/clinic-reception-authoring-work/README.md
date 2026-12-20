@@ -83,3 +83,13 @@
 p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排不是原始採用事實。
 
 11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 66d2b45ff54f3d3cfe029e41a24a5f15d53babf18fd10197e91cd0b66dc3b0f4。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+### 12/20 新問法草稿 ID 與現版綁定
+
+四句的[整合及反向還原證據](../four-phrasing-draft-id-integration-2026-12-20/evidence.json) SHA `bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1`；此前各工作稿及側車 pin 均屬各自歷史版本，保留原證據，不自動擴大審稿範圍。
+
+主工作稿現行 SHA `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`；本輪新增 `clinic-reception.wait.draft-new-1d1fd0bca17a`，移除該 ID 可還原原版 JSON。
+
+已接受 p2 旁支現行 SHA `fba5210550cc0db35b056c64f6ae28924dce91bcd0e00c59f33c1b274f4988e9`；本輪新增 `clinic-reception.wait.draft-new-1d1fd0bca17a`，移除該 ID 可還原原版 JSON。
+
+現行 [review-sidecar.json](review-sidecar.json) SHA `53abfb17144530d1a453b311bdd3cbf5e762d7b16d3fcaad2d280d907a5639cf`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。

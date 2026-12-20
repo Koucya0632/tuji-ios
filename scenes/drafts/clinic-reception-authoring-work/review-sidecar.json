@@ -2096,5 +2096,25 @@
     "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
     "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
     "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "draft_phrasing_id_integration_2026_12_20": {
+    "status": "isolated draft only; old sidecar scene pins and review receipts remain historical",
+    "integration_evidence": "../four-phrasing-draft-id-integration-2026-12-20/evidence.json",
+    "integration_evidence_sha256": "bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1",
+    "scene_versions": [
+      {
+        "path": "scenes/drafts/clinic-reception-authoring-work/scene-working.json",
+        "sha256": "eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42",
+        "question_id": "clinic-reception.wait",
+        "draft_phrasing_id": "clinic-reception.wait.draft-new-1d1fd0bca17a"
+      },
+      {
+        "path": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+        "sha256": "fba5210550cc0db35b056c64f6ae28924dce91bcd0e00c59f33c1b274f4988e9",
+        "question_id": "clinic-reception.wait",
+        "draft_phrasing_id": "clinic-reception.wait.draft-new-1d1fd0bca17a"
+      }
+    ],
+    "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
   }
 }

@@ -387,7 +387,8 @@
         {
           "text": "The fee is eighty dollars. Pay here first, then claim with your OSHC insurer.",
           "screen": null,
-          "speaker": "staff"
+          "speaker": "staff",
+          "id": "au-gp-reception.fees.draft-new-91f25bbc468f"
         }
       ],
       "response": {
