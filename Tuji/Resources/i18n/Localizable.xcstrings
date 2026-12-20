@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面房客": {
+      "comment": "Scene practice and detail speaker: accommodation guest, distinct from customer.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guest"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宿泊客"
+          }
+        }
+      }
+    },
+    "房客說了什麼？": {
+      "comment": "Scene listening prompt for an accommodation guest.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the guest say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宿泊客は何と言いましたか？"
+          }
+        }
+      }
+    },
     "場面領班" : {
       "comment" : "Scene practice and detail speaker: supervisor, distinct from manager.",
       "extractionState" : "manual",

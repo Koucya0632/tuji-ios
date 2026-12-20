@@ -223,6 +223,42 @@ struct Main {
                 fatalError("non-schema4 accepted supervisor")
             } catch is DecodingError {}
         }
+        var guestJSON = sceneJSON
+        var guestQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var guestPhrasings = guestQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in guestPhrasings.indices {
+            guestPhrasings[i]["speaker"] = "guest"
+        }
+        guestQuestions[0]["phrasings"] = guestPhrasings
+        guestJSON["questions"] = guestQuestions
+        let guestScene = try decode(guestJSON)
+        check(guestScene.hasUnsupportedWalkSpeaker, "guest walk restriction missing")
+        check(guestScene.questions[0].firstPhrasing?.speaker == .guest, "first guest speaker missing")
+        check(
+            guestScene.questions[0].phrasings.filter { $0.role == .review }
+                .allSatisfy { $0.speaker == .guest },
+            "review guest speaker missing"
+        )
+        let guestQuestion = guestScene.questions[0]
+        let firstGuest = ScenePractice.phrasing(
+            for: guestQuestion,
+            progress: QuestionProgress(),
+            mode: .first
+        )
+        var dueGuest = QuestionProgress()
+        dueGuest.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewGuest = ScenePractice.phrasing(for: guestQuestion, progress: dueGuest, mode: .review)
+        check(
+            firstGuest?.speaker == .guest && reviewGuest?.speaker == .guest,
+            "guest speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            guestJSON["schemaVersion"] = schema
+            do { _ = try decode(guestJSON)
+                fatalError("non-schema4 accepted guest")
+            } catch is DecodingError {}
+        }
+        check(Phrasing.Speaker.guest != .customer, "guest and customer must be distinct")
         check(Phrasing.Speaker.supervisor != .manager, "supervisor and manager must be distinct")
         let scene = try decode(sceneJSON)
         sceneJSON["schemaVersion"] = 3

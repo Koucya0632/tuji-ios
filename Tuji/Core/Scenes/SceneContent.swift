@@ -217,6 +217,15 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "supervisor speaker requires schema 4"
             )
         }
+        if self.schemaVersion != 4,
+           self.questions.contains(where: { $0.phrasings.contains(where: { $0.speaker == .guest }) })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "guest speaker requires schema 4"
+            )
+        }
         for question in self.questions {
             if let safety = question.safetyAfterAttempt {
                 guard safety.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
@@ -270,7 +279,7 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 $0.phrasings
                     .contains {
                         $0.speaker == .lifeguard || $0.speaker == .customer || $0.speaker == .manager || $0
-                            .speaker == .supervisor
+                            .speaker == .supervisor || $0.speaker == .guest
                     }
             }
     }
@@ -352,6 +361,7 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         case customer
         case manager
         case supervisor
+        case guest
         case register
         case screen
     }

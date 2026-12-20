@@ -386,6 +386,41 @@ struct SceneWalkModelTests {
     }
 
     @Test
+    func savedGuestSceneCannotOpenOrSpeak() async {
+        let json = SceneFixture.sceneJSON(Self.konbini.rawValue, schema: 4)
+            .replacingOccurrences(of: "\"speaker\":\"clerk\"", with: "\"speaker\":\"guest\"")
+        let guest = SceneFixture.scene(json)
+        let model = SceneWalkModel(
+            open: .saved(walkId: "walk-1"), scene: nil, resolveScene: { _ in guest },
+            repository: self.fake, language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhJa),
+            speech: self.speech
+        )
+        await model.load()
+        #expect(model.phase == .failed(.sceneUnavailable))
+        #expect(model.state == nil)
+        #expect(self.fake.starts.isEmpty)
+        #expect(self.speech.plays.isEmpty)
+    }
+
+    @Test
+    func guestDirectEntryAndAgainCannotStart() async {
+        let json = SceneFixture.sceneJSON(Self.konbini.rawValue, schema: 4)
+            .replacingOccurrences(of: "\"speaker\":\"clerk\"", with: "\"speaker\":\"guest\"")
+        let guest = SceneFixture.scene(json)
+        let model = SceneWalkModel(
+            open: .scene(Self.konbini, entry: .done), scene: guest,
+            repository: self.fake, language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhJa),
+            speech: self.speech
+        )
+        await model.load()
+        await model.walkAgain()
+        #expect(model.phase == .failed(.sceneUnavailable))
+        #expect(model.state == nil)
+        #expect(self.fake.starts.isEmpty)
+        #expect(self.speech.plays.isEmpty)
+    }
+
+    @Test
     func directEntryWithUnknownSceneCannotStart() async {
         let model = SceneWalkModel(
             open: .scene(Self.konbini, entry: .done), scene: nil, resolveScene: { _ in nil },

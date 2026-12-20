@@ -25,7 +25,7 @@ enum SceneWalkOffer {
         for question in scene.questions {
             for phrasing in question.phrasings {
                 switch phrasing.speaker {
-                case .screen, .register, .lifeguard, .customer, .manager, .supervisor: continue
+                case .screen, .register, .lifeguard, .customer, .manager, .supervisor, .guest: continue
                 case .staff: return .staff
                 case .clerk: return .clerk
                 }
