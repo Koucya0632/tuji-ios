@@ -52,13 +52,15 @@
           "text": "転入のお手続きですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-01.draft-p1",
-          "audio": "ward-office-move-in.move-01.draft-p1.mp3"
+          "audio": "ward-office-move-in.move-01.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "新宿区への転入届ですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-01.draft-p2",
-          "audio": "ward-office-move-in.move-01.draft-p2.mp3"
+          "audio": "ward-office-move-in.move-01.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "転入の届け出でよろしいですか。",
@@ -66,7 +68,8 @@
           "speed": "fast",
           "ambience": true,
           "id": "ward-office-move-in.move-01.draft-p3",
-          "audio": "ward-office-move-in.move-01.draft-p3.mp3"
+          "audio": "ward-office-move-in.move-01.draft-p3.mp3",
+          "role": "review"
         }
       ],
       "response": {

@@ -59,10 +59,14 @@
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 dcd60c6ec51843c482c1bb90d45fc936cd0e8f8f99de83575934fddfb4a9ca0a）；側車 `review-sidecar.json` SHA-256 ccaea242b70cc0b0ed9911b8a546b773c78f6f1fa9e915416da8e234da5495a5。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
 
-university-international-office 三題首練／複習為內容部新提案，不是來源標記，部分題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 9db1a8ffbb389425aae7848265db7384685d75ea2663affc2b75e88295f91f57，側車 SHA-256 5d1fbdf75772fc708e71d7113b90a9249b78a00f8fa9611163023d180c106686。可反向還原，母語、聽審與正式 App 未驗。
+university-international-office 三題首練／複習為內容部新提案，不是來源標記，部分題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 9db1a8ffbb389425aae7848265db7384685d75ea2663affc2b75e88295f91f57，側車 SHA-256 8ec1ad48c9f2081a3951bd8cc4f9dde5dca21b8293f04d8a2f3dbc9979c5044c。可反向還原，母語、聽審與正式 App 未驗。
 
 p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。
 
 獨立複核後移除 university-international-office.photo 的角色提案，相關前提仍待確認；其餘三題保留。
 
 11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 9cb32db42e43e4f0a0f3b1ca2c68b3ab8b09f0c714636e945853970bcbe33d51。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+university-international-office 一題首練／複習為內容部新提案，不是來源標記，其他題沿用既有狀態；見 `accepted-content-role-evidence-2026-12-18.json` SHA-256 2a6eeb0c66470698954fa1c1a01bafe197e7e58260ca1340e39ca4c3e9269b68，側車 SHA-256 8ec1ad48c9f2081a3951bd8cc4f9dde5dca21b8293f04d8a2f3dbc9979c5044c。可反向還原，母語、聽審與正式 App 未驗。
+
+三句均請交學生證用照片；p3 禮貌省略動詞，語用待母語核。 p1 清晰及首練適用性未逐段聽審，非用戶指定排序，母語與權利/App 待核。

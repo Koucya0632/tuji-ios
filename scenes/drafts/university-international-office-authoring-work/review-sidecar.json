@@ -1567,5 +1567,19 @@
     "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
     "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
     "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "accepted_content_role_2026_12_18": {
+    "evidence": "accepted-content-role-evidence-2026-12-18.json",
+    "evidence_sha256": "2a6eeb0c66470698954fa1c1a01bafe197e7e58260ca1340e39ca4c3e9269b68",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "24552744dcd5b53b6e5697419036ac87572cf398e923455850ccaec59d8af041",
+        "after_sha256": "d607cfa745c1982f77c2bb5e976952da2a2048b4a229ca51fb4eedcafcdeeaa1"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "本次僅評估已採新版此題",
+    "limitations": "三句均請交學生證用照片；p3 禮貌省略動詞，語用待母語核。 p1 實際清晰度與首練適用性未逐段聽審；非用戶指定排序，母語及權利/App待核。"
   }
 }

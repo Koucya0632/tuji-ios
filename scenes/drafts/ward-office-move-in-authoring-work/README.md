@@ -55,8 +55,12 @@
 
 隔離 validator 前後均 exit 1、83 行輸出相同，未完成問題仍待處理。此為待獨立複核候選，音訊最終選用、聽感、母語、權利、回應時序與 App 均未驗；本次未播放或生成音訊。
 
-區役所三題首練／複習為內容部新提案，不是來源標記，其他題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 a76eeb29f9acc3dbecf65c5cb06f991e19412c64548a8e4b8431042076924e17，側車 SHA-256 6b563edb14372b6a10b16f0add06d9b308beb24358da11de583e2f2ca87d83c7。可反向還原，母語、聽審與正式 App 未驗。
+區役所三題首練／複習為內容部新提案，不是來源標記，其他題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 a76eeb29f9acc3dbecf65c5cb06f991e19412c64548a8e4b8431042076924e17，側車 SHA-256 3a87b6a5d5602e2bc1d885ce1a85c9a2390080edfffc0766ba040bb0b97ce1e7。可反向還原，母語、聽審與正式 App 未驗。
 
 p1 清晰度與首練適用性未逐段聽審；安排非原始採用事實，語用與母語待核。
 
 11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 f0f0e0ef4db59a7b17ff3cc10298a19a7fef74d06a5a4eade643b490d043f67e。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+ward-office-move-in 一題首練／複習為內容部新提案，不是來源標記，其他題沿用既有狀態；見 `accepted-content-role-evidence-2026-12-18.json` SHA-256 96fa5087a411bdd2eebff032dbbc788711e0fd647d3708fea903e36fbf86b2b3，側車 SHA-256 3a87b6a5d5602e2bc1d885ce1a85c9a2390080edfffc0766ba040bb0b97ce1e7。可反向還原，母語、聽審與正式 App 未驗。
+
+題前已指定新宿，三句均指轉入；p2 明說新宿而其他兩句未重述，語用待母語核。 p1 清晰及首練適用性未逐段聽審，非用戶指定排序，母語與權利/App 待核。

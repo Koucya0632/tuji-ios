@@ -126,13 +126,15 @@
           "text": "学生証用の写真を提出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.photo.draft-p1",
-          "audio": "university-international-office.photo.draft-p1.mp3"
+          "audio": "university-international-office.photo.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "学生証に使う写真を出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.photo.draft-p2",
-          "audio": "university-international-office.photo.draft-p2.mp3"
+          "audio": "university-international-office.photo.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "学生証に使う写真をお願いします。",
@@ -140,7 +142,8 @@
           "id": "university-international-office.photo.draft-p3",
           "audio": "university-international-office.photo.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "response": {
