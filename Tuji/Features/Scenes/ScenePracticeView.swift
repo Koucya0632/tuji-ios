@@ -114,6 +114,13 @@ struct ScenePracticeView: View {
         VStack(spacing: 0) {
             self.topBar(session, index: index, revealed: phase.isRevealed)
                 .background(.tujiPaper)
+            if let safety = session.visibleSafetyAfterAttempt {
+                Text(verbatim: safety.resolved(self.language))
+                    .font(.tujiBody(.strong))
+                    .foregroundStyle(.tujiInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Space.s3)
+            }
             StagedQuestionView(
                 session: session,
                 step: step,
@@ -172,6 +179,13 @@ struct ScenePracticeView: View {
         let tried: Set<String> = if case let .answeredWrong(tried) = phase { tried } else { [] }
         let revealed = phase.isRevealed
         return VStack(spacing: 0) {
+            if let safety = session.visibleSafetyAfterAttempt {
+                Text(verbatim: safety.resolved(self.language))
+                    .font(.tujiBody(.strong))
+                    .foregroundStyle(.tujiInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Space.s3)
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     switch question.kind {
@@ -477,17 +491,17 @@ extension ScenePracticeView {
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                GlossedLine(
-                    text: question.response.text,
-                    tokens: scene.gloss(question.response.text),
-                    picked: self.$glossed
-                )
-                .font(.tujiBody(.strong))
-                .foregroundStyle(.tujiInk)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if question.response.clip != nil {
-                    ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
-                }
+                    GlossedLine(
+                        text: question.response.text,
+                        tokens: scene.gloss(question.response.text),
+                        picked: self.$glossed
+                    )
+                    .font(.tujiBody(.strong))
+                    .foregroundStyle(.tujiInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if question.response.clip != nil {
+                        ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                    }
                 }
             }
             .frame(minHeight: 44)

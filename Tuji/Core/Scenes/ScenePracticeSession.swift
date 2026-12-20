@@ -96,6 +96,15 @@ final class ScenePracticeSession {
         self.currentStep.map { self.scene.questions[$0.questionIndex] }
     }
 
+    /// Current question safety only after an accepted answer, including a miss.
+    var visibleSafetyAfterAttempt: LocalizedText? {
+        guard case let .practising(_, phase) = self.phase else { return nil }
+        switch phase {
+        case .presenting: return nil
+        case .answeredWrong, .revealed: return self.currentQuestion?.safetyAfterAttempt
+        }
+    }
+
     /// 1-based position for the progress line.
     var position: (current: Int, total: Int)? {
         guard case let .practising(index, _) = self.phase else { return nil }

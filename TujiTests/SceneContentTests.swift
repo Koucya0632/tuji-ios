@@ -418,6 +418,27 @@ struct SceneContentTests {
         #expect(text.resolved(.en) == "Heat")
         #expect(text.resolved(.ja) == "Heat")
     }
+
+    @Test
+    func safetyOnlyDecodesInSchemaFour() throws {
+        let scene = try #require(self.catalog().scenes.first)
+        let url = try #require(Bundle.main.url(forResource: scene.id.rawValue, withExtension: "json"))
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var questions = try #require(json["questions"] as? [[String: Any]])
+        questions[0]["safetyAfterAttempt"] = ["zh-Hant": "安全", "zh-Hans": "安全", "en": "Safety"]
+        json["questions"] = questions
+        for version in [3, 5] {
+            json["schemaVersion"] = version
+            #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+                PracticeScene.self,
+                from: JSONSerialization.data(withJSONObject: json)
+            ) }
+        }
+        json["schemaVersion"] = 4
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].safetyAfterAttempt?.zhHant == "安全")
+    }
+
     @Test
     func actionResponseIsLocalizedAndCannotPretendToBeSpeech() throws {
         let action = #"{"action":{"zh-Hant":"傳講義","zh-Hans":"传讲义","en":"Pass the handout"}}"#
@@ -428,9 +449,11 @@ struct SceneContentTests {
         for invalid in [
             #"{"action":{"zh-Hant":"","zh-Hans":"传讲义"}}"#,
             #"{"text":"話す","action":{"zh-Hant":"傳","zh-Hans":"传"}}"#,
-            #"{"action":{"zh-Hant":"傳","zh-Hans":"传"},"audio":"a.mp3","voice":"v"}"#,
+            #"{"action":{"zh-Hant":"傳","zh-Hans":"传"},"audio":"a.mp3","voice":"v"}"#
         ] {
-            #expect(throws: DecodingError.self) { try JSONDecoder().decode(SceneResponse.self, from: Data(invalid.utf8)) }
+            #expect(throws: DecodingError.self) {
+                try JSONDecoder().decode(SceneResponse.self, from: Data(invalid.utf8))
+            }
         }
         let legacy = try JSONDecoder().decode(SceneResponse.self, from: Data(#"{"text":"押す"}"#.utf8))
         #expect(legacy.text == "押す")
@@ -438,7 +461,7 @@ struct SceneContentTests {
         #expect(legacy.clip == nil)
         let nullClip = #"{"action":{"zh-Hant":"傳","zh-Hans":"传"},"text":null,"audio":null,"voice":null}"#
         #expect(try JSONDecoder().decode(SceneResponse.self, from: Data(nullClip.utf8)).clip == nil)
-        #expect(try JSONDecoder().decode(SceneResponse.self, from: Data(#"{"text":""}"#.utf8)).text == "")
+        #expect(try JSONDecoder().decode(SceneResponse.self, from: Data(#"{"text":""}"#.utf8)).text.isEmpty)
     }
 
     @Test
@@ -449,15 +472,23 @@ struct SceneContentTests {
         var questions = try #require(json["questions"] as? [[String: Any]])
         questions[0]["response"] = ["action": ["zh-Hant": "傳講義", "zh-Hans": "传讲义", "en": "Pass the handout"]]
         json["questions"] = questions
-        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json)) }
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        ) }
         questions[0]["response"] = ["text": ""]
         json["questions"] = questions
-        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json)).questions[0].response.text == "")
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].response.text.isEmpty)
         questions[0]["response"] = ["text": "   "]
         json["questions"] = questions
-        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json)).questions[0].response.text == "   ")
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].response.text == "   ")
         json["schemaVersion"] = 4
-        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json)) }
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        ) }
         questions[0]["response"] = ["action": ["zh-Hant": "傳講義", "zh-Hans": "传讲义", "en": "Pass the handout"]]
         json["questions"] = questions
         let decoded = try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
@@ -465,10 +496,13 @@ struct SceneContentTests {
         json["destination"] = "japan"
         questions[0]["response"] = ["action": ["zh-Hant": "傳講義", "zh-Hans": "传讲义"]]
         json["questions"] = questions
-        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json)) }
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        ) }
         json["destination"] = "australia"
-        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json)).questions[0].response.action?.zhHans == "传讲义")
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].response.action?.zhHans == "传讲义")
         #expect(!SceneShelf.supportedSchemas.contains(4))
     }
-
 }

@@ -118,14 +118,53 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
         self.questions = try c.decode([SceneQuestion].self, forKey: .questions)
         self.stage = try c.decodeIfPresent(SceneStage.self, forKey: .stage)
         self.gloss = try c.decodeIfPresent([String: [GlossToken]].self, forKey: .gloss)
-        if self.schemaVersion != 4 && self.questions.contains(where: { $0.response.action != nil }) {
-            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "action responses require schema 4")
+        if self.schemaVersion != 4, self.questions.contains(where: { $0.safetyAfterAttempt != nil }) {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "safetyAfterAttempt requires schema 4"
+            )
         }
-        if self.schemaVersion == 4 && self.questions.contains(where: { $0.response.action == nil && $0.response.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
-            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "schema 4 response text must be nonempty")
+        for question in self.questions {
+            if let safety = question.safetyAfterAttempt {
+                guard safety.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+                      self.destination != .japan || safety.en != nil
+                else {
+                    throw DecodingError.dataCorruptedError(
+                        forKey: .questions,
+                        in: c,
+                        debugDescription: "safetyAfterAttempt requires nonempty localized text"
+                    )
+                }
+            }
         }
-        if self.schemaVersion == 4 && self.destination == .japan && self.questions.contains(where: { $0.response.action?.en == nil && $0.response.action != nil }) {
-            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "Japanese scene action requires English text")
+        if self.schemaVersion != 4, self.questions.contains(where: { $0.response.action != nil }) {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "action responses require schema 4"
+            )
+        }
+        if self.schemaVersion == 4,
+           self.questions
+           .contains(where: {
+               $0.response.action == nil && $0.response.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+           })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "schema 4 response text must be nonempty"
+            )
+        }
+        if self.schemaVersion == 4, self.destination == .japan,
+           self.questions.contains(where: { $0.response.action?.en == nil && $0.response.action != nil })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "Japanese scene action requires English text"
+            )
         }
     }
 
@@ -160,6 +199,8 @@ nonisolated struct SceneQuestion: Identifiable, Hashable, Decodable {
     let id: SceneQuestionID
     let kind: Kind
     let goal: LocalizedText
+    /// Safety shown only after this question receives an answer.
+    let safetyAfterAttempt: LocalizedText?
     let phrasings: [Phrasing]
     let choices: [SceneChoice]
     let response: SceneResponse
@@ -277,13 +318,26 @@ nonisolated struct SceneResponse: Hashable, Decodable {
         self.action = try c.decodeIfPresent(LocalizedText.self, forKey: .action)
         let nonblank = { (s: String) in !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if let action = self.action {
-            guard text == nil, action.all.allSatisfy(nonblank), try c.decodeIfPresent(String.self, forKey: .audio) == nil, try c.decodeIfPresent(String.self, forKey: .voice) == nil else {
-                throw DecodingError.dataCorruptedError(forKey: .action, in: c, debugDescription: "action must be nonempty and cannot include text or audio")
+            guard text == nil, action.all.allSatisfy(nonblank),
+                  try c.decodeIfPresent(String.self, forKey: .audio) == nil, try c.decodeIfPresent(
+                      String.self,
+                      forKey: .voice
+                  ) == nil
+            else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .action,
+                    in: c,
+                    debugDescription: "action must be nonempty and cannot include text or audio"
+                )
             }
             self.text = ""
         } else {
             guard let text else {
-                throw DecodingError.dataCorruptedError(forKey: .text, in: c, debugDescription: "response text must be nonempty")
+                throw DecodingError.dataCorruptedError(
+                    forKey: .text,
+                    in: c,
+                    debugDescription: "response text must be nonempty"
+                )
             }
             self.text = text
         }

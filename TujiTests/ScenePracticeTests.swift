@@ -421,6 +421,71 @@ struct ScenePracticeSessionTests {
     private let evening = { Fixture.date(2026, 11, 8, 20) }
 
     @Test
+    func safetyAppearsAfterWrongAndCorrectWithoutLeakingToNextQuestion() throws {
+        let first = Fixture.question("s.q0").replacingOccurrences(
+            of: "\"wordIds\":[]",
+            with: #""safetyAfterAttempt":{"zh-Hant":"這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。","zh-Hans":"这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。"},"wordIds":[]"#
+        )
+        let json = """
+        {"schemaVersion":4,"id":"s","revision":1,"destination":"australia",
+         "audience":{"primary":"travel"},"access":"free",
+         "title":{"zh-Hant":"t","zh-Hans":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s"},
+         "questions":[\(first),\(Fixture.question("s.q1"))]}
+        """
+        let scene = try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        let (store, directory) = self.store()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = ScenePracticeSession(scene: scene, store: store, now: self.evening, calendar: Fixture.calendar)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        session.answer("not-a-choice")
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        session.answer("b")
+        #expect(session.visibleSafetyAfterAttempt?.zhHant == "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。")
+        #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b"])))
+        session.answer("a")
+        #expect(session.visibleSafetyAfterAttempt?.zhHans == "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。")
+        session.next()
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        session.answer("b")
+        #expect(session.visibleSafetyAfterAttempt == nil)
+
+        let (secondStore, secondDirectory) = self.store()
+        defer { try? FileManager.default.removeItem(at: secondDirectory) }
+        let correct = ScenePracticeSession(
+            scene: scene,
+            store: secondStore,
+            now: self.evening,
+            calendar: Fixture.calendar
+        )
+        correct.answer("a")
+        #expect(correct.visibleSafetyAfterAttempt != nil)
+        #expect(ScenePracticeSession(
+            scene: Fixture.scene,
+            store: secondStore,
+            now: self.evening,
+            calendar: Fixture.calendar
+        ).visibleSafetyAfterAttempt == nil)
+
+        // A file where the store expects a directory makes every disk write fail.
+        let failureRoot = Fixture.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: failureRoot) }
+        try FileManager.default.createDirectory(at: failureRoot, withIntermediateDirectories: true)
+        let blocked = failureRoot.appendingPathComponent("not-a-directory")
+        try Data("fixture".utf8).write(to: blocked)
+        let failingStore = SceneProgressStore(directory: blocked)
+        failingStore.use(account: UUID())
+        let failing = ScenePracticeSession(
+            scene: scene,
+            store: failingStore,
+            now: self.evening,
+            calendar: Fixture.calendar
+        )
+        failing.answer("a")
+        #expect(failing.visibleSafetyAfterAttempt?.zhHant == "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。")
+        #expect((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil)
+    }
+
+    @Test
     func aWrongAnswerKeepsTheQuestionOpenUntilTheRightOne() {
         let (store, directory) = self.store()
         defer { try? FileManager.default.removeItem(at: directory) }

@@ -242,17 +242,17 @@ struct SceneDetailView: View {
                             .foregroundStyle(.tujiInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
-                    GlossedLine(
-                        text: question.response.text,
-                        tokens: scene.gloss(question.response.text),
-                        picked: self.$glossed
-                    )
-                    .font(.scene(15))
-                    .foregroundStyle(.tujiInk)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if question.response.clip != nil, scene.media.isReady {
-                        ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
-                    }
+                        GlossedLine(
+                            text: question.response.text,
+                            tokens: scene.gloss(question.response.text),
+                            picked: self.$glossed
+                        )
+                        .font(.scene(15))
+                        .foregroundStyle(.tujiInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if question.response.clip != nil, scene.media.isReady {
+                            ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                        }
                     }
                 }
                 .frame(minHeight: 44)

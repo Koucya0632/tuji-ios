@@ -111,6 +111,10 @@ function checkQuestion(scene, q, ids, copy) {
   if (ids.questions.has(q.id)) problem(where, "duplicate question id");
   ids.questions.add(q.id);
   checkEnum(where, "kind", q.kind, ["listening", "screen"]);
+  if (!isAbsent(q.safetyAfterAttempt)) {
+    if (scene.schemaVersion !== 4) problem(where, "safetyAfterAttempt requires schema 4");
+    checkLocalized(where, "safetyAfterAttempt", q.safetyAfterAttempt, copy);
+  }
   checkLocalized(where, "goal", q.goal, copy);
   checkLocalized(where, "explanation", q.explanation, copy);
 
