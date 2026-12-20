@@ -7,6 +7,8 @@ struct Main {
         func check(_ condition: @autoclosure () -> Bool, _ message: String) {
             guard condition() else { fatalError(message) }
         }
+        check(SceneTranscriptLabel.key(for: .japan) == "顯示日文", "Japanese transcript label")
+        check(SceneTranscriptLabel.key(for: .australia) == "顯示英文", "Australian transcript label")
         let safety = "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。"
         let safetyHans = "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。"
         func question(_ id: String, includeSafety: Bool) -> [String: Any] {

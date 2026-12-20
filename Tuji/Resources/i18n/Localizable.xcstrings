@@ -28429,6 +28429,16 @@
         }
       }
     },
+    "顯示英文" : {
+      "comment" : "Toggle: show the English transcript of an Australian scene.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show English" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "英語を表示" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示英文" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "顯示英文" } }
+      }
+    },
     "顯示日文" : {
       "comment" : "Toggle: show the Japanese transcript.",
       "extractionState" : "manual",
@@ -28449,6 +28459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示日文"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示日文"
           }
         }
       }

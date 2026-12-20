@@ -297,7 +297,10 @@ struct ScenePracticeView: View {
                         guard session.noteHint(presentation: presentation) else { return }
                         self.play(line, session: session, presentation: presentation, rate: 0.8)
                     }
-                    self.pill("顯示日文", pressed: self.showsTranscript) {
+                    self.pill(
+                        LocalizedStringKey(SceneTranscriptLabel.key(for: session.scene.destination)),
+                        pressed: self.showsTranscript
+                    ) {
                         guard session.isCurrentPresentation(presentation) else { return }
                         self.showsTranscript.toggle()
                         if self.showsTranscript { session.noteHint(presentation: presentation) }
@@ -413,7 +416,10 @@ extension ScenePracticeView {
                         Text(step.phrasing.speaker.label).font(.tujiLabel).foregroundStyle(.tujiInk2)
                         Spacer(minLength: 0)
                         if step.mode != .review, !revealed {
-                            self.pill("顯示日文", pressed: self.showsTranscript) {
+                            self.pill(
+                                LocalizedStringKey(SceneTranscriptLabel.key(for: session.scene.destination)),
+                                pressed: self.showsTranscript
+                            ) {
                                 guard session.isCurrentPresentation(presentation) else { return }
                                 self.showsTranscript.toggle()
                             }

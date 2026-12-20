@@ -79,6 +79,16 @@ nonisolated enum SceneAccess: String, Decodable {
     case lifetime
 }
 
+/// Localizable string key describing the language shown by the transcript button.
+nonisolated enum SceneTranscriptLabel {
+    static func key(for destination: Destination) -> String {
+        switch destination {
+        case .japan: "顯示日文"
+        case .australia: "顯示英文"
+        }
+    }
+}
+
 nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     let schemaVersion: Int
     let id: SceneID
