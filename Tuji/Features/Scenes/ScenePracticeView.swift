@@ -3,6 +3,22 @@
 
 import SwiftUI
 
+/// Injected by isolated UI tests; live closures do not access audio until called.
+@MainActor
+struct ScenePracticePlayback {
+    var playLine: (SpokenLine, PracticeScene, Float) -> Int
+    var sayReply: (StageReply, PracticeScene) -> Int
+    var playResponse: (SceneResponse, PracticeScene) -> Int?
+    var stop: (Int) -> Void
+
+    static let live = ScenePracticePlayback(
+        playLine: { SceneAudio.play($0, in: $1, rate: $2) },
+        sayReply: { SceneAudio.say($0, in: $1) },
+        playResponse: { SceneAudio.play($0, in: $1) },
+        stop: { SpeechService.shared.stop(requestID: $0) }
+    )
+}
+
 struct ScenePracticeView: View {
     let sceneId: SceneID
     var routeId: String?
@@ -10,8 +26,9 @@ struct ScenePracticeView: View {
     /// Nil reads `SceneLibrary`.
     var catalog: SceneCatalog?
 
+    private let playback: ScenePracticePlayback
     @State private var session: ScenePracticeSession?
-    @State private var playbackLease = ScenePlaybackLease { SpeechService.shared.stop(requestID: $0) }
+    @State private var playbackLease: ScenePlaybackLease
     @State private var showsTranscript = false
     @State private var openWord: CardWord?
     @State private var glossed: GlossToken?
@@ -21,6 +38,23 @@ struct ScenePracticeView: View {
     @Environment(WordsStore.self) private var words
     @Environment(\.dismiss) private var dismiss
     @Environment(StudyFocus.self) private var studyFocus
+
+    init(
+        sceneId: SceneID,
+        routeId: String? = nil,
+        user: SessionUser?,
+        catalog: SceneCatalog? = nil,
+        injectedSession: ScenePracticeSession? = nil,
+        playback: ScenePracticePlayback = .live
+    ) {
+        self.sceneId = sceneId
+        self.routeId = routeId
+        self.user = user
+        self.catalog = catalog
+        self.playback = playback
+        self._session = State(initialValue: injectedSession)
+        self._playbackLease = State(initialValue: ScenePlaybackLease(stop: playback.stop))
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -111,7 +145,7 @@ struct ScenePracticeView: View {
 
     private func play(_ line: SpokenLine, session: ScenePracticeSession, presentation: UUID, rate: Float = 1) {
         guard session.isCurrentPresentation(presentation) else { return }
-        let request = SceneAudio.play(line, in: session.scene, rate: rate)
+        let request = self.playback.playLine(line, session.scene, rate)
         self.playbackLease.retain(request, presentation: presentation)
     }
 
@@ -212,7 +246,7 @@ struct ScenePracticeView: View {
                 playLine: { line, rate in self.play(line, session: session, presentation: presentation, rate: rate) },
                 sayReply: { reply in
                     guard session.isCurrentPresentation(presentation) else { return }
-                    let request = SceneAudio.say(reply, in: session.scene)
+                    let request = self.playback.sayReply(reply, session.scene)
                     self.playbackLease.retain(request, presentation: presentation)
                 },
                 openWord: { self.openWord = $0 }
@@ -311,6 +345,7 @@ struct ScenePracticeView: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("scene-next")
                 .padding(.horizontal, Space.s3)
                 .padding(.bottom, Space.s3)
             }
@@ -450,6 +485,7 @@ struct ScenePracticeView: View {
                 .buttonStyle(.plain)
                 .allowsHitTesting(!isTried && !revealed)
                 .accessibilityValue(isTried ? Text("答錯") : revealed ? Text("正確") : Text(verbatim: ""))
+                .accessibilityIdentifier("scene-choice-\(choice.id)")
             }
         }
     }
@@ -601,11 +637,13 @@ extension ScenePracticeView {
                 .padding(.trailing, 10)
             self.rule
             Text(LocalizedStringKey(question.response.action == nil ? "你可以回" : "你可以做"))
+                .accessibilityIdentifier("scene-response-label")
                 .font(.scene(13, bold: false))
                 .foregroundStyle(.tujiInk3)
             HStack(spacing: Space.s2) {
                 if let action = question.response.action {
                     Text(verbatim: action.resolved(self.language))
+                        .accessibilityIdentifier("scene-response-action")
                         .font(.tujiBody(.strong))
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -621,10 +659,11 @@ extension ScenePracticeView {
                     if question.response.clip != nil {
                         ScenePlayButton(label: "播放回應", fill: nil) {
                             guard session.canReplayResponse(presentation: presentation) else { return }
-                            if let request = SceneAudio.play(question.response, in: scene) {
+                            if let request = self.playback.playResponse(question.response, scene) {
                                 self.playbackLease.retain(request, presentation: presentation)
                             }
                         }
+                        .accessibilityIdentifier("scene-response-play")
                     }
                 }
             }

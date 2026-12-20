@@ -1,0 +1,9 @@
+# Isolated ScenePracticeView UI test host
+
+This separate test-only iOS simulator host compiles the production `ScenePracticeView`, decoder, planner, session and progress store. `HostApp.swift` injects the session and a fake playback sink; `HostStubs.swift` provides deliberately limited app-shell/UI stand-ins. The stand-in `SpeechService` and `SceneAudio` trap if called. No Tuji app entry point, network client or AV/audio implementation is included. The fixture is copied byte-for-byte from the content worktree; its SHA is checked on launch.
+
+The raw fixture must fail real decoding due to missing `wordIds`. Only inside memory, the host supplies empty arrays for the five missing fields as a **test scaffold**, never as content or release-ready data. The four UI tests cover first/review and Traditional/Simplified Chinese through all six questions: before/wrong hide the response label and action, a correct retry reveals the right action and has no response playback control, next clears the old response, and questions 04/06 expose a spoken-response control wired to a counted fake. The action text duplicates a choice, so assertions use distinct response accessibility identifiers.
+
+Run `scripts/scenes/ui-host/run.sh` from any directory with Xcode, XcodeGen and the iOS 26.3 simulator runtime installed. It generates a disposable project and creates its own simulator; it refuses to overwrite a pre-existing generated project, then removes only its own project, derived data and simulator. It does not open the Tuji app or invoke audio playback.
+
+The host substitutes app-shell styles, word details, staged/screens and speech, so it does not validate real word data, media rights, actual audio, VoiceOver, dynamic type, full app integration, production catalog or release readiness. The production shelf remains schema 3. Fixture text is a candidate, not authorization to publish.
