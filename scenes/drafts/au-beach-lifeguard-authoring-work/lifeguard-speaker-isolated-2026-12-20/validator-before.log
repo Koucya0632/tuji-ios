@@ -1,0 +1,25 @@
+exit 1
+au-beach-lifeguard.between-flags.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.between-flags.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.between-flags.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.between-flags: wordIds must be an array
+au-beach-lifeguard.rip-warning.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.rip-warning.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.rip-warning.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.rip-warning: wordIds must be an array
+au-beach-lifeguard.closed.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.closed.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.closed.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.closed: wordIds must be an array
+au-beach-lifeguard.help.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.help.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.help.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.help: wordIds must be an array
+au-beach-lifeguard.return-flags.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.return-flags.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.return-flags.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.return-flags: wordIds must be an array
+au-beach-lifeguard.safety-signs.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.safety-signs.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.safety-signs.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-beach-lifeguard.safety-signs: wordIds must be an array

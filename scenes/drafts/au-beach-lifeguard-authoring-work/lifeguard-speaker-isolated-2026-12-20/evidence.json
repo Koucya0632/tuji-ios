@@ -1,0 +1,139 @@
+{
+  "status": "isolated draft; schema3 rejects lifeguard; never publish",
+  "before_sha256": "408d78037ab7620fd4484ee68db5692ff818c56f86efa81da6b0478ab875d3de",
+  "after_sha256": "32c392d7067e28d806aeb6cb3018cee9642898fae411d53c10f62807b909b85d",
+  "source_sha256": "069e19b60f52d980f54b1477b9ec77c04465512c97485b4e20f75406f3936d2b",
+  "source_path": "docs/content/scenes-three-audiences/native-au-beach-lightweight-v2-2026-12-11/DO-NOT-SHIP-candidate.json",
+  "reversible_diff": "remove only speaker from listed 18 phrasings; all other JSON values equal main scene",
+  "entries": [
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "id": "au-beach-lifeguard.between-flags.p1",
+      "text": "Please swim between the red and yellow flags.",
+      "source_pointer": "/scene_candidate/questions/0/phrasings/0",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "id": "au-beach-lifeguard.between-flags.p2",
+      "text": "Stay between the red and yellow flags when you swim.",
+      "source_pointer": "/scene_candidate/questions/0/phrasings/1",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "id": "au-beach-lifeguard.between-flags.p3",
+      "text": "Swim in between those red and yellow flags, please.",
+      "source_pointer": "/scene_candidate/questions/0/phrasings/2",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "id": "au-beach-lifeguard.rip-warning.p1",
+      "text": "There’s a rip over there.",
+      "source_pointer": "/scene_candidate/questions/1/phrasings/0",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "id": "au-beach-lifeguard.rip-warning.p2",
+      "text": "There’s a rip current over there.",
+      "source_pointer": "/scene_candidate/questions/1/phrasings/1",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "id": "au-beach-lifeguard.rip-warning.p3",
+      "text": "That area over there has a rip.",
+      "source_pointer": "/scene_candidate/questions/1/phrasings/2",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "id": "au-beach-lifeguard.closed.p1",
+      "text": "The beach is closed. Please don’t enter the water.",
+      "source_pointer": "/scene_candidate/questions/2/phrasings/0",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "id": "au-beach-lifeguard.closed.p2",
+      "text": "The beach is closed, so stay out of the water.",
+      "source_pointer": "/scene_candidate/questions/2/phrasings/1",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "id": "au-beach-lifeguard.closed.p3",
+      "text": "The beach is closed. Don’t go into the water.",
+      "source_pointer": "/scene_candidate/questions/2/phrasings/2",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "id": "au-beach-lifeguard.help.p1",
+      "text": "If you need help, raise your arm and call out.",
+      "source_pointer": "/scene_candidate/questions/3/phrasings/0",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "id": "au-beach-lifeguard.help.p2",
+      "text": "Raise your arm and call out if you need help.",
+      "source_pointer": "/scene_candidate/questions/3/phrasings/1",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "id": "au-beach-lifeguard.help.p3",
+      "text": "If you need help, put your arm up and call out.",
+      "source_pointer": "/scene_candidate/questions/3/phrasings/2",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "id": "au-beach-lifeguard.return-flags.p1",
+      "text": "Please come back between the flags.",
+      "source_pointer": "/scene_candidate/questions/4/phrasings/0",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "id": "au-beach-lifeguard.return-flags.p2",
+      "text": "Come back to the area between the flags, please.",
+      "source_pointer": "/scene_candidate/questions/4/phrasings/1",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "id": "au-beach-lifeguard.return-flags.p3",
+      "text": "Please return to the area between the flags.",
+      "source_pointer": "/scene_candidate/questions/4/phrasings/2",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "id": "au-beach-lifeguard.safety-signs.p1",
+      "text": "Check the safety signs before you go in.",
+      "source_pointer": "/scene_candidate/questions/5/phrasings/0",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "id": "au-beach-lifeguard.safety-signs.p2",
+      "text": "Please read the safety signs before entering the water.",
+      "source_pointer": "/scene_candidate/questions/5/phrasings/1",
+      "speaker": "lifeguard"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "id": "au-beach-lifeguard.safety-signs.p3",
+      "text": "Before you go in, check the beach safety signs.",
+      "source_pointer": "/scene_candidate/questions/5/phrasings/2",
+      "speaker": "lifeguard"
+    }
+  ],
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "scope": "Source candidate identifies lifeguard; no schema4 activation, no formal integration, no claim of asset rights, audio review, UI or skip implementation."
+}
