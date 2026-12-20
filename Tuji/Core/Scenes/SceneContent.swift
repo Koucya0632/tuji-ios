@@ -154,6 +154,12 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
         self.questions = try c.decode([SceneQuestion].self, forKey: .questions)
         self.stage = try c.decodeIfPresent(SceneStage.self, forKey: .stage)
         self.gloss = try c.decodeIfPresent([String: [GlossToken]].self, forKey: .gloss)
+        try self.validateReadOnlyAndContext(c)
+        try self.validateSchemaSpeakersAndSafety(c)
+        try self.validateSafetyAndResponse(c)
+    }
+
+    private func validateReadOnlyAndContext(_ c: KeyedDecodingContainer<CodingKeys>) throws {
         if self.schemaVersion != 4, self.questions.contains(where: { $0.beforeQuestion != nil }) {
             throw DecodingError.dataCorruptedError(
                 forKey: .questions,
@@ -205,6 +211,9 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 }
             }
         }
+    }
+
+    private func validateSchemaSpeakersAndSafety(_ c: KeyedDecodingContainer<CodingKeys>) throws {
         if self.schemaVersion != 4, self.questions.contains(where: { $0.safetyAfterAttempt != nil }) {
             throw DecodingError.dataCorruptedError(
                 forKey: .questions,
@@ -293,6 +302,9 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "stationStaff speaker requires schema 4"
             )
         }
+    }
+
+    private func validateSafetyAndResponse(_ c: KeyedDecodingContainer<CodingKeys>) throws {
         for question in self.questions {
             if let safety = question.safetyAfterAttempt {
                 guard safety.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),

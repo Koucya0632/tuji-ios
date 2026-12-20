@@ -70,7 +70,11 @@ private nonisolated enum Fixture {
             #""\#(id)":{"background":"bg","replies":[\#(replies)],"machine":{"kind":"payment"}}"#
         }.joined(separator: ",")
         let json = #"{"schemaVersion":3,"id":"s","revision":1,"destination":"japan","audience":{"primary":"travel"},"access":"free","title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},"questions":[\#(["s.q0", "s.q1", "s.q2"].map(question).joined(separator: ","))],"stage":{"routes":[],"steps":{\#(steps)}}}"#
-        return try! JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        do {
+            return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        } catch {
+            preconditionFailure("fixture scene does not decode: \(error)")
+        }
     }()
 
     static func temporaryDirectory() -> URL {
