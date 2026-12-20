@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面主租客": {
+      "comment": "Fictional scene head tenant role; no legal or residence status implied.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head tenant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主たる借主"
+          }
+        }
+      }
+    },
+    "主租客說了什麼？": {
+      "comment": "Fictional scene head tenant role; no legal or residence status implied.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the head tenant say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主たる借主は何と言いましたか？"
+          }
+        }
+      }
+    },
     "場面導師": {
       "comment": "Scene tutor role, distinct from other speakers.",
       "extractionState": "manual",

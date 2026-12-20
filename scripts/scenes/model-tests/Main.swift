@@ -293,6 +293,42 @@ struct Main {
                 fatalError("non-schema4 accepted tutor")
             } catch is DecodingError {}
         }
+        var headTenantJSON = sceneJSON
+        var headTenantQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var headTenantPhrasings = headTenantQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in headTenantPhrasings.indices {
+            headTenantPhrasings[i]["speaker"] = "headTenant"
+        }
+        headTenantQuestions[0]["phrasings"] = headTenantPhrasings
+        headTenantJSON["questions"] = headTenantQuestions
+        let headTenantScene = try decode(headTenantJSON)
+        check(headTenantScene.hasUnsupportedWalkSpeaker, "headTenant walk restriction missing")
+        check(headTenantScene.questions[0].firstPhrasing?.speaker == .headTenant, "first headTenant speaker missing")
+        check(
+            headTenantScene.questions[0].phrasings.filter { $0.role == .review }
+                .allSatisfy { $0.speaker == .headTenant },
+            "review headTenant speaker missing"
+        )
+        let headTenantQuestion = headTenantScene.questions[0]
+        let firstHeadTenant = ScenePractice.phrasing(
+            for: headTenantQuestion,
+            progress: QuestionProgress(),
+            mode: .first
+        )
+        var dueHeadTenant = QuestionProgress()
+        dueHeadTenant.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewHeadTenant = ScenePractice.phrasing(for: headTenantQuestion, progress: dueHeadTenant, mode: .review)
+        check(
+            firstHeadTenant?.speaker == .headTenant && reviewHeadTenant?.speaker == .headTenant,
+            "headTenant speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            headTenantJSON["schemaVersion"] = schema
+            do { _ = try decode(headTenantJSON)
+                fatalError("non-schema4 accepted headTenant")
+            } catch is DecodingError {}
+        }
+        check(Phrasing.Speaker.headTenant != .guest, "headTenant and guest must be distinct")
         check(Phrasing.Speaker.tutor != .staff, "tutor and staff must be distinct")
         check(Phrasing.Speaker.guest != .customer, "guest and customer must be distinct")
         check(Phrasing.Speaker.supervisor != .manager, "supervisor and manager must be distinct")
