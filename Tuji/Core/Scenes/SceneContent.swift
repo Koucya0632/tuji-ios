@@ -199,6 +199,15 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "customer speaker requires schema 4"
             )
         }
+        if self.schemaVersion != 4,
+           self.questions.contains(where: { $0.phrasings.contains(where: { $0.speaker == .manager }) })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "manager speaker requires schema 4"
+            )
+        }
         for question in self.questions {
             if let safety = question.safetyAfterAttempt {
                 guard safety.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
@@ -247,7 +256,10 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     }
 
     var hasUnsupportedWalkSpeaker: Bool {
-        self.questions.contains { $0.phrasings.contains { $0.speaker == .lifeguard || $0.speaker == .customer } }
+        self.questions
+            .contains {
+                $0.phrasings.contains { $0.speaker == .lifeguard || $0.speaker == .customer || $0.speaker == .manager }
+            }
     }
 
     func stageStep(_ question: SceneQuestionID) -> StageStep? {
@@ -325,6 +337,7 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         case staff
         case lifeguard
         case customer
+        case manager
         case register
         case screen
     }

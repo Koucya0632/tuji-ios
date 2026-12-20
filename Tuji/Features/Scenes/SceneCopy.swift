@@ -29,6 +29,7 @@ extension Phrasing.Speaker {
         case .staff: "職員"
         case .lifeguard: "救生員"
         case .customer: "場面顧客"
+        case .manager: "場面主管"
         case .register: "收銀機"
         case .screen: "螢幕"
         }
@@ -41,6 +42,7 @@ extension Phrasing.Speaker {
         case .staff: "職員在問什麼？"
         case .lifeguard: "救生員說了什麼？"
         case .customer: "客人說了什麼？"
+        case .manager: "主管說了什麼？"
         case .register: "收銀機在問什麼？"
         case .screen: "畫面上要按哪一個？"
         }
@@ -48,7 +50,7 @@ extension Phrasing.Speaker {
 
     var symbol: String {
         switch self {
-        case .clerk, .staff, .lifeguard, .customer: "person.fill"
+        case .clerk, .staff, .lifeguard, .customer, .manager: "person.fill"
         case .register: "printer.fill"
         case .screen: "rectangle.portrait"
         }

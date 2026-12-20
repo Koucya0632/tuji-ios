@@ -158,6 +158,43 @@ struct Main {
                 fatalError("non-schema4 accepted customer")
             } catch is DecodingError {}
         }
+        var managerJSON = sceneJSON
+        var managerQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var managerPhrasings = managerQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in managerPhrasings.indices {
+            managerPhrasings[i]["speaker"] = "manager"
+        }
+        managerQuestions[0]["phrasings"] = managerPhrasings
+        managerJSON["questions"] = managerQuestions
+        let managerScene = try decode(managerJSON)
+        check(managerScene.hasUnsupportedWalkSpeaker, "manager walk restriction missing")
+        check(managerScene.questions[0].firstPhrasing?.speaker == .manager, "first manager speaker missing")
+        check(
+            managerScene.questions[0].phrasings.filter { $0.role == .review }.allSatisfy { $0.speaker == .manager },
+            "review manager speaker missing"
+        )
+        let managerQuestion = managerScene.questions[0]
+        let firstManager = ScenePractice.phrasing(for: managerQuestion, progress: QuestionProgress(), mode: .first)
+        var dueManager = QuestionProgress()
+        dueManager.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewManager = ScenePractice.phrasing(for: managerQuestion, progress: dueManager, mode: .review)
+        check(
+            firstManager?.speaker == .manager && reviewManager?.speaker == .manager,
+            "manager speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            managerJSON["schemaVersion"] = schema
+            do { _ = try decode(managerJSON)
+                fatalError("non-schema4 accepted manager")
+            } catch is DecodingError {}
+        }
+        managerJSON["schemaVersion"] = 4
+        managerPhrasings[0]["speaker"] = "supervisor"
+        managerQuestions[0]["phrasings"] = managerPhrasings
+        managerJSON["questions"] = managerQuestions
+        do { _ = try decode(managerJSON)
+            fatalError("supervisor silently treated as manager")
+        } catch is DecodingError {}
         let scene = try decode(sceneJSON)
         sceneJSON["schemaVersion"] = 3
         do { _ = try decode(sceneJSON)

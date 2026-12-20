@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面主管" : {
+      "comment" : "Scene practice and detail speaker: manager.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Manager" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上司" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "主管" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "主管" } }
+      }
+    },
+    "主管說了什麼？" : {
+      "comment" : "Listening question: what did the manager say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the manager say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上司は何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "主管说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "主管說了什麼？" } }
+      }
+    },
     "場面顧客" : {
       "comment" : "Scene practice and detail speaker: customer.",
       "extractionState" : "manual",

@@ -103,6 +103,34 @@ struct SceneWalkOfferTests {
     }
 
     @Test
+    func managerNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-manager", speakers: ["staff", "manager"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let manager = Self.scene("manager-detail", speakers: ["manager", "manager"], schema: 4)
+        #expect(manager.questions[0].lookSpeaker == .manager)
+    }
+
+    @Test
+    func mixedCustomerAndManagerNeverBecomeWalkPartner() {
+        let mixed = Self.scene("mixed-customer-manager", speakers: ["customer", "manager"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+    }
+
+    @Test
     func hiddenBelowOneReplysCeiling() {
         #expect(!SceneWalkOffer.canOffer(
             Self.entry(available: 4), scene: self.konbini, hasLifetime: true, on: .done, finished: []
