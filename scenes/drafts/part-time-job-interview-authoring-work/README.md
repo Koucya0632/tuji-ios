@@ -62,3 +62,7 @@
 回應音檔接線（主稿）：5 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 ee49f89503204ab923434b8ff491db9d2e19c0f46190a3c303af8796e2317829，現版 ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 f630660a6d3468358c662ed5062539e20321d912ff712ad75fa5f726bc536009）；側車 `review-sidecar.json` SHA-256 b891aa022d4662819b97cc4dd56d8013063da178362e24ac3acdd097dfac4f47。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
+
+### 12/20 口頭確認完整場面隔離候選
+
+目前 `scene-working.json` 仍保留舊示卡題 `part-time-job-interview.residence`；使用者授權按建議處理的是不同的口頭確認新題，不將舊題審稿、音檔或進度轉用。完整[隔離場面候選](residence-oral-scene-isolated-2026-12-20/scene-candidate.json) SHA `c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a`；[版本及還原證據](residence-oral-scene-isolated-2026-12-20/evidence.json) SHA `2f4245e39a09493a2da8ca214570a8c6c5600b470bf323e25b27337b179769d6`；[官方來源限定補核](residence-oral-scene-isolated-2026-12-20/official-scope-supplement-2026-12-20.md) SHA `d624397d5058d5e97131529422fe61fd55f55e990831466d85c8ad5b66e13a9f`。該候選尚不可發布：新題/選項 ID、歷史進度、日語母語及專業、四段新聲音與混音、權利、題前防洩答與實際顯示時序和 App 仍待核；入管資料本次僅搜尋摘錄，不能冒稱直接讀到正文。既有側車與舊 pin 保留歷史，不因本入口轉移任何採用範圍。
