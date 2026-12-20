@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "你可以做" : {
+      "comment" : "Scene practice: introduce an action response, without claiming it happened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You can do" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "できること" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你可以做" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "你可以做" } }
+      }
+    },
+    "動作" : {
+      "comment" : "Scene detail: an action response, not a spoken reply.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Action" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "動作" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "动作" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "動作" } }
+      }
+    },
     "好" : {
       "comment" : "Dismiss the pronunciation failure prompt.",
       "localizations" : {

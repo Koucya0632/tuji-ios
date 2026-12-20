@@ -18,6 +18,7 @@ const { values: args } = parseArgs({
   options: {
     dir: { type: "string", default: path.join(repoRoot, "scenes") },
     words: { type: "string" },
+    "allow-schema4": { type: "boolean", default: false },
   },
 });
 const dir = path.resolve(args.dir);
@@ -153,8 +154,13 @@ function checkQuestion(scene, q, ids, copy) {
   }
 
   const r = q.response;
-  if (!isString(r?.text)) problem(where, "response.text missing");
-  else if (r.text === "") problem(where, "response.text is empty");
+  const hasAction = !isAbsent(r?.action);
+  if (hasAction) {
+    if (scene.schemaVersion !== 4) problem(where, "response.action requires schema 4");
+    if (!isAbsent(r?.text) || !isAbsent(r?.audio) || !isAbsent(r?.voice)) problem(where, "response.action cannot include text, audio or voice");
+    checkLocalized(where, "response.action", r.action, copy);
+  } else if (!isString(r?.text)) problem(where, "response.text missing");
+  else if (scene.schemaVersion === 3 ? r.text === "" : r.text.trim() === "") problem(where, "response.text is empty");
   if (isAbsent(r?.audio) !== isAbsent(r?.voice)) problem(where, "response audio and voice must be both set or both null");
   if (!isAbsent(r?.audio) && r.audio !== `${q.id}.response.mp3`) {
     problem(where, `response audio must be ${q.id}.response.mp3, got ${r.audio}`);
@@ -171,7 +177,7 @@ function checkQuestion(scene, q, ids, copy) {
 
 function checkScene(file, scene, ids) {
   const where = file;
-  if (scene.schemaVersion !== SCHEMA_VERSION) problem(where, `schemaVersion must be ${SCHEMA_VERSION}, got ${scene.schemaVersion}`);
+  if (scene.schemaVersion !== SCHEMA_VERSION && !(args["allow-schema4"] && scene.schemaVersion === 4)) problem(where, `schemaVersion must be ${SCHEMA_VERSION}, got ${scene.schemaVersion}`);
   if (scene.id !== path.basename(file, ".json")) problem(where, `id ${JSON.stringify(scene.id)} must match the file name`);
   if (!Number.isInteger(scene.revision)) problem(where, "revision must be an integer");
   checkEnum(where, "destination", scene.destination, Object.keys(DESTINATIONS));

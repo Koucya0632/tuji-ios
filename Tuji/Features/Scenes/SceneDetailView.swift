@@ -232,10 +232,16 @@ struct SceneDetailView: View {
                         .padding(.vertical, 6)
                 }
                 HStack(spacing: Space.s2) {
-                    Text("回應")
+                    Text(LocalizedStringKey(question.response.action == nil ? "回應" : "動作"))
                         .font(.tujiLabel)
                         .foregroundStyle(.tujiInk3)
-                        .frame(width: 28, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let action = question.response.action {
+                        Text(verbatim: action.resolved(self.language))
+                            .font(.scene(15))
+                            .foregroundStyle(.tujiInk)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
                     GlossedLine(
                         text: question.response.text,
                         tokens: scene.gloss(question.response.text),
@@ -246,6 +252,7 @@ struct SceneDetailView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if question.response.clip != nil, scene.media.isReady {
                         ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                    }
                     }
                 }
                 .frame(minHeight: 44)

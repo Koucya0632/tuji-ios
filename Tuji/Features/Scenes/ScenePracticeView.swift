@@ -467,10 +467,16 @@ extension ScenePracticeView {
                 .padding(.top, Space.s2)
                 .padding(.trailing, 10)
             self.rule
-            Text("你可以回")
+            Text(LocalizedStringKey(question.response.action == nil ? "你可以回" : "你可以做"))
                 .font(.scene(13, bold: false))
                 .foregroundStyle(.tujiInk3)
             HStack(spacing: Space.s2) {
+                if let action = question.response.action {
+                    Text(verbatim: action.resolved(self.language))
+                        .font(.tujiBody(.strong))
+                        .foregroundStyle(.tujiInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
                 GlossedLine(
                     text: question.response.text,
                     tokens: scene.gloss(question.response.text),
@@ -481,6 +487,7 @@ extension ScenePracticeView {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if question.response.clip != nil {
                     ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                }
                 }
             }
             .frame(minHeight: 44)

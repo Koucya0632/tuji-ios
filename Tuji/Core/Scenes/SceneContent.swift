@@ -105,6 +105,30 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
         case schemaVersion, id, revision, destination, audience, access, title, summary, questions, stage, gloss
     }
 
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.schemaVersion = try c.decode(Int.self, forKey: .schemaVersion)
+        self.id = try c.decode(SceneID.self, forKey: .id)
+        self.revision = try c.decode(Int.self, forKey: .revision)
+        self.destination = try c.decode(Destination.self, forKey: .destination)
+        self.audience = try c.decode(SceneAudiences.self, forKey: .audience)
+        self.access = try c.decode(SceneAccess.self, forKey: .access)
+        self.title = try c.decode(LocalizedText.self, forKey: .title)
+        self.summary = try c.decode(LocalizedText.self, forKey: .summary)
+        self.questions = try c.decode([SceneQuestion].self, forKey: .questions)
+        self.stage = try c.decodeIfPresent(SceneStage.self, forKey: .stage)
+        self.gloss = try c.decodeIfPresent([String: [GlossToken]].self, forKey: .gloss)
+        if self.schemaVersion != 4 && self.questions.contains(where: { $0.response.action != nil }) {
+            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "action responses require schema 4")
+        }
+        if self.schemaVersion == 4 && self.questions.contains(where: { $0.response.action == nil && $0.response.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "schema 4 response text must be nonempty")
+        }
+        if self.schemaVersion == 4 && self.destination == .japan && self.questions.contains(where: { $0.response.action?.en == nil && $0.response.action != nil }) {
+            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "Japanese scene action requires English text")
+        }
+    }
+
     func stageStep(_ question: SceneQuestionID) -> StageStep? {
         self.stage?.steps[question.rawValue]
     }
@@ -233,6 +257,8 @@ nonisolated struct SceneChoice: Identifiable, Hashable, Decodable {
 nonisolated struct SceneResponse: Hashable, Decodable {
     /// What to say, or the label of the button to press.
     let text: String
+    /// A localized action to show after answering; never a recorded line.
+    let action: LocalizedText?
     /// Nil when the answer is a button press with nothing to say.
     let clip: Clip?
 
@@ -242,12 +268,25 @@ nonisolated struct SceneResponse: Hashable, Decodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case text, audio, voice
+        case text, action, audio, voice
     }
 
     init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try c.decode(String.self, forKey: .text)
+        let text = try c.decodeIfPresent(String.self, forKey: .text)
+        self.action = try c.decodeIfPresent(LocalizedText.self, forKey: .action)
+        let nonblank = { (s: String) in !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        if let action = self.action {
+            guard text == nil, action.all.allSatisfy(nonblank), try c.decodeIfPresent(String.self, forKey: .audio) == nil, try c.decodeIfPresent(String.self, forKey: .voice) == nil else {
+                throw DecodingError.dataCorruptedError(forKey: .action, in: c, debugDescription: "action must be nonempty and cannot include text or audio")
+            }
+            self.text = ""
+        } else {
+            guard let text else {
+                throw DecodingError.dataCorruptedError(forKey: .text, in: c, debugDescription: "response text must be nonempty")
+            }
+            self.text = text
+        }
         let audio = try c.decodeIfPresent(String.self, forKey: .audio)
         let voice = try c.decodeIfPresent(String.self, forKey: .voice)
         switch (audio, voice) {
