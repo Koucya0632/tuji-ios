@@ -30,7 +30,8 @@ xcodebuild -project "$project" -scheme IsolatedSceneHost -configuration Debug \
 device="$(xcrun simctl create 'Tuji isolated no-audio UI test' com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-3)"
 if [ "${SCENE_UI_READ_FAILURE_ONLY:-0}" = 1 ]; then
   set -- -only-testing:IsolatedSceneUITests/ScenePracticeUITests/testCorruptProgressShowsErrorAndCanRetryAfterRepair \
-    -only-testing:IsolatedSceneUITests/ScenePracticeUITests/testOldRetryCannotReopenAfterAccountABA
+    -only-testing:IsolatedSceneUITests/ScenePracticeUITests/testOldRetryCannotReopenAfterAccountABA \
+    -only-testing:IsolatedSceneUITests/ScenePracticeUITests/testUnrecoverableReadFailureCanExit
 fi
 xcodebuild -project "$project" -scheme IsolatedSceneHost -configuration Debug \
   -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$derived" \

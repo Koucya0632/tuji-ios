@@ -98,6 +98,8 @@ struct ScenePracticeView: View {
                         .accessibilityIdentifier("scene-progress-read-error")
                     Button("重試") { self.startPractice(isRetry: true) }
                         .accessibilityIdentifier("scene-progress-read-retry")
+                    Button("返回") { self.dismiss() }
+                        .accessibilityIdentifier("scene-progress-read-exit")
                 }
                 .padding()
             } else {

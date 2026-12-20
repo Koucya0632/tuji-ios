@@ -12,6 +12,7 @@ final class HostModel {
     let account: UUID
     let progressFile: URL
     let readFailure: Bool
+    var showErrorPage = true
     var responseCalls = 0
     private var request = 0
     var requestCount: Int { request }
@@ -181,16 +182,13 @@ struct IsolatedSceneHost: App {
                         SceneWalkRecapGoalText(question: model.session.scene.questions[0], language: .ja)
                         SceneWalkRecapGoalText(question: model.session.scene.questions[1], language: .ja)
                     }
+                } else if model.readFailure {
+                    NavigationStack {
+                        Text("host parent").accessibilityIdentifier("host-parent")
+                            .navigationDestination(isPresented: $model.showErrorPage) { practice }
+                    }
                 } else {
-                    ScenePracticeView(
-                        sceneId: SceneID(rawValue: "au-tutorial"),
-                        user: model.readFailure ? SessionUser(id: model.account) : nil,
-                        catalog: model.readFailure ? SceneCatalog(testScene: model.scene) : nil,
-                        injectedSession: model.readFailure ? nil : model.session,
-                        playback: model.playback,
-                        progressStore: model.store
-                    )
-                    .environment(model.settings).environment(model.words).environment(model.focus)
+                    practice
                 }
                 Text("fake response calls: \(model.responseCalls)")
                     .accessibilityIdentifier("fake-response-calls").allowsHitTesting(false)
@@ -209,5 +207,17 @@ struct IsolatedSceneHost: App {
                 }
             }
         }
+    }
+
+    private var practice: some View {
+        ScenePracticeView(
+            sceneId: SceneID(rawValue: "au-tutorial"),
+            user: model.readFailure ? SessionUser(id: model.account) : nil,
+            catalog: model.readFailure ? SceneCatalog(testScene: model.scene) : nil,
+            injectedSession: model.readFailure ? nil : model.session,
+            playback: model.playback,
+            progressStore: model.store
+        )
+        .environment(model.settings).environment(model.words).environment(model.focus)
     }
 }
