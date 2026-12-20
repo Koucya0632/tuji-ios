@@ -116,7 +116,8 @@ final class ScenePracticeSession {
 
     /// Current question safety only after an accepted answer, including a miss.
     private var ownsStore: Bool {
-        !self.closed && self.ownerAccount != nil && self.ownerAccount == self.store.accountId && self.ownerEpoch == self
+        !self.closed && !self.store.progressReadFailed && self.ownerAccount != nil && self.ownerAccount == self.store
+            .accountId && self.ownerEpoch == self
             .store
             .ownerEpoch && self.practiceEpoch == self.store.practiceEpoch
     }

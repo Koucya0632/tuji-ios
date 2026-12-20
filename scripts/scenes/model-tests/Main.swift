@@ -1214,13 +1214,37 @@ struct Main {
         check(ownershipStore.book == signedOutBook, "reset session mutated store")
 
         let blocked = dir.appendingPathComponent("blocked")
-        try Data("x".utf8).write(to: blocked)
+        try FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
         let failure = SceneProgressStore(directory: blocked)
         failure.use(account: UUID())
+        try FileManager.default.removeItem(at: blocked)
+        try Data("x".utf8).write(to: blocked)
         let failed = ScenePracticeSession(scene: scene, store: failure)
         check(failed.answer("a", presentation: failed.presentationID), "failed-store answer")
         check(failed.visibleSafetyAfterAttempt?.zhHant == safety, "failed-store safety hidden")
         check((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil, "failure fixture invalid")
+        let corruptDirectory = dir.appendingPathComponent("corrupt")
+        try FileManager.default.createDirectory(at: corruptDirectory, withIntermediateDirectories: true)
+        let corruptAccount = UUID()
+        let corruptFile = corruptDirectory.appendingPathComponent(corruptAccount.uuidString.lowercased() + ".json")
+        let corruptBytes = Data("{broken".utf8)
+        try corruptBytes.write(to: corruptFile)
+        let corrupt = SceneProgressStore(directory: corruptDirectory)
+        corrupt.use(account: corruptAccount)
+        check(corrupt.progressReadFailed, "corrupt book not rejected")
+        corrupt.update { $0.finishedScenes.insert(scene.id) }
+        let corruptSession = ScenePracticeSession(scene: scene, store: corrupt)
+        check(
+            !corruptSession.answer("a", presentation: corruptSession.presentationID),
+            "corrupt store accepted an answer"
+        )
+        let afterCorrupt = try Data(contentsOf: corruptFile)
+        check(afterCorrupt == corruptBytes, "corrupt bytes overwritten")
+        let restored = try JSONEncoder().encode(SceneProgressBook())
+        try restored.write(to: corruptFile)
+        corrupt.use(account: corruptAccount)
+        check(!corrupt.progressReadFailed, "read retry did not recover")
+        check(!corruptSession.answer("a", presentation: corruptSession.presentationID), "retry revived old session")
         print(
             "ok real SceneContent/Session/ProgressStore: schema guard, safety, stale events, retry, A-B-A ownership, reset, write failure"
         )
