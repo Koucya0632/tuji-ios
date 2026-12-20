@@ -139,6 +139,153 @@ struct Main {
         } catch is DecodingError {}
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }
+        // Synthetic before-question contexts, including a screen and staged machine.
+        let context: [String: Any] = ["zh-Hant": "context", "zh-Hans": "context"]
+        var contextQ0 = question("s.q0", includeSafety: true)
+        contextQ0["beforeQuestion"] = context
+        var contextQ1 = question("s.q1", includeSafety: false)
+        contextQ1["beforeQuestion"] = context
+        contextQ1["kind"] = "screen"
+        var screenPhrasings = contextQ1["phrasings"] as! [[String: Any]]
+        for i in screenPhrasings.indices {
+            screenPhrasings[i]["screen"] = ["heading": "example", "buttons": [["choiceId": "a", "text": "a"]]]
+        }
+        contextQ1["phrasings"] = screenPhrasings
+        var contextJSON = sceneJSON
+        contextJSON["schemaVersion"] = 4
+        contextJSON["questions"] = [contextQ0, contextQ1]
+        let contextScene = try decode(contextJSON)
+        check(!contextScene.questions[1].showsPracticeGoal, "screen goal exposed with context")
+        check(scene.questions[1].showsPracticeGoal, "legacy screen goal hidden")
+        for schema in [3, 5] {
+            var other = contextJSON
+            other["schemaVersion"] = schema
+            do { _ = try decode(other)
+                fatalError("context accepted outside schema4")
+            } catch is DecodingError {}
+        }
+        var missingEnglish = contextJSON
+        missingEnglish["destination"] = "japan"
+        do { _ = try decode(missingEnglish)
+            fatalError("Japanese context without English accepted")
+        } catch is DecodingError {}
+        var blankQuestion = contextQ0
+        blankQuestion["beforeQuestion"] = ["zh-Hant": " \n", "zh-Hans": "context"]
+        var blankJSON = contextJSON
+        blankJSON["questions"] = [blankQuestion, contextQ1]
+        do { _ = try decode(blankJSON)
+            fatalError("blank context accepted")
+        } catch is DecodingError {}
+        var nullQuestion = question("s.q0", includeSafety: false)
+        nullQuestion["beforeQuestion"] = NSNull()
+        var legacyJSON = sceneJSON
+        legacyJSON["schemaVersion"] = 3
+        legacyJSON["questions"] = [nullQuestion, question("s.q1", includeSafety: false)]
+        let legacy = try decode(legacyJSON)
+        check(legacy.questions[0].beforeQuestion == nil, "legacy null rejected")
+        let contextStore = SceneProgressStore(directory: dir.appendingPathComponent("context"))
+        contextStore.use(account: UUID())
+        let contextual = ScenePracticeSession(scene: contextScene, store: contextStore)
+        let firstContext = contextual.presentationID
+        let beforeBook = contextStore.book
+        check(contextual.awaitingBeforeQuestion, "context missing before first question")
+        check(!contextual.isCurrentPresentation(firstContext), "audio allowed before start")
+        check(!contextual.answer("a", presentation: firstContext), "choice accepted before start")
+        check(!contextual.reply("ok", presentation: firstContext), "staged reply accepted before start")
+        check(!contextual.finish(.paid(.card, change: 0), presentation: firstContext), "machine accepted before start")
+        check(!contextual.noteHint(presentation: firstContext), "hint accepted before start")
+        check(contextual.askAgain(presentation: firstContext) == nil, "replay allowed before start")
+        check(contextStore.book == beforeBook, "context events changed progress")
+        check(contextual.beginQuestion(presentation: firstContext), "valid start rejected")
+        check(!contextual.beginQuestion(presentation: firstContext), "duplicate start accepted")
+        check(contextual.answer("b", presentation: firstContext), "wrong rejected after start")
+        check(
+            !contextual.awaitingBeforeQuestion && contextual.visibleSafetyAfterAttempt != nil,
+            "retry re-gated or safety hidden"
+        )
+        check(contextual.answer("a", presentation: firstContext), "retry rejected")
+        contextual.next(presentation: firstContext)
+        let secondContext = contextual.presentationID
+        check(contextual.awaitingBeforeQuestion, "screen context missing after next")
+        check(!contextual.beginQuestion(presentation: firstContext), "old start accepted on new screen")
+        check(!contextual.answer("a", presentation: secondContext), "screen choice accepted before start")
+        check(contextual.beginQuestion(presentation: secondContext), "screen start rejected")
+        check(contextual.answer("a", presentation: secondContext), "screen answer rejected after start")
+        // A real staged route with both a reply and a machine: the route's
+        // entry and the context confirmation are separate gates.
+        let routeText: [String: String] = ["zh-Hant": "route intent", "zh-Hans": "route intent"]
+        let enterText: [String: String] = ["zh-Hant": "enter route", "zh-Hans": "enter route"]
+        let route: [String: Any] = [
+            "id": "r", "title": routeText, "intent": routeText, "enter": enterText,
+            "questions": ["s.q0", "s.q1"]
+        ]
+        var stagedJSON = contextJSON
+        stagedJSON["stage"] = ["routes": [route], "steps": ["s.q0": step, "s.q1": step]]
+        let stagedScene = try decode(stagedJSON)
+        guard let stagedRoute = stagedScene.stage?.defaultRoute else { fatalError("missing staged route") }
+        check(
+            stagedRoute.intent.zhHant == "route intent" && stagedRoute.enter.zhHant == "enter route",
+            "route copy lost"
+        )
+        let stagedStore = SceneProgressStore(directory: dir.appendingPathComponent("staged-context"))
+        stagedStore.use(account: UUID())
+        let staged = ScenePracticeSession(scene: stagedScene, store: stagedStore, route: stagedRoute)
+        let stagedToken = staged.presentationID
+        let stagedBook = stagedStore.book
+        var fakePlayback = 0
+        func tryStagedPlayback() {
+            if staged.isCurrentPresentation(stagedToken) { fakePlayback += 1 }
+        }
+        check(staged.awaitingStageEntry && staged.awaitingBeforeQuestion, "route entry gate missing")
+        tryStagedPlayback()
+        check(!staged.beginQuestion(presentation: stagedToken), "context started before route entry")
+        check(!staged.reply("ok", presentation: stagedToken), "staged reply before entry")
+        check(!staged.finish(.paid(.card, change: 0), presentation: stagedToken), "staged machine before entry")
+        check(stagedStore.book == stagedBook && fakePlayback == 0, "entry gate allowed side effect")
+        check(staged.enterStage(presentation: stagedToken), "route entry rejected")
+        check(!staged.awaitingStageEntry && staged.awaitingBeforeQuestion, "context skipped after entry")
+        tryStagedPlayback()
+        check(!staged.reply("ok", presentation: stagedToken), "staged reply before context confirmation")
+        check(!staged.finish(.paid(.card, change: 0), presentation: stagedToken), "machine before context confirmation")
+        check(stagedStore.book == stagedBook && fakePlayback == 0, "context gate allowed side effect")
+        check(staged.beginQuestion(presentation: stagedToken), "staged context start rejected")
+        tryStagedPlayback()
+        check(fakePlayback == 1, "staged playback positive control failed")
+        check(staged.reply("ok", presentation: stagedToken), "valid staged reply rejected")
+        staged.next(presentation: stagedToken)
+        let stagedScreenToken = staged.presentationID
+        check(staged.awaitingBeforeQuestion && !staged.awaitingStageEntry, "next context repeated route entry")
+        check(!staged.currentQuestion!.showsPracticeGoal, "staged screen leaked legacy goal")
+        check(!staged.finish(.paid(.card, change: 0), presentation: stagedScreenToken), "next machine before context")
+        check(staged.beginQuestion(presentation: stagedScreenToken), "next screen start rejected")
+        check(staged.finish(.paid(.card, change: 0), presentation: stagedScreenToken), "valid machine finish rejected")
+        let switchedStore = SceneProgressStore(directory: dir.appendingPathComponent("switched-context"))
+        switchedStore.use(account: UUID())
+        let switched = ScenePracticeSession(scene: contextScene, store: switchedStore)
+        let oldContext = switched.presentationID
+        switchedStore.use(account: UUID())
+        let newAccountBook = switchedStore.book
+        check(!switched.beginQuestion(presentation: oldContext), "old account began context")
+        check(switchedStore.book == newAccountBook, "old context mutated new account")
+        let legacyStore = SceneProgressStore(directory: dir.appendingPathComponent("legacy-context"))
+        legacyStore.use(account: UUID())
+        let legacySession = ScenePracticeSession(scene: legacy, store: legacyStore)
+        check(!legacySession.awaitingBeforeQuestion, "legacy question unexpectedly gated")
+        check(legacySession.isCurrentPresentation(legacySession.presentationID), "legacy question cannot start")
+        let reviewStore = SceneProgressStore(directory: dir.appendingPathComponent("review-context"))
+        reviewStore.use(account: UUID())
+        reviewStore.update { book in
+            for question in contextScene.questions {
+                var progress = QuestionProgress()
+                progress.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+                book.questions[question.id] = progress
+            }
+        }
+        let reviewing = ScenePracticeSession(scene: contextScene, store: reviewStore)
+        check(reviewing.currentStep?.mode == .review && reviewing.awaitingBeforeQuestion, "review lacked context")
+        check(reviewing.beginQuestion(presentation: reviewing.presentationID), "review start rejected")
+        reviewing.close()
+        check(!reviewing.beginQuestion(presentation: reviewing.presentationID), "closed context start accepted")
         // An injected sink and scheduler exercise the production request gate and
         // lease without loading AVFoundation or starting any audio.
         var gate = SpeechRequestGate()

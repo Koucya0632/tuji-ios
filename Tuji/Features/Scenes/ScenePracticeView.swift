@@ -28,7 +28,13 @@ struct ScenePracticeView: View {
                 switch session.phase {
                 case let .practising(index, phase):
                     if let step = session.currentStep, let question = session.currentQuestion {
-                        if let route = session.route, let stageStep = session.scene.stageStep(question.id) {
+                        if session.awaitingStageEntry, let route = session.route {
+                            self.topBar(session, index: index, revealed: false)
+                            self.stageEntry(route, session: session)
+                        } else if session.awaitingBeforeQuestion, let context = question.beforeQuestion {
+                            self.topBar(session, index: index, revealed: false)
+                            self.beforeQuestion(context, session: session)
+                        } else if let route = session.route, let stageStep = session.scene.stageStep(question.id) {
                             self.staged(
                                 session,
                                 route: route,
@@ -72,7 +78,9 @@ struct ScenePracticeView: View {
         }
         .task(id: self.session?.currentStep) {
             self.showsTranscript = false
-            if let session = self.session, session.scene.stage == nil, let line = session.currentStep?.phrasing.spoken {
+            if let session = self.session, session.scene.stage == nil, session.currentQuestion?.beforeQuestion == nil,
+               let line = session.currentStep?.phrasing.spoken
+            {
                 let presentation = session.presentationID
                 self.play(line, session: session, presentation: presentation)
             }
@@ -105,6 +113,63 @@ struct ScenePracticeView: View {
         guard session.isCurrentPresentation(presentation) else { return }
         let request = SceneAudio.play(line, in: session.scene, rate: rate)
         self.playbackLease.retain(request, presentation: presentation)
+    }
+
+    private func stageEntry(_ route: StageRoute, session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                Text("這一次")
+                    .font(.tujiLabel)
+                    .tracking(1)
+                    .foregroundStyle(.tujiInk2)
+                Text(verbatim: route.intent.resolved(self.language))
+                    .font(.tujiH3)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    guard session.enterStage(presentation: presentation) else { return }
+                    self.entered = true
+                } label: {
+                    HStack {
+                        Text(verbatim: route.enter.resolved(self.language)).font(.tujiH3)
+                        Spacer()
+                        Image(systemName: "arrow.right").font(.tujiIcon(18, weight: .bold))
+                    }
+                    .foregroundStyle(.tujiInk)
+                    .padding(.vertical, Space.s3)
+                    .padding(.horizontal, 20)
+                    .background(.tujiCurrent)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Space.s4)
+        }
+    }
+
+    private func beforeQuestion(_ context: LocalizedText, session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                Text(verbatim: context.resolved(self.language))
+                    .font(.tujiH3)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("\u{958b}\u{59cb}") {
+                    guard session.beginQuestion(presentation: presentation) else { return }
+                    if session.route == nil || session.currentQuestion
+                        .flatMap({ session.scene.stageStep($0.id) }) == nil
+                    {
+                        if let line = session.currentStep?.phrasing.spoken {
+                            self.play(line, session: session, presentation: presentation)
+                        }
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Space.s4)
+        }
     }
 
     // MARK: - Staged
@@ -140,7 +205,10 @@ struct ScenePracticeView: View {
                 phase: phase,
                 route: route,
                 entered: self.entered,
-                onEnter: { self.entered = true },
+                onEnter: {
+                    guard session.enterStage(presentation: presentation) else { return }
+                    self.entered = true
+                },
                 playLine: { line, rate in self.play(line, session: session, presentation: presentation, rate: rate) },
                 sayReply: { reply in
                     guard session.isCurrentPresentation(presentation) else { return }
@@ -435,9 +503,11 @@ extension ScenePracticeView {
                 .background(.tujiPaper2)
             }
             VStack(alignment: .leading, spacing: Space.s1) {
-                Text(verbatim: question.goal.resolved(self.language))
-                    .font(.scene(13, bold: false))
-                    .foregroundStyle(.tujiInk2)
+                if question.showsPracticeGoal {
+                    Text(verbatim: question.goal.resolved(self.language))
+                        .font(.scene(13, bold: false))
+                        .foregroundStyle(.tujiInk2)
+                }
                 Text(Phrasing.Speaker.screen.asking)
                     .font(.tujiH3)
                     .foregroundStyle(.tujiInk)

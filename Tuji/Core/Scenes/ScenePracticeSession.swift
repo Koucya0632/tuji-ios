@@ -55,6 +55,9 @@ final class ScenePracticeSession {
     private(set) var phase: Phase
     /// Unique per displayed step, including across sessions.
     private(set) var presentationID = UUID()
+    private(set) var awaitingBeforeQuestion = false
+    private(set) var awaitingStageEntry = false
+    private var stageEntered = false
     private var closed = false
 
     @ObservationIgnored private let invalidatePresentation: () -> Void
@@ -138,7 +141,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func answer(_ choiceId: String, presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID,
+        guard self.isCurrentPresentation(presentation),
               let choice = self.currentQuestion?.choices.first(where: { $0.id == choiceId })
         else { return false }
         return self.settle(tried: choiceId, correct: choice.correct)
@@ -146,7 +149,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func reply(_ replyID: String, presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID, let question = self.currentQuestion,
+        guard self.isCurrentPresentation(presentation), let question = self.currentQuestion,
               let step = self.currentStep, let stage = self.scene.stageStep(question.id),
               let reply = stage.replies(for: step.phrasing.id).first(where: { $0.id == replyID })
         else { return false }
@@ -155,7 +158,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func finish(_ outcome: MachineOutcome, presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID, let question = self.currentQuestion,
+        guard self.isCurrentPresentation(presentation), let question = self.currentQuestion,
               let machine = self.scene.stageStep(question.id)?.machine
         else { return false }
         switch (machine.kind, outcome) {
@@ -187,8 +190,29 @@ final class ScenePracticeSession {
         return true
     }
 
+    @discardableResult
+    func enterStage(presentation: UUID) -> Bool {
+        guard self.ownsStore, presentation == self.presentationID, !self.stageEntered,
+              self.route != nil, let question = self.currentQuestion,
+              self.scene.stageStep(question.id) != nil
+        else { return false }
+        self.stageEntered = true
+        self.awaitingStageEntry = false
+        return true
+    }
+
+    @discardableResult
+    func beginQuestion(presentation: UUID) -> Bool {
+        guard self.ownsStore, presentation == self.presentationID, self.awaitingBeforeQuestion,
+              !self.awaitingStageEntry,
+              case .practising = self.phase
+        else { return false }
+        self.awaitingBeforeQuestion = false
+        return true
+    }
+
     func isCurrentPresentation(_ presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID else { return false }
+        guard self.ownsStore, presentation == self.presentationID, !self.awaitingBeforeQuestion else { return false }
         if case .practising = self.phase { return true }
         return false
     }
@@ -294,9 +318,12 @@ final class ScenePracticeSession {
     private func show(_ index: Int) {
         self.invalidatePresentation()
         self.presentationID = UUID()
+        let question = self.scene.questions[self.steps[index].questionIndex]
+        self.awaitingBeforeQuestion = question.beforeQuestion != nil
+        self.awaitingStageEntry = self.awaitingBeforeQuestion && !self.stageEntered && self.route != nil
+            && self.scene.stageStep(question.id) != nil
         self.phase = .practising(step: index, .presenting)
-        let question = self.scene.questions[self.steps[index].questionIndex].id
-        self.store.update { $0.cursors[self.scene.id] = question }
+        self.store.update { $0.cursors[self.scene.id] = question.id }
     }
 
     private func record(_ step: PracticeStep, question: SceneQuestion, nextStep: Int) {

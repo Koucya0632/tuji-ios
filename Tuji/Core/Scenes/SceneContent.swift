@@ -154,6 +154,26 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
         self.questions = try c.decode([SceneQuestion].self, forKey: .questions)
         self.stage = try c.decodeIfPresent(SceneStage.self, forKey: .stage)
         self.gloss = try c.decodeIfPresent([String: [GlossToken]].self, forKey: .gloss)
+        if self.schemaVersion != 4, self.questions.contains(where: { $0.beforeQuestion != nil }) {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "beforeQuestion requires schema 4"
+            )
+        }
+        for question in self.questions {
+            if let before = question.beforeQuestion {
+                guard before.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+                      self.destination != .japan || before.en != nil
+                else {
+                    throw DecodingError.dataCorruptedError(
+                        forKey: .questions,
+                        in: c,
+                        debugDescription: "beforeQuestion requires nonempty localized text"
+                    )
+                }
+            }
+        }
         if self.schemaVersion != 4, self.questions.contains(where: { $0.safetyAfterAttempt != nil }) {
             throw DecodingError.dataCorruptedError(
                 forKey: .questions,
@@ -248,6 +268,8 @@ nonisolated struct SceneQuestion: Identifiable, Hashable, Decodable {
     let id: SceneQuestionID
     let kind: Kind
     let goal: LocalizedText
+    /// Optional context displayed and acknowledged before this question begins.
+    let beforeQuestion: LocalizedText?
     /// Safety shown only after this question receives an answer.
     let safetyAfterAttempt: LocalizedText?
     let phrasings: [Phrasing]
@@ -255,6 +277,11 @@ nonisolated struct SceneQuestion: Identifiable, Hashable, Decodable {
     let response: SceneResponse
     let explanation: LocalizedText
     let wordIds: [String]
+
+    /// The legacy screen goal is hidden when separate pre-question context exists.
+    var showsPracticeGoal: Bool {
+        self.beforeQuestion == nil
+    }
 
     /// The one phrasing first practice uses.
     var firstPhrasing: Phrasing? {

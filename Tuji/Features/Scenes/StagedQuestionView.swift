@@ -301,7 +301,9 @@ struct StagedQuestionView: View {
                 }
             }
             if !tried.isEmpty, !self.revealed {
-                self.result(self.question.goal, fits: false)
+                if self.question.showsPracticeGoal {
+                    self.result(self.question.goal, fits: false)
+                }
                 Button {
                     self.machine = spec.makeMachine()
                 } label: {
@@ -315,9 +317,11 @@ struct StagedQuestionView: View {
                 .buttonStyle(.plain)
             }
         } else if let screen = self.step.phrasing.screen {
-            Text(verbatim: self.question.goal.resolved(self.language))
-                .font(.scene(13, bold: false))
-                .foregroundStyle(.tujiInk2)
+            if self.question.showsPracticeGoal {
+                Text(verbatim: self.question.goal.resolved(self.language))
+                    .font(.scene(13, bold: false))
+                    .foregroundStyle(.tujiInk2)
+            }
             ScreenMockView(
                 screen: screen,
                 tried: tried,

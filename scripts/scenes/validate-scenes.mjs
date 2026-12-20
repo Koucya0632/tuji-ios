@@ -111,6 +111,16 @@ function checkQuestion(scene, q, ids, copy) {
   if (ids.questions.has(q.id)) problem(where, "duplicate question id");
   ids.questions.add(q.id);
   checkEnum(where, "kind", q.kind, ["listening", "screen"]);
+  if (!isAbsent(q.beforeQuestion)) {
+    if (scene.schemaVersion !== 4) problem(where, "beforeQuestion requires schema 4");
+    checkLocalized(where, "beforeQuestion", q.beforeQuestion, copy);
+    for (const language of ["zh-Hant", "zh-Hans", "en"]) {
+      const value = q.beforeQuestion?.[language];
+      if (isString(value) && value.trim() === "" && !BLANK.test(value)) {
+        problem(where, "beforeQuestion contains whitespace-only text");
+      }
+    }
+  }
   if (!isAbsent(q.safetyAfterAttempt)) {
     if (scene.schemaVersion !== 4) problem(where, "safetyAfterAttempt requires schema 4");
     checkLocalized(where, "safetyAfterAttempt", q.safetyAfterAttempt, copy);
