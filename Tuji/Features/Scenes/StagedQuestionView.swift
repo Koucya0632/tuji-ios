@@ -10,6 +10,7 @@ import SwiftUI
 
 struct StagedQuestionView: View {
     let session: ScenePracticeSession
+    let presentation: UUID
     let step: PracticeStep
     let question: SceneQuestion
     let stage: StageStep
@@ -228,9 +229,9 @@ struct StagedQuestionView: View {
             ForEach(self.stage.replies(for: self.step.phrasing.id)) { reply in
                 let missed = tried.contains("reply:" + reply.id)
                 Button {
+                    guard self.session.reply(reply.id, presentation: self.presentation) else { return }
                     self.chosen = reply
                     if reply.isSpoken { SceneAudio.say(reply, in: self.session.scene) }
-                    self.session.reply(reply)
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         if reply.isSpoken {
@@ -291,7 +292,7 @@ struct StagedQuestionView: View {
                 next.send(action)
                 self.machine = next
                 if let outcome = next.outcome {
-                    self.session.finish(outcome, fits: spec.fits(outcome))
+                    self.session.finish(outcome, presentation: self.presentation)
                 }
             }
             if !tried.isEmpty, !self.revealed {
@@ -316,7 +317,7 @@ struct StagedQuestionView: View {
                 screen: screen,
                 tried: tried,
                 correctId: self.revealed ? self.question.correctChoice?.id : nil,
-                onTap: { self.session.answer($0) }
+                onTap: { self.session.answer($0, presentation: self.presentation) }
             )
         }
     }

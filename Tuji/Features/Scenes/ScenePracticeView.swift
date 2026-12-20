@@ -123,6 +123,7 @@ struct ScenePracticeView: View {
             }
             StagedQuestionView(
                 session: session,
+                presentation: session.presentationID,
                 step: step,
                 question: question,
                 stage: stageStep,
@@ -325,6 +326,7 @@ struct ScenePracticeView: View {
     )
         -> some View
     {
+        let presentation = session.presentationID
         let letters = ["A", "B", "C", "D"]
         let ordered = question.choices(for: step.phrasing.id)
         let shown = revealed ? ordered.filter(\.correct) : ordered
@@ -332,7 +334,7 @@ struct ScenePracticeView: View {
             ForEach(shown) { choice in
                 let letter = letters[ordered.firstIndex(of: choice) ?? 0]
                 let isTried = tried.contains(choice.id)
-                Button { session.answer(choice.id) } label: {
+                Button { session.answer(choice.id, presentation: presentation) } label: {
                     HStack(spacing: Space.s3) {
                         Text(verbatim: letter)
                             .font(.tujiLabel)
@@ -375,7 +377,8 @@ extension ScenePracticeView {
     )
         -> some View
     {
-        VStack(alignment: .leading, spacing: 0) {
+        let presentation = session.presentationID
+        return VStack(alignment: .leading, spacing: 0) {
             if let line = step.phrasing.spoken {
                 VStack(alignment: .leading, spacing: Space.s2) {
                     HStack(spacing: 12) {
@@ -420,7 +423,7 @@ extension ScenePracticeView {
                     screen: screen,
                     tried: tried,
                     correctId: revealed ? question.correctChoice?.id : nil,
-                    onTap: { session.answer($0) }
+                    onTap: { session.answer($0, presentation: presentation) }
                 )
                 .padding(.top, Space.s3)
             }

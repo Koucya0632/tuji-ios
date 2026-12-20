@@ -53,6 +53,8 @@ final class ScenePracticeSession {
     let route: StageRoute?
     let steps: [PracticeStep]
     private(set) var phase: Phase
+    /// Unique per displayed step, including across sessions.
+    private(set) var presentationID = UUID()
 
     @ObservationIgnored private let store: SceneProgressStore
     @ObservationIgnored private let now: () -> Date
@@ -111,21 +113,36 @@ final class ScenePracticeSession {
         return (index + 1, self.steps.count)
     }
 
-    func answer(_ choiceId: String) {
-        guard let choice = self.currentQuestion?.choices.first(where: { $0.id == choiceId }) else { return }
-        self.settle(tried: choiceId, correct: choice.correct)
+    @discardableResult
+    func answer(_ choiceId: String, presentation: UUID) -> Bool {
+        guard presentation == self.presentationID,
+              let choice = self.currentQuestion?.choices.first(where: { $0.id == choiceId })
+        else { return false }
+        return self.settle(tried: choiceId, correct: choice.correct)
     }
 
-    /// A reply said on a staged listening 問句. One that does not fit this
-    /// trip counts as a try; its result shows and the traveller tries again.
-    func reply(_ reply: StageReply) {
-        self.settle(tried: "reply:" + reply.id, correct: reply.fits)
+    @discardableResult
+    func reply(_ replyID: String, presentation: UUID) -> Bool {
+        guard presentation == self.presentationID, let question = self.currentQuestion,
+              let step = self.currentStep, let stage = self.scene.stageStep(question.id),
+              let reply = stage.replies(for: step.phrasing.id).first(where: { $0.id == replyID })
+        else { return false }
+        return self.settle(tried: "reply:" + reply.id, correct: reply.fits)
     }
 
-    /// A machine run to its end. Restarting a machine is the view's business;
-    /// only a finish reaches the session, once.
-    func finish(_ outcome: MachineOutcome, fits: Bool) {
-        self.settle(tried: "machine:\(outcome)", correct: fits)
+    @discardableResult
+    func finish(_ outcome: MachineOutcome, presentation: UUID) -> Bool {
+        guard presentation == self.presentationID, let question = self.currentQuestion,
+              let machine = self.scene.stageStep(question.id)?.machine
+        else { return false }
+        switch (machine.kind, outcome) {
+        case (.payment, .paid), (.ageConfirm, .age), (.foodTicket, .ticket), (.orderTablet, .ordered), (
+            .kiosk,
+            .kioskOrder
+        ): break
+        default: return false
+        }
+        return self.settle(tried: "machine:\(outcome)", correct: machine.fits(outcome))
     }
 
     /// Slow playback or the subtitle on the 問句 on screen. A review answered
@@ -178,23 +195,24 @@ final class ScenePracticeSession {
         self.wrongTries[index, default: 0] == 0 && !self.helped.contains(index)
     }
 
-    private func settle(tried key: String, correct: Bool) {
+    private func settle(tried key: String, correct: Bool) -> Bool {
         guard case let .practising(index, questionPhase) = self.phase,
               let question = self.currentQuestion
-        else { return }
+        else { return false }
         let tried: Set<String>
         switch questionPhase {
         case .presenting: tried = []
         case let .answeredWrong(previous): tried = previous
-        case .revealed: return
+        case .revealed: return false
         }
         guard correct else {
             self.wrongTries[index, default: 0] += 1
             self.phase = .practising(step: index, .answeredWrong(tried: tried.union([key])))
-            return
+            return true
         }
         self.phase = .practising(step: index, .revealed(firstTry: tried.isEmpty))
         self.record(self.steps[index], question: question, nextStep: index + 1)
+        return true
     }
 
     func next() {
@@ -225,6 +243,7 @@ final class ScenePracticeSession {
     }
 
     private func show(_ index: Int) {
+        self.presentationID = UUID()
         self.phase = .practising(step: index, .presenting)
         let question = self.scene.questions[self.steps[index].questionIndex].id
         self.store.update { $0.cursors[self.scene.id] = question }
