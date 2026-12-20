@@ -28,6 +28,10 @@ xcodebuild -project "$project" -scheme IsolatedSceneHost -configuration Debug \
 # The host references no real SpeechService, SceneAudio or AV framework; those
 # app-shell calls are fail-fast stubs. The simulator is newly created for this run.
 device="$(xcrun simctl create 'Tuji isolated no-audio UI test' com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-3)"
+if [ "${SCENE_UI_READ_FAILURE_ONLY:-0}" = 1 ]; then
+  set -- -only-testing:IsolatedSceneUITests/ScenePracticeUITests/testCorruptProgressShowsErrorAndCanRetryAfterRepair \
+    -only-testing:IsolatedSceneUITests/ScenePracticeUITests/testOldRetryCannotReopenAfterAccountABA
+fi
 xcodebuild -project "$project" -scheme IsolatedSceneHost -configuration Debug \
   -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$derived" \
-  CODE_SIGNING_ALLOWED=NO test-without-building
+  CODE_SIGNING_ALLOWED=NO test-without-building "$@"

@@ -1,6 +1,35 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "無法讀取練習進度，原有紀錄未被覆寫。" : {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取練習進度，原有紀錄未被覆寫。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取练习进度，原有记录未被覆盖。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice progress could not be read. Your existing record has not been overwritten."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "練習の進捗を読み込めませんでした。既存の記録は上書きされていません。"
+          }
+        }
+      }
+    },
     "場面老師": {
       "extractionState": "manual",
       "localizations": {

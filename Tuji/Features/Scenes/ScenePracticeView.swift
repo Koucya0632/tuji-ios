@@ -27,9 +27,13 @@ struct ScenePracticeView: View {
     var catalog: SceneCatalog?
 
     private let playback: ScenePracticePlayback
+    private let progressStore: SceneProgressStore
     @State private var session: ScenePracticeSession?
     @State private var playbackLease: ScenePlaybackLease
     @State private var showsTranscript = false
+    @State private var progressReadFailed = false
+    @State private var failedOwnerEpoch: UUID?
+    @State private var isVisible = false
     @State private var openWord: CardWord?
     @State private var glossed: GlossToken?
     /// A staged scene waits for the traveller to walk in before anything plays.
@@ -45,13 +49,15 @@ struct ScenePracticeView: View {
         user: SessionUser?,
         catalog: SceneCatalog? = nil,
         injectedSession: ScenePracticeSession? = nil,
-        playback: ScenePracticePlayback = .live
+        playback: ScenePracticePlayback = .live,
+        progressStore: SceneProgressStore = .shared
     ) {
         self.sceneId = sceneId
         self.routeId = routeId
         self.user = user
         self.catalog = catalog
         self.playback = playback
+        self.progressStore = progressStore
         self._session = State(initialValue: injectedSession)
         self._playbackLease = State(initialValue: ScenePlaybackLease(stop: playback.stop))
     }
@@ -86,6 +92,14 @@ struct ScenePracticeView: View {
                 case let .finished(summary):
                     SceneDoneView(scene: session.scene, summary: summary)
                 }
+            } else if self.progressReadFailed {
+                VStack(spacing: Space.s3) {
+                    Text("無法讀取練習進度，原有紀錄未被覆寫。")
+                        .accessibilityIdentifier("scene-progress-read-error")
+                    Button("重試") { self.startPractice(isRetry: true) }
+                        .accessibilityIdentifier("scene-progress-read-retry")
+                }
+                .padding()
             } else {
                 Spacer()
             }
@@ -94,21 +108,7 @@ struct ScenePracticeView: View {
         .navigationTitle("場面練習")
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            guard self.session == nil, let user,
-                  let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId)
-            else { return }
-            // Its clips and photos are not all here: the page it came from says
-            // so, rather than the device reading the lines out instead.
-            guard scene.media.isReady else {
-                self.dismiss()
-                return
-            }
-            SceneProgressStore.shared.use(account: user.id)
-            let lease = self.playbackLease
-            self.session = ScenePracticeSession(
-                scene: scene, store: .shared, route: scene.stage?.route(self.routeId),
-                onInvalidate: { lease.revoke() }
-            )
+            self.startPractice()
         }
         .task(id: self.session?.currentStep) {
             self.showsTranscript = false
@@ -120,8 +120,11 @@ struct ScenePracticeView: View {
             }
         }
         // Full screen like a study session: the tab bar goes while practising.
-        .onAppear { self.studyFocus.enter() }
+        .onAppear { self.isVisible = true
+            self.studyFocus.enter()
+        }
         .onDisappear {
+            self.isVisible = false
             self.studyFocus.exit()
             self.session?.close()
             self.playbackLease.revoke()
@@ -141,6 +144,28 @@ struct ScenePracticeView: View {
 
     private var language: UILanguage {
         self.settings.current.uiLanguage
+    }
+
+    private func startPractice(isRetry: Bool = false) {
+        guard self.session == nil, let user,
+              let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId)
+        else { return }
+        guard scene.media.isReady else { self.dismiss()
+            return
+        }
+        let store = self.progressStore
+        // An old error page must not switch a later account back on retry.
+        if isRetry,
+           !self.isVisible || store.accountId != user.id || store.ownerEpoch != self.failedOwnerEpoch { return }
+        store.use(account: user.id)
+        self.progressReadFailed = store.progressReadFailed
+        self.failedOwnerEpoch = store.progressReadFailed ? store.ownerEpoch : nil
+        guard !store.progressReadFailed else { return }
+        let lease = self.playbackLease
+        self.session = ScenePracticeSession(
+            scene: scene, store: store, route: scene.stage?.route(self.routeId),
+            onInvalidate: { lease.revoke() }
+        )
     }
 
     private func play(_ line: SpokenLine, session: ScenePracticeSession, presentation: UUID, rate: Float = 1) {

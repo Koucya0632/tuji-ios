@@ -7,8 +7,14 @@ final class HostModel {
     let words = WordsStore()
     let focus = StudyFocus()
     let session: ScenePracticeSession
+    let scene: PracticeScene
+    let store: SceneProgressStore
+    let account: UUID
+    let progressFile: URL
+    let readFailure: Bool
     var responseCalls = 0
     private var request = 0
+    var requestCount: Int { request }
     init() {
         let url = Bundle.main.url(forResource: "au-tutorial-action-schema4", withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
@@ -102,11 +108,26 @@ final class HostModel {
         }
         obj["questions"] = qs
         let scene = try! JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: obj))
+        self.scene = scene
         let store = SceneProgressStore(directory: FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString))
-        store.use(account: UUID())
+        let account = UUID()
+        self.account = account
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let errorStore = SceneProgressStore(directory: directory)
+        let readFailure = ProcessInfo.processInfo.arguments.contains("readFailure")
+        self.readFailure = readFailure
+        let progressFile = directory.appendingPathComponent(account.uuidString.lowercased() + ".json")
+        self.progressFile = progressFile
+        if readFailure {
+            try! FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try! Data("{broken".utf8).write(to: progressFile)
+        }
+        let selectedStore = readFailure ? errorStore : store
+        self.store = selectedStore
+        selectedStore.use(account: account)
         if ProcessInfo.processInfo.arguments.contains("review") {
-            store.update { book in
+            selectedStore.update { book in
                 for q in scene.questions {
                     var progress = QuestionProgress()
                     progress.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
@@ -118,7 +139,7 @@ final class HostModel {
         if ProcessInfo.processInfo.arguments.contains("hans") { settings.current.uiLanguage = .zhHans }
         if ProcessInfo.processInfo.arguments.contains("english") { settings.current.uiLanguage = .en }
         if ProcessInfo.processInfo.arguments.contains("japanese") { settings.current.uiLanguage = .ja }
-        session = ScenePracticeSession(scene: scene, store: store)
+        session = ScenePracticeSession(scene: scene, store: selectedStore)
     }
 
     var playback: ScenePracticePlayback {
@@ -163,14 +184,29 @@ struct IsolatedSceneHost: App {
                 } else {
                     ScenePracticeView(
                         sceneId: SceneID(rawValue: "au-tutorial"),
-                        user: nil,
-                        injectedSession: model.session,
-                        playback: model.playback
+                        user: model.readFailure ? SessionUser(id: model.account) : nil,
+                        catalog: model.readFailure ? SceneCatalog(testScene: model.scene) : nil,
+                        injectedSession: model.readFailure ? nil : model.session,
+                        playback: model.playback,
+                        progressStore: model.store
                     )
                     .environment(model.settings).environment(model.words).environment(model.focus)
                 }
                 Text("fake response calls: \(model.responseCalls)")
                     .accessibilityIdentifier("fake-response-calls").allowsHitTesting(false)
+                Text("fake playback requests: \(model.requestCount)")
+                    .accessibilityIdentifier("fake-playback-requests").allowsHitTesting(false)
+                if model.readFailure {
+                    VStack {
+                        Button("repair fixture") {
+                            try! JSONEncoder().encode(SceneProgressBook()).write(to: model.progressFile)
+                        }.accessibilityIdentifier("repair-fixture")
+                        Button("switch fixture account") {
+                            model.store.use(account: UUID())
+                            model.store.use(account: model.account)
+                        }.accessibilityIdentifier("switch-fixture-account")
+                    }
+                }
             }
         }
     }

@@ -1225,6 +1225,23 @@ struct Main {
         check((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil, "failure fixture invalid")
         let corruptDirectory = dir.appendingPathComponent("corrupt")
         try FileManager.default.createDirectory(at: corruptDirectory, withIntermediateDirectories: true)
+        let missingProgress = SceneProgressStore(directory: corruptDirectory)
+        missingProgress.use(account: UUID())
+        check(!missingProgress.progressReadFailed, "missing file must start a new book")
+        let unreadableAccount = UUID()
+        let unreadablePath = corruptDirectory
+            .appendingPathComponent(unreadableAccount.uuidString.lowercased() + ".json")
+        try FileManager.default.createDirectory(at: unreadablePath, withIntermediateDirectories: true)
+        let unreadable = SceneProgressStore(directory: corruptDirectory)
+        unreadable.use(account: unreadableAccount)
+        check(unreadable.progressReadFailed, "read I/O failure not rejected")
+        unreadable.update { $0.finishedScenes.insert(scene.id) }
+        var remainsDirectory: ObjCBool = false
+        check(
+            FileManager.default
+                .fileExists(atPath: unreadablePath.path, isDirectory: &remainsDirectory) && remainsDirectory.boolValue,
+            "unreadable file path was overwritten"
+        )
         let corruptAccount = UUID()
         let corruptFile = corruptDirectory.appendingPathComponent(corruptAccount.uuidString.lowercased() + ".json")
         let corruptBytes = Data("{broken".utf8)
