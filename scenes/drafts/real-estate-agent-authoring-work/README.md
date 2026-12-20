@@ -88,3 +88,5 @@ real-estate-agent 三題首練／複習為內容部新提案，不是來源標�
 p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。
 
 獨立複核後移除 real-estate-agent.budget 的角色提案，相關前提仍待確認；其餘三題保留。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 44478464581b37b3c4f67769725ddef02ba82b758ed68f22153c2915efd6a5bd。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

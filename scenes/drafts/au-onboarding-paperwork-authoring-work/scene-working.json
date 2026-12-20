@@ -15,8 +15,8 @@
       "id": "au-onboarding-paperwork.tfn",
       "kind": "listening",
       "goal": {
-        "zh-Hant": "你已準備好可安全提供的個人入職資料。",
-        "zh-Hans": "你已准备好可安全提供的个人入职资料。"
+        "zh-Hant": "你已開始工作，也已準備好可安全提供的個人入職資料。",
+        "zh-Hans": "你已开始工作，也已准备好可安全提供的个人入职资料。"
       },
       "choices": [
         {
@@ -223,14 +223,8 @@
           "audio": "au-onboarding-paperwork.super.p2.mp3"
         },
         {
-          "role": "review",
-          "text": "Do you already have a super account?",
-          "voice": "en-AU-Chirp3-HD-Aoede",
-          "speed": "fast",
-          "ambience": true,
-          "screen": null,
-          "id": "au-onboarding-paperwork.super.p3",
-          "audio": "au-onboarding-paperwork.super.p3.mp3"
+          "text": "Have you already got a super fund?",
+          "screen": null
         }
       ],
       "response": {

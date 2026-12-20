@@ -50,3 +50,5 @@
 ## 2026-12-18 面試經驗圖鑑候選
 
 前場面 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417` 為歷史，現行 SHA `9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81`；面試經驗題的三句問法均提 restaurant，題前與三個選項亦都已提餐廳，不以地點暗示有無工作經驗。固定公開英語詞庫的 `restaurant`（餐廳）已加為詞條候選，非工作經驗本身。[語義及範圍](experience-word-candidate-evidence-2026-12-18.json)、[原決定重綁](experience-word-prior-rebinding-2026-12-18.json)。圖片、地區、權利、可及性與實際題前時序未驗；到職日 A 及原音保持，待獨立複核。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 5838bf6eb2adbd6885c34960450ceadb9f666d82f7d24a802df0de0afe6b0a45。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

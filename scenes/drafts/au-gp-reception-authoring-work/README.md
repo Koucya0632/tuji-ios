@@ -33,3 +33,5 @@
 ## 2026-12-18 student p3 版本與原證據
 
 p3 引用前工作稿 SHA `6214ed6d3942604d3dd9a4cf78d30288933baafe1e4bd3cdfd08ab809de1271b` 為歷史版本，現行 SHA `934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 3e3b9ddee7bfd650cdc992ed6fb069867cddc942e86898e635e7608240028030。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

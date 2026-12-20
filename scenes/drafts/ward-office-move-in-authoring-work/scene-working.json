@@ -14,9 +14,9 @@
     {
       "id": "ward-office-move-in.move-01",
       "goal": {
-        "zh-Hant": "你在區役所窗口。聽窗口人員說話，選擇要辦理的事。",
-        "zh-Hans": "你在区政府窗口。听窗口人员说话，选择要办理的事。",
-        "en": "You are at the ward office counter. Listen to the clerk and choose the procedure."
+        "zh-Hant": "你在東京新宿區的區役所窗口。聽窗口人員說話，選擇要辦理的事。",
+        "zh-Hans": "你在东京新宿区的区政府窗口。听窗口人员说话，选择要办理的事。",
+        "en": "You are at the ward office counter in Shinjuku, Tokyo. Listen to the clerk and choose the procedure."
       },
       "choices": [
         {

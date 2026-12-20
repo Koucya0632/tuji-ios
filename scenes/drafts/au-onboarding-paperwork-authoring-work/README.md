@@ -44,3 +44,5 @@
 ## 2026-12-18 補查 p3 followup
 
 前版工作稿 SHA `6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112` 為歷史版本，現行 SHA `e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e`。[followup 音訊證據](p3-followup-link-evidence-2026-12-18.json) 逐題固定同一 manifest 的文字、聲線、乾聲與最終混音 SHA；製作註記描述 1.25 倍及合成背景，沒有獨立中間音檔 SHA 或另行 verification pin。[前版證據版本綁定](p3-followup-prior-rebinding-2026-12-18.json) 可反向還原前版。原音、決議及題文保留；未播放或生成，母語、聽審、權利、App 與時序仍待驗。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 939ddc58e971e98b30abcc07410d7663f0c4c19921be825df81bce73aa5bfe10。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

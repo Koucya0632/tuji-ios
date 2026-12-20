@@ -385,15 +385,9 @@
           "audio": "au-gp-reception.fees.p2.mp3"
         },
         {
-          "role": "review",
-          "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
-          "voice": "en-AU-Chirp3-HD-Aoede",
-          "speed": "fast",
-          "ambience": true,
+          "text": "The fee is eighty dollars. Pay here first, then claim with your OSHC insurer.",
           "screen": null,
-          "speaker": "staff",
-          "id": "au-gp-reception.fees.p3",
-          "audio": "au-gp-reception.fees.p3.mp3"
+          "speaker": "staff"
         }
       ],
       "response": {

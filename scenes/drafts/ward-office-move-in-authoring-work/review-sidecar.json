@@ -1797,5 +1797,10 @@
     "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
     "excluded": "move-01 地點限定、move-02 出示與暫收、move-05 國保文案待核",
     "p1_audio_limitation": "p1 清晰度與首練適用性未逐段聽審；安排非原始採用事實，語用與母語待核。"
+  },
+  "eleven_decisions_2026_12_18": {
+    "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
+    "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+    "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
   }
 }

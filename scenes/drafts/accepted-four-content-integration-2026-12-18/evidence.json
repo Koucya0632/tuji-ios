@@ -1,0 +1,69 @@
+{
+  "status": "user accepted suggested candidate; isolated integration, independent review pending; not releaseable",
+  "decision": "User explicitly said review overview text and phrasing 11 items follow assistant recommendations; this records the four specified candidates, not a fabricated page-export receipt.",
+  "scenes": [
+    {
+      "scene": "clinic-reception",
+      "question_id": "clinic-reception.insurance",
+      "field": "explanation",
+      "source_candidate": "clinic-reception-authoring-work/insurance-explanation-overlap-candidate-2026-12-18.json",
+      "source_candidate_sha256": "8fece59bbc220f2a3d353057cd9a4bb42ec6a9f910da9ad9152d9195afbfbacf",
+      "source_scene_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "isolated_candidate_sha256": "c6f5437513831a18f47b7826de80fd395c02b4033ab7252788a6609beadc390b",
+      "sidecar_sha256": "16d8d6b80ad2af44446eac702f7e44eacba3ae36f2869b09d052a083182ff5e5",
+      "reverse_check": "restore original field to recover prior scene as JSON",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "validator_before_lines": 61,
+      "validator_after_lines": 61
+    },
+    {
+      "scene": "real-estate-agent",
+      "question_id": "real-estate-agent.initial-cost-names",
+      "field": "explanation",
+      "source_candidate": "real-estate-agent-authoring-work/initial-cost-explanation-candidate-2026-12-18.json",
+      "source_candidate_sha256": "00f063a0a4991ee5797dea45ccbd8f149251352c7fd3fb0c5bef0c0fd81daa0c",
+      "source_scene_sha256": "1af1a0aa6c483d78b979091a2fe048f58c20608b6eca81c43aa88e9940d99382",
+      "isolated_candidate_sha256": "9e4baebcc07f725db47d36eaa3e116a63762ed41686c5cd11fb251a8298e406f",
+      "sidecar_sha256": "f941da5197fc7005c1672edae47ddbac268e3f31c84d6fa0ffd1eca8bbe73910",
+      "reverse_check": "restore original field to recover prior scene as JSON",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "validator_before_lines": 79,
+      "validator_after_lines": 79
+    },
+    {
+      "scene": "au-onboarding-paperwork",
+      "question_id": "au-onboarding-paperwork.tfn",
+      "field": "goal",
+      "source_candidate": "au-onboarding-paperwork-authoring-work/tfn-started-work-proposal-2026-12-18/candidate.json",
+      "source_candidate_sha256": "8eb6d88cf974407a119134da22b6b548ad7d66b8cfe54e08d136ec5a54e029c8",
+      "source_scene_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+      "isolated_candidate_sha256": "8eb6d88cf974407a119134da22b6b548ad7d66b8cfe54e08d136ec5a54e029c8",
+      "sidecar_sha256": "dd87848b68d3f0c2d48cc71386474b119ae9377eaf0a756d9e144215e915c59d",
+      "reverse_check": "restore original field to recover prior scene as JSON",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "validator_before_lines": 23,
+      "validator_after_lines": 23
+    },
+    {
+      "scene": "au-job-interview",
+      "question_id": "au-job-interview.trial",
+      "field": "explanation",
+      "source_candidate": "au-job-interview-authoring-work/trial-pay-context-proposal-2026-12-18/candidate.json",
+      "source_candidate_sha256": "a7b24fc8d65d2338709b4918c71417cea7e7caf4afca7002176d63f19f432fd9",
+      "source_scene_sha256": "9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81",
+      "isolated_candidate_sha256": "a7b24fc8d65d2338709b4918c71417cea7e7caf4afca7002176d63f19f432fd9",
+      "sidecar_sha256": "363406c506d7e1e839056aec60359e0a9a3a55d2caa0c5d605c5d39998bad627",
+      "reverse_check": "restore original field to recover prior scene as JSON",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "validator_before_lines": 22,
+      "validator_after_lines": 22
+    }
+  ],
+  "limitations": "Native language, legal/medical, timing/UI, rights, app and final schema remain unverified. TFN official HTML not directly accessible to prior independent reviewer. Trial Japanese sidecar candidate not inserted into unsupported scene fields. No audio or app change.",
+  "historical_review_scope": "既有側車與使用者先前採用均適用各自固定的歷史版本，不因本次整合而自動擴展至本次新文字；本次四項建議由使用者後續指示採用，仍須按新版本獨立核對。",
+  "trial_timing_limit": "trial 新增答後資訊之答錯、跳過與顯示時序均未驗證，不能宣稱已接線或任何特定事件必然顯示。"
+}

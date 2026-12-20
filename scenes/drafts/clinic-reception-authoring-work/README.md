@@ -81,3 +81,5 @@
 診所六題首練／複習為內容部新提案，不是來源標記，wait 排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 8f30c781e740142d47bec7c8581c43a67d30a39648d4d310b90c986f5b8b7940，側車 SHA-256 16d8d6b80ad2af44446eac702f7e44eacba3ae36f2869b09d052a083182ff5e5。兩版均可反向還原，母語、聽審與正式 App 未驗。
 
 p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排不是原始採用事實。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 66d2b45ff54f3d3cfe029e41a24a5f15d53babf18fd10197e91cd0b66dc3b0f4。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

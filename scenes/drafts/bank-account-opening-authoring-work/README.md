@@ -121,3 +121,9 @@ p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；�
 獨立複核後撤回 purpose 角色提案；開戶與使用目的語用仍待核。
 
 service／seal 保留原句並增加內容排序提案；限定獨審可共同支持正選，母語語用及音訊實際清晰度仍待核。purpose 與寄卡維持待審。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 c68d43bddcb193b1bb3562382f877679f8f70bb1bac4f81b070bb1a5a49fbd92。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+寄卡 p3 使用者已接受指定音檔，收件見 `../bank-card-audio-accepted-intake/README.md`，收件 SHA-256 4c9150368516cd3bc183687c90b5c3c50ddeedf78185ad7afca446c7f93914f6；僅限該問句與音檔，不延伸母語、權利或 App。歷史「待審」為舊狀態。
+
+寄卡收件補記後側車現行 SHA-256 7a26c7f05d0111c3d8d8ae102eb96d33c9fed720b9eb4b753c2e8eedfa86ce50；前述側車 SHA 為寄卡補記前歷史值。

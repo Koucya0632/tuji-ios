@@ -1508,5 +1508,10 @@
     "scene_sha256": "85ea08173906baa5f9b7cf2e1285aac261665812ef275983cb2e7d2f8401741d",
     "prior_sidecar_sha256": "09d1da6b24cc0b8d9113ed65a75488ffff0e1d56a32292a3e76b8c5434d556f8",
     "status": "pending_independent_review"
+  },
+  "eleven_decisions_2026_12_18": {
+    "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
+    "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+    "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
   }
 }

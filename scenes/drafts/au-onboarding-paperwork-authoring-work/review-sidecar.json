@@ -2745,5 +2745,10 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "eleven_decisions_2026_12_18": {
+    "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
+    "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+    "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
   }
 }

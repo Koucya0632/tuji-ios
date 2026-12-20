@@ -96,9 +96,9 @@
           "correct": true,
           "id": "a",
           "text": {
-            "en": "Ask your monthly rent budget",
-            "zh-Hans": "问每月房租预算",
-            "zh-Hant": "問每月房租預算"
+            "zh-Hant": "問房租預算",
+            "zh-Hans": "问房租预算",
+            "en": "Ask your rent budget"
           }
         },
         {
@@ -143,9 +143,9 @@
         }
       ],
       "explanation": {
-        "en": "Give your monthly rent budget.",
-        "zh-Hans": "回答每月租金预算。",
-        "zh-Hant": "回答每月租金預算。"
+        "zh-Hant": "回答房租預算。",
+        "zh-Hans": "回答房租预算。",
+        "en": "Give your rent budget."
       },
       "response": {
         "text": "月七万円です。",
@@ -517,9 +517,9 @@
       },
       "kind": "listening",
       "explanation": {
-        "en": "敷金 is a security deposit, 礼金 is key money, and 仲介手数料 is an agency fee. Whether they apply and their amounts vary by property; this exercise only identifies the names.",
-        "zh-Hans": "敷金是押金，礼金是礼金，仲介手数料是中介手续费。是否收取及金额因房源而异；本题只是听辨名称。",
-        "zh-Hant": "敷金是押金，礼金是禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。"
+        "zh-Hant": "敷金是押金，礼金是付給房東的禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。",
+        "zh-Hans": "敷金是押金，礼金是付给房东的礼金，仲介手数料是中介手续费。是否收取及金额因房源而异；本题只是听辨名称。",
+        "en": "敷金 is a security deposit, 礼金 is key money paid to the landlord, and 仲介手数料 is an agency fee. Whether they apply and their amounts vary by property; this exercise only identifies the names."
       }
     }
   ],

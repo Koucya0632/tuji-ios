@@ -97,9 +97,9 @@
           "correct": true,
           "id": "a",
           "text": {
-            "en": "Submit a portrait photo for a student ID",
-            "zh-Hans": "提交制作学生证用的人像照",
-            "zh-Hant": "提交製作學生證用的人像照"
+            "zh-Hant": "提交製作學生證用的照片",
+            "zh-Hans": "提交制作学生证用的照片",
+            "en": "Submit a photo for a student ID"
           }
         },
         {

@@ -58,3 +58,5 @@
 區役所三題首練／複習為內容部新提案，不是來源標記，其他題目排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 a76eeb29f9acc3dbecf65c5cb06f991e19412c64548a8e4b8431042076924e17，側車 SHA-256 6b563edb14372b6a10b16f0add06d9b308beb24358da11de583e2f2ca87d83c7。可反向還原，母語、聽審與正式 App 未驗。
 
 p1 清晰度與首練適用性未逐段聽審；安排非原始採用事實，語用與母語待核。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 f0f0e0ef4db59a7b17ff3cc10298a19a7fef74d06a5a4eade643b490d043f67e。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

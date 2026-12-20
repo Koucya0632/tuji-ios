@@ -64,3 +64,5 @@ university-international-office 三題首練／複習為內容部新提案，不
 p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。
 
 獨立複核後移除 university-international-office.photo 的角色提案，相關前提仍待確認；其餘三題保留。
+
+11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 9cb32db42e43e4f0a0f3b1ca2c68b3ab8b09f0c714636e945853970bcbe33d51。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。

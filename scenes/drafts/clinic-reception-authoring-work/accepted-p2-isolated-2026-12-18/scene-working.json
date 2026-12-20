@@ -151,9 +151,9 @@
         "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
-        "zh-Hant": "出示資格確認書；其他人可使用適用的マイナ保険証。",
-        "zh-Hans": "出示资格确认书；其他人可使用适用的マイナ保険証。",
-        "en": "Show the qualification certificate; others may use an applicable My Number health insurance card."
+        "zh-Hant": "本例請出示資格確認書；依個人情況，也可能使用適用的マイナ保険証。",
+        "zh-Hans": "本例请出示资格确认书；依个人情况，也可能使用适用的マイナ保険証。",
+        "en": "In this example, show the qualification certificate. Depending on the individual situation, an applicable My Number health insurance card may also be used."
       },
       "kind": "listening",
       "wordIds": [
@@ -357,12 +357,7 @@
           "audio": "clinic-reception.wait.p2.mp3"
         },
         {
-          "text": "お名前をお呼びしますので、お待ちください。",
-          "id": "clinic-reception.wait.p3",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.wait.p3.mp3",
-          "speed": "fast",
-          "ambience": true
+          "text": "お名前をお呼びするまで、こちらでお待ちください。"
         }
       ],
       "explanation": {

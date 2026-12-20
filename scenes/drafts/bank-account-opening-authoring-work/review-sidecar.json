@@ -1771,5 +1771,15 @@
     "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
     "excluded": "purpose 開戶與使用目的語用待核；card-delivery p3 待審",
     "p1_audio_limitation": "p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；語用與母語待核。"
+  },
+  "eleven_decisions_2026_12_18": {
+    "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
+    "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+    "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "bank_card_audio_acceptance_2026_12_18": {
+    "receipt": "../bank-card-audio-accepted-intake/tuji-bank-card-audio-review.json",
+    "receipt_sha256": "4c9150368516cd3bc183687c90b5c3c50ddeedf78185ad7afca446c7f93914f6",
+    "scope": "僅 card-delivery p3 指定音檔；不擴至母語權利或 App"
   }
 }

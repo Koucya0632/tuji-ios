@@ -320,9 +320,9 @@
           "correct": true,
           "id": "a",
           "text": {
-            "en": "Ask the purpose of the account",
-            "zh-Hans": "问开户用途",
-            "zh-Hant": "問開戶用途"
+            "zh-Hant": "問帳戶用途",
+            "zh-Hans": "问账户用途",
+            "en": "Ask the purpose of the account"
           }
         },
         {
@@ -352,10 +352,7 @@
           "audio": "bank-account-opening.purpose.p1.mp3"
         },
         {
-          "text": "口座を開く目的を教えてください。",
-          "id": "bank-account-opening.purpose.p2",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "bank-account-opening.purpose.p2.mp3"
+          "text": "この口座をどのように使う予定ですか。"
         },
         {
           "text": "この口座のご利用目的は何ですか。",
