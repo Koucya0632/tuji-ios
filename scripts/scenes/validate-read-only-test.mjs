@@ -19,7 +19,11 @@ try {
  const voiced=run((s,q)=>{const p=q.phrasings[0];p.text='Tap card';p.voice='voice';p.audio=`${p.id}.mp3`});assert.equal(voiced.status,0,voiced.stdout);
  assert.notEqual(run(()=>{},false).status,0);
  const legacy=run((s,q,ids)=>{s.schemaVersion=3;for(const p of q.phrasings)p.screen={heading:'Legacy',buttons:ids.map(id=>({choiceId:id,text:id})),interaction:null,choiceOrder:null}},false);assert.equal(legacy.status,0,legacy.stdout);
+ const legacySpaces=run((s,q,ids)=>{s.schemaVersion=3;for(const p of q.phrasings)p.screen={heading:'   ',detail:'   ',buttons:ids.map(id=>({choiceId:id,text:id})),interaction:null,choiceOrder:null}},false);assert.equal(legacySpaces.status,0,legacySpaces.stdout);
  for(const version of [3,5])assert.match(run(s=>{s.schemaVersion=version}).stdout,/read-only screen requires schema 4/);
+ assert.match(run((s,q)=>{q.phrasings[0].screen.heading=' \n'}).stdout,/heading must be nonblank/);
+ assert.match(run((s,q)=>{q.phrasings[0].screen.detail=' \n'}).stdout,/detail must be nonblank/);
+ assert.match(run((s,q,ids)=>{q.choices[0].id=' \n';for(const p of q.phrasings)p.screen.choiceOrder=ids.map(id=>id===ids[0]?' \n':id)}).stdout,/choice ID must be nonblank/);
  assert.match(run((s,q)=>{q.phrasings[0].screen.choiceOrder=null}).stdout,/choiceOrder/);
  assert.match(run((s,q,ids)=>{q.phrasings[0].screen.choiceOrder=ids.map(()=>ids[0])}).stdout,/choiceOrder/);
  assert.match(run((s,q,ids)=>{q.phrasings[0].screen.choiceOrder=ids.slice(1)}).stdout,/choiceOrder/);

@@ -140,6 +140,22 @@ struct Main {
             json["questions"] = [q]
             return json
         }
+        try rejectReadOnly(modifiedScreen { $0["heading"] = " \n" }, "blank heading")
+        try rejectReadOnly(modifiedScreen { $0["detail"] = " \n" }, "blank detail")
+        var blankIDJSON = readOnlyJSON
+        var blankIDQuestion = readOnlyQuestion
+        var blankIDChoices = blankIDQuestion["choices"] as! [[String: Any]]
+        blankIDChoices[0]["id"] = " \n"
+        var blankIDPhrasings = readOnlyPhrasings
+        for index in blankIDPhrasings.indices {
+            var screen = blankIDPhrasings[index]["screen"] as! [String: Any]
+            screen["choiceOrder"] = orders[index].map { $0 == "a" ? " \n" : $0 }
+            blankIDPhrasings[index]["screen"] = screen
+        }
+        blankIDQuestion["choices"] = blankIDChoices
+        blankIDQuestion["phrasings"] = blankIDPhrasings
+        blankIDJSON["questions"] = [blankIDQuestion]
+        try rejectReadOnly(blankIDJSON, "blank choice ID")
         try rejectReadOnly(modifiedScreen { $0["choiceOrder"] = ["a", "a", "b"] }, "duplicate order")
         try rejectReadOnly(modifiedScreen { $0["choiceOrder"] = ["a", "b"] }, "missing choice")
         try rejectReadOnly(modifiedScreen { $0["choiceOrder"] = NSNull() }, "null order")
@@ -175,6 +191,8 @@ struct Main {
             var screen = legacyPhrasings[index]["screen"] as! [String: Any]
             screen["interaction"] = NSNull()
             screen["choiceOrder"] = NSNull()
+            screen["heading"] = " \n"
+            screen["detail"] = " \n"
             legacyPhrasings[index]["screen"] = screen
         }
         legacyQuestion["phrasings"] = legacyPhrasings

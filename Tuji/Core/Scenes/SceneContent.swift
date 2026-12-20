@@ -166,7 +166,11 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 guard let screen = phrasing.screen else { continue }
                 if screen.interaction == .readOnly {
                     guard self.schemaVersion == 4, question.kind == .screen,
+                          !screen.heading.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                          screen.detail.map({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) ?? true,
                           self.stage?.steps[question.id.rawValue]?.machine == nil,
+                          question.choices
+                          .allSatisfy({ !$0.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
                           question.choices.filter(\.correct).count == 1,
                           question.choices.allSatisfy({ choice in
                               choice.text.all.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }

@@ -69,6 +69,9 @@ function checkScreen(where, screen, question, schemaVersion) {
   if (screen.interaction === "read-only") {
     if (schemaVersion !== 4) problem(where, "read-only screen requires schema 4");
     if (question.kind !== "screen") problem(where, "read-only screen requires a screen question");
+    if (isString(screen.heading) && screen.heading.trim() === "") problem(where, "read-only screen heading must be nonblank");
+    if (isString(screen.detail) && screen.detail.trim() === "") problem(where, "read-only screen detail must be nonblank");
+    if (Array.isArray(question.choices) && question.choices.some(c => isString(c?.id) && c.id.trim() === "")) problem(where, "read-only choice ID must be nonblank");
     if (screen.buttons.length !== 0) problem(where, "read-only screen buttons must be empty");
     const order = screen.choiceOrder;
     const ids = Array.isArray(question.choices) ? question.choices.map(c => c?.id) : [];
