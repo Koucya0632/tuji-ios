@@ -17,6 +17,43 @@ final class ScenePracticeUITests: XCTestCase {
         runFlow(review: true, hans: true)
     }
 
+    func testReadOnlyFirstChoiceOrder() {
+        runReadOnly(review: false, fast: false)
+    }
+
+    func testReadOnlyReviewChoiceOrder() {
+        runReadOnly(review: true, fast: false)
+    }
+
+    func testReadOnlyFastChoiceOrder() {
+        runReadOnly(review: true, fast: true)
+    }
+
+    private func runReadOnly(review: Bool, fast: Bool) {
+        let app = XCUIApplication()
+        app.launchArguments.append("readOnly")
+        if review { app.launchArguments.append("review") }
+        if fast { app.launchArguments.append("fastReview") }
+        app.launch()
+        XCTAssertTrue(app.staticTexts["題前背景"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["scene-screen-heading"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.staticTexts["scene-screen-heading"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        let a = app.buttons["scene-choice-a"], b = app.buttons["scene-choice-b"], c = app.buttons["scene-choice-c"]
+        XCTAssertTrue(a.exists && b.exists && c.exists)
+        if fast { XCTAssertTrue(c.frame.minY < b.frame.minY && b.frame.minY < a.frame.minY) }
+        else if review { XCTAssertTrue(b.frame.minY < a.frame.minY && a.frame.minY < c.frame.minY) }
+        else { XCTAssertTrue(a.frame.minY < c.frame.minY && c.frame.minY < b.frame.minY) }
+        c.tap()
+        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        a.tap()
+        XCTAssertTrue(app.staticTexts["scene-response-action"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        XCTAssertFalse(app.buttons["scene-response-play"].exists)
+    }
+
     private func runFlow(review: Bool, hans: Bool) {
         let app = XCUIApplication()
         if review { app.launchArguments.append("review") }

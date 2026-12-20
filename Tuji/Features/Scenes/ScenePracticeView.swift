@@ -200,6 +200,7 @@ struct ScenePracticeView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("scene-before-question-start")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Space.s4)
@@ -539,7 +540,7 @@ extension ScenePracticeView {
                 .background(.tujiPaper2)
             }
             VStack(alignment: .leading, spacing: Space.s1) {
-                if question.showsPracticeGoal {
+                if question.showsPracticeGoal, step.phrasing.screen?.interaction != .readOnly {
                     Text(verbatim: question.goal.resolved(self.language))
                         .font(.scene(13, bold: false))
                         .foregroundStyle(.tujiInk2)
@@ -558,6 +559,10 @@ extension ScenePracticeView {
                     onTap: { session.answer($0, presentation: presentation) }
                 )
                 .padding(.top, Space.s3)
+                if screen.interaction == .readOnly {
+                    self.choices(question, step: step, tried: tried, revealed: revealed, session: session)
+                        .padding(.top, Space.s3)
+                }
             }
             Text("畫面依店家不同")
                 .font(.scene(13, bold: false))

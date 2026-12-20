@@ -16,6 +16,7 @@ struct ScreenMockView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: self.screen.heading)
+                .accessibilityIdentifier("scene-screen-heading")
                 .font(.tujiBodySm(.strong))
                 .foregroundStyle(.tujiMachineFace)
                 .frame(maxWidth: .infinity, alignment: .leading)

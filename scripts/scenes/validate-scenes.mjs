@@ -56,7 +56,7 @@ function checkLocalized(where, field, value, copy = ["zh-Hant", "zh-Hans", "en"]
   }
 }
 
-function checkScreen(where, screen, question) {
+function checkScreen(where, screen, question, schemaVersion) {
   if (typeof screen !== "object" || Array.isArray(screen)) {
     return problem(where, `screen must be an object { heading, detail?, buttons }, got ${JSON.stringify(screen)}`);
   }
@@ -65,6 +65,17 @@ function checkScreen(where, screen, question) {
     problem(where, "screen.detail must be a non-empty string or left out");
   }
   if (!Array.isArray(screen.buttons)) return problem(where, "screen.buttons must be an array");
+  if (!isAbsent(screen.interaction) && screen.interaction !== "read-only") problem(where, "unknown screen interaction");
+  if (screen.interaction === "read-only") {
+    if (schemaVersion !== 4) problem(where, "read-only screen requires schema 4");
+    if (question.kind !== "screen") problem(where, "read-only screen requires a screen question");
+    if (screen.buttons.length !== 0) problem(where, "read-only screen buttons must be empty");
+    const order = screen.choiceOrder;
+    const ids = Array.isArray(question.choices) ? question.choices.map(c => c?.id) : [];
+    if (!Array.isArray(order) || order.some(id => !isString(id)) || order.length !== ids.length || new Set(order).size !== order.length || order.some(id => !ids.includes(id))) problem(where, "read-only screen choiceOrder must cover choices exactly once");
+    return;
+  }
+  if (!isAbsent(screen.choiceOrder)) problem(where, "choiceOrder requires read-only screen");
   for (const [i, b] of screen.buttons.entries()) {
     if (!isString(b?.choiceId)) problem(where, `screen.buttons[${i}].choiceId missing`);
     if (!isString(b?.text) || b.text === "") problem(where, `screen.buttons[${i}].text missing or empty`);
@@ -94,7 +105,7 @@ function checkPhrasing(question, p, schemaVersion) {
   if (set.some((v) => !isString(v))) problem(where, "text, voice and audio must be strings or null");
   if (set.length !== 0 && set.length !== 3) problem(where, "text, voice and audio must be all set or all null");
   const isSpoken = set.length === 3;
-  if (!isAbsent(p.screen)) checkScreen(where, p.screen, question);
+  if (!isAbsent(p.screen)) checkScreen(where, p.screen, question, schemaVersion);
   if (question.kind === "listening") {
     if (!isSpoken) problem(where, "a listening phrasing needs text, voice and audio");
     if (!isAbsent(p.screen)) problem(where, "a listening phrasing has no screen");
@@ -106,6 +117,16 @@ function checkPhrasing(question, p, schemaVersion) {
 
 function checkQuestion(scene, q, ids, copy) {
   const where = q?.id ?? `${scene.id}.questions[?]`;
+  if (Array.isArray(q?.phrasings) && q.phrasings.some(p => p?.screen?.interaction === "read-only")) {
+    if (scene.stage?.steps?.[q.id]?.machine != null) problem(where, "read-only screen cannot use a staged machine");
+    if (!Array.isArray(q.choices) || q.choices.filter(c => c?.correct === true).length !== 1) problem(where, "read-only screen requires exactly one correct choice");
+    for (const c of Array.isArray(q.choices) ? q.choices : []) {
+      checkLocalized(where, "choice.text", c?.text, copy);
+      for (const value of Object.values(c?.text ?? {})) {
+        if (isString(value) && value.trim() === "" && !BLANK.test(value)) problem(where, "read-only choice.text contains whitespace-only text");
+      }
+    }
+  }
   if (!isString(q?.id)) return problem(where, "question id missing");
   if (!q.id.startsWith(`${scene.id}.`)) problem(where, `question id must start with ${scene.id}.`);
   if (ids.questions.has(q.id)) problem(where, "duplicate question id");

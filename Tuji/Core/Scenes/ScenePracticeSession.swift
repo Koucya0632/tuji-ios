@@ -330,6 +330,8 @@ final class ScenePracticeSession {
         let today = LocalDay(self.now(), calendar: self.calendar)
         let following = nextStep < self.steps.count ? self.scene.questions[self.steps[nextStep].questionIndex].id : nil
         self.store.update { book in
+            book.skippedQuestions[self.scene.id]?.remove(question.id)
+            if book.skippedQuestions[self.scene.id]?.isEmpty == true { book.skippedQuestions[self.scene.id] = nil }
             book.questions[question.id] = ScenePractice.completing(
                 book.progress(question.id),
                 step: step,
@@ -347,7 +349,12 @@ extension SceneQuestion {
     /// The choices in the order one phrasing shows them. Content lists the
     /// correct one first more often than not.
     nonisolated func choices(for phrasing: PhrasingID) -> [SceneChoice] {
-        mixed(self.choices, by: phrasing) { $0.id }
+        if let screen = self.phrasing(phrasing)?.screen, screen.interaction == .readOnly,
+           let order = screen.choiceOrder
+        {
+            return order.compactMap { id in self.choices.first { $0.id == id } }
+        }
+        return mixed(self.choices, by: phrasing) { $0.id }
     }
 }
 

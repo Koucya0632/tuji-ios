@@ -317,7 +317,7 @@ struct StagedQuestionView: View {
                 .buttonStyle(.plain)
             }
         } else if let screen = self.step.phrasing.screen {
-            if self.question.showsPracticeGoal {
+            if self.question.showsPracticeGoal, screen.interaction != .readOnly {
                 Text(verbatim: self.question.goal.resolved(self.language))
                     .font(.scene(13, bold: false))
                     .foregroundStyle(.tujiInk2)
@@ -328,6 +328,25 @@ struct StagedQuestionView: View {
                 correctId: self.revealed ? self.question.correctChoice?.id : nil,
                 onTap: { self.session.answer($0, presentation: self.presentation) }
             )
+            if screen.interaction == .readOnly {
+                let ordered = self.question.choices(for: self.step.phrasing.id)
+                let shown = self.revealed ? ordered.filter(\.correct) : ordered
+                ForEach(shown) { choice in
+                    Button { self.session.answer(choice.id, presentation: self.presentation) } label: {
+                        HStack {
+                            Text(verbatim: choice.text.resolved(self.language))
+                            Spacer()
+                            if tried.contains(choice.id) { Text("答錯") }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(tried.contains(choice.id) || self.revealed)
+                    .accessibilityValue(tried.contains(choice.id) ? Text("答錯") : self
+                        .revealed ? Text("正確") : Text(verbatim: ""))
+                    .accessibilityIdentifier("scene-choice-\(choice.id)")
+                }
+            }
         }
     }
 

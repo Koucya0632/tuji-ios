@@ -106,6 +106,8 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
     /// Scenes whose practice reached the done page at least once. 走一遍 opens
     /// from the scene page only for these; it never changes the rest of the book.
     var finishedScenes: Set<SceneID> = []
+    /// Skipped questions remain owed even when a rehearsal was already completed.
+    var skippedQuestions: [SceneID: Set<SceneQuestionID>] = [:]
 
     func progress(_ id: SceneQuestionID) -> QuestionProgress {
         self.questions[id] ?? QuestionProgress()
@@ -114,7 +116,7 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
 
 extension SceneProgressBook {
     private nonisolated enum CodingKeys: String, CodingKey {
-        case questions, lastSceneId, finishedScenes
+        case questions, lastSceneId, finishedScenes, skippedQuestions
         case cursors = "resumeAt"
         case legacyCursors = "cursors"
     }
@@ -128,7 +130,8 @@ extension SceneProgressBook {
             cursors: c.decodeIfPresent([SceneID: SceneQuestionID].self, forKey: .cursors) ?? [:],
             legacyCursors: c.decodeIfPresent([SceneID: Int].self, forKey: .legacyCursors) ?? [:],
             lastSceneId: c.decodeIfPresent(SceneID.self, forKey: .lastSceneId),
-            finishedScenes: c.decodeIfPresent(Set<SceneID>.self, forKey: .finishedScenes) ?? []
+            finishedScenes: c.decodeIfPresent(Set<SceneID>.self, forKey: .finishedScenes) ?? [],
+            skippedQuestions: c.decodeIfPresent([SceneID: Set<SceneQuestionID>].self, forKey: .skippedQuestions) ?? [:]
         )
     }
 
@@ -140,6 +143,7 @@ extension SceneProgressBook {
         try c.encode([SceneID: Int](), forKey: .legacyCursors)
         try c.encodeIfPresent(self.lastSceneId, forKey: .lastSceneId)
         try c.encode(self.finishedScenes, forKey: .finishedScenes)
+        try c.encode(self.skippedQuestions, forKey: .skippedQuestions)
     }
 
     /// Turn numbered cursors into the questions they pointed at. One with no
@@ -238,7 +242,8 @@ nonisolated enum ScenePractice {
             guard let phrasing = self.phrasing(for: question, progress: progress, mode: mode) else { return nil }
             return PracticeStep(questionIndex: index, mode: mode, phrasing: phrasing)
         }
-        let owed = all.filter { $0.mode != .rehearsal }
+        let skipped = book.skippedQuestions[scene.id] ?? []
+        let owed = all.filter { $0.mode != .rehearsal || skipped.contains(scene.questions[$0.questionIndex].id) }
         let steps = owed.isEmpty ? all : owed
         let cursor = book.cursors[scene.id].flatMap { id in scene.questions.firstIndex { $0.id == id } }
         let start: Int = if let cursor {
@@ -280,7 +285,14 @@ nonisolated enum ScenePractice {
     }
 
     static func status(_ scene: PracticeScene, book: SceneProgressBook, today: LocalDay) -> SceneStatus {
-        let stages = scene.counted(in: book).map { book.progress($0.id).stage }
+        let counted = scene.counted(in: book)
+        let stages = counted.map { book.progress($0.id).stage }
+        let skipped = book.skippedQuestions[scene.id] ?? []
+        let pending = counted.count { skipped.contains($0.id) }
+        if pending > 0 {
+            let practised = counted.count { !skipped.contains($0.id) && book.progress($0.id).stage != .new }
+            return .inProgress(practised: practised, total: stages.count)
+        }
         let fresh = stages.count(where: { $0 == .new })
         let dues = stages.compactMap { stage -> LocalDay? in
             if case let .awaitingReview(due) = stage { return due }
@@ -302,7 +314,9 @@ extension PracticeScene {
     nonisolated func counted(in book: SceneProgressBook) -> [SceneQuestion] {
         guard let route = self.stage?.defaultRoute else { return self.questions }
         let core = Set(route.questions)
-        return self.questions.filter { core.contains($0.id) || book.progress($0.id).stage != .new }
+        let skipped = book.skippedQuestions[self.id] ?? []
+        return self.questions
+            .filter { core.contains($0.id) || skipped.contains($0.id) || book.progress($0.id).stage != .new }
     }
 }
 
@@ -311,6 +325,11 @@ extension ScenePractice {
     /// meets its own premise again, else the default trip.
     static func suggestedRoute(_ scene: PracticeScene, book: SceneProgressBook, today: LocalDay) -> StageRoute? {
         guard let stage = scene.stage else { return nil }
+        if let skipped = book.skippedQuestions[scene.id],
+           let pendingRoute = stage.routes.first(where: { !$0.questions.filter(skipped.contains).isEmpty })
+        {
+            return pendingRoute
+        }
         let due = stage.routes.first { route in
             route.questions.contains { id in
                 self.mode(for: book.progress(id), today: today) == .review

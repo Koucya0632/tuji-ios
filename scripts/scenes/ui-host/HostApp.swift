@@ -25,6 +25,26 @@ final class HostModel {
         for i in missing {
             qs[i]["wordIds"] = [String]()
         }
+        if ProcessInfo.processInfo.arguments.contains("readOnly") {
+            qs[0]["kind"] = "screen"
+            qs[0]["goal"] = ["zh-Hant": "SECRET_GOAL", "zh-Hans": "SECRET_GOAL"]
+            qs[0]["beforeQuestion"] = ["zh-Hant": "題前背景", "zh-Hans": "题前背景"]
+            var phrasings = qs[0]["phrasings"] as! [[String: Any]]
+            let orders = [["a", "c", "b"], ["b", "a", "c"], ["c", "b", "a"]]
+            for index in phrasings.indices {
+                phrasings[index]["speaker"] = "screen"
+                phrasings[index]["text"] = NSNull()
+                phrasings[index]["voice"] = NSNull()
+                phrasings[index]["audio"] = NSNull()
+                phrasings[index]["screen"] = [
+                    "heading": "Tap card",
+                    "buttons": [],
+                    "interaction": "read-only",
+                    "choiceOrder": orders[index]
+                ]
+            }
+            qs[0]["phrasings"] = phrasings
+        }
         obj["questions"] = qs
         let scene = try! JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: obj))
         let store = SceneProgressStore(directory: FileManager.default.temporaryDirectory
@@ -35,6 +55,7 @@ final class HostModel {
                 for q in scene.questions {
                     var progress = QuestionProgress()
                     progress.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+                    if ProcessInfo.processInfo.arguments.contains("fastReview") { progress.passes = 1 }
                     book.questions[q.id] = progress
                 }
             }

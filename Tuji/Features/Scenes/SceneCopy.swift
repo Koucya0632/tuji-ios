@@ -220,7 +220,8 @@ struct SceneSpeakerTag: View {
 
 extension PracticeScene {
     func practised(in book: SceneProgressBook) -> [Bool] {
-        self.counted(in: book).map { book.progress($0.id).stage != .new }
+        let skipped = book.skippedQuestions[self.id] ?? []
+        return self.counted(in: book).map { !skipped.contains($0.id) && book.progress($0.id).stage != .new }
     }
 }
 

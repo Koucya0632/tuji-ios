@@ -162,6 +162,33 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
             )
         }
         for question in self.questions {
+            for phrasing in question.phrasings {
+                guard let screen = phrasing.screen else { continue }
+                if screen.interaction == .readOnly {
+                    guard self.schemaVersion == 4, question.kind == .screen,
+                          self.stage?.steps[question.id.rawValue]?.machine == nil,
+                          question.choices.filter(\.correct).count == 1,
+                          question.choices.allSatisfy({ choice in
+                              choice.text.all.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+                                  && (self.destination != .japan || choice.text.en != nil)
+                          }),
+                          screen.buttons.isEmpty, let order = screen.choiceOrder,
+                          order.count == question.choices.count,
+                          Set(order).count == order.count,
+                          Set(order) == Set(question.choices.map(\.id))
+                    else {
+                        throw DecodingError.dataCorruptedError(
+                            forKey: .questions, in: c,
+                            debugDescription: "read-only screen requires schema 4, no buttons and a complete choiceOrder"
+                        )
+                    }
+                } else if screen.choiceOrder != nil {
+                    throw DecodingError.dataCorruptedError(
+                        forKey: .questions, in: c,
+                        debugDescription: "choiceOrder requires a read-only screen"
+                    )
+                }
+            }
             if let before = question.beforeQuestion {
                 guard before.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
                       self.destination != .japan || before.en != nil

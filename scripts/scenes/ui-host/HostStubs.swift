@@ -138,15 +138,6 @@ struct SceneDoneView: View { let scene: PracticeScene
     }
 }
 
-struct ScreenMockView: View { let screen: ScreenMock
-    let tried: Set<String>
-    let correctId: String?
-    let onTap: (String) -> Bool
-    var body: some View {
-        EmptyView()
-    }
-}
-
 struct StagedQuestionView: View { let session: ScenePracticeSession
     let presentation: UUID
     let step: PracticeStep

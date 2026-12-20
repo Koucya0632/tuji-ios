@@ -83,6 +83,104 @@ struct Main {
                 from: JSONSerialization.data(withJSONObject: json)
             )
         }
+        // Read-only screens show separate localized choices in per-phrasing order.
+        var readOnlyJSON = sceneJSON
+        readOnlyJSON.removeValue(forKey: "stage")
+        var readOnlyQuestion = question("s.readonly", includeSafety: false)
+        readOnlyQuestion["kind"] = "screen"
+        var readOnlyPhrasings = readOnlyQuestion["phrasings"] as! [[String: Any]]
+        let orders = [["a", "c", "b"], ["b", "a", "c"], ["c", "b", "a"]]
+        for index in readOnlyPhrasings.indices {
+            readOnlyPhrasings[index]["speaker"] = "screen"
+            readOnlyPhrasings[index]["text"] = NSNull()
+            readOnlyPhrasings[index]["voice"] = NSNull()
+            readOnlyPhrasings[index]["audio"] = NSNull()
+            readOnlyPhrasings[index]["screen"] = [
+                "heading": "Tap card",
+                "buttons": [],
+                "interaction": "read-only",
+                "choiceOrder": orders[index]
+            ]
+        }
+        readOnlyQuestion["phrasings"] = readOnlyPhrasings
+        readOnlyJSON["questions"] = [readOnlyQuestion]
+        let readOnlyScene = try decode(readOnlyJSON)
+        for (index, phrasing) in readOnlyScene.questions[0].phrasings.enumerated() {
+            check(
+                readOnlyScene.questions[0].choices(for: phrasing.id).map(\.id) == orders[index],
+                "read-only choice order"
+            )
+        }
+        var voicedJSON = readOnlyJSON
+        var voicedQuestion = readOnlyQuestion
+        var voicedPhrasings = readOnlyPhrasings
+        voicedPhrasings[0]["text"] = "Tap card"
+        voicedPhrasings[0]["voice"] = "voice"
+        voicedPhrasings[0]["audio"] = "s.readonly.p1.mp3"
+        voicedQuestion["phrasings"] = voicedPhrasings
+        voicedJSON["questions"] = [voicedQuestion]
+        let voicedScene = try decode(voicedJSON)
+        check(voicedScene.questions[0].phrasings[0].spoken?.text == "Tap card", "read-only speech incorrectly rejected")
+        func rejectReadOnly(_ json: [String: Any], _ reason: String) throws {
+            do { _ = try decode(json)
+                fatalError("accepted invalid read-only: \(reason)")
+            } catch is DecodingError {}
+        }
+        for schema in [3, 5] {
+            var other = readOnlyJSON
+            other["schemaVersion"] = schema
+            try rejectReadOnly(other, "schema")
+        }
+        func modifiedScreen(_ mutate: (inout [String: Any]) -> Void) -> [String: Any] {
+            var json = readOnlyJSON, q = readOnlyQuestion, ps = readOnlyPhrasings
+            var screen = ps[0]["screen"] as! [String: Any]
+            mutate(&screen)
+            ps[0]["screen"] = screen
+            q["phrasings"] = ps
+            json["questions"] = [q]
+            return json
+        }
+        try rejectReadOnly(modifiedScreen { $0["choiceOrder"] = ["a", "a", "b"] }, "duplicate order")
+        try rejectReadOnly(modifiedScreen { $0["choiceOrder"] = ["a", "b"] }, "missing choice")
+        try rejectReadOnly(modifiedScreen { $0["choiceOrder"] = NSNull() }, "null order")
+        try rejectReadOnly(modifiedScreen { $0["interaction"] = "other" }, "unknown interaction")
+        try rejectReadOnly(modifiedScreen { $0["interaction"] = NSNull() }, "order without mode")
+        try rejectReadOnly(modifiedScreen { $0["buttons"] = [["choiceId": "a", "text": "a"]] }, "nonempty buttons")
+        var badKind = readOnlyJSON
+        var badQuestion = readOnlyQuestion
+        badQuestion["kind"] = "listening"
+        badKind["questions"] = [badQuestion]
+        try rejectReadOnly(badKind, "kind")
+        var badCorrect = readOnlyJSON
+        badQuestion = readOnlyQuestion
+        var badChoices = badQuestion["choices"] as! [[String: Any]]
+        badChoices[0]["correct"] = false
+        badQuestion["choices"] = badChoices
+        badCorrect["questions"] = [badQuestion]
+        try rejectReadOnly(badCorrect, "correct choice")
+        var badText = readOnlyJSON
+        badQuestion = readOnlyQuestion
+        badChoices = badQuestion["choices"] as! [[String: Any]]
+        badChoices[0]["text"] = ["zh-Hant": "", "zh-Hans": "x"]
+        badQuestion["choices"] = badChoices
+        badText["questions"] = [badQuestion]
+        try rejectReadOnly(badText, "blank translation")
+        var badMachine = readOnlyJSON
+        badMachine["stage"] = ["routes": [], "steps": ["s.readonly": step]]
+        try rejectReadOnly(badMachine, "machine")
+        var nullLegacy = readOnlyJSON
+        var legacyQuestion = readOnlyQuestion
+        var legacyPhrasings = readOnlyPhrasings
+        for index in legacyPhrasings.indices {
+            var screen = legacyPhrasings[index]["screen"] as! [String: Any]
+            screen["interaction"] = NSNull()
+            screen["choiceOrder"] = NSNull()
+            legacyPhrasings[index]["screen"] = screen
+        }
+        legacyQuestion["phrasings"] = legacyPhrasings
+        nullLegacy["questions"] = [legacyQuestion]
+        nullLegacy["schemaVersion"] = 3
+        _ = try decode(nullLegacy)
         let action = #"{"action":{"zh-Hant":"傳講義","zh-Hans":"传讲义","en":"Pass the handout"},"text":null,"audio":null,"voice":null}"#
         let actionResponse = try JSONDecoder().decode(SceneResponse.self, from: Data(action.utf8))
         check(actionResponse.action?.zhHant == "傳講義" && actionResponse.clip == nil, "action decoding")
@@ -412,6 +510,20 @@ struct Main {
         check(Phrasing.Speaker.tutor != .staff, "tutor and staff must be distinct")
         check(Phrasing.Speaker.guest != .customer, "guest and customer must be distinct")
         check(Phrasing.Speaker.supervisor != .manager, "supervisor and manager must be distinct")
+        var debtBook = SceneProgressBook()
+        let debtSceneID = SceneID(rawValue: "s")
+        let debtQuestionID = SceneQuestionID(rawValue: "s.q0")
+        debtBook.skippedQuestions[debtSceneID] = [debtQuestionID]
+        let debtBytes = try JSONEncoder().encode(debtBook)
+        let debtRoundTrip = try JSONDecoder().decode(SceneProgressBook.self, from: debtBytes)
+        check(debtRoundTrip.skippedQuestions[debtSceneID] == [debtQuestionID], "existing skip debt lost")
+        var legacyBook = try JSONSerialization.jsonObject(with: debtBytes) as! [String: Any]
+        legacyBook.removeValue(forKey: "skippedQuestions")
+        let oldBook = try JSONDecoder().decode(
+            SceneProgressBook.self,
+            from: JSONSerialization.data(withJSONObject: legacyBook)
+        )
+        check(oldBook.skippedQuestions.isEmpty, "legacy progress did not default empty debt")
         let scene = try decode(sceneJSON)
         sceneJSON["schemaVersion"] = 3
         do { _ = try decode(sceneJSON)
@@ -423,6 +535,26 @@ struct Main {
         } catch is DecodingError {}
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }
+
+        // Existing skipped debt remains readable and is cleared only when the
+        // normal completion event occurs; this branch offers no skip operation.
+        var debtSceneJSON = sceneJSON
+        debtSceneJSON["schemaVersion"] = 4
+        debtSceneJSON.removeValue(forKey: "stage")
+        let debtScene = try decode(debtSceneJSON)
+        let debtDirectory = dir.appendingPathComponent("preserved-debt")
+        let debtAccount = UUID()
+        let debtStore = SceneProgressStore(directory: debtDirectory)
+        debtStore.use(account: debtAccount)
+        debtStore.update { book in book.skippedQuestions[debtScene.id] = [debtScene.questions[0].id] }
+        let debtSession = ScenePracticeSession(scene: debtScene, store: debtStore)
+        check(debtSession.currentQuestion?.id == debtScene.questions[0].id, "existing debt not planned")
+        check(debtSession.answer("a", presentation: debtSession.presentationID), "normal debt completion rejected")
+        check(debtStore.book.skippedQuestions[debtScene.id] == nil, "completed debt not cleared")
+        debtSession.close()
+        let debtReopened = SceneProgressStore(directory: debtDirectory)
+        debtReopened.use(account: debtAccount)
+        check(debtReopened.book.skippedQuestions[debtScene.id] == nil, "completed debt not cleared on disk")
 
         // Shared fixture is intentionally incomplete: never mutate its bytes or
         // pretend missing word IDs exist. Test-only placeholders enable the real
