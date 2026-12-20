@@ -506,11 +506,13 @@ final class SceneWalkModel {
     }
 
     private func startAgain() async {
-        guard self.scene?.hasLifeguard != true else {
+        guard let sceneId = self.sceneId, let scene = self.scene,
+              SceneWalkSceneResolver.accepts(scene, id: sceneId)
+        else {
             self.actionFailure = .sceneUnavailable
             return
         }
-        guard let sceneId = self.sceneId, self.work == nil else { return }
+        guard self.work == nil else { return }
         self.cancelReply()
         self.outgoing = nil
         self.draft = ""
@@ -573,7 +575,7 @@ final class SceneWalkModel {
         }
         if let initial = self.initialScene {
             guard initial.id == id, SceneShelf.supportedSchemas.contains(initial.schemaVersion),
-                  initial.destination == .japan, !initial.hasLifeguard
+                  initial.destination == .japan, !initial.hasUnsupportedWalkSpeaker
             else {
                 throw SceneResolutionError.unavailable
             }

@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面顧客" : {
+      "comment" : "Scene practice and detail speaker: customer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Customer" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "お客さん" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "客人" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "客人" } }
+      }
+    },
+    "客人說了什麼？" : {
+      "comment" : "Listening question: what did the customer say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the customer say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "お客さんは何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "客人说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "客人說了什麼？" } }
+      }
+    },
     "救生員" : {
       "comment" : "Scene speaker: lifeguard.",
       "extractionState" : "manual",

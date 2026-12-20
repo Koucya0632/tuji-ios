@@ -94,7 +94,7 @@ nonisolated enum SceneTranscriptLabel {
 enum SceneWalkSceneResolver {
     static func accepts(_ scene: PracticeScene, id: SceneID) -> Bool {
         scene.id == id && SceneShelf.supportedSchemas.contains(scene.schemaVersion) && scene.destination == .japan
-            && scene.media.isReady && !scene.hasLifeguard
+            && scene.media.isReady && !scene.hasUnsupportedWalkSpeaker
     }
 
     static func resolve(
@@ -105,7 +105,7 @@ enum SceneWalkSceneResolver {
         -> PracticeScene?
     {
         if let current = lookup() {
-            if current.hasLifeguard || current.id != id || current.destination != .japan
+            if current.hasUnsupportedWalkSpeaker || current.id != id || current.destination != .japan
                 || !SceneShelf.supportedSchemas.contains(current.schemaVersion) { return nil }
             if current.media.isReady { return current }
         }
@@ -190,6 +190,15 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "lifeguard speaker requires schema 4"
             )
         }
+        if self.schemaVersion != 4,
+           self.questions.contains(where: { $0.phrasings.contains(where: { $0.speaker == .customer }) })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "customer speaker requires schema 4"
+            )
+        }
         for question in self.questions {
             if let safety = question.safetyAfterAttempt {
                 guard safety.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
@@ -235,6 +244,10 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
 
     var hasLifeguard: Bool {
         self.questions.contains { $0.phrasings.contains { $0.speaker == .lifeguard } }
+    }
+
+    var hasUnsupportedWalkSpeaker: Bool {
+        self.questions.contains { $0.phrasings.contains { $0.speaker == .lifeguard || $0.speaker == .customer } }
     }
 
     func stageStep(_ question: SceneQuestionID) -> StageStep? {
@@ -311,6 +324,7 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         /// Counter staff who are not shop clerks, such as at a post office (職員).
         case staff
         case lifeguard
+        case customer
         case register
         case screen
     }

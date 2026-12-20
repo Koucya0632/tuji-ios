@@ -128,6 +128,36 @@ struct Main {
             fatalError("unsupported scene triggered loading")
         })
         check(rejected == nil, "lifeguard scene accepted")
+        var customerJSON = sceneJSON
+        var customerQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var customerPhrasings = customerQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in customerPhrasings.indices {
+            customerPhrasings[i]["speaker"] = "customer"
+        }
+        customerQuestions[0]["phrasings"] = customerPhrasings
+        customerJSON["questions"] = customerQuestions
+        let customerScene = try decode(customerJSON)
+        check(customerScene.hasUnsupportedWalkSpeaker, "customer walk restriction missing")
+        check(customerScene.questions[0].firstPhrasing?.speaker == .customer, "first customer speaker missing")
+        check(
+            customerScene.questions[0].phrasings.filter { $0.role == .review }.allSatisfy { $0.speaker == .customer },
+            "review customer speaker missing"
+        )
+        let customerQuestion = customerScene.questions[0]
+        let firstCustomer = ScenePractice.phrasing(for: customerQuestion, progress: QuestionProgress(), mode: .first)
+        var dueCustomer = QuestionProgress()
+        dueCustomer.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewCustomer = ScenePractice.phrasing(for: customerQuestion, progress: dueCustomer, mode: .review)
+        check(
+            firstCustomer?.speaker == .customer && reviewCustomer?.speaker == .customer,
+            "customer speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            customerJSON["schemaVersion"] = schema
+            do { _ = try decode(customerJSON)
+                fatalError("non-schema4 accepted customer")
+            } catch is DecodingError {}
+        }
         let scene = try decode(sceneJSON)
         sceneJSON["schemaVersion"] = 3
         do { _ = try decode(sceneJSON)

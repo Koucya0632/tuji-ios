@@ -21,11 +21,11 @@ enum SceneWalkOffer {
     /// This bundle's speakers are the clerk and counter staff, so the other
     /// partners the server knows (customer, manager) cannot come from here.
     static func partner(of scene: PracticeScene) -> WalkPartner? {
-        guard !scene.hasLifeguard else { return nil }
+        guard !scene.hasUnsupportedWalkSpeaker else { return nil }
         for question in scene.questions {
             for phrasing in question.phrasings {
                 switch phrasing.speaker {
-                case .screen, .register, .lifeguard: continue
+                case .screen, .register, .lifeguard, .customer: continue
                 case .staff: return .staff
                 case .clerk: return .clerk
                 }
@@ -50,7 +50,7 @@ enum SceneWalkOffer {
         -> Bool
     {
         guard let entry, entry.current, self.coversAReply(entry.offer) else { return false }
-        guard scene.destination == .japan, scene.media.isReady, !scene.hasLifeguard else { return false }
+        guard scene.destination == .japan, scene.media.isReady, !scene.hasUnsupportedWalkSpeaker else { return false }
         if scene.access == .lifetime, !hasLifetime { return false }
         if page == .detail, !finished.contains(scene.id) { return false }
         return true
