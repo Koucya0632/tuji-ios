@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面領班" : {
+      "comment" : "Scene practice and detail speaker: supervisor, distinct from manager.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Supervisor" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スーパーバイザー" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "领班" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "領班" } }
+      }
+    },
+    "領班說了什麼？" : {
+      "comment" : "Listening question: what did the supervisor say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the supervisor say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スーパーバイザーは何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "领班说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "領班說了什麼？" } }
+      }
+    },
     "場面主管" : {
       "comment" : "Scene practice and detail speaker: manager.",
       "extractionState" : "manual",

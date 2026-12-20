@@ -17,7 +17,7 @@ try {
   assert.equal(run(4,'manager',true).status,0);
   const future=run(5,'manager',true);assert.equal(future.status,1);assert.match(future.stdout,/speaker.*manager/);
   const unknown=run(4,'unknown-future-role',true);assert.equal(unknown.status,1);assert.match(unknown.stdout,/speaker.*unknown-future-role/);
-  const supervisor=run(4,'supervisor',true);assert.equal(supervisor.status,1);assert.match(supervisor.stdout,/speaker.*supervisor/);
+  assert.equal(run(4,'supervisor',true).status,0);
   assert.equal(run(3,'clerk',false).status,0);
   console.log('ok: schema3 rejects manager; schema4 gated/accepted; schema5 and unknown rejected; legacy accepted');
 } finally { fs.rmSync(dir,{recursive:true,force:true}); }

@@ -188,13 +188,42 @@ struct Main {
                 fatalError("non-schema4 accepted manager")
             } catch is DecodingError {}
         }
-        managerJSON["schemaVersion"] = 4
-        managerPhrasings[0]["speaker"] = "supervisor"
-        managerQuestions[0]["phrasings"] = managerPhrasings
-        managerJSON["questions"] = managerQuestions
-        do { _ = try decode(managerJSON)
-            fatalError("supervisor silently treated as manager")
-        } catch is DecodingError {}
+        var supervisorJSON = sceneJSON
+        var supervisorQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var supervisorPhrasings = supervisorQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in supervisorPhrasings.indices {
+            supervisorPhrasings[i]["speaker"] = "supervisor"
+        }
+        supervisorQuestions[0]["phrasings"] = supervisorPhrasings
+        supervisorJSON["questions"] = supervisorQuestions
+        let supervisorScene = try decode(supervisorJSON)
+        check(supervisorScene.hasUnsupportedWalkSpeaker, "supervisor walk restriction missing")
+        check(supervisorScene.questions[0].firstPhrasing?.speaker == .supervisor, "first supervisor speaker missing")
+        check(
+            supervisorScene.questions[0].phrasings.filter { $0.role == .review }
+                .allSatisfy { $0.speaker == .supervisor },
+            "review supervisor speaker missing"
+        )
+        let supervisorQuestion = supervisorScene.questions[0]
+        let firstSupervisor = ScenePractice.phrasing(
+            for: supervisorQuestion,
+            progress: QuestionProgress(),
+            mode: .first
+        )
+        var dueSupervisor = QuestionProgress()
+        dueSupervisor.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewSupervisor = ScenePractice.phrasing(for: supervisorQuestion, progress: dueSupervisor, mode: .review)
+        check(
+            firstSupervisor?.speaker == .supervisor && reviewSupervisor?.speaker == .supervisor,
+            "supervisor speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            supervisorJSON["schemaVersion"] = schema
+            do { _ = try decode(supervisorJSON)
+                fatalError("non-schema4 accepted supervisor")
+            } catch is DecodingError {}
+        }
+        check(Phrasing.Speaker.supervisor != .manager, "supervisor and manager must be distinct")
         let scene = try decode(sceneJSON)
         sceneJSON["schemaVersion"] = 3
         do { _ = try decode(sceneJSON)
