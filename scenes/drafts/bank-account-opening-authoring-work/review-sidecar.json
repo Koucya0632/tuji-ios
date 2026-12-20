@@ -1781,5 +1781,28 @@
     "receipt": "../bank-card-audio-accepted-intake/tuji-bank-card-audio-review.json",
     "receipt_sha256": "4c9150368516cd3bc183687c90b5c3c50ddeedf78185ad7afca446c7f93914f6",
     "scope": "僅 card-delivery p3 指定音檔；不擴至母語權利或 App"
+  },
+  "card_delivery_accepted_meaning_2026_12_18": {
+    "evidence": "card-delivery-adopted-2026-12-18/evidence.json",
+    "evidence_sha256": "0d447b1930003f1f7695f76e092b00b2767e3abfd7f5f8c06f079c53fb5bcb17",
+    "versions": [
+      {
+        "path": "scene-working.json",
+        "before_sha256": "84d79d3a1f9481c24f0c03300d65d32b36882c03d0d051742ab9bce14fcf9f82",
+        "after_sha256": "e833fc99a0916fdc9ba681022d90f6c2c852578c3792083a7dd54755051f5187",
+        "validator_before_exit": 1,
+        "validator_after_exit": 1,
+        "reversible": true
+      },
+      {
+        "path": "accepted-p2-isolated-2026-12-18/scene-working.json",
+        "before_sha256": "061e92a37308e8251a5d216aae69df518e32e7826954f64afa802792324fe749",
+        "after_sha256": "1534df6bcf0c8e5021dbd4001f3252a9ef21dcbeca31444a7c0326675856644d",
+        "validator_before_exit": 1,
+        "validator_after_exit": 1,
+        "reversible": true
+      }
+    ],
+    "status": "固定現居地址等於登記地址，p1明示郵寄，p2/p3僅送達；保留音檔與既有 p3 接受範圍，未擴 App"
   }
 }

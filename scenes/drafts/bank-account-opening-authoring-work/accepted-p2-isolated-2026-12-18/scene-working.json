@@ -387,9 +387,9 @@
           "correct": true,
           "id": "a",
           "text": {
-            "en": "Card will be mailed to the registered address",
-            "zh-Hans": "卡寄至登记地址",
-            "zh-Hant": "卡寄至登記住址"
+            "zh-Hant": "卡會送至登記住址",
+            "zh-Hans": "卡会送至登记地址",
+            "en": "Card will be sent to the registered address"
           }
         },
         {
@@ -416,13 +416,15 @@
           "text": "キャッシュカードはご住所に郵送します。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.card-delivery.draft-p1",
-          "audio": "bank-account-opening.card-delivery.draft-p1.mp3"
+          "audio": "bank-account-opening.card-delivery.draft-p1.mp3",
+          "role": "first"
         },
         {
           "text": "カードはご登録の住所へお送りします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.card-delivery.draft-p2",
-          "audio": "bank-account-opening.card-delivery.draft-p2.mp3"
+          "audio": "bank-account-opening.card-delivery.draft-p2.mp3",
+          "role": "review"
         },
         {
           "text": "キャッシュカードはご自宅にお届けします。",
@@ -430,7 +432,8 @@
           "id": "bank-account-opening.card-delivery.p3",
           "audio": "bank-account-opening.card-delivery.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "role": "review"
         }
       ],
       "response": {
@@ -439,9 +442,9 @@
         "voice": "ja-JP-Chirp3-HD-Kore"
       },
       "explanation": {
-        "zh-Hant": "本例卡片會寄到登記住址；實際以銀行通知為準。",
-        "zh-Hans": "本例卡片会寄到登记地址；实际以银行通知为准。",
-        "en": "In this example, the card will be mailed to the registered address; check with your bank for actual arrangements."
+        "zh-Hant": "本例卡片會送至登記住址；實際以銀行通知為準。",
+        "zh-Hans": "本例卡片会送至登记地址；实际以银行通知为准。",
+        "en": "In this example, the card will be sent to the registered address; check with your bank for actual arrangements."
       },
       "kind": "listening",
       "wordIds": [

@@ -127,3 +127,5 @@ service／seal 保留原句並增加內容排序提案；限定獨審可共同�
 寄卡 p3 使用者已接受指定音檔，收件見 `../bank-card-audio-accepted-intake/README.md`，收件 SHA-256 4c9150368516cd3bc183687c90b5c3c50ddeedf78185ad7afca446c7f93914f6；僅限該問句與音檔，不延伸母語、權利或 App。歷史「待審」為舊狀態。
 
 寄卡收件補記後側車現行 SHA-256 7a26c7f05d0111c3d8d8ae102eb96d33c9fed720b9eb4b753c2e8eedfa86ce50；前述側車 SHA 為寄卡補記前歷史值。
+
+寄卡送達用語依使用者本次決定落入主稿及 p2 副本，證據 `card-delivery-adopted-2026-12-18/evidence.json` SHA-256 0d447b1930003f1f7695f76e092b00b2767e3abfd7f5f8c06f079c53fb5bcb17；側車現行 SHA-256 5f6ecc32436b156e3f3a634763d55dbff18ef803deda3ba46c73ab024b7e7a9f。舊 pin 為歷史，日文新版本尚未接 UI；p1 清晰度未逐段聽審，排序僅內容提案。
