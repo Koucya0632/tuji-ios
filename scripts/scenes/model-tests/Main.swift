@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 @main
 struct Main {
@@ -363,6 +364,49 @@ struct Main {
                 fatalError("non-schema4 accepted coworker")
             } catch is DecodingError {}
         }
+        var stationStaffJSON = sceneJSON
+        var stationStaffQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var stationStaffPhrasings = stationStaffQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in stationStaffPhrasings.indices {
+            stationStaffPhrasings[i]["speaker"] = "stationStaff"
+        }
+        stationStaffQuestions[0]["phrasings"] = stationStaffPhrasings
+        stationStaffJSON["questions"] = stationStaffQuestions
+        let stationStaffScene = try decode(stationStaffJSON)
+        check(stationStaffScene.hasUnsupportedWalkSpeaker, "stationStaff walk restriction missing")
+        check(
+            stationStaffScene.questions[0].firstPhrasing?.speaker == .stationStaff,
+            "first stationStaff speaker missing"
+        )
+        check(
+            stationStaffScene.questions[0].phrasings.filter { $0.role == .review }
+                .allSatisfy { $0.speaker == .stationStaff },
+            "review stationStaff speaker missing"
+        )
+        let stationStaffQuestion = stationStaffScene.questions[0]
+        let firstStationStaff = ScenePractice.phrasing(
+            for: stationStaffQuestion,
+            progress: QuestionProgress(),
+            mode: .first
+        )
+        var dueStationStaff = QuestionProgress()
+        dueStationStaff.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewStationStaff = ScenePractice.phrasing(
+            for: stationStaffQuestion,
+            progress: dueStationStaff,
+            mode: .review
+        )
+        check(
+            firstStationStaff?.speaker == .stationStaff && reviewStationStaff?.speaker == .stationStaff,
+            "stationStaff speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            stationStaffJSON["schemaVersion"] = schema
+            do { _ = try decode(stationStaffJSON)
+                fatalError("non-schema4 accepted stationStaff")
+            } catch is DecodingError {}
+        }
+        check(Phrasing.Speaker.stationStaff != .staff, "stationStaff and staff must be distinct")
         check(Phrasing.Speaker.coworker != .manager, "coworker and manager must be distinct")
         check(Phrasing.Speaker.headTenant != .guest, "headTenant and guest must be distinct")
         check(Phrasing.Speaker.tutor != .staff, "tutor and staff must be distinct")
@@ -379,6 +423,132 @@ struct Main {
         } catch is DecodingError {}
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }
+
+        // Shared fixture is intentionally incomplete: never mutate its bytes or
+        // pretend missing word IDs exist. Test-only placeholders enable the real
+        // decoder/session after asserting that unmodified decoding must fail.
+        let fixturePath = "scripts/scenes/model-tests/fixtures/au-tutorial-action-schema4.json"
+        let fixtureBytes = try Data(contentsOf: URL(fileURLWithPath: fixturePath))
+        let fixtureSHA = SHA256.hash(data: fixtureBytes).map { String(format: "%02x", $0) }.joined()
+        check(fixtureSHA == "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53", "fixture SHA mismatch")
+        do {
+            _ = try JSONDecoder().decode(PracticeScene.self, from: fixtureBytes)
+            fatalError("incomplete fixture unexpectedly decoded")
+        } catch let DecodingError.keyNotFound(key, _) {
+            check(key.stringValue == "wordIds", "raw fixture failed for unexpected missing key")
+        }
+        var fixtureObject = try JSONSerialization.jsonObject(with: fixtureBytes) as! [String: Any]
+        var fixtureQuestions = fixtureObject["questions"] as! [[String: Any]]
+        var missingWordIDs = Set<String>()
+        for i in fixtureQuestions.indices where fixtureQuestions[i]["wordIds"] == nil {
+            missingWordIDs.insert(fixtureQuestions[i]["id"] as! String)
+            fixtureQuestions[i]["wordIds"] = [String]()
+        }
+        check(
+            missingWordIDs == Set([
+                "au-tutorial.tutorial-01",
+                "au-tutorial.tutorial-02",
+                "au-tutorial.tutorial-04",
+                "au-tutorial.tutorial-05",
+                "au-tutorial.tutorial-06"
+            ]),
+            "fixture wordIds gap changed"
+        )
+        let portalQuestion = fixtureQuestions.first { ($0["id"] as? String) == "au-tutorial.tutorial-03" }!
+        check((portalQuestion["wordIds"] as? [String]) == ["student-portal"], "existing portal word ID changed")
+        fixtureObject["questions"] = fixtureQuestions
+        var reverted = fixtureObject
+        var revertedQuestions = fixtureQuestions
+        for i in revertedQuestions.indices where missingWordIDs.contains(revertedQuestions[i]["id"] as! String) {
+            revertedQuestions[i].removeValue(forKey: "wordIds")
+        }
+        reverted["questions"] = revertedQuestions
+        let originalObject = try JSONSerialization.jsonObject(with: fixtureBytes)
+        let originalCanonical = try JSONSerialization.data(withJSONObject: originalObject, options: [.sortedKeys])
+        let revertedCanonical = try JSONSerialization.data(withJSONObject: reverted, options: [.sortedKeys])
+        check(originalCanonical == revertedCanonical, "memory scaffold altered other fixture fields")
+        let tutorial = try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: fixtureObject)
+        )
+        check(SceneShelf.supportedSchemas == 3...3, "schema4 shelf unexpectedly enabled")
+        check(tutorial.questions.count == 6, "tutorial question count")
+        let expectedActions: [String: (String, String)] = [
+            "au-tutorial.tutorial-01": ("與另外兩人組隊", "与另外两人组队"),
+            "au-tutorial.tutorial-02": ("看第 4 張", "看第 4 张"),
+            "au-tutorial.tutorial-03": ("上傳至 student portal", "上传至 student portal"),
+            "au-tutorial.tutorial-05": ("透過 portal 申請延期", "通过 portal 申请延期")
+        ]
+        let tutorialStore = SceneProgressStore(directory: dir.appendingPathComponent("tutorial"))
+        tutorialStore.use(account: UUID())
+        let tutorialSession = ScenePracticeSession(scene: tutorial, store: tutorialStore)
+        var visited = Set<String>()
+        while let q = tutorialSession.currentQuestion {
+            let id = q.id.rawValue
+            check(visited.insert(id).inserted, "tutorial repeated first practice")
+            check(
+                tutorialSession.currentStep?.mode == .first && tutorialSession.currentStep?.phrasing.speaker == .tutor,
+                "tutorial first mode/speaker"
+            )
+            let token = tutorialSession.presentationID
+            check(!tutorialSession.canReplayResponse(presentation: token), "response revealed before answer")
+            let wrong = q.choices.first { !$0.correct }!
+            let right = q.choices.first { $0.correct }!
+            check(tutorialSession.answer(wrong.id, presentation: token), "tutorial wrong answer rejected")
+            if case .practising(_, .answeredWrong) = tutorialSession.phase {}
+            else { fatalError("wrong answer did not remain retryable") }
+            check(!tutorialSession.canReplayResponse(presentation: token), "response revealed on wrong answer")
+            check(tutorialSession.answer(right.id, presentation: token), "tutorial retry rejected")
+            if case .practising(_, .revealed(firstTry: false)) = tutorialSession.phase {}
+            else { fatalError("retry did not reveal") }
+            check(tutorialSession.canReplayResponse(presentation: token), "response not revealed after correct")
+            if let expected = expectedActions[id] {
+                check(
+                    q.response.action?.zhHant == expected.0 && q.response.action?.zhHans == expected.1,
+                    "action content mismatch"
+                )
+                check(q.response.clip == nil && q.response.text.isEmpty, "action invented spoken response")
+            } else {
+                let spoken = ["au-tutorial.tutorial-04": "Friday, five p.m.", "au-tutorial.tutorial-06": "Here."]
+                check(
+                    q.response.action == nil && q.response.clip != nil && q.response.text == spoken[id],
+                    "spoken response lost"
+                )
+            }
+            tutorialSession.next(presentation: token)
+            check(!tutorialSession.canReplayResponse(presentation: token), "old response available after next")
+        }
+        check(visited.count == 6, "tutorial first session incomplete")
+        tutorialSession.close()
+        tutorialStore.update { book in
+            for q in tutorial.questions {
+                var progress = book.progress(q.id)
+                progress.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+                book.questions[q.id] = progress
+            }
+        }
+        let tutorialReview = ScenePracticeSession(scene: tutorial, store: tutorialStore)
+        check(
+            tutorialReview.steps.count == 6 && tutorialReview.steps
+                .allSatisfy { $0.mode == .review && $0.phrasing.speaker == .tutor },
+            "tutorial review planning"
+        )
+        var reviewed = Set<String>()
+        while let q = tutorialReview.currentQuestion {
+            check(reviewed.insert(q.id.rawValue).inserted, "tutorial repeated review")
+            let token = tutorialReview.presentationID
+            check(!tutorialReview.canReplayResponse(presentation: token), "review response visible before answer")
+            check(
+                tutorialReview.answer(q.choices.first { $0.correct }!.id, presentation: token),
+                "review answer rejected"
+            )
+            check(tutorialReview.canReplayResponse(presentation: token), "review response not revealed")
+            if expectedActions[q.id.rawValue] != nil { check(q.response.clip == nil, "review action gained audio") }
+            tutorialReview.next(presentation: token)
+            check(!tutorialReview.canReplayResponse(presentation: token), "stale review response")
+        }
+        check(reviewed.count == 6, "tutorial review incomplete")
+        tutorialReview.close()
         // Synthetic before-question contexts, including a screen and staged machine.
         let context: [String: Any] = ["zh-Hant": "context", "zh-Hans": "context"]
         var contextQ0 = question("s.q0", includeSafety: true)

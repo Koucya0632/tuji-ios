@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面站務員": {
+      "comment": "Scene station staff role, distinct from staff.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站務員"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站务员"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station staff"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "駅係員"
+          }
+        }
+      }
+    },
+    "站務員說了什麼？": {
+      "comment": "Scene station staff role, distinct from staff.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站務員說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站务员说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the station staff say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "駅係員は何と言いましたか？"
+          }
+        }
+      }
+    },
     "場面同事": {
       "comment": "Scene coworker role, distinct from manager.",
       "extractionState": "manual",

@@ -86,7 +86,7 @@ function checkPhrasing(question, p, schemaVersion) {
   const where = p?.id ?? `${question.id}.phrasings[?]`;
   if (!isString(p?.id)) return problem(where, "phrasing id missing");
   checkEnum(where, "role", p.role, ["first", "review"]);
-  checkEnum(where, "speaker", p.speaker, schemaVersion === 4 ? ["clerk", "staff", "register", "screen", "lifeguard", "customer", "manager", "supervisor", "guest", "tutor", "headTenant", "coworker"] : ["clerk", "staff", "register", "screen"]);
+  checkEnum(where, "speaker", p.speaker, schemaVersion === 4 ? ["clerk", "staff", "register", "screen", "lifeguard", "customer", "manager", "supervisor", "guest", "tutor", "headTenant", "coworker", "stationStaff"] : ["clerk", "staff", "register", "screen"]);
   checkEnum(where, "speed", p.speed, ["normal", "fast"]);
   if (typeof p.ambience !== "boolean") problem(where, "ambience must be true or false");
   const spoken = [p.text, p.voice, p.audio];
