@@ -36,5 +36,16 @@ try {
  assert.match(run((s,q)=>{delete q.choices[0].text.en}).stdout,/choice.text.en/);
  assert.match(run((s,q)=>{s.stage={steps:{[q.id]:{machine:{kind:'payment'}}}}}).stdout,/cannot use a staged machine/);
  const silent=run((s,q)=>{for(const p of q.phrasings){p.speed='normal';p.ambience=false}});assert.match(silent.stdout,/needs a review phrasing with speed fast and ambience true/);
+ const distinct=(s,q)=>{q.phrasings.forEach((p,i)=>{p.speed='normal';p.ambience=false;p.screen.heading=`Screen ${i+1}`})};
+ const silentDistinct=run(distinct);assert.equal(silentDistinct.status,0,silentDistinct.stdout);
+ assert.notEqual(run(distinct,false).status,0);
+ for(const version of [3,5])assert.match(run((s,q)=>{distinct(s,q);s.schemaVersion=version}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ assert.match(run((s,q)=>{distinct(s,q);const p=q.phrasings[0];p.text='Tap card';p.voice='voice';p.audio=`${p.id}.mp3`}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ assert.match(run((s,q)=>{distinct(s,q);q.phrasings[1].audio='incomplete.mp3'}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ assert.match(run((s,q)=>{distinct(s,q);q.phrasings[2].screen.heading=q.phrasings[1].screen.heading}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ assert.match(run((s,q)=>{distinct(s,q);q.phrasings[1].screen.interaction=null}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ assert.match(run((s,q)=>{distinct(s,q);const p=structuredClone(q.phrasings[2]);p.id+='-extra';q.phrasings.push(p)}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ for(const edit of [q=>{q.phrasings[0].screen.buttons=[{choiceId:'x',text:'x'}]},q=>{q.phrasings[0].screen.choiceOrder=[]},q=>{q.phrasings[0].screen.choiceOrder=q.choices.map(()=>q.choices[0].id)},q=>{q.choices.forEach(c=>c.correct=false)},q=>{q.phrasings[0].screen.heading='   '},q=>{q.choices[0].text['zh-Hant']='  '}])assert.match(run((s,q)=>{distinct(s,q);edit(q)}).stdout,/needs a review phrasing with speed fast and ambience true/);
+ const absent=run((s,q)=>{distinct(s,q);for(const p of q.phrasings){delete p.text;delete p.voice;delete p.audio}});assert.equal(absent.status,0,absent.stdout);
  console.log('ok: read-only schema, choice order, role, content and legacy speed rule');
 } finally {fs.rmSync(dir,{recursive:true,force:true})}

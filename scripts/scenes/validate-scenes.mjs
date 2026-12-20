@@ -118,6 +118,28 @@ function checkPhrasing(question, p, schemaVersion) {
   if (isSpoken && p.audio !== `${p.id}.mp3`) problem(where, `audio must be ${p.id}.mp3, got ${p.audio}`);
 }
 
+// A silent screen can provide review variety visually, without inventing audio.
+// All other checks still run, including schema gating and screen validation.
+function hasDistinctSilentReadOnlyScreens(scene, question, phrasings) {
+  if (scene.schemaVersion !== 4 || question.kind !== "screen" || phrasings.length !== 3) return false;
+  if (scene.stage?.steps?.[question.id]?.machine != null || !Array.isArray(question.choices) || question.choices.length < 3 || question.choices.length > 4) return false;
+  const choices = question.choices;
+  const ids = choices.map(c => c?.id);
+  if (ids.some(id => !isString(id) || !id.trim()) || new Set(ids).size !== ids.length || choices.filter(c => c?.correct === true).length !== 1 || choices.some(c => typeof c?.correct !== "boolean")) return false;
+  const languages = DESTINATIONS[scene.destination]?.copy;
+  if (!languages || choices.some(c => languages.some(language => !isString(c?.text?.[language]) || !c.text[language].trim()))) return false;
+  if (phrasings.filter(p => p?.role === "first").length !== 1 || phrasings.filter(p => p?.role === "review").length !== 2) return false;
+  const screens = [];
+  for (const p of phrasings) {
+    if (![p?.text, p?.voice, p?.audio].every(isAbsent) || p?.screen?.interaction !== "read-only") return false;
+    const screen = p.screen;
+    if (!isString(screen.heading) || !screen.heading.trim() || (!isAbsent(screen.detail) && (!isString(screen.detail) || !screen.detail.trim()))) return false;
+    if (!Array.isArray(screen.buttons) || screen.buttons.length !== 0 || !Array.isArray(screen.choiceOrder) || screen.choiceOrder.length !== ids.length || new Set(screen.choiceOrder).size !== ids.length || screen.choiceOrder.some(id => !ids.includes(id))) return false;
+    screens.push(JSON.stringify([screen.heading.trim(), isAbsent(screen.detail) ? "" : screen.detail.trim()]));
+  }
+  return new Set(screens).size === 3;
+}
+
 function checkQuestion(scene, q, ids, copy) {
   const where = q?.id ?? `${scene.id}.questions[?]`;
   if (Array.isArray(q?.phrasings) && q.phrasings.some(p => p?.screen?.interaction === "read-only")) {
@@ -170,7 +192,7 @@ function checkQuestion(scene, q, ids, copy) {
   if (phrasings.length < 3) problem(where, `needs at least 3 phrasings, has ${phrasings.length}`);
   if (firsts.length !== 1) problem(where, `needs exactly 1 first phrasing, has ${firsts.length}`);
   if (reviews.length < 2) problem(where, `needs at least 2 review phrasings, has ${reviews.length}`);
-  if (!reviews.some((p) => p.speed === "fast" && p.ambience === true)) {
+  if (!reviews.some((p) => p.speed === "fast" && p.ambience === true) && !hasDistinctSilentReadOnlyScreens(scene, q, phrasings)) {
     problem(where, "needs a review phrasing with speed fast and ambience true");
   }
   const firstVoice = firsts[0]?.voice;
