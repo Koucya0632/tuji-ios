@@ -159,8 +159,27 @@ final class ScenePracticeSession {
 
     /// Slow playback or the subtitle on the 問句 on screen. A review answered
     /// with either is not understood.
-    func noteHint() {
+    @discardableResult
+    func noteHint(presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation),
+              case let .practising(_, phase) = self.phase,
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false)
+        else { return false }
         self.note { self.helped.insert($0) }
+        return true
+    }
+
+    func canReplayResponse(presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation),
+              case .practising(_, .revealed) = self.phase
+        else { return false }
+        return true
+    }
+
+    func isCurrentPresentation(_ presentation: UUID) -> Bool {
+        guard self.ownsStore, presentation == self.presentationID else { return false }
+        if case .practising = self.phase { return true }
+        return false
     }
 
     /// Marks the 問句 on screen as hinted, unless it is already answered.
@@ -178,8 +197,11 @@ final class ScenePracticeSession {
     /// still ahead, the last unheard phrasing (the hardest, when it is unheard)
     /// is kept for it, and asking further repeats one already heard. Nil when
     /// there is nothing else to say.
-    func askAgain() -> SpokenLine? {
-        guard self.ownsStore else { return nil }
+    func askAgain(presentation: UUID) -> SpokenLine? {
+        guard self.isCurrentPresentation(presentation),
+              case let .practising(_, phase) = self.phase,
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false)
+        else { return nil }
         guard let step = self.currentStep, let question = self.currentQuestion else { return nil }
         let heard = self.store.book.progress(question.id).usedPhrasingIds.union([step.phrasing.id])
         let others = question.phrasings.filter { $0.spoken != nil && $0.id != step.phrasing.id }
@@ -229,8 +251,8 @@ final class ScenePracticeSession {
         return true
     }
 
-    func next() {
-        guard self.ownsStore else { return }
+    func next(presentation: UUID) {
+        guard self.isCurrentPresentation(presentation) else { return }
         guard case let .practising(index, .revealed) = self.phase else { return }
         if index + 1 < self.steps.count {
             self.show(index + 1)

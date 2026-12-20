@@ -126,6 +126,7 @@ struct StagedQuestionView: View {
     }
 
     private func play(_ line: SpokenLine, rate: Float = 1) {
+        guard self.session.isCurrentPresentation(self.presentation) else { return }
         self.line = line
         SceneAudio.play(line, in: self.session.scene, rate: rate)
     }
@@ -142,7 +143,7 @@ struct StagedQuestionView: View {
             }
             if self.revealed {
                 self.reveal
-                Button { self.session.next() } label: {
+                Button { self.session.next(presentation: self.presentation) } label: {
                     HStack {
                         Text(self.session.position?.current == self.session.position?.total ? "看結果" : "下一句")
                             .font(.tujiH3)
@@ -196,17 +197,18 @@ struct StagedQuestionView: View {
                     }
                     if !self.revealed {
                         self.pill("請再說一次", systemImage: "bubble.left") {
-                            if let again = self.session.askAgain() { self.play(again) }
+                            if let again = self.session.askAgain(presentation: self.presentation) { self.play(again) }
                         }
                         if let shown {
                             self.pill("慢速", systemImage: "tortoise") {
-                                self.session.noteHint()
+                                guard self.session.noteHint(presentation: self.presentation) else { return }
                                 self.play(shown, rate: 0.8)
                             }
                         }
                         self.pill("字幕", systemImage: "captions.bubble", pressed: self.subtitles) {
+                            guard self.session.isCurrentPresentation(self.presentation) else { return }
                             self.subtitles.toggle()
-                            if self.subtitles { self.session.noteHint() }
+                            if self.subtitles { self.session.noteHint(presentation: self.presentation) }
                         }
                     }
                 }
@@ -274,8 +276,9 @@ struct StagedQuestionView: View {
                     Spacer()
                     self.pill("重聽", systemImage: "arrow.counterclockwise") { self.play(spoken) }
                     self.pill("字幕", systemImage: "captions.bubble", pressed: self.subtitles || self.revealed) {
+                        guard self.session.isCurrentPresentation(self.presentation) else { return }
                         self.subtitles.toggle()
-                        if self.subtitles { self.session.noteHint() }
+                        if self.subtitles { self.session.noteHint(presentation: self.presentation) }
                     }
                 }
                 .foregroundStyle(.tujiInk2)

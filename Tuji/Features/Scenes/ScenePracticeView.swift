@@ -67,8 +67,9 @@ struct ScenePracticeView: View {
         }
         .task(id: self.session?.currentStep) {
             self.showsTranscript = false
-            if self.session?.scene.stage == nil, let line = self.session?.currentStep?.phrasing.spoken {
-                self.play(line)
+            if let session = self.session, session.scene.stage == nil, let line = session.currentStep?.phrasing.spoken {
+                let presentation = session.presentationID
+                self.play(line, session: session, presentation: presentation)
             }
         }
         // Full screen like a study session: the tab bar goes while practising.
@@ -93,9 +94,9 @@ struct ScenePracticeView: View {
         self.settings.current.uiLanguage
     }
 
-    private func play(_ line: SpokenLine, rate: Float = 1) {
-        guard let scene = self.session?.scene else { return }
-        SceneAudio.play(line, in: scene, rate: rate)
+    private func play(_ line: SpokenLine, session: ScenePracticeSession, presentation: UUID, rate: Float = 1) {
+        guard session.isCurrentPresentation(presentation) else { return }
+        SceneAudio.play(line, in: session.scene, rate: rate)
     }
 
     // MARK: - Staged
@@ -179,6 +180,7 @@ struct ScenePracticeView: View {
     {
         let tried: Set<String> = if case let .answeredWrong(tried) = phase { tried } else { [] }
         let revealed = phase.isRevealed
+        let presentation = session.presentationID
         return VStack(spacing: 0) {
             if let safety = session.visibleSafetyAfterAttempt {
                 Text(verbatim: safety.resolved(self.language))
@@ -192,9 +194,9 @@ struct ScenePracticeView: View {
                     switch question.kind {
                     case .listening:
                         if revealed {
-                            self.revealPanel(question, step: step, scene: session.scene)
+                            self.revealPanel(question, step: step, session: session)
                         } else if let line = step.phrasing.spoken {
-                            self.listenPanel(line, step: step)
+                            self.listenPanel(line, step: step, session: session)
                         }
                         Text(step.phrasing.speaker.asking)
                             .font(.tujiH3)
@@ -213,7 +215,7 @@ struct ScenePracticeView: View {
             }
             if revealed {
                 let last = session.position?.current == session.position?.total
-                Button { session.next() } label: {
+                Button { session.next(presentation: presentation) } label: {
                     HStack {
                         Text(last ? "看結果" : "下一句").font(.tujiH3)
                         Spacer()
@@ -235,7 +237,8 @@ struct ScenePracticeView: View {
     /// Before the answer: the replay button, and for
     /// first practice slow playback and the transcript. A review has none of
     /// those helps, and says what is new about this phrasing instead.
-    private func listenPanel(_ line: SpokenLine, step: PracticeStep) -> some View {
+    private func listenPanel(_ line: SpokenLine, step: PracticeStep, session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
         let review = step.mode == .review
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
@@ -254,7 +257,7 @@ struct ScenePracticeView: View {
                 .padding(.top, 10)
             }
             VStack(spacing: 12) {
-                Button { self.play(line) } label: {
+                Button { self.play(line, session: session, presentation: presentation) } label: {
                     Image(systemName: "arrow.counterclockwise")
                         .font(.tujiIcon(32, weight: .bold))
                         .foregroundStyle(review ? .tujiInk : .tujiPaper)
@@ -276,12 +279,13 @@ struct ScenePracticeView: View {
             if !review {
                 HStack(spacing: Space.s2) {
                     self.pill("慢速", pressed: false) {
-                        self.session?.noteHint()
-                        self.play(line, rate: 0.8)
+                        guard session.noteHint(presentation: presentation) else { return }
+                        self.play(line, session: session, presentation: presentation, rate: 0.8)
                     }
                     self.pill("顯示日文", pressed: self.showsTranscript) {
+                        guard session.isCurrentPresentation(presentation) else { return }
                         self.showsTranscript.toggle()
-                        if self.showsTranscript { self.session?.noteHint() }
+                        if self.showsTranscript { session.noteHint(presentation: presentation) }
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -382,7 +386,7 @@ extension ScenePracticeView {
             if let line = step.phrasing.spoken {
                 VStack(alignment: .leading, spacing: Space.s2) {
                     HStack(spacing: 12) {
-                        Button { self.play(line) } label: {
+                        Button { self.play(line, session: session, presentation: presentation) } label: {
                             Image(systemName: "arrow.counterclockwise")
                                 .font(.tujiIcon(18, weight: .bold))
                                 .foregroundStyle(.tujiPaper)
@@ -395,6 +399,7 @@ extension ScenePracticeView {
                         Spacer(minLength: 0)
                         if step.mode != .review, !revealed {
                             self.pill("顯示日文", pressed: self.showsTranscript) {
+                                guard session.isCurrentPresentation(presentation) else { return }
                                 self.showsTranscript.toggle()
                             }
                         }
@@ -433,7 +438,7 @@ extension ScenePracticeView {
                 .padding(.horizontal, Space.s2)
                 .padding(.top, 12)
             if revealed {
-                self.revealPanel(question, step: step, scene: session.scene)
+                self.revealPanel(question, step: step, session: session)
                     .padding(.top, Space.s3)
             }
         }
@@ -441,7 +446,27 @@ extension ScenePracticeView {
 
     // MARK: - Reveal
 
-    private func revealPanel(_ question: SceneQuestion, step: PracticeStep, scene: PracticeScene) -> some View {
+    private func revealPanel(
+        _ question: SceneQuestion,
+        step: PracticeStep,
+        session: ScenePracticeSession
+    )
+        -> some View
+    {
+        let scene = session.scene
+        let presentation = session.presentationID
+        return self.revealContent(question, step: step, scene: scene, session: session, presentation: presentation)
+    }
+
+    private func revealContent(
+        _ question: SceneQuestion,
+        step: PracticeStep,
+        scene: PracticeScene,
+        session: ScenePracticeSession,
+        presentation: UUID
+    )
+        -> some View
+    {
         VStack(alignment: .leading, spacing: 0) {
             if question.kind == .listening, let line = step.phrasing.spoken {
                 HStack(spacing: 6) {
@@ -458,7 +483,7 @@ extension ScenePracticeView {
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     ScenePlayButton(label: "重播", systemImage: "arrow.counterclockwise", fill: .tujiPaper) {
-                        self.play(line)
+                        self.play(line, session: session, presentation: presentation)
                     }
                 }
                 .padding(.top, Space.s2)
@@ -503,7 +528,10 @@ extension ScenePracticeView {
                     .foregroundStyle(.tujiInk)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if question.response.clip != nil {
-                        ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                        ScenePlayButton(label: "播放回應", fill: nil) {
+                            guard session.canReplayResponse(presentation: presentation) else { return }
+                            SceneAudio.play(question.response, in: scene)
+                        }
                     }
                 }
             }

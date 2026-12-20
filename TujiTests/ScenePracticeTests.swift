@@ -456,7 +456,7 @@ struct ScenePracticeSessionTests {
         #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b"])))
         session.answer("a", presentation: session.presentationID)
         #expect(session.visibleSafetyAfterAttempt?.zhHans == "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。")
-        session.next()
+        session.next(presentation: session.presentationID)
         #expect(session.visibleSafetyAfterAttempt == nil)
         let nextPhase = session.phase
         let nextProgress = store.book
@@ -540,7 +540,7 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         )
         first.answer("a", presentation: first.presentationID)
-        first.next()
+        first.next(presentation: first.presentationID)
         first.answer("b", presentation: first.presentationID)
         #expect(first.currentStep?.questionIndex == 1)
 
@@ -566,7 +566,7 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         )
         first.answer("a", presentation: first.presentationID)
-        first.next()
+        first.next(presentation: first.presentationID)
 
         let nextDay = ScenePracticeSession(
             scene: Fixture.scene,
@@ -592,7 +592,7 @@ struct ScenePracticeSessionTests {
         )
         for _ in Fixture.scene.questions {
             session.answer("a", presentation: session.presentationID)
-            session.next()
+            session.next(presentation: session.presentationID)
         }
         #expect(store.book.finishedScenes.contains(SceneID(rawValue: "s")))
     }
@@ -608,7 +608,7 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         )
         session.answer("a", presentation: session.presentationID)
-        session.next()
+        session.next(presentation: session.presentationID)
         #expect(store.book.finishedScenes.isEmpty)
     }
 
@@ -625,7 +625,7 @@ struct ScenePracticeSessionTests {
         for (index, _) in Fixture.scene.questions.enumerated() {
             if index == 1 { session.answer("b", presentation: session.presentationID) }
             session.answer("a", presentation: session.presentationID)
-            session.next()
+            session.next(presentation: session.presentationID)
         }
 
         #expect(session.phase == .finished(.init(
@@ -667,7 +667,7 @@ struct StagedAnswerTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         let old = session.presentationID
         #expect(session.answer("a", presentation: old))
-        session.next()
+        session.next(presentation: session.presentationID)
         let current = session.presentationID
         #expect(current != old)
         let phase = session.phase
@@ -728,14 +728,14 @@ struct StagedAnswerTests {
         let (session, _, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
         session.reply("ok", presentation: session.presentationID)
-        session.next()
-        session.noteHint()
+        session.next(presentation: session.presentationID)
+        session.noteHint(presentation: session.presentationID)
         session.reply("ok", presentation: session.presentationID)
-        session.next()
-        session.noteHint()
+        session.next(presentation: session.presentationID)
+        session.noteHint(presentation: session.presentationID)
         session.reply("no", presentation: session.presentationID)
         session.reply("ok", presentation: session.presentationID)
-        session.next()
+        session.next(presentation: session.presentationID)
         guard case let .finished(summary) = session.phase else {
             Issue.record("not finished")
             return
@@ -760,9 +760,9 @@ struct StagedAnswerTests {
     func askingAgainKeepsTheHardestPhrasingForTheReview() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
-        #expect(session.askAgain()?.audio == "s.q0.p4.mp3")
-        #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
+        #expect(session.askAgain(presentation: session.presentationID)?.audio == "s.q0.p2.mp3")
+        #expect(session.askAgain(presentation: session.presentationID)?.audio == "s.q0.p4.mp3")
+        #expect(session.askAgain(presentation: session.presentationID)?.audio == "s.q0.p2.mp3")
         let id = SceneQuestionID(rawValue: "s.q0")
         #expect(store.book.progress(id).usedPhrasingIds.map(\.rawValue).sorted() == ["s.q0.p2", "s.q0.p4"])
         session.reply("ok", presentation: session.presentationID)
@@ -774,7 +774,7 @@ struct StagedAnswerTests {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
         for _ in 0..<4 {
-            _ = session.askAgain()
+            _ = session.askAgain(presentation: session.presentationID)
         }
         session.reply("ok", presentation: session.presentationID)
 
@@ -782,7 +782,7 @@ struct StagedAnswerTests {
         #expect(first.currentStep?.mode == .review)
         #expect(first.currentStep?.phrasing.id.rawValue == "s.q0.p2")
         for _ in 0..<4 {
-            _ = first.askAgain()
+            _ = first.askAgain(presentation: first.presentationID)
         }
         #expect(!store.book.progress(Self.q0).usedPhrasingIds.contains(PhrasingID(rawValue: "s.q0.p3")))
         // Asking again does not make it a miss.
@@ -803,7 +803,7 @@ struct StagedAnswerTests {
         let reviewed = self.review(store, day: 9)
         reviewed.reply("ok", presentation: reviewed.presentationID)
         let last = self.review(store, day: 12)
-        #expect(last.askAgain()?.audio == "s.q0.p4.mp3")
+        #expect(last.askAgain(presentation: last.presentationID)?.audio == "s.q0.p4.mp3")
     }
 
     @Test(arguments: [true, false])
@@ -813,18 +813,18 @@ struct StagedAnswerTests {
         session.reply("ok", presentation: session.presentationID)
         let review = self.review(store, day: 9)
         if helped {
-            review.noteHint()
+            review.noteHint(presentation: review.presentationID)
         } else {
             review.reply("no", presentation: review.presentationID)
         }
         review.reply("ok", presentation: review.presentationID)
         // A hint after the answer changes nothing.
-        review.noteHint()
+        review.noteHint(presentation: review.presentationID)
         let progress = store.book.progress(Self.q0)
         #expect(progress.passes == 0)
         #expect(progress.stage == .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 10)))
         while case .practising = review.phase {
-            review.next()
+            review.next(presentation: review.presentationID)
             review.reply("ok", presentation: review.presentationID)
         }
         guard case let .finished(summary) = review.phase else { return }
