@@ -11,6 +11,7 @@ struct ScenePracticeView: View {
     var catalog: SceneCatalog?
 
     @State private var session: ScenePracticeSession?
+    @State private var playbackLease = ScenePlaybackLease { SpeechService.shared.stop(requestID: $0) }
     @State private var showsTranscript = false
     @State private var openWord: CardWord?
     @State private var glossed: GlossToken?
@@ -63,7 +64,11 @@ struct ScenePracticeView: View {
                 return
             }
             SceneProgressStore.shared.use(account: user.id)
-            self.session = ScenePracticeSession(scene: scene, store: .shared, route: scene.stage?.route(self.routeId))
+            let lease = self.playbackLease
+            self.session = ScenePracticeSession(
+                scene: scene, store: .shared, route: scene.stage?.route(self.routeId),
+                onInvalidate: { lease.revoke() }
+            )
         }
         .task(id: self.session?.currentStep) {
             self.showsTranscript = false
@@ -76,7 +81,9 @@ struct ScenePracticeView: View {
         .onAppear { self.studyFocus.enter() }
         .onDisappear {
             self.studyFocus.exit()
-            SpeechService.shared.stop()
+            self.session?.close()
+            self.playbackLease.revoke()
+            self.session = nil
         }
         .glossSheet(self.$glossed)
         .tujiSheet(
@@ -96,7 +103,8 @@ struct ScenePracticeView: View {
 
     private func play(_ line: SpokenLine, session: ScenePracticeSession, presentation: UUID, rate: Float = 1) {
         guard session.isCurrentPresentation(presentation) else { return }
-        SceneAudio.play(line, in: session.scene, rate: rate)
+        let request = SceneAudio.play(line, in: session.scene, rate: rate)
+        self.playbackLease.retain(request, presentation: presentation)
     }
 
     // MARK: - Staged
@@ -112,7 +120,8 @@ struct ScenePracticeView: View {
     )
         -> some View
     {
-        VStack(spacing: 0) {
+        let presentation = session.presentationID
+        return VStack(spacing: 0) {
             self.topBar(session, index: index, revealed: phase.isRevealed)
                 .background(.tujiPaper)
             if let safety = session.visibleSafetyAfterAttempt {
@@ -124,7 +133,7 @@ struct ScenePracticeView: View {
             }
             StagedQuestionView(
                 session: session,
-                presentation: session.presentationID,
+                presentation: presentation,
                 step: step,
                 question: question,
                 stage: stageStep,
@@ -132,6 +141,12 @@ struct ScenePracticeView: View {
                 route: route,
                 entered: self.entered,
                 onEnter: { self.entered = true },
+                playLine: { line, rate in self.play(line, session: session, presentation: presentation, rate: rate) },
+                sayReply: { reply in
+                    guard session.isCurrentPresentation(presentation) else { return }
+                    let request = SceneAudio.say(reply, in: session.scene)
+                    self.playbackLease.retain(request, presentation: presentation)
+                },
                 openWord: { self.openWord = $0 }
             )
             .id(step)
@@ -530,7 +545,9 @@ extension ScenePracticeView {
                     if question.response.clip != nil {
                         ScenePlayButton(label: "播放回應", fill: nil) {
                             guard session.canReplayResponse(presentation: presentation) else { return }
-                            SceneAudio.play(question.response, in: scene)
+                            if let request = SceneAudio.play(question.response, in: scene) {
+                                self.playbackLease.retain(request, presentation: presentation)
+                            }
                         }
                     }
                 }

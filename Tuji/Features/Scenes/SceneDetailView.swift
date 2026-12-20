@@ -18,9 +18,14 @@ struct SceneDetailView: View {
     @Environment(\.presentPaywall) private var presentPaywall
     private let store = SceneProgressStore.shared
     @State private var glossed: GlossToken?
+    @State private var playbackLease = ScenePlaybackLease { SpeechService.shared.stop(requestID: $0) }
+    @State private var playbackGuard = SceneDetailPlaybackGuard()
+    @State private var playbackOwner: UUID?
 
     var body: some View {
-        VStack(spacing: 0) {
+        let generation = self.playbackGuard.generation
+        let owner = self.store.ownerEpoch
+        return VStack(spacing: 0) {
             TujiNavBar(leading: .back)
             if let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId) {
                 ScrollView {
@@ -67,7 +72,23 @@ struct SceneDetailView: View {
         }
         // Again when the network comes back, for one that could not start.
         .task(id: self.network.isConnected) { await self.fetch() }
-        .onDisappear { SpeechService.shared.stop() }
+        .onAppear { self.playbackGuard.appear() }
+        .onChange(of: self.store.ownerEpoch) { oldOwner, _ in
+            if self.playbackOwner == oldOwner {
+                self.playbackLease.revoke()
+                self.playbackOwner = nil
+            }
+        }
+        .onDisappear {
+            guard self.playbackGuard.disappear(
+                generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
+            )
+            else { return }
+            if self.playbackLease.presentation == generation {
+                self.playbackLease.revoke()
+                self.playbackOwner = nil
+            }
+        }
     }
 
     private var language: UILanguage {
@@ -202,7 +223,9 @@ struct SceneDetailView: View {
     // MARK: - 進店前看一眼
 
     private func lookRow(_ question: SceneQuestion, number: Int, scene: PracticeScene) -> some View {
-        HStack(alignment: .top, spacing: 12) {
+        let generation = self.playbackGuard.generation
+        let owner = self.store.ownerEpoch
+        return HStack(alignment: .top, spacing: 12) {
             Text(verbatim: "\(number)")
                 .font(.tujiLabel)
                 .foregroundStyle(.tujiInk3)
@@ -224,7 +247,15 @@ struct SceneDetailView: View {
                             .foregroundStyle(.tujiInk)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if scene.media.isReady {
-                            ScenePlayButton(label: "播放") { SceneAudio.play(line, in: scene) }
+                            ScenePlayButton(label: "播放") {
+                                guard self.playbackGuard.permits(
+                                    generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
+                                )
+                                else { return }
+                                let request = SceneAudio.play(line, in: scene)
+                                self.playbackLease.retain(request, presentation: generation)
+                                self.playbackOwner = owner
+                            }
                         }
                     }
                 } else if let screen = question.firstPhrasing?.screen {
@@ -251,7 +282,16 @@ struct SceneDetailView: View {
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         if question.response.clip != nil, scene.media.isReady {
-                            ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                            ScenePlayButton(label: "播放回應", fill: nil) {
+                                guard self.playbackGuard.permits(
+                                    generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
+                                )
+                                else { return }
+                                if let request = SceneAudio.play(question.response, in: scene) {
+                                    self.playbackLease.retain(request, presentation: generation)
+                                    self.playbackOwner = owner
+                                }
+                            }
                         }
                     }
                 }

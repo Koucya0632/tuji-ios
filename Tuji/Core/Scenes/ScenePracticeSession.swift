@@ -55,7 +55,9 @@ final class ScenePracticeSession {
     private(set) var phase: Phase
     /// Unique per displayed step, including across sessions.
     private(set) var presentationID = UUID()
+    private var closed = false
 
+    @ObservationIgnored private let invalidatePresentation: () -> Void
     @ObservationIgnored private let store: SceneProgressStore
     @ObservationIgnored private let ownerEpoch: UUID
     @ObservationIgnored private let ownerAccount: UUID?
@@ -72,13 +74,15 @@ final class ScenePracticeSession {
         store: SceneProgressStore,
         route: StageRoute? = nil,
         now: @escaping () -> Date = Date.init,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        onInvalidate: @escaping () -> Void = {}
     ) {
         self.scene = scene
         self.store = store
         self.ownerEpoch = store.ownerEpoch
         self.ownerAccount = store.accountId
-        self.practiceEpoch = store.claimPractice()
+        self.invalidatePresentation = onInvalidate
+        self.practiceEpoch = store.claimPractice(onInvalidate: onInvalidate)
         self.now = now
         self.calendar = calendar
         let today = LocalDay(now(), calendar: calendar)
@@ -106,8 +110,15 @@ final class ScenePracticeSession {
 
     /// Current question safety only after an accepted answer, including a miss.
     private var ownsStore: Bool {
-        self.ownerAccount != nil && self.ownerAccount == self.store.accountId && self.ownerEpoch == self.store
+        !self.closed && self.ownerAccount != nil && self.ownerAccount == self.store.accountId && self.ownerEpoch == self
+            .store
             .ownerEpoch && self.practiceEpoch == self.store.practiceEpoch
+    }
+
+    func close() {
+        guard !self.closed else { return }
+        self.closed = true
+        self.invalidatePresentation()
     }
 
     var visibleSafetyAfterAttempt: LocalizedText? {
@@ -257,6 +268,7 @@ final class ScenePracticeSession {
         if index + 1 < self.steps.count {
             self.show(index + 1)
         } else {
+            self.invalidatePresentation()
             self.store.update {
                 $0.cursors[self.scene.id] = nil
                 $0.finishedScenes.insert(self.scene.id)
@@ -280,6 +292,7 @@ final class ScenePracticeSession {
     }
 
     private func show(_ index: Int) {
+        self.invalidatePresentation()
         self.presentationID = UUID()
         self.phase = .practising(step: index, .presenting)
         let question = self.scene.questions[self.steps[index].questionIndex].id

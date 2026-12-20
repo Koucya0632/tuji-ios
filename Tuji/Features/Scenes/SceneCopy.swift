@@ -91,7 +91,8 @@ enum SceneAudio {
 
     /// A reply the traveller says on a staged 問句, from its bundled clip when
     /// there is one and read by the device otherwise.
-    static func say(_ reply: StageReply, in scene: PracticeScene) {
+    @discardableResult
+    static func say(_ reply: StageReply, in scene: PracticeScene) -> Int {
         SpeechService.shared.play(
             bundledFile: scene.media.audioURL(reply.clip),
             fallbackText: reply.text,
@@ -99,9 +100,10 @@ enum SceneAudio {
         )
     }
 
-    static func play(_ response: SceneResponse, in scene: PracticeScene) {
-        guard let clip = response.clip else { return }
-        SpeechService.shared.play(
+    @discardableResult
+    static func play(_ response: SceneResponse, in scene: PracticeScene) -> Int? {
+        guard let clip = response.clip else { return nil }
+        return SpeechService.shared.play(
             bundledFile: scene.media.audioURL(clip.audio),
             fallbackText: response.text,
             voice: self.voice(scene)

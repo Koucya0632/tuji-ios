@@ -65,7 +65,13 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
     /// The most recent request's state. Nil before anything has been asked for.
     private(set) var playback: PlaybackState?
 
-    @ObservationIgnored private var lastRequestID = 0
+    @ObservationIgnored private var requestGate = SpeechRequestGate()
+    private enum PlaybackSource {
+        case player(ObjectIdentifier, Int)
+        case utterance(ObjectIdentifier, Int)
+    }
+
+    @ObservationIgnored private var playbackSource: PlaybackSource?
 
     enum Voice: String, CaseIterable {
         case us = "en-US"
@@ -262,6 +268,7 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
         request: Int,
         rate: Float
     ) {
+        guard self.requestGate.permits(request) else { return }
         self.activateSession()
         do {
             let player = try AVAudioPlayer(contentsOf: file)
@@ -272,6 +279,7 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
             player.enableRate = true
             player.rate = rate
             self.player = player
+            self.playbackSource = .player(ObjectIdentifier(player), request)
             player.play()
             self.publish(request, .playing, usedFallback: false)
             self.log.info("play clip \(file.lastPathComponent, privacy: .public)")
@@ -284,15 +292,15 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
     // MARK: - Request bookkeeping
 
     private func beginRequest() -> Int {
-        self.lastRequestID += 1
-        return self.lastRequestID
+        self.playbackSource = nil
+        return self.requestGate.begin()
     }
 
     /// Only the newest request may write state. A superseded download that
     /// lands late would otherwise overwrite the state of the tap that replaced
     /// it — and the waiter is keyed on the id, so it would wait forever.
     private func publish(_ request: Int, _ phase: PlaybackState.Phase, usedFallback: Bool) {
-        guard request == self.lastRequestID else { return }
+        guard self.requestGate.permits(request) else { return }
         self.playback = PlaybackState(
             requestID: request,
             phase: phase,
@@ -300,9 +308,8 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
         )
     }
 
-    /// Resolve whichever request is outstanding. The delegates fire without
-    /// knowing which request they belong to; the newest is the only one that
-    /// can still be playing, because starting a new one stops the old.
+    /// Resolve the outstanding request after a delegate has checked that the
+    /// callback belongs to the current player or utterance and request.
     private func finishCurrent(_ phase: PlaybackState.Phase) {
         guard let current = self.playback, current.phase == .playing else { return }
         self.playback = PlaybackState(
@@ -337,6 +344,7 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
         isFallback: Bool,
         rate: Float = 1
     ) {
+        guard self.requestGate.permits(request) else { return }
         self.player?.stop()
         self.synth.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
@@ -356,12 +364,20 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
             AVSpeechUtteranceMaximumSpeechRate
         )
         utterance.pitchMultiplier = 1.0
+        self.playbackSource = .utterance(ObjectIdentifier(utterance), request)
         self.synth.speak(utterance)
         self.publish(request, .playing, usedFallback: isFallback)
         self.log.info("speak \(text, privacy: .public) voice=\(voice.rawValue, privacy: .public)")
     }
 
+    func stop(requestID: Int) {
+        guard self.requestGate.permits(requestID) else { return }
+        self.stop()
+    }
+
     func stop() {
+        self.requestGate.cancel()
+        self.playbackSource = nil
         self.downloadTask?.cancel()
         self.player?.stop()
         self.synth.stopSpeaking(at: .immediate)
@@ -401,8 +417,12 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
     /// Only deactivate on a natural finish. Cancellation (from `stopSpeaking`
     /// at the top of `speak`) is followed immediately by a new utterance, so
     /// leaving the session active there avoids a deactivate/reactivate churn.
-    nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didFinish _: AVSpeechUtterance) {
+    nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let sourceID = ObjectIdentifier(utterance)
         Task { @MainActor in
+            guard case let .utterance(current, request) = self.playbackSource,
+                  current == sourceID, self.requestGate.permits(request)
+            else { return }
             self.finishCurrent(.finished)
             self.deactivateSession()
         }
@@ -414,8 +434,12 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
     /// either way, and 聽句 must not sit waiting for a finish that will never
     /// arrive. It resolves as `.failed` so the answer is not read as evidence
     /// about listening.
-    nonisolated func audioPlayerDidFinishPlaying(_: AVAudioPlayer, successfully ok: Bool) {
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully ok: Bool) {
+        let sourceID = ObjectIdentifier(player)
         Task { @MainActor in
+            guard case let .player(current, request) = self.playbackSource,
+                  current == sourceID, self.requestGate.permits(request)
+            else { return }
             self.finishCurrent(ok ? .finished : .failed)
             self.deactivateSession()
         }

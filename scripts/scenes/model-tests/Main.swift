@@ -98,6 +98,106 @@ struct Main {
         } catch is DecodingError {}
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }
+        // An injected sink and scheduler exercise the production request gate and
+        // lease without loading AVFoundation or starting any audio.
+        var gate = SpeechRequestGate()
+        var output: [String] = []
+        var scheduled: [() -> Void] = []
+        func schedule(_ request: Int, _ value: String) {
+            scheduled.append { if gate.permits(request) { output.append(value) } }
+        }
+        let playback = ScenePlaybackLease { request in
+            if gate.permits(request) { gate.cancel()
+                output.append("stop")
+            }
+        }
+        let audioStore = SceneProgressStore(directory: dir.appendingPathComponent("audio"))
+        let audioA = UUID(), audioB = UUID()
+        audioStore.use(account: audioA)
+        let audioSession = ScenePracticeSession(scene: scene, store: audioStore, onInvalidate: { playback.revoke() })
+        let token = audioSession.presentationID
+        let oldRequest = gate.begin()
+        playback.retain(oldRequest, presentation: token)
+        schedule(oldRequest, "late success")
+        schedule(oldRequest, "late fallback")
+        schedule(oldRequest, "late completion")
+        check(audioSession.answer("a", presentation: token), "audio fixture answer")
+        audioSession.next(presentation: token)
+        scheduled.forEach { $0() }
+        check(output == ["stop"], "old question delayed playback escaped")
+        let replay = gate.begin()
+        playback.retain(replay, presentation: audioSession.presentationID)
+        let sameQuestionReplay = gate.begin()
+        playback.retain(sameQuestionReplay, presentation: audioSession.presentationID)
+        check(!gate.permits(replay) && gate.permits(sameQuestionReplay), "same-question replay generation")
+        audioStore.use(account: audioB)
+        check(!gate.permits(sameQuestionReplay), "account switch retained audio")
+        audioStore.use(account: audioA)
+        check(!gate.permits(sameQuestionReplay), "A-B-A revived audio")
+        let previous = ScenePracticeSession(scene: scene, store: audioStore, onInvalidate: { playback.revoke() })
+        let previousAudio = gate.begin()
+        playback.retain(previousAudio, presentation: previous.presentationID)
+        let otherFeature = gate.begin()
+        playback.revoke()
+        check(gate.permits(otherFeature), "old scene stopped another feature")
+        let beforeTakeover = gate.begin()
+        playback.retain(beforeTakeover, presentation: previous.presentationID)
+        let newLease = ScenePlaybackLease { request in if gate.permits(request) { gate.cancel() } }
+        let newSession = ScenePracticeSession(scene: scene, store: audioStore, onInvalidate: { newLease.revoke() })
+        check(!gate.permits(beforeTakeover), "practice takeover did not stop prior request")
+        let newAudio = gate.begin()
+        newLease.retain(newAudio, presentation: UUID())
+        playback.revoke()
+        check(gate.permits(newAudio), "old page close stopped new practice")
+        newSession.close()
+        check(!gate.permits(newAudio), "current practice did not stop")
+        check(!newSession.isCurrentPresentation(newSession.presentationID), "closed presentation revived")
+        let currentRequest = gate.begin()
+        schedule(currentRequest, "current fallback")
+        scheduled.last?()
+        check(output.last == "current fallback", "current fallback rejected")
+        schedule(currentRequest, "current success")
+        scheduled.last?()
+        check(output.last == "current success", "current success rejected")
+        // A fake click checks the actual detail appearance/owner guard before
+        // it reaches the fake player; no SpeechService or AV code is compiled.
+        var detail = SceneDetailPlaybackGuard()
+        let detailA = detail.generation
+        let detailOwnerA = UUID(), detailOwnerB = UUID()
+        var fakeStarts = 0
+        func click(_ generation: UUID, _ owner: UUID, _ currentOwner: UUID) {
+            if detail.permits(generation: generation, owner: owner, currentOwner: currentOwner) { fakeStarts += 1 }
+        }
+        click(detailA, detailOwnerA, detailOwnerA)
+        check(fakeStarts == 1, "detail current click rejected")
+        click(detailA, detailOwnerA, detailOwnerB)
+        check(fakeStarts == 1, "detail old account click started audio")
+        check(
+            detail.disappear(generation: detailA, owner: detailOwnerA, currentOwner: detailOwnerA),
+            "detail disappear rejected"
+        )
+        click(detailA, detailOwnerA, detailOwnerA)
+        check(fakeStarts == 1, "hidden detail click started audio")
+        detail.appear()
+        let detailB = detail.generation
+        click(detailA, detailOwnerA, detailOwnerA)
+        check(fakeStarts == 1, "old detail click revived")
+        click(detailB, detailOwnerB, detailOwnerB)
+        check(fakeStarts == 2, "new detail click rejected")
+        check(
+            !detail.disappear(generation: detailB, owner: detailOwnerA, currentOwner: detailOwnerB),
+            "old account dispose closed current appearance"
+        )
+        let detailNewRequest = gate.begin()
+        let detailLease = ScenePlaybackLease { request in if gate.permits(request) { gate.cancel() } }
+        detailLease.retain(detailNewRequest, presentation: detailB)
+        if detail
+            .disappear(generation: detailA, owner: detailOwnerA, currentOwner: detailOwnerB) { detailLease.revoke() }
+        check(gate.permits(detailNewRequest), "old dispose stopped new owner playback")
+        check(
+            detail.permits(generation: detailB, owner: detailOwnerB, currentOwner: detailOwnerB),
+            "old dispose invalidated new owner"
+        )
         let store = SceneProgressStore(directory: dir)
         store.use(account: UUID())
         let session = ScenePracticeSession(scene: scene, store: store)

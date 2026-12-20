@@ -19,6 +19,8 @@ struct StagedQuestionView: View {
     /// False until the traveller walks in; nothing plays before that.
     let entered: Bool
     let onEnter: () -> Void
+    let playLine: (SpokenLine, Float) -> Void
+    let sayReply: (StageReply) -> Void
     let openWord: (CardWord) -> Void
 
     @Environment(SettingsStore.self) private var settings
@@ -128,7 +130,7 @@ struct StagedQuestionView: View {
     private func play(_ line: SpokenLine, rate: Float = 1) {
         guard self.session.isCurrentPresentation(self.presentation) else { return }
         self.line = line
-        SceneAudio.play(line, in: self.session.scene, rate: rate)
+        self.playLine(line, rate)
     }
 
     // MARK: - Panel
@@ -233,7 +235,7 @@ struct StagedQuestionView: View {
                 Button {
                     guard self.session.reply(reply.id, presentation: self.presentation) else { return }
                     self.chosen = reply
-                    if reply.isSpoken { SceneAudio.say(reply, in: self.session.scene) }
+                    if reply.isSpoken { self.sayReply(reply) }
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         if reply.isSpoken {
