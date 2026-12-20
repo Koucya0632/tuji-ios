@@ -1,0 +1,53 @@
+{
+  "source": {
+    "path": "scenes/drafts/au-airport-train-station-staff-actions-isolated-2026-12-20/candidate-schema4.json",
+    "sha256": "59860ce9f929207711f72fa851c8a74e4e9e36d3117731dd7d08643f3e8810e0"
+  },
+  "normalized": {
+    "path": "scenes/drafts/au-airport-train-normalized-working.md",
+    "sha256": "189f655bf882cd6fc7276db8efb01bf68d491b13199721f24db3de8b9bc27eac"
+  },
+  "original_mappings": {
+    "path": "scenes/drafts/au-airport-train.md",
+    "sha256": "4c9695ac62c7a536473f2144c1876e01b960d90464d86194644d132f133fee29"
+  },
+  "validator": {
+    "path": "/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs",
+    "sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+    "commit": "e2272e667de709630357116e78407212999c54a3"
+  },
+  "candidate_sha256": "37cdc2d69aba3cf3ad0164fb8ee568f60f5ff2cb575fa55a2100a2f7cf4b2539",
+  "question_id": "au-airport-train.airport-06",
+  "orders": [
+    [
+      "a",
+      "c",
+      "b"
+    ],
+    [
+      "b",
+      "a",
+      "c"
+    ],
+    [
+      "c",
+      "b",
+      "a"
+    ]
+  ],
+  "headings": [
+    "Tap on",
+    "Tap card to enter",
+    "Please tap your card to enter"
+  ],
+  "screen_ids": "固定來源版本使用之識別符，歷史進度相容性未驗",
+  "decision_scope": "使用者採用無聲唯讀畫面複習例外；不等於採用本候選或發布",
+  "sidecar": {
+    "path": "scenes/drafts/au-airport-train-authoring-work/review-sidecar.json",
+    "sha256": "bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d"
+  },
+  "validator_logs": {
+    "before-validator.log": "734844710299bf43b526ee2f8d76038cfdcade8e0be2c6188ea6086704dcf8cd",
+    "after-validator.log": "18f1bf1e38f41588df306cc45ff5924504a31b7628bbdf737c805357b2c72640"
+  }
+}
