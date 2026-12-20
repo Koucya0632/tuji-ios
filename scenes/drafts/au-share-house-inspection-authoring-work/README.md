@@ -45,3 +45,7 @@
 ## 2026-12-18 student p3 版本與原證據
 
 p3 引用前工作稿 SHA `c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e` 為歷史版本，現行 SHA `da295fdf140caba3899e93c9dc6ee59553b544016efa82f12f347664215331f5`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。 residents 使用者 A 前提與改寫保留，p3 新文字未接回舊音，仍須新聲及混音。
+
+## residents p3 草稿問法 ID（待獨立審查）
+
+使用者已選 A 的新句以 `au-share-house-inspection.residents.draft-new-583293f995dc` 作新稿提案，不沿用舊句或舊音。前稿 SHA `da295fdf140caba3899e93c9dc6ee59553b544016efa82f12f347664215331f5`，本稿 `5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a`；[逐字與 36 場主稿碰撞範圍](residents-draft-id-evidence-2026-12-20.json) SHA `4f903ff74d1c70d1b95159ad78f5b47097d3d360009c3498f6c504562abbace9`。此前記作「現行」的 SHA 均為各次歷史版本。前後隔離驗證均 exit 1（[前](validator-residents-draft-id-before.log)、[後](validator-residents-draft-id-after.log)）；新 ID 不代表可發布，尚無新音、混音與聽審，正式 ID 及舊進度／跨裝置相容未驗。
