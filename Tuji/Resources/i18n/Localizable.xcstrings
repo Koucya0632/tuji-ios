@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面導師": {
+      "comment": "Scene tutor role, distinct from other speakers.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "導師"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导师"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チューター"
+          }
+        }
+      }
+    },
+    "導師說了什麼？": {
+      "comment": "Scene tutor role, distinct from other speakers.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "導師說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导师说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the tutor say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チューターは何と言いましたか？"
+          }
+        }
+      }
+    },
     "場面房客": {
       "comment": "Scene practice and detail speaker: accommodation guest, distinct from customer.",
       "extractionState": "manual",

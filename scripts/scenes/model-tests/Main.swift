@@ -258,6 +258,42 @@ struct Main {
                 fatalError("non-schema4 accepted guest")
             } catch is DecodingError {}
         }
+        var tutorJSON = sceneJSON
+        var tutorQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var tutorPhrasings = tutorQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in tutorPhrasings.indices {
+            tutorPhrasings[i]["speaker"] = "tutor"
+        }
+        tutorQuestions[0]["phrasings"] = tutorPhrasings
+        tutorJSON["questions"] = tutorQuestions
+        let tutorScene = try decode(tutorJSON)
+        check(tutorScene.hasUnsupportedWalkSpeaker, "tutor walk restriction missing")
+        check(tutorScene.questions[0].firstPhrasing?.speaker == .tutor, "first tutor speaker missing")
+        check(
+            tutorScene.questions[0].phrasings.filter { $0.role == .review }
+                .allSatisfy { $0.speaker == .tutor },
+            "review tutor speaker missing"
+        )
+        let tutorQuestion = tutorScene.questions[0]
+        let firstTutor = ScenePractice.phrasing(
+            for: tutorQuestion,
+            progress: QuestionProgress(),
+            mode: .first
+        )
+        var dueTutor = QuestionProgress()
+        dueTutor.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewTutor = ScenePractice.phrasing(for: tutorQuestion, progress: dueTutor, mode: .review)
+        check(
+            firstTutor?.speaker == .tutor && reviewTutor?.speaker == .tutor,
+            "tutor speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            tutorJSON["schemaVersion"] = schema
+            do { _ = try decode(tutorJSON)
+                fatalError("non-schema4 accepted tutor")
+            } catch is DecodingError {}
+        }
+        check(Phrasing.Speaker.tutor != .staff, "tutor and staff must be distinct")
         check(Phrasing.Speaker.guest != .customer, "guest and customer must be distinct")
         check(Phrasing.Speaker.supervisor != .manager, "supervisor and manager must be distinct")
         let scene = try decode(sceneJSON)
