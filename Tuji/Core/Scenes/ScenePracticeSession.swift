@@ -57,6 +57,9 @@ final class ScenePracticeSession {
     private(set) var presentationID = UUID()
 
     @ObservationIgnored private let store: SceneProgressStore
+    @ObservationIgnored private let ownerEpoch: UUID
+    @ObservationIgnored private let ownerAccount: UUID?
+    @ObservationIgnored private let practiceEpoch: UUID
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: Calendar
     @ObservationIgnored private var wrongTries: [Int: Int] = [:]
@@ -73,6 +76,9 @@ final class ScenePracticeSession {
     ) {
         self.scene = scene
         self.store = store
+        self.ownerEpoch = store.ownerEpoch
+        self.ownerAccount = store.accountId
+        self.practiceEpoch = store.claimPractice()
         self.now = now
         self.calendar = calendar
         let today = LocalDay(now(), calendar: calendar)
@@ -99,7 +105,13 @@ final class ScenePracticeSession {
     }
 
     /// Current question safety only after an accepted answer, including a miss.
+    private var ownsStore: Bool {
+        self.ownerAccount != nil && self.ownerAccount == self.store.accountId && self.ownerEpoch == self.store
+            .ownerEpoch && self.practiceEpoch == self.store.practiceEpoch
+    }
+
     var visibleSafetyAfterAttempt: LocalizedText? {
+        guard self.ownsStore else { return nil }
         guard case let .practising(_, phase) = self.phase else { return nil }
         switch phase {
         case .presenting: return nil
@@ -115,7 +127,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func answer(_ choiceId: String, presentation: UUID) -> Bool {
-        guard presentation == self.presentationID,
+        guard self.ownsStore, presentation == self.presentationID,
               let choice = self.currentQuestion?.choices.first(where: { $0.id == choiceId })
         else { return false }
         return self.settle(tried: choiceId, correct: choice.correct)
@@ -123,7 +135,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func reply(_ replyID: String, presentation: UUID) -> Bool {
-        guard presentation == self.presentationID, let question = self.currentQuestion,
+        guard self.ownsStore, presentation == self.presentationID, let question = self.currentQuestion,
               let step = self.currentStep, let stage = self.scene.stageStep(question.id),
               let reply = stage.replies(for: step.phrasing.id).first(where: { $0.id == replyID })
         else { return false }
@@ -132,7 +144,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func finish(_ outcome: MachineOutcome, presentation: UUID) -> Bool {
-        guard presentation == self.presentationID, let question = self.currentQuestion,
+        guard self.ownsStore, presentation == self.presentationID, let question = self.currentQuestion,
               let machine = self.scene.stageStep(question.id)?.machine
         else { return false }
         switch (machine.kind, outcome) {
@@ -153,6 +165,7 @@ final class ScenePracticeSession {
 
     /// Marks the 問句 on screen as hinted, unless it is already answered.
     private func note(_ also: (Int) -> Void = { _ in }) {
+        guard self.ownsStore else { return }
         guard case let .practising(index, phase) = self.phase, phase != .revealed(firstTry: true),
               phase != .revealed(firstTry: false)
         else { return }
@@ -166,6 +179,7 @@ final class ScenePracticeSession {
     /// is kept for it, and asking further repeats one already heard. Nil when
     /// there is nothing else to say.
     func askAgain() -> SpokenLine? {
+        guard self.ownsStore else { return nil }
         guard let step = self.currentStep, let question = self.currentQuestion else { return nil }
         let heard = self.store.book.progress(question.id).usedPhrasingIds.union([step.phrasing.id])
         let others = question.phrasings.filter { $0.spoken != nil && $0.id != step.phrasing.id }
@@ -216,6 +230,7 @@ final class ScenePracticeSession {
     }
 
     func next() {
+        guard self.ownsStore else { return }
         guard case let .practising(index, .revealed) = self.phase else { return }
         if index + 1 < self.steps.count {
             self.show(index + 1)
