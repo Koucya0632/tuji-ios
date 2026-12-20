@@ -2,7 +2,7 @@
   "source_sha256": "6face8a50a7a83e1bfd2bd2d059772df63e0615e7d87b28312f6609a725095f8",
   "candidate_purpose_sha256": "7a354c1d0c68a79ba0c5a59c0714e984d537029d1a94a674ec3cd71a012ed2ec",
   "candidate_card_sha256": "a073d9d9c59915be9892b62152613f19114779227ffc9b9c0870a714dcd45b5d",
-  "output_sha256": "c391ae236e5916ecfee10f9ea77c0cc3d7b2d72755f28b1cbb592418ed9475dd",
+  "output_sha256": "eabd9c045ff5320dc5f4a7130944898a6fb02cd684a1b342e9aaf0331e98690e",
   "question_count": 6,
   "changes": [
     {
@@ -27,14 +27,17 @@
           "field": "correct_feedback_ja",
           "before": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
           "after": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。"
+        },
+        {
+          "field": "correct_feedback_after_incorrect_ja",
+          "before": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
+          "after": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。"
         }
       ]
     }
   ],
   "unchanged_questions": 4,
   "validation": "逐欄比較；嵌入 source 為固定原件派生，原件保留；未推斷 ID，母語/防洩答/UI/權利未驗",
-  "pending_after_incorrect_proposal": {
-    "text_ja": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。",
-    "status": "候選未確認；舊已採錯答後揭示保留，混版禁止接 UI"
-  }
+  "common_feedback_scope": "原審稿頁標通用答後且兩欄原值相同；按用戶建議決定於兩狀態使用同一句，不推定時序或 App 驗收。",
+  "before_common_feedback_sha256": "c391ae236e5916ecfee10f9ea77c0cc3d7b2d72755f28b1cbb592418ed9475dd"
 }

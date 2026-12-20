@@ -1,5 +1,5 @@
 {
-  "status": "隔離混版，禁止接 UI；母語/防洩答/權利及錯答後用語待核",
+  "status": "隔離內容版本，尚未接 UI；母語/防洩答/權利及實際顯示時序待核",
   "source_note": "嵌入 source 為固定原件派生副本；原件保留，各題 version_sha256 為原版歷史來源，非合併版本 hash。",
   "source": {
     "status": "unreviewed_candidate_requires_independent_and_user_review",
@@ -176,7 +176,7 @@
         "correct_choice_id": null,
         "correct_feedback_ja": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。",
         "incorrect_prefix_ja": "今回は不正解です。",
-        "correct_feedback_after_incorrect_ja": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
+        "correct_feedback_after_incorrect_ja": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。",
         "after_correct_context_ja": null,
         "action_ja": null,
         "spoken_response_original_ja": "わかりました。",
@@ -192,9 +192,5 @@
     "使用者對話：文字與問法11題都按建議",
     "使用者對話：銀行寄卡用語按你的建議處理"
   ],
-  "pending_after_incorrect_proposal": {
-    "question_id": "bank-account-opening.card-delivery",
-    "text_ja": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。",
-    "status": "待確認；原錯答後揭示保留舊已採值，混版禁止接 UI"
-  }
+  "feedback_scope_note": "原審稿頁通用答後建議同句適用答對及答錯後揭示，依用戶按建議決定；不推已核顯示時序、母語或 App。"
 }
