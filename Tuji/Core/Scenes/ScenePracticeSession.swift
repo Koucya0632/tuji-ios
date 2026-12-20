@@ -46,6 +46,7 @@ final class ScenePracticeSession {
         let results: [QuestionResult]
         /// The scene's standing after this pass, for the 明天複習 line.
         let status: SceneStatus
+        var pendingSkipCount = 0
     }
 
     let scene: PracticeScene
@@ -91,12 +92,14 @@ final class ScenePracticeSession {
         let today = LocalDay(now(), calendar: calendar)
         self.route = route ?? ScenePractice.suggestedRoute(scene, book: store.book, today: today)
         self.steps = ScenePractice.plan(scene, book: store.book, today: today, route: self.route)
+        let pendingSkips = store.book.skippedQuestions[scene.id]?.count ?? 0
         self.phase = .finished(Summary(
             results: [],
-            status: ScenePractice.status(scene, book: store.book, today: today)
+            status: ScenePractice.status(scene, book: store.book, today: today),
+            pendingSkipCount: self.steps.isEmpty ? pendingSkips : 0
         ))
         if self.steps.isEmpty {
-            self.store.update { $0.finishedScenes.insert(scene.id) }
+            if pendingSkips == 0 { self.store.update { $0.finishedScenes.insert(scene.id) } }
         } else {
             self.show(0)
         }
@@ -295,7 +298,7 @@ final class ScenePracticeSession {
             self.invalidatePresentation()
             self.store.update {
                 $0.cursors[self.scene.id] = nil
-                $0.finishedScenes.insert(self.scene.id)
+                if $0.skippedQuestions[self.scene.id]?.isEmpty != false { $0.finishedScenes.insert(self.scene.id) }
             }
             let today = LocalDay(self.now(), calendar: self.calendar)
             self.phase = .finished(Summary(
@@ -310,7 +313,8 @@ final class ScenePracticeSession {
                     }
                     return all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook }
                 }(),
-                status: ScenePractice.status(self.scene, book: self.store.book, today: today)
+                status: ScenePractice.status(self.scene, book: self.store.book, today: today),
+                pendingSkipCount: self.store.book.skippedQuestions[self.scene.id]?.count ?? 0
             ))
         }
     }

@@ -574,6 +574,60 @@ struct Main {
         debtReopened.use(account: debtAccount)
         check(debtReopened.book.skippedQuestions[debtScene.id] == nil, "completed debt not cleared on disk")
 
+        /// A different or empty route cannot mark a scene complete while a
+        /// previously stored skipped question remains owed.
+        func makeRoute(_ questions: [String]) throws -> StageRoute {
+            let copy = ["zh-Hant": "route", "zh-Hans": "route"]
+            let json: [String: Any] = [
+                "id": "other",
+                "title": copy,
+                "intent": copy,
+                "enter": copy,
+                "questions": questions
+            ]
+            return try JSONDecoder().decode(StageRoute.self, from: JSONSerialization.data(withJSONObject: json))
+        }
+        let otherRoute = try makeRoute([debtScene.questions[1].id.rawValue])
+        let emptyRoute = try makeRoute([])
+        for hasDebt in [true, false] {
+            let routeStore = SceneProgressStore(directory: dir.appendingPathComponent("route-\(hasDebt)"))
+            routeStore.use(account: UUID())
+            if hasDebt { routeStore.update { $0.skippedQuestions[debtScene.id] = [debtScene.questions[0].id] } }
+            let routeSession = ScenePracticeSession(scene: debtScene, store: routeStore, route: otherRoute)
+            let token = routeSession.presentationID
+            check(routeSession.answer("a", presentation: token), "other route answer")
+            routeSession.next(presentation: token)
+            guard case let .finished(summary) = routeSession.phase else { fatalError("other route not finished") }
+            check(summary.pendingSkipCount == (hasDebt ? 1 : 0), "other route debt summary")
+            check(
+                routeStore.book.finishedScenes.contains(debtScene.id) == !hasDebt,
+                "other route completion ignored debt"
+            )
+            routeSession.close()
+            let emptyStore = SceneProgressStore(directory: dir.appendingPathComponent("empty-route-\(hasDebt)"))
+            emptyStore.use(account: UUID())
+            if hasDebt { emptyStore.update { $0.skippedQuestions[debtScene.id] = [debtScene.questions[0].id] } }
+            let emptySession = ScenePracticeSession(scene: debtScene, store: emptyStore, route: emptyRoute)
+            guard case let .finished(emptySummary) = emptySession.phase else { fatalError("empty route phase") }
+            check(emptySummary.pendingSkipCount == (hasDebt ? 1 : 0), "empty route debt summary")
+            check(
+                emptyStore.book.finishedScenes.contains(debtScene.id) == !hasDebt,
+                "empty route completion ignored debt"
+            )
+            emptySession.close()
+        }
+        let historyStore = SceneProgressStore(directory: dir.appendingPathComponent("debt-history"))
+        historyStore.use(account: UUID())
+        historyStore.update { book in
+            book.finishedScenes.insert(debtScene.id)
+            book.skippedQuestions[debtScene.id] = [debtScene.questions[0].id]
+        }
+        let historySession = ScenePracticeSession(scene: debtScene, store: historyStore, route: emptyRoute)
+        check(historyStore.book.finishedScenes.contains(debtScene.id), "historical completion was erased")
+        guard case let .finished(historySummary) = historySession.phase else { fatalError("history phase") }
+        check(historySummary.pendingSkipCount == 1, "historical completion hid pending debt")
+        historySession.close()
+
         // Shared fixture is intentionally incomplete: never mutate its bytes or
         // pretend missing word IDs exist. Test-only placeholders enable the real
         // decoder/session after asserting that unmodified decoding must fail.
