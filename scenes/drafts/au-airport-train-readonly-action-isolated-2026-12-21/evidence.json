@@ -1,0 +1,31 @@
+{
+  "source": {
+    "path": "scenes/drafts/au-airport-train-readonly-isolated-2026-12-21/candidate-schema4.json",
+    "sha256": "37cdc2d69aba3cf3ad0164fb8ee568f60f5ff2cb575fa55a2100a2f7cf4b2539"
+  },
+  "normalized": {
+    "path": "scenes/drafts/au-airport-train-normalized-working.md",
+    "sha256": "189f655bf882cd6fc7276db8efb01bf68d491b13199721f24db3de8b9bc27eac"
+  },
+  "sidecar": {
+    "path": "scenes/drafts/au-airport-train-authoring-work/review-sidecar.json",
+    "sha256": "bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d"
+  },
+  "candidate_sha256": "fe6df804b814a5a5894112c68bb01b244506a4a8abb158a68047888ba291df24",
+  "question_id": "au-airport-train.airport-06",
+  "source_choice_id": "a",
+  "response_action": {
+    "zh-Hant": "用卡感應進站",
+    "zh-Hans": "用卡感应进站"
+  },
+  "validator": {
+    "path": "/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs",
+    "sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+    "commit": "e2272e667de709630357116e78407212999c54a3"
+  },
+  "validator_logs": {
+    "before-validator.log": "18f1bf1e38f41588df306cc45ff5924504a31b7628bbdf737c805357b2c72640",
+    "after-validator.log": "db6510155091af0caea6f9f2232c402687555e113497aeb06aaeeda50a9f39bf"
+  },
+  "scope": "正選逐字重用為新答後動作欄，內容提案未經使用者審核，不表示真感應、付款或進站。"
+}
