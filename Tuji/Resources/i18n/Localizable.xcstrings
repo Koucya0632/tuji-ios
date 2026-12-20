@@ -1,6 +1,66 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面同事": {
+      "comment": "Scene coworker role, distinct from manager.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coworker"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同僚"
+          }
+        }
+      }
+    },
+    "同事說了什麼？": {
+      "comment": "Scene coworker role, distinct from manager.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the coworker say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同僚は何と言いましたか？"
+          }
+        }
+      }
+    },
     "場面主租客": {
       "comment": "Fictional scene head tenant role; no legal or residence status implied.",
       "extractionState": "manual",

@@ -328,6 +328,42 @@ struct Main {
                 fatalError("non-schema4 accepted headTenant")
             } catch is DecodingError {}
         }
+        var coworkerJSON = sceneJSON
+        var coworkerQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var coworkerPhrasings = coworkerQuestions[0]["phrasings"] as! [[String: Any]]
+        for i in coworkerPhrasings.indices {
+            coworkerPhrasings[i]["speaker"] = "coworker"
+        }
+        coworkerQuestions[0]["phrasings"] = coworkerPhrasings
+        coworkerJSON["questions"] = coworkerQuestions
+        let coworkerScene = try decode(coworkerJSON)
+        check(coworkerScene.hasUnsupportedWalkSpeaker, "coworker walk restriction missing")
+        check(coworkerScene.questions[0].firstPhrasing?.speaker == .coworker, "first coworker speaker missing")
+        check(
+            coworkerScene.questions[0].phrasings.filter { $0.role == .review }
+                .allSatisfy { $0.speaker == .coworker },
+            "review coworker speaker missing"
+        )
+        let coworkerQuestion = coworkerScene.questions[0]
+        let firstCoworker = ScenePractice.phrasing(
+            for: coworkerQuestion,
+            progress: QuestionProgress(),
+            mode: .first
+        )
+        var dueCoworker = QuestionProgress()
+        dueCoworker.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+        let reviewCoworker = ScenePractice.phrasing(for: coworkerQuestion, progress: dueCoworker, mode: .review)
+        check(
+            firstCoworker?.speaker == .coworker && reviewCoworker?.speaker == .coworker,
+            "coworker speaker lost in first or review planner"
+        )
+        for schema in [3, 5] {
+            coworkerJSON["schemaVersion"] = schema
+            do { _ = try decode(coworkerJSON)
+                fatalError("non-schema4 accepted coworker")
+            } catch is DecodingError {}
+        }
+        check(Phrasing.Speaker.coworker != .manager, "coworker and manager must be distinct")
         check(Phrasing.Speaker.headTenant != .guest, "headTenant and guest must be distinct")
         check(Phrasing.Speaker.tutor != .staff, "tutor and staff must be distinct")
         check(Phrasing.Speaker.guest != .customer, "guest and customer must be distinct")
