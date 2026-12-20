@@ -89,6 +89,32 @@ nonisolated enum SceneTranscriptLabel {
     }
 }
 
+/// Resolve an existing walk's scene before exposing its state or allowing actions.
+@MainActor
+enum SceneWalkSceneResolver {
+    static func accepts(_ scene: PracticeScene, id: SceneID) -> Bool {
+        scene.id == id && SceneShelf.supportedSchemas.contains(scene.schemaVersion) && scene.destination == .japan
+            && scene.media.isReady && !scene.hasLifeguard
+    }
+
+    static func resolve(
+        id: SceneID,
+        lookup: @MainActor () -> PracticeScene?,
+        load: @MainActor () async -> Void
+    ) async
+        -> PracticeScene?
+    {
+        if let current = lookup() {
+            if current.hasLifeguard || current.id != id || current.destination != .japan
+                || !SceneShelf.supportedSchemas.contains(current.schemaVersion) { return nil }
+            if current.media.isReady { return current }
+        }
+        await load()
+        guard !Task.isCancelled, let loaded = lookup(), self.accepts(loaded, id: id) else { return nil }
+        return loaded
+    }
+}
+
 nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     let schemaVersion: Int
     let id: SceneID
@@ -135,6 +161,15 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "safetyAfterAttempt requires schema 4"
             )
         }
+        if self.schemaVersion != 4,
+           self.questions.contains(where: { $0.phrasings.contains(where: { $0.speaker == .lifeguard }) })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "lifeguard speaker requires schema 4"
+            )
+        }
         for question in self.questions {
             if let safety = question.safetyAfterAttempt {
                 guard safety.all.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
@@ -176,6 +211,10 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "Japanese scene action requires English text"
             )
         }
+    }
+
+    var hasLifeguard: Bool {
+        self.questions.contains { $0.phrasings.contains { $0.speaker == .lifeguard } }
     }
 
     func stageStep(_ question: SceneQuestionID) -> StageStep? {
@@ -244,6 +283,7 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         case clerk
         /// Counter staff who are not shop clerks, such as at a post office (職員).
         case staff
+        case lifeguard
         case register
         case screen
     }

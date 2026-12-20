@@ -229,13 +229,86 @@ struct SceneWalkModelTests {
     {
         SceneWalkModel(
             open: open,
-            scene: nil,
+            scene: SceneFixture.scene(SceneFixture.sceneJSON(Self.konbini.rawValue)),
             repository: self.fake,
             language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhJa),
             speech: self.speech,
             makeRequestId: self.ids.next,
             pollInterval: pollInterval
         )
+    }
+
+    @Test
+    func lifeguardDirectEntryDoesNotStartAWalk() async {
+        let json = SceneFixture.sceneJSON("beach", schema: 4, destination: "australia")
+            .replacingOccurrences(of: "\"speaker\":\"clerk\"", with: "\"speaker\":\"lifeguard\"")
+        let model = SceneWalkModel(
+            open: .scene(SceneID(rawValue: "beach"), entry: .done),
+            scene: SceneFixture.scene(json), repository: self.fake,
+            language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhEn),
+            speech: self.speech
+        )
+        await model.load()
+        #expect(self.fake.starts.isEmpty)
+        #expect(model.phase == .failed(.sceneUnavailable))
+        #expect(self.speech.plays.isEmpty)
+    }
+
+    @Test
+    func savedWalkResolvesSceneBeforeExposingState() async {
+        let normal = SceneFixture.scene(SceneFixture.sceneJSON(Self.konbini.rawValue))
+        var cached: PracticeScene?
+        var loads = 0
+        let model = SceneWalkModel(
+            open: .saved(walkId: "walk-1"), scene: nil,
+            resolveScene: { id in
+                await SceneWalkSceneResolver.resolve(id: id, lookup: { cached }, load: {
+                    loads += 1
+                    cached = normal
+                })
+            },
+            repository: self.fake, language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhJa),
+            speech: self.speech
+        )
+        await model.load()
+        #expect(loads == 1)
+        #expect(model.scene?.id == Self.konbini)
+        #expect(model.state?.walk.sceneId == Self.konbini.rawValue)
+        #expect(model.phase == .ready)
+        #expect(self.fake.starts.isEmpty)
+    }
+
+    @Test
+    func savedWalkRejectsUnavailableAndLifeguardBeforeStateOrSpeech() async {
+        let json = SceneFixture.sceneJSON(Self.konbini.rawValue, schema: 4)
+            .replacingOccurrences(of: "\"speaker\":\"clerk\"", with: "\"speaker\":\"lifeguard\"")
+        let forbidden = SceneFixture.scene(json)
+        for resolved in [nil, forbidden] {
+            let model = SceneWalkModel(
+                open: .saved(walkId: "walk-1"), scene: nil, resolveScene: { _ in resolved },
+                repository: self.fake, language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhJa),
+                speech: self.speech
+            )
+            await model.load()
+            #expect(model.phase == .failed(.sceneUnavailable))
+            #expect(model.state == nil)
+            #expect(model.scene == nil)
+            #expect(self.fake.starts.isEmpty)
+            #expect(self.speech.plays.isEmpty)
+        }
+    }
+
+    @Test
+    func directEntryWithUnknownSceneCannotStart() async {
+        let model = SceneWalkModel(
+            open: .scene(Self.konbini, entry: .done), scene: nil, resolveScene: { _ in nil },
+            repository: self.fake, language: FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhJa),
+            speech: self.speech
+        )
+        await model.load()
+        #expect(model.phase == .failed(.sceneUnavailable))
+        #expect(self.fake.starts.isEmpty)
+        #expect(self.speech.plays.isEmpty)
     }
 
     private func readyModel() async -> SceneWalkModel {

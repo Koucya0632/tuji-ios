@@ -14,7 +14,14 @@ struct SceneWalkOfferTests {
         Entry(offer: TopicChatOffer(minPoints: 1, maxPoints: 5, available: available), current: current)
     }
 
-    private static func scene(_ id: String, access: String = "free", speakers: [String]) -> PracticeScene {
+    private static func scene(
+        _ id: String,
+        access: String = "free",
+        speakers: [String],
+        schema: Int = 3
+    )
+        -> PracticeScene
+    {
         let phrasing = { (n: Int, speaker: String) in
             """
             {"id":"\(id).p\(n)","role":"\(n == 0 ? "first" : "review")","speaker":"\(speaker)","text":"いらっしゃいませ",
@@ -31,7 +38,7 @@ struct SceneWalkOfferTests {
          "explanation":{"zh-Hant":"e","zh-Hans":"e","en":"e"},"wordIds":[]}
         """
         let json = """
-        {"schemaVersion":3,"id":"\(id)","revision":1,"destination":"japan",
+        {"schemaVersion":\(schema),"id":"\(id)","revision":1,"destination":"japan",
          "audience":{"primary":"travel"},"access":"\(access)",
          "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
          "questions":[\(question)]}
@@ -65,6 +72,19 @@ struct SceneWalkOfferTests {
         #expect(!SceneWalkOffer.canOffer(offer, scene: notHere, hasLifetime: true, on: .done, finished: []))
         let sydney = SceneFixture.scene(SceneFixture.sceneJSON("post", destination: "australia"))
         #expect(!SceneWalkOffer.canOffer(offer, scene: sydney, hasLifetime: true, on: .done, finished: []))
+    }
+
+    @Test
+    func lifeguardNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed", speakers: ["staff", "lifeguard"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
     }
 
     @Test

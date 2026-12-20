@@ -39,7 +39,15 @@ struct SceneWalkView: View {
         } else {
             nil
         }
-        _model = State(initialValue: SceneWalkModel(open: open, scene: scene))
+        _model = State(initialValue: SceneWalkModel(open: open, scene: scene, resolveScene: { id in
+            await SceneWalkSceneResolver.resolve(id: id, lookup: {
+                (catalog ?? SceneLibrary.shared.catalog).scene(id)
+            }, load: {
+                if catalog == nil {
+                    await SceneLibrary.shared.open(id, tier: LiveEffectiveEntitlement.shared.tier)
+                }
+            })
+        }))
         self.catalog = catalog
     }
 
@@ -77,11 +85,6 @@ struct SceneWalkView: View {
         .onChange(of: self.scenePhase) { _, phase in
             if phase == .active { Task { await self.model.refresh() } }
         }
-        // A saved walk on a 場面 not downloaded yet: fetch it, as its page would.
-        .task(id: self.model.state?.walk.sceneId) {
-            guard self.model.scene == nil, let id = self.model.state?.walk.sceneId, self.scene == nil else { return }
-            await SceneLibrary.shared.open(SceneID(rawValue: id), tier: LiveEffectiveEntitlement.shared.tier)
-        }
         .onChange(of: self.model.latestTurn?.id) {
             // A new line: 跟讀 on the last one is over, and so is a 結束 that did not go through.
             self.recorder.cancel()
@@ -117,12 +120,7 @@ struct SceneWalkView: View {
     /// The 場面 this walk is on: the one it was opened with, or a saved walk's.
     /// One whose photos are not on the phone yet counts as not found.
     private var scene: PracticeScene? {
-        self.model.scene ?? self.savedScene.flatMap { $0.media.isReady ? $0 : nil }
-    }
-
-    private var savedScene: PracticeScene? {
-        self.model.state
-            .flatMap { (self.catalog ?? SceneLibrary.shared.catalog).scene(SceneID(rawValue: $0.walk.sceneId)) }
+        self.model.scene
     }
 
     private var language: TargetLanguage {
@@ -146,8 +144,10 @@ struct SceneWalkView: View {
     }
 
     private var nameTag: String {
-        let partner = self.model.state?.partner ?? self.scene.map(SceneWalkOffer.partner(of:)) ?? .clerk
-        return "\(SceneWalkOffer.partnerName(partner, lang: self.settings.uiLang)) · Moira"
+        if let partner = self.model.state?.partner ?? self.scene.flatMap(SceneWalkOffer.partner(of:)) {
+            return "\(SceneWalkOffer.partnerName(partner, lang: self.settings.uiLang)) · Moira"
+        }
+        return "Moira"
     }
 
     /// The photo of the route's first 問句. Before the walk says which route,
@@ -237,6 +237,9 @@ struct SceneWalkView: View {
     private var content: some View {
         if case let .failed(failure) = self.model.phase {
             self.failedState(failure)
+        } else if self.model.state == nil {
+            ProgressView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             if self.model.isEnded {
                 SceneWalkRecapView(model: self.model, scene: self.scene) { self.dismiss() }
@@ -277,7 +280,7 @@ struct SceneWalkView: View {
                 .foregroundStyle(.tujiInk2)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            if failure == .offline || failure == .unavailable {
+            if failure == .offline || failure == .unavailable || failure == .sceneUnavailable {
                 BBtn(title: "再試一次") {
                     Task { await self.model.retry() }
                 }

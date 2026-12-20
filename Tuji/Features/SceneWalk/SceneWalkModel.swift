@@ -96,7 +96,9 @@ final class SceneWalkModel {
 
     let open: SceneWalkOpen
     /// The 場面 as this app has it, when the screen found it.
-    let scene: PracticeScene?
+    private(set) var scene: PracticeScene?
+    private let initialScene: PracticeScene?
+    private let resolveScene: @MainActor (SceneID) async -> PracticeScene?
     private let repository: SceneWalking
     private let language: LanguageContext
     private let speech: SpeechPlaying
@@ -119,6 +121,7 @@ final class SceneWalkModel {
     init(
         open: SceneWalkOpen,
         scene: PracticeScene?,
+        resolveScene: @escaping @MainActor (SceneID) async -> PracticeScene? = { _ in nil },
         repository: SceneWalking = LiveSceneWalkRepository(),
         language: LanguageContext = SettingsStore.shared,
         speech: SpeechPlaying = LiveSpeechPlaying(),
@@ -126,7 +129,9 @@ final class SceneWalkModel {
         pollInterval: Duration = .seconds(2)
     ) {
         self.open = open
-        self.scene = scene
+        self.scene = nil
+        self.initialScene = scene
+        self.resolveScene = resolveScene
         self.repository = repository
         self.language = language
         self.speech = speech
@@ -190,12 +195,15 @@ final class SceneWalkModel {
         do {
             switch self.open {
             case let .scene(sceneId, entry):
+                try await self.ensureScene(sceneId)
                 try await self.apply(self.repository.start(
                     requestId: self.makeRequestId(), uiLanguage: self.uiLanguage, sceneId: sceneId,
                     sceneRevision: self.sceneRevision, entry: entry, fresh: false
                 ))
             case let .saved(walkId):
-                try await self.apply(self.repository.read(id: walkId, uiLanguage: self.uiLanguage))
+                let result = try await self.repository.read(id: walkId, uiLanguage: self.uiLanguage)
+                guard result.walk.id == walkId else { throw SceneResolutionError.unavailable }
+                try await self.apply(result)
             }
             self.phase = .ready
         } catch {
@@ -314,7 +322,7 @@ final class SceneWalkModel {
                 text: outgoing.text, replyTo: outgoing.replyTo, support: outgoing.support
             )
             if Task.isCancelled { return }
-            self.apply(state)
+            try await self.apply(state)
             SceneWalkOfferCache.shared.balanceChanged()
             await self.pollWhilePending()
         } catch {
@@ -434,7 +442,7 @@ final class SceneWalkModel {
             let state = try await self.repository.express(
                 id: walkId, requestId: self.makeRequestId(), uiLanguage: self.uiLanguage, idea: idea
             )
-            self.apply(state)
+            try await self.apply(state)
             guard let express = state.express else { return }
             self.draft = express.text
             self.used.insert(.express)
@@ -498,6 +506,10 @@ final class SceneWalkModel {
     }
 
     private func startAgain() async {
+        guard self.scene?.hasLifeguard != true else {
+            self.actionFailure = .sceneUnavailable
+            return
+        }
         guard let sceneId = self.sceneId, self.work == nil else { return }
         self.cancelReply()
         self.outgoing = nil
@@ -513,7 +525,7 @@ final class SceneWalkModel {
             )
             self.againRequestId = nil
             self.work = nil
-            self.apply(state)
+            try await self.apply(state)
             self.phase = .ready
         } catch {
             self.work = nil
@@ -552,7 +564,45 @@ final class SceneWalkModel {
         await task.value
     }
 
-    private func apply(_ state: SceneWalkState) {
+    private enum SceneResolutionError: Error { case unavailable }
+
+    private func ensureScene(_ id: SceneID) async throws {
+        if let current = self.scene {
+            guard SceneWalkSceneResolver.accepts(current, id: id) else { throw SceneResolutionError.unavailable }
+            return
+        }
+        if let initial = self.initialScene {
+            guard initial.id == id, SceneShelf.supportedSchemas.contains(initial.schemaVersion),
+                  initial.destination == .japan, !initial.hasLifeguard
+            else {
+                throw SceneResolutionError.unavailable
+            }
+            if initial.media.isReady {
+                self.scene = initial
+                return
+            }
+        }
+        guard let resolved = await self.resolveScene(id), !Task.isCancelled,
+              SceneWalkSceneResolver.accepts(resolved, id: id)
+        else { throw SceneResolutionError.unavailable }
+        if let current = self.scene {
+            guard SceneWalkSceneResolver.accepts(current, id: id) else { throw SceneResolutionError.unavailable }
+        } else {
+            self.scene = resolved
+        }
+    }
+
+    private func apply(_ state: SceneWalkState) async throws {
+        let id = SceneID(rawValue: state.walk.sceneId)
+        do {
+            if case let .scene(expected, _) = self.open, expected != id { throw SceneResolutionError.unavailable }
+            try await self.ensureScene(id)
+        } catch {
+            self.state = nil
+            self.scene = nil
+            self.phase = .failed(.sceneUnavailable)
+            throw error
+        }
         self.state = state
         self.syncLine()
         self.settleOutgoing()
@@ -601,6 +651,7 @@ extension SceneWalkModel {
     /// reads one as the 場面 being out of reach.
     static func failure(for error: Error, starting: Bool = false) -> Failure {
         switch error {
+        case is SceneResolutionError: .sceneUnavailable
         case let APIError.conflict(reason, _):
             switch reason {
             case "insufficient_credits": .notEnoughPoints

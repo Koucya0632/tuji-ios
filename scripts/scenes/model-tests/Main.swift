@@ -3,7 +3,7 @@ import Foundation
 @main
 struct Main {
     @MainActor
-    static func main() throws {
+    static func main() async throws {
         func check(_ condition: @autoclosure () -> Bool, _ message: String) {
             guard condition() else { fatalError(message) }
         }
@@ -89,6 +89,45 @@ struct Main {
         do { _ = try JSONDecoder().decode(SceneResponse.self, from: Data(both.utf8))
             fatalError("action and text accepted")
         } catch is DecodingError {}
+        var speakerJSON = sceneJSON
+        var speakerQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        var firstPhrasings = speakerQuestions[0]["phrasings"] as! [[String: Any]]
+        firstPhrasings[0]["speaker"] = "lifeguard"
+        speakerQuestions[0]["phrasings"] = firstPhrasings
+        speakerJSON["questions"] = speakerQuestions
+        let lifeguardScene = try decode(speakerJSON)
+        check(lifeguardScene.hasLifeguard, "schema4 lifeguard not detected")
+        for version in [3, 5] {
+            speakerJSON["schemaVersion"] = version
+            do { _ = try decode(speakerJSON)
+                fatalError("non-schema4 accepted lifeguard")
+            } catch is DecodingError {}
+        }
+        speakerJSON["schemaVersion"] = 4
+        firstPhrasings[0]["speaker"] = "unknown-future-role"
+        speakerQuestions[0]["phrasings"] = firstPhrasings
+        speakerJSON["questions"] = speakerQuestions
+        do { _ = try decode(speakerJSON)
+            fatalError("unknown speaker accepted")
+        } catch is DecodingError {}
+        var normalJSON = sceneJSON
+        normalJSON["schemaVersion"] = 3
+        normalJSON["destination"] = "japan"
+        normalJSON["questions"] = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+        let normal = try decode(normalJSON)
+        var cached: PracticeScene?
+        var loads = 0
+        let loaded = await SceneWalkSceneResolver.resolve(id: normal.id, lookup: { cached }, load: {
+            loads += 1
+            cached = normal
+        })
+        check(loaded?.id == normal.id && loads == 1, "empty catalog did not await normal scene")
+        let missing = await SceneWalkSceneResolver.resolve(id: normal.id, lookup: { nil }, load: { loads += 1 })
+        check(missing == nil, "unknown scene accepted")
+        let rejected = await SceneWalkSceneResolver.resolve(id: lifeguardScene.id, lookup: { lifeguardScene }, load: {
+            fatalError("unsupported scene triggered loading")
+        })
+        check(rejected == nil, "lifeguard scene accepted")
         let scene = try decode(sceneJSON)
         sceneJSON["schemaVersion"] = 3
         do { _ = try decode(sceneJSON)

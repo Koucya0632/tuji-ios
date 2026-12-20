@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "救生員" : {
+      "comment" : "Scene speaker: lifeguard.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Lifeguard" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライフガード" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "救生员" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "救生員" } }
+      }
+    },
+    "救生員說了什麼？" : {
+      "comment" : "Listening question: what did the lifeguard say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the lifeguard say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライフガードは何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "救生员说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "救生員說了什麼？" } }
+      }
+    },
     "你可以做" : {
       "comment" : "Scene practice: introduce an action response, without claiming it happened.",
       "extractionState" : "manual",

@@ -82,11 +82,11 @@ function checkScreen(where, screen, question) {
   if (extra.length) problem(where, `screen button ${extra.join(", ")} is not a choice id`);
 }
 
-function checkPhrasing(question, p) {
+function checkPhrasing(question, p, schemaVersion) {
   const where = p?.id ?? `${question.id}.phrasings[?]`;
   if (!isString(p?.id)) return problem(where, "phrasing id missing");
   checkEnum(where, "role", p.role, ["first", "review"]);
-  checkEnum(where, "speaker", p.speaker, ["clerk", "staff", "register", "screen"]);
+  checkEnum(where, "speaker", p.speaker, schemaVersion === 4 ? ["clerk", "staff", "register", "screen", "lifeguard"] : ["clerk", "staff", "register", "screen"]);
   checkEnum(where, "speed", p.speed, ["normal", "fast"]);
   if (typeof p.ambience !== "boolean") problem(where, "ambience must be true or false");
   const spoken = [p.text, p.voice, p.audio];
@@ -125,7 +125,7 @@ function checkQuestion(scene, q, ids, copy) {
       if (ids.phrasings.has(p.id)) problem(p.id, "duplicate phrasing id");
       ids.phrasings.add(p.id);
     }
-    checkPhrasing(q, p);
+    checkPhrasing(q, p, scene.schemaVersion);
     if (p?.speaker === "register" && isString(p.voice)) {
       if (!ids.registerVoices.has(scene.destination)) ids.registerVoices.set(scene.destination, new Set());
       ids.registerVoices.get(scene.destination).add(p.voice);
