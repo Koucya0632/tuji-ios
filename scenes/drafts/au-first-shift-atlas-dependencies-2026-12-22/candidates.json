@@ -1,0 +1,779 @@
+{
+  "status": "draft_pending_independent_review_not_publishable",
+  "items": [
+    {
+      "candidate_id": "draft-first-shift-break",
+      "en_headword": "break",
+      "ipa": null,
+      "ja_headword": "休憩",
+      "ja_reading": "きゅうけい",
+      "reading_segments": [
+        {
+          "text": "休憩",
+          "ruby": "きゅうけい"
+        }
+      ],
+      "zh_definition": "工作或活動期間暫停片刻、用來休息的時間；長短依實際情況而定。",
+      "ja_definition": "仕事や活動をいったんやめて、体や気持ちを休める時間。",
+      "question": "au-first-shift.break",
+      "limits": "三句都含 break 與 thirty minutes；詞條僅涵蓋休息，不代表時長、餐休或任何法定權益。",
+      "examples": [
+        {
+          "cefr_candidate": "A2",
+          "cefr_status": "pending",
+          "en": "I take a break.",
+          "ja": "私は休憩します。",
+          "zh-Hant": "我休息一下。",
+          "spans": {
+            "en": [
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "take a break",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "休息一下",
+                  "ja": "休憩する",
+                  "en": "take a break"
+                }
+              },
+              {
+                "text": ".",
+                "clickable": false
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                },
+                "reading": "わたし"
+              },
+              {
+                "text": "は",
+                "clickable": false
+              },
+              {
+                "text": "休憩します",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "休息",
+                  "ja": "休憩します",
+                  "en": "take a break"
+                },
+                "reading": "きゅうけいします"
+              },
+              {
+                "text": "。",
+                "clickable": false
+              }
+            ]
+          }
+        },
+        {
+          "cefr_candidate": "B1",
+          "cefr_status": "pending",
+          "en": "I tell my coworker before I take a break.",
+          "ja": "私は休憩の前に同僚に伝えます。",
+          "zh-Hant": "休息前，我會告訴同事。",
+          "spans": {
+            "en": [
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "tell",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "告訴",
+                  "ja": "伝える",
+                  "en": "tell"
+                }
+              },
+              {
+                "text": " my ",
+                "clickable": false
+              },
+              {
+                "text": "coworker",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "同事",
+                  "ja": "同僚",
+                  "en": "coworker"
+                }
+              },
+              {
+                "text": " before ",
+                "clickable": false
+              },
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "take a break",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "休息一下",
+                  "ja": "休憩する",
+                  "en": "take a break"
+                }
+              },
+              {
+                "text": ".",
+                "clickable": false
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                },
+                "reading": "わたし"
+              },
+              {
+                "text": "は",
+                "clickable": false
+              },
+              {
+                "text": "休憩",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "休息",
+                  "ja": "休憩",
+                  "en": "break"
+                },
+                "reading": "きゅうけい"
+              },
+              {
+                "text": "の",
+                "clickable": false
+              },
+              {
+                "text": "前",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "之前",
+                  "ja": "前",
+                  "en": "before"
+                },
+                "reading": "まえ"
+              },
+              {
+                "text": "に",
+                "clickable": false
+              },
+              {
+                "text": "同僚",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "同事",
+                  "ja": "同僚",
+                  "en": "coworker"
+                },
+                "reading": "どうりょう"
+              },
+              {
+                "text": "に",
+                "clickable": false
+              },
+              {
+                "text": "伝えます",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "告訴",
+                  "ja": "伝えます",
+                  "en": "tell"
+                },
+                "reading": "つたえます"
+              },
+              {
+                "text": "。",
+                "clickable": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "draft-first-shift-wipe-down",
+      "en_headword": "wipe down",
+      "ipa": null,
+      "ja_headword": "拭く",
+      "ja_reading": "ふく",
+      "reading_segments": [
+        {
+          "text": "拭く",
+          "ruby": "ふく"
+        }
+      ],
+      "zh_definition": "擦拭物體表面以清潔；不是特定清潔用品或家具。",
+      "ja_definition": "布などで物の表面をこすって汚れを取る。",
+      "question": "au-first-shift.closing",
+      "limits": "p1/p2 為 wipe down；p3 為 wipe the tables，三者在此皆指擦桌，並非逐字相同。詞義不表示打烊或法定清潔流程。",
+      "examples": [
+        {
+          "cefr_candidate": "A2",
+          "cefr_status": "pending",
+          "en": "I wipe down the table.",
+          "ja": "私はテーブルを拭きます。",
+          "zh-Hant": "我擦桌子。",
+          "spans": {
+            "en": [
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "wipe down",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "擦拭",
+                  "ja": "拭く",
+                  "en": "wipe down"
+                }
+              },
+              {
+                "text": " the ",
+                "clickable": false
+              },
+              {
+                "text": "table",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "桌子",
+                  "ja": "テーブル",
+                  "en": "table"
+                }
+              },
+              {
+                "text": ".",
+                "clickable": false
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                },
+                "reading": "わたし"
+              },
+              {
+                "text": "は",
+                "clickable": false
+              },
+              {
+                "text": "テーブル",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "桌子",
+                  "ja": "テーブル",
+                  "en": "table"
+                },
+                "reading": "てーぶる"
+              },
+              {
+                "text": "を",
+                "clickable": false
+              },
+              {
+                "text": "拭きます",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "擦拭",
+                  "ja": "拭きます",
+                  "en": "wipe"
+                },
+                "reading": "ふきます"
+              },
+              {
+                "text": "。",
+                "clickable": false
+              }
+            ]
+          }
+        },
+        {
+          "cefr_candidate": "B1",
+          "cefr_status": "pending",
+          "en": "After lunch, I wipe down the tables.",
+          "ja": "昼食後に、私はテーブルを拭きます。",
+          "zh-Hant": "午餐後，我擦桌子。",
+          "spans": {
+            "en": [
+              {
+                "text": "After ",
+                "clickable": false
+              },
+              {
+                "text": "lunch",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "午餐",
+                  "ja": "昼食",
+                  "en": "lunch"
+                }
+              },
+              {
+                "text": ", ",
+                "clickable": false
+              },
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "wipe down",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "擦拭",
+                  "ja": "拭く",
+                  "en": "wipe down"
+                }
+              },
+              {
+                "text": " the ",
+                "clickable": false
+              },
+              {
+                "text": "tables",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "桌子",
+                  "ja": "テーブル",
+                  "en": "tables"
+                }
+              },
+              {
+                "text": ".",
+                "clickable": false
+              }
+            ],
+            "ja": [
+              {
+                "text": "昼食",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "午餐",
+                  "ja": "昼食",
+                  "en": "lunch"
+                },
+                "reading": "ちゅうしょく"
+              },
+              {
+                "text": "後",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "之後",
+                  "ja": "後",
+                  "en": "after"
+                },
+                "reading": "ご"
+              },
+              {
+                "text": "に、",
+                "clickable": false
+              },
+              {
+                "text": "私",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                },
+                "reading": "わたし"
+              },
+              {
+                "text": "は",
+                "clickable": false
+              },
+              {
+                "text": "テーブル",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "桌子",
+                  "ja": "テーブル",
+                  "en": "tables"
+                },
+                "reading": "てーぶる"
+              },
+              {
+                "text": "を",
+                "clickable": false
+              },
+              {
+                "text": "拭きます",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "擦拭",
+                  "ja": "拭きます",
+                  "en": "wipe"
+                },
+                "reading": "ふきます"
+              },
+              {
+                "text": "。",
+                "clickable": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "draft-first-shift-help",
+      "en_headword": "help",
+      "ipa": null,
+      "ja_headword": "手伝い",
+      "ja_reading": "てつだい",
+      "reading_segments": [
+        {
+          "text": "手伝い",
+          "ruby": "てつだい"
+        }
+      ],
+      "zh_definition": "協助某人完成事情；此處為名詞，不是身體的手。",
+      "ja_definition": "人のすることを一緒にしたり、助けたりすること。",
+      "question": "au-first-shift.help",
+      "limits": "p1 用 help，p2/p3 的 a hand 在此為協助的同義用法，不是字面上的手；是否需要以及如何告知依句意判斷。",
+      "examples": [
+        {
+          "cefr_candidate": "A2",
+          "cefr_status": "pending",
+          "en": "I need help.",
+          "ja": "私は手伝いが必要です。",
+          "zh-Hant": "我需要幫忙。",
+          "spans": {
+            "en": [
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "need",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "需要",
+                  "ja": "必要",
+                  "en": "need"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "help",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "幫助",
+                  "ja": "手伝い",
+                  "en": "help"
+                }
+              },
+              {
+                "text": ".",
+                "clickable": false
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                },
+                "reading": "わたし"
+              },
+              {
+                "text": "は",
+                "clickable": false
+              },
+              {
+                "text": "手伝い",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "幫助",
+                  "ja": "手伝い",
+                  "en": "help"
+                },
+                "reading": "てつだい"
+              },
+              {
+                "text": "が",
+                "clickable": false
+              },
+              {
+                "text": "必要",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "需要",
+                  "ja": "必要",
+                  "en": "needed"
+                },
+                "reading": "ひつよう"
+              },
+              {
+                "text": "です。",
+                "clickable": false
+              }
+            ]
+          }
+        },
+        {
+          "cefr_candidate": "B1",
+          "cefr_status": "pending",
+          "en": "If I need help, I ask my coworker.",
+          "ja": "手伝いが必要なとき、私は同僚に頼みます。",
+          "zh-Hant": "如果我需要幫忙，就請同事協助。",
+          "spans": {
+            "en": [
+              {
+                "text": "If ",
+                "clickable": false
+              },
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "need",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "需要",
+                  "ja": "必要",
+                  "en": "need"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "help",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "幫忙",
+                  "ja": "手伝い",
+                  "en": "help"
+                }
+              },
+              {
+                "text": ", ",
+                "clickable": false
+              },
+              {
+                "text": "I",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                }
+              },
+              {
+                "text": " ",
+                "clickable": false
+              },
+              {
+                "text": "ask",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "請求",
+                  "ja": "頼む",
+                  "en": "ask"
+                }
+              },
+              {
+                "text": " my ",
+                "clickable": false
+              },
+              {
+                "text": "coworker",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "同事",
+                  "ja": "同僚",
+                  "en": "coworker"
+                }
+              },
+              {
+                "text": ".",
+                "clickable": false
+              }
+            ],
+            "ja": [
+              {
+                "text": "手伝い",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "幫忙",
+                  "ja": "手伝い",
+                  "en": "help"
+                },
+                "reading": "てつだい"
+              },
+              {
+                "text": "が",
+                "clickable": false
+              },
+              {
+                "text": "必要",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "需要",
+                  "ja": "必要",
+                  "en": "need"
+                },
+                "reading": "ひつよう"
+              },
+              {
+                "text": "な",
+                "clickable": false
+              },
+              {
+                "text": "とき",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "時候",
+                  "ja": "とき",
+                  "en": "when"
+                },
+                "reading": "とき"
+              },
+              {
+                "text": "、",
+                "clickable": false
+              },
+              {
+                "text": "私",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "我",
+                  "ja": "私",
+                  "en": "I"
+                },
+                "reading": "わたし"
+              },
+              {
+                "text": "は",
+                "clickable": false
+              },
+              {
+                "text": "同僚",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "同事",
+                  "ja": "同僚",
+                  "en": "coworker"
+                },
+                "reading": "どうりょう"
+              },
+              {
+                "text": "に",
+                "clickable": false
+              },
+              {
+                "text": "頼みます",
+                "clickable": true,
+                "gloss": {
+                  "zh-Hant": "請求",
+                  "ja": "頼みます",
+                  "en": "ask"
+                },
+                "reading": "たのみます"
+              },
+              {
+                "text": "。",
+                "clickable": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
