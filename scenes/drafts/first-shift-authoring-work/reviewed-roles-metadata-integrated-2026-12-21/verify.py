@@ -11,7 +11,7 @@ for name,key in [('scene-before.json','before_scene_sha256'),('scene-after.json'
 for name,digest in e['source_files_sha256'].items():req(sha(D/name)==digest,'source '+name)
 historical=(D/'readme-before.md').read_text()
 misplaced='銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。'
-marker='**現行狀態：schema 4 工作稿已加入 14 句有來源的店長角色及 9 組語速／音床資料；仍不可發布，詳見文末。**\n\n**以下為角色合流前的歷史說明。**\n\n'
+marker='**歷史狀態：當時 schema 4 工作稿已加入 14 句有來源的店長角色及 9 組語速／音床資料；現況見文末，仍不可發布。**\n\n**以下為角色合流前的歷史說明。**\n\n'
 current_readme=(P/'README.md').read_text()
 req(historical.count(misplaced)==1 and current_readme.count(marker)==1 and misplaced not in current_readme,'README historical correction')
 previous='前版 fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36，現版 5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971'
@@ -30,7 +30,12 @@ for row in e['changes']:
  else:req(any(x['question_id']==q['id'] and x['text']==z['text'] and x['sha256']==row['audio_sha256'] and x['source_audio_v4_sha256']==j['sha256'] for x in mix['jobs']),'p3 unchanged mix')
 req(rev==b and a['revision']==b['revision'],'reverse');req(len(e['all_prior_audio_sha256'])==55,'audio count')
 for name,digest in e['all_prior_audio_sha256'].items():req(sha(P/'audio'/name)==digest,'prior audio')
-now=json.loads((P/'review-sidecar.json').read_text());rec=now.pop('reviewed_roles_metadata_2026_12_21');req(now==side and rec['evidence_sha256']==sha(D/'evidence.json') and rec['current_scene_sha256']==e['after_scene_sha256'],'sidecar')
+now=json.loads((P/'review-sidecar.json').read_text())
+if 'reviewed_senior_colleague_integrated_2026_12_21' in now:
+ newer=now.pop('reviewed_senior_colleague_integrated_2026_12_21');new_dir=P/'reviewed-senior-colleague-integrated-2026-12-21'
+ req(sha(new_dir/'sidecar-before.json')=='98491e86671f20a91c590e9b826c225a2df1f39d839bc63780e5abadd1f8d208' and json.loads((new_dir/'sidecar-before.json').read_text())==now,'historical sidecar pin')
+ req(newer['evidence_sha256']==sha(new_dir/'evidence.json'),'new integration evidence pin')
+rec=now.pop('reviewed_roles_metadata_2026_12_21');req(now==side and rec['evidence_sha256']==sha(D/'evidence.json') and rec['current_scene_sha256']==e['after_scene_sha256'],'sidecar')
 
 translations=P/'accepted-response-translations-2026-12-18';v5=translations/'response-translation-sidecar-v5.json';v6=translations/'response-translation-sidecar-v6.json'
 t5=json.loads(v5.read_text());t6=json.loads(v6.read_text());req(t5['scene_working_sha256']==e['before_scene_sha256'] and t6['scene_working_sha256']==e['after_scene_sha256'] and t6['prior_translation_sidecar_sha256']==sha(v5),'translation pins');req(t5['entries']==t6['entries'],'translations changed')

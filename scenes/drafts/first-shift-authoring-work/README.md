@@ -1,6 +1,6 @@
 # first-shift：結構化內容工作包
 
-**現行狀態：schema 4 工作稿已加入 14 句有來源的店長角色及 9 組語速／音床資料；仍不可發布，詳見文末。**
+**歷史狀態：當時 schema 4 工作稿已加入 14 句有來源的店長角色及 9 組語速／音床資料；現況見文末，仍不可發布。**
 
 **以下為角色合流前的歷史說明。**
 
@@ -59,8 +59,18 @@
 
 ## 2026-12-21 角色與來源語速資料整合
 
-現行工作稿 SHA `384b624ee11a1b3e3b5f6e8d116a452236cc564554facf1ab589c79a49070fdf`（歷史 `5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971`），schema 4、revision 不變；來源五題店長中 14 句有直接音檔鏈，標為 manager；locker p2 未找到匹配 v4 成品、兩題前輩角色不能猜，均保留原狀。9 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 55 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `0f19d418b70bdef4c184d86e23695def217bb3c6b5f60ed5a9069d52d6df2afe`），側車現行 SHA `98491e86671f20a91c590e9b826c225a2df1f39d839bc63780e5abadd1f8d208`。歷史題級收件不自動擴及新版角色、聲音或 UI。
+當時工作稿 SHA `384b624ee11a1b3e3b5f6e8d116a452236cc564554facf1ab589c79a49070fdf`（歷史 `5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971`），schema 4、revision 不變；來源五題店長中 14 句有直接音檔鏈，標為 manager；locker p2 未找到匹配 v4 成品、兩題前輩角色不能猜，均保留原狀。9 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 55 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `0f19d418b70bdef4c184d86e23695def217bb3c6b5f60ed5a9069d52d6df2afe`），當時側車 SHA `98491e86671f20a91c590e9b826c225a2df1f39d839bc63780e5abadd1f8d208`。歷史題級收件不自動擴及新版角色、聲音或 UI。
 
 固定 e2272e6 驗證器於全部舊音及未提供詞表下，前 56／後 24 項，均 exit 1；此為不可發布工作稿，角色顯示時序、題前洩答、詞條、權利與進度待驗，不表示真實動作完成。原音未播放或解碼。
 
-已接受回應譯文的 [v6 側車](accepted-response-translations-2026-12-18/response-translation-sidecar-v6.json) SHA `9b50507881db6ea4492f6fc685b06c9398030be1d28c3d985f4a7119fd2d3742` 綁定現稿；七題 response 逐題未變。v5 與 `response-audio-final-rebind-2026-12-18.json` 等舊來源 pin 僅屬各自歷史版，原收件範圍不擴及本次新增角色、UI、音質或權利。
+已接受回應譯文的 [v6 側車](accepted-response-translations-2026-12-18/response-translation-sidecar-v6.json) SHA `9b50507881db6ea4492f6fc685b06c9398030be1d28c3d985f4a7119fd2d3742` 綁定當時稿；七題 response 逐題未變。v5 與 `response-audio-final-rebind-2026-12-18.json` 等舊來源 pin 僅屬各自歷史版，原收件範圍不擴及本次新增角色、UI、音質或權利。
+
+
+### 前輩角色合入（2026-12-21）
+
+依同版題級收件、題前及來源說話者「前輩」，observe 與 ask 六句加 `seniorColleague`；只描述虛構場景角色，不推現實職位或逐欄用戶驗收。保留店長、原問法／音檔及 locker p2 未決，答後回應及翻譯不變；詞條、音權、盲測、UI 和進度相容待驗。schema4 shelf 關、不可發布。
+
+[證據](reviewed-senior-colleague-integrated-2026-12-21/evidence.json) SHA `bbf0af61a4b041f193dfc75dda6d89ffde09c9e8fc6a9848ebc5bfae6e36efbf`，scene SHA `d7dfffc985f57c77202bc06f07dade7310cd7c0fc11c55371c38006315bf8d91`，sidecar SHA `7c5c765304352150a8e781d7f9f73d672cbaded24bc66c5be06eff94c7a79e70`。固定 iOS a2f8c9b validator 全部音檔前／後 exit 1／1、24／18 項；舊角色／翻譯記錄及 pin 為歷史、已保留。
+
+
+前輩角色版本已逐題確認七題完整回應及日文口語不變；[譯文側車 v7](accepted-response-translations-2026-12-18/response-translation-sidecar-v7.json) SHA `dd4e1db3cac8ee67564f954cf79e00ea6bd3a3c4540ce0cb22136af4a645181c` 綁現行 scene，v6 為歷史。譯文僅限答後，原採用範圍不擴至角色、UI、音質、權利或發布。

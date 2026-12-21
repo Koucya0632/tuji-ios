@@ -370,14 +370,16 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.observe.p1",
           "role": "first",
-          "audio": "first-shift.observe.p1.mp3"
+          "audio": "first-shift.observe.p1.mp3",
+          "speaker": "seniorColleague"
         },
         {
           "text": "まずは隣でやり方を見てください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.observe.p2",
           "role": "review",
-          "audio": "first-shift.observe.p2.mp3"
+          "audio": "first-shift.observe.p2.mp3",
+          "speaker": "seniorColleague"
         },
         {
           "text": "最初はそばで見ていてね。",
@@ -386,7 +388,8 @@
           "role": "review",
           "audio": "first-shift.observe.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "seniorColleague"
         }
       ],
       "explanation": {
@@ -443,14 +446,16 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.ask.p1",
           "role": "first",
-          "audio": "first-shift.ask.p1.mp3"
+          "audio": "first-shift.ask.p1.mp3",
+          "speaker": "seniorColleague"
         },
         {
           "text": "分からないことは田中さんに聞いてね。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.ask.p2",
           "role": "review",
-          "audio": "first-shift.ask.p2.mp3"
+          "audio": "first-shift.ask.p2.mp3",
+          "speaker": "seniorColleague"
         },
         {
           "text": "分からなければ田中さんに確認してください。",
@@ -459,7 +464,8 @@
           "role": "review",
           "audio": "first-shift.ask.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "seniorColleague"
         }
       ],
       "explanation": {

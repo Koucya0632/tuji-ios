@@ -2711,5 +2711,9 @@
     "prior_scene_sha256": "5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971",
     "current_scene_sha256": "384b624ee11a1b3e3b5f6e8d116a452236cc564554facf1ab589c79a49070fdf",
     "scope": "role and source production metadata are proposals; historical receipts apply only to their original versions"
+  },
+  "reviewed_senior_colleague_integrated_2026_12_21": {
+    "scene_sha256": "d7dfffc985f57c77202bc06f07dade7310cd7c0fc11c55371c38006315bf8d91",
+    "evidence_sha256": "bbf0af61a4b041f193dfc75dda6d89ffde09c9e8fc6a9848ebc5bfae6e36efbf"
   }
 }

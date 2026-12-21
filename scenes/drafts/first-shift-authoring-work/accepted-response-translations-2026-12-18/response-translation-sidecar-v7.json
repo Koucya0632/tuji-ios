@@ -1,0 +1,92 @@
+{
+  "releaseable": false,
+  "runtime_schema": "unverified; translation kept in review sidecar",
+  "source_review_html_sha256": "ed703e2c835861cd8a0ad199aa10ac0f602daf25351369450e0ba09d3b4eca88",
+  "source_data_sha256": "5aa4e41ce0658f6209fb71f34bafc748642090ffdc080fc7a2a8507075b31555",
+  "decision_sha256": "857e6f3ebe6d15bd03f97addf121a68daebba98e07e18cfa04fbf459225b9aa0",
+  "scene_working_sha256": "d7dfffc985f57c77202bc06f07dade7310cd7c0fc11c55371c38006315bf8d91",
+  "entries": [
+    {
+      "question_id": "first-shift.clockin",
+      "spoken_text": "分かりました。",
+      "translation": {
+        "zh-Hant": "我知道了。",
+        "zh-Hans": "我知道了。",
+        "en": "Understood."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "first-shift.uniform",
+      "spoken_text": "分かりました。",
+      "translation": {
+        "zh-Hant": "我知道了。",
+        "zh-Hans": "我知道了。",
+        "en": "Understood."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "first-shift.locker",
+      "spoken_text": "分かりました。",
+      "translation": {
+        "zh-Hant": "我知道了。",
+        "zh-Hans": "我知道了。",
+        "en": "Understood."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "first-shift.break",
+      "spoken_text": "分かりました。",
+      "translation": {
+        "zh-Hant": "我知道了。",
+        "zh-Hans": "我知道了。",
+        "en": "Understood."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "first-shift.observe",
+      "spoken_text": "分かりました。",
+      "translation": {
+        "zh-Hant": "我知道了。",
+        "zh-Hans": "我知道了。",
+        "en": "Understood."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "first-shift.ask",
+      "spoken_text": "田中さんですね。",
+      "translation": {
+        "zh-Hant": "是田中，對吧。",
+        "zh-Hans": "是田中，对吧。",
+        "en": "Tanaka-san, right?"
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "first-shift.leaving",
+      "spoken_text": "お先に失礼します。",
+      "translation": {
+        "zh-Hant": "我先告辭了。",
+        "zh-Hans": "我先告辞了。",
+        "en": "Excuse me, I’m leaving now."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    }
+  ],
+  "previous_sidecar_sha256": "cb7895b58319c3ed3ce23f39e69a12385f506a98f3e549ddeba77a219eafd450",
+  "scope_note": "逐題核對新版工作稿 7 題日文回應原文不變；僅重綁已接受譯文，未擴大採用或驗收範圍。",
+  "prior_sidecar_sha256": "9ffa885a5a3b1fa6b07b872fd6031415cd2c04b4d362ec0d3161a8318fd048da",
+  "prior_translation_sidecar_sha256": "9b50507881db6ea4492f6fc685b06c9398030be1d28c3d985f4a7119fd2d3742",
+  "rebind_note": "前輩角色合入後逐題比較七題完整 response 與口語原文皆不變；保留 v6、原譯文及僅答後顯示的用戶採用範圍，不擴至角色、UI、音質、權利或發布。"
+}
