@@ -1,0 +1,616 @@
+{
+  "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+  "entries": [
+    {
+      "id": "ic-card-top-up.topup-01",
+      "short": "topup-01",
+      "locales": {
+        "zh-Hant": {
+          "before": "你想為交通卡加值，卡片已插入機台。請閱讀畫面並選擇操作。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "選畫面中的加值鍵"
+            },
+            {
+              "id": "b",
+              "text": "選取消"
+            },
+            {
+              "id": "c",
+              "text": "選列印履歷"
+            }
+          ],
+          "after_feedback": "請選擇加值。"
+        },
+        "zh-Hans": {
+          "before": "你想为交通卡充值，卡片已插入机器。请阅读屏幕并选择操作。",
+          "prompt": "看日文提示并选择下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "选择画面中的充值键"
+            },
+            {
+              "id": "b",
+              "text": "选择取消"
+            },
+            {
+              "id": "c",
+              "text": "选择打印记录"
+            }
+          ],
+          "after_feedback": "已进入金额选择，尚未扣款。"
+        },
+        "en": {
+          "before": "You want to top up your travel card, which is already inserted. Read the screen and choose an action.",
+          "prompt": "Read the Japanese prompt and choose the next step.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Select top-up"
+            },
+            {
+              "id": "b",
+              "text": "Select cancel"
+            },
+            {
+              "id": "c",
+              "text": "Select print history"
+            }
+          ],
+          "after_feedback": "The amount selection opens; nothing has been charged."
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "ic-card-top-up.topup-01.p1",
+          "prompt": "チャージ",
+          "image": "assets/ic-card-top-up-topup-01-p1.svg",
+          "source": "screen-assets-v3/topup-01.screen1.svg",
+          "source_sha256": "a0ecc93f56505afaa921a15cc4b4b82dd62bb0edb90af71cdd26a6b9be02993f",
+          "image_sha256": "3b8f1ac186003fa2cd404f537a220c6a92460629a46ab716b5560c502b4c6ae2",
+          "map": {
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-01.p2",
+          "prompt": "入金（チャージ）",
+          "image": "assets/ic-card-top-up-topup-01-p2.svg",
+          "source": "screen-assets-v3/topup-01.screen2.svg",
+          "source_sha256": "8a46857492ae0bab94023e85d4e2f73aa8284e879ceb53d34593dda13f49c4fd",
+          "image_sha256": "ced6750466f5e43ed4103ef12c1a65b196a282275a20271c427110459a017717",
+          "map": {
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-01.p3",
+          "prompt": "チャージする",
+          "image": "assets/ic-card-top-up-topup-01-p3.svg",
+          "source": "screen-assets-v3/topup-01.screen3.svg",
+          "source_sha256": "6b02ba3e91a013812bb12bd6d9df1c470b0bdd515490105dd9fb55da47ce8bb5",
+          "image_sha256": "1e4a58acbacfd489841476c5282bb528d81d1ed0b420c62549ab3f1a9080a7c0",
+          "map": {
+            "A": "a",
+            "B": "b",
+            "C": "c"
+          }
+        }
+      ],
+      "transition": "進入金額選擇；未扣款"
+    },
+    {
+      "id": "ic-card-top-up.topup-02",
+      "short": "topup-02",
+      "locales": {
+        "zh-Hant": {
+          "before": "請為交通卡加值 1,000 円，閱讀畫面並選擇金額。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "選 1,000 円"
+            },
+            {
+              "id": "b",
+              "text": "選 500 円"
+            },
+            {
+              "id": "c",
+              "text": "選 2,000 円"
+            }
+          ],
+          "after_feedback": "請選擇 1,000 円。"
+        },
+        "zh-Hans": {
+          "before": "请为交通卡充值 1,000 日元，阅读屏幕并选择金额。",
+          "prompt": "选择 1,000 日元。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "选择 1,000 日元"
+            },
+            {
+              "id": "b",
+              "text": "选择 500 日元"
+            },
+            {
+              "id": "c",
+              "text": "选择 2,000 日元"
+            }
+          ],
+          "after_feedback": "画面提示投入 1,000 日元。"
+        },
+        "en": {
+          "before": "Top up the travel card by ¥1,000. Read the screen and choose an amount.",
+          "prompt": "Select ¥1,000.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Select ¥1,000"
+            },
+            {
+              "id": "b",
+              "text": "Select ¥500"
+            },
+            {
+              "id": "c",
+              "text": "Select ¥2,000"
+            }
+          ],
+          "after_feedback": "The screen asks for ¥1,000."
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "ic-card-top-up.topup-02.p1",
+          "prompt": "1,000円",
+          "image": "assets/ic-card-top-up-topup-02-p1.svg",
+          "source": "screen-assets-v3/topup-02.screen1.svg",
+          "source_sha256": "37be2b2f9ed7c85ce3ba2fc0a52ebbb26743163f49dfb9b4c7f497e86fe9b190",
+          "image_sha256": "702c3ad6187a24e6fd2bc42b8374e9c295cd42703f672812a73e446723c044f1",
+          "map": {
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-02.p2",
+          "prompt": "￥1,000",
+          "image": "assets/ic-card-top-up-topup-02-p2.svg",
+          "source": "screen-assets-v3/topup-02.screen2.svg",
+          "source_sha256": "2c926b3052e5a2753d26dd7114974aeb3db5505d6f2901f5d99770281f1a626f",
+          "image_sha256": "62e6d2881a4d276bc8fbe7333986a394e090f037f6629cce8728447a72aeb452",
+          "map": {
+            "A": "a",
+            "B": "b",
+            "C": "c"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-02.p3",
+          "prompt": "1,000 円をチャージ",
+          "image": "assets/ic-card-top-up-topup-02-p3.svg",
+          "source": "screen-assets-v3/topup-02.screen3.svg",
+          "source_sha256": "dc842a5ca9ea352e47df3e2182669a60fd7706203e2a82c7f85956c2f13f13c3",
+          "image_sha256": "55caad9d89bfc3ff42f42d03071aabe2b733a8ac731ce1c4afff7aa46adc880f",
+          "map": {
+            "A": "c",
+            "B": "a",
+            "C": "b"
+          }
+        }
+      ],
+      "transition": "顯示應投入 1,000 円"
+    },
+    {
+      "id": "ic-card-top-up.topup-03",
+      "short": "topup-03",
+      "locales": {
+        "zh-Hant": {
+          "before": "已選擇 1,000 円，現金尚未投入。請閱讀畫面並選擇下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "放入 1,000 円紙鈔"
+            },
+            {
+              "id": "b",
+              "text": "放入卡片"
+            },
+            {
+              "id": "c",
+              "text": "取回卡片"
+            }
+          ],
+          "after_feedback": "請投入 1,000 円紙鈔。"
+        },
+        "zh-Hans": {
+          "before": "已选择 1,000 日元，现金尚未投入。请阅读屏幕并选择下一步。",
+          "prompt": "看提示并选择模拟动作。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "放入 1,000 日元纸币"
+            },
+            {
+              "id": "b",
+              "text": "放入卡片"
+            },
+            {
+              "id": "c",
+              "text": "取回卡片"
+            }
+          ],
+          "after_feedback": "模拟充值完成，余额为 1,500 日元，卡片退出。"
+        },
+        "en": {
+          "before": "¥1,000 is selected and no cash has been inserted. Read the screen and choose the next step.",
+          "prompt": "Read the prompt and choose the simulated action.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Insert a ¥1,000 note"
+            },
+            {
+              "id": "b",
+              "text": "Insert the card"
+            },
+            {
+              "id": "c",
+              "text": "Take the card"
+            }
+          ],
+          "after_feedback": "The simulated top-up completes: balance ¥1,500 and card returned."
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "ic-card-top-up.topup-03.p1",
+          "prompt": "紙幣を入れてください",
+          "image": "assets/ic-card-top-up-topup-03-p1.svg",
+          "source": "screen-assets-v3/topup-03.screen1.svg",
+          "source_sha256": "92dcf1f56e0954060ea93050dde88cc3621581eef47bd3cec7a8431cd072d84b",
+          "image_sha256": "57331d18ffea4bacb911d9bd6cce125cc4179b176f454dd9b15aadcd82a1c564",
+          "map": {
+            "A": "a",
+            "B": "b",
+            "C": "c"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-03.p2",
+          "prompt": "お札を入れてください",
+          "image": "assets/ic-card-top-up-topup-03-p2.svg",
+          "source": "screen-assets-v3/topup-03.screen2.svg",
+          "source_sha256": "e70c2f2220fe595a603d2bb04e86bfeefca8637de1bc60ad4296edaab9497e62",
+          "image_sha256": "2c32f5282bf7d4648d8e7a40b85f17d4079d9fc810a2be2e1195a8dbedf9ebf1",
+          "map": {
+            "A": "c",
+            "B": "a",
+            "C": "b"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-03.p3",
+          "prompt": "紙幣を投入してください",
+          "image": "assets/ic-card-top-up-topup-03-p3.svg",
+          "source": "screen-assets-v3/topup-03.screen3.svg",
+          "source_sha256": "262d165f2e0cd941defd36ecd715b16cbc7c36f8ae78718a5056d5609b681691",
+          "image_sha256": "50a7e151a816595de173aafa4dd9539847e7f0f82c56dda5343d37fe59582dac",
+          "map": {
+            "A": "b",
+            "B": "c",
+            "C": "a"
+          }
+        }
+      ],
+      "transition": "成功示意，顯示餘額 1,500 円；卡退出"
+    },
+    {
+      "id": "ic-card-top-up.topup-04",
+      "short": "topup-04",
+      "locales": {
+        "zh-Hant": {
+          "before": "你正在使用交通卡加值機，請閱讀畫面並選擇下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "取卡"
+            },
+            {
+              "id": "b",
+              "text": "再投紙鈔"
+            },
+            {
+              "id": "c",
+              "text": "選 500 円"
+            }
+          ],
+          "after_feedback": "示例中卡片已到出口且沒有找零；請取回卡片。"
+        },
+        "zh-Hans": {
+          "before": "你正在使用交通卡充值机，请阅读屏幕并选择下一步。",
+          "prompt": "选择下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "取卡"
+            },
+            {
+              "id": "b",
+              "text": "再投纸币"
+            },
+            {
+              "id": "c",
+              "text": "选择 500 日元"
+            }
+          ],
+          "after_feedback": "示例中卡片已到出口且没有找零；取回卡片，画面保留完成摘要。"
+        },
+        "en": {
+          "before": "You are using a travel-card top-up machine. Read the screen and choose the next step.",
+          "prompt": "Choose the next step.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Take the card"
+            },
+            {
+              "id": "b",
+              "text": "Insert another note"
+            },
+            {
+              "id": "c",
+              "text": "Select ¥500"
+            }
+          ],
+          "after_feedback": "In this example, the card is at the outlet and there is no change. Take the card; the completion summary remains visible."
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "ic-card-top-up.topup-04.p1",
+          "prompt": "カードをお取りください",
+          "image": "assets/ic-card-top-up-topup-04-p1.svg",
+          "source": "screen-assets-v3/topup-04.screen1.svg",
+          "source_sha256": "215a3035d11776885825a6fdf3a24ff05b4a94ecb8053444c507a2e3b76eed79",
+          "image_sha256": "16ea131fb49128ae82937eefb61b08b440e5574ce2f25d4e8dea7a7db9b64cb9",
+          "map": {
+            "A": "c",
+            "B": "a",
+            "C": "b"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-04.p2",
+          "prompt": "カードをお受け取りください",
+          "image": "assets/ic-card-top-up-topup-04-p2.svg",
+          "source": "screen-assets-v3/topup-04.screen2.svg",
+          "source_sha256": "505af5c6484fc0448aee2a46a0f19a07347d4ae0233aca93316aa65074371cf4",
+          "image_sha256": "c4233f0333b081a1f412689f65f441eb9419df4cdce71b590c5766b59634b4ff",
+          "map": {
+            "A": "b",
+            "B": "c",
+            "C": "a"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-04.p3",
+          "prompt": "カードを取ってください",
+          "image": "assets/ic-card-top-up-topup-04-p3.svg",
+          "source": "screen-assets-v3/topup-04.screen3.svg",
+          "source_sha256": "060b333716ba1ca3591517c5b94ea206b350ad2c1cde0ff5d197ff9d006959fe",
+          "image_sha256": "48db827989b785f7dfe2939ac52e0ed099c7eb13b6b07ddfb6371a1dee4ecd40",
+          "map": {
+            "A": "a",
+            "B": "c",
+            "C": "b"
+          }
+        }
+      ],
+      "transition": "卡片取走，保留完成摘要"
+    },
+    {
+      "id": "ic-card-top-up.topup-05",
+      "short": "topup-05",
+      "locales": {
+        "zh-Hant": {
+          "before": "加值程序完成，請閱讀畫面並選出卡片餘額。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "1,500 円"
+            },
+            {
+              "id": "b",
+              "text": "500 円"
+            },
+            {
+              "id": "c",
+              "text": "1,000 円"
+            }
+          ],
+          "after_feedback": "加值後餘額是 1,500 円。"
+        },
+        "zh-Hans": {
+          "before": "充值完成，请阅读屏幕并选择卡片余额。",
+          "prompt": "选择现余额。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "1,500 日元"
+            },
+            {
+              "id": "b",
+              "text": "500 日元"
+            },
+            {
+              "id": "c",
+              "text": "1,000 日元"
+            }
+          ],
+          "after_feedback": "充值后的余额是 1,500 日元。"
+        },
+        "en": {
+          "before": "The top-up is complete. Read the screen and choose the card balance.",
+          "prompt": "Select the current balance.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "¥1,500"
+            },
+            {
+              "id": "b",
+              "text": "¥500"
+            },
+            {
+              "id": "c",
+              "text": "¥1,000"
+            }
+          ],
+          "after_feedback": "The balance after top-up is ¥1,500."
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "ic-card-top-up.topup-05.p1",
+          "prompt": "残額 1,500円",
+          "image": "assets/ic-card-top-up-topup-05-p1.svg",
+          "source": "screen-assets-v3/topup-05.screen1.svg",
+          "source_sha256": "f41a7d0dc918509e1d048c6a8c9e2f9c63083973689dbb3f862d7abd36e000dc",
+          "image_sha256": "4d6c50d9ea3df2dec2181af9c0ab4bac43185ee3831284bdd262867acc98865c",
+          "map": {
+            "A": "b",
+            "B": "c",
+            "C": "a"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-05.p2",
+          "prompt": "残高 ¥1,500",
+          "image": "assets/ic-card-top-up-topup-05-p2.svg",
+          "source": "screen-assets-v3/topup-05.screen2.svg",
+          "source_sha256": "2ec7b38777aa27c24b16f962d6717a1bec996bbfe7660b12395cf8134b541b0c",
+          "image_sha256": "476d830d82acdfae2acb2e55093c3f9151f7753cc40fccb6cd2f2103443b167d",
+          "map": {
+            "A": "a",
+            "B": "c",
+            "C": "b"
+          }
+        },
+        {
+          "id": "ic-card-top-up.topup-05.p3",
+          "prompt": "チャージ後残高 1,500円",
+          "image": "assets/ic-card-top-up-topup-05-p3.svg",
+          "source": "screen-assets-v3/topup-05.screen3.svg",
+          "source_sha256": "25647aa311bf8808eac82e4fa193e0f2a80ba5d83a4487899f3c96c7c85fc3f8",
+          "image_sha256": "a495f7fc4d6f46084cefd43ef3232373849069953a8bab59797e1ff798fbaa59",
+          "map": {
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          }
+        }
+      ],
+      "transition": "標出餘額 1,500 円；文字應與數值一致"
+    },
+    {
+      "id": "au-airport-train.airport-06",
+      "short": "airport-06",
+      "locales": {
+        "zh-Hant": {
+          "before": "你持卡站在虛構的進站閘門前。請閱讀畫面並選擇下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "用卡感應進站"
+            },
+            {
+              "id": "b",
+              "text": "放入現金"
+            },
+            {
+              "id": "c",
+              "text": "按取消不進站"
+            }
+          ],
+          "after_feedback": "請用卡感應進站。"
+        },
+        "zh-Hans": {
+          "before": "你持卡站在虚构的进站闸机前。请阅读屏幕并选择下一步。",
+          "prompt": "看提示，选择下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "用卡感应进站"
+            },
+            {
+              "id": "b",
+              "text": "放入现金"
+            },
+            {
+              "id": "c",
+              "text": "按取消不进站"
+            }
+          ],
+          "after_feedback": "用卡感应进站；仅为示意，不会扣款。"
+        }
+      },
+      "correct": "a",
+      "variants": [
+        {
+          "id": "au-airport-train.airport-06.p1",
+          "prompt": "Tap on",
+          "image": "assets/au-airport-train-airport-06-p1.svg",
+          "source": "screen-assets-v3/airport-06.screen1.svg",
+          "source_sha256": "107146c7dfed624bdee05b04b2bbdd64b402d4cf5dfc8e3a3eca7f1fabcd5313",
+          "image_sha256": "ff4713a4f7752616fc5538c9d5e51f65b0a80990d743775e151702b1a08ba22e",
+          "map": {
+            "A": "a",
+            "B": "c",
+            "C": "b"
+          }
+        },
+        {
+          "id": "au-airport-train.airport-06.p2",
+          "prompt": "Tap card to enter",
+          "image": "assets/au-airport-train-airport-06-p2.svg",
+          "source": "screen-assets-v3/airport-06.screen2.svg",
+          "source_sha256": "d302d1de5bb020ebc4471b3452cd61bbc43145a79a02a269353c77492b1e7177",
+          "image_sha256": "3c1715d33b742f7eda5f825ec80a5111bd72515b9d88bb22cc2bf4196299896e",
+          "map": {
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          }
+        },
+        {
+          "id": "au-airport-train.airport-06.p3",
+          "prompt": "Please tap your card to enter",
+          "image": "assets/au-airport-train-airport-06-p3.svg",
+          "source": "screen-assets-v3/airport-06.screen3.svg",
+          "source_sha256": "a794f7c6f3a8e93aea0674cb89e31bb09039f8c5d852285e7f63232db1a2fbb4",
+          "image_sha256": "ece7ba768b33c8c0247c7dbb80a95e3b87aba8258361333e6a0e9b6507d2e5bc",
+          "map": {
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          }
+        }
+      ],
+      "transition": "示意 tap on，不扣款"
+    }
+  ]
+}

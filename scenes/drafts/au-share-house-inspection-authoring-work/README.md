@@ -21,7 +21,7 @@
 
 ### 圖鑑詞條工作候選（待獨立複核）
 
-本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `544228d938f6d15eaa62ccd25312ceaf79fbb3760d08001bdf2763433f95146f`，當時 `79ad82b33214e4f138ccb82ceabfc051c507fc063b887db39f0a6d96a973fb3b`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `2874ed8646eb214ce3c504abe86914505464f5c2b9f2771443490af2bd9cc575`，exit 1，25 行，仍未通過。
+本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `544228d938f6d15eaa62ccd25312ceaf79fbb3760d08001bdf2763433f95146f`，當時 `79ad82b33214e4f138ccb82ceabfc051c507fc063b887db39f0a6d96a973fb3b`。既有日誌與舊審查僅適用歷史版本。以當時工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `2874ed8646eb214ce3c504abe86914505464f5c2b9f2771443490af2bd9cc575`，exit 1，25 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
 
@@ -55,7 +55,7 @@ p3 引用前工作稿 SHA `c43d815f31c059814441984aa853e4a45e28442986df01067843c
 
 當時 [scene-working.json](scene-working.json) SHA `d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f`；先前 `5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a` 與本頁較早 pin 均是歷史，[舊稿](reviewed-speaker-integrated-2026-12-21/scene-before.json)逐 bytes 保留。依固定同題、原文、voice、原始 head-tenant 角色及 audio SHA，17 句標為 schema 4 `headTenant`；該稱呼只描述虛構情境，不推定法律身分或是否同住。
 
-[逐句與可逆證據](reviewed-speaker-integrated-2026-12-21/evidence.json) SHA `b229c0ffeea41b194ebff8eb6dcbbca99335956217eb9c2345c8fb46e13e9106`；現行側車 SHA `655f655557deb3ba6c5d8d3907ad67ee19e53f00f3e3ac32c87c2f2ed2899db1`。47 個既有音檔 bytes 不變；原四語開場與用戶方案 A 題前、選項、回應及歷史決定均保留。residents 新 p3 沒有附舊音、speaker、voice 或 ambience；用戶已通過其指定乾聲，但混音尚未完成，不將乾聲冒充成最終混音或擴大既有用戶音訊決定。
+[逐句與可逆證據](reviewed-speaker-integrated-2026-12-21/evidence.json) SHA `b229c0ffeea41b194ebff8eb6dcbbca99335956217eb9c2345c8fb46e13e9106`；當時側車 SHA `655f655557deb3ba6c5d8d3907ad67ee19e53f00f3e3ac32c87c2f2ed2899db1`。47 個既有音檔 bytes 不變；原四語開場與用戶方案 A 題前、選項、回應及歷史決定均保留。residents 新 p3 沒有附舊音、speaker、voice 或 ambience；用戶已通過其指定乾聲，但混音尚未完成，不將乾聲冒充成最終混音或擴大既有用戶音訊決定。
 
 固定驗證器在臨時目錄使用全部 47 個原音、未提供詞表，[前](reviewed-speaker-integrated-2026-12-21/validator-before.log)／[後](reviewed-speaker-integrated-2026-12-21/validator-after.log)均 exit 1，分別 27／10 條問題；後版仍缺五題 wordIds，以及 residents p3 的 speaker／音訊／音床等。使用者表示母語審查通過；素材權利、最終混音、UI、正式 ID／進度與跨裝置相容仍待驗。schema 4 僅工作稿，未改正式 index、內建或 shelf，不可發布。
 
@@ -63,6 +63,12 @@ p3 引用前工作稿 SHA `c43d815f31c059814441984aa853e4a45e28442986df01067843c
 
 ## 2026-12-21 帳單包含詞條與答後保護
 
-本版 [scene-working.json](scene-working.json) SHA `c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f`，以已合入 headTenant 的歷史版 `d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f` 為基底。included 三問法均說水、電、網路包含於租金，補入公開英文詞頭 `bills-included`；詞義僅為帳單已包含，並不指定是哪幾項，設 `afterResolution` 避免題前提示。原題、選項、使用者決定與音檔不變，現行側車保持 `655f655557deb3ba6c5d8d3907ad67ee19e53f00f3e3ac32c87c2f2ed2899db1`。
+當時 [scene-working.json](scene-working.json) SHA `c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f`，以已合入 headTenant 的歷史版 `d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f` 為基底。included 三問法均說水、電、網路包含於租金，補入公開英文詞頭 `bills-included`；詞義僅為帳單已包含，並不指定是哪幾項，設 `afterResolution` 避免題前提示。原題、選項、使用者決定與音檔不變，當時側車為 `655f655557deb3ba6c5d8d3907ad67ee19e53f00f3e3ac32c87c2f2ed2899db1`。
 
 [逐項來源、收件與音檔 SHA](reviewed-protected-bills-2026-12-21/evidence.json) SHA `013ea5c0e2b367d5b4d38a6a93e7626a1dba4546decdb47557b20e99901bda5a`；[可重現檢查](reviewed-protected-bills-2026-12-21/verify.py) 包含反向還原與 47 段音檔 bytes。固定驗證器前後均未通過（10／9 條），見[前](reviewed-protected-bills-2026-12-21/validator-before.log)、[後](reviewed-protected-bills-2026-12-21/validator-after.log)。舊角色驗證器改引用同 SHA 已保存的固定驗證器；當主稿改動時僅驗其封存歷史版本。詞條圖片、澳洲素材、權利、UI 和答後時序待驗；原題接受不擴大至詞條或素材。residents 新 p3 混音尚未完成，schema4 shelf 關閉，不可發布；待獨立複核。
+
+## 2026-12-22 residents 題前情境
+
+使用者選 A 後，既有同版經獨審消歧的題前文字逐字移入 `beforeQuestion`：主租客住在此處，問的是除主租客之外的住戶，並由主租客回答。三個選項都以主租客為共同參照，題前沒有一、二、三的人數，不宣稱可由詞面判出正選；盲測仍待驗。兩端實作會先顯示情境、確認後才播放；這增加確認步驟，不代表用戶另行批准產品時序或實機驗收。
+
+前稿 SHA `c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f`、現稿 SHA `4ba5d2d3b9a345cae0e38bc4e794c572e5529432dd96294a58517273c63f87a4`、現側車 SHA `8709e335f48a9dddc060a907e0f44ab5e63242bd3b51f79dd3a7f535cdc9b98f`；[固定及反向證據](reviewed-residents-before-question-2026-12-22/evidence.json) SHA `2faaf5f23e09276003dac1904e1700853b6d21f634581a5e1b96f43fa2b67cb9`。47 個既有音檔 bytes、問法、選項、詞條與舊決定不變；舊 bills 驗證器對精確固定歷史版回退，不能冒稱驗證現稿。validator 前後均 exit 1、各 9 行；原 p3 新乾聲已獲通過，但混音及實際時序、權利、ID 和進度相容性仍未驗，不可發布。
