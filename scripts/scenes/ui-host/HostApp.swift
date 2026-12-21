@@ -24,13 +24,17 @@ final class HostModel {
 
     init() {
         let icBalance = ProcessInfo.processInfo.arguments.contains("icBalance")
+        let stationTransfer = ProcessInfo.processInfo.arguments.contains("stationTransfer")
         let citybusDoor = ProcessInfo.processInfo.arguments.contains("citybusDoor")
         let cashierCustomer = ProcessInfo.processInfo.arguments.contains("cashierCustomer")
         let wardResidence = ProcessInfo.processInfo.arguments.contains("wardResidence")
-        let name = citybusDoor ? "citybus-door-candidate" : cashierCustomer ? "cashier-candidate" : wardResidence ? "ward-move02-candidate" : icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
+        let name = stationTransfer ? "station-transfer-reveal-candidate" : citybusDoor ? "citybus-door-candidate" :
+            cashierCustomer ? "cashier-candidate" : wardResidence ? "ward-move02-candidate" : icBalance ?
+            "ic-topup05-candidate" : "au-tutorial-action-schema4"
         let url = Bundle.main.url(forResource: name, withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
-        let expected = citybusDoor ? "d6842d231eedeb59550b2132b2e5515cf1668416fd43f0e02516892497866af5"
+        let expected = stationTransfer ? "d1551457f9a71478274a4836491318fd38a28b35ab4b424f891f277c484d6418"
+            : citybusDoor ? "d6842d231eedeb59550b2132b2e5515cf1668416fd43f0e02516892497866af5"
             : cashierCustomer ? "113c3649e70903dda28b7059b0dc0b3840df20b1ee557d35dc1987cc41b1bc73"
             : wardResidence ? "b932c25de6519b300ed674dbd57b93cbed53ba357c5ad19dae7a9a74f69d14a9"
             : icBalance ? "445caeed20a4e0c8ce58f3ee0cae225df0b43a4e8e56e3d07a2e46df51796141"
@@ -44,7 +48,13 @@ final class HostModel {
         }
         var obj = try! JSONSerialization.jsonObject(with: bytes) as! [String: Any]
         var qs = obj["questions"] as! [[String: Any]]
-        if citybusDoor {
+        if stationTransfer {
+            qs = qs.filter { ($0["id"] as? String) == "station-transfer.transfer-station" }
+            precondition(qs
+                .count == 1 && qs[0]["wordIds"] == nil && (qs[0]["wordReveal"] as? String) == "afterResolution")
+            // Test-only fake ID. It is not an approved atlas reference.
+            qs[0]["wordIds"] = ["test-transfer-word"]
+        } else if citybusDoor {
             qs = qs.filter { ($0["id"] as? String) == "city-bus.front-door" }
             precondition(qs.count == 1 && (qs[0]["wordIds"] as? [String]) == ["door"])
         } else if cashierCustomer {
