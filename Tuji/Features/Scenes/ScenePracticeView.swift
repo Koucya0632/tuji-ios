@@ -774,12 +774,19 @@ extension ScenePracticeView {
                 .padding(.top, Space.s2)
                 .padding(.trailing, 10)
             self.rule
-            Text(LocalizedStringKey(question.response.action == nil ? "你可以回" : "你可以做"))
+            Text(LocalizedStringKey(question.response.answer != nil ? "正確答案" : question.response
+                    .action == nil ? "你可以回" : "你可以做"))
                 .accessibilityIdentifier("scene-response-label")
                 .font(.scene(13, bold: false))
                 .foregroundStyle(.tujiInk3)
             HStack(spacing: Space.s2) {
-                if let action = question.response.action {
+                if let answer = question.response.answer {
+                    Text(verbatim: answer.resolved(self.language))
+                        .accessibilityIdentifier("scene-response-answer")
+                        .font(.tujiBody(.strong))
+                        .foregroundStyle(.tujiInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else if let action = question.response.action {
                     Text(verbatim: action.resolved(self.language))
                         .accessibilityIdentifier("scene-response-action")
                         .font(.tujiBody(.strong))

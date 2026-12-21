@@ -10,6 +10,58 @@ struct Main {
         func check(_ condition: @autoclosure () -> Bool, _ message: String) {
             guard condition() else { fatalError(message) }
         }
+        // This fixed unapproved content is isolated to one question; the missing
+        // atlas dependency is supplied only in memory for decoder tests.
+        let answerURL = URL(fileURLWithPath: "scripts/scenes/model-tests/fixtures/ic-topup05-answer.json")
+        let answerBytes = try Data(contentsOf: answerURL)
+        check(SHA256.hash(data: answerBytes).map { String(format: "%02x", $0) }.joined() == "445caeed20a4e0c8ce58f3ee0cae225df0b43a4e8e56e3d07a2e46df51796141", "answer fixture changed")
+        var answerRoot = try JSONSerialization.jsonObject(with: answerBytes) as! [String: Any]
+        let answerQuestions = answerRoot["questions"] as! [[String: Any]]
+        var answerQuestion = answerQuestions.first { ($0["id"] as! String).hasSuffix("topup-05") }!
+        answerQuestion["wordIds"] = [String]()
+        answerRoot["questions"] = [answerQuestion]
+        func decodeAnswer(_ root: [String: Any]) throws -> PracticeScene {
+            try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: root))
+        }
+        let answerScene = try decodeAnswer(answerRoot)
+        let aq = answerScene.questions[0]
+        check(aq.response.answer == aq.choices.first(where: { $0.correct })?.text, "answer differs from correct choice")
+        check(aq.hidesPreviewContent && aq.lookLine == nil && aq.previewMeaning == nil, "answer preview is not protected")
+        func rejectsAnswer(_ update: (inout [String: Any], inout [String: Any]) -> Void) {
+            var root = answerRoot
+            var q = answerQuestion
+            update(&root, &q)
+            root["questions"] = [q]
+            check((try? decodeAnswer(root)) == nil, "invalid answer contract accepted")
+        }
+        rejectsAnswer { root, _ in root["schemaVersion"] = 3 }
+        rejectsAnswer { _, q in q.removeValue(forKey: "wordReveal") }
+        rejectsAnswer { _, q in q.removeValue(forKey: "beforeQuestion") }
+        rejectsAnswer { _, q in q["kind"] = "listening" }
+        rejectsAnswer { _, q in q["phrasings"] = [] }
+        rejectsAnswer { _, q in
+            var response = q["response"] as! [String: Any]
+            response["text"] = "extra"
+            q["response"] = response
+        }
+        rejectsAnswer { _, q in
+            var response = q["response"] as! [String: Any]
+            response["action"] = response["answer"]
+            q["response"] = response
+        }
+        rejectsAnswer { _, q in
+            var response = q["response"] as! [String: Any]
+            response["audio"] = "extra.mp3"
+            response["voice"] = "voice"
+            q["response"] = response
+        }
+        rejectsAnswer { _, q in
+            var response = q["response"] as! [String: Any]
+            var answer = response["answer"] as! [String: Any]
+            answer["en"] = "wrong"
+            response["answer"] = answer
+            q["response"] = response
+        }
         check(SceneTranscriptLabel.key(for: .japan) == "顯示日文", "Japanese transcript label")
         check(SceneTranscriptLabel.key(for: .australia) == "顯示英文", "Australian transcript label")
         // The fake stop callback may synchronously start a newer request.
