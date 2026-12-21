@@ -2,6 +2,25 @@ import XCTest
 
 @MainActor
 final class Schema4DeliveryFlowUITests: XCTestCase {
+    func testAudioStopsWhenSceneBecomesMembersOnly() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-audio-access-ui-test"]
+        app.launch()
+        app.buttons["Open scene list"].tap()
+        let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
+        XCTAssertTrue(scene.waitForExistence(timeout: 20))
+        scene.tap()
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        XCTAssertTrue(app.staticTexts["Neutral context"].waitForExistence(timeout: 10))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.staticTexts["Synthetic audio playing"].waitForExistence(timeout: 10))
+        app.buttons["Change test access"].tap()
+        XCTAssertTrue(app.staticTexts["Fixture revision 2 ready"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["Synthetic audio stopped"].waitForExistence(timeout: 5))
+    }
+
     func testPracticeClosesWhenSceneBecomesMembersOnly() {
         let app = XCUIApplication()
         app.launchArguments = ["--scene-delivery-ui-test", "--scene-access-change-ui-test"]
