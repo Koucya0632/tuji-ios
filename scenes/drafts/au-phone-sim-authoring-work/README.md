@@ -1,8 +1,8 @@
 # au-phone-sim：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 4 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定來源 SHA `ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f`、原始題級收件 SHA `8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981`、隔離候選 SHA `8fa9bbb0dfeba5812246b9b158d4d46e9b45314f8faeb59b665f9d462ab39d37`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。身分證件示意不表示真實交付或核身完成；角色、畫面及字幕時序待核。
+固定來源 SHA `ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f`、原始題級收件 SHA `8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981`、隔離候選 SHA `8fa9bbb0dfeba5812246b9b158d4d46e9b45314f8faeb59b665f9d462ab39d37`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；SIM 場面依固定同版題級資料與 v2 收件核對，不混為其他場面。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。身分證件示意不表示真實交付或核身完成；角色、畫面及字幕時序待核。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅為目標格式與新場初版，不代表可發布。目標客群及權益沿隔離候選，仍需正式核定；title、summary、wordIds 未核定不填。五場以 `tuji-track-sha256` 為內部音軌綁定而非正式問法 ID，未假定其可用作正式 ID，完整綁定留側車／音訊證據；需要產品確認 ID 與進度。原題 ID 不變。舊例及待決內容不得視為產品定案；題前不得提前展示答案或答後個案。
 
@@ -25,7 +25,7 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `1fe01784fdff8df9c414a97da5b30974e17713be980ed95734f62b0a54c6affd`，現行 SHA `a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `fa029f2e9d461b6b3a96e76c6f62d8805fcc5bae3393445a4f4610888d2b0870`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `1fe01784fdff8df9c414a97da5b30974e17713be980ed95734f62b0a54c6affd`，當時 SHA `a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `fa029f2e9d461b6b3a96e76c6f62d8805fcc5bae3393445a4f4610888d2b0870`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `73760e8edd8aa555a1673193b26213c1bbb5a5f192498666ee458bd988701320`、本版 SHA `b636ab048b6c838a98c0587db8bfc878e78f0ad69ca911e51f4944b4010ad0ef`；待獨立審查。既有必要安全與加價顯示不變。
 
@@ -39,4 +39,10 @@
 
 ## 2026-12-18 student p3 版本與原證據
 
-p3 引用前工作稿 SHA `a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68cdb4dd619f8f` 為歷史版本，現行 SHA `0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。
+p3 引用前工作稿 SHA `a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68cdb4dd619f8f` 為歷史版本，當時 SHA `0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa`；[版本綁定](student-p3-prior-rebinding-2026-12-18.json) 核對逐題反向移除新 p3 ID/audio 後完全回復前稿、混音 bytes 符合證據。原收件與側車未修改，不擴大採用；混音為 manifest 記述的單次 filtergraph，沒有獨立 fast/bed 雜湊，不證播放、聽審、權利、UI 或 App。待獨立複核。
+
+## 2026-12-21 SIM 詞條及答後保護
+
+本版 [scene-working.json](scene-working.json) SHA `b7c811c9beab35eea0728a84baf0fe9b342ca749710d7efd148c7376ff85b4af`；歷史基底 `0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa` 原 bytes 已保存。activation 三句問法均指 SIM，固定側車的同版內部情境是「這張卡」，因此補入公開詞條 `sim-card`；該詞僅指卡本身、不表示開通動作，也不推廣至 eSIM。既有 data 題 `mobile-data` 指行動數據，不指數量。兩題設 `afterResolution`，預計題目解決後顯示，實際 UI 時序待驗；schema 3 改為隔離 4、revision 不變。
+
+[證據](reviewed-protected-sim-2026-12-21/evidence.json) SHA `83b7b903325448c232bf513b8e5d2dbdbd57a9c50a2384a44cc5aee56c372898`，含固定詞庫與題級收件；[驗證程式](reviewed-protected-sim-2026-12-21/verify.py) 核反向還原及 48 音檔 bytes。固定 validator 前後均 exit 1，分別 17／16 行。原題採用不擴大至新詞或素材；圖像、澳洲適用性、權利、防洩答 UI 與盲測仍待核，schema4 shelf 關閉，不可發布；待獨立複核。

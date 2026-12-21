@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-phone-sim",
   "revision": 1,
   "destination": "australia",
@@ -169,7 +169,8 @@
       },
       "wordIds": [
         "mobile-data"
-      ]
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-phone-sim.identity",
@@ -481,7 +482,11 @@
         "text": "Thanks.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-phone-sim.activation.response.mp3"
-      }
+      },
+      "wordIds": [
+        "sim-card"
+      ],
+      "wordReveal": "afterResolution"
     }
   ],
   "title": {
