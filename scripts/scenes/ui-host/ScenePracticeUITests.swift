@@ -572,4 +572,50 @@ final class ScenePracticeUITests: XCTestCase {
             XCTAssertFalse(label.exists)
         }
     }
+    private func runAustralianPortal(_ suffix: String, hans: Bool, skip: Bool) {
+        let app = XCUIApplication()
+        app.launchArguments.append("auPortal\(suffix)")
+        if hans { app.launchArguments.append("hans") }
+        app.launch()
+        let word = app.staticTexts["test-word-student-portal"]
+        let context: String
+        if suffix == "03" {
+            context = hans ? "作业已准备好，等待 tutor 说明提交方式。" : "作業已備妥，等待 tutor 說明交件方式。"
+        } else {
+            context = hans ? "你想申请延期，等待 tutor 说明怎么申请。" : "你想申請延期，等待 tutor 說明怎麼申請。"
+        }
+        XCTAssertTrue(app.staticTexts[context].waitForExistence(timeout: 10))
+        XCTAssertFalse(word.exists)
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts[context].exists)
+        XCTAssertFalse(word.exists)
+        if skip {
+            let button = app.buttons["scene-skip"]
+            if !button.isHittable { app.swipeUp() }
+            button.tap()
+            XCTAssertTrue(app.buttons["scene-skip-continue"].waitForExistence(timeout: 5))
+            XCTAssertFalse(word.exists)
+        } else {
+            let wrong = app.buttons["scene-choice-b"]
+            if !wrong.isHittable { app.swipeUp() }
+            wrong.tap()
+            XCTAssertFalse(word.exists)
+            let correct = app.buttons["scene-choice-a"]
+            if !correct.isHittable { app.swipeUp() }
+            correct.tap()
+            if !word.isHittable { app.swipeUp() }
+            XCTAssertTrue(word.waitForExistence(timeout: 5))
+        }
+    }
+
+    func testAustralianPortal03TraditionalCorrect() { self.runAustralianPortal("03", hans: false, skip: false) }
+    func testAustralianPortal03TraditionalSkip() { self.runAustralianPortal("03", hans: false, skip: true) }
+    func testAustralianPortal03SimplifiedCorrect() { self.runAustralianPortal("03", hans: true, skip: false) }
+    func testAustralianPortal03SimplifiedSkip() { self.runAustralianPortal("03", hans: true, skip: true) }
+    func testAustralianPortal05TraditionalCorrect() { self.runAustralianPortal("05", hans: false, skip: false) }
+    func testAustralianPortal05TraditionalSkip() { self.runAustralianPortal("05", hans: false, skip: true) }
+    func testAustralianPortal05SimplifiedCorrect() { self.runAustralianPortal("05", hans: true, skip: false) }
+    func testAustralianPortal05SimplifiedSkip() { self.runAustralianPortal("05", hans: true, skip: true) }
 }

@@ -28,12 +28,15 @@ final class HostModel {
         let citybusDoor = ProcessInfo.processInfo.arguments.contains("citybusDoor")
         let cashierCustomer = ProcessInfo.processInfo.arguments.contains("cashierCustomer")
         let wardResidence = ProcessInfo.processInfo.arguments.contains("wardResidence")
-        let name = stationTransfer ? "station-transfer-reveal-candidate" : citybusDoor ? "citybus-door-candidate" :
+        let auPortal = ProcessInfo.processInfo.arguments.contains("auPortal03") ||
+            ProcessInfo.processInfo.arguments.contains("auPortal05")
+        let name = auPortal ? "au-tutorial-portal-candidate" : stationTransfer ? "station-transfer-reveal-candidate" : citybusDoor ? "citybus-door-candidate" :
             cashierCustomer ? "cashier-candidate" : wardResidence ? "ward-move02-candidate" : icBalance ?
             "ic-topup05-candidate" : "au-tutorial-action-schema4"
         let url = Bundle.main.url(forResource: name, withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
-        let expected = stationTransfer ? "d1551457f9a71478274a4836491318fd38a28b35ab4b424f891f277c484d6418"
+        let expected = auPortal ? "8ce5e9769ffc5182bdc3ba26c6f33629ef5ccf57292f8aaa6041944abb357082"
+            : stationTransfer ? "d1551457f9a71478274a4836491318fd38a28b35ab4b424f891f277c484d6418"
             : citybusDoor ? "d6842d231eedeb59550b2132b2e5515cf1668416fd43f0e02516892497866af5"
             : cashierCustomer ? "113c3649e70903dda28b7059b0dc0b3840df20b1ee557d35dc1987cc41b1bc73"
             : wardResidence ? "b932c25de6519b300ed674dbd57b93cbed53ba357c5ad19dae7a9a74f69d14a9"
@@ -48,7 +51,12 @@ final class HostModel {
         }
         var obj = try! JSONSerialization.jsonObject(with: bytes) as! [String: Any]
         var qs = obj["questions"] as! [[String: Any]]
-        if stationTransfer {
+        if auPortal {
+            let suffix = ProcessInfo.processInfo.arguments.contains("auPortal03") ? "03" : "05"
+            qs = qs.filter { ($0["id"] as? String) == "au-tutorial.tutorial-\(suffix)" }
+            precondition(qs.count == 1 && (qs[0]["wordIds"] as? [String]) == ["student-portal"])
+            precondition((qs[0]["wordReveal"] as? String) == "afterResolution")
+        } else if stationTransfer {
             qs = qs.filter { ($0["id"] as? String) == "station-transfer.transfer-station" }
             precondition(qs
                 .count == 1 && qs[0]["wordIds"] == nil && (qs[0]["wordReveal"] as? String) == "afterResolution")
