@@ -40,3 +40,10 @@
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `cb98d1d44857d4daac0897bb12c7744001a59641a1c69447806b5f007980cada`、本版 SHA `baf68afe59365c8041dd95909deb22db2dfe4df661c50db9d28110d0d5e3cde8`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
 
 獨審修正：city-bus.stop-button 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `baf68afe59365c8041dd95909deb22db2dfe4df661c50db9d28110d0d5e3cde8`、現行 SHA `ca0900a278311fcd8cc7f4ed6c0c676f7e17c80383f58b6bb671cd4241c171d7`，待原審複核。
+
+
+### stop-button 答後動作（2026-12-21）
+
+依同版題級收件及答後個案，將空口語回應改為三語動作「按下車按鈕。／按下车按钮。／Press the stop-request button.」，示範動作不代表實際操作；不擴大收件至 UI、圖片或音訊權利。題前不得洩答，顯示時序與盲測待驗；原問法、選項及音檔保留，schema4 草稿不可發布。
+
+[證據](reviewed-stop-action-2026-12-21/evidence.json) SHA `f3039342d5edfb73646a3419ee650d5d22bb7a0b487e7b07881f77d3b2f13352`，scene SHA `45053dfdfc5682a21e59d6412c76268a5a2e427cd81e19cef6d1e993ca95c866`，sidecar SHA `c7a6f395f26b277414cefa15b164d52788c20301a6564330c89ef77122bc4db0`。完整既有音檔驗證前後 exit 1，分別 23／22 項；先前版本與驗證紀錄為歷史。

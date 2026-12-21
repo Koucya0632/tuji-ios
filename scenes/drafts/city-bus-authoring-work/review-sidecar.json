@@ -1268,5 +1268,9 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "reviewed_stop_action_2026_12_21": {
+    "scene_sha256": "45053dfdfc5682a21e59d6412c76268a5a2e427cd81e19cef6d1e993ca95c866",
+    "evidence_sha256": "f3039342d5edfb73646a3419ee650d5d22bb7a0b487e7b07881f77d3b2f13352"
   }
 }

@@ -1,0 +1,55 @@
+{
+  "before_scene_sha256": "d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f",
+  "after_scene_sha256": "45053dfdfc5682a21e59d6412c76268a5a2e427cd81e19cef6d1e993ca95c866",
+  "before_sidecar_sha256": "ca0900a278311fcd8cc7f4ed6c0c676f7e17c80383f58b6bb671cd4241c171d7",
+  "normalized_sha256": "54e80e1a3cbe5ed14b7b750b391e78782c437af8e2d61b0302ab9db10510aba5",
+  "receipt": {
+    "question_id": "city-bus.stop-button",
+    "version_sha256": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+    "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:58:40.701Z"
+  },
+  "action": {
+    "en": "Press the stop-request button.",
+    "zh-Hans": "按下车按钮。",
+    "zh-Hant": "按下車按鈕。"
+  },
+  "old_response": {
+    "text": ""
+  },
+  "audio_sha256": {
+    "city-bus.change-when-stopped.p1.mp3": "18209fa880cea0c7213cd91d9d08d1a2ba9278e903643f51b82b20a5bce45396",
+    "city-bus.change-when-stopped.p2.mp3": "368fbf60a49a238f2fe3708727d55d47b0d0ba694a55bdcc38d2f0744088604d",
+    "city-bus.change-when-stopped.p3.mp3": "acd6b774dc63e80928f70b7f853256e3a691704537262775ed4fcd90d7aaf6f4",
+    "city-bus.change-when-stopped.response.mp3": "e0184bde7fb29b4910a4310f1dac156e77dfb0295b3ed011b168e84711bc1d98",
+    "city-bus.front-door.p1.mp3": "9c64bb0c5130796329eaa3fed1d124c327701bee49345727a1d6134dddad9599",
+    "city-bus.front-door.p2.mp3": "4cc65be30519edeece365838f7b71c712f80eddfc84a569eac64a3e1b1b48730",
+    "city-bus.front-door.p3.mp3": "81f3cb29697b0b2342e07394c8fd640bf73728548be953cc1c04f1637e01a3fc",
+    "city-bus.front-door.response.mp3": "cbaf512ba5683bba1d9369b8d0e6751d343c4283e9c9c22baabd757e7cba6dcc",
+    "city-bus.ic-reader.p1.mp3": "47a41bb989b16525e69359d846b1cf1d9e55fa4f05bdbf069bd0b143519bfdc3",
+    "city-bus.ic-reader.p2.mp3": "03aa0036ee4816d9f6a21a2112f093b378f3f9705ac4ba7293e4f39b45d2eb50",
+    "city-bus.ic-reader.p3.mp3": "ae7fd90c4ed1b5958f0c04d93a29f04f0207c258bb50d37a247164c9e0c6effe",
+    "city-bus.ic-reader.response.mp3": "0a0957afa81cfdab7dd78a14d48fafdc5d61bef4f93e76e1a0622b236f29090b",
+    "city-bus.next-stop.p1.mp3": "fc56f9f3187cab5bbe60ad5da08041b9645afb3c4521f26a384517bdbb62d3fe",
+    "city-bus.next-stop.p2.mp3": "dc999a3334f9a57e865edd322acafe2d2671a0234c82fbff88f70713a88324a1",
+    "city-bus.next-stop.p3.mp3": "464ed21519aa26952fc321dba76baccacccd2abc9d5b2e2ca1d9cf7663c8f13f",
+    "city-bus.next-stop.response.mp3": "a689e1c2c57b27af807852a9557cef9779f12f10349762bf198b030cf8fcfbf0",
+    "city-bus.numbered-ticket.p1.mp3": "708aa6844939858faac41fc21338a9feaaef8fcd3e228535fcc9798065007cd9",
+    "city-bus.numbered-ticket.p2.mp3": "c41f20bfd258f140814b1493854bb4eedf662387e613504e8e7027a6abcd4498",
+    "city-bus.numbered-ticket.p3.mp3": "ff137bebf2dcc6e138ea083c824420e59b0a3878a4e2bb3589109d7f2d8d0c00",
+    "city-bus.numbered-ticket.response.mp3": "787295283a8bcf0e2deabc141605e9c316698e0b38edfcb297f8a9a40ef0aebe",
+    "city-bus.stop-button.p1.mp3": "0643040f2f6cbbd3e340cd875d3eb0c8ac9a4c1659267aaaa825dfbceed57d26",
+    "city-bus.stop-button.p2.mp3": "6eebfbec1049c4c1cca54cb443879bde1ef54147accc41496213f82249c5f5a7",
+    "city-bus.stop-button.p3.mp3": "daa340ddac50853c1ac3ee1ec08b3fee0f87ace1d9d209abf14cfcced5144719"
+  },
+  "validator_sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+  "validator_counts": {
+    "before": 23,
+    "after": 22
+  },
+  "validator_before_sha256": "8b9a4904713d3969673eb04599cde2a5e2254c5722d1cb60998cd5216453d8f3",
+  "validator_after_sha256": "1f05ee0b92053877b082818bb065d9aa830a568f373cb1c4d726038136457b52",
+  "limits": "答後動作只示範按鈕，不表示真實操作；不擴大題級採用為 UI、圖片或音訊權利驗收。題前防洩答與盲測待驗；schema4 shelf 未開，非發布。"
+}

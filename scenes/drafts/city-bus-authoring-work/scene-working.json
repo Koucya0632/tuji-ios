@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "city-bus",
   "revision": 1,
   "destination": "japan",
@@ -410,7 +410,11 @@
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Press the stop-request button.",
+          "zh-Hans": "按下车按钮。",
+          "zh-Hant": "按下車按鈕。"
+        }
       },
       "wordIds": [
         "bus-stop-button"
