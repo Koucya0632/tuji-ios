@@ -1,6 +1,6 @@
 # ward-office-move-in：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 工作稿；答前／答後、回應譯文、動作、畫面及完整受審資料保存在 `review-sidecar.json`，不得把側車當成題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 4 工作稿（下文記錄本輪升版）；答前／答後、回應譯文、動作、畫面及完整受審資料保存在 `review-sidecar.json`，不得把側車當成題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 受審資料 SHA `9f7ed3338951a0bb50ac4b67657c0a2d4dc732428491228477c3c6498aee5f09`、12/07 原始收件 SHA `1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6`、隔離 staging SHA `906d589403cdca5470241659524712319e70dda7f7af4b5880b1e6c14a900865`；6 題逐題核對題 ID、題版及來源。實景外層三語選項優先，歷史正選與來源證據範圍見側車及工作稿；權益沿隔離候選，仍待正式核定。move-05 國民健康保險三語說明修訂待用戶裁決；工作稿舊文僅歷史，不推定已加入或個人資格。
 
@@ -51,7 +51,7 @@
 
 ### 12/18 五段回應音源候選
 
-現行工作稿 SHA `f28aa17c1fd364cee287d71d794815f12dbd3d5d22c40c5224a122af2ecc52c2`：move-01、02、04、05、06 的回應文字與固定原生候選和原始 audio-v3 清冊同題逐字一致，依已記錄聲線及音檔 SHA 補入回應引用；原檔保留，move-03 空回應不猜。[逐題來源與版本證據](response-links-evidence-2026-12-18.json)記錄前稿 SHA `2b669c45b867aebae9122f79a11de8c67535b111941d08ce4449ba9fc6fc8685`，移除五題新增的 audio／voice 可還原備份，其餘欄位與決議不變。原側車的 staging SHA 指歷史來源而非現行場面 pin，側車保留原樣；不擴大既有題級與標題摘要決議。
+當時工作稿 SHA `f28aa17c1fd364cee287d71d794815f12dbd3d5d22c40c5224a122af2ecc52c2`：move-01、02、04、05、06 的回應文字與固定原生候選和原始 audio-v3 清冊同題逐字一致，依已記錄聲線及音檔 SHA 補入回應引用；原檔保留，move-03 空回應不猜。[逐題來源與版本證據](response-links-evidence-2026-12-18.json)記錄前稿 SHA `2b669c45b867aebae9122f79a11de8c67535b111941d08ce4449ba9fc6fc8685`，移除五題新增的 audio／voice 可還原備份，其餘欄位與決議不變。原側車的 staging SHA 指歷史來源而非現行場面 pin，側車保留原樣；不擴大既有題級與標題摘要決議。
 
 隔離 validator 前後均 exit 1、83 行輸出相同，未完成問題仍待處理。此為待獨立複核候選，音訊最終選用、聽感、母語、權利、回應時序與 App 均未驗；本次未播放或生成音訊。
 
@@ -67,6 +67,12 @@ ward-office-move-in 一題首練／複習為內容部新提案，不是來源標
 
 ## 2026-12-21 區役所窗口角色及正常音訊資料
 
-現行工作稿 SHA `7f2d5c625385c50930e87f6cfb0b2820023c7e1a1cff5a7998e8a5eb73714128`（歷史 `2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd`），schema 3/revision 不變；同版來源六題皆為區役所窗口，18句標既有 staff。12段 p1/p2 依固定清冊記載補 normal／無音床，move-02 兩句為已採讀音修訂乾聲；p3 原樣，move-02/05 的首練／複習角色未猜。來源文字、最新制度說明與選項 ID 不改；音訊請求與製作紀錄非新聽審或聲學測量。
+當時工作稿 SHA `7f2d5c625385c50930e87f6cfb0b2820023c7e1a1cff5a7998e8a5eb73714128`（歷史 `2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd`），schema 3/revision 不變；同版來源六題皆為區役所窗口，18句標既有 staff。12段 p1/p2 依固定清冊記載補 normal／無音床，move-02 兩句為已採讀音修訂乾聲；p3 原樣，move-02/05 的首練／複習角色未猜。來源文字、最新制度說明與選項 ID 不改；音訊請求與製作紀錄非新聽審或聲學測量。
 
 [逐句證據](reviewed-staff-normal-integrated-2026-12-21/evidence.json) SHA `ff03faffd853dbce4cb8e3604712a071b471759e2ff0ba448885a2e462e4b682`；側車現行 SHA `e85f45bad7213ff99a421a0b7941087f57387924c9736abae3650d6691d628ab`。舊稿、側車、README、46 音檔 bytes 均保留；原題級收件不擴為角色、聲音、UI 或權利採用。固定 e227 validator 全部音檔、無詞表前 59／後 25 項，均 exit 1；仍不可發布，時序、ID/進度、權利及 App 均待審，未播或解碼音訊。
+
+## 2026-12-22 新住址題答後動作（待獨立審查）
+
+move-03 的三語 `response.action` 逐字取同版受審唯一正選「填寫新住址／填写新住址／Write your new address」；原場面其他欄位、46 個音檔與側車未改，schema 由 3 升至 4、revision 保持 1。動作是答後呈現的描述，不表示實際填寫或提交；原側車中的虛構地址、表格及答後例子沒有因此自動實作。不可於題前顯示動作；雙端實際時序、讀屏、跳題及整合尚待驗，schema4 載入閘仍關閉。使用者題級原收件不因此擴大為 UI、素材權利或發布通過。
+
+[證據與驗證](reviewed-address-action-2026-12-22/evidence.json) SHA `52d99ad68d5b1db05509ae17d2f2a1fff5d1b72b4018577928383e9d6990b7cf`，前稿 SHA `7f2d5c625385c50930e87f6cfb0b2820023c7e1a1cff5a7998e8a5eb73714128`，本版 `aa2739e492f83eb2adb873d87d5ef93e14de2d8bd2ded6a0675f10bba1ada1e8`；此前側車、validator 與 verifier 固定舊版，非本版審核。固定 e227 validator 的前後結果皆 exit 1，日誌分別 26／25 行（含 exit 行），仍不可發布。`verify.py` 以固定歷史收件、唯一正選、三語、反向還原及音檔 SHA 核對，並重跑 validator；不播放或解碼音檔。

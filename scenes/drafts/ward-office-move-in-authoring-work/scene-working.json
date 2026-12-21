@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "ward-office-move-in",
   "revision": 1,
   "destination": "japan",
@@ -240,7 +240,11 @@
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Write your new address",
+          "zh-Hans": "填写新住址",
+          "zh-Hant": "填寫新住址"
+        }
       },
       "explanation": {
         "zh-Hant": "請填寫新住址。",
