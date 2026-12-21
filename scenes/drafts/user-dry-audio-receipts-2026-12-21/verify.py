@@ -66,6 +66,12 @@ def pinned_source(relative, expected):
         require(historical.is_file() and sha(historical) == expected, "onboarding historical snapshot missing or changed")
         print("using pinned historical onboarding snapshot; current working scene is not validated by this fallback")
         return historical
+    if (relative == "scenes/drafts/au-gp-reception-authoring-work/scene-working.json"
+            and expected == "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc"):
+        historical = ROOT / "scenes/drafts/au-gp-reception-authoring-work/reviewed-delay-doctor-word-2026-12-22/scene-before.json"
+        require(historical.is_file() and sha(historical) == expected, "GP historical snapshot missing or changed")
+        print("using pinned historical GP snapshot; current working scene is not validated by this fallback")
+        return historical
     raise ValueError(f"source missing or changed: {relative}")
 
 

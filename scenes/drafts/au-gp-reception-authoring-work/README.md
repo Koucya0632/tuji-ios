@@ -1,6 +1,6 @@
 # au-gp-reception：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 4 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 固定來源 SHA `92c309782af3c67d8b561184c6e94ee587e4bfe8e49cdd3fb50bd713da56018f`、原始題級收件 SHA `1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed`、隔離候選 SHA `c64b6789bd50b3fea6a90340c9248632e2445ce332b49243ce7cb8463dd479da`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。insurance 的 have／covered 語義及診所成本、保險範圍待專業和用戶審核，不推全民 Medicare 或個人資格；動作示意不等於真實提交。
 
@@ -40,6 +40,12 @@ p3 引用前工作稿 SHA `6214ed6d3942604d3dd9a4cf78d30288933baafe1e4bd3cdfd08a
 
 四句的[整合及反向還原證據](../four-phrasing-draft-id-integration-2026-12-20/evidence.json) SHA `bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1`；此前各工作稿及側車 pin 均屬各自歷史版本，保留原證據，不自動擴大審稿範圍。
 
-主工作稿現行 SHA `10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc`；本輪新增 `au-gp-reception.fees.draft-new-91f25bbc468f`，移除該 ID 可還原原版 JSON。
+當時主工作稿 SHA `10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc`；本輪新增 `au-gp-reception.fees.draft-new-91f25bbc468f`，移除該 ID 可還原原版 JSON。
 
-現行 [review-sidecar.json](review-sidecar.json) SHA `ca9e0794533a9e369516519c9ef61fad888524b1d942b86517678ea22163f8f8`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
+當時側車 SHA `ca9e0794533a9e369516519c9ef61fad888524b1d942b86517678ea22163f8f8`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
+
+## 2026-12-22 delay 圖鑑詞條
+
+三種同版問法均明說 doctor，固定英文詞庫已有 `doctor`（醫師）；此詞表示人物，不表示延誤，且「醫師晚到」與「醫師早到」兩個選項均提及醫師，不能聲稱單靠詞義揭示唯一正選。依既有題級側車圖鑑答後限定，加入 `wordIds: ["doctor"]` 與 `wordReveal: "afterResolution"`；內容提案並不擴大原題收件。實際 UI 題目解決後時序、詞圖及權利待驗；未將圖像、音訊或既有收件視為通過。schema 4 shelf 仍關閉，不可發布。
+
+工作稿現行 SHA `10964dea73dbcb27c143dd8160e1c9ff76620ee97e3621549694a7d627e3852b`；側車現行 SHA `44deba77583799876ea4ffc8e381abd7e56de361e3ae07bf720b6126118c2dc1`。[固定來源及驗證](reviewed-delay-doctor-word-2026-12-22/evidence.json) SHA `a04ffbf8477c29ef3a14a9ed09d6e5838ea89a6c9493ca288c2ea7cafa45ac7a`；可逆還原歷史主稿與側車、核對全部 48 個既有音檔 bytes。固定 validator 前後均 exit 1，問題由 24 行減為 23 行，不可發布；用戶已通過母語審查不代表音檔品質、素材權利或 UI 已驗。

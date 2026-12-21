@@ -1527,5 +1527,13 @@
       }
     ],
     "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
+  },
+  "doctor_word_integration_2026_12_22": {
+    "question_id": "au-gp-reception.delay",
+    "scene_before_sha256": "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc",
+    "scene_after_sha256": "10964dea73dbcb27c143dd8160e1c9ff76620ee97e3621549694a7d627e3852b",
+    "word_id": "doctor",
+    "word_reveal": "afterResolution",
+    "scope": "內容提案；詞條指醫師，與正選及另一選項皆重疊，非唯一揭答；遵照既有答後政策，詞圖及 UI 實際時序待驗。"
   }
 }

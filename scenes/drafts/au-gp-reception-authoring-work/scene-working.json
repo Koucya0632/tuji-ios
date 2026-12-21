@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-gp-reception",
   "revision": 1,
   "destination": "australia",
@@ -322,7 +322,11 @@
         "text": "Twenty minutes, thanks.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-gp-reception.delay.response.mp3"
-      }
+      },
+      "wordIds": [
+        "doctor"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-gp-reception.fees",
