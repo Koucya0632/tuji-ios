@@ -22,15 +22,19 @@ final class HostModel {
         var qs = obj["questions"] as! [[String: Any]]
         let originalQuestions = qs
         let missing = qs.indices.filter { qs[$0]["wordIds"] == nil }
-        let expected: Set<String> = ["au-first-shift.break", "au-first-shift.closing", "au-first-shift.help"]
+        let expected: Set = ["au-first-shift.break", "au-first-shift.closing", "au-first-shift.help"]
         precondition(Set(missing.map { qs[$0]["id"] as! String }) == expected)
         var negative = originalQuestions
         let clockIndex = negative.firstIndex { $0["id"] as? String == "au-first-shift.clock-in" }!
         negative[clockIndex].removeValue(forKey: "wordIds")
         precondition(Set(negative.filter { $0["wordIds"] == nil }.map { $0["id"] as! String }) != expected)
-        for i in missing { qs[i]["wordIds"] = [String]() }
+        for i in missing {
+            qs[i]["wordIds"] = [String]()
+        }
         var restored = qs
-        for i in missing { restored[i].removeValue(forKey: "wordIds") }
+        for i in missing {
+            restored[i].removeValue(forKey: "wordIds")
+        }
         precondition(NSArray(array: restored).isEqual(to: originalQuestions))
         var restoredRoot = obj
         restoredRoot["questions"] = restored
@@ -151,7 +155,8 @@ struct IsolatedSceneHost: App {
                     )
                     .environment(model.settings).environment(model.words).environment(model.focus)
                 }
-                Text(model.session.currentStep?.phrasing.id.rawValue ?? "none").accessibilityIdentifier("audit-phrasing")
+                Text(model.session.currentStep?.phrasing.id.rawValue ?? "none")
+                    .accessibilityIdentifier("audit-phrasing")
                 Text("fake response calls: \(model.responseCalls)")
                     .accessibilityIdentifier("fake-response-calls").allowsHitTesting(false)
             }
