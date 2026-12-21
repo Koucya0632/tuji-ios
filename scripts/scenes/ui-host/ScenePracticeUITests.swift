@@ -87,6 +87,7 @@ final class ScenePracticeUITests: XCTestCase {
         if !response.isHittable { app.swipeUp() }
         XCTAssertTrue(response.waitForExistence(timeout: 5))
         XCTAssertEqual(response.label, action)
+        XCTAssertEqual(app.staticTexts["scene-response-label"].label, "正確答案")
         XCTAssertFalse(app.buttons["scene-response-play"].exists)
         XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
     }
