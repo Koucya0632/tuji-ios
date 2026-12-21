@@ -1,10 +1,9 @@
 // Downloaded 場面: Application Support/scene-packages, with the catalogue last
 // read, the 場面檔 and the files they name.
 //
-// Every file is named by the sha256 of its bytes and only gets that name once
-// the bytes have been checked and fully written, so a name that is there is a
-// file that is whole. The folder stays out of backups: all of it can be
-// downloaded again.
+// Files are named by the sha256 of their bytes. Verify on write and when
+// reopening the cache, since files on disk can become damaged after download.
+// The folder stays out of backups: everything can be downloaded again.
 
 import CryptoKit
 import Foundation
@@ -70,6 +69,7 @@ nonisolated struct SceneStore {
         self.names(in: self.packagesFolder).sorted().compactMap { file in
             do {
                 let data = try Data(contentsOf: self.packagesFolder.appendingPathComponent(file))
+                guard file.hasPrefix(self.digest(data)) else { throw SceneStoreError.corrupt(file) }
                 return try StoredScenePackage(file: file, package: JSONDecoder().decode(ScenePackage.self, from: data))
             } catch {
                 self.log.error("scene package \(file, privacy: .public) skipped: \(error, privacy: .public)")
@@ -85,7 +85,22 @@ nonisolated struct SceneStore {
     // MARK: - Clips and photos
 
     func files() -> Set<String> {
-        self.names(in: self.filesFolder)
+        Set(self.names(in: self.filesFolder).filter { file in
+            do {
+                let input = try FileHandle(forReadingFrom: self.filesFolder.appendingPathComponent(file))
+                defer { try? input.close() }
+                var hash = SHA256()
+                while let chunk = try input.read(upToCount: 64 * 1024), !chunk.isEmpty {
+                    hash.update(data: chunk)
+                }
+                let digest = hash.finalize().map { String(format: "%02x", $0) }.joined()
+                guard file.hasPrefix(digest) else { throw SceneStoreError.corrupt(file) }
+                return true
+            } catch {
+                self.log.error("scene file \(file, privacy: .public) skipped: \(error, privacy: .public)")
+                return false
+            }
+        })
     }
 
     func saveFile(_ data: Data, as file: String) throws {
@@ -111,11 +126,14 @@ nonisolated struct SceneStore {
 
     private func save(_ data: Data, as file: String, in folder: URL) throws {
         guard SceneFileName.isValid(file) else { throw SceneStoreError.badName(file) }
-        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-        guard file.hasPrefix(digest) else { throw SceneStoreError.corrupt(file) }
+        guard file.hasPrefix(self.digest(data)) else { throw SceneStoreError.corrupt(file) }
         try self.makeFolder(folder)
         // Atomic: written beside its place, then given its name.
         try data.write(to: folder.appendingPathComponent(file), options: .atomic)
+    }
+
+    private func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
     private func makeFolder(_ folder: URL) throws {
