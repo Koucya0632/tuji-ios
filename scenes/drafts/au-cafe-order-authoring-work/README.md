@@ -1,6 +1,6 @@
 # au-cafe-order：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成 schema 3 稿；題前／答後、原始版本、視覺三版、回應譯文、動作及時序保存在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成 schema 4 稿；題前／答後、原始版本、視覺三版、回應譯文、動作及時序保存在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 固定來源 SHA `見側車固定來源`、原始收件／範圍 `0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d`、隔離候選 SHA `c5a4c410609226e1cf8b2ee8980548bcae421ec82b30c28ec880020b656a3195`；本包 6 題及候選來源與版本固定在側車。繁簡文字與穩定正選按可核來源保留；日文字幕採用不擴大到日文選項、介面或畫面。虛構週末 10% 附加費告示必須預先顯示；不得把接受等同付款。milk 等差異待審。order 題 v5 manifest 的來源版本與原收件不同，保留兩者並待獨審核定，不推跨版採用；其餘五題來源版本相符。
 
@@ -29,7 +29,7 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `160deefb1c55c8d55fc531ea7eba50c7250b11c18a561db88896acf8b2ccc15e`，現行 SHA `f4b933f69715f80dcd2b9c1f25fe33e2a9f447615ff39deafb6acd81d2c5b924`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `631e604680e92a32c2c42e4502e0b39d315c729a9090b4394ffb6ee353b49d18`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `160deefb1c55c8d55fc531ea7eba50c7250b11c18a561db88896acf8b2ccc15e`，當時 SHA `f4b933f69715f80dcd2b9c1f25fe33e2a9f447615ff39deafb6acd81d2c5b924`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `631e604680e92a32c2c42e4502e0b39d315c729a9090b4394ffb6ee353b49d18`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `ddb26a30c0af331de34f569a860f96144b149651a37a5c8c23a9f617176c4690`、本版 SHA `0277475aba79f1e92b81c2362f9feae8ad7d8c9e1e81a953ba41c418bab81eca`；待獨立審查。既有必要安全與加價顯示不變。
 
@@ -42,3 +42,11 @@
 ### p3 混音引用後的側車版本
 
 先前 `sidecar-scene-rebinding-2026-12-18.json` 綁定的工作稿 SHA 為 p3 引用前版本；原側車及使用者收件均保留。[p3 後版本綁定](sidecar-scene-rebinding-p3-2026-12-18.json) 逐題反向移除本次 p3 ID/audio 後與前版完全一致，並逐檔核對混音 SHA。題文、選項、既有用戶決定未變；這不擴大任何採用範圍，App、播放、權利及時序仍未驗，待獨立複核。
+
+## 2026-12-21 surcharge 題的題前告示
+
+[現行工作稿](scene-working.json) SHA `4935d5964a81fae169ad7bb03aff98cde6b151cc5085b4018c46d45b6e663a0e`；修改前 `22abf6fc5c539d1809af46ce9cbdc2488f031e791c41144f194b77491ea80509` 逐 bytes 留存。surcharge-pending 使用同題既有中性題前，加上側車固定英文告示全文「Weekend surcharge: 10% / Applies regardless of payment method」及同題既有繁簡說明首句，組成 schema4 `beforeQuestion`；題目問的是是否接受附加費，告示本身不提供正選。題目、選項、回應及 42 段既有音檔不變。
+
+[來源與逐筆證據](reviewed-surcharge-notice-before-2026-12-21/evidence.json) SHA `199f7e60d50b05ec90804cc304db016f2064139578433922938af67c2a429a32`；同題收件與來源版本一致，原告示 SVG SHA `759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3f307a120fd44` 經唯讀核對，未以該圖片當 App 資產。[驗證](reviewed-surcharge-notice-before-2026-12-21/verify.py) 核對收件、文字組合、反向還原及 42 段音檔 bytes；固定 validator 前後均 exit 1、各 18 行。
+
+此組合僅處理 surcharge-pending；獨立 order 題及其音訊版本仍須另核並確保告示在點餐前可見。原題接受不代表此新組合、顯示時序、圖片權利或 UI 已獲驗；舊 p3 原始來源鏈限制保留。schema4 shelf 仍關閉，不可發布，待獨立複核。

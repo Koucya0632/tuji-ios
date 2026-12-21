@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-cafe-order",
   "revision": 1,
   "destination": "australia",
@@ -88,6 +88,10 @@
         "text": "Yes, that’s fine.",
         "voice": "en-AU-Chirp3-HD-Aoede",
         "audio": "au-cafe-order.surcharge-pending.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n這家虛構店週末加收 10%，與付款方式無關。",
+        "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n这家虚构店周末加收 10%，与付款方式无关。"
       }
     },
     {
