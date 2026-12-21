@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-onboarding-paperwork",
   "revision": 1,
   "destination": "australia",
@@ -57,7 +57,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.tfn.p1",
-          "audio": "au-onboarding-paperwork.tfn.p1.mp3"
+          "audio": "au-onboarding-paperwork.tfn.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -67,7 +68,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.tfn.p2",
-          "audio": "au-onboarding-paperwork.tfn.p2.mp3"
+          "audio": "au-onboarding-paperwork.tfn.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -77,7 +79,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-onboarding-paperwork.tfn.p3",
-          "audio": "au-onboarding-paperwork.tfn.p3.mp3"
+          "audio": "au-onboarding-paperwork.tfn.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -135,7 +138,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.declaration.p1",
-          "audio": "au-onboarding-paperwork.declaration.p1.mp3"
+          "audio": "au-onboarding-paperwork.declaration.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -145,7 +149,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.declaration.p2",
-          "audio": "au-onboarding-paperwork.declaration.p2.mp3"
+          "audio": "au-onboarding-paperwork.declaration.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -155,7 +160,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-onboarding-paperwork.declaration.p3",
-          "audio": "au-onboarding-paperwork.declaration.p3.mp3"
+          "audio": "au-onboarding-paperwork.declaration.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -210,7 +216,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.super.p1",
-          "audio": "au-onboarding-paperwork.super.p1.mp3"
+          "audio": "au-onboarding-paperwork.super.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -220,7 +227,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.super.p2",
-          "audio": "au-onboarding-paperwork.super.p2.mp3"
+          "audio": "au-onboarding-paperwork.super.p2.mp3",
+          "speaker": "manager"
         },
         {
           "text": "Have you already got a super fund?",
@@ -280,7 +288,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.bank-details.p1",
-          "audio": "au-onboarding-paperwork.bank-details.p1.mp3"
+          "audio": "au-onboarding-paperwork.bank-details.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -290,7 +299,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.bank-details.p2",
-          "audio": "au-onboarding-paperwork.bank-details.p2.mp3"
+          "audio": "au-onboarding-paperwork.bank-details.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -300,7 +310,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-onboarding-paperwork.bank-details.p3",
-          "audio": "au-onboarding-paperwork.bank-details.p3.mp3"
+          "audio": "au-onboarding-paperwork.bank-details.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -355,7 +366,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.emergency.p1",
-          "audio": "au-onboarding-paperwork.emergency.p1.mp3"
+          "audio": "au-onboarding-paperwork.emergency.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -365,7 +377,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.emergency.p2",
-          "audio": "au-onboarding-paperwork.emergency.p2.mp3"
+          "audio": "au-onboarding-paperwork.emergency.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -375,7 +388,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-onboarding-paperwork.emergency.p3",
-          "audio": "au-onboarding-paperwork.emergency.p3.mp3"
+          "audio": "au-onboarding-paperwork.emergency.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -430,7 +444,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.pay-cycle.p1",
-          "audio": "au-onboarding-paperwork.pay-cycle.p1.mp3"
+          "audio": "au-onboarding-paperwork.pay-cycle.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -440,7 +455,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-onboarding-paperwork.pay-cycle.p2",
-          "audio": "au-onboarding-paperwork.pay-cycle.p2.mp3"
+          "audio": "au-onboarding-paperwork.pay-cycle.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -450,7 +466,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-onboarding-paperwork.pay-cycle.p3",
-          "audio": "au-onboarding-paperwork.pay-cycle.p3.mp3"
+          "audio": "au-onboarding-paperwork.pay-cycle.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {

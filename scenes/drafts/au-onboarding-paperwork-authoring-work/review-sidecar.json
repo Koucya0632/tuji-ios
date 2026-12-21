@@ -2764,5 +2764,9 @@
       }
     ],
     "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
+  },
+  "reviewed_manager_integrated_2026_12_21": {
+    "scene_sha256": "2eb2abf35e8f5074a353eef994f41064a171700dd2121b772cae655fceb341bb",
+    "evidence_sha256": "70c3b8ea2da4656a04dc589dc56d952a6cec13368b1ca16df129c6b7154d7eff"
   }
 }

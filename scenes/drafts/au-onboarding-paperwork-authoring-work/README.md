@@ -1,8 +1,8 @@
 # au-onboarding-paperwork：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的 schema 3 稿；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；本輪合入待獨立複審。** `scene-working.json` 為未完成的 schema 4 稿，先前 schema 3 為歷史版本；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定來源 SHA `d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550`、原始收件／範圍 `631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d`、隔離候選 SHA `191731cfa851f68c28f574ccd28de7de0c95800078657d338678e2a8d586f161`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；咖啡吧台採校準整合 v2 與固定題級證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。TFN、退休金及付款為虛構雇主情境，不能推個人資格或普遍條件。
+固定來源 SHA `d547da41cb50ec045c2fdd68fc706fad09ed9f8e1b5e601cd921bd5d9880c550`、原始收件／範圍 `631a7d30fbe8f45b9099ead3ef221af036965bdb9611952502feef8e84e6c77d`、隔離候選 SHA `191731cfa851f68c28f574ccd28de7de0c95800078657d338678e2a8d586f161`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。TFN、退休金及付款為虛構雇主情境，不能推個人資格或普遍條件。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；一題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
 
@@ -54,3 +54,10 @@
 主工作稿現行 SHA `3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6`；本輪新增 `au-onboarding-paperwork.super.draft-new-228e92cf37b1`，移除該 ID 可還原原版 JSON。
 
 現行 [review-sidecar.json](review-sidecar.json) SHA `b7159fb5657cdc33da6897207a139455d99e8f8fb6624d9f5f4e48cdace5d804`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
+
+
+### 主管角色合入（2026-12-21）
+
+將同版逐句證據核實的 17 句 `manager` 合入 schema4 工作稿；原問法、用戶改寫、題目及音檔保留。super 新 p3 未有同版已整合混音，未填 speaker／voice／audio／ambience；不以此擴大聲音採用。TFN 題前隔離版本不以本次角色合流聲稱已接。音權、顯示時序、素材與 UI 待驗，schema4 shelf 關、不可發布。
+
+[證據](reviewed-manager-integrated-2026-12-21/evidence.json) SHA `70c3b8ea2da4656a04dc589dc56d952a6cec13368b1ca16df129c6b7154d7eff`，scene SHA `2eb2abf35e8f5074a353eef994f41064a171700dd2121b772cae655fceb341bb`，sidecar SHA `ab797863cf0b4df491502ff7f7e0f9dc0c7368a8a12ca61ab50633fdba67989c`。固定 iOS 07424b1 validator 與全部原音前／後 exit 1／1，30／13 項；先前版本與驗證均為歷史。
