@@ -2696,5 +2696,9 @@
     "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
     "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
     "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "reviewed_manager_integrated_2026_12_21": {
+    "scene_sha256": "d0a41874a5ced7ede2a6c6e3057db2c25d605397fab56c18ecab4b6d2aba6f9a",
+    "evidence_sha256": "f8fc47903d3cbcc13fd0199e4afa37ae7a0db165de6d623f537cb19bbd8b7700"
   }
 }

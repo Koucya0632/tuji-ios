@@ -1,8 +1,8 @@
 # au-job-interview：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的 schema 3 稿；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；本輪合入待獨立複審。** `scene-working.json` 為未完成的 schema 4 稿，先前 schema 3 為歷史版本；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定來源 SHA `9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926`、原始收件／範圍 `96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a`、隔離候選 SHA `e160f475c5b4dcded890aa34d478df9d223835401ec297756f8c1cb7f536439e`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；咖啡吧台採校準整合 v2 與固定題級證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。start-date「最早／多快」和例答適配仍待使用者及母語審查；舊題僅歷史，不推下週一是最早。
+固定來源 SHA `9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926`、原始收件／範圍 `96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a`、隔離候選 SHA `e160f475c5b4dcded890aa34d478df9d223835401ec297756f8c1cb7f536439e`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。歷史狀態：start-date「最早／多快」曾待使用者審查；後續使用者決定見下方，舊題保留歷史，不推下週一是最早。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；一題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
 
@@ -51,4 +51,11 @@
 
 前場面 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417` 為歷史，現行 SHA `9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81`；面試經驗題的三句問法均提 restaurant，題前與三個選項亦都已提餐廳，不以地點暗示有無工作經驗。固定公開英語詞庫的 `restaurant`（餐廳）已加為詞條候選，非工作經驗本身。[語義及範圍](experience-word-candidate-evidence-2026-12-18.json)、[原決定重綁](experience-word-prior-rebinding-2026-12-18.json)。圖片、地區、權利、可及性與實際題前時序未驗；到職日 A 及原音保持，待獨立複核。
 
-11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 5838bf6eb2adbd6885c34960450ceadb9f666d82f7d24a802df0de0afe6b0a45。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+11 題用戶建議決定的歷史主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；當時側車 SHA-256 5838bf6eb2adbd6885c34960450ceadb9f666d82f7d24a802df0de0afe6b0a45。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+
+### 主管角色合入（2026-12-21）
+
+將同版逐句證據核實的 18 句 `manager` 合入 schema4 工作稿；原問法、用戶改寫、題目及音檔保留。保留面試開始日期等既有決定與限制，不以此擴大聲音採用。音權、顯示時序、素材與 UI 待驗，schema4 shelf 關、不可發布。
+
+[證據](reviewed-manager-integrated-2026-12-21/evidence.json) SHA `f8fc47903d3cbcc13fd0199e4afa37ae7a0db165de6d623f537cb19bbd8b7700`，scene SHA `d0a41874a5ced7ede2a6c6e3057db2c25d605397fab56c18ecab4b6d2aba6f9a`，sidecar SHA `6ef20376a85a6e210189565e3195b525c3bac8c8a7e144f5b0bd96709f6e7d33`。固定 iOS 07424b1 validator 與全部原音前／後 exit 1／1，22／4 項；先前版本與驗證均為歷史。
