@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-hostel-check-in",
   "revision": 1,
   "destination": "australia",
@@ -90,7 +90,12 @@
       },
       "wordIds": [
         "passport"
-      ]
+      ],
+      "beforeQuestion": {
+        "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。",
+        "zh-Hans": "你是预订房客，正在虚构旅馆柜台。"
+      },
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-hostel-check-in.key-deposit",

@@ -1,6 +1,6 @@
 # au-hostel-check-in：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成 schema 3 稿；題前／答後、原始版本、視覺三版、回應譯文、動作及時序保存在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成 schema 4 稿；題前／答後、原始版本、視覺三版、回應譯文、動作及時序保存在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 固定來源 SHA `47017730205fbb89f01e06d3125ad4a4b10a27a5b708a5a3c459e38353b72161`、原始收件／範圍 `b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55`、隔離候選 SHA `946a29924179012910111f200e42bc08d3091322ca598633da3e0247bc57260e`；本包 6 題及候選來源與版本固定在側車。繁簡文字與穩定正選按可核來源保留；日文字幕採用不擴大到日文選項、介面或畫面。checkout at／by 語意待母語與使用者審查；證件展示與交付不代表真實核身成功。
 
@@ -31,9 +31,17 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `287ca98f2e8215418ea748d20d0fa0d2b5e6b91771aa37905c722abacef2ba02`，現行 SHA `512376f71a1899a90d1d1d1123a2e7a1ce05bc278aa01e3e2790efc91b34d8fb`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2d9fbb5964d2df26130da6647014e51908085baba99950ad5276d44b3dddbd4c`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `287ca98f2e8215418ea748d20d0fa0d2b5e6b91771aa37905c722abacef2ba02`，當時 SHA `512376f71a1899a90d1d1d1123a2e7a1ce05bc278aa01e3e2790efc91b34d8fb`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `2d9fbb5964d2df26130da6647014e51908085baba99950ad5276d44b3dddbd4c`，exit 1。不可發布，仍須獨立複核。
 
 
 ## 2026-12-18 Wi-Fi 詞條候選
 
-原工作稿 SHA `35ff8b2ba033f2a5405dd6ec359c87a727a1b21f7266852c9f4136925a0183ea` 為歷史版本，現行 SHA `0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc`。Wi-Fi 題三段問法均提及 password，公開英語方向相同詞頭及「密碼」語義；新增 `password` 作答後候選，不代表知道密碼位置或已連線。[來源與限制](wifi-word-candidate-evidence-2026-12-18.json)、[前版證據重綁](wifi-word-prior-rebinding-2026-12-18.json)；圖片、口音、權利與 App 時序未驗，獨立審查待完成。
+原工作稿 SHA `35ff8b2ba033f2a5405dd6ec359c87a727a1b21f7266852c9f4136925a0183ea` 為歷史版本，當時 SHA `0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc`。Wi-Fi 題三段問法均提及 password，公開英語方向相同詞頭及「密碼」語義；新增 `password` 作答後候選，不代表知道密碼位置或已連線。[來源與限制](wifi-word-candidate-evidence-2026-12-18.json)、[前版證據重綁](wifi-word-prior-rebinding-2026-12-18.json)；圖片、口音、權利與 App 時序未驗，獨立審查待完成。
+
+## 2026-12-21 護照題詞條保護
+
+[現行工作稿](scene-working.json) SHA `96f10efde1f9dd9f15092e2b687f1f288207f7a416610f047f6c47e0f01a5f1c`；修改前 `0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc` 原 bytes 留存。passport 三問法均詢問護照，既有 `passport` 詞條直接提示正選，設 `wordReveal: afterResolution`；將同版受審的繁簡中性櫃台情境逐字恢復至 `beforeQuestion`。schema 3 升為隔離 4、revision 保留；題文、選項及 48 段音檔不變。
+
+[證據](reviewed-passport-protection-2026-12-21/evidence.json) SHA `3e84d6e05a17b0dbb65d74e5109762beaaebb4ee8b8d5893bbc2dbcd5efbd732`；[驗證](reviewed-passport-protection-2026-12-21/verify.py) 核對收件、詞庫、題前、反向與音檔 bytes，固定 validator 前後均 exit 1／16 行。Wi-Fi 的 password 是所有選項共同主題，圖片尚未核，不推定它直接洩露地點，現行保留原設定；checkout at／by 差異也未改。既有摘要「證件」可能構成提示，仍需盲測及實際 UI 核對；圖片、素材權利與顯示時序未驗，schema4 shelf 關閉，不可發布。待獨立複核。
+
+**題前情境限制：** 截至 iOS `9179c809` 與 Android `04be683` 檢視的聽辨練習畫面，沒有 `beforeQuestion` 時不會在該題聽辨區顯示 goal；iOS 受保護題也會隱藏舊式畫面 goal。場面標題「青年旅館入住」只能概述主題，不能證明使用者知道自己是預訂房客、位於虛構櫃台；練習中的頂欄也未顯示場面標題。為提供必要情境，現已恢復 `beforeQuestion`；依目前兩端設計會新增答前確認步驟，不等同原體驗。實機顯示、無障礙、產品接受與防洩答仍須驗證。本稿不可發布。
