@@ -14,7 +14,7 @@ try {
     scene.questions[0].response = response;
     if (safety !== undefined) scene.questions[0].safetyAfterAttempt = safety;
     fs.writeFileSync(path.join(dir, `${scene.id}.json`), JSON.stringify(scene));
-    return spawnSync(process.execPath, ['scripts/scenes/validate-scenes.mjs', '--dir', dir, ...(allow ? ['--allow-schema4'] : [])], { encoding: 'utf8' });
+    return spawnSync(process.execPath, ['scripts/scenes/validate-scenes.mjs', '--format-only', '--dir', dir, ...(allow ? ['--allow-schema4'] : [])], { encoding: 'utf8' });
   };
   const action = { 'zh-Hant': '傳講義', 'zh-Hans': '传讲义', en: 'Pass the handout' };
   const cases = [
@@ -27,6 +27,11 @@ try {
     [4, { action, text: 'reply' }, true, 1],
     [4, { action, audio: 'x.mp3', voice: 'voice' }, true, 1],
     [4, { action: { ...action, 'zh-Hant': ' ' } }, true, 1],
+    [4, { action: { ...action, 'zh-Hant': '\n\t' } }, true, 1],
+    [4, { action: { ...action, 'zh-Hant': '\u0085' } }, true, 1],
+    [4, { action: { ...action, 'zh-Hant': '\u200b' } }, true, 1],
+    [4, { text: 'reply', audio: `${fixture.questions[0].id}.response.mp3`, voice: 3 }, true, 1],
+    [4, { text: 'reply', audio: 3, voice: 'voice' }, true, 1],
     [4, { action: { 'zh-Hant': '傳', 'zh-Hans': '传' } }, true, 1],
   ];
   for (const [schema, response, allow, expected] of cases) {
@@ -38,6 +43,9 @@ try {
   assert.equal(run(5, { text: 'reply' }, true, safety).status, 1);
   assert.equal(run(4, { text: 'reply' }, true, safety).status, 0);
   assert.equal(run(4, { text: 'reply' }, true, { ...safety, 'zh-Hans': ' ' }).status, 1);
+  assert.equal(run(4, { text: 'reply' }, true, { ...safety, 'zh-Hans': '\n\t' }).status, 1);
+  assert.equal(run(4, { text: 'reply' }, true, { ...safety, 'zh-Hans': '\u0085' }).status, 1);
+  assert.equal(run(4, { text: 'reply' }, true, { ...safety, 'zh-Hans': '\u200b' }).status, 1);
   assert.equal(run(4, { text: 'reply' }, true, { 'zh-Hant': '安全', 'zh-Hans': '安全' }).status, 1);
-  console.log(`ok ${cases.length} action and 5 safety validator cases`);
+  console.log(`ok ${cases.length} action/type and 8 safety validator cases`);
 } finally { fs.rmSync(dir, { recursive: true, force: true }); }

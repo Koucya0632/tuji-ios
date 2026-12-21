@@ -11,7 +11,7 @@ try{
   const scene=structuredClone(fixture);scene.schemaVersion=version;scene.destination=destination;
   scene.questions[0].beforeQuestion=context;
   fs.writeFileSync(path.join(dir,`${scene.id}.json`),JSON.stringify(scene));
-  return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--dir',dir,...(allow?['--allow-schema4']:[])],{encoding:'utf8'});
+  return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--format-only','--dir',dir,...(allow?['--allow-schema4']:[])],{encoding:'utf8'});
  };
  const both={'zh-Hant':'context','zh-Hans':'context',en:'context'};
  assert.equal(run(3,null).status,0);

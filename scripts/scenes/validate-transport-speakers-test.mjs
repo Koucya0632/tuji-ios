@@ -10,7 +10,7 @@ try {
   const run=(schema,speaker,allow)=>{
     const scene=structuredClone(fixture);scene.schemaVersion=schema;scene.questions[0].phrasings[0].speaker=speaker;
     fs.writeFileSync(path.join(dir,`${scene.id}.json`),JSON.stringify(scene));
-    return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--dir',dir,...(allow?['--allow-schema4']:[])],{encoding:'utf8'});
+    return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--format-only','--dir',dir,...(allow?['--allow-schema4']:[])],{encoding:'utf8'});
   };
   for (const role of ['driver', 'announcement', 'teacher', 'seniorColleague']) {
   const old=run(3,role,false);assert.equal(old.status,1);assert.match(old.stdout,/speaker/);

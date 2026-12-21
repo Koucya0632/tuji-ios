@@ -11,7 +11,7 @@ try {
   const scene=structuredClone(fixture);scene.schemaVersion=4;delete scene.stage;
   const q=scene.questions.find(x=>x.kind==='listening');const p=q.phrasings[0];const ids=q.choices.map(c=>c.id);
   p.screen={heading:'Example app',buttons:ids.map((id,i)=>({choiceId:id,text:['Clock in','Roster','Help'][i]??'Other'})),interaction:'context-only'};
-  edit(scene,q,p,ids);fs.writeFileSync(path.join(dir,`${scene.id}.json`),JSON.stringify(scene));return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--dir',dir,'--allow-schema4'],{encoding:'utf8'});
+  edit(scene,q,p,ids);fs.writeFileSync(path.join(dir,`${scene.id}.json`),JSON.stringify(scene));return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--format-only','--dir',dir,'--allow-schema4'],{encoding:'utf8'});
  };
  const ok=run();assert.equal(ok.status,0,ok.stdout);
  for(const version of [3,5])assert.match(run(s=>{s.schemaVersion=version}).stdout,/context-only screen requires schema 4 listening/);

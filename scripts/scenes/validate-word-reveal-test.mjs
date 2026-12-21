@@ -14,7 +14,7 @@ try {
     if (value !== undefined) scene.questions[0].wordReveal = value;
     if (screen) { scene.questions[0].kind = "screen"; delete scene.questions[0].beforeQuestion; }
     fs.writeFileSync(path.join(dir, `${scene.id}.json`), JSON.stringify(scene));
-    return spawnSync(process.execPath, ["scripts/scenes/validate-scenes.mjs", "--dir", dir, ...(allow ? ["--allow-schema4"] : [])], { encoding: "utf8" });
+    return spawnSync(process.execPath, ["scripts/scenes/validate-scenes.mjs", "--format-only", "--dir", dir, ...(allow ? ["--allow-schema4"] : [])], { encoding: "utf8" });
   };
   assert.equal(run(3, undefined).status, 0);
   assert.equal(run(3, null).status, 0);

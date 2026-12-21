@@ -13,7 +13,7 @@ try {
   for(const p of q.phrasings){p.speaker='screen';p.text=null;p.voice=null;p.audio=null;p.screen={heading:'Tap card',buttons:[],interaction:'read-only',choiceOrder:ids};}
   edit(scene,q,ids);
   fs.writeFileSync(path.join(dir,`${scene.id}.json`),JSON.stringify(scene));
-  return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--dir',dir,...(allow?['--allow-schema4']:[])],{encoding:'utf8'});
+  return spawnSync(process.execPath,['scripts/scenes/validate-scenes.mjs','--format-only','--dir',dir,...(allow?['--allow-schema4']:[])],{encoding:'utf8'});
  };
  const ok=run(()=>{});assert.equal(ok.status,0,ok.stdout);
  const voiced=run((s,q)=>{const p=q.phrasings[0];p.text='Tap card';p.voice='voice';p.audio=`${p.id}.mp3`});assert.equal(voiced.status,0,voiced.stdout);

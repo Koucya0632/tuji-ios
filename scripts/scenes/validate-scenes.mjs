@@ -4,7 +4,7 @@
 // Tuji/Core/Scenes and TujiTests/SceneContentTests.swift. This file mirrors
 // them; when a test changes, change the matching check here.
 //
-//   node scripts/scenes/validate-scenes.mjs [--dir <path>] [--words <tsv>]
+//   node scripts/scenes/validate-scenes.mjs [--dir <path>] [--words <tsv>] [--format-only]
 
 import fs from "node:fs";
 import path from "node:path";
@@ -19,9 +19,11 @@ const { values: args } = parseArgs({
     dir: { type: "string", default: path.join(repoRoot, "scenes") },
     words: { type: "string" },
     "allow-schema4": { type: "boolean", default: false },
+    "format-only": { type: "boolean", default: false },
   },
 });
 const dir = path.resolve(args.dir);
+if (args["format-only"]) console.error("format-only: referenced audio files are not checked; not suitable for publication");
 
 const SCHEMA_VERSION = 3;
 // 地區 (parent repo ADR 0004) and the copy languages each one's 場面 are
@@ -47,12 +49,12 @@ function checkEnum(where, field, value, allowed) {
 
 // `copy` is the languages that must be written. One left out is fine; one
 // written must not be blank.
-function checkLocalized(where, field, value, copy = ["zh-Hant", "zh-Hans", "en"]) {
+function checkLocalized(where, field, value, copy = ["zh-Hant", "zh-Hans", "en"], strictBlank = false) {
   if (typeof value !== "object" || value === null) return problem(where, `${field} must be { ${copy.join(", ")} }`);
   for (const key of ["zh-Hant", "zh-Hans", "en"]) {
     if (isAbsent(value[key]) && !copy.includes(key)) continue;
     if (!isString(value[key])) problem(where, `${field}.${key} missing`);
-    else if (BLANK.test(value[key])) problem(where, `${field}.${key} is empty`);
+    else if ((strictBlank ? /^[\p{White_Space}\u200B]*$/u : BLANK).test(value[key])) problem(where, `${field}.${key} is empty`);
   }
 }
 
@@ -187,7 +189,7 @@ function checkQuestion(scene, q, ids, copy) {
   }
   if (!isAbsent(q.safetyAfterAttempt)) {
     if (scene.schemaVersion !== 4) problem(where, "safetyAfterAttempt requires schema 4");
-    checkLocalized(where, "safetyAfterAttempt", q.safetyAfterAttempt, copy);
+    checkLocalized(where, "safetyAfterAttempt", q.safetyAfterAttempt, copy, true);
   }
   checkLocalized(where, "goal", q.goal, copy);
   checkLocalized(where, "explanation", q.explanation, copy);
@@ -236,10 +238,12 @@ function checkQuestion(scene, q, ids, copy) {
   if (hasAction) {
     if (scene.schemaVersion !== 4) problem(where, "response.action requires schema 4");
     if (!isAbsent(r?.text) || !isAbsent(r?.audio) || !isAbsent(r?.voice)) problem(where, "response.action cannot include text, audio or voice");
-    checkLocalized(where, "response.action", r.action, copy);
+    checkLocalized(where, "response.action", r.action, copy, true);
   } else if (!isString(r?.text)) problem(where, "response.text missing");
   else if (scene.schemaVersion === 3 ? r.text === "" : r.text.trim() === "") problem(where, "response.text is empty");
   if (isAbsent(r?.audio) !== isAbsent(r?.voice)) problem(where, "response audio and voice must be both set or both null");
+  if (!isAbsent(r?.audio) && !isString(r.audio)) problem(where, "response.audio must be a string or null");
+  if (!isAbsent(r?.voice) && !isString(r.voice)) problem(where, "response.voice must be a string or null");
   if (!isAbsent(r?.audio) && r.audio !== `${q.id}.response.mp3`) {
     problem(where, `response audio must be ${q.id}.response.mp3, got ${r.audio}`);
   }
@@ -341,8 +345,9 @@ for (const g of indexGroups) {
 const questions = scenes.flatMap((s) => (Array.isArray(s.questions) ? s.questions : []));
 
 const audioDir = path.join(dir, "audio");
-const clips = fs.existsSync(audioDir) ? new Set(fs.readdirSync(audioDir).filter((f) => f.endsWith(".mp3"))) : new Set();
-if (clips.size) {
+const audioDirectory = fs.existsSync(audioDir) && fs.statSync(audioDir).isDirectory();
+const clips = audioDirectory ? new Set(fs.readdirSync(audioDir, { withFileTypes: true }).filter((f) => f.isFile() && f.name.endsWith(".mp3")).map((f) => f.name)) : new Set();
+if (!args["format-only"]) {
   for (const q of questions) {
     const referenced = [...(q.phrasings ?? []).map((p) => p?.audio), q.response?.audio].filter(isString);
     for (const file of referenced) if (!clips.has(file)) problem(q.id, `missing clip ${file}`);
