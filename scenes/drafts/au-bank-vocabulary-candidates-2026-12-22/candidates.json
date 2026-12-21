@@ -1,0 +1,594 @@
+{
+  "candidates": [
+    {
+      "candidate_key": "address-general",
+      "headword_en": "address",
+      "headword_ja": "住所・所在地",
+      "reading_ja": "じゅうしょ・しょざいち",
+      "reading_segments": [
+        {
+          "text": "住所",
+          "kana": "じゅうしょ"
+        },
+        {
+          "text": "・",
+          "kana": "・"
+        },
+        {
+          "text": "所在地",
+          "kana": "しょざいち"
+        }
+      ],
+      "definition": {
+        "en": "Information identifying a physical location for contact, delivery, or records; it can refer to a home or an organisation.",
+        "ja": "連絡や配達、記録のために場所を示す情報。住まいや組織の所在地などを指す。",
+        "zh-Hant": "供聯絡、寄送或記錄之用，用來表示實體地點的地址，可指住家或機構所在地。"
+      },
+      "ipa_en": null,
+      "ipa_status": "待逐詞可靠來源核對",
+      "examples": [
+        {
+          "en": "My home address is on this form.",
+          "ja": "私の自宅の住所はこの用紙にあります。",
+          "zh-Hant": "我的住家地址在這張表格上。",
+          "cefr_candidate": "A1-A2",
+          "spans": {
+            "en": [
+              {
+                "text": "My",
+                "gloss": {
+                  "en": "my",
+                  "ja": "私の",
+                  "zh-Hant": "我的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "home",
+                "gloss": {
+                  "en": "home",
+                  "ja": "自宅",
+                  "zh-Hant": "住家"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "address",
+                "gloss": {
+                  "en": "address",
+                  "ja": "住所",
+                  "zh-Hant": "地址"
+                }
+              },
+              {
+                "text": " is on "
+              },
+              {
+                "text": "this",
+                "gloss": {
+                  "en": "this",
+                  "ja": "この",
+                  "zh-Hant": "這張"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "form",
+                "gloss": {
+                  "en": "form",
+                  "ja": "用紙",
+                  "zh-Hant": "表格"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "gloss": {
+                  "en": "I",
+                  "ja": "私",
+                  "zh-Hant": "我"
+                },
+                "kana": "わたし"
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "自宅",
+                "kana": "じたく",
+                "gloss": {
+                  "en": "home",
+                  "ja": "自宅",
+                  "zh-Hant": "住家"
+                }
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "住所",
+                "gloss": {
+                  "en": "address",
+                  "ja": "住所",
+                  "zh-Hant": "地址"
+                },
+                "kana": "じゅうしょ"
+              },
+              {
+                "text": "は"
+              },
+              {
+                "text": "この",
+                "gloss": {
+                  "en": "this",
+                  "ja": "この",
+                  "zh-Hant": "這張"
+                },
+                "kana": "この"
+              },
+              {
+                "text": "用紙",
+                "gloss": {
+                  "en": "form",
+                  "ja": "用紙",
+                  "zh-Hant": "表格"
+                },
+                "kana": "ようし"
+              },
+              {
+                "text": "に"
+              },
+              {
+                "text": "あります",
+                "gloss": {
+                  "en": "is located",
+                  "ja": "あります",
+                  "zh-Hant": "在"
+                },
+                "kana": "あります"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        },
+        {
+          "en": "Please update your home address if you move.",
+          "ja": "引っ越したら、自宅の住所を更新してください。",
+          "zh-Hant": "如果你搬家，請更新住家地址。",
+          "cefr_candidate": "B1-B2",
+          "spans": {
+            "en": [
+              {
+                "text": "Please "
+              },
+              {
+                "text": "update",
+                "gloss": {
+                  "en": "update",
+                  "ja": "更新する",
+                  "zh-Hant": "更新"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "your",
+                "gloss": {
+                  "en": "your",
+                  "ja": "あなたの",
+                  "zh-Hant": "你的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "home",
+                "gloss": {
+                  "en": "home",
+                  "ja": "自宅",
+                  "zh-Hant": "住家"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "address",
+                "gloss": {
+                  "en": "address",
+                  "ja": "住所",
+                  "zh-Hant": "地址"
+                }
+              },
+              {
+                "text": " if "
+              },
+              {
+                "text": "you",
+                "gloss": {
+                  "en": "you",
+                  "ja": "あなた",
+                  "zh-Hant": "你"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "move",
+                "gloss": {
+                  "en": "move home",
+                  "ja": "引っ越す",
+                  "zh-Hant": "搬家"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "引っ越したら",
+                "gloss": {
+                  "en": "if you move home",
+                  "ja": "引っ越したら",
+                  "zh-Hant": "如果搬家"
+                },
+                "kana": "ひっこしたら"
+              },
+              {
+                "text": "、"
+              },
+              {
+                "text": "自宅",
+                "kana": "じたく",
+                "gloss": {
+                  "en": "home",
+                  "ja": "自宅",
+                  "zh-Hant": "住家"
+                }
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "住所",
+                "gloss": {
+                  "en": "address",
+                  "ja": "住所",
+                  "zh-Hant": "地址"
+                },
+                "kana": "じゅうしょ"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "更新してください",
+                "gloss": {
+                  "en": "please update",
+                  "ja": "更新してください",
+                  "zh-Hant": "請更新"
+                },
+                "kana": "こうしんしてください"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        }
+      ],
+      "scene_link": {
+        "scene_sha256": "c96b3f3ccfd5b807a333a1b079cf430465a91117aa5ef479361cdc102ba17ed4",
+        "question_id": "au-bank-account.address",
+        "question_goal": {
+          "zh-Hant": "你在虛構銀行窗口辦理手續。",
+          "zh-Hans": "你在虚构银行柜台办理手续。"
+        },
+        "phrasings": [
+          "What’s your Australian address?",
+          "Could you give me your address in Australia?",
+          "Can you tell me your current Australian address?"
+        ],
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "询问澳洲地址",
+              "zh-Hant": "詢問澳洲地址"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "询问出生日期",
+              "zh-Hant": "詢問出生日期"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "询问海外汇款金额",
+              "zh-Hant": "詢問海外匯款金額"
+            }
+          }
+        ],
+        "timing": "afterResolution，實際 UI 與防洩答待驗"
+      },
+      "status": "未發布候選，正式 ID、IPA、圖片、音訊、權利與正式圖鑑整合均未確認",
+      "examples_scope": "兩句以居住地址為例，不限縮詞義。"
+    },
+    {
+      "candidate_key": "account-type",
+      "headword_en": "type of account",
+      "headword_ja": "口座の種類",
+      "reading_ja": "こうざのしゅるい",
+      "reading_segments": [
+        {
+          "text": "口座",
+          "kana": "こうざ"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "種類",
+          "kana": "しゅるい"
+        }
+      ],
+      "definition": {
+        "en": "A category of account; in this scene, a category of bank account.",
+        "ja": "アカウントや口座の区分。この場面では銀行口座の種類を指す。",
+        "zh-Hant": "帳戶的類別；在本場面中指銀行帳戶的種類。"
+      },
+      "ipa_en": null,
+      "ipa_status": "片語讀音待可靠來源核對",
+      "examples": [
+        {
+          "en": "Choose a type of account.",
+          "ja": "口座の種類を選んでください。",
+          "zh-Hant": "請選擇一種帳戶類型。",
+          "cefr_candidate": "A1-A2",
+          "spans": {
+            "en": [
+              {
+                "text": "Choose",
+                "gloss": {
+                  "en": "choose",
+                  "ja": "選んでください",
+                  "zh-Hant": "請選擇"
+                }
+              },
+              {
+                "text": " a "
+              },
+              {
+                "text": "type of account",
+                "gloss": {
+                  "en": "type of account",
+                  "ja": "口座の種類",
+                  "zh-Hant": "帳戶類型"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "口座",
+                "gloss": {
+                  "en": "bank account",
+                  "ja": "口座",
+                  "zh-Hant": "帳戶"
+                },
+                "kana": "こうざ"
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "種類",
+                "gloss": {
+                  "en": "type",
+                  "ja": "種類",
+                  "zh-Hant": "類型"
+                },
+                "kana": "しゅるい"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "選んでください",
+                "gloss": {
+                  "en": "please choose",
+                  "ja": "選んでください",
+                  "zh-Hant": "請選擇"
+                },
+                "kana": "えらんでください"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        },
+        {
+          "en": "Compare the types of account before you apply.",
+          "ja": "申し込む前に、口座の種類を比べてください。",
+          "zh-Hant": "申請之前，請比較帳戶類型。",
+          "cefr_candidate": "B1-B2",
+          "spans": {
+            "en": [
+              {
+                "text": "Compare",
+                "gloss": {
+                  "en": "compare",
+                  "ja": "比べてください",
+                  "zh-Hant": "請比較"
+                }
+              },
+              {
+                "text": " the "
+              },
+              {
+                "text": "types of account",
+                "gloss": {
+                  "en": "types of account",
+                  "ja": "口座の種類",
+                  "zh-Hant": "帳戶類型"
+                }
+              },
+              {
+                "text": " before "
+              },
+              {
+                "text": "you",
+                "gloss": {
+                  "en": "you",
+                  "ja": "あなた",
+                  "zh-Hant": "你"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "apply",
+                "gloss": {
+                  "en": "apply",
+                  "ja": "申し込む",
+                  "zh-Hant": "申請"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "申し込む",
+                "gloss": {
+                  "en": "apply",
+                  "ja": "申し込む",
+                  "zh-Hant": "申請"
+                },
+                "kana": "もうしこむ"
+              },
+              {
+                "text": "前",
+                "gloss": {
+                  "en": "before",
+                  "ja": "前",
+                  "zh-Hant": "之前"
+                },
+                "kana": "まえ"
+              },
+              {
+                "text": "に、"
+              },
+              {
+                "text": "口座",
+                "gloss": {
+                  "en": "bank account",
+                  "ja": "口座",
+                  "zh-Hant": "帳戶"
+                },
+                "kana": "こうざ"
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "種類",
+                "gloss": {
+                  "en": "types",
+                  "ja": "種類",
+                  "zh-Hant": "類型"
+                },
+                "kana": "しゅるい"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "比べてください",
+                "gloss": {
+                  "en": "please compare",
+                  "ja": "比べてください",
+                  "zh-Hant": "請比較"
+                },
+                "kana": "くらべてください"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        }
+      ],
+      "scene_link": {
+        "scene_sha256": "c96b3f3ccfd5b807a333a1b079cf430465a91117aa5ef479361cdc102ba17ed4",
+        "question_id": "au-bank-account.account-type",
+        "question_goal": {
+          "zh-Hant": "你在虛構銀行窗口辦理手續。",
+          "zh-Hans": "你在虚构银行柜台办理手续。"
+        },
+        "phrasings": [
+          "What type of account would you like?",
+          "Which kind of account would you like to open?",
+          "What sort of account are you after?"
+        ],
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "询问想开哪类账户",
+              "zh-Hant": "詢問想開哪類帳戶"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "询问提款卡颜色",
+              "zh-Hant": "詢問提款卡顏色"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "询问现金金额",
+              "zh-Hant": "詢問現金金額"
+            }
+          }
+        ],
+        "timing": "afterResolution，實際 UI 與防洩答待驗"
+      },
+      "status": "未發布候選，正式 ID、IPA、圖片、音訊、權利與正式圖鑑整合均未確認",
+      "scope": "type of account 的一般概念；日文口座の種類及兩個例句為銀行語境對應，不代表所有 account 都是銀行口座。"
+    }
+  ]
+}

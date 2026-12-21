@@ -1,0 +1,86 @@
+{
+  "snapshot-zh-en.json": {
+    "total": 1488,
+    "terms": [
+      "address",
+      "account",
+      "residence",
+      "location",
+      "住所",
+      "所在地",
+      "地址",
+      "帳戶",
+      "账户",
+      "口座",
+      "住址"
+    ],
+    "hits": [
+      {
+        "id": "samurai-residence",
+        "word": "samurai residence",
+        "chinese": "武士居住的宅邸。",
+        "matched": [
+          "residence"
+        ]
+      },
+      {
+        "id": "residence-certificate",
+        "word": "certificate of residence",
+        "chinese": "住民票謄本",
+        "matched": [
+          "residence"
+        ]
+      },
+      {
+        "id": "residence-card",
+        "word": "residence card",
+        "chinese": "在留卡",
+        "matched": [
+          "residence"
+        ]
+      }
+    ]
+  },
+  "snapshot-zh-ja.json": {
+    "total": 1469,
+    "terms": [
+      "address",
+      "account",
+      "residence",
+      "location",
+      "住所",
+      "所在地",
+      "地址",
+      "帳戶",
+      "账户",
+      "口座",
+      "住址"
+    ],
+    "hits": [
+      {
+        "id": "samurai-residence",
+        "word": "武家屋敷",
+        "chinese": "武士居住的宅邸。",
+        "matched": [
+          "residence"
+        ]
+      },
+      {
+        "id": "residence-certificate",
+        "word": "住民票の写し",
+        "chinese": "住民票謄本",
+        "matched": [
+          "residence"
+        ]
+      },
+      {
+        "id": "residence-card",
+        "word": "在留カード",
+        "chinese": "在留卡",
+        "matched": [
+          "residence"
+        ]
+      }
+    ]
+  }
+}
