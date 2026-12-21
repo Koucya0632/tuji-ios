@@ -2,6 +2,35 @@ import XCTest
 
 @MainActor
 final class Schema4DeliveryFlowUITests: XCTestCase {
+    func testDownloadedSceneOpensFromTodayTab() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-today-shell-ui-test"]
+        app.launch()
+        let card = app.descendants(matching: .any)["today-scene-card"]
+        guard card.waitForExistence(timeout: 30) else {
+            print("SCENE TODAY HIERARCHY: \(app.debugDescription)")
+            XCTFail("Today scene card did not appear")
+            return
+        }
+        let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
+        guard scene.waitForExistence(timeout: 10) else {
+            print("SCENE TODAY HIERARCHY: \(app.debugDescription)")
+            XCTFail("Today scene link did not appear")
+            return
+        }
+        for _ in 0..<4 where !scene.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(scene.isHittable)
+        scene.tap()
+        XCTAssertFalse(app.staticTexts["SECRET GOAL"].exists)
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        XCTAssertTrue(app.staticTexts["Neutral context"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["SECRET GOAL"].exists)
+    }
+
     func testSceneRouteWaitsForDelayedCacheAndCanExit() {
         let app = XCUIApplication()
         app.launchArguments = ["--scene-delivery-ui-test", "--scene-delay-cache-ui-test"]

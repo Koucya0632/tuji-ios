@@ -17,6 +17,7 @@ struct SceneDeliveryDemo: View {
     }
 
     private let user = SessionUser(id: UUID(), email: nil, username: nil, nickname: nil, avatar: nil)
+    private let updates = AppUpdateStore(lookup: SceneDeliveryUpdateLookup())
     @State private var library: SceneLibrary
 
     static func makeLibrary() -> SceneLibrary {
@@ -30,15 +31,31 @@ struct SceneDeliveryDemo: View {
 
     init() {
         SettingsStore.shared.setLearningDirection(.zhJa, persist: false)
+        if ProcessInfo.processInfo.arguments.contains("--scene-today-shell-ui-test") {
+            OnboardingState.shared.tourDone = true
+        }
         self._library = State(initialValue: SceneLibrary.shared)
     }
 
     var body: some View {
-        NavigationStack {
-            NavigationLink("Open scene list", value: NavRoute.sceneList)
-                .tujiNavDestinations(user: self.user)
+        Group {
+            if ProcessInfo.processInfo.arguments.contains("--scene-today-shell-ui-test") {
+                MainTabsView(user: self.user)
+                    .environment(self.updates)
+            } else {
+                NavigationStack {
+                    NavigationLink("Open scene list", value: NavRoute.sceneList)
+                        .tujiNavDestinations(user: self.user)
+                }
+            }
         }
         .task { await self.library.refresh(destination: .japan, tier: .free) }
+    }
+}
+
+private struct SceneDeliveryUpdateLookup: AppStoreVersionLookup {
+    func latestRelease() async throws -> AppStoreRelease? {
+        nil
     }
 }
 
