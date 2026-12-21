@@ -331,7 +331,8 @@ struct NewFlowCoordinatorTests {
         // its SRS write, on a coordinator whose screen was already gone.
         let queue = try self.makeMultiWordQueue()
         let spy = SpyAnswerWriter()
-        let c = NewFlowCoordinator(queue: queue, writer: spy, beat: { _ in
+        let audio = UnitTestSpeechPlaying()
+        let c = NewFlowCoordinator(queue: queue, writer: spy, audio: audio, beat: { _ in
             // Long enough that cancellation lands first.
             try? await Task.sleep(for: .milliseconds(200))
         })
@@ -339,6 +340,7 @@ struct NewFlowCoordinatorTests {
         let before = c.clearedWords
         try c.identifyPick(#require(c.current).item.word.word)
         c.leave()
+        #expect(audio.stops == 1)
         try? await Task.sleep(for: .milliseconds(300))
         #expect(c.clearedWords == before)
         #expect(spy.answers.isEmpty)
@@ -353,13 +355,15 @@ struct NewFlowCoordinatorTests {
     func leavingDuringTheRecognizeBeatStopsItsWrite() async throws {
         let queue = try self.makeKanaEdgeQueue() // w-me is a single-unit subject
         let spy = SpyAnswerWriter()
-        let c = NewFlowCoordinator(queue: queue, writer: spy, beat: { _ in
+        let audio = UnitTestSpeechPlaying()
+        let c = NewFlowCoordinator(queue: queue, writer: spy, audio: audio, beat: { _ in
             try? await Task.sleep(for: .milliseconds(200))
         })
         let before = c.clearedWords
 
         c.recognizeAnswer(rating: .good)
         c.leave()
+        #expect(audio.stops == 1)
         try? await Task.sleep(for: .milliseconds(300))
         await c.writes.drainPendingWrites(within: .milliseconds(200))
 
