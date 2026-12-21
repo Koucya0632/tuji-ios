@@ -166,3 +166,17 @@ extension SceneQuestion {
 extension Font { static func scene(_ size: CGFloat, bold: Bool = true) -> Font {
     .system(size: size)
 } }
+
+/// The isolated host never grants membership; production uses the real entitlement.
+enum MembershipTier { case free, lifetime }
+@MainActor
+final class LiveEffectiveEntitlement {
+    static let shared = LiveEffectiveEntitlement()
+    var tier: MembershipTier = .free
+}
+
+extension PracticeScene {
+    func canPractise(_ tier: MembershipTier) -> Bool {
+        access == .free || tier != .free
+    }
+}

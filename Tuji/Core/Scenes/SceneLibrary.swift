@@ -36,6 +36,8 @@ final class SceneLibrary {
 
     /// The 場面 to show: what the app brought, with what has been downloaded.
     private(set) var catalog: SceneCatalog
+    /// False until the saved catalogue and its files have been checked.
+    private(set) var cacheReady = false
 
     /// What is being fetched, or went wrong. Not listed: waiting, or here.
     private var states: [SceneID: SceneDownload] = [:]
@@ -92,6 +94,7 @@ final class SceneLibrary {
         self.files = found.files
         self.catalog = found.contents.catalog
         self.onShow = found.contents.onShow
+        self.cacheReady = true
         self.loading = nil
     }
 

@@ -15,6 +15,7 @@ final class HostModel {
     let saveFailure: Bool
     let saveDirectory: URL
     var showErrorPage = true
+    var cacheReady = false
     var responseCalls = 0
     private var request = 0
     var requestCount: Int {
@@ -119,6 +120,7 @@ final class HostModel {
             qs[0]["safetyAfterAttempt"] = ["zh-Hant": safety, "zh-Hans": safety]
         }
         obj["questions"] = qs
+        if ProcessInfo.processInfo.arguments.contains("lockedPractice") { obj["access"] = "lifetime" }
         let scene = try! JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: obj))
         self.scene = scene
         let store = SceneProgressStore(directory: FileManager.default.temporaryDirectory
@@ -206,7 +208,21 @@ struct IsolatedSceneHost: App {
                         SceneWalkRecapGoalText(question: model.session.scene.questions[0], language: .ja)
                         SceneWalkRecapGoalText(question: model.session.scene.questions[1], language: .ja)
                     }
-                } else if model.readFailure {
+                } else if ProcessInfo.processInfo.arguments.contains("cacheGate") {
+                    NavigationStack {
+                        Text("host parent").accessibilityIdentifier("host-parent")
+                            .navigationDestination(isPresented: $model.showErrorPage) {
+                                SceneCacheGate(ready: model.cacheReady) { practice }
+                            }
+                    }
+                    VStack {
+                        Spacer()
+                        Button("finish cache") { model.cacheReady = true }
+                            .accessibilityIdentifier("finish-cache-fixture")
+                    }
+                } else if model.readFailure || ProcessInfo.processInfo.arguments
+                    .contains("lockedPractice") || ProcessInfo.processInfo.arguments.contains("missingPractice")
+                {
                     NavigationStack {
                         Text("host parent").accessibilityIdentifier("host-parent")
                             .navigationDestination(isPresented: $model.showErrorPage) { practice }
@@ -247,10 +263,17 @@ struct IsolatedSceneHost: App {
 
     private var practice: some View {
         ScenePracticeView(
-            sceneId: SceneID(rawValue: "au-tutorial"),
-            user: model.readFailure ? SessionUser(id: model.account) : nil,
-            catalog: model.readFailure ? SceneCatalog(testScene: model.scene) : nil,
-            injectedSession: model.readFailure ? nil : model.session,
+            sceneId: SceneID(rawValue: ProcessInfo.processInfo.arguments
+                .contains("missingPractice") ? "missing" : "au-tutorial"),
+            user: model.readFailure || ProcessInfo.processInfo.arguments.contains("lockedPractice") || ProcessInfo
+                .processInfo.arguments.contains("missingPractice")
+                ? SessionUser(id: model.account) : nil,
+            catalog: model.readFailure || ProcessInfo.processInfo.arguments.contains("lockedPractice") || ProcessInfo
+                .processInfo.arguments.contains("missingPractice")
+                ? SceneCatalog(testScene: model.scene) : nil,
+            injectedSession: model.readFailure || ProcessInfo.processInfo.arguments
+                .contains("lockedPractice") || ProcessInfo.processInfo.arguments.contains("missingPractice")
+                ? nil : model.session,
             playback: model.playback,
             progressStore: model.store
         )
