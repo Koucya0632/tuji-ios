@@ -69,6 +69,44 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertEqual(replay.label, "重播")
     }
 
+    func testCityBusDoorWordAppearsOnlyAfterCorrectAnswer() {
+        let app = XCUIApplication()
+        app.launchArguments.append("citybusDoor")
+        app.launch()
+        let word = app.staticTexts["test-word-door"]
+        XCTAssertTrue(app.staticTexts["這趟巴士採上車時付費；你在站牌邊，詢問要從哪個門上車。"].waitForExistence(timeout: 10))
+        XCTAssertFalse(word.exists)
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 5))
+        XCTAssertFalse(word.exists)
+        let wrong = app.buttons["scene-choice-b"]
+        if !wrong.isHittable { app.swipeUp() }
+        wrong.tap()
+        XCTAssertFalse(word.exists)
+        let correct = app.buttons["scene-choice-a"]
+        if !correct.isHittable { app.swipeUp() }
+        correct.tap()
+        if !word.isHittable { app.swipeUp() }
+        XCTAssertTrue(word.waitForExistence(timeout: 5))
+    }
+
+    func testCityBusDoorSkipNeverRevealsWord() {
+        let app = XCUIApplication()
+        app.launchArguments.append("citybusDoor")
+        app.launch()
+        let word = app.staticTexts["test-word-door"]
+        XCTAssertTrue(app.buttons["scene-before-question-start"].waitForExistence(timeout: 10))
+        XCTAssertFalse(word.exists)
+        app.buttons["scene-before-question-start"].tap()
+        let skip = app.buttons["scene-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 5))
+        if !skip.isHittable { app.swipeUp() }
+        skip.tap()
+        XCTAssertTrue(app.buttons["scene-skip-continue"].waitForExistence(timeout: 5))
+        XCTAssertFalse(word.exists)
+    }
+
     func testWardResidenceWordAppearsOnlyAfterCorrectAnswer() {
         let app = XCUIApplication()
         app.launchArguments.append("wardResidence")
