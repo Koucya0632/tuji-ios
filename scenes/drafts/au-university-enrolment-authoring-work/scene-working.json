@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-university-enrolment",
   "revision": 1,
   "destination": "australia",
@@ -166,7 +166,8 @@
       },
       "wordIds": [
         "proof-of-enrolment"
-      ]
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-university-enrolment.photo",
@@ -244,7 +245,11 @@
         "text": "Sure.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-university-enrolment.photo.response.mp3"
-      }
+      },
+      "wordIds": [
+        "student-id-card"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-university-enrolment.oshc",
