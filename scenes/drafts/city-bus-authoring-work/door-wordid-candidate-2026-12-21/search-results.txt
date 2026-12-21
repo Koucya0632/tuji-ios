@@ -1,0 +1,65 @@
+
+front-door terms=バス,前,乗車,ドア,入口
+airport-shuttle-bus | 空港シャトルバス | 機場接駁巴士 | バス
+basketball-arcade-machine | バスケットボールゲーム機 | 投籃遊戲機 | バス
+bath-mat | バスマット | 地墊 | バス
+bath-salts | バスソルト | 浴鹽 | バス
+bath-sponge | バススポンジ | 洗澡海綿 | バス
+bath-towel | バスタオル | 浴巾 | バス
+bathrobe | バスローブ | 浴袍 | バス
+bathroom-door | 浴室のドア | 浴室門 | ドア
+bathtub | バスタブ | 浴缸 | バス
+laundry-basket | ランドリーバスケット | 洗衣籃 | バス
+door | ドア | 門 | ドア
+coin-slot | コイン投入口 | 投幣口 | 入口
+photo-card-album | フォトカードアルバム | 小卡收藏冊 | ドア
+makeup-primer | 化粧下地 | 妝前乳 | 前
+bangs | 前髪 | 瀏海 | 前
+doorbell | テレビドアホン | 視訊門鈴 | ドア
+wave | 波 | 水面起伏向前移動形成的波浪。 | 前
+bus-driver | バス運転手 | 公車司機 | バス
+train-ticket | 乗車券 | 火車票 | 乗車
+bus-stop | バス停 | 公車站 | バス
+bus-stop-shelter | バス停の上屋 | 公車候車亭 | バス
+maneki-neko | 招き猫 | 舉起一隻前腳招來好運的貓形擺飾。 | 前
+bus | バス | 公車 | バス
+coach | 観光バス | 遊覽車 | バス
+minibus | マイクロバス | 小巴 | バス
+platform-screen-door | ホームドア | 月台閘門 | ドア
+school-bus | スクールバス | 校車 | バス
+
+numbered-ticket terms=整理券,乗車券,番号札,numbered,ticket
+queue-ticket | 番号札 | 號碼牌 | 番号札,ticket
+queue-ticket-dispenser | 番号札発券機 | 取號機 | 番号札,ticket
+concert-ticket | コンサートチケット | 演唱會門票 | ticket
+ticket-holder | チケットホルダー | 票券收納套 | ticket
+train-ticket | 乗車券 | 火車票 | 乗車券,ticket
+ticket-gate | 自動改札機 | 自動驗票閘門 | ticket
+ticket-machine | 券売機 | 自動售票機 | ticket
+
+change-when-stopped terms=両替,停車,換錢,零錢,change-machine,バス
+airport-shuttle-bus | 空港シャトルバス | 機場接駁巴士 | バス
+basketball-arcade-machine | バスケットボールゲーム機 | 投籃遊戲機 | バス
+bath-mat | バスマット | 地墊 | バス
+bath-salts | バスソルト | 浴鹽 | バス
+bath-sponge | バススポンジ | 洗澡海綿 | バス
+bath-towel | バスタオル | 浴巾 | バス
+bathrobe | バスローブ | 浴袍 | バス
+bathtub | バスタブ | 浴缸 | バス
+laundry-basket | ランドリーバスケット | 洗衣籃 | バス
+change-machine | 両替機 | 兌幣機 | 両替,change-machine
+bus-driver | バス運転手 | 公車司機 | バス
+parking-attendant | 駐車場係員 | 停車場管理員 | 停車
+bicycle-parking-rack | 駐輪ラック | 自行車停車架 | 停車
+bus-stop | バス停 | 公車站 | バス
+bus-stop-shelter | バス停の上屋 | 公車候車亭 | バス
+parking-lot | 駐車場 | 停車場 | 停車
+parking-meter | パーキングメーター | 停車收費表 | 停車
+parking-space | 駐車スペース | 停車位 | 停車
+stop-sign | 一時停止標識 | 停車標誌 | 停車
+wheel-stop | 輪止め | 停車輪擋 | 停車
+coin-tray | コイントレー | 零錢盤 | 零錢
+bus | バス | 公車 | バス
+coach | 観光バス | 遊覽車 | バス
+minibus | マイクロバス | 小巴 | バス
+school-bus | スクールバス | 校車 | バス
