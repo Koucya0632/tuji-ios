@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "station-transfer",
   "revision": 1,
   "destination": "japan",
@@ -93,7 +93,11 @@
         "text": "みどり台駅です。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "station-transfer.destination.response.mp3"
-      }
+      },
+      "wordIds": [
+        "station"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "station-transfer.platform",

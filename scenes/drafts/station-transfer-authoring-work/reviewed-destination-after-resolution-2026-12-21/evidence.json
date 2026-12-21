@@ -1,0 +1,156 @@
+{
+  "status": "draft_pending_independent_review_not_publishable",
+  "scene_before_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422",
+  "scene_after_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
+  "sidecar_before_sha256": "157506c0db0fb7c8ce4abec844430070668517dccd4a84a349a625c14db2e4e1",
+  "readme_before_sha256": "6833557c4e98f83d3be97d3f41927b735c36d6e4b5e3d6d0a885fafb2bb35feb",
+  "prior_candidate_path": "scenes/drafts/station-destination-wordid-isolated-2026-12-21/evidence.json",
+  "prior_candidate_sha256": "36fe722a1f67a3a82fdaaa320f38007f2d5401f1c9b8885ee2644ff01f749f93",
+  "receipt_sha256": "75971737370d5340b9d946d41e1aa344e3555246d7b1be4d13e604b0a2b6d12f",
+  "receipt": {
+    "question_id": "station-transfer.destination",
+    "version_sha256": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+    "source_version": "36d7fcd5f27dd23675c912a03a798b3f2398ba38bfaf9cae89caab4cbed2c81e",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:22:43.622Z"
+  },
+  "question_before": {
+    "id": "station-transfer.destination",
+    "kind": "listening",
+    "goal": {
+      "en": "You are speaking with a station staff member.",
+      "zh-Hans": "你在车站与站务员交谈。",
+      "zh-Hant": "你在車站與站務員交談。"
+    },
+    "choices": [
+      {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Asks for the destination station",
+          "zh-Hans": "询问目的站",
+          "zh-Hant": "詢問目的站"
+        }
+      },
+      {
+        "correct": false,
+        "id": "b",
+        "text": {
+          "en": "Asks the departure time",
+          "zh-Hans": "询问出发时间",
+          "zh-Hant": "詢問出發時間"
+        }
+      },
+      {
+        "correct": false,
+        "id": "c",
+        "text": {
+          "en": "Asks the fare",
+          "zh-Hans": "询问票价",
+          "zh-Hant": "詢問票價"
+        }
+      }
+    ],
+    "explanation": {
+      "en": "駅 means station.",
+      "zh-Hans": "駅是车站。",
+      "zh-Hant": "駅是車站。"
+    },
+    "phrasings": [
+      {
+        "id": "station-transfer.destination.p1",
+        "role": "first",
+        "speaker": "staff",
+        "text": "どちらの駅へ行かれますか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "audio": "station-transfer.destination.p1.mp3"
+      },
+      {
+        "id": "station-transfer.destination.p2.accepted-kore",
+        "role": "review",
+        "speaker": "staff",
+        "text": "行き先の駅はどちらですか。",
+        "voice": "ja-JP-Chirp3-HD-Kore",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "audio": "station-transfer.destination.p2.accepted-kore.mp3"
+      },
+      {
+        "id": "station-transfer.destination.p3",
+        "role": "review",
+        "speaker": "staff",
+        "text": "どちらの駅までですか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "fast",
+        "ambience": true,
+        "screen": null,
+        "audio": "station-transfer.destination.p3.mp3"
+      }
+    ],
+    "response": {
+      "text": "みどり台駅です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "audio": "station-transfer.destination.response.mp3"
+    }
+  },
+  "snapshot_sha256": "b8c23df7dcab3033d0f6cfdcd6ad91c4d3df8c62b3e0938e49850481f52a3724",
+  "snapshot_total": 1452,
+  "word_row": {
+    "id": "station",
+    "word": "駅",
+    "chinese": "車站",
+    "imageUrl": "https://img.nexflow.team/word-images/station.webp",
+    "category": "street",
+    "pronunciation": "えき",
+    "reading": "えき",
+    "readingSegments": [
+      {
+        "ruby": "えき",
+        "text": "駅"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/station/ja-JP.mp3"
+    }
+  },
+  "audio_sha256": {
+    "station-transfer.stops-here.response.mp3": "7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56",
+    "station-transfer.transfer-station.p2.mp3": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+    "station-transfer.transfer-station.p3.mp3": "9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784",
+    "station-transfer.stops-here.p1.mp3": "fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b",
+    "station-transfer.stops-here.p3.mp3": "b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913",
+    "station-transfer.transfer-station.p1.mp3": "d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930",
+    "station-transfer.transfer-station.response.mp3": "140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7",
+    "station-transfer.stops-here.p2.mp3": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+    "station-transfer.gate.response.mp3": "a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85",
+    "station-transfer.destination.response.mp3": "597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c",
+    "station-transfer.stops-here.p2.accepted-kore.mp3": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f",
+    "station-transfer.transfer-station.p2.accepted-kore.mp3": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3",
+    "station-transfer.destination.p1.mp3": "f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a",
+    "station-transfer.direction.response.mp3": "4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41",
+    "station-transfer.platform.p2.accepted-kore.mp3": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b",
+    "station-transfer.direction.p1.mp3": "1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de",
+    "station-transfer.destination.p2.mp3": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+    "station-transfer.destination.p2.accepted-kore.mp3": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+    "station-transfer.direction.p3.mp3": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d",
+    "station-transfer.direction.p2.mp3": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1",
+    "station-transfer.destination.p3.mp3": "95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d",
+    "station-transfer.gate.p2.accepted-kore.mp3": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+    "station-transfer.platform.response.mp3": "f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c",
+    "station-transfer.platform.p1.mp3": "1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc",
+    "station-transfer.platform.p3.mp3": "39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02",
+    "station-transfer.platform.p2.mp3": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+    "station-transfer.gate.p3.mp3": "2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9",
+    "station-transfer.gate.p2.mp3": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+    "station-transfer.gate.p1.mp3": "c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "validator_commit": "806df39",
+  "limitations": "三問法皆含駅；詞條只指車站，不表現具體目的站；答前可能提供正選主詞，因此限定答對後。題前場景／標題摘要與詞圖仍待盲測、圖片未固定 bytes，圖片權利與讀屏、兩端 App 完整流程未驗。舊題級／乾聲審查不擴至新詞與顯示時序。schema4 shelf 關閉，兩端草稿支持待合併；不保證 usedPhrasingIds/舊進度相容，不可發布。"
+}

@@ -1076,5 +1076,10 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "reviewed_destination_after_resolution_2026_12_21": {
+    "evidence_sha256": "9744d5f55c4fce3fad0c10334849015a5a99f3fc4391ec84c1632b6451d1936a",
+    "current_scene_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
+    "historical_scene_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422"
   }
 }
