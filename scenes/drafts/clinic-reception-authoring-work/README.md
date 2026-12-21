@@ -25,7 +25,7 @@
 
 ### 題意支持的圖鑑工作候選（待獨立複核）
 
-本次新增 1 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `097aac07fe93d29e698991ab01ecea95e9f82113e673ba12e1ca2024dcec1290`，前版 `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`；此前審查及日誌均屬歷史版本。現行[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行，仍未通過。
+本次新增 1 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `097aac07fe93d29e698991ab01ecea95e9f82113e673ba12e1ca2024dcec1290`，前版 `fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d`；此前審查及日誌均屬歷史版本。當時歷史[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46`，exit 1，96 行，仍未通過。
 
 詞條僅答後候選，實際時序、防洩答、圖片及音訊權利與 UI 均待驗；英文公開詞不證澳洲變體或口音，不代表用戶採用或可發布。
 
@@ -39,9 +39,9 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `c0f32175990e5b8f22a4676ca21ba3f3115eb9d33561c59b27f98a33b79ea231`，現行 SHA `2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `9d15cfc6b699b1e0d76bdfc58662eb242497933e7961d4c5775e7d1bd07e3bc7`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `c0f32175990e5b8f22a4676ca21ba3f3115eb9d33561c59b27f98a33b79ea231`，當時歷史 SHA `2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `9d15cfc6b699b1e0d76bdfc58662eb242497933e7961d4c5775e7d1bd07e3bc7`，exit 1。不可發布，仍須獨立複核。
 
-英文標題／摘要線索：側車補記直接對應唯一正選主題的英文詞語、正誤選項及保守題前顯示建議；詞語未必給完整答案，盲測與 App 時序待審。側車前版 SHA `15469f5301788d347f8d3b6bdc148f6a8ef9fb7e0d1d6b3ec1f45f4f731fe4ca`，現行 SHA `e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b`；待獨立複核。
+英文標題／摘要線索：側車補記直接對應唯一正選主題的英文詞語、正誤選項及保守題前顯示建議；詞語未必給完整答案，盲測與 App 時序待審。側車前版 SHA `15469f5301788d347f8d3b6bdc148f6a8ef9fb7e0d1d6b3ec1f45f4f731fe4ca`，當時歷史 SHA `e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b`；待獨立複核。
 
 2026-12-18 題前摘要語義線索見[側車](review-sidecar.json)，僅為保守內容建議，盲測與實際時序待驗；前側車 SHA `e1a227fe8fe0ec8dbef6374f4d0f5b489ed5e462ad4a7b7c5d3551f94ef85d8b`、本版 SHA `5b5638987084d54415502542b17d4a3d7948b4a00d396c987e5359d25faca5d1`。
 
@@ -64,17 +64,17 @@
 
 2026-12-18 合入已接受 2 段 Kore p2 至主稿，保留原 Aoede 音檔及 p3；新 ID 為提案，進度相容待驗。[證據](kore-p2-main-merge-evidence.json) SHA `fcf8d3292e288203a533d42c5c8eb02c7e1b9645b2842b5a52eeb5176659ccba`、scene SHA `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`，移回 evidence 所列原 phrasing 可逐 bytes 還原前版；隔離 validator 前後 exit 1/1，仍不可發布。
 
-合流後側車版本綁定：[可逆證據](kore-p2-sidecar-rebind.json) SHA `3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0`；現行 scene `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`、側車 `84ccac2643ae22ccfb24759edd8b39f633e46ca39ec0efdaffd5f2b39528d09e`。此前各 pin／receipt 均為固定歷史版本，使用者決議範圍不擴張；題前答後及其他已決未改。
+合流後側車版本綁定：[可逆證據](kore-p2-sidecar-rebind.json) SHA `3f2543d39f8e47ac83b3553badf69d308af1265a3212d53922b6d35979b45ba0`；當時歷史 scene `0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2`、側車 `84ccac2643ae22ccfb24759edd8b39f633e46ca39ec0efdaffd5f2b39528d09e`。此前各 pin／receipt 均為固定歷史版本，使用者決議範圍不擴張；題前答後及其他已決未改。
 
 2026-12-18 官方一手來源核對：資格確認書與マイナ保険証並非必然互斥；[三語答後修訂候選](insurance-explanation-overlap-candidate-2026-12-18.json) SHA `8fece59bbc220f2a3d353057cd9a4bb42ec6a9f910da9ad9152d9195afbfbacf` 避免「其他人」排他暗示，原已審文字與音訊不改。限日本相關條件，專業、使用者及母語仍待審。
 
 
-回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2，現版 d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2，當時歷史版 d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 
-回應音檔接線（已接受 p2 隔離副本）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5，現版 b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733。詳見 `accepted-p2-isolated-2026-12-18/response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+回應音檔接線（已接受 p2 隔離副本）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 81e6d9cd8c5ca6159ff88559224e60efdb85f1313560c6effba2f5e0749371c5，當時歷史版 b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733。詳見 `accepted-p2-isolated-2026-12-18/response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
-以下回應接線的側車 SHA 為當時歷史版本；現行側車 SHA 見下一段。
+以下回應接線的側車 SHA 均為各自歷史版本；現行側車 SHA 見文末。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 1a5b46774b2ba15f17a3b450c24f936074695bedbb0c44d349e41c9ce76561f5）；側車 `review-sidecar.json` SHA-256 4efc7c6cf2af63530be3fa6aa8df3e5b96b7ce0d68a6210add9237b5574144f6。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用；寄卡 p3 仍待審。
 
@@ -82,9 +82,9 @@
 
 p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排不是原始採用事實。
 
-11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 66d2b45ff54f3d3cfe029e41a24a5f15d53babf18fd10197e91cd0b66dc3b0f4。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+11 題用戶建議決定的當時歷史主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；當時歷史側車 SHA-256 66d2b45ff54f3d3cfe029e41a24a5f15d53babf18fd10197e91cd0b66dc3b0f4。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
 
-### 12/20 新問法草稿 ID 與現版綁定
+### 12/20 新問法草稿 ID 與當時版本綁定（歷史）
 
 四句的[整合及反向還原證據](../four-phrasing-draft-id-integration-2026-12-20/evidence.json) SHA `bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1`；此前各工作稿及側車 pin 均屬各自歷史版本，保留原證據，不自動擴大審稿範圍。
 
@@ -92,12 +92,21 @@ p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排�
 
 已接受 p2 旁支現行 SHA `fba5210550cc0db35b056c64f6ae28924dce91bcd0e00c59f33c1b274f4988e9`；本輪新增 `clinic-reception.wait.draft-new-1d1fd0bca17a`，移除該 ID 可還原原版 JSON。
 
-現行 [review-sidecar.json](review-sidecar.json) SHA `53abfb17144530d1a453b311bdd3cbf5e762d7b16d3fcaad2d280d907a5639cf`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
+當時歷史 review-sidecar.json SHA `53abfb17144530d1a453b311bdd3cbf5e762d7b16d3fcaad2d280d907a5639cf`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
 
 ## 2026-12-21 固定來源角色與語速資料
 
-現行主稿 SHA `7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27`（前版 `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`）；schema 3/revision 不變。首診與下次預約兩題來源明示櫃台職員，六句加 staff；其餘不推定職員。七題 p1/p2 共14句依固定清冊加 normal／無音床，其中兩段是使用者已接受的 Kore p2，1.0 為合成請求值、非聲學實測；所有 p3 原樣保留。wait 新 p3 仍無音、未把乾聲冒充混音；最新保險文案及提案選項 ID 不變。
+當時歷史主稿 SHA `7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27`（現行版本見下方）（前版 `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`）；schema 3/revision 不變。首診與下次預約兩題來源明示櫃台職員，六句加 staff；其餘不推定職員。七題 p1/p2 共14句依固定清冊加 normal／無音床，其中兩段是使用者已接受的 Kore p2，1.0 為合成請求值、非聲學實測；所有 p3 原樣保留。wait 新 p3 仍無音、未把乾聲冒充混音；最新保險文案及提案選項 ID 不變。
 
-[逐筆證據](reviewed-roles-metadata-integrated-2026-12-21/evidence.json) SHA `4ae295fbe5995340dc3ad9fc0479f63fc77eac1d539d06436551cdcab82430e2`；現行側車 SHA `19ef5c63bcb652d414b20a433739d5f38715eba5a7f59c5e0824070e294d7b44`。歷史稿、側車、README 與 56 個原音 bytes 均保留；歷史收件不擴為新角色、UI 或音權審核。固定 e2272e6 validator 使用原音、無詞表，前 65／後 34 項均 exit 1；本稿不可發布，題前角色顯示／盲測、音權、ID與進度、App 均待驗；未播放或解碼。
+[逐筆證據](reviewed-roles-metadata-integrated-2026-12-21/evidence.json) SHA `4ae295fbe5995340dc3ad9fc0479f63fc77eac1d539d06436551cdcab82430e2`；當時歷史側車 SHA `19ef5c63bcb652d414b20a433739d5f38715eba5a7f59c5e0824070e294d7b44`（現行版本見下方）。歷史稿、側車、README 與 56 個原音 bytes 均保留；歷史收件不擴為新角色、UI 或音權審核。固定 e2272e6 validator 使用原音、無詞表，前 65／後 34 項均 exit 1；本稿不可發布，題前角色顯示／盲測、音權、ID與進度、App 均待驗；未播放或解碼。
 
 既有 11 題整合、Kore 旁支與 wait 草稿 ID 的各自來源 pin 保留歷史；本次移除新增欄位可完整還原前版 `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`，不將原收件延伸為新欄位審核，也未將旁支當成現行主稿。
+
+
+## 2026-12-21 資格確認書詞卡顯示限制
+
+三種問法均明示 `資格確認書`；此題唯一正選也包含同一證件名稱，其他選項為學生證或填地址。既有詞卡主詞 `資格確認書`／繁中「健保資格確認書」直接提供可辨正選的資訊，因此保留既有 `health-insurance-eligibility-certificate`，新增 `wordReveal: afterResolution`，提案題目解決後顯示；實際 UI／跳過時序仍待驗。此提案不把題級原收件、既有詞條或使用者母語審核擴為新顯示時序已通過，不判定個人的保險資格。
+
+主稿從歷史 schema 3 `7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27` 更新為隔離 schema 4 `975f09c13cb58ea5026886fe2a10a267d9b1a0e406407c961bff9632b4718a5f`；側車從 `19ef5c63bcb652d414b20a433739d5f38715eba5a7f59c5e0824070e294d7b44` 更新為 `38f7931292c549ae34f655cbb61436c0ad056bf670892d17dbe72a905c79bd7d`。所有題目前提、原醫療解說、選項與 ID、56 段原音、revision 均不變；歷史 p2 副本及各 receipt/pin 保留。逐項來源、1452／1452 公開日語快照、反向比對及驗證見[證據](reviewed-insurance-after-resolution-2026-12-21/evidence.json)，SHA `4e2e1f24f654b5e8ccf4df01fbd3463cf98e1d870a2d66bf50f8ea8fec8d763a`。
+
+固定 806df39 驗證器及 56 原音前／後均 exit 1、各 34 項；錯誤訊息中的允許角色清單隨 schema 改變，不能宣稱日誌完全相同。歷史角色驗證器只驗封存舊 scene/sidecar。詞圖原 bytes、圖片權利、讀屏／盲測、兩端完整流程及進度相容均未驗；wait 改寫 p3 尚無混音，其他題目詞條和來源問題仍在。afterResolution 依賴兩端草稿功能，schema4 shelf 關，**不可發布**；未播放或解碼音訊。

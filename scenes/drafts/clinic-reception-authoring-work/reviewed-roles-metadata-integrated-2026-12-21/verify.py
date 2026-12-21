@@ -22,7 +22,10 @@ for row in e['changes']:
   req(q['id'] in ('clinic-reception.first-visit','clinic-reception.next') and z.pop('speaker')=='staff' and row['speaker_context']==s['context'] and 'staff member speaks' in s['context']['en'] and '職員' in s['context']['zh-Hant'],'staff context')
 req(rev==b and a['revision']==b['revision'] and a['schemaVersion']==b['schemaVersion']==3,'reversal');req(len(e['all_prior_audio_sha256'])==56,'audio count')
 for n,v in e['all_prior_audio_sha256'].items():req(sha(P/'audio'/n)==v,'old audio '+n)
-now=json.loads((P/'review-sidecar.json').read_text());r=now.pop('reviewed_roles_metadata_2026_12_21');req(now==side and r['evidence_sha256']==sha(D/'evidence.json') and r['current_scene_sha256']==e['after_scene_sha256'],'sidecar')
+now=json.loads((P/'review-sidecar.json').read_text())
+if 'reviewed_insurance_after_resolution_2026_12_21' in now:
+ archived=P/'reviewed-insurance-after-resolution-2026-12-21/sidecar-before.json';req(sha(archived)=='19ef5c63bcb652d414b20a433739d5f38715eba5a7f59c5e0824070e294d7b44','historical sidecar pin');now=json.loads(archived.read_text());print('checking archived historical sidecar only; current sidecar not verified')
+r=now.pop('reviewed_roles_metadata_2026_12_21');req(now==side and r['evidence_sha256']==sha(D/'evidence.json') and r['current_scene_sha256']==e['after_scene_sha256'],'sidecar')
 for label,path in [('before',D/'scene-before.json'),('after',selected)]:
  with tempfile.TemporaryDirectory() as tmp:
   t=Path(tmp);shutil.copyfile(path,t/'clinic-reception.json');shutil.copytree(P/'audio',t/'audio');r=subprocess.run(['node',str(D/'validator-e2272e6.mjs'),'--dir',tmp,'--allow-schema4'],capture_output=True,text=True);out=(f'exit {r.returncode}\n'+r.stdout+r.stderr).encode();req(r.returncode==1 and out==(D/f'validator-{label}.log').read_bytes() and sha(D/f'validator-{label}.log')==e['validator'][label]['sha256'],'validator '+label)

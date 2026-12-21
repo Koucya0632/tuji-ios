@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "clinic-reception",
   "revision": 1,
   "destination": "japan",
@@ -169,7 +169,8 @@
       "kind": "listening",
       "wordIds": [
         "health-insurance-eligibility-certificate"
-      ]
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "clinic-reception.form",
