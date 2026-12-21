@@ -53,14 +53,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-01.draft-p1",
           "audio": "ward-office-move-in.move-01.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "新宿区への転入届ですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-01.draft-p2",
           "audio": "ward-office-move-in.move-01.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "転入の届け出でよろしいですか。",
@@ -69,7 +75,8 @@
           "ambience": true,
           "id": "ward-office-move-in.move-01.draft-p3",
           "audio": "ward-office-move-in.move-01.draft-p3.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "response": {
@@ -125,13 +132,19 @@
           "text": "在留カードを見せてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-02.draft-p1",
-          "audio": "ward-office-move-in.move-02.draft-p1.mp3"
+          "audio": "ward-office-move-in.move-02.draft-p1.mp3",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "在留カードをお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-02.draft-p2",
-          "audio": "ward-office-move-in.move-02.draft-p2.mp3"
+          "audio": "ward-office-move-in.move-02.draft-p2.mp3",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "在留カードをお預かりできますか。",
@@ -139,7 +152,8 @@
           "speed": "fast",
           "ambience": true,
           "id": "ward-office-move-in.move-02.draft-p3",
-          "audio": "ward-office-move-in.move-02.draft-p3.mp3"
+          "audio": "ward-office-move-in.move-02.draft-p3.mp3",
+          "speaker": "staff"
         }
       ],
       "response": {
@@ -199,14 +213,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-03.draft-p1",
           "audio": "ward-office-move-in.move-03.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "こちらに新住所をご記入ください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-03.draft-p2",
           "audio": "ward-office-move-in.move-03.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "新しいご住所をここにお願いします。",
@@ -215,7 +235,8 @@
           "ambience": true,
           "id": "ward-office-move-in.move-03.draft-p3",
           "audio": "ward-office-move-in.move-03.draft-p3.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "response": {
@@ -270,14 +291,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-04.draft-p1",
           "audio": "ward-office-move-in.move-04.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "世帯主はあなたご自身ですか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-04.draft-p2",
           "audio": "ward-office-move-in.move-04.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "ご本人が世帯主でよろしいですか。",
@@ -286,7 +313,8 @@
           "ambience": true,
           "id": "ward-office-move-in.move-04.draft-p3",
           "audio": "ward-office-move-in.move-04.draft-p3.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "response": {
@@ -342,13 +370,19 @@
           "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-05.draft-p1",
-          "audio": "ward-office-move-in.move-05.draft-p1.mp3"
+          "audio": "ward-office-move-in.move-05.draft-p1.mp3",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "国保の手続きは、あちらの窓口へどうぞ。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-05.draft-p2",
-          "audio": "ward-office-move-in.move-05.draft-p2.mp3"
+          "audio": "ward-office-move-in.move-05.draft-p2.mp3",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "国民健康保険については、あちらでお手続きください。",
@@ -356,7 +390,8 @@
           "speed": "fast",
           "ambience": true,
           "id": "ward-office-move-in.move-05.draft-p3",
-          "audio": "ward-office-move-in.move-05.draft-p3.mp3"
+          "audio": "ward-office-move-in.move-05.draft-p3.mp3",
+          "speaker": "staff"
         }
       ],
       "response": {
@@ -413,14 +448,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-06.draft-p1",
           "audio": "ward-office-move-in.move-06.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "マイナンバーカードの申請方法をご案内しましょうか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "ward-office-move-in.move-06.draft-p2",
           "audio": "ward-office-move-in.move-06.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "マイナンバーカードの申請の説明は必要ですか。",
@@ -429,7 +470,8 @@
           "ambience": true,
           "id": "ward-office-move-in.move-06.draft-p3",
           "audio": "ward-office-move-in.move-06.draft-p3.mp3",
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "response": {

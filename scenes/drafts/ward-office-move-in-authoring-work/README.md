@@ -59,8 +59,14 @@
 
 p1 清晰度與首練適用性未逐段聽審；安排非原始採用事實，語用與母語待核。
 
-11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 f0f0e0ef4db59a7b17ff3cc10298a19a7fef74d06a5a4eade643b490d043f67e。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+11 題用戶建議決定的當時主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；當時側車 SHA-256 f0f0e0ef4db59a7b17ff3cc10298a19a7fef74d06a5a4eade643b490d043f67e。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
 
 ward-office-move-in 一題首練／複習為內容部新提案，不是來源標記，其他題沿用既有狀態；見 `accepted-content-role-evidence-2026-12-18.json` SHA-256 96fa5087a411bdd2eebff032dbbc788711e0fd647d3708fea903e36fbf86b2b3，側車 SHA-256 3a87b6a5d5602e2bc1d885ce1a85c9a2390080edfffc0766ba040bb0b97ce1e7。可反向還原，母語、聽審與正式 App 未驗。
 
 題前已指定新宿，三句均指轉入；p2 明說新宿而其他兩句未重述，語用待母語核。 p1 清晰及首練適用性未逐段聽審，非用戶指定排序，母語與權利/App 待核。
+
+## 2026-12-21 區役所窗口角色及正常音訊資料
+
+現行工作稿 SHA `7f2d5c625385c50930e87f6cfb0b2820023c7e1a1cff5a7998e8a5eb73714128`（歷史 `2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd`），schema 3/revision 不變；同版來源六題皆為區役所窗口，18句標既有 staff。12段 p1/p2 依固定清冊記載補 normal／無音床，move-02 兩句為已採讀音修訂乾聲；p3 原樣，move-02/05 的首練／複習角色未猜。來源文字、最新制度說明與選項 ID 不改；音訊請求與製作紀錄非新聽審或聲學測量。
+
+[逐句證據](reviewed-staff-normal-integrated-2026-12-21/evidence.json) SHA `ff03faffd853dbce4cb8e3604712a071b471759e2ff0ba448885a2e462e4b682`；側車現行 SHA `e85f45bad7213ff99a421a0b7941087f57387924c9736abae3650d6691d628ab`。舊稿、側車、README、46 音檔 bytes 均保留；原題級收件不擴為角色、聲音、UI 或權利採用。固定 e227 validator 全部音檔、無詞表前 59／後 25 項，均 exit 1；仍不可發布，時序、ID/進度、權利及 App 均待審，未播或解碼音訊。

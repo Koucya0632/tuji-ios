@@ -1816,5 +1816,12 @@
     "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
     "excluded": "本次僅評估已採新版此題",
     "limitations": "題前已指定新宿，三句均指轉入；p2 明說新宿而其他兩句未重述，語用待母語核。 p1 實際清晰度與首練適用性未逐段聽審；非用戶指定排序，母語及權利/App待核。"
+  },
+  "reviewed_staff_normal_2026_12_21": {
+    "evidence_path": "reviewed-staff-normal-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "ff03faffd853dbce4cb8e3604712a071b471759e2ff0ba448885a2e462e4b682",
+    "prior_scene_sha256": "2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd",
+    "current_scene_sha256": "7f2d5c625385c50930e87f6cfb0b2820023c7e1a1cff5a7998e8a5eb73714128",
+    "scope": "historical receipts remain scoped to original question versions; role and source metadata are authoring proposals"
   }
 }
