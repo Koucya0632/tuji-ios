@@ -258,7 +258,8 @@ struct WordDetailSections: View {
     private func examplesCard(_ examples: [WordExample]) -> some View {
         VStack(spacing: Space.s3) {
             ForEach(Array(examples.prefix(3).enumerated()), id: \.offset) { _, ex in
-                let sentence = ex.target ?? (word.language(in: self.session) == .ja ? "" : ex.en)
+                let subject = SpokenWord.example(ex, language: word.language(in: self.session))
+                let sentence = subject.text
                 VStack(alignment: .leading, spacing: Space.s1) {
                     HStack(alignment: .top, spacing: Space.s2) {
                         InteractiveSentenceText(
@@ -270,10 +271,7 @@ struct WordDetailSections: View {
                         .foregroundStyle(.tujiInk)
                         Spacer(minLength: Space.s2)
                         PronunciationButton(
-                            subject: .sentence(
-                                sentence,
-                                language: word.language(in: self.session)
-                            ),
+                            subject: subject,
                             size: 32
                         )
                     }

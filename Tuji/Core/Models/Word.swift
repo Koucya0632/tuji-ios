@@ -391,6 +391,8 @@ struct WordExample: Codable, Hashable {
     let translations: [String: String]?
     let cefrLevel: String?
     let sortOrder: Int?
+    /// This example's own clips, keyed by locale; absent in older payloads.
+    let audioUrls: [String: String]?
     /// The sentence split into tappable 詞塊, glossed in the requested UI
     /// language. Optional and often absent: an un-annotated sentence renders as
     /// the plain text it always was. Ask `SentenceAnnotation.spans(_:for:)`
