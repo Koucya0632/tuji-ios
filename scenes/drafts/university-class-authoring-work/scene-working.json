@@ -52,7 +52,8 @@
           "id": "university-class.roll-call.draft-p1",
           "audio": "university-class.roll-call.draft-p1.mp3",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "林さん、出席していますか。",
@@ -60,7 +61,8 @@
           "id": "university-class.roll-call.draft-p2",
           "audio": "university-class.roll-call.draft-p2.mp3",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "林さん、来ていますか。",
@@ -68,7 +70,8 @@
           "id": "university-class.roll-call.draft-p3",
           "audio": "university-class.roll-call.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "teacher"
         }
       ],
       "response": {
@@ -127,7 +130,8 @@
           "audio": "university-class.handouts.p1.mp3",
           "role": "first",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "このプリントを後ろの人に回してください。",
@@ -136,7 +140,8 @@
           "audio": "university-class.handouts.p2.mp3",
           "role": "review",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "講義のプリントを後ろへ回してください。",
@@ -145,7 +150,8 @@
           "audio": "university-class.handouts.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "teacher"
         }
       ],
       "explanation": {
@@ -205,7 +211,8 @@
           "id": "university-class.page.draft-p1",
           "audio": "university-class.page.draft-p1.mp3",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "十二ページを開けてください。",
@@ -213,7 +220,8 @@
           "id": "university-class.page.draft-p2",
           "audio": "university-class.page.draft-p2.mp3",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "教科書の十二ページを開きましょう。",
@@ -221,7 +229,8 @@
           "id": "university-class.page.draft-p3",
           "audio": "university-class.page.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "teacher"
         }
       ],
       "response": {
@@ -281,7 +290,8 @@
           "audio": "university-class.pairs.draft-p1.mp3",
           "role": "first",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "二人ずつ組んでください。",
@@ -290,7 +300,8 @@
           "audio": "university-class.pairs.draft-p2.mp3",
           "role": "review",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "二人でペアを作ってください。",
@@ -299,7 +310,8 @@
           "audio": "university-class.pairs.draft-p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "teacher"
         }
       ],
       "response": {
@@ -356,7 +368,8 @@
           "audio": "university-class.submission.draft-p1.mp3",
           "role": "first",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "金曜の午後五時までにポータルからレポートを提出してください。",
@@ -365,7 +378,8 @@
           "audio": "university-class.submission.draft-p2.mp3",
           "role": "review",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
@@ -374,7 +388,8 @@
           "audio": "university-class.submission.draft-p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "teacher"
         }
       ],
       "response": {
@@ -433,7 +448,8 @@
           "audio": "university-class.questions.draft-p1.mp3",
           "role": "first",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "質問は授業が終わってから聞いてください。",
@@ -442,7 +458,8 @@
           "audio": "university-class.questions.draft-p2.mp3",
           "role": "review",
           "speed": "normal",
-          "ambience": false
+          "ambience": false,
+          "speaker": "teacher"
         },
         {
           "text": "質問があれば、授業後にお願いします。",
@@ -451,7 +468,8 @@
           "audio": "university-class.questions.draft-p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "teacher"
         }
       ],
       "response": {

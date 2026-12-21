@@ -67,10 +67,17 @@ p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採�
 
 [證據](reviewed-handouts-action-2026-12-21/evidence.json) SHA `fd1ae5c7f8feae8600bdec074812e989b92417ac46432acec1774986425b4aae`，scene SHA `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227`，sidecar SHA `eb19015d5f81fb4eb80317b67bbf7a555bcb33c557908000bff5548697eaabe7`。完整既有音檔驗證前後 exit 1，分別 62／61 項；先前版本與驗證紀錄為歷史。
 
-## 2026-12-21 一般語速來源資料整合
+## 2026-12-21 一般語速來源資料整合（歷史版本）
 
-現行場面 SHA `28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e`（前版 `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227`），schema 4、revision 未變；依固定 student-media 清冊與產製腳本，6 題 12 段 p1/p2 補 normal／無音床，並非實測速度或聽審。教師角色與 roll-call/page 未決角色不猜；既有 handouts action、原文及 p3 未改。42 個既有音檔 SHA 與歷史稿、側車及 README 保存於[證據包](reviewed-normal-audio-integrated-2026-12-21/evidence.json)，SHA `01d2dff149d0fe1d05393b008fd409ee1f1a6e040664ee9e49c535250277eed9`；現行側車 SHA `95e709af05232b12363f82f3b99866f075654f88414ba89dbddc98a665fca4eb`。題級收件只限原版本，未擴大為新 metadata、聲音或 UI 採用。
+當時場面 SHA `28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e`（前版 `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227`），schema 4、revision 未變；依固定 student-media 清冊與產製腳本，6 題 12 段 p1/p2 補 normal／無音床，並非實測速度或聽審。當時教師角色與 roll-call/page 未決角色不猜；後續教師角色見下文。既有 handouts action、原文及 p3 未改。42 個既有音檔 SHA 與歷史稿、側車及 README 保存於[證據包](reviewed-normal-audio-integrated-2026-12-21/evidence.json)，SHA `01d2dff149d0fe1d05393b008fd409ee1f1a6e040664ee9e49c535250277eed9`；當時側車 SHA `95e709af05232b12363f82f3b99866f075654f88414ba89dbddc98a665fca4eb`。題級收件只限原版本，未擴大為新 metadata、聲音或 UI 採用。
 
 固定 e2272e6 驗證器使用原音及未提供詞表，前 61／後 37 項、皆 exit 1；本稿不可發布，動作時序/詞條/語音權利/ID與進度待驗；未播或解碼音訊。
 
 既有 `reviewed-handouts-action-2026-12-21` 的 scene pin `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227` 為角色資料整合前的歷史版本；本次反向移除 12 組資料可還原該版，講義動作及其他欄位未變。原題級收件或既有動作審查不自動擴為新增音訊資料、App 時序或發布驗收。
+
+
+### 課堂教師角色（2026-12-21）
+
+固定 draft-v6 場景角色明載授課老師，六題十八句依同題文字、聲線與音檔 SHA 填 `teacher`；handouts 已採座位前提及答後動作保留，其他內容、問法排序、音檔、schema4／revision 不變。題級收件不等於使用者逐欄審過角色、聲音、權利或 UI；新角色 App 對應尚待獨立審查，shelf 關、不可發布。
+
+[證據](reviewed-teacher-integrated-2026-12-21/evidence.json) SHA `5d99d8a5036bb55d8038b030cbf338adad3a0af56cc2fe8360e4aa7eb1f3e9ad`；前 scene `28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e`，現 scene `55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53`；前側車 `95e709af05232b12363f82f3b99866f075654f88414ba89dbddc98a665fca4eb`，現側車 `a59fed604146ae68779e1e4a5385186e7c826fb30413d94ce92ef6487c62ba87`。固定 iOS a2f8c9b 驗證器與全部既有音檔，前後 exit 1，分別 37／19 項；舊 pin 只屬歷史版本。

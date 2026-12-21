@@ -1399,5 +1399,12 @@
     "prior_scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
     "current_scene_sha256": "28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e",
     "scope": "source production metadata is a proposal; historical receipts remain scoped to prior question versions"
+  },
+  "reviewed_teacher_integrated_2026_12_21": {
+    "evidence_path": "reviewed-teacher-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "5d99d8a5036bb55d8038b030cbf338adad3a0af56cc2fe8360e4aa7eb1f3e9ad",
+    "prior_scene_sha256": "28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e",
+    "current_scene_sha256": "55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53",
+    "scope": "六題18句授課老師來源角色，題級收件不擴為角色/音權/UI 驗收。"
   }
 }
