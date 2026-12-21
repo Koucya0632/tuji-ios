@@ -1,5 +1,9 @@
 # konbini-cashier-shift：結構化內容工作包
 
+**現行狀態：schema 4 工作稿已加入 18 句 customer；不可發布，詳見文末整合紀錄。校準最終混音與免重聽維持原採用範圍。**
+
+**以下兩段為角色合流前的歷史說明。**
+
 **不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為可編輯未完成 schema 3 稿；題前／答後、原版本、回應譯文、畫面與動作保存在 `review-sidecar.json`，不可直接拿整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 固定同版受審資料 SHA `b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a`；隔離來源候選 SHA `7a2166d5a2d8f0a0e9f9ac02538330b700e20472a23071908c488c58b90848e5`。本包有 6 題，逐題對照原收件及來源版本；便利商店以獨立校準整合 v2 和其題級受審交接對照，不混為其他 30 場收件。外層受審三語選項優先，歷史 ID 和新賦 ID 不混同，題目 ID 不變。使用已獨審校準整合 v2；顧客說話角色不在現行 enum，因此未填 speaker。校準已確認最終混音與免重聽範圍保留，不由題級採用推定其他音檔審聽。
@@ -32,3 +36,9 @@
 ## 2026-12-18 標題摘要
 
 使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `bd984bb36765016f14aa276da7bbf625a1f78abcfa2e1443c30b5caae589a83f`，現行 SHA `99d48aa62d76f748f23e0526fab1f235af8ca4fcdc86d74c2fe31ab3bfae80d7`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `c44cc92f7f09f0fe072d00ffe9424c5e42ac30c8c82f120751bc2c794256b3d8`，exit 1。不可發布，待獨立複核。
+
+## 2026-12-21 顧客角色整合至工作稿
+
+主稿從歷史 `99d48aa62d76f748f23e0526fab1f235af8ca4fcdc86d74c2fe31ab3bfae80d7` 更新為 `113c3649e70903dda28b7059b0dc0b3840df20b1ee557d35dc1987cc41b1bc73`，schema 3→4、revision 不變；18 句依來源加入 customer，去除角色並還原 schema 後等於舊稿。舊稿、側車及 README 保存於 [證據目錄](reviewed-customer-integrated-2026-12-21/)，24 個舊音 bytes 保留；原題級收件只適用各自版本，不推定新角色或聲音獲採用。
+
+[逐句證據](reviewed-customer-integrated-2026-12-21/evidence.json) SHA `89601c06a54ff8a8474e8b623e7c9e211a0fab62e084958bd698f2504fc87a3d`；現行 sidecar SHA `1ff4c080ea3e8421a33b4c71f6bcd610590150fa694c6752c7b657ce8c65281d`，先前 pin 為歷史。固定 e2272e6 驗證器以全部 24 段音及未提供詞表在臨時目錄執行，前 22／後 4 項，均 exit 1。角色為內容提案，仍待獨立審查、素材權利、App 時序與進度相容驗證；未播或解碼音訊，不得發布。

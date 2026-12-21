@@ -2219,5 +2219,12 @@
         }
       }
     }
-  ]
+  ],
+  "reviewed_customer_integrated_2026_12_21": {
+    "evidence_path": "reviewed-customer-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "89601c06a54ff8a8474e8b623e7c9e211a0fab62e084958bd698f2504fc87a3d",
+    "prior_scene_sha256": "99d48aa62d76f748f23e0526fab1f235af8ca4fcdc86d74c2fe31ab3bfae80d7",
+    "current_scene_sha256": "113c3649e70903dda28b7059b0dc0b3840df20b1ee557d35dc1987cc41b1bc73",
+    "scope": "historical receipts remain limited to their reviewed versions; role mapping is authoring proposal, not audio or UI approval"
+  }
 }
