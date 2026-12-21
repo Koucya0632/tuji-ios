@@ -11,3 +11,5 @@ iOS 工作樹 HEAD `aa374ec0b06e7bb3d7ece047298654922cde4855` 的 `Tuji/Core/Sce
 一般／-O audit.py 均重現固定 inventory。再在臨時目錄從內容 HEAD 匯出分群及 18 稿、加 audit 與 inventory 複本，兩模式通過；臨時一個 scene 末尾加空白後兩模式均因固定輸出不同拒絕。此負控靠結果中的原稿 hash 改變被拒，而不是逐份源稿在讀取前以既定 hash 拒絕。盤點目錄當時是否提交不影響這個臨時複本測試，但乾淨檢出須提供 audit／inventory。presence 掃描把 key 存在但 null／空值也算存在；非 null 部分語音才算 incomplete，不檢 enum、型別、資料實際有效性、合法 screen-only、音檔存在或聽感，也不驗完整 validator。
 
 母語、制度、圖片音訊權利、聲線與聽審、實機播放與無障礙、詞條和使用者採用均待辦。未訪受阻素材或播放音檔，未修改場面或正式資料。
+
+補充計數單位：逐筆 phrasing 物件算缺 key，無另按題去重：58 筆缺 speaker 對應 20 個唯一題 ID／58 個唯一 phrasing ID；speed 缺 9 筆對應 6 題／9 個唯一 phrasing ID，ambience 同為 9 筆、6 題／9 個唯一 phrasing ID。語音三欄以 `z.get(k) is not None` 逐問計數，三欄恰有一至兩個非 null 才算不全；兩筆分別是 clinic-reception.wait 的 `clinic-reception.wait.draft-new-1d1fd0bca17a` 和 part-time-job-interview.residence-oral-confirmation 的 `part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95`，均僅 text 非 null、各屬不同題。所有數字是 presence／非 null 檢查，並非兩端實際解碼結論，也不推斷應補何值。
