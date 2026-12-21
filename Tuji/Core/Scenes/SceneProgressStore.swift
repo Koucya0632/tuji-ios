@@ -15,7 +15,7 @@ final class SceneProgressStore {
     static let shared = SceneProgressStore()
 
     private(set) var accountId: UUID?
-    /// False after a failed read: the on-disk book must not be overwritten.
+    /// True after a failed read: the on-disk book must not be overwritten.
     private(set) var progressReadFailed = false
     /// Invalidates sessions whenever account ownership changes.
     private(set) var ownerEpoch = UUID()
@@ -55,10 +55,25 @@ final class SceneProgressStore {
     /// Load `account`'s book. Safe to call on every appearance: the same
     /// account is a no-op, so an unsaved edit is never read back over.
     func use(account: UUID) {
-        guard account != self.accountId || self.progressReadFailed else { return }
+        guard account != self.accountId else { return }
+        let previousEpoch = self.ownerEpoch
         self.invalidatePractice()
+        guard self.ownerEpoch == previousEpoch else { return }
         self.ownerEpoch = UUID()
         self.accountId = account
+        self.load(account: account)
+    }
+
+    /// A retry belongs to the failed account and exact owner generation that requested it.
+    func retryRead(account: UUID, ownerEpoch: UUID) {
+        guard self.progressReadFailed, self.accountId == account, self.ownerEpoch == ownerEpoch else { return }
+        self.invalidatePractice()
+        guard self.progressReadFailed, self.accountId == account, self.ownerEpoch == ownerEpoch else { return }
+        self.ownerEpoch = UUID()
+        self.load(account: account)
+    }
+
+    private func load(account: UUID) {
         do {
             self.book = try self.read(account) ?? SceneProgressBook()
             self.progressReadFailed = false
@@ -94,7 +109,9 @@ final class SceneProgressStore {
 
     /// Sign-out. The book in memory is the signed-out account's; its file stays.
     func reset() {
+        let previousEpoch = self.ownerEpoch
         self.invalidatePractice()
+        guard self.ownerEpoch == previousEpoch else { return }
         self.ownerEpoch = UUID()
         self.accountId = nil
         self.progressReadFailed = false

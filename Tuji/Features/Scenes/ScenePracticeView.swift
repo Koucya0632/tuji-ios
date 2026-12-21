@@ -157,9 +157,14 @@ struct ScenePracticeView: View {
         }
         let store = self.progressStore
         // An old error page must not switch a later account back on retry.
-        if isRetry,
-           !self.isVisible || store.accountId != user.id || store.ownerEpoch != self.failedOwnerEpoch { return }
-        store.use(account: user.id)
+        if isRetry {
+            guard self.isVisible, let failedOwnerEpoch = self.failedOwnerEpoch,
+                  store.accountId == user.id, store.ownerEpoch == failedOwnerEpoch
+            else { return }
+            store.retryRead(account: user.id, ownerEpoch: failedOwnerEpoch)
+        } else {
+            store.use(account: user.id)
+        }
         self.progressReadFailed = store.progressReadFailed
         self.failedOwnerEpoch = store.progressReadFailed ? store.ownerEpoch : nil
         guard !store.progressReadFailed else { return }

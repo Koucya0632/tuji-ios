@@ -15,7 +15,10 @@ final class HostModel {
     var showErrorPage = true
     var responseCalls = 0
     private var request = 0
-    var requestCount: Int { request }
+    var requestCount: Int {
+        request
+    }
+
     init() {
         let url = Bundle.main.url(forResource: "au-tutorial-action-schema4", withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
@@ -199,6 +202,9 @@ struct IsolatedSceneHost: App {
                         Button("repair fixture") {
                             try! JSONEncoder().encode(SceneProgressBook()).write(to: model.progressFile)
                         }.accessibilityIdentifier("repair-fixture")
+                        Button("repeat same account") {
+                            model.store.use(account: model.account)
+                        }.accessibilityIdentifier("repeat-fixture-account")
                         Button("switch fixture account") {
                             model.store.use(account: UUID())
                             model.store.use(account: model.account)

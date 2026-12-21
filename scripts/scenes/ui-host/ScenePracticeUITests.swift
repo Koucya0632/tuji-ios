@@ -54,6 +54,7 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertFalse(app.buttons["scene-choice-a"].exists)
         XCTAssertTrue(app.staticTexts["fake-response-calls"].label.contains("0"))
         XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        app.buttons["repeat-fixture-account"].tap()
         app.buttons["repair-fixture"].tap()
         app.buttons["scene-progress-read-retry"].tap()
         XCTAssertTrue(app.buttons["scene-choice-a"].waitForExistence(timeout: 10))
