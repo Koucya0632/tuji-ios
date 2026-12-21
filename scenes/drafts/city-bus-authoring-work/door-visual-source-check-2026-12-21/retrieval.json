@@ -1,0 +1,9 @@
+{
+  "url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "status": 200,
+  "retrieved_at_utc": "2026-12-21T15:39:34.825543+00:00",
+  "sha256": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+  "content_type": "application/json",
+  "total": 1469,
+  "returned": 1469
+}
