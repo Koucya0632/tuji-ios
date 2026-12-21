@@ -1,0 +1,46 @@
+{
+  "scene_before_sha256": "dd7c854237524978966e280a3b95c6f45f3382986953a9831469998bd512e053",
+  "scene_candidate_sha256": "928ff2ea198e5aa745ce249ca89e3ec1a1ba943b2df11ace5985365c7fede366",
+  "sidecar_sha256": "1375829f9d4b268c55b3210a937ef8491ecfc4bd96289b32d0a993cb8adaaa47",
+  "candidate_questions": [
+    "timed-entry-tickets.time-slot",
+    "timed-entry-tickets.ticket-count",
+    "timed-entry-tickets.ticket-type",
+    "timed-entry-tickets.no-reentry",
+    "timed-entry-tickets.large-luggage"
+  ],
+  "receipt_versions": {
+    "timed-entry-tickets.time-slot": "68d98f30a939ca37fb4610d73f3531d773cc6b49d3d6528898fc780f086bca0a",
+    "timed-entry-tickets.ticket-count": "ff3f75e7e2f9a6cc39d87f4a692ae1f70f525a1f928f04078e2a2ea1b496852d",
+    "timed-entry-tickets.ticket-type": "037c7e5043ca0bd0785008067137d64c21c3f8bfcc1dcef3011aaeea8f076a24",
+    "timed-entry-tickets.no-reentry": "f72dd17ced54727f8e51d00ffc337d9ec916d2afe6f9050f1fffb2e736b5e791",
+    "timed-entry-tickets.large-luggage": "00ba28b442aa5c07cd17b23430b902319258ff50b4c95ee5eac775e53b6e4944"
+  },
+  "audio_sha256": {
+    "timed-entry-tickets.large-luggage.p1.mp3": "f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c",
+    "timed-entry-tickets.large-luggage.p2.mp3": "29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9",
+    "timed-entry-tickets.large-luggage.p3.mp3": "5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03",
+    "timed-entry-tickets.large-luggage.response.mp3": "6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163",
+    "timed-entry-tickets.no-reentry.p1.mp3": "14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9",
+    "timed-entry-tickets.no-reentry.p2.mp3": "25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2",
+    "timed-entry-tickets.no-reentry.p3.mp3": "6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9",
+    "timed-entry-tickets.no-reentry.response.mp3": "2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488",
+    "timed-entry-tickets.show-qr.p1.mp3": "6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad",
+    "timed-entry-tickets.show-qr.p2.mp3": "e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36",
+    "timed-entry-tickets.show-qr.p3.mp3": "53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42",
+    "timed-entry-tickets.show-qr.response.mp3": "1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c",
+    "timed-entry-tickets.ticket-count.p1.mp3": "2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9",
+    "timed-entry-tickets.ticket-count.p2.mp3": "a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00",
+    "timed-entry-tickets.ticket-count.p3.mp3": "59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3",
+    "timed-entry-tickets.ticket-count.response.mp3": "94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7",
+    "timed-entry-tickets.ticket-type.p1.mp3": "f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192",
+    "timed-entry-tickets.ticket-type.p2.mp3": "86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270",
+    "timed-entry-tickets.ticket-type.p3.mp3": "58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90",
+    "timed-entry-tickets.ticket-type.response.mp3": "f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9",
+    "timed-entry-tickets.time-slot.p1.mp3": "8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31",
+    "timed-entry-tickets.time-slot.p2.mp3": "21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab",
+    "timed-entry-tickets.time-slot.p3.mp3": "c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8",
+    "timed-entry-tickets.time-slot.response.mp3": "0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072"
+  },
+  "limitations": "isolated proposal; no user review of new UI, five added confirmation steps, possible context clues, screen reader and full leakage testing pending; show-qr excluded; not publishable"
+}
