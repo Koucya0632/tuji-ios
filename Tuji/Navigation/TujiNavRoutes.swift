@@ -89,7 +89,17 @@ private struct SceneDestination: View {
                 switch self.route {
                 case .sceneList: SceneListView(user: self.user)
                 case let .sceneDetail(id): SceneDetailView(sceneId: id, user: self.user)
-                case let .scenePractice(id, route): ScenePracticeView(sceneId: id, routeId: route, user: self.user)
+                case let .scenePractice(id, route):
+                    #if DEBUG
+                    ScenePracticeView(
+                        sceneId: id,
+                        routeId: route,
+                        user: self.user,
+                        playback: SceneDeliveryDemo.audioTestPlayback ?? .live
+                    )
+                    #else
+                    ScenePracticeView(sceneId: id, routeId: route, user: self.user)
+                    #endif
                 default: EmptyView()
                 }
             }

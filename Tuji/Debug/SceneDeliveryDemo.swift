@@ -1,11 +1,42 @@
 #if DEBUG
 import CryptoKit
+import AVFoundation
 import SwiftUI
 
 /// UI-test-only scenario: synthetic silent content from an in-memory remote.
 @MainActor
 struct SceneDeliveryDemo: View {
     private static let remote = SceneDeliveryRemote()
+    /// Generated silence lasts longer than the revision and stop timeouts, so
+    /// natural completion cannot satisfy the UI test's stop assertion.
+    private static let silentClip: URL = {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("scene-test-\(UUID()).caf")
+        let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1)!
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 44_100 * 60)!
+        buffer.frameLength = buffer.frameCapacity
+        let samples = buffer.floatChannelData![0]
+        for i in 0..<Int(buffer.frameLength) {
+            samples[i] = 0
+        }
+        let file = try! AVAudioFile(forWriting: url, settings: format.settings)
+        try! file.write(from: buffer)
+        return url
+    }()
+
+    static var audioTestPlayback: ScenePracticePlayback? {
+        guard ProcessInfo.processInfo.arguments.contains("--scene-audio-access-ui-test") else { return nil }
+        return ScenePracticePlayback(
+            playLine: { line, scene, rate in
+                var fixture = scene
+                fixture.media.files[line.audio] = Self.silentClip
+                return SceneAudio.play(line, in: fixture, rate: rate)
+            },
+            sayReply: ScenePracticePlayback.live.sayReply,
+            playResponse: ScenePracticePlayback.live.playResponse,
+            stop: ScenePracticePlayback.live.stop
+        )
+    }
+
     static var requested: Bool {
         ProcessInfo.processInfo.arguments.contains("--scene-delivery-ui-test")
     }
@@ -53,12 +84,13 @@ struct SceneDeliveryDemo: View {
         }
         .overlay(alignment: .topTrailing) {
             if ProcessInfo.processInfo.arguments.contains("--scene-access-change-ui-test") ||
+                ProcessInfo.processInfo.arguments.contains("--scene-audio-access-ui-test") ||
                 ProcessInfo.processInfo.arguments.contains("--scene-free-change-ui-test")
             {
                 VStack {
                     Button("Change test access") {
                         Task {
-                            let paid = ProcessInfo.processInfo.arguments.contains("--scene-access-change-ui-test")
+                            let paid = !ProcessInfo.processInfo.arguments.contains("--scene-free-change-ui-test")
                             await Self.remote.changeRevision(lifetime: paid)
                             await self.library.refresh(destination: .japan, tier: .free)
                             let scene = self.library.catalog.scene(SceneID(rawValue: "fixture-delivery"))
@@ -66,6 +98,12 @@ struct SceneDeliveryDemo: View {
                         }
                     }
                     if self.revisionReady { Text("Fixture revision 2 ready") }
+                    if ProcessInfo.processInfo.arguments.contains("--scene-audio-access-ui-test"),
+                       let playback = SpeechService.shared.playback
+                    {
+                        if playback.phase == .playing, !playback.usedFallback { Text("Synthetic audio playing") }
+                        if playback.phase == .stopped { Text("Synthetic audio stopped") }
+                    }
                 }
                 .padding(4)
                 .background(.white)
@@ -110,9 +148,21 @@ private actor SceneDeliveryRemote: SceneRemote {
        {"id":"b","text":{"zh-Hant":"Wrong choice","zh-Hans":"Wrong choice","en":"Wrong choice"},"correct":false}],
      "response":{"text":"OK"},"explanation":{"zh-Hant":"Explanation","zh-Hans":"Explanation","en":"Explanation"}}]}
     """#
-    private static let bytes = Data(#"{"packageVersion":1,"scene":\#(scene),"media":[]}"#.utf8)
+    private static let effectiveScene: String = {
+        guard ProcessInfo.processInfo.arguments.contains("--scene-audio-access-ui-test") else { return scene }
+        let spoken = #"""
+        "phrasings":[{"id":"fixture-delivery.q1.p1","role":"first","speaker":"staff","speed":"normal","ambience":false,
+          "text":"Synthetic silence","voice":"test","audio":"silence.caf"}],
+        """#
+        let start = scene.range(of: "\"phrasings\":[")!.lowerBound
+        let end = scene.range(of: "\"choices\":[", range: start..<scene.endIndex)!.lowerBound
+        let content = String(scene[..<start]) + spoken + String(scene[end...])
+        return content.replacingOccurrences(of: "\"kind\":\"screen\"", with: "\"kind\":\"listening\"")
+    }()
+
+    private static let bytes = Data(#"{"packageVersion":1,"scene":\#(effectiveScene),"media":[]}"#.utf8)
     private static let fileName = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() + ".json"
-    private static let freeScene = scene.replacingOccurrences(of: "\"revision\":1", with: "\"revision\":2")
+    private static let freeScene = effectiveScene.replacingOccurrences(of: "\"revision\":1", with: "\"revision\":2")
     private static let freeBytes = Data(#"{"packageVersion":1,"scene":\#(freeScene),"media":[]}"#.utf8)
     private static let freeFile = SHA256.hash(data: freeBytes).map { String(format: "%02x", $0) }.joined() + ".json"
     private static let lifetimeScene = freeScene
