@@ -38,9 +38,10 @@ final class ScenePlaybackLease {
     }
 
     func revoke() {
-        if let request = self.request { self.stop(request) }
+        let request = self.request
         self.request = nil
         self.presentation = nil
+        if let request { self.stop(request) }
     }
 }
 

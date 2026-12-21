@@ -10,6 +10,22 @@ struct Main {
         }
         check(SceneTranscriptLabel.key(for: .japan) == "顯示日文", "Japanese transcript label")
         check(SceneTranscriptLabel.key(for: .australia) == "顯示英文", "Australian transcript label")
+        // The fake stop callback may synchronously start a newer request.
+        var stoppedRequests: [Int] = []
+        var reentrantLease: ScenePlaybackLease?
+        let newerPresentation = UUID()
+        let lease = ScenePlaybackLease { request in
+            stoppedRequests.append(request)
+            if request == 1 { reentrantLease?.retain(2, presentation: newerPresentation) }
+        }
+        reentrantLease = lease
+        lease.retain(1, presentation: UUID())
+        lease.revoke()
+        check(stoppedRequests == [1], "old lease was not revoked")
+        check(lease.request == 2 && lease.presentation == newerPresentation, "new request lost during reentrant stop")
+        lease.revoke()
+        check(stoppedRequests == [1, 2] && lease.request == nil, "new request was not subsequently revoked")
+
         let safety = "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。"
         let safetyHans = "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。"
         func question(_ id: String, includeSafety: Bool) -> [String: Any] {
