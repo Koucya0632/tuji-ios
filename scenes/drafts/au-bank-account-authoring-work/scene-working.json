@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-bank-account",
   "revision": 1,
   "destination": "australia",
@@ -483,7 +483,11 @@
         "text": "Okay, thanks.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-bank-account.app.response.mp3"
-      }
+      },
+      "wordIds": [
+        "app"
+      ],
+      "wordReveal": "afterResolution"
     }
   ],
   "title": {
