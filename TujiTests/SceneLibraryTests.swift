@@ -345,6 +345,75 @@ struct SceneLibraryTests {
     }
 
     @Test
+    func airportBusStableIDsSurviveUpdateRollbackAndOfflineRestart() async throws {
+        defer { self.cleanUp() }
+        func published(_ name: String, sha: String, revision: Int, voiceVersion: String) throws -> Published {
+            let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+                .appendingPathComponent("Fixtures/airport-bus/\(name)")
+            let bytes = try Data(contentsOf: url)
+            #expect(SceneFixture.sha256(bytes) == sha)
+            var root = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            var questions = try #require(root["questions"] as? [[String: Any]])
+            for index in questions.indices {
+                #expect(questions[index]["wordIds"] == nil)
+                questions[index]["wordIds"] = [String]() // Diagnostic only.
+            }
+            root["questions"] = questions
+            root["revision"] = revision
+            let data = try JSONSerialization.data(withJSONObject: root)
+            let scene = try JSONDecoder().decode(PracticeScene.self, from: data)
+            let names = Set(scene.questions.flatMap { q in
+                q.phrasings.compactMap { $0.spoken?.audio } + [q.response.clip?.audio].compactMap(\.self)
+            })
+            #expect(names.count == 24)
+            // Synthetic bytes only; no actual audio is loaded or played.
+            let media = names.sorted().map { name in
+                (name, name.hasSuffix(".p2.mp3") ? "\(voiceVersion) \(name)" : "unchanged \(name)")
+            }
+            return try Published(#require(String(data: data, encoding: .utf8)), media: media)
+        }
+        let oldSHA = "974dc67de51324576b624dea922f65c016b543ace943e1b1a282d2b73ddacfaf"
+        let stableSHA = "13b29d0a2f8e46a6b8f3f9c8674666f257b8cf393b10f089aadd8bae731039b1"
+        let old = try published("pre-voice.json", sha: oldSHA, revision: 1, voiceVersion: "old")
+        let stable = try published("stable.json", sha: stableSHA, revision: 2, voiceVersion: "new")
+        let restored = try published("pre-voice.json", sha: oldSHA, revision: 3, voiceVersion: "old")
+        let airport = SceneID(rawValue: "airport-bus")
+        let clips = old.stored.package.media.filter { $0.name.hasSuffix(".p2.mp3") }.map(\.name)
+        #expect(clips.count == 6)
+        func checkMedia(_ library: SceneLibrary, revision: Int, version: String) throws {
+            let scene = try #require(library.catalog.scene(airport))
+            #expect(scene.revision == revision)
+            #expect(scene.media.isReady)
+            for name in clips {
+                let url = try #require(scene.media.files[name])
+                #expect(try Data(contentsOf: url) == Data("\(version) \(name)".utf8))
+            }
+        }
+        let library = self.library()
+        self.remote.publish([old])
+        await library.refresh(destination: .japan, tier: .lifetime)
+        try checkMedia(library, revision: 1, version: "old")
+        var observed: Set<Int> = []
+        self.remote.publish([stable])
+        self.remote.forget()
+        self.remote.onMedia = { _ in
+            if let revision = library.catalog.scene(airport)?.revision { observed.insert(revision) }
+        }
+        await library.refresh(destination: .japan, tier: .lifetime)
+        #expect(observed == [1])
+        try checkMedia(library, revision: 2, version: "new")
+        #expect(Set(self.remote.mediaRequested) == Set(clips.map { SceneFixture.file("new \($0)", "mp3") }))
+        self.remote.onMedia = nil
+        self.remote.publish([restored])
+        await library.refresh(destination: .japan, tier: .lifetime)
+        try checkMedia(library, revision: 3, version: "old")
+        self.network.isConnected = false
+        let reopened = self.library()
+        await reopened.refresh(destination: .japan, tier: .lifetime)
+        try checkMedia(reopened, revision: 3, version: "old")
+    }
+
+    @Test
     func aSessionKeepsItsVersionWhileANewOneArrives() async throws {
         defer { self.cleanUp() }
         self.remote.publish([self.bank(1, clips: 2)])
