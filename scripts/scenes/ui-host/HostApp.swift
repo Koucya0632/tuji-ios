@@ -110,6 +110,12 @@ final class HostModel {
                 ]
             ]
         }
+        // Separate synthetic safety overlay; the checked-in fixture bytes stay unchanged.
+        if ProcessInfo.processInfo.arguments.contains("syntheticSkipSafety") {
+            let safety = ProcessInfo.processInfo.arguments.contains("longSkipSafety")
+                ? String(repeating: "安全測試提示，請留意指示。", count: 12) : "安全測試提示"
+            qs[0]["safetyAfterAttempt"] = ["zh-Hant": safety, "zh-Hans": safety]
+        }
         obj["questions"] = qs
         let scene = try! JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: obj))
         self.scene = scene
@@ -127,9 +133,15 @@ final class HostModel {
             try! FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try! Data("{broken".utf8).write(to: progressFile)
         }
-        let selectedStore = readFailure ? errorStore : store
+        let saveFailure = ProcessInfo.processInfo.arguments.contains("syntheticSaveFailure")
+        let selectedStore = readFailure || saveFailure ? errorStore : store
         self.store = selectedStore
         selectedStore.use(account: account)
+        if saveFailure {
+            try! FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try! FileManager.default.removeItem(at: directory)
+            try! Data("blocked".utf8).write(to: directory)
+        }
         if ProcessInfo.processInfo.arguments.contains("review") {
             selectedStore.update { book in
                 for q in scene.questions {
@@ -225,5 +237,9 @@ struct IsolatedSceneHost: App {
             progressStore: model.store
         )
         .environment(model.settings).environment(model.words).environment(model.focus)
+        .environment(
+            \.dynamicTypeSize,
+            ProcessInfo.processInfo.arguments.contains("largeSkipText") ? .accessibility3 : .large
+        )
     }
 }

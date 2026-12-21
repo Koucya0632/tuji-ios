@@ -17,6 +17,8 @@ final class SceneProgressStore {
     private(set) var accountId: UUID?
     /// True after a failed read: the on-disk book must not be overwritten.
     private(set) var progressReadFailed = false
+    /// True while the current in-memory book has not been saved.
+    private(set) var progressSaveFailed = false
     /// Invalidates sessions whenever account ownership changes.
     private(set) var ownerEpoch = UUID()
     private(set) var practiceEpoch = UUID()
@@ -61,6 +63,7 @@ final class SceneProgressStore {
         guard self.ownerEpoch == previousEpoch else { return }
         self.ownerEpoch = UUID()
         self.accountId = account
+        self.progressSaveFailed = false
         self.load(account: account)
     }
 
@@ -103,8 +106,11 @@ final class SceneProgressStore {
             self.log.error("scene progress changed with no account")
             return
         }
+        let updateEpoch = self.ownerEpoch
         change(&self.book)
-        self.write(self.book, for: account)
+        guard self.accountId == account, self.ownerEpoch == updateEpoch, !self.progressReadFailed else { return }
+        let saved = self.write(self.book, for: account)
+        if self.accountId == account, self.ownerEpoch == updateEpoch { self.progressSaveFailed = !saved }
     }
 
     /// Sign-out. The book in memory is the signed-out account's; its file stays.
@@ -115,6 +121,7 @@ final class SceneProgressStore {
         self.ownerEpoch = UUID()
         self.accountId = nil
         self.progressReadFailed = false
+        self.progressSaveFailed = false
         self.book = SceneProgressBook()
     }
 
@@ -134,14 +141,16 @@ final class SceneProgressStore {
         return try JSONDecoder().decode(SceneProgressBook.self, from: data)
     }
 
-    private func write(_ book: SceneProgressBook, for account: UUID) {
+    private func write(_ book: SceneProgressBook, for account: UUID) -> Bool {
         do {
             try FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.sortedKeys]
             try encoder.encode(book).write(to: self.fileURL(account), options: .atomic)
+            return true
         } catch {
             self.log.error("scene progress not saved: \(error.localizedDescription, privacy: .public)")
+            return false
         }
     }
 }

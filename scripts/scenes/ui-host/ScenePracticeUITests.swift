@@ -228,6 +228,61 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertFalse(app.buttons["scene-response-play"].exists)
     }
 
+    func testSkipShowsSafetyAndUnsavedWarningWhenWritingFails() {
+        let app = XCUIApplication()
+        app.launchArguments = ["syntheticSkipSafety", "syntheticSaveFailure"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["scene-progress-save-warning"].waitForExistence(timeout: 10))
+        let skip = app.buttons["scene-skip"]
+        if !skip.isHittable { app.swipeUp() }
+        XCTAssertTrue(skip.waitForExistence(timeout: 5))
+        skip.tap()
+        XCTAssertTrue(app.staticTexts["安全測試提示"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["scene-progress-save-warning"].exists)
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        XCTAssertFalse(app.buttons["scene-response-play"].exists)
+    }
+
+    func testLongSkipSafetyAndContinueAreReachableWithLargeText() {
+        let app = XCUIApplication()
+        app.launchArguments = ["syntheticSkipSafety", "longSkipSafety", "largeSkipText"]
+        app.launch()
+        let skip = app.buttons["scene-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !skip.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(skip.isHittable)
+        skip.tap()
+        XCTAssertTrue(app.staticTexts["scene-skip-safety"].waitForExistence(timeout: 5))
+        let next = app.buttons["scene-skip-continue"]
+        for _ in 0..<8 where !next.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(next.isHittable)
+        next.tap()
+        XCTAssertFalse(app.staticTexts["scene-skip-safety"].exists)
+    }
+
+    func testSkipShowsSafetyAndNeverRevealsAnswer() {
+        let app = XCUIApplication()
+        app.launchArguments.append("syntheticSkipSafety")
+        app.launch()
+        let skip = app.buttons["scene-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 10))
+        skip.tap()
+        XCTAssertTrue(app.staticTexts["安全測試提示"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        XCTAssertFalse(app.buttons["scene-response-play"].exists)
+        let next = app.buttons["scene-skip-continue"]
+        XCTAssertTrue(next.exists)
+        next.tap()
+        XCTAssertFalse(app.staticTexts["安全測試提示"].exists)
+        XCTAssertTrue(app.buttons["scene-choice-a"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+    }
+
     private func runFlow(review: Bool, hans: Bool) {
         let app = XCUIApplication()
         if review { app.launchArguments.append("review") }

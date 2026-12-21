@@ -16,6 +16,7 @@ final class ScenePracticeSession {
         case presenting
         case answeredWrong(tried: Set<String>)
         case revealed(firstTry: Bool)
+        case skipped
     }
 
     enum Phase: Equatable {
@@ -60,6 +61,7 @@ final class ScenePracticeSession {
     private(set) var awaitingStageEntry = false
     private var stageEntered = false
     private var closed = false
+    @ObservationIgnored private var skipTransitioning = false
 
     @ObservationIgnored private let invalidatePresentation: () -> Void
     @ObservationIgnored private let store: SceneProgressStore
@@ -70,6 +72,7 @@ final class ScenePracticeSession {
     @ObservationIgnored private let calendar: Calendar
     @ObservationIgnored private var wrongTries: [Int: Int] = [:]
     @ObservationIgnored private var hinted: Set<Int> = []
+    @ObservationIgnored private var skippedSteps: Set<Int> = []
     /// Steps where the subtitle or slow playback was used: not understood.
     @ObservationIgnored private var helped: Set<Int> = []
 
@@ -133,7 +136,7 @@ final class ScenePracticeSession {
         guard case let .practising(_, phase) = self.phase else { return nil }
         switch phase {
         case .presenting: return nil
-        case .answeredWrong, .revealed: return self.currentQuestion?.safetyAfterAttempt
+        case .answeredWrong, .revealed, .skipped: return self.currentQuestion?.safetyAfterAttempt
         }
     }
 
@@ -181,7 +184,7 @@ final class ScenePracticeSession {
     func noteHint(presentation: UUID) -> Bool {
         guard self.isCurrentPresentation(presentation),
               case let .practising(_, phase) = self.phase,
-              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false)
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false), phase != .skipped
         else { return false }
         self.note { self.helped.insert($0) }
         return true
@@ -203,7 +206,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func enterStage(presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID, !self.stageEntered,
+        guard self.ownsStore, !self.skipTransitioning, presentation == self.presentationID, !self.stageEntered,
               self.route != nil, let question = self.currentQuestion,
               self.scene.stageStep(question.id) != nil
         else { return false }
@@ -214,7 +217,7 @@ final class ScenePracticeSession {
 
     @discardableResult
     func beginQuestion(presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID, self.awaitingBeforeQuestion,
+        guard self.ownsStore, !self.skipTransitioning, presentation == self.presentationID, self.awaitingBeforeQuestion,
               !self.awaitingStageEntry,
               case .practising = self.phase
         else { return false }
@@ -223,7 +226,9 @@ final class ScenePracticeSession {
     }
 
     func isCurrentPresentation(_ presentation: UUID) -> Bool {
-        guard self.ownsStore, presentation == self.presentationID, !self.awaitingBeforeQuestion else { return false }
+        guard self.ownsStore, !self.skipTransitioning, presentation == self.presentationID,
+              !self.awaitingBeforeQuestion
+        else { return false }
         if case .practising = self.phase { return true }
         return false
     }
@@ -246,7 +251,7 @@ final class ScenePracticeSession {
     func askAgain(presentation: UUID) -> SpokenLine? {
         guard self.isCurrentPresentation(presentation),
               case let .practising(_, phase) = self.phase,
-              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false)
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false), phase != .skipped
         else { return nil }
         guard let step = self.currentStep, let question = self.currentQuestion else { return nil }
         let heard = self.store.book.progress(question.id).usedPhrasingIds.union([step.phrasing.id])
@@ -285,7 +290,7 @@ final class ScenePracticeSession {
         switch questionPhase {
         case .presenting: tried = []
         case let .answeredWrong(previous): tried = previous
-        case .revealed: return false
+        case .revealed, .skipped: return false
         }
         guard correct else {
             self.wrongTries[index, default: 0] += 1
@@ -297,21 +302,50 @@ final class ScenePracticeSession {
         return true
     }
 
+    /// Skip is not an answer; safety remains visible until the learner continues.
+    @discardableResult
+    func skip(presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation),
+              case let .practising(index, phase) = self.phase,
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false), phase != .skipped,
+              let question = self.currentQuestion
+        else { return false }
+        self.skipTransitioning = true
+        defer { self.skipTransitioning = false }
+        self.invalidatePresentation()
+        guard self.ownsStore, presentation == self.presentationID else { return false }
+        self.store.update { $0.skippedQuestions[self.scene.id, default: []].insert(question.id) }
+        guard self.ownsStore, presentation == self.presentationID,
+              self.store.book.skippedQuestions[self.scene.id]?.contains(question.id) == true
+        else { return false }
+        self.skippedSteps.insert(index)
+        self.presentationID = UUID()
+        self.phase = .practising(step: index, .skipped)
+        return true
+    }
+
+    func wasSkipped(_ index: Int) -> Bool {
+        self.skippedSteps.contains(index)
+    }
+
     func next(presentation: UUID) {
-        guard self.isCurrentPresentation(presentation) else { return }
-        guard case let .practising(index, .revealed) = self.phase else { return }
+        guard self.isCurrentPresentation(presentation), case let .practising(index, phase) = self.phase else { return }
+        guard phase == .skipped || phase == .revealed(firstTry: true) || phase == .revealed(firstTry: false)
+        else { return }
         if index + 1 < self.steps.count {
             self.show(index + 1)
         } else {
             self.invalidatePresentation()
             self.store.update {
                 $0.cursors[self.scene.id] = nil
-                if $0.skippedQuestions[self.scene.id]?.isEmpty != false { $0.finishedScenes.insert(self.scene.id) }
+                if self.skippedSteps.isEmpty, $0.skippedQuestions[self.scene.id]?.isEmpty != false {
+                    $0.finishedScenes.insert(self.scene.id)
+                }
             }
             let today = LocalDay(self.now(), calendar: self.calendar)
             self.phase = .finished(Summary(
                 results: {
-                    let all = self.steps.indices.map { index in
+                    let all = self.steps.indices.filter { !self.skippedSteps.contains($0) }.map { index in
                         QuestionResult(
                             question: self.scene.questions[self.steps[index].questionIndex],
                             wrongTries: self.wrongTries[index] ?? 0,
@@ -322,7 +356,10 @@ final class ScenePracticeSession {
                     return all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook }
                 }(),
                 status: ScenePractice.status(self.scene, book: self.store.book, today: today),
-                pendingSkipCount: self.store.book.skippedQuestions[self.scene.id]?.count ?? 0
+                pendingSkipCount: max(
+                    self.skippedSteps.count,
+                    self.store.book.skippedQuestions[self.scene.id]?.count ?? 0
+                )
             ))
         }
     }
