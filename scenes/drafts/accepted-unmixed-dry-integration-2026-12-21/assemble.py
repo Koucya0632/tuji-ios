@@ -40,13 +40,21 @@ def validate(scene_id, scene_bytes, audio_files):
         (directory / "audio").mkdir()
         for name, data in audio_files.items():
             (directory / "audio" / name).write_bytes(data)
-        result = subprocess.run(["node", str(VALIDATOR), "--dir", td, "--allow-schema4"], text=True, capture_output=True, check=False)
+        validator = directory / "validator.mjs"
+        validator.write_bytes(validator_bytes())
+        result = subprocess.run(["node", str(validator), "--dir", td, "--allow-schema4"], text=True, capture_output=True, check=False)
         return f"exit {result.returncode}\n{result.stdout}{result.stderr}".encode(), result.returncode
+
+
+def validator_bytes():
+    data = subprocess.run(["git", "show", "e2272e667de709630357116e78407212999c54a3:scripts/scenes/validate-scenes.mjs"], cwd=VALIDATOR.parents[2], check=True, capture_output=True).stdout
+    require(digest(data) == PINS["validator"], "fixed validator changed")
+    return data
 
 
 def build():
     require(digest(RECEIPT.read_bytes()) == PINS["receipt"], "receipt changed")
-    require(digest(VALIDATOR.read_bytes()) == PINS["validator"], "validator changed")
+    validator_bytes()
     # Revalidate exports, page manifests, journals, original audio and source hashes before any write.
     subprocess.run(["python3", str(RECEIPT.parent / "verify.py")], cwd=ROOT, check=True, capture_output=True, text=True)
     receipt = json.loads(RECEIPT.read_text())

@@ -2,7 +2,7 @@
 
 **不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 是未完成的可編輯 schema 3 工作稿；答前／答後、回應譯文、動作、視覺及完整已審資料保存在 `review-sidecar.json`，不得把全部側車當作題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-受審資料 SHA `68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0`，12/07 原始收件 SHA `7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a`，隔離 staging SHA `db297d04cca13f7288d70e700efb5d6445e6067054c8a17b390eaf13e3e688dd`；本包逐題核對題 ID、來源與題版，6 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。銀行介面日文工作候選尚未採用；印章／簽名及寄卡僅限所核銀行與個案，不能推定開戶成功。
+受審資料 SHA `68d5f57e8c83114915d3dc05ef7adc7b419ad09e320145d6a1d802a5778ef0b0`，12/07 原始收件 SHA `7a630ebc6ccd0a54bd7624fbfd1422c7fd338280c1cf7c5f249825d73781305a`，隔離 staging SHA `db297d04cca13f7288d70e700efb5d6445e6067054c8a17b390eaf13e3e688dd`；本包逐題核對題 ID、來源與題版，6 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。銀行介面日文早期候選的採用狀態屬歷史，後續採用與隔離版本見下方；印章／簽名及寄卡僅限所核銀行與個案，不能推定開戶成功。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 目標格式 `schemaVersion: 3`、新場面初始 `revision: 1` 不表示可發布；目的地、客群、權益沿既有隔離 staging，待正式來源與權益核定。title、summary 尚未填；六題中三題已有四筆 wordIds 工作候選，另三題未填；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項、正選及答後解說保留。某些無口語回應題保留空回應，不虛構回應；原題 ID 不變。題前不得展示答案及答後個案，角色、動作、畫面、制度與實際 UI 時序仍須核定。
 
@@ -150,3 +150,10 @@ service／seal 保留原句並增加內容排序提案；限定獨審可共同�
 主工作稿由歷史 `6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55` 更新為 `4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11`；僅加入已審乾聲的 audio／voice，既有提案 ID、文字、選項與其他音訊均不變。舊工作稿、旁支與前述 sidecar pin 均是各自歷史版本。逐筆及反向證據見 [purpose-p2 接線紀錄](purpose-p2-accepted-dry-2026-12-21/evidence.json)，SHA `cd5210da18bf7b39e303bf2d85243e370f80fd0508d4ac313fc5a27472927dfb`；現行 sidecar SHA `543ab82784bc750292567094f8e777148aeebfcdf45b8cc31edb05e5b1adf6b4`。此場仍不可發布，user pass 僅限指定乾聲，不表示權利、App、ID／進度相容或其他素材通過；舊及待混音音檔不變。隔離 validator 用既有音檔加本次 p2、未提供詞表，前 51／後 49 條、均 exit 1。
 
 候選 README 的 `45e074ddff68ce639ad69bc9697ab3dc7d918d5b9a9b3fe97e550c127592081d` 固定於提交 `a790cc0f577517a732900cddd822d30a310de3bd` 的 `scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/README.md`；[固定副本](purpose-p2-accepted-dry-2026-12-21/candidate-readme-historical.md) 可離線驗證。原 evidence `b2fbb8e4d7cd03970434746f12b9edb113fa362c4305c714563e05ece950be49` 保留於 [歷史副本](purpose-p2-accepted-dry-2026-12-21/evidence-before-readme-rebind.json)，現行 evidence 與 sidecar 只補歷史來源綁定，原意見不變。
+
+
+### 正常速度與用途題角色（2026-12-21）
+
+依固定製音清冊、製作設定及已採 p2 乾聲來源，12 段 p1/p2 補 `normal`、無音床；速度代表設定，不證實際聽審或相對速度。用途題三問法題前明示銀行行員說話，填 `staff` 作內容提案，非用戶逐欄指定；其餘 seal/address/card 角色未足證仍不填。現行主稿保留所有已接受 Kore 聲音和寄卡音，舊 accepted-p2 副本是歷史，不覆寫。音權、UI、時序、盲測及進度相容仍待驗。
+
+[證據](reviewed-normal-purpose-speaker-2026-12-21/evidence.json) SHA `739f936df6150b598969eec2146dc9932bcf01bf2acabe77580802027dcbea10`；scene SHA `53e449543aad91dbfd221d556a19f4dc17186887f86eacd8c302908233dc5398`；sidecar SHA `72b7cafca7f257055cd4c0a52db2893e8feb3cf7d68fa9d15fb481fb308e2711`。固定 validator 全音檔前後 exit 1／1，49／22 項，仍不可發布。

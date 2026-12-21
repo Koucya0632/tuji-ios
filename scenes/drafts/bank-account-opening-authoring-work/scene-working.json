@@ -54,7 +54,9 @@
           "id": "bank-account-opening.service.draft-p1",
           "audio": "bank-account-opening.service.draft-p1.mp3",
           "role": "first",
-          "speaker": "staff"
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "今日はどんなお手続きでしょうか。",
@@ -62,7 +64,9 @@
           "id": "bank-account-opening.service.accepted-kore-p2",
           "audio": "bank-account-opening.service.accepted-kore-p2.mp3",
           "role": "review",
-          "speaker": "staff"
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "本日のお手続きをお伺いできますか。",
@@ -130,7 +134,9 @@
           "id": "bank-account-opening.documents.draft-p1",
           "audio": "bank-account-opening.documents.draft-p1.mp3",
           "role": "first",
-          "speaker": "staff"
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "在留カードと学生証をお願いします。",
@@ -138,7 +144,9 @@
           "id": "bank-account-opening.documents.draft-p2",
           "audio": "bank-account-opening.documents.draft-p2.mp3",
           "role": "review",
-          "speaker": "staff"
+          "speaker": "staff",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "在留カードと学生証をご提示ください。",
@@ -209,14 +217,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.seal-signature-guidance.draft-p1",
           "audio": "bank-account-opening.seal-signature-guidance.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "印鑑をご用意ください。サインが使えるかは確認します。",
           "voice": "ja-JP-Chirp3-HD-Kore",
           "id": "bank-account-opening.seal-signature-guidance.accepted-kore-p2",
           "audio": "bank-account-opening.seal-signature-guidance.accepted-kore-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
@@ -285,14 +297,18 @@
           "id": "bank-account-opening.address.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "bank-account-opening.address.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "ご住所と電話番号をここに書いてください。",
           "id": "bank-account-opening.address.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "bank-account-opening.address.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "住所と電話番号をこちらにご記入ください。",
@@ -355,13 +371,19 @@
           "text": "口座は何にお使いになりますか。",
           "id": "bank-account-opening.purpose.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "bank-account-opening.purpose.p1.mp3"
+          "audio": "bank-account-opening.purpose.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "この口座をどのように使う予定ですか。",
           "id": "bank-account-opening.purpose.draft-new-0d07b7517296",
           "audio": "bank-account-opening.purpose.draft-new-0d07b7517296.mp3",
-          "voice": "ja-JP-Chirp3-HD-Kore"
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "この口座のご利用目的は何ですか。",
@@ -369,7 +391,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "bank-account-opening.purpose.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "staff"
         }
       ],
       "explanation": {
@@ -426,14 +449,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.card-delivery.draft-p1",
           "audio": "bank-account-opening.card-delivery.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "カードはご登録の住所へお送りします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "bank-account-opening.card-delivery.draft-p2",
           "audio": "bank-account-opening.card-delivery.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "キャッシュカードはご自宅にお届けします。",
