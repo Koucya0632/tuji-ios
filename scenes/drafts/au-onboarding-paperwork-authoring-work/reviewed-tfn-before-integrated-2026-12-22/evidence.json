@@ -1,0 +1,12 @@
+{
+  "scene_before_sha256": "2eb2abf35e8f5074a353eef994f41064a171700dd2121b772cae655fceb341bb",
+  "scene_after_sha256": "6189278b34eca1dfeeb44af4187634c43ba573a12e04f39e2f9fdfb8c4cd32d0",
+  "sidecar_before_sha256": "ab797863cf0b4df491502ff7f7e0f9dc0c7368a8a12ca61ab50633fdba67989c",
+  "sidecar_after_sha256": "ba5287e416f907847ac2f8a5968d76d610301b557abe4fbe2aef9259f1415458",
+  "historical_source_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+  "isolated_candidate_sha256": "a1e0759c6cdf23844312e62df57e8e4d717b96ab398388260e96cb774ed7eb68",
+  "acceptance_evidence_sha256": "fd982af8729452b2744fb44c98bd6f9beada594ac6d6b6b5e1fc79981a53aea5",
+  "readme_before_sha256": "9595f52f193ad589bcf2685b9ff6de0aba91a83eef1045733c60c6998bf78642",
+  "question_id": "au-onboarding-paperwork.tfn",
+  "limitations": "schema4 draft, before-confirmation step and potential contextual clue; UI, accessibility, legal, user progress, audio/rights pending"
+}

@@ -2768,5 +2768,13 @@
   "reviewed_manager_integrated_2026_12_21": {
     "scene_sha256": "2eb2abf35e8f5074a353eef994f41064a171700dd2121b772cae655fceb341bb",
     "evidence_sha256": "70c3b8ea2da4656a04dc589dc56d952a6cec13368b1ca16df129c6b7154d7eff"
+  },
+  "tfn_before_question_integration_2026_12_22": {
+    "historical_scene_sha256": "2eb2abf35e8f5074a353eef994f41064a171700dd2121b772cae655fceb341bb",
+    "scene_sha256": "6189278b34eca1dfeeb44af4187634c43ba573a12e04f39e2f9fdfb8c4cd32d0",
+    "prior_sidecar_sha256": "ab797863cf0b4df491502ff7f7e0f9dc0c7368a8a12ca61ab50633fdba67989c",
+    "question_id": "au-onboarding-paperwork.tfn",
+    "historical_decisions_not_expanded": true,
+    "ui_and_blind_testing_pending": true
   }
 }

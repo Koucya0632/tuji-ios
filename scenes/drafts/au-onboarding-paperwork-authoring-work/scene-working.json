@@ -90,7 +90,11 @@
       },
       "wordIds": [
         "tax-file-number"
-      ]
+      ],
+      "beforeQuestion": {
+        "zh-Hant": "你已開始工作，也已準備好可安全提供的個人入職資料。",
+        "zh-Hans": "你已开始工作，也已准备好可安全提供的个人入职资料。"
+      }
     },
     {
       "id": "au-onboarding-paperwork.declaration",
