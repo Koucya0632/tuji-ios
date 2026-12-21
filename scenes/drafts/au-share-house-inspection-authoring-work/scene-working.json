@@ -329,7 +329,11 @@
         "text": "Water, electricity and internet.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-share-house-inspection.included.response.mp3"
-      }
+      },
+      "wordIds": [
+        "bills-included"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-share-house-inspection.bond",
