@@ -1276,5 +1276,9 @@
   "reviewed_driver_announcement_integrated_2026_12_21": {
     "scene_sha256": "91ce256a9fd974524924431caafee160f007b29be706711341d20e1c2eb67c89",
     "evidence_sha256": "386ed1b4b5fb2401c6a5fd9b2735f95d71eecd034784168e10b52db0475bf091"
+  },
+  "reviewed_before_context_integrated_2026_12_21": {
+    "scene_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef",
+    "evidence_sha256": "870cec5230ab37c91dd07c8b9690eeb27f312dffe701e59977b2b0f47dd47522"
   }
 }

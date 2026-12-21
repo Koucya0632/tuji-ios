@@ -93,6 +93,11 @@
         "text": "前からですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "city-bus.front-door.response.mp3"
+      },
+      "beforeQuestion": {
+        "en": "This bus collects the fare on boarding; you are at the stop and ask which door to use.",
+        "zh-Hans": "这趟巴士采用上车时付费；你在站牌边，询问要从哪个门上车。",
+        "zh-Hant": "這趟巴士採上車時付費；你在站牌邊，詢問要從哪個門上車。"
       }
     },
     {
@@ -433,7 +438,12 @@
       },
       "wordIds": [
         "bus-stop-button"
-      ]
+      ],
+      "beforeQuestion": {
+        "en": "Your stop has been announced; you want the bus to stop there.",
+        "zh-Hans": "目的地已被广播；准备请求在下一站下车。",
+        "zh-Hant": "目的地已被廣播；準備要求在下一站下車。"
+      }
     },
     {
       "id": "city-bus.change-when-stopped",
@@ -516,6 +526,11 @@
         "text": "止まってからですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "city-bus.change-when-stopped.response.mp3"
+      },
+      "beforeQuestion": {
+        "en": "You are on a moving pay-on-exit cash bus.",
+        "zh-Hans": "你搭后付现金巴士，车正在行驶。",
+        "zh-Hant": "你搭後付現金巴士，車正在行駛。"
       }
     }
   ],

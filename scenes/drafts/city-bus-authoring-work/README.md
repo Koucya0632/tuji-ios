@@ -54,3 +54,10 @@
 同版固定資料及題級收件逐句核對，12 句司機為 `driver`、6 句車內廣播為 `announcement`；保留 stop-button 答後動作、題目、問法及全部原音。題級收件不等於逐欄角色／音權／App 驗收，圖像與題前後防洩答、盲測及 UI 仍待驗。過去「現行 enum 尚無角色」的敘述為歷史；schema4 shelf 仍關、不可發布。
 
 [證據](reviewed-driver-announcement-integrated-2026-12-21/evidence.json) SHA `386ed1b4b5fb2401c6a5fd9b2735f95d71eecd034784168e10b52db0475bf091`，scene SHA `91ce256a9fd974524924431caafee160f007b29be706711341d20e1c2eb67c89`，sidecar SHA `555f3149d22067f7bbe0467dbf0c492a7f742bb4ab6b9f94a679a706032dc751`；使用 iOS `07424b1` 固定驗證器與所有既有音檔，前／後分別 exit 1／1、22／4 項；歷史日誌保留。
+
+
+### 三題題前情境合入（2026-12-21）
+
+依同版題級收件，front-door、stop-button、change-when-stopped 原有繁簡英情境逐字填入 schema4 `beforeQuestion`，保留原 goal 與全題文字；此為題前情境，未填入正答，仍須盲測及實際 UI 時序驗證。其他三題未冒然搬入；既有司機／廣播角色、答後動作及全部音檔保留。四題尚未填入 wordIds；未證可用精確詞及答前安全，圖片權利及設備驗證仍未完成；schema4 shelf 關，不可發布。
+
+[證據](reviewed-before-context-integrated-2026-12-21/evidence.json) SHA `870cec5230ab37c91dd07c8b9690eeb27f312dffe701e59977b2b0f47dd47522`，scene SHA `43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef`，sidecar SHA `2ff8583f1152e4ab66fb21b76f96e219901ea2282a97759789806c2df5985af2`。固定 a2f8c9b validator 全音檔前／後 exit 1／1、4／4 項；既有角色合入版本與驗證日誌為歷史。
