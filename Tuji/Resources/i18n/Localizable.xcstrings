@@ -1,6 +1,35 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "已儲存的進度有變動，重試已暫停以避免覆寫。" : {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存的進度有變動，重試已暫停以避免覆寫。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存的进度发生变化，已暂停重试以避免覆盖。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved progress has changed. Retry is paused to avoid replacing it."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みの進捗に変更があったため、上書きを避けるため再試行を保留しました。"
+          }
+        }
+      }
+    },
     "已跳過這題。" : {
       "extractionState": "manual",
       "localizations": {
