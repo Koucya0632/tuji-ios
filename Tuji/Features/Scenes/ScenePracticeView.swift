@@ -310,6 +310,10 @@ struct ScenePracticeView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
+                        if let context = question.beforeQuestion {
+                            SceneQuestionContext(context: context, language: self.language)
+                                .padding(.bottom, Space.s3)
+                        }
                         switch question.kind {
                         case .listening:
                             if let screen = step.phrasing.screen, screen.interaction == .contextOnly {
@@ -730,5 +734,20 @@ extension ScenePracticeView {
 extension ScenePracticeSession.QuestionPhase {
     var isRevealed: Bool {
         if case .revealed = self { true } else { false }
+    }
+}
+
+/// Keeps the acknowledged setting available while the learner answers.
+struct SceneQuestionContext: View {
+    let context: LocalizedText
+    let language: UILanguage
+
+    var body: some View {
+        Text(verbatim: self.context.resolved(self.language))
+            .font(.tujiBodySm(.strong))
+            .foregroundStyle(.tujiInk2)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("scene-question-context")
     }
 }

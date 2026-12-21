@@ -137,6 +137,9 @@ struct StagedQuestionView: View {
 
     private var panel: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
+            if let context = self.question.beforeQuestion {
+                SceneQuestionContext(context: context, language: self.language)
+            }
             switch self.question.kind {
             case .listening:
                 self.listening
