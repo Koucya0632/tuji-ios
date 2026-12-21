@@ -1,0 +1,62 @@
+{
+  "schema": "tuji-jp-real-estate-realistic-review-v2",
+  "exported_at": "2026-12-07T14:30:59.234Z",
+  "entries": [
+    {
+      "question_id": "real-estate-agent.move-in",
+      "version_sha256": "573335ed2635a5c00587997738508a644488fa21db6db5e4b6a33e9d63da3403",
+      "source_version": "729e9091dc809995d8c3d73661f2eaf53b099f3570bcff96cd2d5ee7facfe69c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:13:52.307Z"
+    },
+    {
+      "question_id": "real-estate-agent.budget",
+      "version_sha256": "0be1e9ebb289cd20b5b6ec8c8778ecc2655a3ad2a9d60406062be67f1c04b9ef",
+      "source_version": "816e0766e86c250c41a902864c5442bd3d9cc082da3a2d22580d1a638127c967",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:14:05.306Z"
+    },
+    {
+      "question_id": "real-estate-agent.station",
+      "version_sha256": "d963be95517c56e3e8fd7ce2678e3b68b5efa66ab10fb990d93bd3b88bce4949",
+      "source_version": "aa50cdbaa4cf6abfe3b718b5a001c2ab51914e6f2215191aae47a77900c29914",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:14:17.572Z"
+    },
+    {
+      "question_id": "real-estate-agent.layout",
+      "version_sha256": "036dfb940423ef5388c5857cead11a144187f2f95f9410420335b4db60ea3597",
+      "source_version": "a898e60551986a2942efd4267efbd7247af344887d36fdffd12e97459cdd35b3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:14:53.271Z"
+    },
+    {
+      "question_id": "real-estate-agent.guarantor",
+      "version_sha256": "2665a24340a1d222b2be7c878c8328e6d00ee3a51aad1cbb2a51ab9054f8c2ea",
+      "source_version": "e821f981e8d168ed3c4739b9db4b71998d1cccee14122a765434d050315611b3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:15:13.387Z"
+    },
+    {
+      "question_id": "real-estate-agent.viewing",
+      "version_sha256": "b9057c0590556ef0c268107f0dde1b1ba89c4bf1b3a01cb8b73061fdbee2323f",
+      "source_version": "6ebbd6367bef52abc4e13f665205aa5b2b4f64eec3920813e95de9cea432757d",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:30:40.067Z"
+    },
+    {
+      "question_id": "real-estate-agent.initial-cost-names",
+      "version_sha256": "454c0e7cb636637bfe8100c394dcc194084f22930dce720ca07947092dbc4a97",
+      "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:30:54.500Z"
+    }
+  ]
+}
