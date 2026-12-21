@@ -418,4 +418,140 @@ struct SceneContentTests {
         #expect(text.resolved(.en) == "Heat")
         #expect(text.resolved(.ja) == "Heat")
     }
+
+    @Test
+    func safetyOnlyDecodesInSchemaFour() throws {
+        let scene = try #require(self.catalog().scenes.first)
+        let url = try #require(Bundle.main.url(forResource: scene.id.rawValue, withExtension: "json"))
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var questions = try #require(json["questions"] as? [[String: Any]])
+        questions[0]["safetyAfterAttempt"] = ["zh-Hant": "安全", "zh-Hans": "安全", "en": "Safety"]
+        json["questions"] = questions
+        for version in [3, 5] {
+            json["schemaVersion"] = version
+            #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+                PracticeScene.self,
+                from: JSONSerialization.data(withJSONObject: json)
+            ) }
+        }
+        json["schemaVersion"] = 4
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].safetyAfterAttempt?.zhHant == "安全")
+    }
+
+    @Test
+    func actionResponseIsLocalizedAndCannotPretendToBeSpeech() throws {
+        let action = #"{"action":{"zh-Hant":"傳講義","zh-Hans":"传讲义","en":"Pass the handout"}}"#
+        let decoded = try JSONDecoder().decode(SceneResponse.self, from: Data(action.utf8))
+        #expect(decoded.action?.resolved(.zhHant) == "傳講義")
+        #expect(decoded.action?.resolved(.en) == "Pass the handout")
+        #expect(decoded.clip == nil)
+        for invalid in [
+            #"{"action":{"zh-Hant":"","zh-Hans":"传讲义"}}"#,
+            #"{"text":"話す","action":{"zh-Hant":"傳","zh-Hans":"传"}}"#,
+            #"{"action":{"zh-Hant":"傳","zh-Hans":"传"},"audio":"a.mp3","voice":"v"}"#
+        ] {
+            #expect(throws: DecodingError.self) {
+                try JSONDecoder().decode(SceneResponse.self, from: Data(invalid.utf8))
+            }
+        }
+        let legacy = try JSONDecoder().decode(SceneResponse.self, from: Data(#"{"text":"押す"}"#.utf8))
+        #expect(legacy.text == "押す")
+        #expect(legacy.action == nil)
+        #expect(legacy.clip == nil)
+        let nullClip = #"{"action":{"zh-Hant":"傳","zh-Hans":"传"},"text":null,"audio":null,"voice":null}"#
+        #expect(try JSONDecoder().decode(SceneResponse.self, from: Data(nullClip.utf8)).clip == nil)
+        #expect(try JSONDecoder().decode(SceneResponse.self, from: Data(#"{"text":""}"#.utf8)).text.isEmpty)
+    }
+
+    @Test
+    func actionResponseCannotEnterSchemaThree() throws {
+        let scene = try #require(self.catalog().scenes.first)
+        let url = try #require(Bundle.main.url(forResource: scene.id.rawValue, withExtension: "json"))
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var questions = try #require(json["questions"] as? [[String: Any]])
+        questions[0]["response"] = ["action": ["zh-Hant": "傳講義", "zh-Hans": "传讲义", "en": "Pass the handout"]]
+        json["questions"] = questions
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        ) }
+        questions[0]["response"] = ["text": ""]
+        json["questions"] = questions
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].response.text.isEmpty)
+        questions[0]["response"] = ["text": "   "]
+        json["questions"] = questions
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].response.text == "   ")
+        json["schemaVersion"] = 4
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        ) }
+        questions[0]["response"] = ["action": ["zh-Hant": "傳講義", "zh-Hans": "传讲义", "en": "Pass the handout"]]
+        json["questions"] = questions
+        let decoded = try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(decoded.questions[0].response.action?.zhHant == "傳講義")
+        json["destination"] = "japan"
+        questions[0]["response"] = ["action": ["zh-Hant": "傳講義", "zh-Hans": "传讲义"]]
+        json["questions"] = questions
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: JSONSerialization.data(withJSONObject: json)
+        ) }
+        json["destination"] = "australia"
+        #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+            .questions[0].response.action?.zhHans == "传讲义")
+        #expect(!SceneShelf.supportedSchemas.contains(4))
+    }
+
+    @Test
+    func contextOnlyScreenIsSchemaFourListeningAndRequiresExactChoices() throws {
+        let scene = try #require(self.catalog().scenes.first)
+        let url = try #require(Bundle.main.url(forResource: scene.id.rawValue, withExtension: "json"))
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        json["schemaVersion"] = 4
+        json.removeValue(forKey: "stage")
+        var questions = try #require(json["questions"] as? [[String: Any]])
+        let index = try #require(questions.firstIndex { $0["kind"] as? String == "listening" })
+        var phrasings = try #require(questions[index]["phrasings"] as? [[String: Any]])
+        let choices = try #require(questions[index]["choices"] as? [[String: Any]])
+        let ids = try choices.map { try #require($0["id"] as? String) }
+        var screen: [String: Any] = [
+            "heading": "Example app",
+            "interaction": "context-only",
+            "buttons": ids.map { ["choiceId": $0, "text": $0] }
+        ]
+        func data(_ screen: [String: Any], version: Int = 4, kind: String = "listening") throws -> Data {
+            var root = json
+            var qs = questions
+            var ps = phrasings
+            ps[0]["screen"] = screen
+            qs[index]["phrasings"] = ps
+            qs[index]["kind"] = kind
+            root["schemaVersion"] = version
+            root["questions"] = qs
+            return try JSONSerialization.data(withJSONObject: root)
+        }
+        let valid = try JSONDecoder().decode(PracticeScene.self, from: data(screen))
+        #expect(valid.questions[index].phrasings[0].screen?.interaction == .contextOnly)
+        for version in [3, 5] {
+            #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+                PracticeScene.self,
+                from: data(screen, version: version)
+            ) }
+        }
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(
+            PracticeScene.self,
+            from: data(screen, kind: "screen")
+        ) }
+        screen["choiceOrder"] = ids
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: data(screen)) }
+        screen.removeValue(forKey: "choiceOrder")
+        screen["buttons"] = ids.map { ["choiceId": ids[0], "text": $0] }
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: data(screen)) }
+        screen["buttons"] = ids.map { ["choiceId": $0, "text": "  "] }
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(PracticeScene.self, from: data(screen)) }
+    }
 }

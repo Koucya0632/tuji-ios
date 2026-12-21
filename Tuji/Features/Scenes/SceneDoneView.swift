@@ -22,9 +22,18 @@ struct SceneDoneView: View {
                             .font(.tujiLabel)
                             .tracking(1)
                             .foregroundStyle(.tujiInk2)
-                        Text("\(self.scene.title.resolved(self.language))練完了")
-                            .font(.tujiH2)
-                            .foregroundStyle(.tujiInk)
+                        if self.summary.pendingSkipCount > 0 {
+                            Text("本次練習結束")
+                                .font(.tujiH2)
+                                .foregroundStyle(.tujiInk)
+                            Text("尚有題目下次再練")
+                                .font(.tujiBodySm)
+                                .foregroundStyle(.tujiInk2)
+                        } else {
+                            Text("\(self.scene.title.resolved(self.language))練完了")
+                                .font(.tujiH2)
+                                .foregroundStyle(.tujiInk)
+                        }
                     }
                     .padding(.top, Space.s4)
                     let practised = SceneProgressStore.shared.book
@@ -40,7 +49,9 @@ struct SceneDoneView: View {
                     if LiveEffectiveEntitlement.shared.tier == .free {
                         self.memberOffer.padding(.top, 12)
                     }
-                    SceneWalkSlot(scene: self.scene, page: .done).padding(.top, Space.s3)
+                    if self.summary.pendingSkipCount == 0 {
+                        SceneWalkSlot(scene: self.scene, page: .done).padding(.top, Space.s3)
+                    }
                 }
                 .padding(.horizontal, Space.s4)
                 .padding(.bottom, Space.s4)
@@ -56,7 +67,7 @@ struct SceneDoneView: View {
                 }
                 .buttonStyle(.plain)
                 Button { self.navigator.popToRoot() } label: {
-                    Text("完成")
+                    Text(LocalizedStringKey(self.summary.pendingSkipCount > 0 ? "離開練習" : "完成"))
                         .font(.tujiH3)
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity)

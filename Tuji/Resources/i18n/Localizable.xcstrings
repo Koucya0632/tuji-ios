@@ -1,6 +1,725 @@
 {
   "sourceLanguage" : "zh-Hant",
   "strings" : {
+    "場面老師": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "老師"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "老师"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teacher"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先生"
+          }
+        }
+      }
+    },
+    "老師說了什麼？": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "老師說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "老师说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the teacher say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先生は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面前輩": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前輩"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前辈"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senior colleague"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先輩"
+          }
+        }
+      }
+    },
+    "前輩說了什麼？": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前輩說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前辈说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the senior colleague say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先輩は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面司機": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "司機"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "司机"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Driver"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "運転手"
+          }
+        }
+      }
+    },
+    "司機說了什麼？": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "司機說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "司机说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the driver say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "運転手は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面車內廣播": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "車內廣播"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车内广播"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onboard announcement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "車内アナウンス"
+          }
+        }
+      }
+    },
+    "車內廣播說了什麼？": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "車內廣播說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车内广播说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the onboard announcement say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "車内アナウンスは何と言いましたか？"
+          }
+        }
+      }
+    },
+    "本次練習結束": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次練習結束"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次练习结束"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice ended"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回の練習を終了しました"
+          }
+        }
+      }
+    },
+    "尚有題目下次再練": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚有題目下次再練"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有题目下次再练"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some questions remain for next time"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了の問題は次回練習します"
+          }
+        }
+      }
+    },
+    "離開練習": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "離開練習"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "离开练习"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave practice"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "練習を終了"
+          }
+        }
+      }
+    },
+    "場面站務員": {
+      "comment": "Scene station staff role, distinct from staff.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站務員"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站务员"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station staff"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "駅係員"
+          }
+        }
+      }
+    },
+    "站務員說了什麼？": {
+      "comment": "Scene station staff role, distinct from staff.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站務員說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "站务员说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the station staff say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "駅係員は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面同事": {
+      "comment": "Scene coworker role, distinct from manager.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coworker"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同僚"
+          }
+        }
+      }
+    },
+    "同事說了什麼？": {
+      "comment": "Scene coworker role, distinct from manager.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同事说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the coworker say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同僚は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面主租客": {
+      "comment": "Fictional scene head tenant role; no legal or residence status implied.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head tenant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主たる借主"
+          }
+        }
+      }
+    },
+    "主租客說了什麼？": {
+      "comment": "Fictional scene head tenant role; no legal or residence status implied.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主租客说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the head tenant say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主たる借主は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面導師": {
+      "comment": "Scene tutor role, distinct from other speakers.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "導師"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导师"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チューター"
+          }
+        }
+      }
+    },
+    "導師說了什麼？": {
+      "comment": "Scene tutor role, distinct from other speakers.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "導師說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导师说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the tutor say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チューターは何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面房客": {
+      "comment": "Scene practice and detail speaker: accommodation guest, distinct from customer.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guest"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宿泊客"
+          }
+        }
+      }
+    },
+    "房客說了什麼？": {
+      "comment": "Scene listening prompt for an accommodation guest.",
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客說了什麼？"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "房客说了什么？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did the guest say?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宿泊客は何と言いましたか？"
+          }
+        }
+      }
+    },
+    "場面領班" : {
+      "comment" : "Scene practice and detail speaker: supervisor, distinct from manager.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Supervisor" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スーパーバイザー" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "领班" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "領班" } }
+      }
+    },
+    "領班說了什麼？" : {
+      "comment" : "Listening question: what did the supervisor say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the supervisor say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スーパーバイザーは何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "领班说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "領班說了什麼？" } }
+      }
+    },
+    "場面主管" : {
+      "comment" : "Scene practice and detail speaker: manager.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Manager" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上司" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "主管" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "主管" } }
+      }
+    },
+    "主管說了什麼？" : {
+      "comment" : "Listening question: what did the manager say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the manager say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "上司は何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "主管说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "主管說了什麼？" } }
+      }
+    },
+    "場面顧客" : {
+      "comment" : "Scene practice and detail speaker: customer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Customer" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "お客さん" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "客人" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "客人" } }
+      }
+    },
+    "客人說了什麼？" : {
+      "comment" : "Listening question: what did the customer say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the customer say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "お客さんは何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "客人说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "客人說了什麼？" } }
+      }
+    },
+    "救生員" : {
+      "comment" : "Scene speaker: lifeguard.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Lifeguard" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライフガード" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "救生员" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "救生員" } }
+      }
+    },
+    "救生員說了什麼？" : {
+      "comment" : "Listening question: what did the lifeguard say?",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What did the lifeguard say?" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライフガードは何と言いましたか？" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "救生员说了什么？" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "救生員說了什麼？" } }
+      }
+    },
+    "你可以做" : {
+      "comment" : "Scene practice: introduce an action response, without claiming it happened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You can do" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "できること" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "你可以做" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "你可以做" } }
+      }
+    },
+    "動作" : {
+      "comment" : "Scene detail: an action response, not a spoken reply.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Action" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "動作" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "动作" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "動作" } }
+      }
+    },
     "好" : {
       "comment" : "Dismiss the pronunciation failure prompt.",
       "localizations" : {
@@ -28409,6 +29128,16 @@
         }
       }
     },
+    "顯示英文" : {
+      "comment" : "Toggle: show the English transcript of an Australian scene.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show English" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "英語を表示" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示英文" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "顯示英文" } }
+      }
+    },
     "顯示日文" : {
       "comment" : "Toggle: show the Japanese transcript.",
       "extractionState" : "manual",
@@ -28429,6 +29158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示日文"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示日文"
           }
         }
       }

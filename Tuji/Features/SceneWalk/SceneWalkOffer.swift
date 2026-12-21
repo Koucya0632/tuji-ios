@@ -20,11 +20,13 @@ enum SceneWalkOffer {
     /// screen or the register. The server's `partnerOf` reads the same way.
     /// This bundle's speakers are the clerk and counter staff, so the other
     /// partners the server knows (customer, manager) cannot come from here.
-    static func partner(of scene: PracticeScene) -> WalkPartner {
+    static func partner(of scene: PracticeScene) -> WalkPartner? {
+        guard !scene.hasUnsupportedWalkSpeaker else { return nil }
         for question in scene.questions {
             for phrasing in question.phrasings {
                 switch phrasing.speaker {
-                case .screen, .register: continue
+                case .screen, .register, .lifeguard, .customer, .manager, .supervisor, .guest, .tutor,
+                     .headTenant, .coworker, .stationStaff, .driver, .announcement, .teacher, .seniorColleague: continue
                 case .staff: return .staff
                 case .clerk: return .clerk
                 }
@@ -49,7 +51,7 @@ enum SceneWalkOffer {
         -> Bool
     {
         guard let entry, entry.current, self.coversAReply(entry.offer) else { return false }
-        guard scene.destination == .japan, scene.media.isReady else { return false }
+        guard scene.destination == .japan, scene.media.isReady, !scene.hasUnsupportedWalkSpeaker else { return false }
         if scene.access == .lifetime, !hasLifetime { return false }
         if page == .detail, !finished.contains(scene.id) { return false }
         return true
@@ -158,10 +160,10 @@ struct SceneWalkRow: View {
     /// One `shown` per appearance of the row, not one per scroll past it.
     @State private var reported = false
 
-    private var detail: String {
+    private func detail(partner: WalkPartner) -> String {
         let lang = self.settings.uiLang
         return SceneWalkOffer.detail(
-            partner: SceneWalkOffer.partnerName(SceneWalkOffer.partner(of: self.scene), lang: lang),
+            partner: SceneWalkOffer.partnerName(partner, lang: lang),
             minPoints: self.offer.minPoints,
             maxPoints: self.offer.maxPoints,
             lang: lang
@@ -169,15 +171,17 @@ struct SceneWalkRow: View {
     }
 
     var body: some View {
-        NextStepRow(title: "要不要跟 Moira 走一遍？", detail: self.detail) {
-            self.tapped()
-        }
-        .accessibilityIdentifier("scene.walkRow")
-        .onAppear {
-            guard !self.reported else { return }
-            self.reported = true
-            let event: AnalyticsEvent = self.page == .done ? .sceneWalkDoneShown : .sceneWalkDetailShown
-            AnalyticsService.shared.track(event, category: self.scene.id.rawValue)
+        if let partner = SceneWalkOffer.partner(of: self.scene) {
+            NextStepRow(title: "要不要跟 Moira 走一遍？", detail: self.detail(partner: partner)) {
+                self.tapped()
+            }
+            .accessibilityIdentifier("scene.walkRow")
+            .onAppear {
+                guard !self.reported else { return }
+                self.reported = true
+                let event: AnalyticsEvent = self.page == .done ? .sceneWalkDoneShown : .sceneWalkDetailShown
+                AnalyticsService.shared.track(event, category: self.scene.id.rawValue)
+            }
         }
     }
 

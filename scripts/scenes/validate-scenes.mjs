@@ -4,7 +4,7 @@
 // Tuji/Core/Scenes and TujiTests/SceneContentTests.swift. This file mirrors
 // them; when a test changes, change the matching check here.
 //
-//   node scripts/scenes/validate-scenes.mjs [--dir <path>] [--words <tsv>]
+//   node scripts/scenes/validate-scenes.mjs [--dir <path>] [--words <tsv>] [--format-only]
 
 import fs from "node:fs";
 import path from "node:path";
@@ -18,9 +18,12 @@ const { values: args } = parseArgs({
   options: {
     dir: { type: "string", default: path.join(repoRoot, "scenes") },
     words: { type: "string" },
+    "allow-schema4": { type: "boolean", default: false },
+    "format-only": { type: "boolean", default: false },
   },
 });
 const dir = path.resolve(args.dir);
+if (args["format-only"]) console.error("format-only: referenced audio files are not checked; not suitable for publication");
 
 const SCHEMA_VERSION = 3;
 // 地區 (parent repo ADR 0004) and the copy languages each one's 場面 are
@@ -46,16 +49,16 @@ function checkEnum(where, field, value, allowed) {
 
 // `copy` is the languages that must be written. One left out is fine; one
 // written must not be blank.
-function checkLocalized(where, field, value, copy = ["zh-Hant", "zh-Hans", "en"]) {
+function checkLocalized(where, field, value, copy = ["zh-Hant", "zh-Hans", "en"], strictBlank = false) {
   if (typeof value !== "object" || value === null) return problem(where, `${field} must be { ${copy.join(", ")} }`);
   for (const key of ["zh-Hant", "zh-Hans", "en"]) {
     if (isAbsent(value[key]) && !copy.includes(key)) continue;
     if (!isString(value[key])) problem(where, `${field}.${key} missing`);
-    else if (BLANK.test(value[key])) problem(where, `${field}.${key} is empty`);
+    else if ((strictBlank ? /^[\p{White_Space}\u200B]*$/u : BLANK).test(value[key])) problem(where, `${field}.${key} is empty`);
   }
 }
 
-function checkScreen(where, screen, question) {
+function checkScreen(where, screen, question, schemaVersion) {
   if (typeof screen !== "object" || Array.isArray(screen)) {
     return problem(where, `screen must be an object { heading, detail?, buttons }, got ${JSON.stringify(screen)}`);
   }
@@ -64,6 +67,32 @@ function checkScreen(where, screen, question) {
     problem(where, "screen.detail must be a non-empty string or left out");
   }
   if (!Array.isArray(screen.buttons)) return problem(where, "screen.buttons must be an array");
+  if (!isAbsent(screen.interaction) && !["read-only", "context-only"].includes(screen.interaction)) problem(where, "unknown screen interaction");
+  if (screen.interaction === "read-only") {
+    if (schemaVersion !== 4) problem(where, "read-only screen requires schema 4");
+    if (question.kind !== "screen") problem(where, "read-only screen requires a screen question");
+    if (isString(screen.heading) && screen.heading.trim() === "") problem(where, "read-only screen heading must be nonblank");
+    if (isString(screen.detail) && screen.detail.trim() === "") problem(where, "read-only screen detail must be nonblank");
+    if (Array.isArray(question.choices) && question.choices.some(c => isString(c?.id) && c.id.trim() === "")) problem(where, "read-only choice ID must be nonblank");
+    if (screen.buttons.length !== 0) problem(where, "read-only screen buttons must be empty");
+    const order = screen.choiceOrder;
+    const ids = Array.isArray(question.choices) ? question.choices.map(c => c?.id) : [];
+    if (!Array.isArray(order) || order.some(id => !isString(id)) || order.length !== ids.length || new Set(order).size !== order.length || order.some(id => !ids.includes(id))) problem(where, "read-only screen choiceOrder must cover choices exactly once");
+    return;
+  }
+  if (screen.interaction === "context-only") {
+    if (schemaVersion !== 4 || question.kind !== "listening") problem(where, "context-only screen requires schema 4 listening");
+    if (isString(screen.heading) && screen.heading.trim() === "") problem(where, "context-only screen heading must be nonblank");
+    if (isString(screen.detail) && screen.detail.trim() === "") problem(where, "context-only screen detail must be nonblank");
+    if (!isAbsent(screen.choiceOrder)) problem(where, "context-only screen cannot use choiceOrder");
+    const ids = Array.isArray(question.choices) ? question.choices.map(c => c?.id) : [];
+    const buttons = screen.buttons.map(b => b?.choiceId);
+    if (!ids.length || ids.some(id => !isString(id) || !id.trim()) || new Set(ids).size !== ids.length || buttons.length !== ids.length || new Set(buttons).size !== buttons.length || buttons.some(id => !ids.includes(id))) problem(where, "context-only screen buttons must cover distinct choices exactly once");
+    if (screen.buttons.some(b => !isString(b?.text) || !b.text.trim())) problem(where, "context-only screen button text must be nonblank");
+    if (!Array.isArray(question.choices) || question.choices.filter(c => c?.correct === true).length !== 1) problem(where, "context-only screen requires one correct choice");
+    return;
+  }
+  if (!isAbsent(screen.choiceOrder)) problem(where, "choiceOrder requires read-only screen");
   for (const [i, b] of screen.buttons.entries()) {
     if (!isString(b?.choiceId)) problem(where, `screen.buttons[${i}].choiceId missing`);
     if (!isString(b?.text) || b.text === "") problem(where, `screen.buttons[${i}].text missing or empty`);
@@ -81,11 +110,11 @@ function checkScreen(where, screen, question) {
   if (extra.length) problem(where, `screen button ${extra.join(", ")} is not a choice id`);
 }
 
-function checkPhrasing(question, p) {
+function checkPhrasing(question, p, schemaVersion) {
   const where = p?.id ?? `${question.id}.phrasings[?]`;
   if (!isString(p?.id)) return problem(where, "phrasing id missing");
   checkEnum(where, "role", p.role, ["first", "review"]);
-  checkEnum(where, "speaker", p.speaker, ["clerk", "staff", "register", "screen"]);
+  checkEnum(where, "speaker", p.speaker, schemaVersion === 4 ? ["clerk", "staff", "register", "screen", "lifeguard", "customer", "manager", "supervisor", "guest", "tutor", "headTenant", "coworker", "stationStaff", "driver", "announcement", "teacher", "seniorColleague"] : ["clerk", "staff", "register", "screen"]);
   checkEnum(where, "speed", p.speed, ["normal", "fast"]);
   if (typeof p.ambience !== "boolean") problem(where, "ambience must be true or false");
   const spoken = [p.text, p.voice, p.audio];
@@ -93,23 +122,75 @@ function checkPhrasing(question, p) {
   if (set.some((v) => !isString(v))) problem(where, "text, voice and audio must be strings or null");
   if (set.length !== 0 && set.length !== 3) problem(where, "text, voice and audio must be all set or all null");
   const isSpoken = set.length === 3;
-  if (!isAbsent(p.screen)) checkScreen(where, p.screen, question);
+  if (!isAbsent(p.screen)) checkScreen(where, p.screen, question, schemaVersion);
   if (question.kind === "listening") {
     if (!isSpoken) problem(where, "a listening phrasing needs text, voice and audio");
-    if (!isAbsent(p.screen)) problem(where, "a listening phrasing has no screen");
+    if (!isAbsent(p.screen) && p.screen?.interaction !== "context-only") problem(where, "a listening phrasing has no screen unless context-only");
   } else if (question.kind === "screen" && isAbsent(p.screen)) {
     problem(where, "a screen phrasing needs a screen");
   }
   if (isSpoken && p.audio !== `${p.id}.mp3`) problem(where, `audio must be ${p.id}.mp3, got ${p.audio}`);
 }
 
+// A silent screen can provide review variety visually, without inventing audio.
+// All other checks still run, including schema gating and screen validation.
+function hasDistinctSilentReadOnlyScreens(scene, question, phrasings) {
+  if (scene.schemaVersion !== 4 || question.kind !== "screen" || phrasings.length !== 3) return false;
+  if (scene.stage?.steps?.[question.id]?.machine != null || !Array.isArray(question.choices) || question.choices.length < 3 || question.choices.length > 4) return false;
+  const choices = question.choices;
+  const ids = choices.map(c => c?.id);
+  if (ids.some(id => !isString(id) || !id.trim()) || new Set(ids).size !== ids.length || choices.filter(c => c?.correct === true).length !== 1 || choices.some(c => typeof c?.correct !== "boolean")) return false;
+  const languages = DESTINATIONS[scene.destination]?.copy;
+  if (!languages || choices.some(c => languages.some(language => !isString(c?.text?.[language]) || !c.text[language].trim()))) return false;
+  if (phrasings.filter(p => p?.role === "first").length !== 1 || phrasings.filter(p => p?.role === "review").length !== 2) return false;
+  const screens = [];
+  for (const p of phrasings) {
+    if (![p?.text, p?.voice, p?.audio].every(isAbsent) || p?.screen?.interaction !== "read-only") return false;
+    const screen = p.screen;
+    if (!isString(screen.heading) || !screen.heading.trim() || (!isAbsent(screen.detail) && (!isString(screen.detail) || !screen.detail.trim()))) return false;
+    if (!Array.isArray(screen.buttons) || screen.buttons.length !== 0 || !Array.isArray(screen.choiceOrder) || screen.choiceOrder.length !== ids.length || new Set(screen.choiceOrder).size !== ids.length || screen.choiceOrder.some(id => !ids.includes(id))) return false;
+    screens.push(JSON.stringify([screen.heading.trim(), isAbsent(screen.detail) ? "" : screen.detail.trim()]));
+  }
+  return new Set(screens).size === 3;
+}
+
 function checkQuestion(scene, q, ids, copy) {
   const where = q?.id ?? `${scene.id}.questions[?]`;
+  if (Array.isArray(q?.phrasings) && q.phrasings.some(p => p?.screen?.interaction === "context-only") && scene.stage?.steps?.[q.id] != null) problem(where, "context-only screen cannot use a staged question");
+  if (Array.isArray(q?.phrasings) && q.phrasings.some(p => p?.screen?.interaction === "read-only")) {
+    if (scene.stage?.steps?.[q.id]?.machine != null) problem(where, "read-only screen cannot use a staged machine");
+    if (!Array.isArray(q.choices) || q.choices.filter(c => c?.correct === true).length !== 1) problem(where, "read-only screen requires exactly one correct choice");
+    for (const c of Array.isArray(q.choices) ? q.choices : []) {
+      checkLocalized(where, "choice.text", c?.text, copy);
+      for (const value of Object.values(c?.text ?? {})) {
+        if (isString(value) && value.trim() === "" && !BLANK.test(value)) problem(where, "read-only choice.text contains whitespace-only text");
+      }
+    }
+  }
   if (!isString(q?.id)) return problem(where, "question id missing");
   if (!q.id.startsWith(`${scene.id}.`)) problem(where, `question id must start with ${scene.id}.`);
   if (ids.questions.has(q.id)) problem(where, "duplicate question id");
   ids.questions.add(q.id);
   checkEnum(where, "kind", q.kind, ["listening", "screen"]);
+  if (!isAbsent(q.wordReveal)) {
+    if (scene.schemaVersion !== 4) problem(where, "wordReveal requires schema 4");
+    checkEnum(where, "wordReveal", q.wordReveal, ["afterResolution"]);
+    if (q.kind === "screen" && isAbsent(q.beforeQuestion)) problem(where, "protected screen requires beforeQuestion");
+  }
+  if (!isAbsent(q.beforeQuestion)) {
+    if (scene.schemaVersion !== 4) problem(where, "beforeQuestion requires schema 4");
+    checkLocalized(where, "beforeQuestion", q.beforeQuestion, copy);
+    for (const language of ["zh-Hant", "zh-Hans", "en"]) {
+      const value = q.beforeQuestion?.[language];
+      if (isString(value) && value.trim() === "" && !BLANK.test(value)) {
+        problem(where, "beforeQuestion contains whitespace-only text");
+      }
+    }
+  }
+  if (!isAbsent(q.safetyAfterAttempt)) {
+    if (scene.schemaVersion !== 4) problem(where, "safetyAfterAttempt requires schema 4");
+    checkLocalized(where, "safetyAfterAttempt", q.safetyAfterAttempt, copy, true);
+  }
   checkLocalized(where, "goal", q.goal, copy);
   checkLocalized(where, "explanation", q.explanation, copy);
 
@@ -120,7 +201,7 @@ function checkQuestion(scene, q, ids, copy) {
       if (ids.phrasings.has(p.id)) problem(p.id, "duplicate phrasing id");
       ids.phrasings.add(p.id);
     }
-    checkPhrasing(q, p);
+    checkPhrasing(q, p, scene.schemaVersion);
     if (p?.speaker === "register" && isString(p.voice)) {
       if (!ids.registerVoices.has(scene.destination)) ids.registerVoices.set(scene.destination, new Set());
       ids.registerVoices.get(scene.destination).add(p.voice);
@@ -131,7 +212,7 @@ function checkQuestion(scene, q, ids, copy) {
   if (phrasings.length < 3) problem(where, `needs at least 3 phrasings, has ${phrasings.length}`);
   if (firsts.length !== 1) problem(where, `needs exactly 1 first phrasing, has ${firsts.length}`);
   if (reviews.length < 2) problem(where, `needs at least 2 review phrasings, has ${reviews.length}`);
-  if (!reviews.some((p) => p.speed === "fast" && p.ambience === true)) {
+  if (!reviews.some((p) => p.speed === "fast" && p.ambience === true) && !hasDistinctSilentReadOnlyScreens(scene, q, phrasings)) {
     problem(where, "needs a review phrasing with speed fast and ambience true");
   }
   const firstVoice = firsts[0]?.voice;
@@ -153,9 +234,16 @@ function checkQuestion(scene, q, ids, copy) {
   }
 
   const r = q.response;
-  if (!isString(r?.text)) problem(where, "response.text missing");
-  else if (r.text === "") problem(where, "response.text is empty");
+  const hasAction = !isAbsent(r?.action);
+  if (hasAction) {
+    if (scene.schemaVersion !== 4) problem(where, "response.action requires schema 4");
+    if (!isAbsent(r?.text) || !isAbsent(r?.audio) || !isAbsent(r?.voice)) problem(where, "response.action cannot include text, audio or voice");
+    checkLocalized(where, "response.action", r.action, copy, true);
+  } else if (!isString(r?.text)) problem(where, "response.text missing");
+  else if (scene.schemaVersion === 3 ? r.text === "" : r.text.trim() === "") problem(where, "response.text is empty");
   if (isAbsent(r?.audio) !== isAbsent(r?.voice)) problem(where, "response audio and voice must be both set or both null");
+  if (!isAbsent(r?.audio) && !isString(r.audio)) problem(where, "response.audio must be a string or null");
+  if (!isAbsent(r?.voice) && !isString(r.voice)) problem(where, "response.voice must be a string or null");
   if (!isAbsent(r?.audio) && r.audio !== `${q.id}.response.mp3`) {
     problem(where, `response audio must be ${q.id}.response.mp3, got ${r.audio}`);
   }
@@ -171,7 +259,7 @@ function checkQuestion(scene, q, ids, copy) {
 
 function checkScene(file, scene, ids) {
   const where = file;
-  if (scene.schemaVersion !== SCHEMA_VERSION) problem(where, `schemaVersion must be ${SCHEMA_VERSION}, got ${scene.schemaVersion}`);
+  if (scene.schemaVersion !== SCHEMA_VERSION && !(args["allow-schema4"] && scene.schemaVersion === 4)) problem(where, `schemaVersion must be ${SCHEMA_VERSION}, got ${scene.schemaVersion}`);
   if (scene.id !== path.basename(file, ".json")) problem(where, `id ${JSON.stringify(scene.id)} must match the file name`);
   if (!Number.isInteger(scene.revision)) problem(where, "revision must be an integer");
   checkEnum(where, "destination", scene.destination, Object.keys(DESTINATIONS));
@@ -257,8 +345,9 @@ for (const g of indexGroups) {
 const questions = scenes.flatMap((s) => (Array.isArray(s.questions) ? s.questions : []));
 
 const audioDir = path.join(dir, "audio");
-const clips = fs.existsSync(audioDir) ? new Set(fs.readdirSync(audioDir).filter((f) => f.endsWith(".mp3"))) : new Set();
-if (clips.size) {
+const audioDirectory = fs.existsSync(audioDir) && fs.statSync(audioDir).isDirectory();
+const clips = audioDirectory ? new Set(fs.readdirSync(audioDir, { withFileTypes: true }).filter((f) => f.isFile() && f.name.endsWith(".mp3")).map((f) => f.name)) : new Set();
+if (!args["format-only"]) {
   for (const q of questions) {
     const referenced = [...(q.phrasings ?? []).map((p) => p?.audio), q.response?.audio].filter(isString);
     for (const file of referenced) if (!clips.has(file)) problem(q.id, `missing clip ${file}`);

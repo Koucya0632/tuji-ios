@@ -20,7 +20,7 @@ nonisolated enum SceneLinks {
     static func mentions(of wordId: String, in catalog: SceneCatalog, excluding: SceneID?) -> [SceneMention] {
         catalog.scenes.compactMap { scene in
             guard scene.id != excluding else { return nil }
-            let questions = scene.questions.filter { $0.wordIds.contains(wordId) }
+            let questions = scene.questions.filter { !$0.hidesPreviewContent && $0.wordIds.contains(wordId) }
             return questions.isEmpty ? nil : SceneMention(scene: scene, questions: questions)
         }
     }
@@ -37,7 +37,7 @@ nonisolated enum SceneLinks {
     {
         let scenes = catalog.scenes
         let hits = scenes.map { scene in
-            Set(scene.questions.flatMap(\.wordIds)).count { topicOf[$0] == topic }
+            Set(scene.questions.filter { !$0.hidesPreviewContent }.flatMap(\.wordIds)).count { topicOf[$0] == topic }
         }
         return scenes.indices
             .filter { hits[$0] > 0 }

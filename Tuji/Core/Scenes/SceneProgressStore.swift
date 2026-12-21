@@ -15,6 +15,26 @@ final class SceneProgressStore {
     static let shared = SceneProgressStore()
 
     private(set) var accountId: UUID?
+    /// Invalidates sessions whenever account ownership changes.
+    private(set) var ownerEpoch = UUID()
+    private(set) var practiceEpoch = UUID()
+
+    /// New practice supersedes callbacks from an earlier practice on this store.
+    @ObservationIgnored private var practiceInvalidated: (() -> Void)?
+
+    func claimPractice(onInvalidate: @escaping () -> Void = {}) -> UUID {
+        self.invalidatePractice()
+        self.practiceInvalidated = onInvalidate
+        self.practiceEpoch = UUID()
+        return self.practiceEpoch
+    }
+
+    private func invalidatePractice() {
+        let callback = self.practiceInvalidated
+        self.practiceInvalidated = nil
+        callback?()
+    }
+
     private(set) var book = SceneProgressBook()
 
     @ObservationIgnored private let directory: URL
@@ -34,6 +54,8 @@ final class SceneProgressStore {
     /// account is a no-op, so an unsaved edit is never read back over.
     func use(account: UUID) {
         guard account != self.accountId else { return }
+        self.invalidatePractice()
+        self.ownerEpoch = UUID()
         self.accountId = account
         self.book = self.read(account) ?? SceneProgressBook()
         if !self.book.legacyCursors.isEmpty {
@@ -58,6 +80,8 @@ final class SceneProgressStore {
 
     /// Sign-out. The book in memory is the signed-out account's; its file stays.
     func reset() {
+        self.invalidatePractice()
+        self.ownerEpoch = UUID()
         self.accountId = nil
         self.book = SceneProgressBook()
     }

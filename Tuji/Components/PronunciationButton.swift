@@ -45,10 +45,6 @@ struct PronunciationButton: View {
         return playback.phase == .failed
     }
 
-    private var effectiveVoice: SpeechService.Voice {
-        .preferred(for: self.settings.current, language: self.subject.language)
-    }
-
     /// Whether *this* button's clip is the one making noise.
     private var isPlaying: Bool {
         guard let request, let playback = speech.playback,
@@ -64,14 +60,14 @@ struct PronunciationButton: View {
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             AnalyticsService.shared.track(.pronounce, wordId: self.wordId)
-            self.request = self.speech.play(
-                urlString: self.subject.clip(
-                    voice: self.effectiveVoice,
-                    catalogue: self.catalogue
-                ),
-                fallbackText: self.subject.text,
-                voice: self.effectiveVoice
+            let request = PronunciationRequest(
+                subject: self.subject,
+                settings: self.settings.current,
+                catalogue: self.catalogue
             )
+            self.request = request.start { clip, text, voice in
+                self.speech.play(urlString: clip, fallbackText: text, voice: voice)
+            }
             self.showUnavailable = Self.shouldShowFailure(self.speech.playback, request: self.request)
         } label: {
             ZStack {

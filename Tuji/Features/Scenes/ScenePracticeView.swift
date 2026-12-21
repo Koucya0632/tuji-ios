@@ -3,6 +3,22 @@
 
 import SwiftUI
 
+/// Injected by isolated UI tests; live closures do not access audio until called.
+@MainActor
+struct ScenePracticePlayback {
+    var playLine: (SpokenLine, PracticeScene, Float) -> Int
+    var sayReply: (StageReply, PracticeScene) -> Int
+    var playResponse: (SceneResponse, PracticeScene) -> Int?
+    var stop: (Int) -> Void
+
+    static let live = ScenePracticePlayback(
+        playLine: { SceneAudio.play($0, in: $1, rate: $2) },
+        sayReply: { SceneAudio.say($0, in: $1) },
+        playResponse: { SceneAudio.play($0, in: $1) },
+        stop: { SpeechService.shared.stop(requestID: $0) }
+    )
+}
+
 struct ScenePracticeView: View {
     let sceneId: SceneID
     var routeId: String?
@@ -10,7 +26,9 @@ struct ScenePracticeView: View {
     /// Nil reads `SceneLibrary`.
     var catalog: SceneCatalog?
 
+    private let playback: ScenePracticePlayback
     @State private var session: ScenePracticeSession?
+    @State private var playbackLease: ScenePlaybackLease
     @State private var showsTranscript = false
     @State private var openWord: CardWord?
     @State private var glossed: GlossToken?
@@ -21,13 +39,36 @@ struct ScenePracticeView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(StudyFocus.self) private var studyFocus
 
+    init(
+        sceneId: SceneID,
+        routeId: String? = nil,
+        user: SessionUser?,
+        catalog: SceneCatalog? = nil,
+        injectedSession: ScenePracticeSession? = nil,
+        playback: ScenePracticePlayback = .live
+    ) {
+        self.sceneId = sceneId
+        self.routeId = routeId
+        self.user = user
+        self.catalog = catalog
+        self.playback = playback
+        self._session = State(initialValue: injectedSession)
+        self._playbackLease = State(initialValue: ScenePlaybackLease(stop: playback.stop))
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             if let session {
                 switch session.phase {
                 case let .practising(index, phase):
                     if let step = session.currentStep, let question = session.currentQuestion {
-                        if let route = session.route, let stageStep = session.scene.stageStep(question.id) {
+                        if session.awaitingStageEntry, let route = session.route {
+                            self.topBar(session, index: index, revealed: false)
+                            self.stageEntry(route, session: session)
+                        } else if session.awaitingBeforeQuestion, let context = question.beforeQuestion {
+                            self.topBar(session, index: index, revealed: false)
+                            self.beforeQuestion(context, session: session)
+                        } else if let route = session.route, let stageStep = session.scene.stageStep(question.id) {
                             self.staged(
                                 session,
                                 route: route,
@@ -63,19 +104,28 @@ struct ScenePracticeView: View {
                 return
             }
             SceneProgressStore.shared.use(account: user.id)
-            self.session = ScenePracticeSession(scene: scene, store: .shared, route: scene.stage?.route(self.routeId))
+            let lease = self.playbackLease
+            self.session = ScenePracticeSession(
+                scene: scene, store: .shared, route: scene.stage?.route(self.routeId),
+                onInvalidate: { lease.revoke() }
+            )
         }
         .task(id: self.session?.currentStep) {
             self.showsTranscript = false
-            if self.session?.scene.stage == nil, let line = self.session?.currentStep?.phrasing.spoken {
-                self.play(line)
+            if let session = self.session, session.scene.stage == nil, session.currentQuestion?.beforeQuestion == nil,
+               let line = session.currentStep?.phrasing.spoken
+            {
+                let presentation = session.presentationID
+                self.play(line, session: session, presentation: presentation)
             }
         }
         // Full screen like a study session: the tab bar goes while practising.
         .onAppear { self.studyFocus.enter() }
         .onDisappear {
             self.studyFocus.exit()
-            SpeechService.shared.stop()
+            self.session?.close()
+            self.playbackLease.revoke()
+            self.session = nil
         }
         .glossSheet(self.$glossed)
         .tujiSheet(
@@ -93,9 +143,68 @@ struct ScenePracticeView: View {
         self.settings.current.uiLanguage
     }
 
-    private func play(_ line: SpokenLine, rate: Float = 1) {
-        guard let scene = self.session?.scene else { return }
-        SceneAudio.play(line, in: scene, rate: rate)
+    private func play(_ line: SpokenLine, session: ScenePracticeSession, presentation: UUID, rate: Float = 1) {
+        guard session.isCurrentPresentation(presentation) else { return }
+        let request = self.playback.playLine(line, session.scene, rate)
+        self.playbackLease.retain(request, presentation: presentation)
+    }
+
+    private func stageEntry(_ route: StageRoute, session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                Text("這一次")
+                    .font(.tujiLabel)
+                    .tracking(1)
+                    .foregroundStyle(.tujiInk2)
+                Text(verbatim: route.intent.resolved(self.language))
+                    .font(.tujiH3)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    guard session.enterStage(presentation: presentation) else { return }
+                    self.entered = true
+                } label: {
+                    HStack {
+                        Text(verbatim: route.enter.resolved(self.language)).font(.tujiH3)
+                        Spacer()
+                        Image(systemName: "arrow.right").font(.tujiIcon(18, weight: .bold))
+                    }
+                    .foregroundStyle(.tujiInk)
+                    .padding(.vertical, Space.s3)
+                    .padding(.horizontal, 20)
+                    .background(.tujiCurrent)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Space.s4)
+        }
+    }
+
+    private func beforeQuestion(_ context: LocalizedText, session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                Text(verbatim: context.resolved(self.language))
+                    .font(.tujiH3)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("\u{958b}\u{59cb}") {
+                    guard session.beginQuestion(presentation: presentation) else { return }
+                    if session.route == nil || session.currentQuestion
+                        .flatMap({ session.scene.stageStep($0.id) }) == nil
+                    {
+                        if let line = session.currentStep?.phrasing.spoken {
+                            self.play(line, session: session, presentation: presentation)
+                        }
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("scene-before-question-start")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Space.s4)
+        }
     }
 
     // MARK: - Staged
@@ -111,18 +220,36 @@ struct ScenePracticeView: View {
     )
         -> some View
     {
-        VStack(spacing: 0) {
+        let presentation = session.presentationID
+        return VStack(spacing: 0) {
             self.topBar(session, index: index, revealed: phase.isRevealed)
                 .background(.tujiPaper)
+            if let safety = session.visibleSafetyAfterAttempt {
+                Text(verbatim: safety.resolved(self.language))
+                    .font(.tujiBody(.strong))
+                    .foregroundStyle(.tujiInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Space.s3)
+            }
             StagedQuestionView(
                 session: session,
+                presentation: presentation,
                 step: step,
                 question: question,
                 stage: stageStep,
                 phase: phase,
                 route: route,
                 entered: self.entered,
-                onEnter: { self.entered = true },
+                onEnter: {
+                    guard session.enterStage(presentation: presentation) else { return }
+                    self.entered = true
+                },
+                playLine: { line, rate in self.play(line, session: session, presentation: presentation, rate: rate) },
+                sayReply: { reply in
+                    guard session.isCurrentPresentation(presentation) else { return }
+                    let request = self.playback.sayReply(reply, session.scene)
+                    self.playbackLease.retain(request, presentation: presentation)
+                },
                 openWord: { self.openWord = $0 }
             )
             .id(step)
@@ -171,34 +298,68 @@ struct ScenePracticeView: View {
     {
         let tried: Set<String> = if case let .answeredWrong(tried) = phase { tried } else { [] }
         let revealed = phase.isRevealed
+        let presentation = session.presentationID
         return VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    switch question.kind {
-                    case .listening:
-                        if revealed {
-                            self.revealPanel(question, step: step, scene: session.scene)
-                        } else if let line = step.phrasing.spoken {
-                            self.listenPanel(line, step: step)
+            if let safety = session.visibleSafetyAfterAttempt {
+                Text(verbatim: safety.resolved(self.language))
+                    .font(.tujiBody(.strong))
+                    .foregroundStyle(.tujiInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Space.s3)
+            }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let context = question.beforeQuestion {
+                            SceneQuestionContext(context: context, language: self.language)
+                                .padding(.bottom, Space.s3)
                         }
-                        Text(step.phrasing.speaker.asking)
-                            .font(.tujiH3)
-                            .foregroundStyle(.tujiInk)
-                            .padding(.horizontal, Space.s2)
-                            .padding(.top, 20)
-                        self.choices(question, step: step, tried: tried, revealed: revealed, session: session)
-                            .padding(.top, Space.s3)
-                    case .screen:
-                        self.screenQuestion(question, step: step, tried: tried, revealed: revealed, session: session)
+                        switch question.kind {
+                        case .listening:
+                            if let screen = step.phrasing.screen, screen.interaction == .contextOnly {
+                                SceneContextScreenView(
+                                    screen: screen,
+                                    demonstratedChoiceID: revealed ? question.correctChoice?.id : nil,
+                                    language: self.language
+                                )
+                                .padding(.bottom, Space.s3)
+                                .id("context-screen")
+                            }
+                            if revealed {
+                                self.revealPanel(question, step: step, session: session)
+                            } else if let line = step.phrasing.spoken {
+                                self.listenPanel(line, step: step, session: session)
+                            }
+                            Text(step.phrasing.speaker.asking)
+                                .font(.tujiH3)
+                                .foregroundStyle(.tujiInk)
+                                .padding(.horizontal, Space.s2)
+                                .padding(.top, 20)
+                            self.choices(question, step: step, tried: tried, revealed: revealed, session: session)
+                                .padding(.top, Space.s3)
+                        case .screen:
+                            self.screenQuestion(
+                                question,
+                                step: step,
+                                tried: tried,
+                                revealed: revealed,
+                                session: session
+                            )
+                        }
+                    }
+                    .padding(.horizontal, Space.s3)
+                    .padding(.top, Space.s3)
+                    .padding(.bottom, Space.s4)
+                }
+                .onChange(of: revealed) { _, didReveal in
+                    if didReveal, step.phrasing.screen?.interaction == .contextOnly {
+                        proxy.scrollTo("context-screen", anchor: .top)
                     }
                 }
-                .padding(.horizontal, Space.s3)
-                .padding(.top, Space.s3)
-                .padding(.bottom, Space.s4)
             }
             if revealed {
                 let last = session.position?.current == session.position?.total
-                Button { session.next() } label: {
+                Button { session.next(presentation: presentation) } label: {
                     HStack {
                         Text(last ? "看結果" : "下一句").font(.tujiH3)
                         Spacer()
@@ -211,6 +372,7 @@ struct ScenePracticeView: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("scene-next")
                 .padding(.horizontal, Space.s3)
                 .padding(.bottom, Space.s3)
             }
@@ -220,7 +382,8 @@ struct ScenePracticeView: View {
     /// Before the answer: the replay button, and for
     /// first practice slow playback and the transcript. A review has none of
     /// those helps, and says what is new about this phrasing instead.
-    private func listenPanel(_ line: SpokenLine, step: PracticeStep) -> some View {
+    private func listenPanel(_ line: SpokenLine, step: PracticeStep, session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
         let review = step.mode == .review
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
@@ -239,7 +402,7 @@ struct ScenePracticeView: View {
                 .padding(.top, 10)
             }
             VStack(spacing: 12) {
-                Button { self.play(line) } label: {
+                Button { self.play(line, session: session, presentation: presentation) } label: {
                     Image(systemName: "arrow.counterclockwise")
                         .font(.tujiIcon(32, weight: .bold))
                         .foregroundStyle(review ? .tujiInk : .tujiPaper)
@@ -261,12 +424,16 @@ struct ScenePracticeView: View {
             if !review {
                 HStack(spacing: Space.s2) {
                     self.pill("慢速", pressed: false) {
-                        self.session?.noteHint()
-                        self.play(line, rate: 0.8)
+                        guard session.noteHint(presentation: presentation) else { return }
+                        self.play(line, session: session, presentation: presentation, rate: 0.8)
                     }
-                    self.pill("顯示日文", pressed: self.showsTranscript) {
+                    self.pill(
+                        LocalizedStringKey(SceneTranscriptLabel.key(for: session.scene.destination)),
+                        pressed: self.showsTranscript
+                    ) {
+                        guard session.isCurrentPresentation(presentation) else { return }
                         self.showsTranscript.toggle()
-                        if self.showsTranscript { self.session?.noteHint() }
+                        if self.showsTranscript { session.noteHint(presentation: presentation) }
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -311,6 +478,7 @@ struct ScenePracticeView: View {
     )
         -> some View
     {
+        let presentation = session.presentationID
         let letters = ["A", "B", "C", "D"]
         let ordered = question.choices(for: step.phrasing.id)
         let shown = revealed ? ordered.filter(\.correct) : ordered
@@ -318,7 +486,7 @@ struct ScenePracticeView: View {
             ForEach(shown) { choice in
                 let letter = letters[ordered.firstIndex(of: choice) ?? 0]
                 let isTried = tried.contains(choice.id)
-                Button { session.answer(choice.id) } label: {
+                Button { session.answer(choice.id, presentation: presentation) } label: {
                     HStack(spacing: Space.s3) {
                         Text(verbatim: letter)
                             .font(.tujiLabel)
@@ -344,6 +512,7 @@ struct ScenePracticeView: View {
                 .buttonStyle(.plain)
                 .allowsHitTesting(!isTried && !revealed)
                 .accessibilityValue(isTried ? Text("答錯") : revealed ? Text("正確") : Text(verbatim: ""))
+                .accessibilityIdentifier("scene-choice-\(choice.id)")
             }
         }
     }
@@ -361,11 +530,12 @@ extension ScenePracticeView {
     )
         -> some View
     {
-        VStack(alignment: .leading, spacing: 0) {
+        let presentation = session.presentationID
+        return VStack(alignment: .leading, spacing: 0) {
             if let line = step.phrasing.spoken {
                 VStack(alignment: .leading, spacing: Space.s2) {
                     HStack(spacing: 12) {
-                        Button { self.play(line) } label: {
+                        Button { self.play(line, session: session, presentation: presentation) } label: {
                             Image(systemName: "arrow.counterclockwise")
                                 .font(.tujiIcon(18, weight: .bold))
                                 .foregroundStyle(.tujiPaper)
@@ -377,7 +547,11 @@ extension ScenePracticeView {
                         Text(step.phrasing.speaker.label).font(.tujiLabel).foregroundStyle(.tujiInk2)
                         Spacer(minLength: 0)
                         if step.mode != .review, !revealed {
-                            self.pill("顯示日文", pressed: self.showsTranscript) {
+                            self.pill(
+                                LocalizedStringKey(SceneTranscriptLabel.key(for: session.scene.destination)),
+                                pressed: self.showsTranscript
+                            ) {
+                                guard session.isCurrentPresentation(presentation) else { return }
                                 self.showsTranscript.toggle()
                             }
                         }
@@ -392,9 +566,11 @@ extension ScenePracticeView {
                 .background(.tujiPaper2)
             }
             VStack(alignment: .leading, spacing: Space.s1) {
-                Text(verbatim: question.goal.resolved(self.language))
-                    .font(.scene(13, bold: false))
-                    .foregroundStyle(.tujiInk2)
+                if question.showsPracticeGoal, step.phrasing.screen?.interaction != .readOnly {
+                    Text(verbatim: question.goal.resolved(self.language))
+                        .font(.scene(13, bold: false))
+                        .foregroundStyle(.tujiInk2)
+                }
                 Text(Phrasing.Speaker.screen.asking)
                     .font(.tujiH3)
                     .foregroundStyle(.tujiInk)
@@ -406,9 +582,13 @@ extension ScenePracticeView {
                     screen: screen,
                     tried: tried,
                     correctId: revealed ? question.correctChoice?.id : nil,
-                    onTap: { session.answer($0) }
+                    onTap: { session.answer($0, presentation: presentation) }
                 )
                 .padding(.top, Space.s3)
+                if screen.interaction == .readOnly {
+                    self.choices(question, step: step, tried: tried, revealed: revealed, session: session)
+                        .padding(.top, Space.s3)
+                }
             }
             Text("畫面依店家不同")
                 .font(.scene(13, bold: false))
@@ -416,7 +596,7 @@ extension ScenePracticeView {
                 .padding(.horizontal, Space.s2)
                 .padding(.top, 12)
             if revealed {
-                self.revealPanel(question, step: step, scene: session.scene)
+                self.revealPanel(question, step: step, session: session)
                     .padding(.top, Space.s3)
             }
         }
@@ -424,7 +604,27 @@ extension ScenePracticeView {
 
     // MARK: - Reveal
 
-    private func revealPanel(_ question: SceneQuestion, step: PracticeStep, scene: PracticeScene) -> some View {
+    private func revealPanel(
+        _ question: SceneQuestion,
+        step: PracticeStep,
+        session: ScenePracticeSession
+    )
+        -> some View
+    {
+        let scene = session.scene
+        let presentation = session.presentationID
+        return self.revealContent(question, step: step, scene: scene, session: session, presentation: presentation)
+    }
+
+    private func revealContent(
+        _ question: SceneQuestion,
+        step: PracticeStep,
+        scene: PracticeScene,
+        session: ScenePracticeSession,
+        presentation: UUID
+    )
+        -> some View
+    {
         VStack(alignment: .leading, spacing: 0) {
             if question.kind == .listening, let line = step.phrasing.spoken {
                 HStack(spacing: 6) {
@@ -441,7 +641,7 @@ extension ScenePracticeView {
                         .foregroundStyle(.tujiInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     ScenePlayButton(label: "重播", systemImage: "arrow.counterclockwise", fill: .tujiPaper) {
-                        self.play(line)
+                        self.play(line, session: session, presentation: presentation)
                     }
                 }
                 .padding(.top, Space.s2)
@@ -467,20 +667,35 @@ extension ScenePracticeView {
                 .padding(.top, Space.s2)
                 .padding(.trailing, 10)
             self.rule
-            Text("你可以回")
+            Text(LocalizedStringKey(question.response.action == nil ? "你可以回" : "你可以做"))
+                .accessibilityIdentifier("scene-response-label")
                 .font(.scene(13, bold: false))
                 .foregroundStyle(.tujiInk3)
             HStack(spacing: Space.s2) {
-                GlossedLine(
-                    text: question.response.text,
-                    tokens: scene.gloss(question.response.text),
-                    picked: self.$glossed
-                )
-                .font(.tujiBody(.strong))
-                .foregroundStyle(.tujiInk)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if question.response.clip != nil {
-                    ScenePlayButton(label: "播放回應", fill: nil) { SceneAudio.play(question.response, in: scene) }
+                if let action = question.response.action {
+                    Text(verbatim: action.resolved(self.language))
+                        .accessibilityIdentifier("scene-response-action")
+                        .font(.tujiBody(.strong))
+                        .foregroundStyle(.tujiInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    GlossedLine(
+                        text: question.response.text,
+                        tokens: scene.gloss(question.response.text),
+                        picked: self.$glossed
+                    )
+                    .font(.tujiBody(.strong))
+                    .foregroundStyle(.tujiInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if question.response.clip != nil {
+                        ScenePlayButton(label: "播放回應", fill: nil) {
+                            guard session.canReplayResponse(presentation: presentation) else { return }
+                            if let request = self.playback.playResponse(question.response, scene) {
+                                self.playbackLease.retain(request, presentation: presentation)
+                            }
+                        }
+                        .accessibilityIdentifier("scene-response-play")
+                    }
                 }
             }
             .frame(minHeight: 44)
@@ -491,8 +706,12 @@ extension ScenePracticeView {
             )
             if !words.isEmpty {
                 self.rule
-                SceneWordList(words: words, opening: .present { self.openWord = $0 })
-                    .padding(.trailing, 10)
+                SceneWordList(words: words, opening: .present { word in
+                    guard session.canOpenRelatedWord(word.id, questionID: question.id, presentation: presentation)
+                    else { return }
+                    self.openWord = word
+                })
+                .padding(.trailing, 10)
             }
         }
         .padding(.top, Space.s3)
@@ -515,5 +734,20 @@ extension ScenePracticeView {
 extension ScenePracticeSession.QuestionPhase {
     var isRevealed: Bool {
         if case .revealed = self { true } else { false }
+    }
+}
+
+/// Keeps the acknowledged setting available while the learner answers.
+struct SceneQuestionContext: View {
+    let context: LocalizedText
+    let language: UILanguage
+
+    var body: some View {
+        Text(verbatim: self.context.resolved(self.language))
+            .font(.tujiBodySm(.strong))
+            .foregroundStyle(.tujiInk2)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("scene-question-context")
     }
 }

@@ -62,6 +62,21 @@ private nonisolated enum Fixture {
         }
     }
 
+    static let stagedScene: PracticeScene = {
+        let replies = [("cold", false), ("hot", true), ("no", false), ("ok", true)].map { id, fits in
+            #"{"id":"\#(id)","text":"\#(id)","meaning":{"zh-Hant":"x","zh-Hans":"x","en":"x"},"fits":\#(fits),"result":{"zh-Hant":"x","zh-Hans":"x","en":"x"}}"#
+        }.joined(separator: ",")
+        let steps = ["s.q0", "s.q1", "s.q2"].map { id in
+            #""\#(id)":{"background":"bg","replies":[\#(replies)],"machine":{"kind":"payment"}}"#
+        }.joined(separator: ",")
+        let json = #"{"schemaVersion":3,"id":"s","revision":1,"destination":"japan","audience":{"primary":"travel"},"access":"free","title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},"questions":[\#(["s.q0", "s.q1", "s.q2"].map(question).joined(separator: ","))],"stage":{"routes":[],"steps":{\#(steps)}}}"#
+        do {
+            return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        } catch {
+            preconditionFailure("fixture scene does not decode: \(error)")
+        }
+    }()
+
     static func temporaryDirectory() -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent(
             "scene-tests-\(UUID().uuidString)",
@@ -421,6 +436,113 @@ struct ScenePracticeSessionTests {
     private let evening = { Fixture.date(2026, 11, 8, 20) }
 
     @Test
+    func protectedQuestionRevealsOnlyAfterCorrectAndOldPresentationCannotRevealNext() throws {
+        let questions = ["s.q0", "s.q1"].map { id in
+            Fixture.question(id).replacingOccurrences(
+                of: "\"wordIds\":[]", with: #""wordIds":["secret"],"wordReveal":"afterResolution""#
+            )
+        }.joined(separator: ",")
+        let json = """
+        {"schemaVersion":4,"id":"s","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"free",
+         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
+         "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},"questions":[\(questions)]}
+        """
+        let scene = try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        let (store, directory) = self.store()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = ScenePracticeSession(scene: scene, store: store, now: self.evening, calendar: Fixture.calendar)
+        let old = session.presentationID
+        #expect(session.currentQuestion?.wordReveal == .afterResolution)
+        #expect(!session.canOpenRelatedWord("secret", questionID: scene.questions[0].id, presentation: old))
+        #expect(session.phase == .practising(step: 0, .presenting))
+        #expect(session.answer("b", presentation: old))
+        #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b"])))
+        #expect(!session.canOpenRelatedWord("secret", questionID: scene.questions[0].id, presentation: old))
+        #expect(session.answer("a", presentation: old))
+        #expect(session.phase == .practising(step: 0, .revealed(firstTry: false)))
+        #expect(session.canOpenRelatedWord("secret", questionID: scene.questions[0].id, presentation: old))
+        #expect(!session.canOpenRelatedWord("wrong", questionID: scene.questions[0].id, presentation: old))
+        session.next(presentation: old)
+        #expect(!session.canOpenRelatedWord("secret", questionID: scene.questions[0].id, presentation: old))
+        #expect(session.phase == .practising(step: 1, .presenting))
+        #expect(!session.answer("a", presentation: old))
+        #expect(session.phase == .practising(step: 1, .presenting))
+    }
+
+    @Test
+    func safetyAppearsAfterWrongAndCorrectWithoutLeakingToNextQuestion() throws {
+        let first = Fixture.question("s.q0").replacingOccurrences(
+            of: "\"wordIds\":[]",
+            with: #""safetyAfterAttempt":{"zh-Hant":"這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。","zh-Hans":"这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。"},"wordIds":[]"#
+        )
+        let json = """
+        {"schemaVersion":4,"id":"s","revision":1,"destination":"australia",
+         "audience":{"primary":"travel"},"access":"free",
+         "title":{"zh-Hant":"t","zh-Hans":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s"},
+         "questions":[\(first),\(Fixture.question("s.q1"))]}
+        """
+        let scene = try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        let (store, directory) = self.store()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = ScenePracticeSession(scene: scene, store: store, now: self.evening, calendar: Fixture.calendar)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        let firstPresentation = session.presentationID
+        session.answer("not-a-choice", presentation: session.presentationID)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        session.answer("b", presentation: session.presentationID)
+        #expect(session.visibleSafetyAfterAttempt?.zhHant == "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。")
+        #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b"])))
+        session.answer("a", presentation: session.presentationID)
+        #expect(session.visibleSafetyAfterAttempt?.zhHans == "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。")
+        session.next(presentation: session.presentationID)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        let nextPhase = session.phase
+        let nextProgress = store.book
+        #expect(!session.answer("a", presentation: firstPresentation))
+        #expect(session.phase == nextPhase)
+        #expect(store.book == nextProgress)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        session.answer("b", presentation: session.presentationID)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+
+        let (secondStore, secondDirectory) = self.store()
+        defer { try? FileManager.default.removeItem(at: secondDirectory) }
+        let correct = ScenePracticeSession(
+            scene: scene,
+            store: secondStore,
+            now: self.evening,
+            calendar: Fixture.calendar
+        )
+        correct.answer("a", presentation: correct.presentationID)
+        #expect(correct.visibleSafetyAfterAttempt != nil)
+        #expect(ScenePracticeSession(
+            scene: Fixture.scene,
+            store: secondStore,
+            now: self.evening,
+            calendar: Fixture.calendar
+        ).visibleSafetyAfterAttempt == nil)
+
+        // A file where the store expects a directory makes every disk write fail.
+        let failureRoot = Fixture.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: failureRoot) }
+        try FileManager.default.createDirectory(at: failureRoot, withIntermediateDirectories: true)
+        let blocked = failureRoot.appendingPathComponent("not-a-directory")
+        try Data("fixture".utf8).write(to: blocked)
+        let failingStore = SceneProgressStore(directory: blocked)
+        failingStore.use(account: UUID())
+        let failing = ScenePracticeSession(
+            scene: scene,
+            store: failingStore,
+            now: self.evening,
+            calendar: Fixture.calendar
+        )
+        failing.answer("a", presentation: failing.presentationID)
+        #expect(failing.visibleSafetyAfterAttempt?.zhHant == "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。")
+        #expect((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil)
+    }
+
+    @Test
     func aWrongAnswerKeepsTheQuestionOpenUntilTheRightOne() {
         let (store, directory) = self.store()
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -431,13 +553,13 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         )
 
-        session.answer("b")
+        session.answer("b", presentation: session.presentationID)
         #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b"])))
-        session.answer("c")
+        session.answer("c", presentation: session.presentationID)
         #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b", "c"])))
         #expect(store.book.progress(SceneQuestionID(rawValue: "s.q0")).stage == .new)
 
-        session.answer("a")
+        session.answer("a", presentation: session.presentationID)
         #expect(session.phase == .practising(step: 0, .revealed(firstTry: false)))
         #expect(store.book.progress(SceneQuestionID(rawValue: "s.q0")).stage == .awaitingReview(due: LocalDay(
             year: 2026,
@@ -456,9 +578,9 @@ struct ScenePracticeSessionTests {
             now: self.evening,
             calendar: Fixture.calendar
         )
-        first.answer("a")
-        first.next()
-        first.answer("b")
+        first.answer("a", presentation: first.presentationID)
+        first.next(presentation: first.presentationID)
+        first.answer("b", presentation: first.presentationID)
         #expect(first.currentStep?.questionIndex == 1)
 
         let resumed = ScenePracticeSession(
@@ -482,8 +604,8 @@ struct ScenePracticeSessionTests {
             now: self.evening,
             calendar: Fixture.calendar
         )
-        first.answer("a")
-        first.next()
+        first.answer("a", presentation: first.presentationID)
+        first.next(presentation: first.presentationID)
 
         let nextDay = ScenePracticeSession(
             scene: Fixture.scene,
@@ -508,8 +630,8 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         )
         for _ in Fixture.scene.questions {
-            session.answer("a")
-            session.next()
+            session.answer("a", presentation: session.presentationID)
+            session.next(presentation: session.presentationID)
         }
         #expect(store.book.finishedScenes.contains(SceneID(rawValue: "s")))
     }
@@ -524,8 +646,8 @@ struct ScenePracticeSessionTests {
             now: self.evening,
             calendar: Fixture.calendar
         )
-        session.answer("a")
-        session.next()
+        session.answer("a", presentation: session.presentationID)
+        session.next(presentation: session.presentationID)
         #expect(store.book.finishedScenes.isEmpty)
     }
 
@@ -540,9 +662,9 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         )
         for (index, _) in Fixture.scene.questions.enumerated() {
-            if index == 1 { session.answer("b") }
-            session.answer("a")
-            session.next()
+            if index == 1 { session.answer("b", presentation: session.presentationID) }
+            session.answer("a", presentation: session.presentationID)
+            session.next(presentation: session.presentationID)
         }
 
         #expect(session.phase == .finished(.init(
@@ -565,7 +687,7 @@ struct StagedAnswerTests {
         let store = SceneProgressStore(directory: directory)
         store.use(account: UUID())
         let session = ScenePracticeSession(
-            scene: Fixture.scene,
+            scene: Fixture.stagedScene,
             store: store,
             now: { Fixture.date(2026, 11, 8, 20) },
             calendar: Fixture.calendar
@@ -579,13 +701,63 @@ struct StagedAnswerTests {
     }
 
     @Test
+    func stalePresentationCannotAnswerAnotherQuestionOrSession() {
+        let (session, store, directory) = self.session()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let old = session.presentationID
+        #expect(session.answer("a", presentation: old))
+        session.next(presentation: session.presentationID)
+        let current = session.presentationID
+        #expect(current != old)
+        let phase = session.phase
+        let progress = store.book
+        #expect(!session.answer("a", presentation: old))
+        #expect(!session.reply("ok", presentation: old))
+        #expect(!session.finish(.paid(.card, change: 0), presentation: old))
+        #expect(session.phase == phase)
+        #expect(store.book == progress)
+        #expect(session.visibleSafetyAfterAttempt == nil)
+        #expect(session.reply("no", presentation: current))
+        #expect(session.reply("ok", presentation: current))
+
+        let fresh = ScenePracticeSession(
+            scene: Fixture.stagedScene,
+            store: store,
+            now: { Fixture.date(2026, 11, 8, 20) },
+            calendar: Fixture.calendar
+        )
+        let freshPhase = fresh.phase
+        #expect(!fresh.answer("a", presentation: current))
+        #expect(fresh.phase == freshPhase)
+        #expect(!fresh.reply("unknown", presentation: fresh.presentationID))
+        #expect(!fresh.finish(.age(.yes), presentation: fresh.presentationID))
+    }
+
+    @Test
+    func tokenFromAnotherSessionCannotAnswerSameQuestion() {
+        let (old, _, oldDirectory) = self.session()
+        defer { try? FileManager.default.removeItem(at: oldDirectory) }
+        let token = old.presentationID
+        let (fresh, store, directory) = self.session()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        #expect(old.currentQuestion?.id == fresh.currentQuestion?.id)
+        let before = store.book
+        #expect(!fresh.answer("a", presentation: token))
+        #expect(!fresh.reply("ok", presentation: token))
+        #expect(!fresh.finish(.paid(.card, change: 0), presentation: token))
+        #expect(fresh.phase == .practising(step: 0, .presenting))
+        #expect(store.book == before)
+        #expect(fresh.answer("a", presentation: fresh.presentationID))
+    }
+
+    @Test
     func aReplyThatDoesNotFitIsATryAndTheQuestionStaysOpen() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        session.reply(self.reply("cold", fits: false))
+        session.reply("cold", presentation: session.presentationID)
         #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["reply:cold"])))
         #expect(store.book.progress(SceneQuestionID(rawValue: "s.q0")).stage == .new)
-        session.reply(self.reply("hot", fits: true))
+        session.reply("hot", presentation: session.presentationID)
         #expect(session.phase == .practising(step: 0, .revealed(firstTry: false)))
         #expect(store.book.progress(SceneQuestionID(rawValue: "s.q0")).stage != .new)
     }
@@ -594,15 +766,15 @@ struct StagedAnswerTests {
     func theSummaryPutsWhatWasMissedOrHelpedFirstEachOnce() {
         let (session, _, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        session.reply(self.reply("ok", fits: true))
-        session.next()
-        session.noteHint()
-        session.reply(self.reply("ok", fits: true))
-        session.next()
-        session.noteHint()
-        session.reply(self.reply("no", fits: false))
-        session.reply(self.reply("ok", fits: true))
-        session.next()
+        session.reply("ok", presentation: session.presentationID)
+        session.next(presentation: session.presentationID)
+        session.noteHint(presentation: session.presentationID)
+        session.reply("ok", presentation: session.presentationID)
+        session.next(presentation: session.presentationID)
+        session.noteHint(presentation: session.presentationID)
+        session.reply("no", presentation: session.presentationID)
+        session.reply("ok", presentation: session.presentationID)
+        session.next(presentation: session.presentationID)
         guard case let .finished(summary) = session.phase else {
             Issue.record("not finished")
             return
@@ -616,9 +788,9 @@ struct StagedAnswerTests {
     func aMachineFinishedTwiceRecordsOnce() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        session.finish(.paid(.card, change: 0), fits: true)
+        session.finish(.paid(.card, change: 0), presentation: session.presentationID)
         let after = store.book
-        session.finish(.paid(.card, change: 0), fits: true)
+        session.finish(.paid(.card, change: 0), presentation: session.presentationID)
         #expect(store.book == after)
         #expect(session.phase == .practising(step: 0, .revealed(firstTry: true)))
     }
@@ -627,12 +799,12 @@ struct StagedAnswerTests {
     func askingAgainKeepsTheHardestPhrasingForTheReview() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
-        #expect(session.askAgain()?.audio == "s.q0.p4.mp3")
-        #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
+        #expect(session.askAgain(presentation: session.presentationID)?.audio == "s.q0.p2.mp3")
+        #expect(session.askAgain(presentation: session.presentationID)?.audio == "s.q0.p4.mp3")
+        #expect(session.askAgain(presentation: session.presentationID)?.audio == "s.q0.p2.mp3")
         let id = SceneQuestionID(rawValue: "s.q0")
         #expect(store.book.progress(id).usedPhrasingIds.map(\.rawValue).sorted() == ["s.q0.p2", "s.q0.p4"])
-        session.reply(self.reply("ok", fits: true))
+        session.reply("ok", presentation: session.presentationID)
         #expect(store.book.progress(id).usedPhrasingIds.count == 3)
     }
 
@@ -641,24 +813,24 @@ struct StagedAnswerTests {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
         for _ in 0..<4 {
-            _ = session.askAgain()
+            _ = session.askAgain(presentation: session.presentationID)
         }
-        session.reply(self.reply("ok", fits: true))
+        session.reply("ok", presentation: session.presentationID)
 
         let first = self.review(store, day: 9)
         #expect(first.currentStep?.mode == .review)
         #expect(first.currentStep?.phrasing.id.rawValue == "s.q0.p2")
         for _ in 0..<4 {
-            _ = first.askAgain()
+            _ = first.askAgain(presentation: first.presentationID)
         }
         #expect(!store.book.progress(Self.q0).usedPhrasingIds.contains(PhrasingID(rawValue: "s.q0.p3")))
         // Asking again does not make it a miss.
-        first.reply(self.reply("ok", fits: true))
+        first.reply("ok", presentation: first.presentationID)
         #expect(store.book.progress(Self.q0).passes == 1)
 
         let last = self.review(store, day: 12)
         #expect(last.currentStep?.phrasing.id.rawValue == "s.q0.p3")
-        last.reply(self.reply("ok", fits: true))
+        last.reply("ok", presentation: last.presentationID)
         #expect(store.book.progress(Self.q0).stage == .reviewed)
     }
 
@@ -666,32 +838,33 @@ struct StagedAnswerTests {
     func theLastReviewMayAskForEveryPhrasingLeft() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        session.reply(self.reply("ok", fits: true))
-        self.review(store, day: 9).reply(self.reply("ok", fits: true))
+        session.reply("ok", presentation: session.presentationID)
+        let reviewed = self.review(store, day: 9)
+        reviewed.reply("ok", presentation: reviewed.presentationID)
         let last = self.review(store, day: 12)
-        #expect(last.askAgain()?.audio == "s.q0.p4.mp3")
+        #expect(last.askAgain(presentation: last.presentationID)?.audio == "s.q0.p4.mp3")
     }
 
     @Test(arguments: [true, false])
     func aReviewWithHelpOrAWrongTryComesBackTomorrow(helped: Bool) {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
-        session.reply(self.reply("ok", fits: true))
+        session.reply("ok", presentation: session.presentationID)
         let review = self.review(store, day: 9)
         if helped {
-            review.noteHint()
+            review.noteHint(presentation: review.presentationID)
         } else {
-            review.reply(self.reply("no", fits: false))
+            review.reply("no", presentation: review.presentationID)
         }
-        review.reply(self.reply("ok", fits: true))
+        review.reply("ok", presentation: review.presentationID)
         // A hint after the answer changes nothing.
-        review.noteHint()
+        review.noteHint(presentation: review.presentationID)
         let progress = store.book.progress(Self.q0)
         #expect(progress.passes == 0)
         #expect(progress.stage == .awaitingReview(due: LocalDay(year: 2026, month: 11, day: 10)))
         while case .practising = review.phase {
-            review.next()
-            review.reply(self.reply("ok", fits: true))
+            review.next(presentation: review.presentationID)
+            review.reply("ok", presentation: review.presentationID)
         }
         guard case let .finished(summary) = review.phase else { return }
         #expect(summary.results.filter(\.comesBack).map(\.question.id) == [Self.q0])
@@ -703,7 +876,7 @@ struct StagedAnswerTests {
     private func review(_ store: SceneProgressStore, day: Int) -> ScenePracticeSession {
         store.update { $0.cursors = [:] }
         return ScenePracticeSession(
-            scene: Fixture.scene,
+            scene: Fixture.stagedScene,
             store: store,
             now: { Fixture.date(2026, 11, day, 9) },
             calendar: Fixture.calendar

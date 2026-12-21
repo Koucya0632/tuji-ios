@@ -93,6 +93,16 @@ extension SpokenWord {
         )
     }
 
+    /// A detail example owns its clips. Never use the headword's recording.
+    static func example(_ example: WordExample, language: TargetLanguage) -> SpokenWord {
+        let target = example.target.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+        let fallback = language == .ja ? "" : example.en
+        let text = target ?? (fallback.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "" : fallback)
+        // Legacy URLs lack a verifiable sentence version and bytes digest.
+        // Keep synthesis until the service and player can establish provenance.
+        return .sentence(text, language: language)
+    }
+
     /// A sentence. Nothing to look up: `word_example_media` clips reach the app
     /// on the payload that carries the sentence, and everything else is
     /// synthesised.
@@ -117,5 +127,24 @@ extension SpokenWord {
         -> SpokenWord
     {
         SpokenWord(text: text, language: language, wordId: wordId, clips: clips)
+    }
+}
+
+/// Resolved when the user taps so a changed accent is applied immediately.
+struct PronunciationRequest {
+    let text: String
+    let voice: SpeechService.Voice
+    let clip: String?
+
+    @MainActor
+    init(subject: SpokenWord, settings: UserSettings, catalogue: WordClipReading) {
+        self.text = subject.text
+        self.voice = .preferred(for: settings, language: subject.language)
+        self.clip = subject.clip(voice: self.voice, catalogue: catalogue)
+    }
+
+    @MainActor
+    func start(using play: (String?, String, SpeechService.Voice) -> Int) -> Int {
+        play(self.clip, self.text, self.voice)
     }
 }

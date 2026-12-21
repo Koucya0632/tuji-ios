@@ -55,6 +55,8 @@ Needs Node 20 or later, plus `ffmpeg` and `ffprobe` on `PATH`. The key comes fro
 
 `node scripts/scenes/validate-scenes.mjs` checks every scene JSON in `scenes/` against the same rules as `TujiTests/SceneContentTests.swift`, in about a second and without Xcode. It prints one line per problem and exits 1, or prints `ok N scenes, M questions`. Use `--dir <path>` for a folder of drafts and `--words <tsv>` (one word id per line in the first tab-separated column) to check `wordIds` against a word list. The Swift tests stay the authority. When one changes, change the matching check in the script.
 
+By default, every referenced audio filename must exist as a file in the scene directory's `audio/` folder, even when that folder is missing or empty. `--format-only` explicitly skips audio-file presence checks for isolated format tests and reports this on stderr; its success is not a publication check. It does not validate audio bytes, playback, rights or sound quality. The web publisher's `checkSources` invokes this script without that flag and separately reads referenced files.
+
 A new scene is `<id>.json` in `scenes/` plus its id in `index.json`. Schema 3 names where the scene happens and who it is for; the app offers a scene only to a learner in its `destination`, and the scenes of one `index.json` group share one:
 
 ```json

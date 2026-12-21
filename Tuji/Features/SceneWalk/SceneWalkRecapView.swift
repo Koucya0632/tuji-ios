@@ -97,7 +97,7 @@ struct SceneWalkRecapContent: View {
                                 .padding(.bottom, Space.s1)
                             ForEach(Array(self.screen.enumerated()), id: \.offset) { _, item in
                                 self.row(
-                                    goal: item.0.goal, label: item.asked ? nil : Text("這次沒問到"), asked: item.asked
+                                    question: item.0, label: item.asked ? nil : Text("這次沒問到"), asked: item.asked
                                 )
                             }
                         }
@@ -114,21 +114,21 @@ struct SceneWalkRecapContent: View {
     private func listeningRow(_ row: SceneWalkRecapRow) -> some View {
         switch row {
         case let .understood(question):
-            self.row(goal: question.goal, label: Text("一次聽懂"), asked: true)
+            self.row(question: question, label: Text("一次聽懂"), asked: true)
         case let .missed(question):
-            self.row(goal: question.goal, label: Text("要再聽"), asked: true, emphasis: true)
+            self.row(question: question, label: Text("要再聽"), asked: true, emphasis: true)
         case let .notAsked(question):
-            self.row(goal: question.goal, label: Text("這次沒問到"), asked: false)
+            self.row(question: question, label: Text("這次沒問到"), asked: false)
         }
     }
 
     private func row(
-        goal: LocalizedText, label: Text? = nil, asked: Bool, emphasis: Bool = false
+        question: SceneQuestion, label: Text? = nil, asked: Bool, emphasis: Bool = false
     )
         -> some View
     {
         HStack(alignment: .firstTextBaseline, spacing: Space.s3) {
-            Text(verbatim: goal.resolved(self.language))
+            SceneWalkRecapGoalText(question: question, language: self.language)
                 .font(.tujiBody)
                 .foregroundStyle(asked ? .tujiInk : .tujiInk3)
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -27,6 +27,19 @@ extension Phrasing.Speaker {
         switch self {
         case .clerk: "店員"
         case .staff: "職員"
+        case .lifeguard: "救生員"
+        case .customer: "場面顧客"
+        case .manager: "場面主管"
+        case .supervisor: "場面領班"
+        case .guest: "場面房客"
+        case .tutor: "場面導師"
+        case .headTenant: "場面主租客"
+        case .coworker: "場面同事"
+        case .stationStaff: "場面站務員"
+        case .driver: "場面司機"
+        case .announcement: "場面車內廣播"
+        case .teacher: "場面老師"
+        case .seniorColleague: "場面前輩"
         case .register: "收銀機"
         case .screen: "螢幕"
         }
@@ -37,6 +50,19 @@ extension Phrasing.Speaker {
         switch self {
         case .clerk: "店員在問什麼？"
         case .staff: "職員在問什麼？"
+        case .lifeguard: "救生員說了什麼？"
+        case .customer: "客人說了什麼？"
+        case .manager: "主管說了什麼？"
+        case .supervisor: "領班說了什麼？"
+        case .guest: "房客說了什麼？"
+        case .tutor: "導師說了什麼？"
+        case .headTenant: "主租客說了什麼？"
+        case .coworker: "同事說了什麼？"
+        case .stationStaff: "站務員說了什麼？"
+        case .driver: "司機說了什麼？"
+        case .announcement: "車內廣播說了什麼？"
+        case .teacher: "老師說了什麼？"
+        case .seniorColleague: "前輩說了什麼？"
         case .register: "收銀機在問什麼？"
         case .screen: "畫面上要按哪一個？"
         }
@@ -44,7 +70,9 @@ extension Phrasing.Speaker {
 
     var symbol: String {
         switch self {
-        case .clerk, .staff: "person.fill"
+        case .clerk, .staff, .lifeguard, .customer, .manager, .supervisor, .guest, .tutor, .headTenant, .coworker,
+             .stationStaff, .driver, .teacher, .seniorColleague: "person.fill"
+        case .announcement: "speaker.wave.2.fill"
         case .register: "printer.fill"
         case .screen: "rectangle.portrait"
         }
@@ -62,13 +90,6 @@ extension SceneQuestion {
     /// What the question means, in the user's language.
     var meaning: LocalizedText? {
         self.kind == .listening ? self.correctChoice?.text : self.goal
-    }
-
-    /// The line 進店前看一眼 shows and plays: the first practice's, or for a
-    /// screen with nothing said over it, the first phrasing that does speak.
-    var lookLine: SpokenLine? {
-        (self.phrasings.filter { $0.role == .first } + self.phrasings.filter { $0.role == .review })
-            .lazy.compactMap(\.spoken).first
     }
 
     var correctChoice: SceneChoice? {
@@ -91,7 +112,8 @@ enum SceneAudio {
 
     /// A reply the traveller says on a staged 問句, from its bundled clip when
     /// there is one and read by the device otherwise.
-    static func say(_ reply: StageReply, in scene: PracticeScene) {
+    @discardableResult
+    static func say(_ reply: StageReply, in scene: PracticeScene) -> Int {
         SpeechService.shared.play(
             bundledFile: scene.media.audioURL(reply.clip),
             fallbackText: reply.text,
@@ -99,9 +121,10 @@ enum SceneAudio {
         )
     }
 
-    static func play(_ response: SceneResponse, in scene: PracticeScene) {
-        guard let clip = response.clip else { return }
-        SpeechService.shared.play(
+    @discardableResult
+    static func play(_ response: SceneResponse, in scene: PracticeScene) -> Int? {
+        guard let clip = response.clip else { return nil }
+        return SpeechService.shared.play(
             bundledFile: scene.media.audioURL(clip.audio),
             fallbackText: response.text,
             voice: self.voice(scene)
@@ -199,7 +222,8 @@ struct SceneSpeakerTag: View {
 
 extension PracticeScene {
     func practised(in book: SceneProgressBook) -> [Bool] {
-        self.counted(in: book).map { book.progress($0.id).stage != .new }
+        let skipped = book.skippedQuestions[self.id] ?? []
+        return self.counted(in: book).map { !skipped.contains($0.id) && book.progress($0.id).stage != .new }
     }
 }
 

@@ -1,0 +1,229 @@
+import XCTest
+
+final class ScenePracticeUITests: XCTestCase {
+    func testProtectedDetailAndRecapViewsHideSecretInJapanese() {
+        let app = XCUIApplication()
+        app.launchArguments.append("protectedViews")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["問題の内容は練習中に表示されます"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["保護された問題"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_DETAIL"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_DETAIL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_GOAL"].exists)
+    }
+
+    func testContextOnlyProtectsPreviewAndRecapWithoutWordReveal() {
+        let app = XCUIApplication()
+        app.launchArguments = ["protectedViews", "contextOnly"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["問題の内容は練習中に表示されます"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["保護された問題"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_DETAIL"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_DETAIL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_GOAL"].exists)
+        XCTAssertTrue(app.staticTexts["protected-no-line"].exists)
+        XCTAssertTrue(app.staticTexts["protected-no-meaning"].exists)
+        XCTAssertTrue(app.staticTexts["legacy-line"].exists)
+    }
+
+    func testProtectedWordsOnlyAfterCorrectAndResetOnNext() {
+        let app = XCUIApplication()
+        app.launchArguments.append("protectedWords")
+        app.launch()
+        let first = app.staticTexts["test-word-SECRET_WORD_0"]
+        let second = app.staticTexts["test-word-SECRET_WORD_1"]
+        XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 10))
+        XCTAssertFalse(first.exists)
+        app.buttons["scene-choice-b"].tap()
+        XCTAssertFalse(first.exists)
+        app.buttons["scene-choice-a"].tap()
+        if !first.isHittable { app.swipeUp() }
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        app.buttons["scene-next"].tap()
+        XCTAssertFalse(first.exists)
+        XCTAssertFalse(second.exists)
+    }
+
+    func testFirstTraditional() {
+        runFlow(review: false, hans: false)
+    }
+
+    func testFirstSimplified() {
+        runFlow(review: false, hans: true)
+    }
+
+    func testReviewTraditional() {
+        runFlow(review: true, hans: false)
+    }
+
+    func testReviewSimplified() {
+        runFlow(review: true, hans: true)
+    }
+
+    func testContextOnlyFirstWrongThenCorrect() {
+        let app = XCUIApplication()
+        app.launchArguments.append("contextOnly")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["已登入虛構 app"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["Clock in"].exists)
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertEqual(app.staticTexts["scene-question-context"].label, "已登入虛構 app")
+        XCTAssertTrue(app.staticTexts["Clock in"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Roster"].exists)
+        XCTAssertTrue(app.staticTexts["Help"].exists)
+        XCTAssertFalse(app.buttons["Clock in"].exists)
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+        app.buttons["scene-choice-b"].tap()
+        XCTAssertEqual(app.staticTexts["scene-question-context"].label, "已登入虛構 app")
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+        app.buttons["scene-choice-a"].tap()
+        XCTAssertTrue(app.staticTexts["scene-context-demonstrated"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["scene-context-demonstrated"].isHittable)
+        app.buttons["scene-next"].tap()
+        XCTAssertFalse(app.staticTexts["scene-question-context"].exists)
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+        XCTAssertFalse(app.staticTexts["Clock in"].exists)
+    }
+
+    func testContextOnlyNoticeLanguages() {
+        for (argument, notice) in [
+            ("hans", "示意画面，无法操作"),
+            ("english", "Illustration only; not interactive"),
+            ("japanese", "操作できない画面の例です")
+        ] {
+            let app = XCUIApplication()
+            app.launchArguments = ["contextOnly", argument]
+            app.launch()
+            XCTAssertTrue(app.buttons["scene-before-question-start"].waitForExistence(timeout: 10))
+            app.buttons["scene-before-question-start"].tap()
+            XCTAssertTrue(app.staticTexts[notice].waitForExistence(timeout: 5))
+            XCTAssertFalse(app.buttons["Clock in"].exists)
+            app.terminate()
+        }
+    }
+
+    func testContextOnlyReviewWithoutScreen() {
+        let app = XCUIApplication()
+        app.launchArguments += ["contextOnly", "review"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["已登入虛構 app"].waitForExistence(timeout: 10))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-a"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Clock in"].exists)
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+    }
+
+    func testStagedContextCanBeRevisitedAfterStartingQuestion() {
+        let app = XCUIApplication()
+        app.launchArguments.append("stagedContext")
+        app.launch()
+        let enter = app.buttons["進入測試"]
+        XCTAssertTrue(enter.waitForExistence(timeout: 10))
+        enter.tap()
+        XCTAssertTrue(app.staticTexts["舞台題目前提"].waitForExistence(timeout: 5))
+        app.buttons["scene-before-question-start"].tap()
+        let context = app.staticTexts["scene-question-context"]
+        if !context.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertTrue(context.waitForExistence(timeout: 5))
+        XCTAssertTrue(context.isHittable)
+        XCTAssertEqual(context.label, "舞台題目前提")
+        let reply = app.buttons["示範"]
+        if !reply.isHittable { app.swipeUp() }
+        reply.tap()
+        let next = app.buttons["下一句"]
+        if !next.isHittable { app.swipeUp() }
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
+        XCTAssertTrue(app.staticTexts["第二題前提"].waitForExistence(timeout: 5))
+        XCTAssertFalse(context.exists)
+        app.buttons["scene-before-question-start"].tap()
+        if !context.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertTrue(context.waitForExistence(timeout: 5))
+        XCTAssertTrue(context.isHittable)
+        XCTAssertEqual(context.label, "第二題前提")
+    }
+
+    func testReadOnlyFirstChoiceOrder() {
+        runReadOnly(review: false, fast: false)
+    }
+
+    func testReadOnlyReviewChoiceOrder() {
+        runReadOnly(review: true, fast: false)
+    }
+
+    func testReadOnlyFastChoiceOrder() {
+        runReadOnly(review: true, fast: true)
+    }
+
+    private func runReadOnly(review: Bool, fast: Bool) {
+        let app = XCUIApplication()
+        app.launchArguments.append("readOnly")
+        if review { app.launchArguments.append("review") }
+        if fast { app.launchArguments.append("fastReview") }
+        app.launch()
+        XCTAssertTrue(app.staticTexts["題前背景"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["scene-screen-heading"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.staticTexts["scene-screen-heading"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        let a = app.buttons["scene-choice-a"], b = app.buttons["scene-choice-b"], c = app.buttons["scene-choice-c"]
+        XCTAssertTrue(a.exists && b.exists && c.exists)
+        if fast { XCTAssertTrue(c.frame.minY < b.frame.minY && b.frame.minY < a.frame.minY) }
+        else if review { XCTAssertTrue(b.frame.minY < a.frame.minY && a.frame.minY < c.frame.minY) }
+        else { XCTAssertTrue(a.frame.minY < c.frame.minY && c.frame.minY < b.frame.minY) }
+        c.tap()
+        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        a.tap()
+        XCTAssertTrue(app.staticTexts["scene-response-action"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        XCTAssertFalse(app.buttons["scene-response-play"].exists)
+    }
+
+    private func runFlow(review: Bool, hans: Bool) {
+        let app = XCUIApplication()
+        if review { app.launchArguments.append("review") }
+        if hans { app.launchArguments.append("hans") }
+        app.launch()
+        let actionsHant = ["與另外兩人組隊", "看第 4 張", "上傳至 student portal", "", "透過 portal 申請延期", ""]
+        let actionsHans = ["与另外两人组队", "看第 4 张", "上传至 student portal", "", "通过 portal 申请延期", ""]
+        let actions = hans ? actionsHans : actionsHant
+        var responseCount = 0
+        for index in 0..<6 {
+            let action = app.staticTexts["scene-response-action"]
+            let play = app.buttons["scene-response-play"]
+            let label = app.staticTexts["scene-response-label"]
+            XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 10))
+            XCTAssertFalse(action.exists)
+            XCTAssertFalse(play.exists)
+            XCTAssertFalse(label.exists)
+            app.buttons["scene-choice-b"].tap()
+            XCTAssertFalse(action.exists)
+            XCTAssertFalse(play.exists)
+            XCTAssertFalse(label.exists)
+            app.buttons["scene-choice-a"].tap()
+            XCTAssertTrue(label.waitForExistence(timeout: 5))
+            XCTAssertEqual(label.label, actions[index].isEmpty ? "你可以回" : "你可以做")
+            if actions[index].isEmpty {
+                XCTAssertFalse(action.exists)
+                if !play.isHittable { app.swipeUp() }
+                XCTAssertTrue(play.waitForExistence(timeout: 5))
+                play.tap()
+                responseCount += 1
+                XCTAssertTrue(app.staticTexts["fake-response-calls"].label.contains("\(responseCount)"))
+            } else {
+                if !action.isHittable { app.swipeUp() }
+                XCTAssertTrue(action.waitForExistence(timeout: 5))
+                XCTAssertEqual(action.label, actions[index])
+                XCTAssertFalse(play.exists)
+            }
+            let next = app.buttons["scene-next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5))
+            next.tap()
+            XCTAssertFalse(action.exists)
+            XCTAssertFalse(label.exists)
+        }
+    }
+}

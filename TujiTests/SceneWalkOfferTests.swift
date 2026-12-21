@@ -14,7 +14,14 @@ struct SceneWalkOfferTests {
         Entry(offer: TopicChatOffer(minPoints: 1, maxPoints: 5, available: available), current: current)
     }
 
-    private static func scene(_ id: String, access: String = "free", speakers: [String]) -> PracticeScene {
+    private static func scene(
+        _ id: String,
+        access: String = "free",
+        speakers: [String],
+        schema: Int = 3
+    )
+        -> PracticeScene
+    {
         let phrasing = { (n: Int, speaker: String) in
             """
             {"id":"\(id).p\(n)","role":"\(n == 0 ? "first" : "review")","speaker":"\(speaker)","text":"いらっしゃいませ",
@@ -31,7 +38,7 @@ struct SceneWalkOfferTests {
          "explanation":{"zh-Hant":"e","zh-Hans":"e","en":"e"},"wordIds":[]}
         """
         let json = """
-        {"schemaVersion":3,"id":"\(id)","revision":1,"destination":"japan",
+        {"schemaVersion":\(schema),"id":"\(id)","revision":1,"destination":"japan",
          "audience":{"primary":"travel"},"access":"\(access)",
          "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
          "questions":[\(question)]}
@@ -65,6 +72,218 @@ struct SceneWalkOfferTests {
         #expect(!SceneWalkOffer.canOffer(offer, scene: notHere, hasLifetime: true, on: .done, finished: []))
         let sydney = SceneFixture.scene(SceneFixture.sceneJSON("post", destination: "australia"))
         #expect(!SceneWalkOffer.canOffer(offer, scene: sydney, hasLifetime: true, on: .done, finished: []))
+    }
+
+    @Test
+    func lifeguardNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed", speakers: ["staff", "lifeguard"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+    }
+
+    @Test
+    func customerNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-customer", speakers: ["staff", "customer"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let customer = Self.scene("customer-detail", speakers: ["customer", "customer"], schema: 4)
+        #expect(customer.questions[0].lookSpeaker == .customer)
+    }
+
+    @Test
+    func managerNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-manager", speakers: ["staff", "manager"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let manager = Self.scene("manager-detail", speakers: ["manager", "manager"], schema: 4)
+        #expect(manager.questions[0].lookSpeaker == .manager)
+    }
+
+    @Test
+    func supervisorNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-supervisor", speakers: ["staff", "supervisor"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let mixedRoles = Self.scene("mixed-supervisor-manager", speakers: ["manager", "supervisor"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixedRoles) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixedRoles,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let supervisor = Self.scene("supervisor-detail", speakers: ["supervisor", "supervisor"], schema: 4)
+        #expect(supervisor.questions[0].lookSpeaker == .supervisor)
+    }
+
+    @Test
+    func guestNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-guest", speakers: ["staff", "guest"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let mixedRoles = Self.scene("mixed-guest-manager", speakers: ["customer", "guest"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixedRoles) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixedRoles,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let guest = Self.scene("guest-detail", speakers: ["guest", "guest"], schema: 4)
+        #expect(guest.questions[0].lookSpeaker == .guest)
+    }
+
+    @Test
+    func tutorNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-tutor", speakers: ["staff", "tutor"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let mixedRoles = Self.scene("mixed-tutor-manager", speakers: ["staff", "tutor"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixedRoles) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixedRoles,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let tutor = Self.scene("tutor-detail", speakers: ["tutor", "tutor"], schema: 4)
+        #expect(tutor.questions[0].lookSpeaker == .tutor)
+    }
+
+    @Test
+    func headTenantNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-headTenant", speakers: ["staff", "headTenant"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let mixedRoles = Self.scene("mixed-headTenant-manager", speakers: ["staff", "headTenant"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixedRoles) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixedRoles,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let headTenant = Self.scene("headTenant-detail", speakers: ["headTenant", "headTenant"], schema: 4)
+        #expect(headTenant.questions[0].lookSpeaker == .headTenant)
+    }
+
+    @Test
+    func coworkerNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-coworker", speakers: ["manager", "coworker"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let mixedRoles = Self.scene("mixed-coworker-manager", speakers: ["manager", "coworker"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixedRoles) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixedRoles,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let coworker = Self.scene("coworker-detail", speakers: ["coworker", "coworker"], schema: 4)
+        #expect(coworker.questions[0].lookSpeaker == .coworker)
+    }
+
+    @Test
+    func transportRolesNeverBecomeWalkPartners() {
+        for role in ["driver", "announcement", "teacher", "seniorColleague"] {
+            let mixed = Self.scene("mixed-" + role, speakers: ["staff", role], schema: 4)
+            #expect(mixed.questions[0].phrasings[1].speaker.rawValue == role)
+            #expect(SceneWalkOffer.partner(of: mixed) == nil)
+            #expect(!SceneWalkOffer.canOffer(
+                Self.entry(available: 5), scene: mixed, hasLifetime: true, on: .done, finished: []
+            ))
+        }
+    }
+
+    @Test
+    func stationStaffNeverBecomesAWalkPartner() {
+        let mixed = Self.scene("mixed-stationStaff", speakers: ["staff", "stationStaff"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let mixedRoles = Self.scene("mixed-stationStaff-manager", speakers: ["staff", "stationStaff"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixedRoles) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixedRoles,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
+        let stationStaff = Self.scene("stationStaff-detail", speakers: ["stationStaff", "stationStaff"], schema: 4)
+        #expect(stationStaff.questions[0].lookSpeaker == .stationStaff)
+    }
+
+    @Test
+    func mixedCustomerAndManagerNeverBecomeWalkPartner() {
+        let mixed = Self.scene("mixed-customer-manager", speakers: ["customer", "manager"], schema: 4)
+        #expect(SceneWalkOffer.partner(of: mixed) == nil)
+        #expect(!SceneWalkOffer.canOffer(
+            Self.entry(available: 5),
+            scene: mixed,
+            hasLifetime: true,
+            on: .done,
+            finished: []
+        ))
     }
 
     @Test

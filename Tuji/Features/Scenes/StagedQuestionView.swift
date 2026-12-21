@@ -10,6 +10,7 @@ import SwiftUI
 
 struct StagedQuestionView: View {
     let session: ScenePracticeSession
+    let presentation: UUID
     let step: PracticeStep
     let question: SceneQuestion
     let stage: StageStep
@@ -18,6 +19,8 @@ struct StagedQuestionView: View {
     /// False until the traveller walks in; nothing plays before that.
     let entered: Bool
     let onEnter: () -> Void
+    let playLine: (SpokenLine, Float) -> Void
+    let sayReply: (StageReply) -> Void
     let openWord: (CardWord) -> Void
 
     @Environment(SettingsStore.self) private var settings
@@ -125,14 +128,18 @@ struct StagedQuestionView: View {
     }
 
     private func play(_ line: SpokenLine, rate: Float = 1) {
+        guard self.session.isCurrentPresentation(self.presentation) else { return }
         self.line = line
-        SceneAudio.play(line, in: self.session.scene, rate: rate)
+        self.playLine(line, rate)
     }
 
     // MARK: - Panel
 
     private var panel: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
+            if let context = self.question.beforeQuestion {
+                SceneQuestionContext(context: context, language: self.language)
+            }
             switch self.question.kind {
             case .listening:
                 self.listening
@@ -141,7 +148,7 @@ struct StagedQuestionView: View {
             }
             if self.revealed {
                 self.reveal
-                Button { self.session.next() } label: {
+                Button { self.session.next(presentation: self.presentation) } label: {
                     HStack {
                         Text(self.session.position?.current == self.session.position?.total ? "看結果" : "下一句")
                             .font(.tujiH3)
@@ -195,17 +202,18 @@ struct StagedQuestionView: View {
                     }
                     if !self.revealed {
                         self.pill("請再說一次", systemImage: "bubble.left") {
-                            if let again = self.session.askAgain() { self.play(again) }
+                            if let again = self.session.askAgain(presentation: self.presentation) { self.play(again) }
                         }
                         if let shown {
                             self.pill("慢速", systemImage: "tortoise") {
-                                self.session.noteHint()
+                                guard self.session.noteHint(presentation: self.presentation) else { return }
                                 self.play(shown, rate: 0.8)
                             }
                         }
                         self.pill("字幕", systemImage: "captions.bubble", pressed: self.subtitles) {
+                            guard self.session.isCurrentPresentation(self.presentation) else { return }
                             self.subtitles.toggle()
-                            if self.subtitles { self.session.noteHint() }
+                            if self.subtitles { self.session.noteHint(presentation: self.presentation) }
                         }
                     }
                 }
@@ -228,9 +236,9 @@ struct StagedQuestionView: View {
             ForEach(self.stage.replies(for: self.step.phrasing.id)) { reply in
                 let missed = tried.contains("reply:" + reply.id)
                 Button {
+                    guard self.session.reply(reply.id, presentation: self.presentation) else { return }
                     self.chosen = reply
-                    if reply.isSpoken { SceneAudio.say(reply, in: self.session.scene) }
-                    self.session.reply(reply)
+                    if reply.isSpoken { self.sayReply(reply) }
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         if reply.isSpoken {
@@ -273,8 +281,9 @@ struct StagedQuestionView: View {
                     Spacer()
                     self.pill("重聽", systemImage: "arrow.counterclockwise") { self.play(spoken) }
                     self.pill("字幕", systemImage: "captions.bubble", pressed: self.subtitles || self.revealed) {
+                        guard self.session.isCurrentPresentation(self.presentation) else { return }
                         self.subtitles.toggle()
-                        if self.subtitles { self.session.noteHint() }
+                        if self.subtitles { self.session.noteHint(presentation: self.presentation) }
                     }
                 }
                 .foregroundStyle(.tujiInk2)
@@ -291,11 +300,13 @@ struct StagedQuestionView: View {
                 next.send(action)
                 self.machine = next
                 if let outcome = next.outcome {
-                    self.session.finish(outcome, fits: spec.fits(outcome))
+                    self.session.finish(outcome, presentation: self.presentation)
                 }
             }
             if !tried.isEmpty, !self.revealed {
-                self.result(self.question.goal, fits: false)
+                if self.question.showsPracticeGoal {
+                    self.result(self.question.goal, fits: false)
+                }
                 Button {
                     self.machine = spec.makeMachine()
                 } label: {
@@ -309,15 +320,36 @@ struct StagedQuestionView: View {
                 .buttonStyle(.plain)
             }
         } else if let screen = self.step.phrasing.screen {
-            Text(verbatim: self.question.goal.resolved(self.language))
-                .font(.scene(13, bold: false))
-                .foregroundStyle(.tujiInk2)
+            if self.question.showsPracticeGoal, screen.interaction != .readOnly {
+                Text(verbatim: self.question.goal.resolved(self.language))
+                    .font(.scene(13, bold: false))
+                    .foregroundStyle(.tujiInk2)
+            }
             ScreenMockView(
                 screen: screen,
                 tried: tried,
                 correctId: self.revealed ? self.question.correctChoice?.id : nil,
-                onTap: { self.session.answer($0) }
+                onTap: { self.session.answer($0, presentation: self.presentation) }
             )
+            if screen.interaction == .readOnly {
+                let ordered = self.question.choices(for: self.step.phrasing.id)
+                let shown = self.revealed ? ordered.filter(\.correct) : ordered
+                ForEach(shown) { choice in
+                    Button { self.session.answer(choice.id, presentation: self.presentation) } label: {
+                        HStack {
+                            Text(verbatim: choice.text.resolved(self.language))
+                            Spacer()
+                            if tried.contains(choice.id) { Text("答錯") }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(tried.contains(choice.id) || self.revealed)
+                    .accessibilityValue(tried.contains(choice.id) ? Text("答錯") : self
+                        .revealed ? Text("正確") : Text(verbatim: ""))
+                    .accessibilityIdentifier("scene-choice-\(choice.id)")
+                }
+            }
         }
     }
 
@@ -343,7 +375,15 @@ struct StagedQuestionView: View {
                 learner: self.settings.current.learningDirection.destination
             )
             if !related.isEmpty {
-                SceneWordList(words: related, opening: .present(self.openWord))
+                SceneWordList(words: related, opening: .present { word in
+                    guard self.session.canOpenRelatedWord(
+                        word.id,
+                        questionID: self.question.id,
+                        presentation: self.presentation
+                    )
+                    else { return }
+                    self.openWord(word)
+                })
             }
         }
     }

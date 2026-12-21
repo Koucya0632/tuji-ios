@@ -1,0 +1,53 @@
+name: IsolatedSceneHost
+options:
+  bundleIdPrefix: test.tuji.isolatedscene
+  deploymentTarget:
+    iOS: '18.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    CODE_SIGNING_ALLOWED: NO
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  IsolatedSceneHost:
+    type: application
+    platform: iOS
+    sources:
+      - HostApp.swift
+      - HostStubs.swift
+      - ../model-tests/Stubs.swift
+      - ../../../Tuji/Core/Theme/TujiColor.swift
+      - ../../../Tuji/Core/Theme/TujiFont.swift
+      - ../../../Tuji/Core/Theme/Space.swift
+      - ../../../Tuji/Core/Speech/SpeechRequestGate.swift
+      - ../../../Tuji/Core/Scenes/SceneContent.swift
+      - ../../../Tuji/Core/Scenes/SceneStage.swift
+      - ../../../Tuji/Core/Scenes/SceneMachines.swift
+      - ../../../Tuji/Core/Scenes/SceneProgress.swift
+      - ../../../Tuji/Core/Scenes/SceneProgressStore.swift
+      - ../../../Tuji/Core/Scenes/ScenePracticeSession.swift
+      - ../../../Tuji/Core/Scenes/ScreenMock.swift
+      - ../../../Tuji/Features/Scenes/ScenePracticeView.swift
+      - ../../../Tuji/Features/Scenes/StagedQuestionView.swift
+      - ../../../Tuji/Features/Scenes/SceneSpoilerViews.swift
+      - ../../../Tuji/Features/Scenes/ScreenMockView.swift
+      - path: ../model-tests/fixtures/au-tutorial-action-schema4.json
+        buildPhase: resources
+  IsolatedSceneUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    settings:
+      base:
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+    sources: [ScenePracticeUITests.swift]
+    dependencies:
+      - target: IsolatedSceneHost
+schemes:
+  IsolatedSceneHost:
+    build:
+      targets:
+        IsolatedSceneHost: all
+        IsolatedSceneUITests: [test]
+    test:
+      targets: [IsolatedSceneUITests]

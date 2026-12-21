@@ -46,6 +46,7 @@ final class ScenePracticeSession {
         let results: [QuestionResult]
         /// The scene's standing after this pass, for the 明天複習 line.
         let status: SceneStatus
+        var pendingSkipCount = 0
     }
 
     let scene: PracticeScene
@@ -53,8 +54,18 @@ final class ScenePracticeSession {
     let route: StageRoute?
     let steps: [PracticeStep]
     private(set) var phase: Phase
+    /// Unique per displayed step, including across sessions.
+    private(set) var presentationID = UUID()
+    private(set) var awaitingBeforeQuestion = false
+    private(set) var awaitingStageEntry = false
+    private var stageEntered = false
+    private var closed = false
 
+    @ObservationIgnored private let invalidatePresentation: () -> Void
     @ObservationIgnored private let store: SceneProgressStore
+    @ObservationIgnored private let ownerEpoch: UUID
+    @ObservationIgnored private let ownerAccount: UUID?
+    @ObservationIgnored private let practiceEpoch: UUID
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: Calendar
     @ObservationIgnored private var wrongTries: [Int: Int] = [:]
@@ -67,21 +78,28 @@ final class ScenePracticeSession {
         store: SceneProgressStore,
         route: StageRoute? = nil,
         now: @escaping () -> Date = Date.init,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        onInvalidate: @escaping () -> Void = {}
     ) {
         self.scene = scene
         self.store = store
+        self.ownerEpoch = store.ownerEpoch
+        self.ownerAccount = store.accountId
+        self.invalidatePresentation = onInvalidate
+        self.practiceEpoch = store.claimPractice(onInvalidate: onInvalidate)
         self.now = now
         self.calendar = calendar
         let today = LocalDay(now(), calendar: calendar)
         self.route = route ?? ScenePractice.suggestedRoute(scene, book: store.book, today: today)
         self.steps = ScenePractice.plan(scene, book: store.book, today: today, route: self.route)
+        let pendingSkips = store.book.skippedQuestions[scene.id]?.count ?? 0
         self.phase = .finished(Summary(
             results: [],
-            status: ScenePractice.status(scene, book: store.book, today: today)
+            status: ScenePractice.status(scene, book: store.book, today: today),
+            pendingSkipCount: self.steps.isEmpty ? pendingSkips : 0
         ))
         if self.steps.isEmpty {
-            self.store.update { $0.finishedScenes.insert(scene.id) }
+            if pendingSkips == 0 { self.store.update { $0.finishedScenes.insert(scene.id) } }
         } else {
             self.show(0)
         }
@@ -96,37 +114,122 @@ final class ScenePracticeSession {
         self.currentStep.map { self.scene.questions[$0.questionIndex] }
     }
 
+    /// Current question safety only after an accepted answer, including a miss.
+    private var ownsStore: Bool {
+        !self.closed && self.ownerAccount != nil && self.ownerAccount == self.store.accountId && self.ownerEpoch == self
+            .store
+            .ownerEpoch && self.practiceEpoch == self.store.practiceEpoch
+    }
+
+    func close() {
+        guard !self.closed else { return }
+        self.closed = true
+        self.invalidatePresentation()
+    }
+
+    var visibleSafetyAfterAttempt: LocalizedText? {
+        guard self.ownsStore else { return nil }
+        guard case let .practising(_, phase) = self.phase else { return nil }
+        switch phase {
+        case .presenting: return nil
+        case .answeredWrong, .revealed: return self.currentQuestion?.safetyAfterAttempt
+        }
+    }
+
     /// 1-based position for the progress line.
     var position: (current: Int, total: Int)? {
         guard case let .practising(index, _) = self.phase else { return nil }
         return (index + 1, self.steps.count)
     }
 
-    func answer(_ choiceId: String) {
-        guard let choice = self.currentQuestion?.choices.first(where: { $0.id == choiceId }) else { return }
-        self.settle(tried: choiceId, correct: choice.correct)
+    @discardableResult
+    func answer(_ choiceId: String, presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation),
+              let choice = self.currentQuestion?.choices.first(where: { $0.id == choiceId })
+        else { return false }
+        return self.settle(tried: choiceId, correct: choice.correct)
     }
 
-    /// A reply said on a staged listening 問句. One that does not fit this
-    /// trip counts as a try; its result shows and the traveller tries again.
-    func reply(_ reply: StageReply) {
-        self.settle(tried: "reply:" + reply.id, correct: reply.fits)
+    @discardableResult
+    func reply(_ replyID: String, presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation), let question = self.currentQuestion,
+              let step = self.currentStep, let stage = self.scene.stageStep(question.id),
+              let reply = stage.replies(for: step.phrasing.id).first(where: { $0.id == replyID })
+        else { return false }
+        return self.settle(tried: "reply:" + reply.id, correct: reply.fits)
     }
 
-    /// A machine run to its end. Restarting a machine is the view's business;
-    /// only a finish reaches the session, once.
-    func finish(_ outcome: MachineOutcome, fits: Bool) {
-        self.settle(tried: "machine:\(outcome)", correct: fits)
+    @discardableResult
+    func finish(_ outcome: MachineOutcome, presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation), let question = self.currentQuestion,
+              let machine = self.scene.stageStep(question.id)?.machine
+        else { return false }
+        switch (machine.kind, outcome) {
+        case (.payment, .paid), (.ageConfirm, .age), (.foodTicket, .ticket), (.orderTablet, .ordered), (
+            .kiosk,
+            .kioskOrder
+        ): break
+        default: return false
+        }
+        return self.settle(tried: "machine:\(outcome)", correct: machine.fits(outcome))
     }
 
     /// Slow playback or the subtitle on the 問句 on screen. A review answered
     /// with either is not understood.
-    func noteHint() {
+    @discardableResult
+    func noteHint(presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation),
+              case let .practising(_, phase) = self.phase,
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false)
+        else { return false }
         self.note { self.helped.insert($0) }
+        return true
+    }
+
+    func canOpenRelatedWord(_ wordID: String, questionID: SceneQuestionID, presentation: UUID) -> Bool {
+        guard self.canReplayResponse(presentation: presentation),
+              let question = self.currentQuestion, question.id == questionID
+        else { return false }
+        return question.wordIds.contains(wordID)
+    }
+
+    func canReplayResponse(presentation: UUID) -> Bool {
+        guard self.isCurrentPresentation(presentation),
+              case .practising(_, .revealed) = self.phase
+        else { return false }
+        return true
+    }
+
+    @discardableResult
+    func enterStage(presentation: UUID) -> Bool {
+        guard self.ownsStore, presentation == self.presentationID, !self.stageEntered,
+              self.route != nil, let question = self.currentQuestion,
+              self.scene.stageStep(question.id) != nil
+        else { return false }
+        self.stageEntered = true
+        self.awaitingStageEntry = false
+        return true
+    }
+
+    @discardableResult
+    func beginQuestion(presentation: UUID) -> Bool {
+        guard self.ownsStore, presentation == self.presentationID, self.awaitingBeforeQuestion,
+              !self.awaitingStageEntry,
+              case .practising = self.phase
+        else { return false }
+        self.awaitingBeforeQuestion = false
+        return true
+    }
+
+    func isCurrentPresentation(_ presentation: UUID) -> Bool {
+        guard self.ownsStore, presentation == self.presentationID, !self.awaitingBeforeQuestion else { return false }
+        if case .practising = self.phase { return true }
+        return false
     }
 
     /// Marks the 問句 on screen as hinted, unless it is already answered.
     private func note(_ also: (Int) -> Void = { _ in }) {
+        guard self.ownsStore else { return }
         guard case let .practising(index, phase) = self.phase, phase != .revealed(firstTry: true),
               phase != .revealed(firstTry: false)
         else { return }
@@ -139,7 +242,11 @@ final class ScenePracticeSession {
     /// still ahead, the last unheard phrasing (the hardest, when it is unheard)
     /// is kept for it, and asking further repeats one already heard. Nil when
     /// there is nothing else to say.
-    func askAgain() -> SpokenLine? {
+    func askAgain(presentation: UUID) -> SpokenLine? {
+        guard self.isCurrentPresentation(presentation),
+              case let .practising(_, phase) = self.phase,
+              phase != .revealed(firstTry: true), phase != .revealed(firstTry: false)
+        else { return nil }
         guard let step = self.currentStep, let question = self.currentQuestion else { return nil }
         let heard = self.store.book.progress(question.id).usedPhrasingIds.union([step.phrasing.id])
         let others = question.phrasings.filter { $0.spoken != nil && $0.id != step.phrasing.id }
@@ -169,33 +276,36 @@ final class ScenePracticeSession {
         self.wrongTries[index, default: 0] == 0 && !self.helped.contains(index)
     }
 
-    private func settle(tried key: String, correct: Bool) {
+    private func settle(tried key: String, correct: Bool) -> Bool {
         guard case let .practising(index, questionPhase) = self.phase,
               let question = self.currentQuestion
-        else { return }
+        else { return false }
         let tried: Set<String>
         switch questionPhase {
         case .presenting: tried = []
         case let .answeredWrong(previous): tried = previous
-        case .revealed: return
+        case .revealed: return false
         }
         guard correct else {
             self.wrongTries[index, default: 0] += 1
             self.phase = .practising(step: index, .answeredWrong(tried: tried.union([key])))
-            return
+            return true
         }
         self.phase = .practising(step: index, .revealed(firstTry: tried.isEmpty))
         self.record(self.steps[index], question: question, nextStep: index + 1)
+        return true
     }
 
-    func next() {
+    func next(presentation: UUID) {
+        guard self.isCurrentPresentation(presentation) else { return }
         guard case let .practising(index, .revealed) = self.phase else { return }
         if index + 1 < self.steps.count {
             self.show(index + 1)
         } else {
+            self.invalidatePresentation()
             self.store.update {
                 $0.cursors[self.scene.id] = nil
-                $0.finishedScenes.insert(self.scene.id)
+                if $0.skippedQuestions[self.scene.id]?.isEmpty != false { $0.finishedScenes.insert(self.scene.id) }
             }
             let today = LocalDay(self.now(), calendar: self.calendar)
             self.phase = .finished(Summary(
@@ -210,21 +320,29 @@ final class ScenePracticeSession {
                     }
                     return all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook }
                 }(),
-                status: ScenePractice.status(self.scene, book: self.store.book, today: today)
+                status: ScenePractice.status(self.scene, book: self.store.book, today: today),
+                pendingSkipCount: self.store.book.skippedQuestions[self.scene.id]?.count ?? 0
             ))
         }
     }
 
     private func show(_ index: Int) {
+        self.invalidatePresentation()
+        self.presentationID = UUID()
+        let question = self.scene.questions[self.steps[index].questionIndex]
+        self.awaitingBeforeQuestion = question.beforeQuestion != nil
+        self.awaitingStageEntry = self.awaitingBeforeQuestion && !self.stageEntered && self.route != nil
+            && self.scene.stageStep(question.id) != nil
         self.phase = .practising(step: index, .presenting)
-        let question = self.scene.questions[self.steps[index].questionIndex].id
-        self.store.update { $0.cursors[self.scene.id] = question }
+        self.store.update { $0.cursors[self.scene.id] = question.id }
     }
 
     private func record(_ step: PracticeStep, question: SceneQuestion, nextStep: Int) {
         let today = LocalDay(self.now(), calendar: self.calendar)
         let following = nextStep < self.steps.count ? self.scene.questions[self.steps[nextStep].questionIndex].id : nil
         self.store.update { book in
+            book.skippedQuestions[self.scene.id]?.remove(question.id)
+            if book.skippedQuestions[self.scene.id]?.isEmpty == true { book.skippedQuestions[self.scene.id] = nil }
             book.questions[question.id] = ScenePractice.completing(
                 book.progress(question.id),
                 step: step,
@@ -242,7 +360,12 @@ extension SceneQuestion {
     /// The choices in the order one phrasing shows them. Content lists the
     /// correct one first more often than not.
     nonisolated func choices(for phrasing: PhrasingID) -> [SceneChoice] {
-        mixed(self.choices, by: phrasing) { $0.id }
+        if let screen = self.phrasing(phrasing)?.screen, screen.interaction == .readOnly,
+           let order = screen.choiceOrder
+        {
+            return order.compactMap { id in self.choices.first { $0.id == id } }
+        }
+        return mixed(self.choices, by: phrasing) { $0.id }
     }
 }
 
