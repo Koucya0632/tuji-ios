@@ -148,6 +148,34 @@ struct SceneLibraryTests {
     // MARK: - On Wi-Fi
 
     @Test
+    func japaneseSchemaFourDownloadsAndSurvivesOfflineRestart() async throws {
+        defer { self.cleanUp() }
+        let json = SceneFixture.sceneJSON("jp-new", schema: 4)
+            .replacingOccurrences(
+                of: #""wordIds":[]"#,
+                with:
+                #""beforeQuestion":{"zh-Hant":"背景","zh-Hans":"背景","en":"Context"},"wordReveal":"afterResolution","wordIds":["door"]"#
+            )
+        self.remote.publish([
+            Published(json, ["jp-new.q0.p1.mp3": "jp clip", "bg-jp-new": "jp photo"])
+        ])
+        let first = self.library()
+        await first.refresh(destination: .japan, tier: .free)
+        let scene = try #require(first.catalog.scene(SceneID(rawValue: "jp-new")))
+        #expect(scene.media.isReady)
+        #expect(scene.questions.first?.wordReveal == .afterResolution)
+        #expect(scene.questions.first?.beforeQuestion?.en == "Context")
+        self.network.isConnected = false
+        let relaunched = self.library()
+        await relaunched.refresh(destination: .japan, tier: .free)
+        let restored = try #require(relaunched.catalog.scene(SceneID(rawValue: "jp-new")))
+        #expect(restored.media.isReady)
+        #expect(restored.questions.first?.wordReveal == .afterResolution)
+        let clip = try #require(restored.media.audioURL("jp-new.q0.p1.mp3"))
+        #expect(try String(contentsOf: clip, encoding: .utf8) == "jp clip")
+    }
+
+    @Test
     func onWiFiEverySceneThisAccountCanPractiseIsFetched() async throws {
         defer { self.cleanUp() }
         self.publishBankAndVisa()

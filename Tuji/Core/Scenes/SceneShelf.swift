@@ -48,7 +48,12 @@ nonisolated struct SceneBundle {
 
 nonisolated enum SceneShelf {
     /// The 場面 formats this app plays.
-    static let supportedSchemas = 3...3
+    static let supportedSchemas = 3...4
+
+    /// English-learning scenes need their own delivery and UI support.
+    static func supports(schema: Int, destination: String) -> Bool {
+        supportedSchemas.contains(schema) && (schema != 4 || destination == Destination.japan.rawValue)
+    }
 
     /// Whether `new` replaces `old`. One that is not newer changes nothing,
     /// so a catalogue served late never takes down what a newer one brought.
@@ -115,7 +120,10 @@ nonisolated enum SceneShelf {
         let stored = Set(packages.map(\.file))
         // The catalogue taken says which revision shows, even an older one than is here.
         return index.scenes.filter { entry in
-            entry.destination == destination.rawValue && self.supportedSchemas.contains(entry.schemaVersion)
+            entry.destination == destination.rawValue && self.supports(
+                schema: entry.schemaVersion,
+                destination: entry.destination
+            )
                 && !stored.contains(entry.package)
                 && entry.revision > bundle.catalog.scene(entry.id)?.revision ?? 0
         }
@@ -215,7 +223,10 @@ nonisolated enum SceneShelf {
         -> [Choice]
     {
         let downloaded = stored
-            .filter { self.supportedSchemas.contains($0.package.scene.schemaVersion) }
+            .filter { self.supports(
+                schema: $0.package.scene.schemaVersion,
+                destination: $0.package.scene.destination.rawValue
+            ) }
             .filter { current == nil || $0.package.scene.revision <= current?.revision ?? 0 }
             .map { stored in
                 Choice(
