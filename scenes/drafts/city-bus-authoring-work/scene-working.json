@@ -63,7 +63,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.front-door.p1.mp3"
+          "audio": "city-bus.front-door.p1.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.front-door.p2",
@@ -73,7 +74,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.front-door.p2.mp3"
+          "audio": "city-bus.front-door.p2.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.front-door.p3",
@@ -83,7 +85,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "city-bus.front-door.p3.mp3"
+          "audio": "city-bus.front-door.p3.mp3",
+          "speaker": "driver"
         }
       ],
       "response": {
@@ -143,7 +146,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.numbered-ticket.p1.mp3"
+          "audio": "city-bus.numbered-ticket.p1.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.numbered-ticket.p2",
@@ -153,7 +157,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.numbered-ticket.p2.mp3"
+          "audio": "city-bus.numbered-ticket.p2.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.numbered-ticket.p3",
@@ -163,7 +168,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "city-bus.numbered-ticket.p3.mp3"
+          "audio": "city-bus.numbered-ticket.p3.mp3",
+          "speaker": "driver"
         }
       ],
       "response": {
@@ -223,7 +229,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.ic-reader.p1.mp3"
+          "audio": "city-bus.ic-reader.p1.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.ic-reader.p2",
@@ -233,7 +240,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.ic-reader.p2.mp3"
+          "audio": "city-bus.ic-reader.p2.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.ic-reader.p3",
@@ -243,7 +251,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "city-bus.ic-reader.p3.mp3"
+          "audio": "city-bus.ic-reader.p3.mp3",
+          "speaker": "driver"
         }
       ],
       "response": {
@@ -306,7 +315,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.next-stop.p1.mp3"
+          "audio": "city-bus.next-stop.p1.mp3",
+          "speaker": "announcement"
         },
         {
           "id": "city-bus.next-stop.p2",
@@ -316,7 +326,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.next-stop.p2.mp3"
+          "audio": "city-bus.next-stop.p2.mp3",
+          "speaker": "announcement"
         },
         {
           "id": "city-bus.next-stop.p3",
@@ -326,7 +337,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "city-bus.next-stop.p3.mp3"
+          "audio": "city-bus.next-stop.p3.mp3",
+          "speaker": "announcement"
         }
       ],
       "response": {
@@ -386,7 +398,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.stop-button.p1.mp3"
+          "audio": "city-bus.stop-button.p1.mp3",
+          "speaker": "announcement"
         },
         {
           "id": "city-bus.stop-button.p2",
@@ -396,7 +409,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.stop-button.p2.mp3"
+          "audio": "city-bus.stop-button.p2.mp3",
+          "speaker": "announcement"
         },
         {
           "id": "city-bus.stop-button.p3",
@@ -406,7 +420,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "city-bus.stop-button.p3.mp3"
+          "audio": "city-bus.stop-button.p3.mp3",
+          "speaker": "announcement"
         }
       ],
       "response": {
@@ -471,7 +486,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.change-when-stopped.p1.mp3"
+          "audio": "city-bus.change-when-stopped.p1.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.change-when-stopped.p2",
@@ -481,7 +497,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "city-bus.change-when-stopped.p2.mp3"
+          "audio": "city-bus.change-when-stopped.p2.mp3",
+          "speaker": "driver"
         },
         {
           "id": "city-bus.change-when-stopped.p3",
@@ -491,7 +508,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "city-bus.change-when-stopped.p3.mp3"
+          "audio": "city-bus.change-when-stopped.p3.mp3",
+          "speaker": "driver"
         }
       ],
       "response": {

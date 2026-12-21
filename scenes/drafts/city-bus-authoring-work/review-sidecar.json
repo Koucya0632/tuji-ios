@@ -1272,5 +1272,9 @@
   "reviewed_stop_action_2026_12_21": {
     "scene_sha256": "45053dfdfc5682a21e59d6412c76268a5a2e427cd81e19cef6d1e993ca95c866",
     "evidence_sha256": "f3039342d5edfb73646a3419ee650d5d22bb7a0b487e7b07881f77d3b2f13352"
+  },
+  "reviewed_driver_announcement_integrated_2026_12_21": {
+    "scene_sha256": "91ce256a9fd974524924431caafee160f007b29be706711341d20e1c2eb67c89",
+    "evidence_sha256": "386ed1b4b5fb2401c6a5fd9b2735f95d71eecd034784168e10b52db0475bf091"
   }
 }
