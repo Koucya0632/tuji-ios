@@ -71,7 +71,7 @@
               }
             ],
             "heading": "虛構 app · 已登入 / 已登录",
-            "interaction": "read-only"
+            "interaction": "context-only"
           },
           "id": "au-first-shift.clock-in.p1",
           "audio": "au-first-shift.clock-in.p1.mp3",
@@ -105,6 +105,14 @@
           "zh-Hant": "點選 Clock in。",
           "zh-Hans": "点击 Clock in。"
         }
+      },
+      "wordIds": [
+        "app"
+      ],
+      "wordReveal": "afterResolution",
+      "beforeQuestion": {
+        "zh-Hant": "你已登入虛構 app；可選 Clock in、Roster 或 Help。",
+        "zh-Hans": "你已登录虚构 app；可选 Clock in、Roster 或 Help。"
       }
     },
     {

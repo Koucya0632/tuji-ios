@@ -48,7 +48,7 @@
 
 ## 2026-12-21 已審說話者合入工作稿
 
-現行 [scene-working.json](scene-working.json) SHA `698a2dcb552dae0823e4eeb7188ddaafb156aa75f6a8be0d5c8d36c00125746f`，先前 `0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739` 與本頁舊 pin 均為各自歷史版本；舊稿逐 bytes 保存在 [scene-before.json](reviewed-roles-integrated-2026-12-21/scene-before.json)。已依逐句同題、文字、聲線、原始角色及音檔 SHA 加入 9 manager、9 coworker；題目 ID、revision、文字、選項及原音不變。移除所列 speaker 並還原 schema 3 後等於舊稿。schema 4 只用於隔離工作稿，不代表正式 index、App 或 shelf 已接。
+當時工作稿 SHA `698a2dcb552dae0823e4eeb7188ddaafb156aa75f6a8be0d5c8d36c00125746f`（歷史），先前 `0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739` 與本頁舊 pin 均為各自歷史版本；舊稿逐 bytes 保存在 [scene-before.json](reviewed-roles-integrated-2026-12-21/scene-before.json)。已依逐句同題、文字、聲線、原始角色及音檔 SHA 加入 9 manager、9 coworker；題目 ID、revision、文字、選項及原音不變。移除所列 speaker 並還原 schema 3 後等於舊稿。schema 4 只用於隔離工作稿，不代表正式 index、App 或 shelf 已接。
 
 [逐句證據](reviewed-roles-integrated-2026-12-21/evidence.json) SHA `ab3822a304eef4048320d5fe274c84c31086a9965bfddf381887488ebcf24d97`，現行側車 SHA `cbdec5163bf04fec5ea85e330e8ea950b8f0c5af4f26a0003de2cd6e3dec55dd`；既有側車與證據 pin 保留歷史，不擴大用戶對角色 enum、聲音、UI 或時序的採用。41 個舊音檔均核 bytes 且未修改，未播放或解碼。使用者已表示母語審查通過，仍不代表聲音權利、最終素材或 App 驗收。
 
@@ -62,3 +62,13 @@
 依同版題級收件與繁簡回應，將空回應改為 schema4 動作「點選 Clock in。／点击 Clock in。」；這只示範操作，不表示真實打卡。原 p1 示意畫面不符合唯讀契約（含按鈕、題型及 choiceOrder），p2/p3 亦無畫面，故原樣保留而未強行接入。題前不得提示正解，答後呈現、盲測及實際 UI 待驗。原有角色和音檔未變；舊角色合流驗證 pin 為歷史。
 
 本次 [證據](reviewed-clock-in-action-2026-12-21/evidence.json) SHA `9ac2a127cb7d6c7c2401eec401483758f557f49f7939f29c8b4ca96a20e36fc5`；scene SHA `e670f73111f8e912d1a989aa259898e316d3e737d61f042b90eeba58ae8209d6`；sidecar SHA `e12b7b098ac52a6aade9374b8c76dac8561c88dd40fb7a276e88f1e6396c923d`。固定驗證器完整音檔前後均 exit 1，9／8 項；仍有畫面契約與四題 wordIds 缺口。不可發布。
+
+## 2026-12-22 打卡題情境示意及詞條（待獨立複審）
+
+依同版可採用收件、原審稿頁及既有隔離詞條候選，clock-in p1 的原三項示意保留 Clock in／Roster／Help 與 a／b／c，將原不合法的 `read-only` 標為 schema4 listening 的 `context-only`。原頁題前三項等權、沒有選中狀態；答對後可示範 Clock in，並不代表實際打卡。p2/p3 原無示意畫面，維持 null，不改三段問句、聲音、選項、動作及原音檔。
+
+已審繁簡題前「你已登入虛構 app；可選 Clock in、Roster 或 Help。／你已登录虚构 app；可选 Clock in、Roster 或 Help。」逐字加入本題 `beforeQuestion`，使三問法前都有虛構登入背景；**此欄會增加題前確認步驟**，原題級決定不等於已驗 App 互動。三項等權不得以顏色、位置、預選或讀屏標示正確；答錯、跳過及切題的實際效果與兩端 UI/無障礙仍須測試。
+
+既有獨立詞條候選中的 `app` 僅指應用程式，三問法及所有選項均提及；本次按保守時序設定 `wordReveal: afterResolution`。此為內容候選，不代表使用者已批准該詞圖；圖像的日曆元素可能誘導班表，題前圖鑑入口、防洩答、盲測、權利、澳洲適用性與正式詞庫即時狀態均待驗。原音檔 41 份 bytes 未變，未播放或解碼；p3 混音的原驗證範圍不變。
+
+[固定證據](reviewed-clock-in-context-2026-12-22/evidence.json) SHA `513a4093260f8759673a52dfe5bb1d39a7ab00b38c02a04f1eb222ea08b259c2`；前稿 `e670f73111f8e912d1a989aa259898e316d3e737d61f042b90eeba58ae8209d6`，本稿 `3c1289cb09fa7aef31a6d5b70be9b053001173da953110649795a1b2f6886293`。證據包保留原審稿頁 JS 與詞條候選文字原件，驗原題收件、選項 ID、顯示時序、詞庫快照、41 音 SHA 和可逆還原。以 iOS `3b2ebdb` 固定 validator 前後均 exit 1、9／4 行（含 exit 行）；後版仍非通過。Android `60d74a20` 的 context-only wire 規則已逐欄對照，非兩端實際場面播放或完整解碼測試；兩端 PR、shelf、權利、讀屏、盲測與跳題仍未完成，**不可發布**。舊驗證只核各自歷史版本。
