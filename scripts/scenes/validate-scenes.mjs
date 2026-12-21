@@ -157,6 +157,11 @@ function checkQuestion(scene, q, ids, copy) {
   if (ids.questions.has(q.id)) problem(where, "duplicate question id");
   ids.questions.add(q.id);
   checkEnum(where, "kind", q.kind, ["listening", "screen"]);
+  if (!isAbsent(q.wordReveal)) {
+    if (scene.schemaVersion !== 4) problem(where, "wordReveal requires schema 4");
+    checkEnum(where, "wordReveal", q.wordReveal, ["afterResolution"]);
+    if (q.kind === "screen" && isAbsent(q.beforeQuestion)) problem(where, "protected screen requires beforeQuestion");
+  }
   if (!isAbsent(q.beforeQuestion)) {
     if (scene.schemaVersion !== 4) problem(where, "beforeQuestion requires schema 4");
     checkLocalized(where, "beforeQuestion", q.beforeQuestion, copy);

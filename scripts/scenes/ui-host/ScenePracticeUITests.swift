@@ -1,6 +1,36 @@
 import XCTest
 
 final class ScenePracticeUITests: XCTestCase {
+    func testProtectedDetailAndRecapViewsHideSecretInJapanese() {
+        let app = XCUIApplication()
+        app.launchArguments.append("protectedViews")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["問題の内容は練習中に表示されます"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["保護された問題"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_DETAIL"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_DETAIL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_GOAL"].exists)
+    }
+
+    func testProtectedWordsOnlyAfterCorrectAndResetOnNext() {
+        let app = XCUIApplication()
+        app.launchArguments.append("protectedWords")
+        app.launch()
+        let first = app.staticTexts["test-word-SECRET_WORD_0"]
+        let second = app.staticTexts["test-word-SECRET_WORD_1"]
+        XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 10))
+        XCTAssertFalse(first.exists)
+        app.buttons["scene-choice-b"].tap()
+        XCTAssertFalse(first.exists)
+        app.buttons["scene-choice-a"].tap()
+        if !first.isHittable { app.swipeUp() }
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        app.buttons["scene-next"].tap()
+        XCTAssertFalse(first.exists)
+        XCTAssertFalse(second.exists)
+    }
+
     func testFirstTraditional() {
         runFlow(review: false, hans: false)
     }

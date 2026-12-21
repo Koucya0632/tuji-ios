@@ -372,7 +372,10 @@ struct StagedQuestionView: View {
                 learner: self.settings.current.learningDirection.destination
             )
             if !related.isEmpty {
-                SceneWordList(words: related, opening: .present(self.openWord))
+                SceneWordList(words: related, opening: .present { word in
+                    guard self.session.canOpenRelatedWord(word.id, questionID: self.question.id, presentation: self.presentation) else { return }
+                    self.openWord(word)
+                })
             }
         }
     }

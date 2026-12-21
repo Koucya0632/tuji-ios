@@ -25,6 +25,17 @@ final class HostModel {
         for i in missing {
             qs[i]["wordIds"] = [String]()
         }
+        if ProcessInfo.processInfo.arguments.contains("protectedViews") {
+            qs[0]["wordReveal"] = "afterResolution"
+            qs[0]["goal"] = ["zh-Hant": "SECRET_GOAL", "zh-Hans": "SECRET_GOAL"]
+            qs[1]["goal"] = ["zh-Hant": "LEGACY_GOAL", "zh-Hans": "LEGACY_GOAL"]
+        }
+        if ProcessInfo.processInfo.arguments.contains("protectedWords") {
+            for index in 0...1 {
+                qs[index]["wordIds"] = ["SECRET_WORD_\(index)"]
+                qs[index]["wordReveal"] = "afterResolution"
+            }
+        }
         if ProcessInfo.processInfo.arguments.contains("readOnly") {
             qs[0]["kind"] = "screen"
             qs[0]["goal"] = ["zh-Hant": "SECRET_GOAL", "zh-Hans": "SECRET_GOAL"]
@@ -85,6 +96,14 @@ struct IsolatedSceneHost: App {
     var body: some Scene {
         WindowGroup {
             ZStack(alignment: .topLeading) {
+                if ProcessInfo.processInfo.arguments.contains("protectedViews") {
+                    VStack {
+                        SceneProtectedDetail(question: model.session.scene.questions[0], language: .ja) { Text("SECRET_DETAIL") }
+                        SceneProtectedDetail(question: model.session.scene.questions[1], language: .ja) { Text("LEGACY_DETAIL") }
+                        SceneWalkRecapGoalText(question: model.session.scene.questions[0], language: .ja)
+                        SceneWalkRecapGoalText(question: model.session.scene.questions[1], language: .ja)
+                    }
+                } else {
                 ScenePracticeView(
                     sceneId: SceneID(rawValue: "au-tutorial"),
                     user: nil,
@@ -92,6 +111,7 @@ struct IsolatedSceneHost: App {
                     playback: model.playback
                 )
                 .environment(model.settings).environment(model.words).environment(model.focus)
+                }
                 Text("fake response calls: \(model.responseCalls)")
                     .accessibilityIdentifier("fake-response-calls").allowsHitTesting(false)
             }

@@ -186,6 +186,13 @@ final class ScenePracticeSession {
         return true
     }
 
+    func canOpenRelatedWord(_ wordID: String, questionID: SceneQuestionID, presentation: UUID) -> Bool {
+        guard self.canReplayResponse(presentation: presentation),
+              let question = self.currentQuestion, question.id == questionID
+        else { return false }
+        return question.wordIds.contains(wordID)
+    }
+
     func canReplayResponse(presentation: UUID) -> Bool {
         guard self.isCurrentPresentation(presentation),
               case .practising(_, .revealed) = self.phase

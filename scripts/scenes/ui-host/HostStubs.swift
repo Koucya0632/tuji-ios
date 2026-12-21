@@ -85,7 +85,7 @@ extension SceneQuestion { var correctChoice: SceneChoice? {
 }
 
 func relatedWords(of scene: PracticeScene, in store: WordsStore, learner: Destination) -> [SceneWord] {
-    []
+    wordIds.map { SceneWord(id: $0) }
 }
 }
 
@@ -118,7 +118,7 @@ struct SceneWordList: View { enum Opening { case present((CardWord) -> Void) }
     let words: [SceneWord]
     let opening: Opening
     var body: some View {
-        EmptyView()
+        VStack { ForEach(words) { word in Text(verbatim: word.id).accessibilityIdentifier("test-word-\(word.id)") } }
     }
 }
 

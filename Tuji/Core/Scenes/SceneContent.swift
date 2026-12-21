@@ -171,6 +171,9 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
             )
         }
         for question in self.questions {
+            if question.wordReveal != nil, question.kind == .screen, question.beforeQuestion == nil {
+                throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "protected screen requires beforeQuestion")
+            }
             for phrasing in question.phrasings {
                 guard let screen = phrasing.screen else { continue }
                 if screen.interaction == .readOnly {
@@ -442,9 +445,27 @@ nonisolated struct SceneQuestion: Identifiable, Hashable, Decodable {
     enum WordReveal: String, Decodable { case afterResolution }
     let wordReveal: WordReveal?
 
+    func protectedDetailLabel(_ language: UILanguage) -> String {
+        switch language {
+        case .zhHant: "題目內容於練習中顯示"
+        case .zhHans: "题目内容在练习中显示"
+        case .en: "Question content appears in practice"
+        case .ja: "問題の内容は練習中に表示されます"
+        }
+    }
+
+    func protectedRecapLabel(_ language: UILanguage) -> String {
+        switch language {
+        case .zhHant: "受保護的題目"
+        case .zhHans: "受保护的题目"
+        case .en: "Protected question"
+        case .ja: "保護された問題"
+        }
+    }
+
     /// The legacy screen goal is hidden when separate pre-question context exists.
     var showsPracticeGoal: Bool {
-        self.beforeQuestion == nil
+        self.beforeQuestion == nil && self.wordReveal == nil
     }
 
     /// The one phrasing first practice uses.
