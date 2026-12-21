@@ -27,7 +27,7 @@ final class HostModel {
         let name = icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
         let url = Bundle.main.url(forResource: name, withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
-        let expected = icBalance ? "0ea96023f1817dabbada762bad13ff5f271455ff54059aa1be3687828365eeb7"
+        let expected = icBalance ? "445caeed20a4e0c8ce58f3ee0cae225df0b43a4e8e56e3d07a2e46df51796141"
             : "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53"
         precondition(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() == expected)
         if !icBalance {

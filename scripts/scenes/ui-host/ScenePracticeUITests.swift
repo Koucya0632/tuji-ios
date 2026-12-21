@@ -44,11 +44,11 @@ final class ScenePracticeUITests: XCTestCase {
     }
 
     func testICBalanceFirstPracticeTraditionalChinese() {
-        self.runICBalance(variant: 1, language: nil, before: "加值程序完成，請閱讀畫面並選出卡片餘額。", action: "選擇 1,500 円")
+        self.runICBalance(variant: 1, language: nil, before: "加值程序完成，請閱讀畫面並選出卡片餘額。", action: "1,500 円")
     }
 
     func testICBalanceFirstReviewSimplifiedChinese() {
-        self.runICBalance(variant: 2, language: "hans", before: "充值完成，请阅读屏幕并选择卡片余额。", action: "选择 1,500 日元")
+        self.runICBalance(variant: 2, language: "hans", before: "充值完成，请阅读屏幕并选择卡片余额。", action: "1,500 日元")
     }
 
     func testICBalanceSecondReviewEnglish() {
@@ -56,7 +56,7 @@ final class ScenePracticeUITests: XCTestCase {
             variant: 3,
             language: "english",
             before: "The top-up is complete. Read the screen and choose the card balance.",
-            action: "Select ¥1,500"
+            action: "¥1,500"
         )
     }
 
@@ -69,7 +69,7 @@ final class ScenePracticeUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.staticTexts[before].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["scene-screen-heading"].exists)
-        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        XCTAssertFalse(app.staticTexts["scene-response-answer"].exists)
         app.buttons["scene-before-question-start"].tap()
         XCTAssertTrue(app.staticTexts["scene-screen-heading"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["scene-screen-heading"].label, "チャージ完了")
@@ -80,13 +80,14 @@ final class ScenePracticeUITests: XCTestCase {
         if variant == 3 { XCTAssertTrue(b.frame.minY < a.frame.minY && a.frame.minY < c.frame.minY) }
         if !b.isHittable { app.swipeUp() }
         b.tap()
-        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        XCTAssertFalse(app.staticTexts["scene-response-answer"].exists)
         if !a.isHittable { app.swipeUp() }
         a.tap()
-        let response = app.staticTexts["scene-response-action"]
+        let response = app.staticTexts["scene-response-answer"]
         if !response.isHittable { app.swipeUp() }
         XCTAssertTrue(response.waitForExistence(timeout: 5))
         XCTAssertEqual(response.label, action)
+        XCTAssertEqual(app.staticTexts["scene-response-label"].label, "正確答案")
         XCTAssertFalse(app.buttons["scene-response-play"].exists)
         XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
     }

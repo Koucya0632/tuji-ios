@@ -235,7 +235,14 @@ function checkQuestion(scene, q, ids, copy) {
 
   const r = q.response;
   const hasAction = !isAbsent(r?.action);
-  if (hasAction) {
+  const hasAnswer = !isAbsent(r?.answer);
+  if (hasAnswer) {
+    if (scene.schemaVersion !== 4 || q.kind !== "screen" || q.wordReveal !== "afterResolution" || isAbsent(q.beforeQuestion) || phrasings.length === 0 || phrasings.some(p => p?.screen?.interaction !== "read-only")) problem(where, "response.answer requires a protected read-only schema 4 screen");
+    if (hasAction || !isAbsent(r?.text) || !isAbsent(r?.audio) || !isAbsent(r?.voice)) problem(where, "response.answer cannot include action, text, audio or voice");
+    checkLocalized(where, "response.answer", r.answer, copy, true);
+    const correctChoices = choices.filter(c => c?.correct === true);
+    if (correctChoices.length !== 1 || ["zh-Hant", "zh-Hans", "en"].some(key => (r.answer?.[key] ?? null) !== (correctChoices[0]?.text?.[key] ?? null))) problem(where, "response.answer must exactly match the correct choice");
+  } else if (hasAction) {
     if (scene.schemaVersion !== 4) problem(where, "response.action requires schema 4");
     if (!isAbsent(r?.text) || !isAbsent(r?.audio) || !isAbsent(r?.voice)) problem(where, "response.action cannot include text, audio or voice");
     checkLocalized(where, "response.action", r.action, copy, true);

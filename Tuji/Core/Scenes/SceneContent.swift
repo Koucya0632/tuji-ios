@@ -383,6 +383,22 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 }
             }
         }
+        for question in self.questions where question.response.answer != nil {
+            let answer = question.response.answer
+            let correct = question.choices.filter(\.correct)
+            guard self.schemaVersion == 4, question.kind == .screen,
+                  question.wordReveal == .afterResolution, question.beforeQuestion != nil,
+                  !question.phrasings.isEmpty,
+                  question.phrasings.allSatisfy({ $0.screen?.interaction == .readOnly }),
+                  correct.count == 1, answer == correct.first?.text,
+                  self.destination != .japan || answer?.en != nil
+            else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .questions, in: c,
+                    debugDescription: "answer requires protected read-only schema 4 and the exact correct choice"
+                )
+            }
+        }
         if self.schemaVersion != 4, self.questions.contains(where: { $0.response.action != nil }) {
             throw DecodingError.dataCorruptedError(
                 forKey: .questions,
@@ -393,7 +409,8 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
         if self.schemaVersion == 4,
            self.questions
            .contains(where: {
-               $0.response.action == nil && $0.response.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+               $0.response.action == nil && $0.response.answer == nil && $0.response.text
+                   .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
            })
         {
             throw DecodingError.dataCorruptedError(
@@ -619,6 +636,8 @@ nonisolated struct SceneResponse: Hashable, Decodable {
     let text: String
     /// A localized action to show after answering; never a recorded line.
     let action: LocalizedText?
+    /// A localized answer shown only after the question is correctly resolved.
+    let answer: LocalizedText?
     /// Nil when the answer is a button press with nothing to say.
     let clip: Clip?
 
@@ -628,16 +647,17 @@ nonisolated struct SceneResponse: Hashable, Decodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case text, action, audio, voice
+        case text, action, answer, audio, voice
     }
 
     init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let text = try c.decodeIfPresent(String.self, forKey: .text)
         self.action = try c.decodeIfPresent(LocalizedText.self, forKey: .action)
+        self.answer = try c.decodeIfPresent(LocalizedText.self, forKey: .answer)
         let nonblank = { (s: String) in !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         if let action = self.action {
-            guard text == nil, action.all.allSatisfy(nonblank),
+            guard text == nil, self.answer == nil, action.all.allSatisfy(nonblank),
                   try c.decodeIfPresent(String.self, forKey: .audio) == nil, try c.decodeIfPresent(
                       String.self,
                       forKey: .voice
@@ -647,6 +667,17 @@ nonisolated struct SceneResponse: Hashable, Decodable {
                     forKey: .action,
                     in: c,
                     debugDescription: "action must be nonempty and cannot include text or audio"
+                )
+            }
+            self.text = ""
+        } else if let answer = self.answer {
+            guard text == nil, answer.all.allSatisfy(nonblank),
+                  try c.decodeIfPresent(String.self, forKey: .audio) == nil,
+                  try c.decodeIfPresent(String.self, forKey: .voice) == nil
+            else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .answer, in: c,
+                    debugDescription: "answer must be nonempty and cannot include text or audio"
                 )
             }
             self.text = ""
