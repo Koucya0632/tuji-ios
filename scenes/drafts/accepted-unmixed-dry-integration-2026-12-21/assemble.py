@@ -11,7 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 RECEIPT = ROOT / "scenes/drafts/user-dry-audio-receipts-2026-12-21/receipt.json"
-VALIDATOR = Path("/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs")
+VALIDATOR = ROOT / "scenes/drafts/portable-scene-validator-history-2026-12-21/validator-e2272e6.mjs"
 PINS = {"receipt": "dbbf765fe6eaef3a6ee6dac341169ef8daf178ea8ee8073676e3bc080a7ff5ad", "validator": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6"}
 BANK = "bank-account-opening.purpose.draft-new-0d07b7517296"
 ORAL_P1 = "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d"
@@ -47,7 +47,7 @@ def validate(scene_id, scene_bytes, audio_files):
 
 
 def validator_bytes():
-    data = subprocess.run(["git", "show", "e2272e667de709630357116e78407212999c54a3:scripts/scenes/validate-scenes.mjs"], cwd=VALIDATOR.parents[2], check=True, capture_output=True).stdout
+    data = VALIDATOR.read_bytes()
     require(digest(data) == PINS["validator"], "fixed validator changed")
     return data
 

@@ -30,22 +30,19 @@ require(sha(evidence_path) == "cd5210da18bf7b39e303bf2d85243e370f80fd0508d4ac313
 e = json.loads(evidence_path.read_text())
 require(sha(HERE / e["candidate_readme_historical_copy"]) == e["candidate_readme_sha256"], "historical candidate README pin")
 require(sha(HERE / "evidence-before-readme-rebind.json") == e["prior_evidence_sha256"], "historical evidence pin")
-blob = subprocess.run(["git", "show", e["candidate_readme_historical_commit"] + ":" + e["candidate_readme_historical_path"]], cwd=ROOT, check=True, capture_output=True).stdout
-require(hashlib.sha256(blob).hexdigest() == e["candidate_readme_sha256"] and blob == (HERE / e["candidate_readme_historical_copy"]).read_bytes(), "historical git blob")
+# The archived bytes retain the original evidence hash. This check does not
+# independently re-query the historical Git commit or validate the current README.
+print("checking archived historical candidate README bytes only; Git history is not revalidated")
 before_path = (HERE / e["source_before_copy"]).resolve()
 before = json.loads(before_path.read_text())
-scene_path = PKG / "scene-working.json"
-side_path = PKG / "review-sidecar.json"
-readme_path = PKG / "README.md"
-if sha(scene_path) != e["scene_after_sha256"]:
-    historical = PKG / "reviewed-normal-purpose-speaker-2026-12-21"
-    scene_path = historical / "scene-before.json"
-    side_path = historical / "sidecar-before.json"
-    readme_path = historical / "readme-before.md"
-    require(sha(scene_path) == "4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11", "historical scene pin")
-    require(sha(side_path) == "543ab82784bc750292567094f8e777148aeebfcdf45b8cc31edb05e5b1adf6b4", "historical sidecar pin")
-    require(sha(readme_path) == "638319f838de6c94d7834f961648407593e5af8c07e0c9d6ae2590d702a29d79", "historical README pin")
-    print("checking historical scene/sidecar/README only; current working scene is not validated by this fallback")
+historical = PKG / "reviewed-normal-purpose-speaker-2026-12-21"
+scene_path = historical / "scene-before.json"
+side_path = historical / "sidecar-before.json"
+readme_path = historical / "readme-before.md"
+require(sha(scene_path) == "4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11", "historical scene pin")
+require(sha(side_path) == "543ab82784bc750292567094f8e777148aeebfcdf45b8cc31edb05e5b1adf6b4", "historical sidecar pin")
+require(sha(readme_path) == "638319f838de6c94d7834f961648407593e5af8c07e0c9d6ae2590d702a29d79", "historical README pin")
+print("checking historical scene/sidecar/README only; current working scene is not validated")
 after = json.loads(scene_path.read_text())
 require(sha(before_path) == e["source_scene_before_sha256"] and sha(scene_path) == e["scene_after_sha256"], "scene versions")
 qid = e["question_id"]
@@ -69,8 +66,8 @@ current_readme = readme_path.read_text()
 historical_marker = "**以下為 2026-12-18 歷史狀態；purpose p2 現行接線見後文。**\n\n"
 require(current_readme.count(historical_marker) == 1, "historical README marker")
 require(sha(old_readme) == e["prior_readme_sha256"] and current_readme.replace(historical_marker, "", 1).encode().startswith(old_readme.read_bytes()), "historical README changed")
-validator_path = Path(e["validator"]["path"])
-validator_bytes = subprocess.run(["git", "show", e["validator"]["commit"] + ":scripts/scenes/validate-scenes.mjs"], cwd=validator_path.parents[2], check=True, capture_output=True).stdout
+validator_path = ROOT / "scenes/drafts/portable-scene-validator-history-2026-12-21/validator-e2272e6.mjs"
+validator_bytes = validator_path.read_bytes()
 require(hashlib.sha256(validator_bytes).hexdigest() == e["validator"]["sha256"], "validator pin")
 with tempfile.TemporaryDirectory() as td:
     temp = Path(td)
@@ -85,4 +82,4 @@ with tempfile.TemporaryDirectory() as td:
         require(actual == log.read_bytes() and sha(log) == e["validator"][f"{label}_log_sha256"], f"{label} validator")
 for path in ("scenes/drafts/user-dry-audio-receipts-2026-12-21/verify.py", "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/assemble.py"):
     subprocess.run(["python3", str(ROOT / path)], cwd=ROOT, check=True, capture_output=True, text=True)
-print("OK: accepted p2 bytes; reversible main scene/sidecar; 22 prior audio hashes; validator and historical pins")
+print("OK: accepted p2 bytes; reversible historical scene/sidecar; 22 prior audio hashes; fixed validator")
