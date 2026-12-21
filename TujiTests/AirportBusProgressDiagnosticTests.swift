@@ -28,7 +28,7 @@ struct AirportBusProgressDiagnosticTests {
             let oldP2 = try #require(old.phrasings.first { $0.id.rawValue.hasSuffix(".p2") })
             let newP2 = try #require(new.phrasings.first { $0.id.rawValue.hasSuffix(".p2.accepted-kore") })
             let p3 = try #require(old.phrasings.first { $0.id.rawValue.hasSuffix(".p3") })
-            #expect(oldP2.spoken?.text == newP2.spoken?.text)
+            #expect(try #require(oldP2.spoken).text == #require(newP2.spoken).text)
             let progress = QuestionProgress(stage: .reviewed, usedPhrasingIds: [oldP2.id, p3.id], passes: 0)
             #expect(ScenePractice.phrasing(for: old, progress: progress, mode: .rehearsal)?.id == p3.id)
             #expect(ScenePractice.phrasing(for: new, progress: progress, mode: .rehearsal)?.id == newP2.id)
