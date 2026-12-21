@@ -1,10 +1,10 @@
 # university-class：結構化內容工作包
 
-**現行狀態：schema 4 工作稿保留講義動作，已補 12 組一般語速／音床資料；仍不可發布，詳見文末。**
+**現行狀態：schema 4 工作稿含講義、翻頁和兩人一組答後動作；仍不可發布，詳見文末。**
 
 **以下為合流前的歷史說明。**
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 是未完成的可編輯 schema 3 工作稿；答前／答後、回應譯文、動作、視覺及完整已審資料保存在 `review-sidecar.json`，不得把全部側車當作題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** 早期 `scene-working.json` 為未完成的 schema 3 工作稿；現為 schema 4，見文末。答前／答後、回應譯文、動作、視覺及完整已審資料保存在 `review-sidecar.json`，不得把全部側車當作題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 受審資料 SHA `5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b`，12/07 原始收件 SHA `eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4`，隔離 staging SHA `feda9dadb363d055b261070cc0f66068bad825965201125ae58a129d678ac91d`；本包逐題核對題 ID、來源與題版，6 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。教師角色與分組／繳交等行動待 UI 契約核實，不推定實際操作完成。
 
@@ -29,7 +29,7 @@
 
 ### 圖鑑詞條工作候選（待獨立複核）
 
-本次於 1 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `ca31fe82ea7e7c4d93092f9103ade00b96001d1b3d79174b70e9457c98e801d7`，現行 `579fbf27a1588de6261c0fee326071583abf7172605ffbe4bd1e2063d8539d38`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `d4a7fd86df213605fc849325920fa5a1ec040d1894cdb10663008776b54ae7e8`，exit 1，55 行，仍未通過。
+本次於 1 題補入既有日本方向詞條；逐筆來源、原句和限制見[批次證據](../jp-wordids-batch-2026-12-17/evidence.json)。本次前 scene SHA `ca31fe82ea7e7c4d93092f9103ade00b96001d1b3d79174b70e9457c98e801d7`，該輪歷史版 `579fbf27a1588de6261c0fee326071583abf7172605ffbe4bd1e2063d8539d38`。既有日誌與舊審查僅適用歷史版本。以該輪工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `d4a7fd86df213605fc849325920fa5a1ec040d1894cdb10663008776b54ae7e8`，exit 1，55 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
 
@@ -39,7 +39,7 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `579fbf27a1588de6261c0fee326071583abf7172605ffbe4bd1e2063d8539d38`，現行 SHA `6bddc53abf013cedc31ec4ce7eaa1082f08411372a7c547332f46e62a1a1f4f6`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `9bb2dc255e55dcc96c796ea45dfec79cdea1b954bd590290de09d497e3ff0617`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `579fbf27a1588de6261c0fee326071583abf7172605ffbe4bd1e2063d8539d38`，該輪歷史 SHA `6bddc53abf013cedc31ec4ce7eaa1082f08411372a7c547332f46e62a1a1f4f6`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `9bb2dc255e55dcc96c796ea45dfec79cdea1b954bd590290de09d497e3ff0617`，exit 1。不可發布，仍須獨立複核。
 
 2026-12-18 依使用者授權按內容建議處理：page 第三句保留「教科書の十二ページを開きましょう。」，[替代候選](page-phrasing-alternative-2026-12-18.json) SHA `7446dd73410f93e31b9be54ab210e3c05be6087fce33c7d89eba680dfe44353b` 未採用。課堂邀請語氣與正選未證矛盾，母語及情境仍待審；原稿及原音不變，未擴大音訊或 App 驗收。
 
@@ -80,4 +80,10 @@ p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採�
 
 固定 draft-v6 場景角色明載授課老師，六題十八句依同題文字、聲線與音檔 SHA 填 `teacher`；handouts 已採座位前提及答後動作保留，其他內容、問法排序、音檔、schema4／revision 不變。題級收件不等於使用者逐欄審過角色、聲音、權利或 UI；新角色 App 對應尚待獨立審查，shelf 關、不可發布。
 
-[證據](reviewed-teacher-integrated-2026-12-21/evidence.json) SHA `5d99d8a5036bb55d8038b030cbf338adad3a0af56cc2fe8360e4aa7eb1f3e9ad`；前 scene `28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e`，現 scene `55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53`；前側車 `95e709af05232b12363f82f3b99866f075654f88414ba89dbddc98a665fca4eb`，現側車 `a59fed604146ae68779e1e4a5385186e7c826fb30413d94ce92ef6487c62ba87`。固定 iOS a2f8c9b 驗證器與全部既有音檔，前後 exit 1，分別 37／19 項；舊 pin 只屬歷史版本。
+[證據](reviewed-teacher-integrated-2026-12-21/evidence.json) SHA `5d99d8a5036bb55d8038b030cbf338adad3a0af56cc2fe8360e4aa7eb1f3e9ad`；前 scene `28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e`，該輪歷史 scene `55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53`；前側車 `95e709af05232b12363f82f3b99866f075654f88414ba89dbddc98a665fca4eb`，現側車 `a59fed604146ae68779e1e4a5385186e7c826fb30413d94ce92ef6487c62ba87`。固定 iOS a2f8c9b 驗證器與全部既有音檔，前後 exit 1，分別 37／19 項；舊 pin 只屬歷史版本。
+
+### 翻頁與兩人一組答後動作（2026-12-22）
+
+依兩題各自同版「可採用」收件、三問法及三語正選，將空回應替換為正選逐字三語 `response.action`；原來源動作分別為「打開第十二頁」與「兩人組隊」，所選標籤為原審選項文字，非新造口說或聲稱現實動作已完成。僅應正確解決後顯示；題前、錯答及其他入口防洩、讀屏與真 UI 仍待驗。
+
+[反向及來源證據](reviewed-page-pairs-action-2026-12-22/evidence.json) SHA `9ebf8655a5b092523d9af32833b5c41cc38a7337ac208474bcbf284c266b6802`；現場面 SHA `80f180642ab17bfe0344813b5375c70c3e5ad8fb4b0ab75eadb3ee7d712cab5c`，前場面 `55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53` 為歷史，側車保持 SHA `a59fed604146ae68779e1e4a5385186e7c826fb30413d94ce92ef6487c62ba87` 不變。舊教師 verifier 有固定歷史場面 fallback；本輪不觸及音檔，未重跑涉及音檔的舊驗證。新版 iOS validator 的 format-only 前 19／後 17 項、均未通過，移除兩項空回應錯誤，仍缺 role、問法條件及詞條；未驗音檔、權利、進度或發布。

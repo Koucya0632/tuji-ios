@@ -234,7 +234,11 @@
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Open page twelve",
+          "zh-Hans": "打开第十二页",
+          "zh-Hant": "翻開第十二頁"
+        }
       },
       "explanation": {
         "zh-Hant": "翻到第十二頁。",
@@ -315,7 +319,11 @@
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Work in pairs",
+          "zh-Hans": "两人一组",
+          "zh-Hant": "兩人一組"
+        }
       },
       "explanation": {
         "zh-Hant": "兩人一組。",

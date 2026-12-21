@@ -1,0 +1,18 @@
+format-only: referenced audio files are not checked; not suitable for publication
+university-class.roll-call.draft-p1: role must be one of first | review, got undefined
+university-class.roll-call.draft-p2: role must be one of first | review, got undefined
+university-class.roll-call.draft-p3: role must be one of first | review, got undefined
+university-class.roll-call: needs exactly 1 first phrasing, has 0
+university-class.roll-call: needs at least 2 review phrasings, has 0
+university-class.roll-call: needs a review phrasing with speed fast and ambience true
+university-class.roll-call: wordIds must be an array
+university-class.handouts: wordIds must be an array
+university-class.page.draft-p1: role must be one of first | review, got undefined
+university-class.page.draft-p2: role must be one of first | review, got undefined
+university-class.page.draft-p3: role must be one of first | review, got undefined
+university-class.page: needs exactly 1 first phrasing, has 0
+university-class.page: needs at least 2 review phrasings, has 0
+university-class.page: needs a review phrasing with speed fast and ambience true
+university-class.pairs: wordIds must be an array
+university-class.submission: wordIds must be an array
+university-class.questions: wordIds must be an array
