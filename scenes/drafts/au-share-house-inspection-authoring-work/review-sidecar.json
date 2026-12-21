@@ -1571,5 +1571,13 @@
     "historical_scene_sha256": "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a",
     "current_scene_sha256": "d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f",
     "scope": "fixed role and existing safety only; no expanded user/audio/UI approval"
+  },
+  "residents_before_question_2026_12_22": {
+    "scene_before_sha256": "c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f",
+    "scene_after_sha256": "4ba5d2d3b9a345cae0e38bc4e794c572e5529432dd96294a58517273c63f87a4",
+    "question_id": "au-share-house-inspection.residents",
+    "source_scene_sha256": "c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e",
+    "source_evidence_sha256": "556e9e51871881befe6e2a78b3922990360931a579782df1aa483961767d90ea",
+    "scope": "逐字呈現已選 A 的中性情境；非額外核准 App 確認步驟或新音、實機驗收。"
   }
 }

@@ -1,0 +1,92 @@
+{
+  "before_sha256": "c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f",
+  "after_sha256": "4ba5d2d3b9a345cae0e38bc4e794c572e5529432dd96294a58517273c63f87a4",
+  "sidecar_before_sha256": "655f655557deb3ba6c5d8d3907ad67ee19e53f00f3e3ac32c87c2f2ed2899db1",
+  "sidecar_after_sha256": "8709e335f48a9dddc060a907e0f44ab5e63242bd3b51f79dd3a7f535cdc9b98f",
+  "source_scene_sha256": "c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e",
+  "source_evidence_sha256": "556e9e51871881befe6e2a78b3922990360931a579782df1aa483961767d90ea",
+  "source_page_sha256": "d0a29e73c881975a2a55dfba2fe0cede47846eb62e23f14bb693050fa732946f",
+  "goal": {
+    "zh-Hant": "你看房時已知主租客住在此處，並問除了主租客還有誰住在這裡。主租客回答。",
+    "zh-Hans": "你看房时已知主租客住在这里，并问除了主租客还有谁住在这里。主租客回答。"
+  },
+  "choices": [
+    {
+      "correct": true,
+      "id": "a",
+      "text": {
+        "zh-Hant": "除主租客外，另有兩人住這裡",
+        "zh-Hans": "除主租客外，另有两人住这里"
+      }
+    },
+    {
+      "correct": false,
+      "id": "other-one",
+      "text": {
+        "zh-Hant": "除主租客外，另有一人住這裡",
+        "zh-Hans": "除主租客外，另有一人住这里"
+      }
+    },
+    {
+      "correct": false,
+      "id": "other-three",
+      "text": {
+        "zh-Hant": "除主租客外，另有三人住這裡",
+        "zh-Hans": "除主租客外，另有三人住这里"
+      }
+    }
+  ],
+  "question_id": "au-share-house-inspection.residents",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "audio_sha256": {
+    "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0.mp3": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+    "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c.mp3": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+    "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b.mp3": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+    "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb.mp3": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+    "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf.mp3": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+    "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60.mp3": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+    "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba.mp3": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+    "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728.mp3": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+    "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7.mp3": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+    "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a.mp3": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+    "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8.mp3": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+    "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437.mp3": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+    "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3.mp3": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+    "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443.mp3": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+    "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761.mp3": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+    "au-share-house-inspection.bond.p1.mp3": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+    "au-share-house-inspection.bond.p2.mp3": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+    "au-share-house-inspection.bond.p3.mp3": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+    "au-share-house-inspection.bond.response.mp3": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+    "au-share-house-inspection.included.p1.mp3": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+    "au-share-house-inspection.included.p2.mp3": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+    "au-share-house-inspection.included.p3.mp3": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+    "au-share-house-inspection.included.response.mp3": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+    "au-share-house-inspection.move-in.p1.mp3": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+    "au-share-house-inspection.move-in.p2.mp3": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+    "au-share-house-inspection.move-in.p3.mp3": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+    "au-share-house-inspection.move-in.response.mp3": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+    "au-share-house-inspection.residents.p1.mp3": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+    "au-share-house-inspection.residents.p2.mp3": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+    "au-share-house-inspection.residents.response.mp3": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+    "au-share-house-inspection.stay-length.p1.mp3": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+    "au-share-house-inspection.stay-length.p2.mp3": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+    "au-share-house-inspection.stay-length.p3.mp3": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+    "au-share-house-inspection.stay-length.response.mp3": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+    "au-share-house-inspection.weekly-rent.p1.mp3": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+    "au-share-house-inspection.weekly-rent.p2.mp3": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+    "au-share-house-inspection.weekly-rent.p3.mp3": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+    "au-share-house-inspection.weekly-rent.response.mp3": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+    "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e.mp3": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+    "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c.mp3": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+    "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5.mp3": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+    "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67.mp3": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+    "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec.mp3": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+    "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3.mp3": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+    "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa.mp3": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+    "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753.mp3": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+    "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c.mp3": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c"
+  },
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

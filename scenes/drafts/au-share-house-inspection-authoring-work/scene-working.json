@@ -488,6 +488,10 @@
         "text": "Two other people.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-share-house-inspection.residents.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "你看房時已知主租客住在此處，並問除了主租客還有誰住在這裡。主租客回答。",
+        "zh-Hans": "你看房时已知主租客住在这里，并问除了主租客还有谁住在这里。主租客回答。"
       }
     }
   ],
