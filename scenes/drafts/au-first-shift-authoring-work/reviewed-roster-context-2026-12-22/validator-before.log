@@ -1,0 +1,4 @@
+exit 1
+au-first-shift.break: wordIds must be an array
+au-first-shift.closing: wordIds must be an array
+au-first-shift.help: wordIds must be an array

@@ -194,7 +194,12 @@
       },
       "wordIds": [
         "roster"
-      ]
+      ],
+      "beforeQuestion": {
+        "zh-Hant": "你已登入虛構 app。",
+        "zh-Hans": "你已登录虚构 app。"
+      },
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-first-shift.break",

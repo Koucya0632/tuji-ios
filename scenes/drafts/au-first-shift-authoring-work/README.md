@@ -1,8 +1,8 @@
 # au-first-shift：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的 schema 3 稿；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** 下兩段為初始版本歷史記錄，非現況；當時 `scene-working.json` 為未完成的 schema 3 稿；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定來源 SHA `622dbef30421f5170e2ff2189f2f5f932da0b239608a30da35c8abf189b97f89`、原始收件／範圍 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`、隔離候選 SHA `133b533f27671881d9b18e8be22f8a2ed8fcfbcf753c44609069ce46e0fd4c9b`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；咖啡吧台採校準整合 v2 與固定題級證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。clock-in 為虛構 app 模擬，無口語回應，不得假稱真打卡；主管／同事角色保留側車。
+固定來源 SHA `622dbef30421f5170e2ff2189f2f5f932da0b239608a30da35c8abf189b97f89`、原始收件／範圍 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`、隔離候選 SHA `133b533f27671881d9b18e8be22f8a2ed8fcfbcf753c44609069ce46e0fd4c9b`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；原始文字誤植「咖啡吧台採校準整合 v2」，與本場無關，不作本場證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。clock-in 為虛構 app 模擬，無口語回應，不得假稱真打卡；主管／同事角色保留側車。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；兩題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
 
@@ -71,4 +71,12 @@
 
 既有獨立詞條候選中的 `app` 僅指應用程式，三問法及所有選項均提及；本次按保守時序設定 `wordReveal: afterResolution`。此為內容候選，不代表使用者已批准該詞圖；圖像的日曆元素可能誘導班表，題前圖鑑入口、防洩答、盲測、權利、澳洲適用性與正式詞庫即時狀態均待驗。原音檔 41 份 bytes 未變，未播放或解碼；p3 混音的原驗證範圍不變。
 
-[固定證據](reviewed-clock-in-context-2026-12-22/evidence.json) SHA `513a4093260f8759673a52dfe5bb1d39a7ab00b38c02a04f1eb222ea08b259c2`；前稿 `e670f73111f8e912d1a989aa259898e316d3e737d61f042b90eeba58ae8209d6`，本稿 `3c1289cb09fa7aef31a6d5b70be9b053001173da953110649795a1b2f6886293`。證據包保留原審稿頁 JS 與詞條候選文字原件，驗原題收件、選項 ID、顯示時序、詞庫快照、41 音 SHA 和可逆還原。以 iOS `3b2ebdb` 固定 validator 前後均 exit 1、9／4 行（含 exit 行）；後版仍非通過。Android `60d74a20` 的 context-only wire 規則已逐欄對照，非兩端實際場面播放或完整解碼測試；兩端 PR、shelf、權利、讀屏、盲測與跳題仍未完成，**不可發布**。舊驗證只核各自歷史版本。
+[固定證據](reviewed-clock-in-context-2026-12-22/evidence.json) SHA `513a4093260f8759673a52dfe5bb1d39a7ab00b38c02a04f1eb222ea08b259c2`；前稿 `e670f73111f8e912d1a989aa259898e316d3e737d61f042b90eeba58ae8209d6`，當時後版 `3c1289cb09fa7aef31a6d5b70be9b053001173da953110649795a1b2f6886293`（現行版本見下）。證據包保留原審稿頁 JS 與詞條候選文字原件，驗原題收件、選項 ID、顯示時序、詞庫快照、41 音 SHA 和可逆還原。以 iOS `3b2ebdb` 固定 validator 前後均 exit 1、9／4 行（含 exit 行）；後版仍非通過。Android `60d74a20` 的 context-only wire 規則已逐欄對照，非兩端實際場面播放或完整解碼測試；兩端 PR、shelf、權利、讀屏、盲測與跳題仍未完成，**不可發布**。舊驗證只核各自歷史版本。
+
+### roster 題前登入前提（2026-12-22）
+
+依原同版收件 roster `a895ee956e1886c03d11da22f0f821d2e233e3c752dcf1f59022bb6292a276dc` 與側車 `reviewedContext.before`，將已採繁簡「你已登入虛構 app。／你已登录虚构 app。」逐字加入 `beforeQuestion`。此欄會新增題前確認，不代表已完成 App 互動／無障礙或產品驗收；非真實登入操作。其餘 break、register、closing、help 的虛構餐廳情境是否需要逐題確認，仍待產品與 UI 評估，未推定決定。
+
+[可重跑證據](reviewed-roster-context-2026-12-22/evidence.json) SHA `8693d74f6838fd7a876ff068ed13e5c35bf67bfd9938daa9f983585b46c32c9c`；前版 `3c1289cb09fa7aef31a6d5b70be9b053001173da953110649795a1b2f6886293`，只加前提的中間版 `295f4234bf2f8f0bb74c801df9c431f44d1d5c24a7baf84cc6a561972a881e66`，現稿 `491f20ea22363fa93e5c0125efc6280d5c77faad339c0192dab503bd87729e03`。固定 validator 前後均 exit 1，尚有 break、closing、help 詞欄缺失；不得發布。題文、聲音、既有 wordIds 及舊決定均未變，舊 clock-in verifier 僅核其固定歷史版，不能冒稱核本稿。
+
+roster 的三問法均含 roster，既有公開詞庫快照對應「班表」；這正是唯一正選的具體內容，因此保留既有 `wordIds: ["roster"]` 並加 `wordReveal: afterResolution` 作答後保護。該快照僅固定圖片網址，本輪未檢視圖片 bytes、實際詞卡呈現或權利，須再確認題前防洩與顯示時序。先前兩端固定場面無音測試僅適用歷史 SHA `3c1289cb09fa7aef31a6d5b70be9b053001173da953110649795a1b2f6886293`，未以本次新稿測試 roster 的題前確認及詞條揭示；不能將該結果延伸至現稿。
