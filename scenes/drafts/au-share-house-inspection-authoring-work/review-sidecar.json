@@ -1563,5 +1563,13 @@
       "tuji-ios/Tuji/Features/Scenes/ScenePracticeView.swift": "d97d43ec20487e75165d181e9c430382b8c1b3a28e8fb5bc50c10aea7de3d0f7"
     }
   },
-  "accepted_intro_handoff_sha256": "2ea5f4b0b1ce18da68fb8558f171712d1e29b5038bb37fb917d5bccdb136adde"
+  "accepted_intro_handoff_sha256": "2ea5f4b0b1ce18da68fb8558f171712d1e29b5038bb37fb917d5bccdb136adde",
+  "reviewed_speaker_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_publishable",
+    "evidence": "reviewed-speaker-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "b229c0ffeea41b194ebff8eb6dcbbca99335956217eb9c2345c8fb46e13e9106",
+    "historical_scene_sha256": "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a",
+    "current_scene_sha256": "d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f",
+    "scope": "fixed role and existing safety only; no expanded user/audio/UI approval"
+  }
 }

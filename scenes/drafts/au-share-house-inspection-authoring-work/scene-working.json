@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-share-house-inspection",
   "revision": 1,
   "destination": "australia",
@@ -57,7 +57,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.move-in.p1",
-          "audio": "au-share-house-inspection.move-in.p1.mp3"
+          "audio": "au-share-house-inspection.move-in.p1.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -67,7 +68,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.move-in.p2",
-          "audio": "au-share-house-inspection.move-in.p2.mp3"
+          "audio": "au-share-house-inspection.move-in.p2.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -77,7 +79,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-share-house-inspection.move-in.p3",
-          "audio": "au-share-house-inspection.move-in.p3.mp3"
+          "audio": "au-share-house-inspection.move-in.p3.mp3",
+          "speaker": "headTenant"
         }
       ],
       "response": {
@@ -132,7 +135,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.stay-length.p1",
-          "audio": "au-share-house-inspection.stay-length.p1.mp3"
+          "audio": "au-share-house-inspection.stay-length.p1.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -142,7 +146,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.stay-length.p2",
-          "audio": "au-share-house-inspection.stay-length.p2.mp3"
+          "audio": "au-share-house-inspection.stay-length.p2.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -152,7 +157,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-share-house-inspection.stay-length.p3",
-          "audio": "au-share-house-inspection.stay-length.p3.mp3"
+          "audio": "au-share-house-inspection.stay-length.p3.mp3",
+          "speaker": "headTenant"
         }
       ],
       "response": {
@@ -207,7 +213,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.weekly-rent.p1",
-          "audio": "au-share-house-inspection.weekly-rent.p1.mp3"
+          "audio": "au-share-house-inspection.weekly-rent.p1.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -217,7 +224,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.weekly-rent.p2",
-          "audio": "au-share-house-inspection.weekly-rent.p2.mp3"
+          "audio": "au-share-house-inspection.weekly-rent.p2.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -227,7 +235,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-share-house-inspection.weekly-rent.p3",
-          "audio": "au-share-house-inspection.weekly-rent.p3.mp3"
+          "audio": "au-share-house-inspection.weekly-rent.p3.mp3",
+          "speaker": "headTenant"
         }
       ],
       "response": {
@@ -290,7 +299,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.included.p1",
-          "audio": "au-share-house-inspection.included.p1.mp3"
+          "audio": "au-share-house-inspection.included.p1.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -300,7 +310,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.included.p2",
-          "audio": "au-share-house-inspection.included.p2.mp3"
+          "audio": "au-share-house-inspection.included.p2.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -310,7 +321,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-share-house-inspection.included.p3",
-          "audio": "au-share-house-inspection.included.p3.mp3"
+          "audio": "au-share-house-inspection.included.p3.mp3",
+          "speaker": "headTenant"
         }
       ],
       "response": {
@@ -365,7 +377,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.bond.p1",
-          "audio": "au-share-house-inspection.bond.p1.mp3"
+          "audio": "au-share-house-inspection.bond.p1.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -375,7 +388,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.bond.p2",
-          "audio": "au-share-house-inspection.bond.p2.mp3"
+          "audio": "au-share-house-inspection.bond.p2.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -385,7 +399,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-share-house-inspection.bond.p3",
-          "audio": "au-share-house-inspection.bond.p3.mp3"
+          "audio": "au-share-house-inspection.bond.p3.mp3",
+          "speaker": "headTenant"
         }
       ],
       "response": {
@@ -443,7 +458,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.residents.p1",
-          "audio": "au-share-house-inspection.residents.p1.mp3"
+          "audio": "au-share-house-inspection.residents.p1.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",
@@ -453,7 +469,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-share-house-inspection.residents.p2",
-          "audio": "au-share-house-inspection.residents.p2.mp3"
+          "audio": "au-share-house-inspection.residents.p2.mp3",
+          "speaker": "headTenant"
         },
         {
           "role": "review",

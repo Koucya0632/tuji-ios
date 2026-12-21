@@ -1,0 +1,11 @@
+exit 1
+au-share-house-inspection.move-in: wordIds must be an array
+au-share-house-inspection.stay-length: wordIds must be an array
+au-share-house-inspection.weekly-rent: wordIds must be an array
+au-share-house-inspection.included: wordIds must be an array
+au-share-house-inspection.residents.draft-new-583293f995dc: speaker must be one of clerk | staff | register | screen | lifeguard | customer | manager | supervisor | guest | tutor | headTenant | coworker | stationStaff, got undefined
+au-share-house-inspection.residents.draft-new-583293f995dc: ambience must be true or false
+au-share-house-inspection.residents.draft-new-583293f995dc: text, voice and audio must be all set or all null
+au-share-house-inspection.residents.draft-new-583293f995dc: a listening phrasing needs text, voice and audio
+au-share-house-inspection.residents: needs a review phrasing with speed fast and ambience true
+au-share-house-inspection.residents: wordIds must be an array

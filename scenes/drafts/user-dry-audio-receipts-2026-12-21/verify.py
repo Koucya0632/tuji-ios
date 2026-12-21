@@ -46,6 +46,13 @@ def pinned_source(relative, expected):
             and expected == "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55"):
         historical = ROOT / "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/bank/source-before.json"
         require(historical.is_file() and sha(historical) == expected, "bank historical snapshot missing or changed")
+        print("using pinned historical bank snapshot; current working scene is not validated by this fallback")
+        return historical
+    if (relative == "scenes/drafts/au-share-house-inspection-authoring-work/scene-working.json"
+            and expected == "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a"):
+        historical = ROOT / "scenes/drafts/au-share-house-inspection-authoring-work/reviewed-speaker-integrated-2026-12-21/scene-before.json"
+        require(historical.is_file() and sha(historical) == expected, "share-house historical snapshot missing or changed")
+        print("using pinned historical share-house snapshot; current working scene is not validated by this fallback")
         return historical
     raise ValueError(f"source missing or changed: {relative}")
 
