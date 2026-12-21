@@ -523,14 +523,17 @@ struct ScenePracticeSessionTests {
             calendar: Fixture.calendar
         ).visibleSafetyAfterAttempt == nil)
 
-        // A file where the store expects a directory makes every disk write fail.
+        // Read the empty store successfully, then make its directory a file so
+        // this exercises a write failure rather than the separate read guard.
         let failureRoot = Fixture.temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: failureRoot) }
         try FileManager.default.createDirectory(at: failureRoot, withIntermediateDirectories: true)
         let blocked = failureRoot.appendingPathComponent("not-a-directory")
-        try Data("fixture".utf8).write(to: blocked)
+        try FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
         let failingStore = SceneProgressStore(directory: blocked)
         failingStore.use(account: UUID())
+        try FileManager.default.removeItem(at: blocked)
+        try Data("fixture".utf8).write(to: blocked)
         let failing = ScenePracticeSession(
             scene: scene,
             store: failingStore,
