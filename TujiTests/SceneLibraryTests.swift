@@ -63,6 +63,53 @@ struct SceneLibraryTests {
         try? FileManager.default.removeItem(at: self.directory)
     }
 
+    @Test
+    func aDamagedDownloadedClipIsNotReadyAfterRelaunchAndIsFetchedAgain() async throws {
+        defer { self.cleanUp() }
+        self.remote.publish([self.bank(1, clips: 1)])
+        let first = self.library()
+        await first.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(first) == ["taxi r1", "bank r1"])
+        let clip = SceneFixture.file("r1 bank.q0.p1.mp3", "mp3")
+        let store = SceneStore(directory: self.directory)
+        try Data("damaged".utf8).write(to: store.url(clip))
+        self.remote.forget()
+        self.network.isConnected = false
+        let restarted = self.library()
+        await restarted.refresh(destination: .japan, tier: .free)
+        let bank = try #require(restarted.catalog.scene(.bank))
+        #expect(!bank.media.isReady)
+        #expect(restarted.download(of: bank) == .waiting)
+        self.network.isConnected = true
+        await restarted.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(restarted) == ["taxi r1", "bank r1"])
+        #expect(self.remote.mediaRequested.contains(clip))
+        #expect(try Data(contentsOf: store.url(clip)) == Data("r1 bank.q0.p1.mp3".utf8))
+    }
+
+    @Test
+    func aChangedButDecodablePackageIsNotShownAndIsFetchedAgain() async throws {
+        defer { self.cleanUp() }
+        let bank = self.bank(1, clips: 1)
+        self.remote.publish([bank])
+        let first = self.library()
+        await first.refresh(destination: .japan, tier: .free)
+        let path = self.directory.appendingPathComponent("packages").appendingPathComponent(bank.package.file)
+        var altered = bank.package.data
+        altered.append(Data(" ".utf8)) // Still valid JSON, but not the published bytes.
+        try altered.write(to: path)
+        self.remote.forget()
+        self.network.isConnected = false
+        let restarted = self.library()
+        await restarted.refresh(destination: .japan, tier: .free)
+        #expect(restarted.catalog.scene(.bank) == nil)
+        self.network.isConnected = true
+        await restarted.refresh(destination: .japan, tier: .free)
+        #expect(self.ready(restarted) == ["taxi r1", "bank r1"])
+        #expect(self.remote.requested.contains(bank.package.file))
+        #expect(try Data(contentsOf: path) == bank.package.data)
+    }
+
     // MARK: - Which catalogue
 
     @Test

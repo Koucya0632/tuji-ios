@@ -399,12 +399,14 @@ final class SceneLibrary {
     private nonisolated static func read(_ store: SceneStore, bundle: SceneBundle) async -> Found {
         let index = store.index()
         let packages = store.packages()
+        let files = store.files()
         let contents = SceneShelf.contents(
-            bundle: bundle, index: index, packages: packages, files: store.files(), url: store.url
+            bundle: bundle, index: index, packages: packages, files: files, url: store.url
         )
         let kept = packages.filter { contents.keep.contains($0.file) }
         store.prune(keeping: kept)
-        return Found(index: index, packages: kept, files: store.files(), contents: contents)
+        let needed = Set(kept.flatMap { $0.package.media.map(\.file) })
+        return Found(index: index, packages: kept, files: files.intersection(needed), contents: contents)
     }
 
     @concurrent
