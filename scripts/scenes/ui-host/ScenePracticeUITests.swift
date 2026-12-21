@@ -43,6 +43,32 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
     }
 
+    func testCashierCustomerFirstPracticeAndResponse() {
+        let app = XCUIApplication()
+        app.launchArguments.append("cashierCustomer")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["speaker"].waitForExistence(timeout: 10))
+        let wrong = app.buttons["scene-choice-b"]
+        XCTAssertTrue(wrong.waitForExistence(timeout: 5))
+        if !wrong.isHittable { app.swipeUp() }
+        wrong.tap()
+        XCTAssertFalse(app.staticTexts["二膳ですね。"].exists)
+        let correct = app.buttons["scene-choice-a"]
+        if !correct.isHittable { app.swipeUp() }
+        correct.tap()
+        XCTAssertTrue(app.staticTexts["二膳ですね。"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["scene-response-play"].exists)
+    }
+
+    func testSpokenScreenReplayUsesNeutralAccessibleLabel() {
+        let app = XCUIApplication()
+        app.launchArguments = ["cashierCustomer", "customerScreen"]
+        app.launch()
+        let replay = app.buttons["scene-screen-replay"]
+        XCTAssertTrue(replay.waitForExistence(timeout: 10))
+        XCTAssertEqual(replay.label, "重播")
+    }
+
     func testWardResidenceWordAppearsOnlyAfterCorrectAnswer() {
         let app = XCUIApplication()
         app.launchArguments.append("wardResidence")

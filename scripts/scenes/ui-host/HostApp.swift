@@ -24,15 +24,17 @@ final class HostModel {
 
     init() {
         let icBalance = ProcessInfo.processInfo.arguments.contains("icBalance")
+        let cashierCustomer = ProcessInfo.processInfo.arguments.contains("cashierCustomer")
         let wardResidence = ProcessInfo.processInfo.arguments.contains("wardResidence")
-        let name = wardResidence ? "ward-move02-candidate" : icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
+        let name = cashierCustomer ? "cashier-candidate" : wardResidence ? "ward-move02-candidate" : icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
         let url = Bundle.main.url(forResource: name, withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
-        let expected = wardResidence ? "b932c25de6519b300ed674dbd57b93cbed53ba357c5ad19dae7a9a74f69d14a9"
+        let expected = cashierCustomer ? "113c3649e70903dda28b7059b0dc0b3840df20b1ee557d35dc1987cc41b1bc73"
+            : wardResidence ? "b932c25de6519b300ed674dbd57b93cbed53ba357c5ad19dae7a9a74f69d14a9"
             : icBalance ? "445caeed20a4e0c8ce58f3ee0cae225df0b43a4e8e56e3d07a2e46df51796141"
             : "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53"
         precondition(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() == expected)
-        if !icBalance && !wardResidence {
+        if !icBalance && !wardResidence && !cashierCustomer {
             do { _ = try JSONDecoder().decode(PracticeScene.self, from: bytes)
                 fatalError("raw fixture unexpectedly decoded")
             } catch let DecodingError.keyNotFound(key, _) { precondition(key.stringValue == "wordIds") }
@@ -40,7 +42,21 @@ final class HostModel {
         }
         var obj = try! JSONSerialization.jsonObject(with: bytes) as! [String: Any]
         var qs = obj["questions"] as! [[String: Any]]
-        if wardResidence {
+        if cashierCustomer {
+            qs = qs.filter { ($0["id"] as? String) == "konbini-cashier-shift.konbini-05" }
+            precondition(qs.count == 1 && qs[0]["wordIds"] != nil)
+            if ProcessInfo.processInfo.arguments.contains("customerScreen") {
+                // Synthetic screen variant tests the screen replay control's accessibility label.
+                qs[0]["kind"] = "screen"
+                var phrasings = qs[0]["phrasings"] as! [[String: Any]]
+                for index in phrasings.indices {
+                    phrasings[index]["screen"] = ["heading": "Example", "buttons": [
+                        ["choiceId": "a", "text": "A"], ["choiceId": "b", "text": "B"], ["choiceId": "c", "text": "C"]
+                    ]]
+                }
+                qs[0]["phrasings"] = phrasings
+            }
+        } else if wardResidence {
             qs = qs.filter { ($0["id"] as? String) == "ward-office-move-in.move-02" }
             precondition(qs.count == 1)
             var phrasings = qs[0]["phrasings"] as! [[String: Any]]

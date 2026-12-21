@@ -39,6 +39,8 @@ targets:
         buildPhase: resources
       - path: fixtures/ward-move02-candidate.json
         buildPhase: resources
+      - path: fixtures/cashier-candidate.json
+        buildPhase: resources
   IsolatedSceneUITests:
     type: bundle.ui-testing
     platform: iOS
