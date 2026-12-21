@@ -29,6 +29,7 @@ targets:
       - ../../../Tuji/Core/Scenes/ScenePracticeSession.swift
       - ../../../Tuji/Core/Scenes/ScreenMock.swift
       - ../../../Tuji/Features/Scenes/ScenePracticeView.swift
+      - ../../../Tuji/Features/Scenes/StagedQuestionView.swift
       - ../../../Tuji/Features/Scenes/SceneSpoilerViews.swift
       - ../../../Tuji/Features/Scenes/ScreenMockView.swift
       - path: ../model-tests/fixtures/au-tutorial-action-schema4.json

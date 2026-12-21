@@ -138,20 +138,28 @@ struct SceneDoneView: View { let scene: PracticeScene
     }
 }
 
-struct StagedQuestionView: View { let session: ScenePracticeSession
-    let presentation: UUID
-    let step: PracticeStep
-    let question: SceneQuestion
-    let stage: StageStep
-    let phase: ScenePracticeSession.QuestionPhase
-    let route: StageRoute
-    let entered: Bool
-    let onEnter: () -> Void
-    let playLine: (SpokenLine, Float) -> Void
-    let sayReply: (StageReply) -> Void
-    let openWord: (CardWord) -> Void
+struct StageBackdropView: View {
+    let background: String
+    let props: [String]
+    let card: StageCard?
+    let media: SceneMedia
+    var body: some View {
+        Color.clear.accessibilityHidden(true)
+    }
+}
+
+struct MachineView: View {
+    let machine: SceneMachine
+    var brandOverride: String?
+    let send: (MachineAction) -> Void
     var body: some View {
         EmptyView()
+    }
+}
+
+extension SceneQuestion {
+    var meaning: LocalizedText? {
+        correctChoice?.text
     }
 }
 

@@ -72,6 +72,34 @@ final class HostModel {
             }
             qs[0]["phrasings"] = phrasings
         }
+        if ProcessInfo.processInfo.arguments.contains("stagedContext") {
+            qs[0]["beforeQuestion"] = ["zh-Hant": "舞台題目前提", "zh-Hans": "舞台题目前提"]
+            qs[1]["beforeQuestion"] = ["zh-Hant": "第二題前提", "zh-Hans": "第二题前提"]
+            let firstID = qs[0]["id"] as! String
+            let secondID = qs[1]["id"] as! String
+            let local = ["zh-Hant": "示範", "zh-Hans": "示范"]
+            let reply: [String: Any] = [
+                "id": "test-reply",
+                "text": "example",
+                "meaning": local,
+                "result": local,
+                "fits": true,
+                "says": false
+            ]
+            obj["stage"] = [
+                "routes": [[
+                    "id": "test",
+                    "title": local,
+                    "intent": local,
+                    "enter": ["zh-Hant": "進入測試", "zh-Hans": "进入测试"],
+                    "questions": [firstID, secondID]
+                ]],
+                "steps": [
+                    firstID: ["background": "fake", "replies": [reply]],
+                    secondID: ["background": "fake", "replies": [reply]]
+                ]
+            ]
+        }
         obj["questions"] = qs
         let scene = try! JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: obj))
         let store = SceneProgressStore(directory: FileManager.default.temporaryDirectory

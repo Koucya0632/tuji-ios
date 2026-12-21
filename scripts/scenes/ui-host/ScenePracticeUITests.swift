@@ -115,6 +115,36 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
     }
 
+    func testStagedContextCanBeRevisitedAfterStartingQuestion() {
+        let app = XCUIApplication()
+        app.launchArguments.append("stagedContext")
+        app.launch()
+        let enter = app.buttons["進入測試"]
+        XCTAssertTrue(enter.waitForExistence(timeout: 10))
+        enter.tap()
+        XCTAssertTrue(app.staticTexts["舞台題目前提"].waitForExistence(timeout: 5))
+        app.buttons["scene-before-question-start"].tap()
+        let context = app.staticTexts["scene-question-context"]
+        if !context.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertTrue(context.waitForExistence(timeout: 5))
+        XCTAssertTrue(context.isHittable)
+        XCTAssertEqual(context.label, "舞台題目前提")
+        let reply = app.buttons["示範"]
+        if !reply.isHittable { app.swipeUp() }
+        reply.tap()
+        let next = app.buttons["下一句"]
+        if !next.isHittable { app.swipeUp() }
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
+        XCTAssertTrue(app.staticTexts["第二題前提"].waitForExistence(timeout: 5))
+        XCTAssertFalse(context.exists)
+        app.buttons["scene-before-question-start"].tap()
+        if !context.isHittable { app.scrollViews.firstMatch.swipeDown() }
+        XCTAssertTrue(context.waitForExistence(timeout: 5))
+        XCTAssertTrue(context.isHittable)
+        XCTAssertEqual(context.label, "第二題前提")
+    }
+
     func testReadOnlyFirstChoiceOrder() {
         runReadOnly(review: false, fast: false)
     }
