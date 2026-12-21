@@ -260,34 +260,36 @@ struct WordDetailSections: View {
             ForEach(Array(examples.prefix(3).enumerated()), id: \.offset) { _, ex in
                 let subject = SpokenWord.example(ex, language: word.language(in: self.session))
                 let sentence = subject.text
-                VStack(alignment: .leading, spacing: Space.s1) {
-                    HStack(alignment: .top, spacing: Space.s2) {
-                        InteractiveSentenceText(
-                            sentence: sentence,
-                            spans: ex.spans,
-                            language: self.word.language(in: self.session)
-                        )
-                        .font(.tujiBody)
-                        .foregroundStyle(.tujiInk)
-                        Spacer(minLength: Space.s2)
-                        PronunciationButton(
-                            subject: subject,
-                            size: 32
-                        )
+                if !sentence.isEmpty {
+                    VStack(alignment: .leading, spacing: Space.s1) {
+                        HStack(alignment: .top, spacing: Space.s2) {
+                            InteractiveSentenceText(
+                                sentence: sentence,
+                                spans: ex.spans,
+                                language: self.word.language(in: self.session)
+                            )
+                            .font(.tujiBody)
+                            .foregroundStyle(.tujiInk)
+                            Spacer(minLength: Space.s2)
+                            PronunciationButton(
+                                subject: subject,
+                                size: 32
+                            )
+                        }
+                        if let zh = ex.zh, !zh.isEmpty {
+                            Text(zh)
+                                .font(.tujiLabel)
+                                .foregroundStyle(.tujiInk3)
+                        }
                     }
-                    if let zh = ex.zh, !zh.isEmpty {
-                        Text(zh)
-                            .font(.tujiLabel)
-                            .foregroundStyle(.tujiInk3)
-                    }
+                    .padding(Space.s3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(.tujiPaper, in: .rect(cornerRadius: Radius.r0))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: Radius.r0)
+                            .stroke(.tujiRule.opacity(0.25), lineWidth: 1)
+                    )
                 }
-                .padding(Space.s3)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.tujiPaper, in: .rect(cornerRadius: Radius.r0))
-                .overlay(
-                    RoundedRectangle(cornerRadius: Radius.r0)
-                        .stroke(.tujiRule.opacity(0.25), lineWidth: 1)
-                )
             }
         }
     }

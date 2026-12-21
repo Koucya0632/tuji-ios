@@ -150,9 +150,9 @@ struct SpokenWordTests {
         let second = SpokenWord.example(examples[1], language: .en)
         let old = SpokenWord.example(examples[2], language: .en)
         #expect(first.wordId == nil && second.wordId == nil && old.wordId == nil)
-        #expect(first.clip(voice: .australian, catalogue: self.catalogue) == "first-au.mp3")
-        #expect(first.clip(voice: .uk, catalogue: self.catalogue) == "first-gb.mp3")
-        #expect(second.clip(voice: .australian, catalogue: self.catalogue) == "second-au.mp3")
+        #expect(first.clip(voice: .australian, catalogue: self.catalogue) == nil)
+        #expect(first.clip(voice: .uk, catalogue: self.catalogue) == nil)
+        #expect(second.clip(voice: .australian, catalogue: self.catalogue) == nil)
         #expect(second.clip(voice: .uk, catalogue: self.catalogue) == nil)
         #expect(old.clip(voice: .us, catalogue: self.catalogue) == nil)
         #expect(old.text == "Old sentence.")
@@ -169,8 +169,30 @@ struct SpokenWordTests {
     }
 
     @Test
+    func blankExampleTargetsUseSafeDisplayFallback() throws {
+        for target in ["null", "\"\"", "\"   \"", "\"\\t\""] {
+            let raw = "{\"en\":\"English.\",\"target\":\(target),\"audioUrls\":{\"en-AU\":\"example\"}}"
+            let item = try JSONDecoder.tuji.decode(WordExample.self, from: Data(raw.utf8))
+            let english = SpokenWord.example(item, language: .en)
+            #expect(english.text == "English.")
+            #expect(SpokenWord.example(item, language: .ja).text.isEmpty)
+            #expect(english.clip(voice: .australian, catalogue: self.catalogue) == nil)
+        }
+        let missing = try JSONDecoder.tuji.decode(
+            WordExample.self,
+            from: Data(#"{"en":"English.","audioUrls":{"en-AU":"example"}}"#.utf8)
+        )
+        let fallback = SpokenWord.example(missing, language: .en)
+        #expect(fallback.text == "English.")
+        #expect(fallback.clip(voice: .australian, catalogue: self.catalogue) == nil)
+        #expect(SpokenWord.example(missing, language: .ja).text.isEmpty)
+        let blank = try JSONDecoder.tuji.decode(WordExample.self, from: Data(#"{"en":"  ","target":" "}"#.utf8))
+        #expect(SpokenWord.example(blank, language: .en).text.isEmpty)
+    }
+
+    @Test
     func exampleTapUsesCurrentAccentAndFakePlaybackWithoutHeadwordFallback() throws {
-        let raw = #"{"en":"Try again.","audioUrls":{"en-US":"example-us.mp3","en-AU":"example-au.mp3"}}"#
+        let raw = #"{"en":"Try again.","target":"Try again.","audioUrls":{"en-US":"example-us.mp3","en-AU":"example-au.mp3"}}"#
         let example = try JSONDecoder.tuji.decode(WordExample.self, from: Data(raw.utf8))
         let subject = SpokenWord.example(example, language: .en)
         var settings = UserSettings.default
@@ -193,8 +215,8 @@ struct SpokenWordTests {
         settings.accent = "uk"
         let missing = PronunciationRequest(subject: subject, settings: settings, catalogue: self.catalogue)
         #expect(missing.start(using: fake) == 3)
-        #expect(observed[0].clip == "example-us.mp3" && observed[0].text == "Try again." && observed[0].voice == .us)
-        #expect(observed[1].clip == "example-au.mp3" && observed[1].voice == .australian)
+        #expect(observed[0].clip == nil && observed[0].text == "Try again." && observed[0].voice == .us)
+        #expect(observed[1].clip == nil && observed[1].voice == .australian)
         #expect(observed[2].clip == nil && observed[2].voice == .uk)
         let absent = try JSONDecoder.tuji.decode(WordExample.self, from: Data(#"{"en":"No clip."}"#.utf8))
         settings.accent = "au"

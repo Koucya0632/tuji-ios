@@ -16,7 +16,7 @@ struct Main {
         }
         let json = #"""
         [{"en":"First.","target":"First.","audioUrls":{"en-US":"first-us","en-GB":"first-gb","en-AU":"first-au"}},
-         {"en":"Second.","audioUrls":{"en-US":"second-us","en-AU":"second-au"}},
+         {"en":"Second.","target":"Second.","audioUrls":{"en-US":"second-us","en-AU":"second-au"}},
          {"en":"Legacy."},{"en":"Null.","audioUrls":null}]
         """#
         let examples = try JSONDecoder().decode([WordExample].self, from: Data(json.utf8))
@@ -34,11 +34,11 @@ struct Main {
         )
         let jaSubject = SpokenWord.example(jaExample, language: .ja)
         check(
-            jaSubject.text == "日本語。" && jaSubject.clip(voice: .japanese, catalogue: RejectCatalogue()) == "ja-example",
+            jaSubject.text == "日本語。" && jaSubject.clip(voice: .japanese, catalogue: RejectCatalogue()) == nil,
             "JA target locale"
         )
         check(first.wordId == nil && second.wordId == nil, "sentence owner")
-        check(first.clip(voice: .uk, catalogue: RejectCatalogue()) == "first-gb", "GB example")
+        check(first.clip(voice: .uk, catalogue: RejectCatalogue()) == nil, "unverified GB example")
         let catalogue = RejectCatalogue()
         var settings = UserSettings()
         var recorded: [(String?, String, SpeechService.Voice)] = []
@@ -66,9 +66,9 @@ struct Main {
             PronunciationRequest(subject: legacy, settings: settings, catalogue: catalogue).start(using: fake) == 4,
             "missing AU"
         )
-        check(recorded[0].0 == "first-us" && recorded[0].1 == "First." && recorded[0].2 == .us, "first locale")
+        check(recorded[0].0 == nil && recorded[0].1 == "First." && recorded[0].2 == .us, "first locale")
         check(
-            recorded[1].0 == "second-au" && recorded[1].1 == "Second." && recorded[1].2 == .australian,
+            recorded[1].0 == nil && recorded[1].1 == "Second." && recorded[1].2 == .australian,
             "second locale"
         )
         check(
@@ -107,10 +107,25 @@ struct Main {
             WordExample.self,
             from: Data(#"{"en":"English.","audioUrls":{"ja-JP":"wrong"}}"#.utf8)
         )
+        let noTargetEnglish = SpokenWord.example(noTarget, language: .en)
+        check(
+            noTargetEnglish.text == "English." && noTargetEnglish.clip(voice: .australian, catalogue: catalogue) == nil,
+            "missing target uses synthesis"
+        )
         let japanese = SpokenWord.example(noTarget, language: .ja)
         check(japanese.text.isEmpty && japanese.clip(voice: .japanese, catalogue: catalogue) == nil, "empty target")
+        for target in ["null", "\"\"", "\"   \"", "\"\\t\""] {
+            let raw = "{\"en\":\"English.\",\"target\":\(target),\"audioUrls\":{\"en-AU\":\"example\"}}"
+            let item = try JSONDecoder().decode(WordExample.self, from: Data(raw.utf8))
+            let english = SpokenWord.example(item, language: .en)
+            check(english.text == "English.", "blank English fallback")
+            check(SpokenWord.example(item, language: .ja).text.isEmpty, "blank Japanese hidden")
+            check(english.clip(voice: .australian, catalogue: catalogue) == nil, "blank target clip unproven")
+        }
+        let blankBoth = try JSONDecoder().decode(WordExample.self, from: Data(#"{"en":"  ","target":" "}"#.utf8))
+        check(SpokenWord.example(blankBoth, language: .en).text.isEmpty, "blank fallback hidden")
         print(
-            "OK: real WordExample/SpokenWord/Voice with fake playback, locale updates, owner isolation and missing AU"
+            "OK: unverified example clips ignored; fallback, locale and owner isolation verified"
         )
     }
 }
