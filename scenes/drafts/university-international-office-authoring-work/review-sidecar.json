@@ -1581,5 +1581,12 @@
     "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
     "excluded": "本次僅評估已採新版此題",
     "limitations": "三句均請交學生證用照片；p3 禮貌省略動詞，語用待母語核。 p1 實際清晰度與首練適用性未逐段聽審；非用戶指定排序，母語及權利/App待核。"
+  },
+  "reviewed_staff_normal_integrated_2026_12_21": {
+    "evidence_path": "reviewed-staff-normal-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "4e022a01ae84ac40821e60c7040d79ed735495d70fe46d85edc6117ccf276af1",
+    "prior_scene_sha256": "d607cfa745c1982f77c2bb5e976952da2a2048b4a229ca51fb4eedcafcdeeaa1",
+    "current_scene_sha256": "45498c4fb545fd9e11d7abfac40571f753aea63e40e6c33f4b313907c68509d8",
+    "scope": "題前明示職員4題12問法、6題12段來源速度；待獨立審查，非 App／權利驗收。"
   }
 }

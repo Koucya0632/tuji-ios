@@ -1,0 +1,919 @@
+{
+  "status": "authoring_only_pending_independent_review_not_publishable",
+  "scene_before_sha256": "d607cfa745c1982f77c2bb5e976952da2a2048b4a229ca51fb4eedcafcdeeaa1",
+  "scene_after_sha256": "45498c4fb545fd9e11d7abfac40571f753aea63e40e6c33f4b313907c68509d8",
+  "sidecar_before_sha256": "8ec1ad48c9f2081a3951bd8cc4f9dde5dca21b8293f04d8a2f3dbc9979c5044c",
+  "readme_before_sha256": "c3bfc93805f752f5554acd41f420222fa80f97cfaf8a3f82b07664e788d124f2",
+  "source_pins": {
+    "student_media_manifest": {
+      "path": "scenes/drafts/university-international-office-authoring-work/reviewed-staff-normal-integrated-2026-12-21/student-media-manifest.json",
+      "sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac"
+    },
+    "student_media_build": {
+      "path": "scenes/drafts/university-international-office-authoring-work/reviewed-staff-normal-integrated-2026-12-21/student-media-build.py",
+      "sha256": "62bca25d35060da9d01ee7b0d750b299b8b38f497ac4ce1329ef88a502082396"
+    },
+    "pronunciation_manifest": {
+      "path": "scenes/drafts/university-international-office-authoring-work/reviewed-staff-normal-integrated-2026-12-21/pronunciation-manifest.json",
+      "sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636"
+    },
+    "pronunciation_build": {
+      "path": "scenes/drafts/university-international-office-authoring-work/reviewed-staff-normal-integrated-2026-12-21/pronunciation-build.py",
+      "sha256": "c7c0e216b42b8fb07d5ce5df3e0e612ee7da0127912aa2bfcc1b533a67f8ce23"
+    },
+    "audio_evidence": {
+      "path": "scenes/drafts/university-international-office-authoring-work/audio-evidence.json",
+      "sha256": "e7b023d5d1539183b950fe3f12cd85e74b55987b260c0b5b3e50915c7ee083ac"
+    },
+    "receipt": {
+      "path": "scenes/drafts/portable-review-receipts-2026-12-17/8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d.json",
+      "sha256": "8d27a0db2c80cdbe26947bd790c5eac1347f2223cb74f7c032ae96719425a44d"
+    }
+  },
+  "normal": [
+    {
+      "question_id": "university-international-office.residence-copy",
+      "phrasing_id": "university-international-office.residence-copy.draft-p1",
+      "text": "在留カードのコピーを提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.residence-copy.draft-p1.mp3",
+      "audio_sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "university-international-office.residence-copy",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+        "role": "p1",
+        "display_text": "在留カードのコピーを提出してください。",
+        "tts_input": "ざいりゅうカードのコピーを提出してください。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p1.mp3",
+        "original_sha256": "86de15940bbd3da34a494989a0e9f32c0ed72081f846e3498644a22f69b73c67",
+        "raw_path": "raw/university-international-office.residence-copy.p1.mp3",
+        "raw_sha256": "05f250e0a87aee7b5b678edd7eb8575f658b218f6f3fe8433eba511e7eed6b6d",
+        "candidate_path": "audio/university-international-office.residence-copy.p1.mp3",
+        "candidate_sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+        "samples": 171648,
+        "true_peak_dbtp": -5.4
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "phrasing_id": "university-international-office.residence-copy.draft-p2",
+      "text": "在留カードの写しを出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.residence-copy.draft-p2.mp3",
+      "audio_sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "university-international-office.residence-copy",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+        "role": "p2",
+        "display_text": "在留カードの写しを出してください。",
+        "tts_input": "ざいりゅうカードの写しを出してください。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p2.mp3",
+        "original_sha256": "49e4e280ff2b7710d6ec78b8e87ecdd8a4f8d07f4d9e3d420e88bd5acdb94080",
+        "raw_path": "raw/university-international-office.residence-copy.p2.mp3",
+        "raw_sha256": "cc45bc72e0b1924077f00955ffc5d321fa5a3aa1c6ed4063dd57dc986b24ea28",
+        "candidate_path": "audio/university-international-office.residence-copy.p2.mp3",
+        "candidate_sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+        "samples": 146304,
+        "true_peak_dbtp": -6.5
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "phrasing_id": "university-international-office.photo.draft-p1",
+      "text": "学生証用の写真を提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.photo.draft-p1.mp3",
+      "audio_sha256": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.photo.p1",
+        "text": "学生証用の写真を提出してください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.photo.p1.mp3",
+        "raw_sha256": "bb1c4af0a22d32849575066e27deaa857eb09cd4b0972d6361a857f1e7c9f000",
+        "file": "audio/university-international-office.photo.p1.mp3",
+        "sha256": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+        "samples": 148608,
+        "true_peak_dbtp": -4.5,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.photo",
+        "version_sha256": "aefa95e8fbe6491bf13aba3228828a510320de172fd3b945d4a24e14e0d3cbcd",
+        "source_version": "3df014e7c7ba39a0055c5f39fbe9491bd46faf7fcc9271684f36444aa4ebb1c4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:15.574Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "phrasing_id": "university-international-office.photo.draft-p2",
+      "text": "学生証に使う写真を出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.photo.draft-p2.mp3",
+      "audio_sha256": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.photo.p2",
+        "text": "学生証に使う写真を出してください。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.photo.p2.mp3",
+        "raw_sha256": "f259413a516c024fed0289feee3e3ad1f6893eff45f2ff02889f14b02ca8b8a5",
+        "file": "audio/university-international-office.photo.p2.mp3",
+        "sha256": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+        "samples": 148608,
+        "true_peak_dbtp": -7.6,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.photo",
+        "version_sha256": "aefa95e8fbe6491bf13aba3228828a510320de172fd3b945d4a24e14e0d3cbcd",
+        "source_version": "3df014e7c7ba39a0055c5f39fbe9491bd46faf7fcc9271684f36444aa4ebb1c4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:15.574Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.address",
+      "phrasing_id": "university-international-office.address.p1",
+      "text": "日本での住所を登録してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.address.p1.mp3",
+      "audio_sha256": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.address.p1",
+        "text": "日本での住所を登録してください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.address.p1.mp3",
+        "raw_sha256": "ef277ea5d8e81f7bfac63e41fef4b4ced945188f786523fb4051f088387bd937",
+        "file": "audio/university-international-office.address.p1.mp3",
+        "sha256": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+        "samples": 117504,
+        "true_peak_dbtp": -8.5,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.address",
+        "version_sha256": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+        "source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:25.057Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.address",
+      "phrasing_id": "university-international-office.address.p2",
+      "text": "日本の住所を登録してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.address.p2.mp3",
+      "audio_sha256": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.address.p2",
+        "text": "日本の住所を登録してください。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.address.p2.mp3",
+        "raw_sha256": "2fdd2e3b12e43ca58df002fca05f1357dd5d8eef7fd3359978aa209635d76997",
+        "file": "audio/university-international-office.address.p2.mp3",
+        "sha256": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+        "samples": 111744,
+        "true_peak_dbtp": -12.2,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.address",
+        "version_sha256": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+        "source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:25.057Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "phrasing_id": "university-international-office.health-insurance.p1",
+      "text": "国民健康保険には加入していますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.health-insurance.p1.mp3",
+      "audio_sha256": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.health-insurance.p1",
+        "text": "国民健康保険には加入していますか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.health-insurance.p1.mp3",
+        "raw_sha256": "a9cdab33322be1fd4aaa0febbf73c4b3f1cadaed5a5433546b756c9d4b26f39d",
+        "file": "audio/university-international-office.health-insurance.p1.mp3",
+        "sha256": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+        "samples": 134784,
+        "true_peak_dbtp": -7.4,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.health-insurance",
+        "version_sha256": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+        "source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:33.007Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "phrasing_id": "university-international-office.health-insurance.p2",
+      "text": "国保にはもう入りましたか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.health-insurance.p2.mp3",
+      "audio_sha256": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.health-insurance.p2",
+        "text": "国保にはもう入りましたか。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.health-insurance.p2.mp3",
+        "raw_sha256": "6fc8addded43959654bb0cb45eaf464ef2fdc97522e37ef6407f65c8eb5010b0",
+        "file": "audio/university-international-office.health-insurance.p2.mp3",
+        "sha256": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+        "samples": 122112,
+        "true_peak_dbtp": -9.2,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.health-insurance",
+        "version_sha256": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+        "source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:33.007Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "phrasing_id": "university-international-office.student-insurance.p1",
+      "text": "学生向け保険の説明を聞きますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.student-insurance.p1.mp3",
+      "audio_sha256": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.student-insurance.p1",
+        "text": "学生向け保険の説明を聞きますか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.student-insurance.p1.mp3",
+        "raw_sha256": "702b9667500294c3358e7c4f5d40578b430f0997a3edee6e926314935dffb08d",
+        "file": "audio/university-international-office.student-insurance.p1.mp3",
+        "sha256": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+        "samples": 134784,
+        "true_peak_dbtp": -3.8,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.student-insurance",
+        "version_sha256": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+        "source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:39.341Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "phrasing_id": "university-international-office.student-insurance.p2",
+      "text": "学生保険について説明を聞きたいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.student-insurance.p2.mp3",
+      "audio_sha256": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.student-insurance.p2",
+        "text": "学生保険について説明を聞きたいですか。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.student-insurance.p2.mp3",
+        "raw_sha256": "bbd458e40fefa9fb801f54e8db23ecbe0aea406e003ca2989ab2bbefdf3fe1bf",
+        "file": "audio/university-international-office.student-insurance.p2.mp3",
+        "sha256": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+        "samples": 148608,
+        "true_peak_dbtp": -5.4,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.student-insurance",
+        "version_sha256": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+        "source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:39.341Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "phrasing_id": "university-international-office.orientation.draft-p1",
+      "text": "オリエンテーションは月曜日の午前十時です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.orientation.draft-p1.mp3",
+      "audio_sha256": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.orientation.p1",
+        "text": "オリエンテーションは月曜日の午前十時です。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.orientation.p1.mp3",
+        "raw_sha256": "cd012ef48071d934be1f41629b94191e54047c0c3605abab2fdbe687958e22b5",
+        "file": "audio/university-international-office.orientation.p1.mp3",
+        "sha256": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+        "samples": 163584,
+        "true_peak_dbtp": -7.9,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.orientation",
+        "version_sha256": "a3c01529a2fab3784267a3a7d35dbd28e6712323e922b739bf04ecf83a0b286e",
+        "source_version": "5b787c71b0efb5f35bd67e5db1efa5c376ea7f50c1f2d65558bda32171470e44",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:47.407Z"
+      }
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "phrasing_id": "university-international-office.orientation.draft-p2",
+      "text": "説明会は月曜の午前十時に始まります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "university-international-office.orientation.draft-p2.mp3",
+      "audio_sha256": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.orientation.p2",
+        "text": "説明会は月曜の午前十時に始まります。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.orientation.p2.mp3",
+        "raw_sha256": "95db21b27f16d3b92a661d9933f8a6a8bee020c1e5f840eab00af4533cbe73d8",
+        "file": "audio/university-international-office.orientation.p2.mp3",
+        "sha256": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+        "samples": 177408,
+        "true_peak_dbtp": -6.6,
+        "fully_decoded": true
+      },
+      "receipt": {
+        "question_id": "university-international-office.orientation",
+        "version_sha256": "a3c01529a2fab3784267a3a7d35dbd28e6712323e922b739bf04ecf83a0b286e",
+        "source_version": "5b787c71b0efb5f35bd67e5db1efa5c376ea7f50c1f2d65558bda32171470e44",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:47.407Z"
+      }
+    }
+  ],
+  "staff": [
+    {
+      "question_id": "university-international-office.residence-copy",
+      "phrasing_id": "university-international-office.residence-copy.draft-p1",
+      "text": "在留カードのコピーを提出してください。",
+      "audio_sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "university-international-office.residence-copy",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+        "role": "p1",
+        "display_text": "在留カードのコピーを提出してください。",
+        "tts_input": "ざいりゅうカードのコピーを提出してください。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p1.mp3",
+        "original_sha256": "86de15940bbd3da34a494989a0e9f32c0ed72081f846e3498644a22f69b73c67",
+        "raw_path": "raw/university-international-office.residence-copy.p1.mp3",
+        "raw_sha256": "05f250e0a87aee7b5b678edd7eb8575f658b218f6f3fe8433eba511e7eed6b6d",
+        "candidate_path": "audio/university-international-office.residence-copy.p1.mp3",
+        "candidate_sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+        "samples": 171648,
+        "true_peak_dbtp": -5.4
+      }
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "phrasing_id": "university-international-office.residence-copy.draft-p2",
+      "text": "在留カードの写しを出してください。",
+      "audio_sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "university-international-office.residence-copy",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+        "role": "p2",
+        "display_text": "在留カードの写しを出してください。",
+        "tts_input": "ざいりゅうカードの写しを出してください。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p2.mp3",
+        "original_sha256": "49e4e280ff2b7710d6ec78b8e87ecdd8a4f8d07f4d9e3d420e88bd5acdb94080",
+        "raw_path": "raw/university-international-office.residence-copy.p2.mp3",
+        "raw_sha256": "cc45bc72e0b1924077f00955ffc5d321fa5a3aa1c6ed4063dd57dc986b24ea28",
+        "candidate_path": "audio/university-international-office.residence-copy.p2.mp3",
+        "candidate_sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+        "samples": 146304,
+        "true_peak_dbtp": -6.5
+      }
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "phrasing_id": "university-international-office.residence-copy.p3",
+      "text": "在留カードのコピーをお願いします。",
+      "audio_sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "university-international-office.residence-copy",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+        "role": "p3",
+        "display_text": "在留カードのコピーをお願いします。",
+        "tts_input": "ざいりゅうカードのコピーをお願いします。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p3.mp3",
+        "original_sha256": "703b8e7cc17a54f7f9a338590dee2e84593c98ce1c2e16c0a8133fa27a9f697c",
+        "raw_path": "raw/university-international-office.residence-copy.p3.mp3",
+        "raw_sha256": "49ad109e9c978020d675749d06f29f389dbcbc3685e4f8e5183ed9bad76ddc21",
+        "candidate_path": "audio/university-international-office.residence-copy.p3.mp3",
+        "candidate_sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+        "samples": 127215,
+        "true_peak_dbtp": -4.7,
+        "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "atempo": 1.25,
+        "padding_seconds": 0.3,
+        "bed_rms_relative_db": -22,
+        "voice_samples": 98415
+      }
+    },
+    {
+      "question_id": "university-international-office.address",
+      "phrasing_id": "university-international-office.address.p1",
+      "text": "日本での住所を登録してください。",
+      "audio_sha256": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.address",
+        "version_sha256": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+        "source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:25.057Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.address.p1",
+        "text": "日本での住所を登録してください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.address.p1.mp3",
+        "raw_sha256": "ef277ea5d8e81f7bfac63e41fef4b4ced945188f786523fb4051f088387bd937",
+        "file": "audio/university-international-office.address.p1.mp3",
+        "sha256": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+        "samples": 117504,
+        "true_peak_dbtp": -8.5,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.address",
+      "phrasing_id": "university-international-office.address.p2",
+      "text": "日本の住所を登録してください。",
+      "audio_sha256": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.address",
+        "version_sha256": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+        "source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:25.057Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.address.p2",
+        "text": "日本の住所を登録してください。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.address.p2.mp3",
+        "raw_sha256": "2fdd2e3b12e43ca58df002fca05f1357dd5d8eef7fd3359978aa209635d76997",
+        "file": "audio/university-international-office.address.p2.mp3",
+        "sha256": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+        "samples": 111744,
+        "true_peak_dbtp": -12.2,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.address",
+      "phrasing_id": "university-international-office.address.p3",
+      "text": "日本で住んでいる住所を登録してください。",
+      "audio_sha256": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.address",
+        "version_sha256": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+        "source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:25.057Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.address.p3",
+        "text": "日本で住んでいる住所を登録してください。",
+        "role": "p3",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.address.p3.mp3",
+        "raw_sha256": "a695d144dd6b5c87716ee17b60c6e2d27f53f92e22582b9805cfc745071f50b5",
+        "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "speed": "atempo=1.25",
+        "bed_rms_below_voice_db": 22,
+        "source_samples": 131328,
+        "accelerated_samples": 105618,
+        "padding_each_samples": 14400,
+        "file": "audio/university-international-office.address.p3.mp3",
+        "sha256": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+        "samples": 134418,
+        "true_peak_dbtp": -4.7,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "phrasing_id": "university-international-office.health-insurance.p1",
+      "text": "国民健康保険には加入していますか。",
+      "audio_sha256": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.health-insurance",
+        "version_sha256": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+        "source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:33.007Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.health-insurance.p1",
+        "text": "国民健康保険には加入していますか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.health-insurance.p1.mp3",
+        "raw_sha256": "a9cdab33322be1fd4aaa0febbf73c4b3f1cadaed5a5433546b756c9d4b26f39d",
+        "file": "audio/university-international-office.health-insurance.p1.mp3",
+        "sha256": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+        "samples": 134784,
+        "true_peak_dbtp": -7.4,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "phrasing_id": "university-international-office.health-insurance.p2",
+      "text": "国保にはもう入りましたか。",
+      "audio_sha256": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.health-insurance",
+        "version_sha256": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+        "source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:33.007Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.health-insurance.p2",
+        "text": "国保にはもう入りましたか。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.health-insurance.p2.mp3",
+        "raw_sha256": "6fc8addded43959654bb0cb45eaf464ef2fdc97522e37ef6407f65c8eb5010b0",
+        "file": "audio/university-international-office.health-insurance.p2.mp3",
+        "sha256": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+        "samples": 122112,
+        "true_peak_dbtp": -9.2,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "phrasing_id": "university-international-office.health-insurance.p3",
+      "text": "国民健康保険への加入はお済みですか。",
+      "audio_sha256": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.health-insurance",
+        "version_sha256": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+        "source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:33.007Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.health-insurance.p3",
+        "text": "国民健康保険への加入はお済みですか。",
+        "role": "p3",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.health-insurance.p3.mp3",
+        "raw_sha256": "cbe26358faf5ad1e04a92ba0b253fe2ca80a7126271c6b2bf0f9de88f104d841",
+        "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "speed": "atempo=1.25",
+        "bed_rms_below_voice_db": 22,
+        "source_samples": 148608,
+        "accelerated_samples": 118988,
+        "padding_each_samples": 14400,
+        "file": "audio/university-international-office.health-insurance.p3.mp3",
+        "sha256": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e",
+        "samples": 147788,
+        "true_peak_dbtp": -4.7,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "phrasing_id": "university-international-office.student-insurance.p1",
+      "text": "学生向け保険の説明を聞きますか。",
+      "audio_sha256": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.student-insurance",
+        "version_sha256": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+        "source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:39.341Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.student-insurance.p1",
+        "text": "学生向け保険の説明を聞きますか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.student-insurance.p1.mp3",
+        "raw_sha256": "702b9667500294c3358e7c4f5d40578b430f0997a3edee6e926314935dffb08d",
+        "file": "audio/university-international-office.student-insurance.p1.mp3",
+        "sha256": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+        "samples": 134784,
+        "true_peak_dbtp": -3.8,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "phrasing_id": "university-international-office.student-insurance.p2",
+      "text": "学生保険について説明を聞きたいですか。",
+      "audio_sha256": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.student-insurance",
+        "version_sha256": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+        "source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:39.341Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.student-insurance.p2",
+        "text": "学生保険について説明を聞きたいですか。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.student-insurance.p2.mp3",
+        "raw_sha256": "bbd458e40fefa9fb801f54e8db23ecbe0aea406e003ca2989ab2bbefdf3fe1bf",
+        "file": "audio/university-international-office.student-insurance.p2.mp3",
+        "sha256": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+        "samples": 148608,
+        "true_peak_dbtp": -5.4,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "phrasing_id": "university-international-office.student-insurance.p3",
+      "text": "学生保険の案内をお聞きになりますか。",
+      "audio_sha256": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+      "context": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "receipt": {
+        "question_id": "university-international-office.student-insurance",
+        "version_sha256": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+        "source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:39.341Z"
+      },
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source": "student-media",
+      "source_record": {
+        "id": "university-international-office.student-insurance.p3",
+        "text": "学生保険の案内をお聞きになりますか。",
+        "role": "p3",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/university-international-office.student-insurance.p3.mp3",
+        "raw_sha256": "891fe35f012bb2e2dfcbedd5f97fd1a36c3a81734061eba3e212e3e04b8fcebb",
+        "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "speed": "atempo=1.25",
+        "bed_rms_below_voice_db": 22,
+        "source_samples": 137088,
+        "accelerated_samples": 110414,
+        "padding_each_samples": 14400,
+        "file": "audio/university-international-office.student-insurance.p3.mp3",
+        "sha256": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+        "samples": 139214,
+        "true_peak_dbtp": -4.7,
+        "fully_decoded": true
+      }
+    }
+  ],
+  "audio_sha256": {
+    "university-international-office.student-insurance.response.mp3": "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc",
+    "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa.mp3": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+    "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff.mp3": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+    "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86.mp3": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86",
+    "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc.mp3": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+    "university-international-office.residence-copy.p3.mp3": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+    "university-international-office.student-insurance.p1.mp3": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+    "university-international-office.student-insurance.p3.mp3": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+    "university-international-office.photo.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "university-international-office.student-insurance.p2.mp3": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+    "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415.mp3": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+    "university-international-office.residence-copy.draft-p2.mp3": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+    "university-international-office.orientation.draft-p3.mp3": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86",
+    "university-international-office.address.p2.mp3": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+    "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14.mp3": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14",
+    "university-international-office.address.p3.mp3": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+    "university-international-office.orientation.draft-p2.mp3": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+    "university-international-office.residence-copy.draft-p1.mp3": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+    "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e.mp3": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e",
+    "university-international-office.address.p1.mp3": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+    "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f.mp3": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+    "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041.mp3": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+    "university-international-office.orientation.draft-p1.mp3": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+    "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd.mp3": "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd",
+    "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506.mp3": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+    "university-international-office.health-insurance.response.mp3": "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd",
+    "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6.mp3": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+    "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d.mp3": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+    "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938.mp3": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+    "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba.mp3": "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba",
+    "university-international-office.photo.draft-p3.mp3": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14",
+    "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495.mp3": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+    "university-international-office.photo.draft-p2.mp3": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+    "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d.mp3": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+    "university-international-office.photo.draft-p1.mp3": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+    "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536.mp3": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+    "university-international-office.orientation.response.mp3": "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba",
+    "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa.mp3": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+    "university-international-office.residence-copy.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "university-international-office.health-insurance.p1.mp3": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+    "university-international-office.health-insurance.p2.mp3": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+    "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc.mp3": "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc",
+    "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4.mp3": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+    "university-international-office.health-insurance.p3.mp3": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e"
+  },
+  "validator_commit": "07424b1",
+  "validator_sha256": "6a3dd864aaa92b2caefc850ae73fef67b2bd99b7c3e14d7bb29912428fd9dc94",
+  "validation": {
+    "before": {
+      "exit": 1,
+      "issues": 59,
+      "sha256": "86b05c4c0ea5ac8c4a660027c0b20f2804c7a7eec7e745a9ce0f7ec04d81bb25"
+    },
+    "after": {
+      "exit": 1,
+      "issues": 29,
+      "sha256": "78ad74e851866192f0f45354ab1e220d0811d1e2daac5ed6084f926e4c157ec3"
+    }
+  },
+  "limits": "題級收件不擴為逐欄採用。職員只限題前明示；photo/orientation 不猜。來源速度與無音床不等於聽審、音權、盲測或實機。未改 schema、revision、角色排序、舊音或 ward，不可發布。"
+}

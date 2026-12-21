@@ -51,14 +51,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.residence-copy.draft-p1",
           "audio": "university-international-office.residence-copy.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "在留カードの写しを出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.residence-copy.draft-p2",
           "audio": "university-international-office.residence-copy.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "在留カードのコピーをお願いします。",
@@ -67,7 +73,8 @@
           "audio": "university-international-office.residence-copy.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "explanation": {
@@ -127,14 +134,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.photo.draft-p1",
           "audio": "university-international-office.photo.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "学生証に使う写真を出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.photo.draft-p2",
           "audio": "university-international-office.photo.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "学生証に使う写真をお願いします。",
@@ -203,14 +214,20 @@
           "id": "university-international-office.address.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.address.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "日本の住所を登録してください。",
           "id": "university-international-office.address.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.address.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "日本で住んでいる住所を登録してください。",
@@ -219,7 +236,8 @@
           "audio": "university-international-office.address.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "explanation": {
@@ -273,13 +291,19 @@
           "text": "国民健康保険には加入していますか。",
           "id": "university-international-office.health-insurance.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.health-insurance.p1.mp3"
+          "audio": "university-international-office.health-insurance.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "国保にはもう入りましたか。",
           "id": "university-international-office.health-insurance.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "university-international-office.health-insurance.p2.mp3"
+          "audio": "university-international-office.health-insurance.p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "国民健康保険への加入はお済みですか。",
@@ -287,7 +311,8 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.health-insurance.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "staff"
         }
       ],
       "explanation": {
@@ -344,14 +369,20 @@
           "id": "university-international-office.student-insurance.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.student-insurance.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "学生保険について説明を聞きたいですか。",
           "id": "university-international-office.student-insurance.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-international-office.student-insurance.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "学生保険の案内をお聞きになりますか。",
@@ -360,7 +391,8 @@
           "audio": "university-international-office.student-insurance.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "explanation": {
@@ -416,13 +448,17 @@
           "text": "オリエンテーションは月曜日の午前十時です。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.orientation.draft-p1",
-          "audio": "university-international-office.orientation.draft-p1.mp3"
+          "audio": "university-international-office.orientation.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "説明会は月曜の午前十時に始まります。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-international-office.orientation.draft-p2",
-          "audio": "university-international-office.orientation.draft-p2.mp3"
+          "audio": "university-international-office.orientation.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "月曜日の午前十時から説明会があります。",

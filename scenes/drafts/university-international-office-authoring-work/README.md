@@ -70,3 +70,10 @@ p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；�
 university-international-office 一題首練／複習為內容部新提案，不是來源標記，其他題沿用既有狀態；見 `accepted-content-role-evidence-2026-12-18.json` SHA-256 2a6eeb0c66470698954fa1c1a01bafe197e7e58260ca1340e39ca4c3e9269b68，側車 SHA-256 8ec1ad48c9f2081a3951bd8cc4f9dde5dca21b8293f04d8a2f3dbc9979c5044c。可反向還原，母語、聽審與正式 App 未驗。
 
 三句均請交學生證用照片；p3 禮貌省略動詞，語用待母語核。 p1 清晰及首練適用性未逐段聽審，非用戶指定排序，母語與權利/App 待核。
+
+
+### 職員角色與來源速度資料（2026-12-21）
+
+四題題前明示職員，12 句填入 `staff`；photo／orientation 前提未明示說話者，保持未填。六題 p1/p2 共 12 段依固定 student-media 或 pronunciation 清冊與產製程式記 `normal`／無音床，為來源記錄而非實際聽感。問法、題目 ID、原音及其他決定不變；schema 3／revision 不變。題級收件不擴及逐欄角色、音權、盲測或 UI，仍不可發布。
+
+[限定證據](reviewed-staff-normal-integrated-2026-12-21/evidence.json) SHA `4e022a01ae84ac40821e60c7040d79ed735495d70fe46d85edc6117ccf276af1`；前 scene `d607cfa745c1982f77c2bb5e976952da2a2048b4a229ca51fb4eedcafcdeeaa1`、現 scene `45498c4fb545fd9e11d7abfac40571f753aea63e40e6c33f4b313907c68509d8`、前側車 `8ec1ad48c9f2081a3951bd8cc4f9dde5dca21b8293f04d8a2f3dbc9979c5044c`、現側車 `e3a5d4bfb84952c2df48e86fec91f12f6882d8ad38ff32b57b2125ac10b4fd52`。固定 07424b1 驗證器、完整現有音檔，前／後均 exit 1，分別 59／29 項；舊審核／日誌僅適用原版本。
