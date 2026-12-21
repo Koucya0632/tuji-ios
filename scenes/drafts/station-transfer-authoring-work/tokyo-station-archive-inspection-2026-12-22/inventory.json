@@ -1,0 +1,168 @@
+{
+  "archive_sha256": "98df59943614f8da2173523666812dc925968dd2c61b94d9a41271d59de490bd",
+  "archive_bytes": 642044016,
+  "pdf_sha256": "c8ac73d96141bd49251d425407c65c414df0dc80b86a46071e0739c49e24500c",
+  "entries": [
+    {
+      "name": "Tokyo Station/Tokyo Station - 01 AMBUrbn, Tokyo, Marunouchi, Evening, Summer, Windy, People.wav",
+      "bytes": 52369498,
+      "crc32": "b3a7919b"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 02 AMBUrbn, Tokyo, Marunouchi, Evening, Summer, People.wav",
+      "bytes": 46366246,
+      "crc32": "82ae6dff"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 03 AMBUrbn, Tokyo, Marunouchi, Evening, Summer, People, Traffic.wav",
+      "bytes": 101648976,
+      "crc32": "9966d5ec"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 04 AMBUrbn, Tokyo, Marunouchi, Evening, Summer, People, Traffic.wav",
+      "bytes": 74672682,
+      "crc32": "dd4ae476"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 05 AMBUrbn, Tokyo, Marunouchi, Evening, Summer, People.wav",
+      "bytes": 64647706,
+      "crc32": "f95d9e5e"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 06 AMBUrbn, Tokyo, Marunouchi, Evening, Summer, People.wav",
+      "bytes": 58096188,
+      "crc32": "58a1b4bc"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 07 AMBUrbn, Tokyo, Yaesu, Roof, Evening, Summer, Insect Chirping, Traffic.wav",
+      "bytes": 61735974,
+      "crc32": "40467518"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 08 AMBUrbn, Tokyo, Yaesu, Roof, Evening, Summer, Traffic.wav",
+      "bytes": 66632778,
+      "crc32": "e80e51f5"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 09 AMBUrbn, Tokyo, Yaesu, Evening, Summer, Insect Chirping, Traffic, People.wav",
+      "bytes": 77838878,
+      "crc32": "5e46795d"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 10 AMBUrbn, Tokyo, Bus, Night, Summer.wav",
+      "bytes": 37349354,
+      "crc32": "4241eca2"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Station - 11 AMBUrbn, Tokyo, International Forum, Night, Traffic, Train.wav",
+      "bytes": 57305934,
+      "crc32": "c05e0e9e"
+    },
+    {
+      "name": "Tokyo Station/Tokyo Staton Metadata - Tokyo Station Metadata.pdf",
+      "bytes": 34397,
+      "crc32": "d2f578ff"
+    }
+  ],
+  "pdf_rows_transcribed_visually": [
+    {
+      "entry": 1,
+      "time": "3:01",
+      "description": "Marunouchi Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 2,
+      "time": "2:40",
+      "description": "Marunouchi Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 3,
+      "time": "5:52",
+      "description": "Marunouchi Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 4,
+      "time": "4:19",
+      "description": "Marunouchi Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 5,
+      "time": "3:44",
+      "description": "Marunouchi Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 6,
+      "time": "3:21",
+      "description": "Marunouchi Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 7,
+      "time": "3:34",
+      "description": "Yaesu Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 8,
+      "time": "3:51",
+      "description": "Yaesu Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 9,
+      "time": "4:30",
+      "description": "Yaesu Exit Square",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 10,
+      "time": "2:09",
+      "description": "Tokyo Station Bus Stop",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    },
+    {
+      "entry": 11,
+      "time": "3:18",
+      "description": "Tokyo International Forum",
+      "pdf_format": "48 24",
+      "pdf_channels": 2,
+      "pdf_originator": "Zoom H1n",
+      "pdf_file_format": "wav"
+    }
+  ]
+}
