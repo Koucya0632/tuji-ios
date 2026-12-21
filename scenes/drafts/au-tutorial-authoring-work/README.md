@@ -32,3 +32,11 @@
 ## 2026-12-18 標題摘要
 
 使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `8d92c4ee3c4863a35286e0dee0dd33d3a5f46f8fe703c3d5468a4caca14887d5`，現行 SHA `3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `7b8365da62c38b6351fffcebe20a1cfab2c0117eb54072f488c91791863856c3`，exit 1。不可發布，待獨立複核。
+
+## 2026-12-21 導師角色及動作整合至工作稿
+
+現行 [scene-working.json](scene-working.json) SHA `8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53`，與兩端測試使用的[固定候選](../au-tutorial-tutor-actions-isolated-2026-12-20/candidate-schema4.json) bytes 相同；較早 `3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7` 及此前工作稿 pin 為歷史，原稿保存在 [scene-before.json](tutor-actions-integrated-2026-12-21/scene-before.json)。schema 4 僅是工作稿，正式 index、內建內容及 App shelf 未動。
+
+18 句 `tutor` 對應原始逐句文字、聲線及音檔 SHA；01、02、03、05 四個動作提示取同版已收件正選的繁簡原文，是內容編製安排，不表示用戶另行核准新欄位、App 時序或實際動作成功。04／06 保留原口說；沒有虛構動作音訊或英文文案。使用者已表示母語審查通過，既有音訊接受／免重聽仍按原範圍，不擴為新整合版的聲音權利、UI、設備或發布驗收。
+
+[可逆差異與來源](tutor-actions-integrated-2026-12-21/evidence.json) SHA `8243df9373b89ddbe616889c7c3cd37705634c9a6c224144ea13156ee453162d`；現行側車 SHA `04a71ce7f36a2d414e9960dd05eed9e4d36d5d7c4d00bfdf92f282a72fd32002`，舊證據與 pin 皆為各自歷史版本。反向移除 18 個 speaker、還原四個空口說及 schema 3 後等於舊稿；38 個既有音檔 bytes 均保留。固定驗證器在相同全部可用音檔、未提供詞表的臨時環境實跑，[前](tutor-actions-integrated-2026-12-21/validator-before.log)／[後](tutor-actions-integrated-2026-12-21/validator-after.log)均 exit 1，分別 27／5 條問題；後版仍缺 01、02、04、05、06 的詞條，03 的既有 `student-portal` 保留。此結果不驗詞條內容、權利、實際音質或發布。

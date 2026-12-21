@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-tutorial",
   "revision": 1,
   "destination": "australia",
@@ -55,7 +55,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-01.p1.mp3"
+          "audio": "au-tutorial.tutorial-01.p1.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-01.p2",
@@ -65,7 +66,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-01.p2.mp3"
+          "audio": "au-tutorial.tutorial-01.p2.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-01.p3",
@@ -75,11 +77,15 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "au-tutorial.tutorial-01.p3.mp3"
+          "audio": "au-tutorial.tutorial-01.p3.mp3",
+          "speaker": "tutor"
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "與另外兩人組隊",
+          "zh-Hans": "与另外两人组队"
+        }
       }
     },
     {
@@ -128,7 +134,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-02.p1.mp3"
+          "audio": "au-tutorial.tutorial-02.p1.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-02.p2",
@@ -138,7 +145,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-02.p2.mp3"
+          "audio": "au-tutorial.tutorial-02.p2.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-02.p3",
@@ -148,11 +156,15 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "au-tutorial.tutorial-02.p3.mp3"
+          "audio": "au-tutorial.tutorial-02.p3.mp3",
+          "speaker": "tutor"
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "看第 4 張",
+          "zh-Hans": "看第 4 张"
+        }
       }
     },
     {
@@ -201,7 +213,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-03.p1.mp3"
+          "audio": "au-tutorial.tutorial-03.p1.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-03.p2",
@@ -211,7 +224,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-03.p2.mp3"
+          "audio": "au-tutorial.tutorial-03.p2.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-03.p3",
@@ -221,11 +235,15 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "au-tutorial.tutorial-03.p3.mp3"
+          "audio": "au-tutorial.tutorial-03.p3.mp3",
+          "speaker": "tutor"
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "上傳至 student portal",
+          "zh-Hans": "上传至 student portal"
+        }
       },
       "wordIds": [
         "student-portal"
@@ -277,7 +295,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-04.p1.mp3"
+          "audio": "au-tutorial.tutorial-04.p1.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-04.p2",
@@ -287,7 +306,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-04.p2.mp3"
+          "audio": "au-tutorial.tutorial-04.p2.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-04.p3",
@@ -297,7 +317,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "au-tutorial.tutorial-04.p3.mp3"
+          "audio": "au-tutorial.tutorial-04.p3.mp3",
+          "speaker": "tutor"
         }
       ],
       "response": {
@@ -352,7 +373,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-05.p1.mp3"
+          "audio": "au-tutorial.tutorial-05.p1.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-05.p2",
@@ -362,7 +384,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-05.p2.mp3"
+          "audio": "au-tutorial.tutorial-05.p2.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-05.p3",
@@ -372,11 +395,15 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "au-tutorial.tutorial-05.p3.mp3"
+          "audio": "au-tutorial.tutorial-05.p3.mp3",
+          "speaker": "tutor"
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "透過 portal 申請延期",
+          "zh-Hans": "通过 portal 申请延期"
+        }
       }
     },
     {
@@ -425,7 +452,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-06.p1.mp3"
+          "audio": "au-tutorial.tutorial-06.p1.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-06.p2",
@@ -435,7 +463,8 @@
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "au-tutorial.tutorial-06.p2.mp3"
+          "audio": "au-tutorial.tutorial-06.p2.mp3",
+          "speaker": "tutor"
         },
         {
           "id": "au-tutorial.tutorial-06.p3",
@@ -445,7 +474,8 @@
           "speed": "fast",
           "ambience": true,
           "screen": null,
-          "audio": "au-tutorial.tutorial-06.p3.mp3"
+          "audio": "au-tutorial.tutorial-06.p3.mp3",
+          "speaker": "tutor"
         }
       ],
       "response": {
