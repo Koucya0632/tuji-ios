@@ -2334,5 +2334,13 @@
       "cafe_manifest_binding": null
     }
   ],
-  "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a"
+  "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+  "station_actions_readonly_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_publishable",
+    "evidence": "station-actions-readonly-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "0d166d7ab506bb3f9cc59a8eb11a777ed2bf1d3a534be08bf69b5cc8f2c29248",
+    "historical_scene_sha256": "7f1acbbd62efbd31f3032a09c36e3f01d17527b37317a7fdcc6509f60f86a7c2",
+    "current_scene_sha256": "fe6df804b814a5a5894112c68bb01b244506a4a8abb158a68047888ba291df24",
+    "scope": "station speaker/action/silent screen content proposal only; no user/UI/audio/rights expansion"
+  }
 }

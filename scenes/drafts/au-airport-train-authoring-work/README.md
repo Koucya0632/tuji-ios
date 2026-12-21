@@ -29,4 +29,15 @@
 
 ## 2026-12-18 標題摘要
 
-使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `c95799c12c59a1501d6dbad79a59443c4c8e536b8eeddfdbe2f33e11688a8f8f`，現行 SHA `7f1acbbd62efbd31f3032a09c36e3f01d17527b37317a7fdcc6509f60f86a7c2`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `1a6614e24cf05f7c788b2191ecd68e3ec8c019579771c19fa74b1d83940e01bf`，exit 1。不可發布，待獨立複核。
+使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `c95799c12c59a1501d6dbad79a59443c4c8e536b8eeddfdbe2f33e11688a8f8f`，當時工作稿 SHA `7f1acbbd62efbd31f3032a09c36e3f01d17527b37317a7fdcc6509f60f86a7c2`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `1a6614e24cf05f7c788b2191ecd68e3ec8c019579771c19fa74b1d83940e01bf`，exit 1。不可發布，待獨立複核。
+
+
+## 2026-12-21 站務、動作及唯讀畫面合入工作稿
+
+現行 [scene-working.json](scene-working.json) SHA `fe6df804b814a5a5894112c68bb01b244506a4a8abb158a68047888ba291df24`；歷史稿 `7f1acbbd62efbd31f3032a09c36e3f01d17527b37317a7fdcc6509f60f86a7c2` 原樣保存在 [scene-before.json](station-actions-readonly-integrated-2026-12-21/scene-before.json)。已把 15 句來源明示的 stationStaff、01／05／06 答後動作提案及 06 三版無聲唯讀畫面合入此工作稿。06 畫面次序以穩定 choice ID 分別為 a/c/b、b/a/c、c/b/a；三版均無聲，未虛構快速音或環境音。使用者同意的無聲唯讀複習例外不等於逐版畫面、動作或 App 已獲批准。
+
+[可逆差異與逐項來源](station-actions-readonly-integrated-2026-12-21/evidence.json) SHA `0d166d7ab506bb3f9cc59a8eb11a777ed2bf1d3a534be08bf69b5cc8f2c29248`；現行側車 SHA `cf3aa209428ec6a9256a6ade9a4b3b48f87200a7f607e6940997535be6b85985`。所有舊側車與 pin 為歷史，33 個既有音檔 bytes 不變。題 02「同一張成人非接觸卡、當週第一次在機場站進出閘」的已採前提原樣保留；題 06 的圖鑑詞候選因答前洩答風險未寫入 wordIds。三個動作僅是教學示意，不表示真實感應、付款或入站成功。
+
+固定驗證器（SHA `02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6`）在臨時目錄使用全部 33 個既有音檔、未提供詞表，[前](station-actions-readonly-integrated-2026-12-21/validator-before.log)／[後](station-actions-readonly-integrated-2026-12-21/validator-after.log)均 exit 1，分別 28／6 條問題；後版六題均缺 wordIds。來源題級收件、使用者的無聲例外與本內容編製範圍各自保留，不推定新 action 欄位、圖像權利、讀屏、實際時序、App 或進度相容已通過。schema 4 僅工作稿；正式 index、內建資源和 shelf 未改。
+
+[整合驗證器](station-actions-readonly-integrated-2026-12-21/verify.py) 核固定來源、三個動作、站務角色、無聲畫面順序、33 段舊音 bytes 與前後驗證結果；若目前主稿不同，會明示只驗封存歷史稿，不把舊結果冒稱現行。可用 `python3 -O` 執行，檢查不依賴 assert。

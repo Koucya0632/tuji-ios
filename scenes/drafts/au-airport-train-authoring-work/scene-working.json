@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-airport-train",
   "revision": 1,
   "destination": "australia",
@@ -58,7 +58,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-01.p1",
-          "audio": "au-airport-train.airport-01.p1.mp3"
+          "audio": "au-airport-train.airport-01.p1.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -68,7 +69,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-01.p2",
-          "audio": "au-airport-train.airport-01.p2.mp3"
+          "audio": "au-airport-train.airport-01.p2.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -78,11 +80,15 @@
           "ambience": true,
           "screen": null,
           "id": "au-airport-train.airport-01.p3",
-          "audio": "au-airport-train.airport-01.p3.mp3"
+          "audio": "au-airport-train.airport-01.p3.mp3",
+          "speaker": "stationStaff"
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "卡碰讀卡機進站",
+          "zh-Hans": "卡碰读卡器进站"
+        }
       }
     },
     {
@@ -131,7 +137,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-02.p1",
-          "audio": "au-airport-train.airport-02.p1.mp3"
+          "audio": "au-airport-train.airport-02.p1.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -141,7 +148,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-02.p2",
-          "audio": "au-airport-train.airport-02.p2.mp3"
+          "audio": "au-airport-train.airport-02.p2.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -151,7 +159,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-airport-train.airport-02.p3",
-          "audio": "au-airport-train.airport-02.p3.mp3"
+          "audio": "au-airport-train.airport-02.p3.mp3",
+          "speaker": "stationStaff"
         }
       ],
       "response": {
@@ -206,7 +215,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-03.p1",
-          "audio": "au-airport-train.airport-03.p1.mp3"
+          "audio": "au-airport-train.airport-03.p1.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -216,7 +226,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-03.p2",
-          "audio": "au-airport-train.airport-03.p2.mp3"
+          "audio": "au-airport-train.airport-03.p2.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -226,7 +237,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-airport-train.airport-03.p3",
-          "audio": "au-airport-train.airport-03.p3.mp3"
+          "audio": "au-airport-train.airport-03.p3.mp3",
+          "speaker": "stationStaff"
         }
       ],
       "response": {
@@ -281,7 +293,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-04.p1",
-          "audio": "au-airport-train.airport-04.p1.mp3"
+          "audio": "au-airport-train.airport-04.p1.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -291,7 +304,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-04.p2",
-          "audio": "au-airport-train.airport-04.p2.mp3"
+          "audio": "au-airport-train.airport-04.p2.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -301,7 +315,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-airport-train.airport-04.p3",
-          "audio": "au-airport-train.airport-04.p3.mp3"
+          "audio": "au-airport-train.airport-04.p3.mp3",
+          "speaker": "stationStaff"
         }
       ],
       "response": {
@@ -356,7 +371,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-05.p1",
-          "audio": "au-airport-train.airport-05.p1.mp3"
+          "audio": "au-airport-train.airport-05.p1.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -366,7 +382,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-airport-train.airport-05.p2",
-          "audio": "au-airport-train.airport-05.p2.mp3"
+          "audio": "au-airport-train.airport-05.p2.mp3",
+          "speaker": "stationStaff"
         },
         {
           "role": "review",
@@ -376,11 +393,15 @@
           "ambience": true,
           "screen": null,
           "id": "au-airport-train.airport-05.p3",
-          "audio": "au-airport-train.airport-05.p3.mp3"
+          "audio": "au-airport-train.airport-05.p3.mp3",
+          "speaker": "stationStaff"
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "用同一卡感應出站",
+          "zh-Hans": "用同一卡感应出站"
+        }
       }
     },
     {
@@ -420,9 +441,68 @@
         "zh-Hant": "請用卡感應進站。",
         "zh-Hans": "用卡感应进站；仅为示意，不会扣款。"
       },
-      "phrasings": [],
+      "phrasings": [
+        {
+          "id": "au-airport-train.airport-06.p1",
+          "role": "first",
+          "speaker": "screen",
+          "speed": "normal",
+          "ambience": false,
+          "screen": {
+            "heading": "Tap on",
+            "buttons": [],
+            "interaction": "read-only",
+            "choiceOrder": [
+              "a",
+              "c",
+              "b"
+            ]
+          }
+        },
+        {
+          "id": "au-airport-train.airport-06.p2",
+          "role": "review",
+          "speaker": "screen",
+          "speed": "normal",
+          "ambience": false,
+          "screen": {
+            "heading": "Tap card to enter",
+            "buttons": [],
+            "interaction": "read-only",
+            "choiceOrder": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        },
+        {
+          "id": "au-airport-train.airport-06.p3",
+          "role": "review",
+          "speaker": "screen",
+          "speed": "normal",
+          "ambience": false,
+          "screen": {
+            "heading": "Please tap your card to enter",
+            "buttons": [],
+            "interaction": "read-only",
+            "choiceOrder": [
+              "c",
+              "b",
+              "a"
+            ]
+          }
+        }
+      ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "用卡感應進站",
+          "zh-Hans": "用卡感应进站"
+        }
+      },
+      "beforeQuestion": {
+        "zh-Hant": "你持卡站在虛構的進站閘門前。請閱讀畫面並選擇下一步。",
+        "zh-Hans": "你持卡站在虚构的进站闸机前。请阅读屏幕并选择下一步。"
       }
     }
   ],
