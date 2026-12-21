@@ -486,6 +486,10 @@
         "text": "Here.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-tutorial.tutorial-06.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "你的虛構名字為 Lin",
+        "zh-Hans": "你的虚构名字是 Lin。"
       }
     }
   ],
