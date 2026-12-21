@@ -1,0 +1,17 @@
+exit 1
+au-phone-sim.plan.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.plan.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.plan: wordIds must be an array
+au-phone-sim.data.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.data.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.identity.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.identity.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.identity: wordIds must be an array
+au-phone-sim.number.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.number.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.number: wordIds must be an array
+au-phone-sim.recharge.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.recharge.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.recharge: wordIds must be an array
+au-phone-sim.activation.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.activation.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede

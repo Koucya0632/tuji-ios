@@ -404,7 +404,11 @@
         "text": "Okay, thanks.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-phone-sim.recharge.response.mp3"
-      }
+      },
+      "wordIds": [
+        "app"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-phone-sim.activation",

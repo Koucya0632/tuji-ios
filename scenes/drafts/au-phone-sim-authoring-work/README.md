@@ -43,6 +43,12 @@ p3 引用前工作稿 SHA `a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68c
 
 ## 2026-12-21 SIM 詞條及答後保護
 
-本版 [scene-working.json](scene-working.json) SHA `b7c811c9beab35eea0728a84baf0fe9b342ca749710d7efd148c7376ff85b4af`；歷史基底 `0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa` 原 bytes 已保存。activation 三句問法均指 SIM，固定側車的同版內部情境是「這張卡」，因此補入公開詞條 `sim-card`；該詞僅指卡本身、不表示開通動作，也不推廣至 eSIM。既有 data 題 `mobile-data` 指行動數據，不指數量。兩題設 `afterResolution`，預計題目解決後顯示，實際 UI 時序待驗；schema 3 改為隔離 4、revision 不變。
+當時工作稿 SHA `b7c811c9beab35eea0728a84baf0fe9b342ca749710d7efd148c7376ff85b4af`（已封存）；歷史基底 `0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa` 原 bytes 已保存。activation 三句問法均指 SIM，固定側車的同版內部情境是「這張卡」，因此補入公開詞條 `sim-card`；該詞僅指卡本身、不表示開通動作，也不推廣至 eSIM。既有 data 題 `mobile-data` 指行動數據，不指數量。兩題設 `afterResolution`，預計題目解決後顯示，實際 UI 時序待驗；schema 3 改為隔離 4、revision 不變。
 
 [證據](reviewed-protected-sim-2026-12-21/evidence.json) SHA `83b7b903325448c232bf513b8e5d2dbdbd57a9c50a2384a44cc5aee56c372898`，含固定詞庫與題級收件；[驗證程式](reviewed-protected-sim-2026-12-21/verify.py) 核反向還原及 48 音檔 bytes。固定 validator 前後均 exit 1，分別 17／16 行。原題採用不擴大至新詞或素材；圖像、澳洲適用性、權利、防洩答 UI 與盲測仍待核，schema4 shelf 關閉，不可發布；待獨立複核。
+
+## 2026-12-22 手機儲值題詞條（待獨立審查）
+
+recharge 三句均明確提 `app`，固定題級收件的唯一正選為可用 app 儲值；現將公開詞條 `app` 綁定並設 `wordReveal: afterResolution`，避免此答案線索在題目前出現。詞條僅表示應用程式，不代表儲值功能、任何實際電信業者或本題採用額外功能。其他題、已採音檔、schema 4 和 revision 1 不變；原收件不自動擴大為詞卡、圖片或新顯示時序的採用。
+
+[證據](reviewed-recharge-app-2026-12-22/evidence.json) SHA `5ea0252fd47a35c81d9471162836ac952f5b800ecd9cc4cab59cca3386ab8564`；原稿 `b7c811c9beab35eea0728a84baf0fe9b342ca749710d7efd148c7376ff85b4af`，本版 `a980198ef1b67ad521b3c82e55665dbcbf7345640cb52136c30d8dd15fbb9817`。固定公開詞庫為 2026-12-18 英語 1469 筆，實際發布狀態須重新核。詞圖既有目視記錄是通用手機圖示，日曆元素可能誤導；本輪未重新目視詞圖，亦未單獨盲測本題；圖片澳洲適配與圖片及詞音授權、澳洲適配、答後／跳題／讀屏及跨端入口仍待驗，不能因此稱正式可用。核驗程式驗收件、三問法、唯一正選、詞庫、48 音 SHA、反向還原與固定 validator；前後均 exit 1，17／16 行含 exit 行。舊 SIM 驗證器改為現稿 SHA 不符時明示只核封存歷史版，schema4 載入閘仍關閉，不可發布。未播放或解碼音檔。
