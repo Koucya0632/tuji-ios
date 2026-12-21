@@ -1,0 +1,82 @@
+{
+  "version": "jp-interview-five-kore-dry-review-v1",
+  "jobs_sha256": "b60e3baf95f85b5bddc53176f6e2f70bebb1ea1db6996c1920db249dc0d1d4d2",
+  "journal_sha256": "88cd438bb5f3e9a89ba9357d36bede6316642671b7ebb98df2a99645b5f08312",
+  "items": [
+    {
+      "label": "日本面試：到職日 p2",
+      "id": "part-time-job-interview.start.draft-kore-p2-917b0fea756d",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.start",
+      "text": "お仕事はいつから始められますか。",
+      "source_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "audio_sha256": "385aa3634aa24461ec18fbfb2612ddcaa3c10553029b7cb317a644bf2f191780",
+      "audio_bytes": 8832,
+      "audio_path": "../jp-interview-five-kore-tts-prep-2026-12-21/results/part-time-job-interview.start.draft-kore-p2-917b0fea756d.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false
+    },
+    {
+      "label": "日本面試：可工作時間 p2",
+      "id": "part-time-job-interview.availability.draft-kore-p2-c188ebb4fbe7",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.availability",
+      "text": "一週間で何日、何曜日に入れますか。",
+      "source_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "audio_sha256": "79d4ac90f2a1f8901d1af2a22fc55031032fc4671d00c24eb038a47557b4c068",
+      "audio_bytes": 15552,
+      "audio_path": "../jp-interview-five-kore-tts-prep-2026-12-21/results/part-time-job-interview.availability.draft-kore-p2-c188ebb4fbe7.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false
+    },
+    {
+      "label": "日本面試：日語能力 p2",
+      "id": "part-time-job-interview.japanese.draft-kore-p2-03cbbe7a2ad2",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.japanese",
+      "text": "日本語での会話はどの程度できますか。",
+      "source_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "audio_sha256": "a070a8e2bc2c7bcb5a992a8db688f181fc2807328b95ac8c44b4f62cfb69ba97",
+      "audio_bytes": 10944,
+      "audio_path": "../jp-interview-five-kore-tts-prep-2026-12-21/results/part-time-job-interview.japanese.draft-kore-p2-03cbbe7a2ad2.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false
+    },
+    {
+      "label": "日本面試：工作經驗 p2",
+      "id": "part-time-job-interview.experience.draft-kore-p2-95315beea8bf",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.experience",
+      "text": "飲食店での勤務経験はありますか。",
+      "source_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "audio_sha256": "ff59ed3ac6201716385b1cc987fdd1881d799e6753440c61ada0b381fcdb19de",
+      "audio_bytes": 11424,
+      "audio_path": "../jp-interview-five-kore-tts-prep-2026-12-21/results/part-time-job-interview.experience.draft-kore-p2-95315beea8bf.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false
+    },
+    {
+      "label": "日本面試：通勤方式 p2",
+      "id": "part-time-job-interview.commute.draft-kore-p2-9b698250fb23",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.commute",
+      "text": "通勤には何を使いますか。",
+      "source_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "audio_sha256": "b91809ccd4c793349a96628e67bd6ce4010f31d5a936bbf08ac2d4b5671172e2",
+      "audio_bytes": 8256,
+      "audio_path": "../jp-interview-five-kore-tts-prep-2026-12-21/results/part-time-job-interview.commute.draft-kore-p2-9b698250fb23.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false
+    }
+  ]
+}
