@@ -12,6 +12,8 @@ final class HostModel {
     let account: UUID
     let progressFile: URL
     let readFailure: Bool
+    let saveFailure: Bool
+    let saveDirectory: URL
     var showErrorPage = true
     var responseCalls = 0
     private var request = 0
@@ -134,13 +136,20 @@ final class HostModel {
             try! Data("{broken".utf8).write(to: progressFile)
         }
         let saveFailure = ProcessInfo.processInfo.arguments.contains("syntheticSaveFailure")
-        let selectedStore = readFailure || saveFailure ? errorStore : store
+        let saveConflict = ProcessInfo.processInfo.arguments.contains("syntheticSaveConflict")
+        self.saveFailure = saveFailure
+        self.saveDirectory = directory
+        let selectedStore = readFailure || saveFailure || saveConflict ? errorStore : store
         self.store = selectedStore
         selectedStore.use(account: account)
         if saveFailure {
             try! FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try! FileManager.default.removeItem(at: directory)
             try! Data("blocked".utf8).write(to: directory)
+        }
+        if saveConflict {
+            try! FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try! Data("external".utf8).write(to: progressFile)
         }
         if ProcessInfo.processInfo.arguments.contains("review") {
             selectedStore.update { book in
@@ -209,6 +218,15 @@ struct IsolatedSceneHost: App {
                     .accessibilityIdentifier("fake-response-calls").allowsHitTesting(false)
                 Text("fake playback requests: \(model.requestCount)")
                     .accessibilityIdentifier("fake-playback-requests").allowsHitTesting(false)
+                if model.saveFailure {
+                    Button("repair save fixture") {
+                        try! FileManager.default.removeItem(at: model.saveDirectory)
+                        try! FileManager.default.createDirectory(
+                            at: model.saveDirectory,
+                            withIntermediateDirectories: true
+                        )
+                    }.accessibilityIdentifier("repair-save-fixture")
+                }
                 if model.readFailure {
                     VStack {
                         Button("repair fixture") {

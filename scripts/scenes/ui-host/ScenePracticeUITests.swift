@@ -228,6 +228,19 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertFalse(app.buttons["scene-response-play"].exists)
     }
 
+    func testSaveConflictIsVisibleAndRetryDoesNotHideIt() {
+        let app = XCUIApplication()
+        app.launchArguments = ["syntheticSkipSafety", "syntheticSaveConflict"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["scene-progress-save-warning"].waitForExistence(timeout: 10))
+        let retry = app.buttons["scene-progress-save-retry"]
+        if !retry.isHittable { app.scrollViews["scene-progress-save-scroll"].swipeUp() }
+        XCTAssertTrue(retry.waitForExistence(timeout: 5))
+        retry.tap()
+        XCTAssertTrue(app.staticTexts["scene-progress-save-conflict"].exists)
+        XCTAssertTrue(app.staticTexts["scene-progress-save-warning"].exists)
+    }
+
     func testSkipShowsSafetyAndUnsavedWarningWhenWritingFails() {
         let app = XCUIApplication()
         app.launchArguments = ["syntheticSkipSafety", "syntheticSaveFailure"]
@@ -241,6 +254,13 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["scene-progress-save-warning"].exists)
         XCTAssertFalse(app.buttons["scene-choice-a"].exists)
         XCTAssertFalse(app.buttons["scene-response-play"].exists)
+        app.buttons["repair-save-fixture"].tap()
+        let retry = app.buttons["scene-progress-save-retry"]
+        if !retry.isHittable { app.scrollViews["scene-progress-save-scroll"].swipeUp() }
+        XCTAssertTrue(retry.waitForExistence(timeout: 5))
+        retry.tap()
+        XCTAssertFalse(app.staticTexts["scene-progress-save-warning"].exists)
+        XCTAssertTrue(app.staticTexts["安全測試提示"].exists)
     }
 
     func testLongSkipSafetyAndContinueAreReachableWithLargeText() {

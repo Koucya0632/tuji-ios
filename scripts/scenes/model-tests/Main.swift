@@ -1,4 +1,6 @@
+import Darwin
 import Foundation
+import Observation
 import CryptoKit
 
 @main
@@ -1369,11 +1371,20 @@ struct Main {
         check(failedSkip.skip(presentation: failedSkip.presentationID), "failed-store skip rejected")
         check(failedSkip.visibleSafetyAfterAttempt?.zhHant == safety, "failed-store skip safety hidden")
         check(skipFailure.progressSaveFailed, "failed skip must report unsaved progress")
+        let morePending = SceneID(rawValue: "more-pending")
+        skipFailure.update { $0.finishedScenes.insert(morePending) }
+        check(skipFailure.progressSaveFailed, "additional pending change cleared warning")
         try FileManager.default.removeItem(at: skipBlocked)
         try FileManager.default.createDirectory(at: skipBlocked, withIntermediateDirectories: true)
         skipFailure.update { _ in }
-        check(!skipFailure.progressSaveFailed, "successful later write did not clear warning")
+        check(skipFailure.progressSaveFailed, "unsaved progress should await an explicit retry")
+        skipFailure.retrySave(account: skipFailure.accountId!, ownerEpoch: skipFailure.ownerEpoch)
+        check(!skipFailure.progressSaveFailed, "successful retry did not clear warning")
         check(skipFailure.book.skippedQuestions[skipScene.id]?.isEmpty == false, "later save lost skipped debt")
+        let recoveredSkip = SceneProgressStore(directory: skipBlocked)
+        recoveredSkip.use(account: skipFailure.accountId!)
+        check(recoveredSkip.book.finishedScenes.contains(morePending), "retry lost later pending change")
+        check(recoveredSkip.book.skippedQuestions[skipScene.id]?.isEmpty == false, "retry did not save skipped debt")
         check((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil, "failure fixture invalid")
         let corruptDirectory = dir.appendingPathComponent("corrupt")
         try FileManager.default.createDirectory(at: corruptDirectory, withIntermediateDirectories: true)
@@ -1440,6 +1451,138 @@ struct Main {
         reentrantStore.reset()
         check(reentrantStore.accountId == reentrantB, "older reset signed out newer callback owner")
         check(reentrantStore.book.finishedScenes.contains(scene.id), "reset lost newer callback owner's book")
+        let observeDirectory = dir.appendingPathComponent("reentrant-load-observation")
+        let observeA = UUID()
+        let observeB = UUID()
+        let seedObserve = SceneProgressStore(directory: observeDirectory)
+        seedObserve.use(account: observeA)
+        seedObserve.update { $0.finishedScenes.insert(SceneID(rawValue: "only-a")) }
+        seedObserve.use(account: observeB)
+        seedObserve.update { $0.finishedScenes.insert(SceneID(rawValue: "only-b")) }
+        let observedStore = SceneProgressStore(directory: observeDirectory)
+        observedStore.use(account: UUID())
+        withObservationTracking {
+            _ = observedStore.book
+        } onChange: {
+            MainActor.assumeIsolated { observedStore.use(account: observeB) }
+        }
+        observedStore.use(account: observeA)
+        check(observedStore.accountId == observeB, "observer's newer owner lost")
+        check(observedStore.book.finishedScenes == [SceneID(rawValue: "only-b")], "observer's newer book overwritten")
+        let epochObserved = SceneProgressStore(directory: observeDirectory)
+        epochObserved.use(account: UUID())
+        var epochObserverFired = false
+        withObservationTracking {
+            _ = epochObserved.ownerEpoch
+        } onChange: {
+            MainActor.assumeIsolated {
+                guard !epochObserverFired else { return }
+                epochObserverFired = true
+                epochObserved.use(account: observeB)
+            }
+        }
+        epochObserved.use(account: observeA)
+        check(epochObserved.accountId == observeB, "owner-epoch observer's newer account overwritten")
+        check(
+            epochObserved.book.finishedScenes == [SceneID(rawValue: "only-b")],
+            "owner-epoch observer's book overwritten"
+        )
+        let accountObserved = SceneProgressStore(directory: observeDirectory)
+        accountObserved.use(account: UUID())
+        var accountObserverFired = false
+        withObservationTracking {
+            _ = accountObserved.accountId
+        } onChange: {
+            MainActor.assumeIsolated {
+                guard !accountObserverFired else { return }
+                accountObserverFired = true
+                accountObserved.use(account: observeB)
+            }
+        }
+        accountObserved.use(account: observeA)
+        check(accountObserved.accountId == observeB, "account observer's newer owner overwritten")
+        check(
+            accountObserved.book.finishedScenes == [SceneID(rawValue: "only-b")],
+            "account observer's book overwritten"
+        )
+        let competingDirectory = dir.appendingPathComponent("competing")
+        let competingAccount = UUID()
+        let competingFirst = SceneProgressStore(directory: competingDirectory)
+        let competingStale = SceneProgressStore(directory: competingDirectory)
+        competingFirst.use(account: competingAccount)
+        competingStale.use(account: competingAccount)
+        competingFirst.update { $0.finishedScenes.insert(scene.id) }
+        let competingFile = competingDirectory
+            .appendingPathComponent(competingAccount.uuidString.lowercased() + ".json")
+        let currentBytes = try Data(contentsOf: competingFile)
+        competingStale.update { $0.finishedScenes.insert(SceneID(rawValue: "pending-scene")) }
+        let afterCompeting = try Data(contentsOf: competingFile)
+        check(afterCompeting == currentBytes, "stale store overwrote newer progress")
+        check(competingStale.progressSaveFailed, "stale store did not report unsaved progress")
+        check(competingStale.saveStatus == .conflict, "stale store did not report conflict")
+        competingStale.retrySave(account: competingAccount, ownerEpoch: UUID())
+        check(competingStale.saveStatus == .conflict, "stale epoch changed conflict")
+        competingStale.retrySave(account: competingAccount, ownerEpoch: competingStale.ownerEpoch)
+        let afterConflictRetry = try Data(contentsOf: competingFile)
+        check(afterConflictRetry == currentBytes, "conflict retry overwrote newer progress")
+        let competingLock = competingFile.appendingPathExtension("lock")
+        let heldConflict = open(competingLock.path, O_CREAT | O_RDWR, mode_t(0o600))
+        check(heldConflict >= 0 && flock(heldConflict, LOCK_EX | LOCK_NB) == 0, "cannot hold conflict lock")
+        competingStale.retrySave(account: competingAccount, ownerEpoch: competingStale.ownerEpoch)
+        check(competingStale.saveStatus == .conflict, "busy lock hid existing conflict")
+        _ = flock(heldConflict, LOCK_UN)
+        _ = close(heldConflict)
+        let staleSaveEpoch = competingStale.ownerEpoch
+        competingStale.use(account: UUID())
+        competingStale.use(account: competingAccount)
+        competingStale.retrySave(account: competingAccount, ownerEpoch: staleSaveEpoch)
+        let afterStaleRetry = try Data(contentsOf: competingFile)
+        check(afterStaleRetry == currentBytes, "old save retry after ABA overwrote progress")
+        let lockDirectory = dir.appendingPathComponent("lock-test")
+        let lockAccount = UUID()
+        let lockStore = SceneProgressStore(directory: lockDirectory)
+        lockStore.use(account: lockAccount)
+        try FileManager.default.createDirectory(at: lockDirectory, withIntermediateDirectories: true)
+        let lockURL = lockDirectory.appendingPathComponent(lockAccount.uuidString.lowercased() + ".json.lock")
+        let held = open(lockURL.path, O_CREAT | O_RDWR, mode_t(0o600))
+        check(held >= 0 && flock(held, LOCK_EX | LOCK_NB) == 0, "cannot hold synthetic lock")
+        lockStore.update { $0.finishedScenes.insert(scene.id) }
+        check(lockStore.progressSaveFailed, "busy lock did not report unsaved progress")
+        _ = flock(held, LOCK_UN)
+        _ = close(held)
+        lockStore.retrySave(account: lockAccount, ownerEpoch: lockStore.ownerEpoch)
+        check(!lockStore.progressSaveFailed, "retry after lock release did not save")
+        let lockReload = SceneProgressStore(directory: lockDirectory)
+        lockReload.use(account: lockAccount)
+        check(lockReload.book.finishedScenes.contains(scene.id), "retry did not preserve pending progress")
+        let processDirectory = dir.appendingPathComponent("process-lock")
+        let processAccount = UUID()
+        let processStore = SceneProgressStore(directory: processDirectory)
+        processStore.use(account: processAccount)
+        try FileManager.default.createDirectory(at: processDirectory, withIntermediateDirectories: true)
+        let processLock = processDirectory.appendingPathComponent(processAccount.uuidString.lowercased() + ".json.lock")
+        let holder = Process()
+        holder.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+        holder.arguments = [
+            "-c",
+            "import fcntl,sys; f=open(sys.argv[1],'a'); fcntl.flock(f,fcntl.LOCK_EX); print('ready',flush=True); sys.stdin.readline()",
+            processLock.path
+        ]
+        let holderInput = Pipe()
+        let holderOutput = Pipe()
+        holder.standardInput = holderInput
+        holder.standardOutput = holderOutput
+        try holder.run()
+        let readiness = holderOutput.fileHandleForReading.readData(ofLength: 6)
+        check(String(data: readiness, encoding: .utf8) == "ready\n", "separate lock process did not start")
+        processStore.update { $0.finishedScenes.insert(scene.id) }
+        check(processStore.progressSaveFailed, "separate process lock was ignored")
+        holderInput.fileHandleForWriting.write(Data("release\n".utf8))
+        holderInput.fileHandleForWriting.closeFile()
+        holder.waitUntilExit()
+        check(holder.terminationStatus == 0, "separate lock process failed")
+        processStore.retrySave(account: processAccount, ownerEpoch: processStore.ownerEpoch)
+        check(!processStore.progressSaveFailed, "retry after separate process lock failed")
         print(
             "ok real SceneContent/Session/ProgressStore: schema guard, safety, stale events, retry, A-B-A ownership, reset, write failure"
         )

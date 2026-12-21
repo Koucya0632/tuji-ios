@@ -33,6 +33,7 @@ struct ScenePracticeView: View {
     @State private var showsTranscript = false
     @State private var progressReadFailed = false
     @State private var failedOwnerEpoch: UUID?
+    @State private var saveOwnerEpoch: UUID?
     @State private var isVisible = false
     @State private var openWord: CardWord?
     @State private var glossed: GlossToken?
@@ -59,6 +60,7 @@ struct ScenePracticeView: View {
         self.playback = playback
         self.progressStore = progressStore
         self._session = State(initialValue: injectedSession)
+        self._saveOwnerEpoch = State(initialValue: injectedSession == nil ? nil : progressStore.ownerEpoch)
         self._playbackLease = State(initialValue: ScenePlaybackLease(stop: playback.stop))
     }
 
@@ -67,14 +69,25 @@ struct ScenePracticeView: View {
             if let session {
                 if self.progressStore.progressSaveFailed {
                     ScrollView {
-                        Text("進度尚未儲存。重新啟動或切換帳號可能遺失這次進度。")
-                            .font(.tujiBodySm)
-                            .foregroundStyle(.tujiInk)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityIdentifier("scene-progress-save-warning")
+                        VStack(alignment: .leading, spacing: Space.s1) {
+                            Text("進度尚未儲存。重新啟動或切換帳號可能遺失這次進度。")
+                                .font(.tujiBodySm)
+                                .foregroundStyle(.tujiInk)
+                                .accessibilityIdentifier("scene-progress-save-warning")
+                            if self.progressStore.saveStatus == .conflict {
+                                Text("已儲存的進度有變動，重試已暫停以避免覆寫。")
+                                    .font(.tujiBodySm)
+                                    .foregroundStyle(.tujiInk)
+                                    .accessibilityIdentifier("scene-progress-save-conflict")
+                            }
+                            Button("重試") { self.retrySave() }
+                                .accessibilityIdentifier("scene-progress-save-retry")
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .frame(maxHeight: 72)
                     .padding(.horizontal, Space.s4)
+                    .accessibilityIdentifier("scene-progress-save-scroll")
                 }
                 switch session.phase {
                 case let .practising(index, phase):
@@ -182,11 +195,19 @@ struct ScenePracticeView: View {
         self.progressReadFailed = store.progressReadFailed
         self.failedOwnerEpoch = store.progressReadFailed ? store.ownerEpoch : nil
         guard !store.progressReadFailed else { return }
+        self.saveOwnerEpoch = store.ownerEpoch
         let lease = self.playbackLease
         self.session = ScenePracticeSession(
             scene: scene, store: store, route: scene.stage?.route(self.routeId),
             onInvalidate: { lease.revoke() }
         )
+    }
+
+    private func retrySave() {
+        guard self.isVisible, let ownerEpoch = self.saveOwnerEpoch,
+              let account = self.user?.id ?? self.progressStore.accountId
+        else { return }
+        self.progressStore.retrySave(account: account, ownerEpoch: ownerEpoch)
     }
 
     private func play(_ line: SpokenLine, session: ScenePracticeSession, presentation: UUID, rate: Float = 1) {
