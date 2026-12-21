@@ -2116,5 +2116,12 @@
       }
     ],
     "limitations": "No expansion of user review; new audio, native and rights pending. Server uniqueness, usedPhrasingIds and historical/cross-device progress compatibility not verified. Not releasable."
+  },
+  "reviewed_roles_metadata_2026_12_21": {
+    "evidence_path": "reviewed-roles-metadata-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "4ae295fbe5995340dc3ad9fc0479f63fc77eac1d539d06436551cdcab82430e2",
+    "prior_scene_sha256": "eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42",
+    "current_scene_sha256": "7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27",
+    "scope": "source production metadata is a proposal; historical receipts remain scoped to prior question versions"
   }
 }

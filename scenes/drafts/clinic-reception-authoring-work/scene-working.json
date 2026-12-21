@@ -53,14 +53,20 @@
           "id": "clinic-reception.first-visit.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "clinic-reception.first-visit.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "こちらのクリニックは初めてですか。",
           "id": "clinic-reception.first-visit.accepted-kore-p2",
           "voice": "ja-JP-Chirp3-HD-Kore",
           "audio": "clinic-reception.first-visit.accepted-kore-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "当院の受診は初めてでしょうか。",
@@ -69,7 +75,8 @@
           "audio": "clinic-reception.first-visit.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "explanation": {
@@ -126,14 +133,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "clinic-reception.insurance.draft-p1",
           "audio": "clinic-reception.insurance.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "資格確認書をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "clinic-reception.insurance.draft-p2",
           "audio": "clinic-reception.insurance.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "資格確認書をご提示ください。",
@@ -202,14 +213,18 @@
           "id": "clinic-reception.form.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "clinic-reception.form.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "問診票に記入をお願いします。",
           "id": "clinic-reception.form.accepted-kore-p2",
           "voice": "ja-JP-Chirp3-HD-Kore",
           "audio": "clinic-reception.form.accepted-kore-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "この問診票をお書きください。",
@@ -275,14 +290,18 @@
           "id": "clinic-reception.temperature.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "clinic-reception.temperature.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "こちらで熱を測ってください。",
           "id": "clinic-reception.temperature.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "clinic-reception.temperature.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "体温測定をお願いします。",
@@ -348,13 +367,17 @@
           "text": "お名前をお呼びするまでお待ちください。",
           "id": "clinic-reception.wait.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.wait.p1.mp3"
+          "audio": "clinic-reception.wait.p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "名前を呼ばれるまでお待ちください。",
           "id": "clinic-reception.wait.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "clinic-reception.wait.p2.mp3"
+          "audio": "clinic-reception.wait.p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "お名前をお呼びするまで、こちらでお待ちください。",
@@ -415,14 +438,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "clinic-reception.payment.draft-p1",
           "audio": "clinic-reception.payment.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "お支払いは千円になります。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "clinic-reception.payment.draft-p2",
           "audio": "clinic-reception.payment.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "お会計、千円をお願いします。",
@@ -488,14 +515,20 @@
           "id": "clinic-reception.next.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "clinic-reception.next.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "次のご予約をお取りしますか。",
           "id": "clinic-reception.next.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "clinic-reception.next.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
         },
         {
           "text": "次回のご予約をなさいますか。",
@@ -504,7 +537,8 @@
           "audio": "clinic-reception.next.p3.mp3",
           "speed": "fast",
           "ambience": true,
-          "role": "review"
+          "role": "review",
+          "speaker": "staff"
         }
       ],
       "explanation": {

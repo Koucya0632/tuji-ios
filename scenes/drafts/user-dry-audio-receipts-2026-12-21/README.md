@@ -20,4 +20,7 @@
 
 在本 repository 根目錄執行 `python3 scenes/drafts/user-dry-audio-receipts-2026-12-21/verify.py` 可唯讀重核九筆；亦已執行兩個審稿頁的 `test-bindings.mjs`。核對只讀取檔案 bytes 與文字資料，未播放、解碼、混音或生成聲音。聲線與速率是清冊／產製紀錄中的請求，不是本次聽感、實測或權利認證。五段 p3 待建立及審查混音；其餘四段即使清冊標記不需 p3 混音，也不等於已成為可發布的最終資產。
 
-2026-12-21：銀行用途 p2 乾聲接回銀行 authoring 主工作稿後，收件中的銀行 `source_path` 表示歷史版本。驗證腳本只對該精確原路徑及原 SHA `6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55`，在現行檔不再吻合時改讀 [固定原稿快照](../accepted-unmixed-dry-integration-2026-12-21/bank/source-before.json)，並再次核對該 SHA；其他來源不套用此後備。原始匯出與 `receipt.json` 均未改寫。銀行接線與限制見[新版本證據](../bank-account-opening-authoring-work/purpose-p2-accepted-dry-2026-12-21/evidence.json)，此變更待獨立複核。
+2026-12-21 銀行合流時的歷史說明：銀行用途 p2 乾聲接回銀行 authoring 主工作稿後，收件中的銀行 `source_path` 表示歷史版本。驗證腳本只對該精確原路徑及原 SHA `6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55`，在現行檔不再吻合時改讀 [固定原稿快照](../accepted-unmixed-dry-integration-2026-12-21/bank/source-before.json)，並再次核對該 SHA；當時其他來源未套用此後備；後續另有下述精確歷史版本。原始匯出與 `receipt.json` 均未改寫。銀行接線與限制見[新版本證據](../bank-account-opening-authoring-work/purpose-p2-accepted-dry-2026-12-21/evidence.json)，此變更待獨立複核。
+
+
+後續場面更新後，驗證器另對診所固定舊路徑及 SHA `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42` 使用 [診所歷史快照](../clinic-reception-authoring-work/reviewed-roles-metadata-integrated-2026-12-21/scene-before.json)，對澳洲入職固定舊路徑及 SHA `3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6` 使用 [入職歷史快照](../au-onboarding-paperwork-authoring-work/reviewed-manager-integrated-2026-12-21/scene-before.json)；合租既有後備亦僅限其固定路徑與 SHA。每次均核 bytes SHA 並明示只驗歷史，不代表檢查現行場面。原始匯出與 receipt 均未修改；九段乾聲接受範圍、五段待混音與權利／發布限制不變。

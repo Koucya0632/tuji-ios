@@ -88,8 +88,16 @@ p1 音檔實際清晰度及是否適合首練尚未經逐段聽審；此安排�
 
 四句的[整合及反向還原證據](../four-phrasing-draft-id-integration-2026-12-20/evidence.json) SHA `bd7e66d100ce484b66b6cd173d4f1fda3de6850c136e1ec79e8b5b9b587d73c1`；此前各工作稿及側車 pin 均屬各自歷史版本，保留原證據，不自動擴大審稿範圍。
 
-主工作稿現行 SHA `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`；本輪新增 `clinic-reception.wait.draft-new-1d1fd0bca17a`，移除該 ID 可還原原版 JSON。
+本輪前主工作稿 SHA `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`；本輪新增 `clinic-reception.wait.draft-new-1d1fd0bca17a`，移除該 ID 可還原原版 JSON。
 
 已接受 p2 旁支現行 SHA `fba5210550cc0db35b056c64f6ae28924dce91bcd0e00c59f33c1b274f4988e9`；本輪新增 `clinic-reception.wait.draft-new-1d1fd0bca17a`，移除該 ID 可還原原版 JSON。
 
 現行 [review-sidecar.json](review-sidecar.json) SHA `53abfb17144530d1a453b311bdd3cbf5e762d7b16d3fcaad2d280d907a5639cf`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
+
+## 2026-12-21 固定來源角色與語速資料
+
+現行主稿 SHA `7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27`（前版 `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`）；schema 3/revision 不變。首診與下次預約兩題來源明示櫃台職員，六句加 staff；其餘不推定職員。七題 p1/p2 共14句依固定清冊加 normal／無音床，其中兩段是使用者已接受的 Kore p2，1.0 為合成請求值、非聲學實測；所有 p3 原樣保留。wait 新 p3 仍無音、未把乾聲冒充混音；最新保險文案及提案選項 ID 不變。
+
+[逐筆證據](reviewed-roles-metadata-integrated-2026-12-21/evidence.json) SHA `4ae295fbe5995340dc3ad9fc0479f63fc77eac1d539d06436551cdcab82430e2`；現行側車 SHA `19ef5c63bcb652d414b20a433739d5f38715eba5a7f59c5e0824070e294d7b44`。歷史稿、側車、README 與 56 個原音 bytes 均保留；歷史收件不擴為新角色、UI 或音權審核。固定 e2272e6 validator 使用原音、無詞表，前 65／後 34 項均 exit 1；本稿不可發布，題前角色顯示／盲測、音權、ID與進度、App 均待驗；未播放或解碼。
+
+既有 11 題整合、Kore 旁支與 wait 草稿 ID 的各自來源 pin 保留歷史；本次移除新增欄位可完整還原前版 `eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42`，不將原收件延伸為新欄位審核，也未將旁支當成現行主稿。
