@@ -233,85 +233,85 @@ struct SceneDetailView: View {
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
                 SceneProtectedDetail(question: question, language: self.language) {
-                HStack(spacing: Space.s2) {
-                    SceneSpeakerTag(speaker: question.lookSpeaker)
-                    if let meaning = question.meaning {
-                        Text(verbatim: meaning.resolved(self.language))
-                            .font(.tujiBodySm(.strong))
-                            .foregroundStyle(.tujiInk2)
-                    }
-                }
-                if let line = question.lookLine {
                     HStack(spacing: Space.s2) {
-                        GlossedLine(text: line.text, tokens: scene.gloss(line.text), picked: self.$glossed)
-                            .font(.tujiH3)
-                            .foregroundStyle(.tujiInk)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        if scene.media.isReady {
-                            ScenePlayButton(label: "播放") {
-                                guard self.playbackGuard.permits(
-                                    generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
-                                )
-                                else { return }
-                                let request = SceneAudio.play(line, in: scene)
-                                self.playbackLease.retain(request, presentation: generation)
-                                self.playbackOwner = owner
-                            }
+                        SceneSpeakerTag(speaker: question.lookSpeaker)
+                        if let meaning = question.meaning {
+                            Text(verbatim: meaning.resolved(self.language))
+                                .font(.tujiBodySm(.strong))
+                                .foregroundStyle(.tujiInk2)
                         }
                     }
-                } else if let screen = question.firstPhrasing?.screen {
-                    ScreenMockThumbnail(screen: screen, correctId: question.correctChoice?.id)
-                        .padding(.vertical, 6)
-                }
-                HStack(spacing: Space.s2) {
-                    Text(LocalizedStringKey(question.response.action == nil ? "回應" : "動作"))
-                        .font(.tujiLabel)
-                        .foregroundStyle(.tujiInk3)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let action = question.response.action {
-                        Text(verbatim: action.resolved(self.language))
-                            .font(.scene(15))
-                            .foregroundStyle(.tujiInk)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    } else {
-                        GlossedLine(
-                            text: question.response.text,
-                            tokens: scene.gloss(question.response.text),
-                            picked: self.$glossed
-                        )
-                        .font(.scene(15))
-                        .foregroundStyle(.tujiInk)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        if question.response.clip != nil, scene.media.isReady {
-                            ScenePlayButton(label: "播放回應", fill: nil) {
-                                guard self.playbackGuard.permits(
-                                    generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
-                                )
-                                else { return }
-                                if let request = SceneAudio.play(question.response, in: scene) {
+                    if let line = question.lookLine {
+                        HStack(spacing: Space.s2) {
+                            GlossedLine(text: line.text, tokens: scene.gloss(line.text), picked: self.$glossed)
+                                .font(.tujiH3)
+                                .foregroundStyle(.tujiInk)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            if scene.media.isReady {
+                                ScenePlayButton(label: "播放") {
+                                    guard self.playbackGuard.permits(
+                                        generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
+                                    )
+                                    else { return }
+                                    let request = SceneAudio.play(line, in: scene)
                                     self.playbackLease.retain(request, presentation: generation)
                                     self.playbackOwner = owner
                                 }
                             }
                         }
+                    } else if let screen = question.firstPhrasing?.screen {
+                        ScreenMockThumbnail(screen: screen, correctId: question.correctChoice?.id)
+                            .padding(.vertical, 6)
                     }
-                }
-                .frame(minHeight: 44)
-                .padding(.top, 6)
-                if question.kind == .screen {
-                    Text("畫面依店家不同")
-                        .font(.tujiLabel)
-                        .foregroundStyle(.tujiInk3)
-                }
-                let words = question.relatedWords(
-                    of: scene,
-                    in: self.words,
-                    learner: self.settings.current.learningDirection.destination
-                )
-                if !words.isEmpty {
-                    SceneWordList(words: words, opening: .push(from: scene.id))
-                        .padding(.top, Space.s2)
-                }
+                    HStack(spacing: Space.s2) {
+                        Text(LocalizedStringKey(question.response.action == nil ? "回應" : "動作"))
+                            .font(.tujiLabel)
+                            .foregroundStyle(.tujiInk3)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let action = question.response.action {
+                            Text(verbatim: action.resolved(self.language))
+                                .font(.scene(15))
+                                .foregroundStyle(.tujiInk)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        } else {
+                            GlossedLine(
+                                text: question.response.text,
+                                tokens: scene.gloss(question.response.text),
+                                picked: self.$glossed
+                            )
+                            .font(.scene(15))
+                            .foregroundStyle(.tujiInk)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            if question.response.clip != nil, scene.media.isReady {
+                                ScenePlayButton(label: "播放回應", fill: nil) {
+                                    guard self.playbackGuard.permits(
+                                        generation: generation, owner: owner, currentOwner: self.store.ownerEpoch
+                                    )
+                                    else { return }
+                                    if let request = SceneAudio.play(question.response, in: scene) {
+                                        self.playbackLease.retain(request, presentation: generation)
+                                        self.playbackOwner = owner
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .frame(minHeight: 44)
+                    .padding(.top, 6)
+                    if question.kind == .screen {
+                        Text("畫面依店家不同")
+                            .font(.tujiLabel)
+                            .foregroundStyle(.tujiInk3)
+                    }
+                    let words = question.relatedWords(
+                        of: scene,
+                        in: self.words,
+                        learner: self.settings.current.learningDirection.destination
+                    )
+                    if !words.isEmpty {
+                        SceneWordList(words: words, opening: .push(from: scene.id))
+                            .padding(.top, Space.s2)
+                    }
                 }
             }
         }

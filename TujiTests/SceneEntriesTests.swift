@@ -52,13 +52,23 @@ private nonisolated enum Build {
         }
     }
 
-    static func revealScene(schema: Int, value: String?, screen: Bool = false, context: Bool = false) throws -> PracticeScene {
+    static func revealScene(
+        schema: Int,
+        value: String?,
+        screen: Bool = false,
+        context: Bool = false
+    ) throws
+        -> PracticeScene
+    {
         let field = value.map { ",\"wordReveal\":\($0)" } ?? ""
         var q = self.question("reveal.q0", words: ["secret"]).replacingOccurrences(
             of: "\"wordIds\":[\"secret\"]", with: "\"wordIds\":[\"secret\"]\(field)"
         )
         if screen { q = q.replacingOccurrences(of: "\"kind\":\"listening\"", with: "\"kind\":\"screen\"") }
-        if context { q = q.replacingOccurrences(of: "\"wordIds\"", with: #""beforeQuestion":{"zh-Hant":"context","zh-Hans":"context","en":"context"},"wordIds""#) }
+        if context { q = q.replacingOccurrences(
+            of: "\"wordIds\"",
+            with: #""beforeQuestion":{"zh-Hant":"context","zh-Hans":"context","en":"context"},"wordIds""#
+        ) }
         let json = """
         {"schemaVersion":\(schema),"id":"reveal","revision":1,"destination":"japan",
          "audience":{"primary":"travel"},"access":"free",
@@ -170,21 +180,28 @@ struct SceneLinksTests {
         let protected = try Build.revealScene(schema: 4, value: "\"afterResolution\"")
         let catalog = SceneCatalog(scenes: [protected, Build.scene("ordinary", words: [["secret"]])])
         #expect(SceneLinks.mentions(of: "secret", in: catalog, excluding: nil).map(\.scene.id.rawValue) == ["ordinary"])
-        #expect(SceneLinks.scenes(forTopic: "topic", topicOf: ["secret": "topic"], in: catalog).map(\.id.rawValue) == ["ordinary"])
+        #expect(SceneLinks.scenes(forTopic: "topic", topicOf: ["secret": "topic"], in: catalog)
+            .map(\.id.rawValue) == ["ordinary"])
     }
 
     @Test
     func wordRevealIsSchemaFourOnlyAndUnknownValuesFailClosed() throws {
-        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0].wordReveal == .afterResolution)
-        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0].protectedRecapLabel(.ja) == "保護された問題")
-        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0].protectedDetailLabel(.ja) == "問題の内容は練習中に表示されます")
+        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0]
+            .wordReveal == .afterResolution)
+        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0]
+            .protectedRecapLabel(.ja) == "保護された問題")
+        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0]
+            .protectedDetailLabel(.ja) == "問題の内容は練習中に表示されます")
         #expect(try Build.revealScene(schema: 3, value: nil).questions[0].wordReveal == nil)
         #expect(try Build.revealScene(schema: 3, value: "null").questions[0].wordReveal == nil)
         #expect(throws: (any Error).self) { try Build.revealScene(schema: 3, value: "\"afterResolution\"") }
         #expect(throws: (any Error).self) { try Build.revealScene(schema: 5, value: "\"afterResolution\"") }
         #expect(throws: (any Error).self) { try Build.revealScene(schema: 4, value: "\"unknown\"") }
-        #expect(throws: (any Error).self) { try Build.revealScene(schema: 4, value: "\"afterResolution\"", screen: true) }
-        #expect(try !Build.revealScene(schema: 4, value: "\"afterResolution\"", screen: true, context: true).questions[0].showsPracticeGoal)
+        #expect(throws: (any Error).self) {
+            try Build.revealScene(schema: 4, value: "\"afterResolution\"", screen: true)
+        }
+        #expect(try !Build.revealScene(schema: 4, value: "\"afterResolution\"", screen: true, context: true)
+            .questions[0].showsPracticeGoal)
         #expect(try !Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0].showsPracticeGoal)
         #expect(try Build.revealScene(schema: 3, value: nil).questions[0].showsPracticeGoal)
     }

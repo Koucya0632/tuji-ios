@@ -161,7 +161,11 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
 
     private func validateReadOnlyAndContext(_ c: KeyedDecodingContainer<CodingKeys>) throws {
         if self.schemaVersion != 4, self.questions.contains(where: { $0.wordReveal != nil }) {
-            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "wordReveal requires schema 4")
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "wordReveal requires schema 4"
+            )
         }
         if self.schemaVersion != 4, self.questions.contains(where: { $0.beforeQuestion != nil }) {
             throw DecodingError.dataCorruptedError(
@@ -172,7 +176,11 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
         }
         for question in self.questions {
             if question.wordReveal != nil, question.kind == .screen, question.beforeQuestion == nil {
-                throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "protected screen requires beforeQuestion")
+                throw DecodingError.dataCorruptedError(
+                    forKey: .questions,
+                    in: c,
+                    debugDescription: "protected screen requires beforeQuestion"
+                )
             }
             for phrasing in question.phrasings {
                 guard let screen = phrasing.screen else { continue }

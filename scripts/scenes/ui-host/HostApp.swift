@@ -98,19 +98,23 @@ struct IsolatedSceneHost: App {
             ZStack(alignment: .topLeading) {
                 if ProcessInfo.processInfo.arguments.contains("protectedViews") {
                     VStack {
-                        SceneProtectedDetail(question: model.session.scene.questions[0], language: .ja) { Text("SECRET_DETAIL") }
-                        SceneProtectedDetail(question: model.session.scene.questions[1], language: .ja) { Text("LEGACY_DETAIL") }
+                        SceneProtectedDetail(question: model.session.scene.questions[0], language: .ja) {
+                            Text("SECRET_DETAIL")
+                        }
+                        SceneProtectedDetail(question: model.session.scene.questions[1], language: .ja) {
+                            Text("LEGACY_DETAIL")
+                        }
                         SceneWalkRecapGoalText(question: model.session.scene.questions[0], language: .ja)
                         SceneWalkRecapGoalText(question: model.session.scene.questions[1], language: .ja)
                     }
                 } else {
-                ScenePracticeView(
-                    sceneId: SceneID(rawValue: "au-tutorial"),
-                    user: nil,
-                    injectedSession: model.session,
-                    playback: model.playback
-                )
-                .environment(model.settings).environment(model.words).environment(model.focus)
+                    ScenePracticeView(
+                        sceneId: SceneID(rawValue: "au-tutorial"),
+                        user: nil,
+                        injectedSession: model.session,
+                        playback: model.playback
+                    )
+                    .environment(model.settings).environment(model.words).environment(model.focus)
                 }
                 Text("fake response calls: \(model.responseCalls)")
                     .accessibilityIdentifier("fake-response-calls").allowsHitTesting(false)

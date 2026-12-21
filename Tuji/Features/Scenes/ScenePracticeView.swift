@@ -681,10 +681,11 @@ extension ScenePracticeView {
             if !words.isEmpty {
                 self.rule
                 SceneWordList(words: words, opening: .present { word in
-                    guard session.canOpenRelatedWord(word.id, questionID: question.id, presentation: presentation) else { return }
+                    guard session.canOpenRelatedWord(word.id, questionID: question.id, presentation: presentation)
+                    else { return }
                     self.openWord = word
                 })
-                    .padding(.trailing, 10)
+                .padding(.trailing, 10)
             }
         }
         .padding(.top, Space.s3)
