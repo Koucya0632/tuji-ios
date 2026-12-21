@@ -66,8 +66,12 @@ struct ScenePracticeView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            if let session {
+        let accessAllowed = self.accessAllowed
+        return VStack(spacing: 0) {
+            if !accessAllowed {
+                // Do not render a stale session while the dismissal is queued.
+                Color.clear
+            } else if let session {
                 if self.progressStore.progressSaveFailed {
                     ScrollView {
                         VStack(alignment: .leading, spacing: Space.s1) {
@@ -157,6 +161,13 @@ struct ScenePracticeView: View {
                 self.play(line, session: session, presentation: presentation)
             }
         }
+        .onChange(of: accessAllowed) { _, allowed in
+            guard !allowed else { return }
+            self.session?.close()
+            self.playbackLease.revoke()
+            self.session = nil
+            self.dismiss()
+        }
         // Full screen like a study session: the tab bar goes while practising.
         .onAppear { self.isVisible = true
             self.studyFocus.enter()
@@ -182,6 +193,11 @@ struct ScenePracticeView: View {
 
     private var language: UILanguage {
         self.settings.current.uiLanguage
+    }
+
+    private var accessAllowed: Bool {
+        guard let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId) else { return true }
+        return scene.canPractise(LiveEffectiveEntitlement.shared.tier)
     }
 
     private func startPractice(isRetry: Bool = false) {

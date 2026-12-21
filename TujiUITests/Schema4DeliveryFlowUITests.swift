@@ -2,6 +2,42 @@ import XCTest
 
 @MainActor
 final class Schema4DeliveryFlowUITests: XCTestCase {
+    func testPracticeClosesWhenSceneBecomesMembersOnly() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-access-change-ui-test"]
+        app.launch()
+        app.buttons["Open scene list"].tap()
+        let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
+        XCTAssertTrue(scene.waitForExistence(timeout: 20))
+        scene.tap()
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        let context = app.staticTexts["Neutral context"]
+        XCTAssertTrue(context.waitForExistence(timeout: 10))
+        app.buttons["Change test access"].tap()
+        XCTAssertTrue(app.staticTexts["Fixture revision 2 ready"].waitForExistence(timeout: 20))
+        XCTAssertFalse(context.waitForExistence(timeout: 3))
+    }
+
+    func testPracticeContinuesWhenSceneRemainsFree() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-free-change-ui-test"]
+        app.launch()
+        app.buttons["Open scene list"].tap()
+        let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
+        XCTAssertTrue(scene.waitForExistence(timeout: 20))
+        scene.tap()
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        let context = app.staticTexts["Neutral context"]
+        XCTAssertTrue(context.waitForExistence(timeout: 10))
+        app.buttons["Change test access"].tap()
+        XCTAssertTrue(app.staticTexts["Fixture revision 2 ready"].waitForExistence(timeout: 20))
+        XCTAssertTrue(context.exists)
+    }
+
     func testDownloadedSceneOpensFromTodayTab() {
         let app = XCUIApplication()
         app.launchArguments = ["--scene-delivery-ui-test", "--scene-today-shell-ui-test"]
