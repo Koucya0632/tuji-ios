@@ -65,10 +65,24 @@ struct ScenePracticeView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let session {
+                if self.progressStore.progressSaveFailed {
+                    ScrollView {
+                        Text("進度尚未儲存。重新啟動或切換帳號可能遺失這次進度。")
+                            .font(.tujiBodySm)
+                            .foregroundStyle(.tujiInk)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityIdentifier("scene-progress-save-warning")
+                    }
+                    .frame(maxHeight: 72)
+                    .padding(.horizontal, Space.s4)
+                }
                 switch session.phase {
                 case let .practising(index, phase):
                     if let step = session.currentStep, let question = session.currentQuestion {
-                        if session.awaitingStageEntry, let route = session.route {
+                        if phase == .skipped {
+                            self.topBar(session, index: index, revealed: false)
+                            self.skippedQuestion(session)
+                        } else if session.awaitingStageEntry, let route = session.route {
                             self.topBar(session, index: index, revealed: false)
                             self.stageEntry(route, session: session)
                         } else if session.awaitingBeforeQuestion, let context = question.beforeQuestion {
@@ -239,6 +253,26 @@ struct ScenePracticeView: View {
         }
     }
 
+    private func skippedQuestion(_ session: ScenePracticeSession) -> some View {
+        let presentation = session.presentationID
+        return ScrollView {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                if let safety = session.visibleSafetyAfterAttempt {
+                    Text(verbatim: safety.resolved(self.language))
+                        .font(.tujiBody(.strong))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("scene-skip-safety")
+                }
+                Text("已跳過這題。").font(.tujiH3)
+                Button("繼續") { session.next(presentation: presentation) }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("scene-skip-continue")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Space.s3)
+        }
+    }
+
     // MARK: - Staged
 
     private func staged(
@@ -303,11 +337,19 @@ struct ScenePracticeView: View {
             .accessibilityLabel(Text(session.currentStep?.mode == .review ? "結束複習" : "結束練習"))
             SceneSegments(
                 segments: session.steps.indices.map { step -> SceneSegments.Segment in
+                    if session.wasSkipped(step) { return .todo }
                     if step < index || (step == index && revealed) { return .done }
                     return step == index ? .current : .todo
                 },
                 spacing: 4
             )
+            if !revealed, !session.awaitingBeforeQuestion, !session.awaitingStageEntry,
+               case let .practising(_, questionPhase) = session.phase, questionPhase != .skipped
+            {
+                let presentation = session.presentationID
+                Button("跳過這題") { session.skip(presentation: presentation) }
+                    .accessibilityIdentifier("scene-skip")
+            }
             Text(verbatim: "\(index + 1) / \(session.steps.count)")
                 .font(.tujiLabel)
                 .foregroundStyle(.tujiInk2)

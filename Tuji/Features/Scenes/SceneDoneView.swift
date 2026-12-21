@@ -26,7 +26,7 @@ struct SceneDoneView: View {
                             Text("本次練習結束")
                                 .font(.tujiH2)
                                 .foregroundStyle(.tujiInk)
-                            Text("尚有題目下次再練")
+                            Text("尚有題目未完成")
                                 .font(.tujiBodySm)
                                 .foregroundStyle(.tujiInk2)
                         } else {

@@ -903,6 +903,7 @@ struct Main {
         let beforeBook = contextStore.book
         check(contextual.awaitingBeforeQuestion, "context missing before first question")
         check(!contextual.isCurrentPresentation(firstContext), "audio allowed before start")
+        check(!contextual.skip(presentation: firstContext), "skip accepted before context confirmation")
         check(!contextual.answer("a", presentation: firstContext), "choice accepted before start")
         check(!contextual.reply("ok", presentation: firstContext), "staged reply accepted before start")
         check(!contextual.finish(.paid(.card, change: 0), presentation: firstContext), "machine accepted before start")
@@ -951,6 +952,7 @@ struct Main {
         }
         check(staged.awaitingStageEntry && staged.awaitingBeforeQuestion, "route entry gate missing")
         tryStagedPlayback()
+        check(!staged.skip(presentation: stagedToken), "staged skip accepted before context")
         check(!staged.beginQuestion(presentation: stagedToken), "context started before route entry")
         check(!staged.reply("ok", presentation: stagedToken), "staged reply before entry")
         check(!staged.finish(.paid(.card, change: 0), presentation: stagedToken), "staged machine before entry")
@@ -1213,6 +1215,141 @@ struct Main {
         check(!freshOwner.answer("a", presentation: freshOwner.presentationID), "reset session accepted")
         check(ownershipStore.book == signedOutBook, "reset session mutated store")
 
+        // Skip leaves progress owed; it does not reveal an answer or complete the pass.
+        var skipJSON = sceneJSON
+        skipJSON["schemaVersion"] = 4
+        skipJSON.removeValue(forKey: "stage")
+        let skipScene = try decode(skipJSON)
+        let skipDir = dir.appendingPathComponent("skip")
+        let account = UUID()
+        let skipStore = SceneProgressStore(directory: skipDir)
+        skipStore.use(account: account)
+        let skipped = ScenePracticeSession(scene: skipScene, store: skipStore)
+        let originalToken = skipped.presentationID
+        let originalQuestion = skipped.currentQuestion!.id
+        let originalProgress = skipStore.book.progress(originalQuestion)
+        check(skipped.skip(presentation: originalToken), "skip rejected")
+        check(skipped.visibleSafetyAfterAttempt?.zhHant == safety, "skip safety not immediate")
+        check(skipStore.book.progress(originalQuestion) == originalProgress, "skip changed question progress")
+        check(skipStore.book.skippedQuestions[skipScene.id]?.contains(originalQuestion) == true, "skip debt missing")
+        check(!skipped.answer("a", presentation: originalToken), "old answer after skip")
+        check(skipped.askAgain(presentation: skipped.presentationID) == nil, "skip allowed replay")
+        check(!skipped.noteHint(presentation: skipped.presentationID), "skip allowed hint")
+        check(!skipped.canReplayResponse(presentation: skipped.presentationID), "skip revealed response")
+        skipped.next(presentation: skipped.presentationID)
+        check(skipped.currentQuestion?.id != originalQuestion, "skip failed to advance")
+        check(skipped.visibleSafetyAfterAttempt == nil, "skip safety leaked to next question")
+        let second = skipped.presentationID
+        check(skipped.answer("a", presentation: second), "second question answer")
+        skipped.next(presentation: second)
+        guard case let .finished(summary) = skipped.phase else { fatalError("skip pass did not finish") }
+        check(summary.pendingSkipCount == 1 && summary.results.count == 1, "skipped question appeared as completed")
+        check(!skipStore.book.finishedScenes.contains(skipScene.id), "skipped pass marked scene complete")
+        skipped.close()
+        let reopenedStore = SceneProgressStore(directory: skipDir)
+        reopenedStore.use(account: account)
+        let reopened = ScenePracticeSession(scene: skipScene, store: reopenedStore)
+        check(reopened.currentQuestion?.id == originalQuestion, "skipped question not owed after reopen")
+        check(reopened.answer("a", presentation: reopened.presentationID), "answer skipped question")
+        check(reopenedStore.book.skippedQuestions[skipScene.id] == nil, "completed question still owed")
+        reopened.close()
+        let wrongStore = SceneProgressStore(directory: dir.appendingPathComponent("skip-after-wrong"))
+        wrongStore.use(account: UUID())
+        let wrongSkip = ScenePracticeSession(scene: skipScene, store: wrongStore)
+        let wrongToken = wrongSkip.presentationID
+        let wrongQuestion = wrongSkip.currentQuestion!.id
+        check(wrongSkip.answer("b", presentation: wrongToken), "wrong before skip rejected")
+        check(wrongSkip.skip(presentation: wrongToken), "skip after wrong rejected")
+        check(wrongStore.book.progress(wrongQuestion).stage == .new, "wrong then skip counted completion")
+        check(wrongSkip.visibleSafetyAfterAttempt?.zhHant == safety, "wrong then skip safety missing")
+        wrongSkip.close()
+        // The final skipped question must show safety before ending this pass.
+        var lastJSON = skipJSON
+        lastJSON["questions"] = [question("last.q0", includeSafety: false), question("last.q1", includeSafety: true)]
+        let lastScene = try decode(lastJSON)
+        let lastStore = SceneProgressStore(directory: dir.appendingPathComponent("skip-last"))
+        lastStore.use(account: UUID())
+        let last = ScenePracticeSession(scene: lastScene, store: lastStore)
+        let firstToken = last.presentationID
+        check(last.answer("a", presentation: firstToken), "last-skip first answer")
+        last.next(presentation: firstToken)
+        let lastToken = last.presentationID
+        check(last.skip(presentation: lastToken), "last skip rejected")
+        check(last.visibleSafetyAfterAttempt?.zhHant == safety, "last skip ended before safety")
+        check(!last.answer("a", presentation: lastToken), "last skip accepted stale answer")
+        last.next(presentation: last.presentationID)
+        guard case let .finished(lastSummary) = last.phase else { fatalError("last skip did not finish") }
+        check(
+            lastSummary.pendingSkipCount == 1 && !lastStore.book.finishedScenes.contains(lastScene.id),
+            "last skip marked complete"
+        )
+        last.close()
+        // Obsolete account callbacks cannot skip the new account's question.
+        let staleStore = SceneProgressStore(directory: dir.appendingPathComponent("skip-owner"))
+        staleStore.use(account: UUID())
+        let staleSkip = ScenePracticeSession(scene: skipScene, store: staleStore)
+        let staleToken = staleSkip.presentationID
+        staleStore.use(account: UUID())
+        let currentBook = staleStore.book
+        check(
+            !staleSkip.skip(presentation: staleToken) && staleStore.book == currentBook,
+            "old owner skipped new account"
+        )
+        staleSkip.close()
+        // Audio cancellation may synchronously switch owner; the old skip must stop.
+        let audioSwitchStore = SceneProgressStore(directory: dir.appendingPathComponent("skip-audio-owner"))
+        let audioOwnerA = UUID()
+        let audioOwnerB = UUID()
+        audioSwitchStore.use(account: audioOwnerA)
+        var audioSwitched = false
+        var audioSwitchArmed = false
+        let audioSwitch = ScenePracticeSession(scene: skipScene, store: audioSwitchStore, onInvalidate: {
+            guard audioSwitchArmed, !audioSwitched else { return }
+            audioSwitched = true
+            audioSwitchStore.use(account: audioOwnerB)
+        })
+        audioSwitchArmed = true
+        check(!audioSwitch.skip(presentation: audioSwitch.presentationID), "old skip survived audio owner switch")
+        check(audioSwitchStore.accountId == audioOwnerB, "audio switch owner lost")
+        check(audioSwitchStore.book.skippedQuestions.isEmpty, "old skip altered new account")
+        audioSwitch.close()
+        // A pending ID not present in this pass cannot be silently completed.
+        let pendingStore = SceneProgressStore(directory: dir.appendingPathComponent("skip-other-route"))
+        pendingStore.use(account: UUID())
+        pendingStore.update { $0.skippedQuestions[skipScene.id] = [SceneQuestionID(rawValue: "other-route-question")] }
+        let pendingSession = ScenePracticeSession(scene: skipScene, store: pendingStore)
+        while pendingSession.currentQuestion != nil {
+            let token = pendingSession.presentationID
+            check(pendingSession.answer("a", presentation: token), "pending route answer")
+            pendingSession.next(presentation: token)
+        }
+        guard case let .finished(pendingSummary) = pendingSession.phase else { fatalError("pending pass") }
+        check(
+            pendingSummary.pendingSkipCount == 1 && !pendingStore.book.finishedScenes.contains(skipScene.id),
+            "other pending skip silently completed"
+        )
+        pendingSession.close()
+        // A previously mastered rehearsal remains owed without erasing earned progress.
+        let rehearsalStore = SceneProgressStore(directory: dir.appendingPathComponent("skip-rehearsal"))
+        rehearsalStore.use(account: UUID())
+        rehearsalStore.update { book in
+            for q in skipScene.questions {
+                book.questions[q.id] = QuestionProgress(stage: .reviewed)
+            }
+            book.finishedScenes.insert(skipScene.id)
+        }
+        let rehearsal = ScenePracticeSession(scene: skipScene, store: rehearsalStore)
+        let mastered = rehearsal.currentQuestion!.id
+        let priorProgress = rehearsalStore.book.progress(mastered)
+        check(rehearsal.skip(presentation: rehearsal.presentationID), "rehearsal skip rejected")
+        check(rehearsalStore.book.progress(mastered) == priorProgress, "rehearsal skip erased earned progress")
+        check(rehearsalStore.book.finishedScenes.contains(skipScene.id), "rehearsal skip erased history")
+        check(
+            ScenePractice.plan(skipScene, book: rehearsalStore.book, today: LocalDay(year: 2026, month: 12, day: 20))
+                .contains { skipScene.questions[$0.questionIndex].id == mastered },
+            "skipped rehearsal not planned"
+        )
+        rehearsal.close()
         let blocked = dir.appendingPathComponent("blocked")
         try FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
         let failure = SceneProgressStore(directory: blocked)
@@ -1222,6 +1359,21 @@ struct Main {
         let failed = ScenePracticeSession(scene: scene, store: failure)
         check(failed.answer("a", presentation: failed.presentationID), "failed-store answer")
         check(failed.visibleSafetyAfterAttempt?.zhHant == safety, "failed-store safety hidden")
+        let skipBlocked = dir.appendingPathComponent("skip-blocked")
+        try FileManager.default.createDirectory(at: skipBlocked, withIntermediateDirectories: true)
+        let skipFailure = SceneProgressStore(directory: skipBlocked)
+        skipFailure.use(account: UUID())
+        try FileManager.default.removeItem(at: skipBlocked)
+        try Data("x".utf8).write(to: skipBlocked)
+        let failedSkip = ScenePracticeSession(scene: skipScene, store: skipFailure)
+        check(failedSkip.skip(presentation: failedSkip.presentationID), "failed-store skip rejected")
+        check(failedSkip.visibleSafetyAfterAttempt?.zhHant == safety, "failed-store skip safety hidden")
+        check(skipFailure.progressSaveFailed, "failed skip must report unsaved progress")
+        try FileManager.default.removeItem(at: skipBlocked)
+        try FileManager.default.createDirectory(at: skipBlocked, withIntermediateDirectories: true)
+        skipFailure.update { _ in }
+        check(!skipFailure.progressSaveFailed, "successful later write did not clear warning")
+        check(skipFailure.book.skippedQuestions[skipScene.id]?.isEmpty == false, "later save lost skipped debt")
         check((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil, "failure fixture invalid")
         let corruptDirectory = dir.appendingPathComponent("corrupt")
         try FileManager.default.createDirectory(at: corruptDirectory, withIntermediateDirectories: true)
