@@ -4,7 +4,8 @@ import copy, hashlib, json, shutil, subprocess, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MAIN = HERE.parent
-VALIDATOR = Path('/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs')
+ROOT = HERE.parents[3]
+VALIDATOR = ROOT / 'scenes/drafts/portable-scene-validator-history-2026-12-21/validator-07424b1.mjs'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def require(ok, message):
     if not ok: raise ValueError(message)
@@ -12,7 +13,16 @@ e = json.loads((HERE/'evidence.json').read_text())
 require(sha(HERE/'scene-before.json') == e['before_scene_sha256'], 'before scene')
 require(sha(HERE/'scene-after.json') == e['after_scene_sha256'], 'after scene')
 require(sha(HERE/'sidecar-before.json') == e['before_sidecar_sha256'], 'before sidecar')
-for source in e['sources'].values(): require(sha(Path(source['path'])) == source['sha256'], 'source '+source['path'])
+source_paths = {
+ 'student': ROOT/'scenes/drafts/university-international-office-authoring-work/reviewed-staff-normal-integrated-2026-12-21/student-media-manifest.json',
+ 'pronunciation': ROOT/'scenes/drafts/university-international-office-authoring-work/reviewed-staff-normal-integrated-2026-12-21/pronunciation-manifest.json',
+ 'followup': ROOT/'scenes/drafts/portable-scene-validator-history-2026-12-21/student-followup-manifest.json',
+ 'kore': MAIN/'review-voice-candidates-2026-12-17/manifest.json',
+ 'jobs': ROOT/'scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/jobs.json',
+ 'journal': ROOT/'scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/journal.jsonl',
+}
+require(set(source_paths)==set(e['sources']), 'source keys')
+for name, path in source_paths.items(): require(sha(path)==e['sources'][name]['sha256'], 'source '+name)
 selected = MAIN/'scene-working.json'
 if sha(selected) != e['after_scene_sha256']:
     print('historical archived scene only; current scene not verified')
@@ -31,7 +41,7 @@ for name, digest in e['audio_sha256'].items(): require(sha(MAIN/'audio'/name)==d
 side=json.loads((MAIN/'review-sidecar.json').read_text()); record=side.pop('reviewed_normal_purpose_speaker_2026_12_21'); old=json.loads((HERE/'sidecar-before.json').read_text())
 for key,value in old.items(): require(side.get(key)==value,'prior sidecar '+key)
 require(record['evidence_sha256']==sha(HERE/'evidence.json'),'evidence pin')
-validator_bytes=subprocess.check_output(['git','show','07424b1a3b4e592920087257fb0af954386a0e08:scripts/scenes/validate-scenes.mjs'],cwd=VALIDATOR.parents[2])
+validator_bytes=VALIDATOR.read_bytes()
 require(hashlib.sha256(validator_bytes).hexdigest()==e['validator_sha256'],'validator pin')
 for label,scene in [('before',before),('after',after)]:
     with tempfile.TemporaryDirectory() as tmp:

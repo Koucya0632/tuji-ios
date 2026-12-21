@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 MAIN = HERE.parent
 ROOT = HERE.parents[3]
 DRAFTS = ROOT / 'scenes/drafts'
-VALIDATOR = Path('/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs')
+VALIDATOR = ROOT / 'scenes/drafts/portable-scene-validator-history-2026-12-21/validator-e2272e6.mjs'
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
