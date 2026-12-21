@@ -1,0 +1,874 @@
+{
+  "status": "unpublished content candidates; no formal IDs, audio or image",
+  "snapshot_sha256": "e5926dc052dc052c934082f0acb5d6e76e485f8d53c7aab5fee5c544539e134f",
+  "scene_sha256": "10964dea73dbcb27c143dd8160e1c9ff76620ee97e3621549694a7d627e3852b",
+  "region": "Australia, fictional GP reception; no individual medical advice",
+  "ipa": "pending authoritative verification for each headword",
+  "items": [
+    {
+      "key": "first-medical-visit",
+      "en": "first visit to this clinic",
+      "ja": "この診療所での初診",
+      "ja_reading": "このしんりょうじょでのしょしん",
+      "reading_segments": [
+        {
+          "text": "この",
+          "reading": "この"
+        },
+        {
+          "text": "診療所",
+          "reading": "しんりょうじょ"
+        },
+        {
+          "text": "での",
+          "reading": "での"
+        },
+        {
+          "text": "初診",
+          "reading": "しょしん"
+        }
+      ],
+      "definitions": {
+        "en": "A person’s first visit to this particular clinic.",
+        "ja": "この診療所にその人が初めて受診すること。",
+        "zh-Hant": "一個人第一次到這間診所就診。"
+      },
+      "scene_question": "au-gp-reception.first-visit",
+      "notes": "初次到這間診所，不推斷是否第一次看病；日文既有未發布候選 first-medical-visit 可供後續去重與共用，非正式 ID。",
+      "examples": [
+        {
+          "en": "This is my first visit to this clinic.",
+          "ja": "この診療所での受診は初めてです。",
+          "zh-Hant": "這是我第一次到這間診所就診。",
+          "cefr_proposal": "A2",
+          "en_spans": [
+            {
+              "text": "This",
+              "tappable": true,
+              "gloss": {
+                "en": "this",
+                "ja": "これ",
+                "zh-Hant": "這"
+              }
+            },
+            {
+              "text": " is my ",
+              "tappable": false
+            },
+            {
+              "text": "first visit",
+              "tappable": true,
+              "gloss": {
+                "en": "first visit",
+                "ja": "初めての受診",
+                "zh-Hant": "第一次就診"
+              }
+            },
+            {
+              "text": " to ",
+              "tappable": false
+            },
+            {
+              "text": "this",
+              "tappable": true,
+              "gloss": {
+                "en": "this",
+                "ja": "この",
+                "zh-Hant": "這間"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "clinic",
+              "tappable": true,
+              "gloss": {
+                "en": "clinic",
+                "ja": "診療所",
+                "zh-Hant": "診所"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "この",
+              "tappable": true,
+              "gloss": {
+                "en": "this",
+                "ja": "この",
+                "zh-Hant": "這間"
+              },
+              "kana": "この"
+            },
+            {
+              "text": "診療所",
+              "tappable": true,
+              "gloss": {
+                "en": "clinic",
+                "ja": "診療所",
+                "zh-Hant": "診所"
+              },
+              "kana": "しんりょうじょ"
+            },
+            {
+              "text": "での",
+              "tappable": false
+            },
+            {
+              "text": "受診",
+              "tappable": true,
+              "gloss": {
+                "en": "medical visit",
+                "ja": "受診",
+                "zh-Hant": "就診"
+              },
+              "kana": "じゅしん"
+            },
+            {
+              "text": "は",
+              "tappable": false
+            },
+            {
+              "text": "初めて",
+              "tappable": true,
+              "gloss": {
+                "en": "for the first time",
+                "ja": "初めて",
+                "zh-Hant": "第一次"
+              },
+              "kana": "はじめて"
+            },
+            {
+              "text": "です。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I told the receptionist about my first visit, so they gave me a form.",
+          "ja": "初診だと受付の人に伝えると、用紙を渡されました。",
+          "zh-Hant": "我告訴櫃台人員這是我第一次就診，於是對方給了我一張表格。",
+          "cefr_proposal": "B1",
+          "en_spans": [
+            {
+              "text": "I",
+              "tappable": true,
+              "gloss": {
+                "en": "I",
+                "ja": "私",
+                "zh-Hant": "我"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "told",
+              "tappable": true,
+              "gloss": {
+                "en": "told",
+                "ja": "伝えた",
+                "zh-Hant": "告訴"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "receptionist",
+              "tappable": true,
+              "gloss": {
+                "en": "receptionist",
+                "ja": "受付の人",
+                "zh-Hant": "櫃台人員"
+              }
+            },
+            {
+              "text": " about my ",
+              "tappable": false
+            },
+            {
+              "text": "first visit",
+              "tappable": true,
+              "gloss": {
+                "en": "first visit",
+                "ja": "初診",
+                "zh-Hant": "第一次就診"
+              }
+            },
+            {
+              "text": ", so ",
+              "tappable": false
+            },
+            {
+              "text": "they",
+              "tappable": true,
+              "gloss": {
+                "en": "they",
+                "ja": "その人",
+                "zh-Hant": "對方"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "gave",
+              "tappable": true,
+              "gloss": {
+                "en": "gave",
+                "ja": "渡した",
+                "zh-Hant": "給了"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "me",
+              "tappable": true,
+              "gloss": {
+                "en": "me",
+                "ja": "私に",
+                "zh-Hant": "我"
+              }
+            },
+            {
+              "text": " a ",
+              "tappable": false
+            },
+            {
+              "text": "form",
+              "tappable": true,
+              "gloss": {
+                "en": "form",
+                "ja": "用紙",
+                "zh-Hant": "表格"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "初診",
+              "tappable": true,
+              "gloss": {
+                "en": "first visit",
+                "ja": "初めての受診",
+                "zh-Hant": "第一次就診"
+              },
+              "kana": "しょしん"
+            },
+            {
+              "text": "だと",
+              "tappable": false
+            },
+            {
+              "text": "受付",
+              "tappable": true,
+              "gloss": {
+                "en": "reception",
+                "ja": "受付",
+                "zh-Hant": "櫃台"
+              },
+              "kana": "うけつ"
+            },
+            {
+              "text": "の",
+              "tappable": false
+            },
+            {
+              "text": "人",
+              "tappable": true,
+              "gloss": {
+                "en": "person",
+                "ja": "人",
+                "zh-Hant": "人員"
+              },
+              "kana": "ひと"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "伝える",
+              "tappable": true,
+              "gloss": {
+                "en": "tell",
+                "ja": "伝える",
+                "zh-Hant": "告訴"
+              },
+              "kana": "つたえる"
+            },
+            {
+              "text": "と、",
+              "tappable": false
+            },
+            {
+              "text": "用紙",
+              "tappable": true,
+              "gloss": {
+                "en": "form",
+                "ja": "用紙",
+                "zh-Hant": "表格"
+              },
+              "kana": "ようし"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "渡されました",
+              "tappable": true,
+              "gloss": {
+                "en": "was handed",
+                "ja": "渡された",
+                "zh-Hant": "被交給"
+              },
+              "kana": "わたされました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "new-patient-form",
+      "en": "new patient form",
+      "ja": "新規患者向け用紙",
+      "ja_reading": "しんきかんじゃむけようし",
+      "reading_segments": [
+        {
+          "text": "新規",
+          "reading": "しんき"
+        },
+        {
+          "text": "患者",
+          "reading": "かんじゃ"
+        },
+        {
+          "text": "向け",
+          "reading": "むけ"
+        },
+        {
+          "text": "用紙",
+          "reading": "ようし"
+        }
+      ],
+      "definitions": {
+        "en": "A form a clinic asks a new patient to fill in.",
+        "ja": "診療所が新しい患者に記入を求める用紙。",
+        "zh-Hant": "診所請新病人填寫的表單。"
+      },
+      "scene_question": "au-gp-reception.new-patient-form",
+      "notes": "指表單本身；內容依診所而異，不等於填單桌、保險理賠表或已完成登記；不要求提供真實個資。",
+      "examples": [
+        {
+          "en": "Please complete the new patient form.",
+          "ja": "新規患者向け用紙を記入してください。",
+          "zh-Hant": "請填寫新病人表單。",
+          "cefr_proposal": "A2",
+          "en_spans": [
+            {
+              "text": "Please ",
+              "tappable": false
+            },
+            {
+              "text": "complete",
+              "tappable": true,
+              "gloss": {
+                "en": "complete",
+                "ja": "記入する",
+                "zh-Hant": "填寫"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "new patient form",
+              "tappable": true,
+              "gloss": {
+                "en": "new patient form",
+                "ja": "新規患者向け用紙",
+                "zh-Hant": "新病人表單"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "新規患者向け用紙",
+              "tappable": true,
+              "gloss": {
+                "en": "new patient form",
+                "ja": "新しい患者向けの用紙",
+                "zh-Hant": "新病人表單"
+              },
+              "kana": "しんきかんじゃむけようし"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "記入してください",
+              "tappable": true,
+              "gloss": {
+                "en": "please fill in",
+                "ja": "記入してください",
+                "zh-Hant": "請填寫"
+              },
+              "kana": "きにゅうしてください"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "Before my appointment, I completed the new patient form at the clinic.",
+          "ja": "予約の前に、診療所で新規患者向け用紙を記入しました。",
+          "zh-Hant": "預約看診前，我在診所填寫了新病人表單。",
+          "cefr_proposal": "B1",
+          "en_spans": [
+            {
+              "text": "Before my ",
+              "tappable": false
+            },
+            {
+              "text": "appointment",
+              "tappable": true,
+              "gloss": {
+                "en": "appointment",
+                "ja": "予約",
+                "zh-Hant": "預約"
+              }
+            },
+            {
+              "text": ", ",
+              "tappable": false
+            },
+            {
+              "text": "I",
+              "tappable": true,
+              "gloss": {
+                "en": "I",
+                "ja": "私",
+                "zh-Hant": "我"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "completed",
+              "tappable": true,
+              "gloss": {
+                "en": "completed",
+                "ja": "記入した",
+                "zh-Hant": "填寫了"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "new patient form",
+              "tappable": true,
+              "gloss": {
+                "en": "new patient form",
+                "ja": "新規患者向け用紙",
+                "zh-Hant": "新病人表單"
+              }
+            },
+            {
+              "text": " at the ",
+              "tappable": false
+            },
+            {
+              "text": "clinic",
+              "tappable": true,
+              "gloss": {
+                "en": "clinic",
+                "ja": "診療所",
+                "zh-Hant": "診所"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "予約",
+              "tappable": true,
+              "gloss": {
+                "en": "appointment",
+                "ja": "予約",
+                "zh-Hant": "預約"
+              },
+              "kana": "よやく"
+            },
+            {
+              "text": "の",
+              "tappable": false
+            },
+            {
+              "text": "前",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "前",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえ"
+            },
+            {
+              "text": "に、",
+              "tappable": false
+            },
+            {
+              "text": "診療所",
+              "tappable": true,
+              "gloss": {
+                "en": "clinic",
+                "ja": "診療所",
+                "zh-Hant": "診所"
+              },
+              "kana": "しんりょうじょ"
+            },
+            {
+              "text": "で",
+              "tappable": false
+            },
+            {
+              "text": "新規患者向け用紙",
+              "tappable": true,
+              "gloss": {
+                "en": "new patient form",
+                "ja": "新しい患者向けの用紙",
+                "zh-Hant": "新病人表單"
+              },
+              "kana": "しんきかんじゃむけようし"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "記入しました",
+              "tappable": true,
+              "gloss": {
+                "en": "completed",
+                "ja": "記入した",
+                "zh-Hant": "填寫了"
+              },
+              "kana": "きにゅうしました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sit-and-wait",
+      "en": "sit and wait",
+      "ja": "座って待つ",
+      "ja_reading": "すわってまつ",
+      "reading_segments": [
+        {
+          "text": "座って",
+          "reading": "すわって"
+        },
+        {
+          "text": "待つ",
+          "reading": "まつ"
+        }
+      ],
+      "definitions": {
+        "en": "Sit down and stay until someone or something is ready.",
+        "ja": "座って、その場で順番や相手などを待つこと。",
+        "zh-Hant": "坐下並等候人員或事情準備好。"
+      },
+      "scene_question": "au-gp-reception.wait",
+      "notes": "同時保留坐下與等候；不等同只站著等或坐一下就離開。",
+      "examples": [
+        {
+          "en": "Please sit and wait here.",
+          "ja": "ここに座って待ってください。",
+          "zh-Hant": "請坐在這裡等候。",
+          "cefr_proposal": "A2",
+          "en_spans": [
+            {
+              "text": "Please ",
+              "tappable": false
+            },
+            {
+              "text": "sit",
+              "tappable": true,
+              "gloss": {
+                "en": "sit",
+                "ja": "座る",
+                "zh-Hant": "坐下"
+              }
+            },
+            {
+              "text": " and ",
+              "tappable": false
+            },
+            {
+              "text": "wait",
+              "tappable": true,
+              "gloss": {
+                "en": "wait",
+                "ja": "待つ",
+                "zh-Hant": "等候"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "here",
+              "tappable": true,
+              "gloss": {
+                "en": "here",
+                "ja": "ここ",
+                "zh-Hant": "這裡"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "ここ",
+              "tappable": true,
+              "gloss": {
+                "en": "here",
+                "ja": "ここ",
+                "zh-Hant": "這裡"
+              },
+              "kana": "ここ"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "座って",
+              "tappable": true,
+              "gloss": {
+                "en": "sit down",
+                "ja": "座って",
+                "zh-Hant": "坐下"
+              },
+              "kana": "すわって"
+            },
+            {
+              "text": "待ってください",
+              "tappable": true,
+              "gloss": {
+                "en": "please wait",
+                "ja": "待ってください",
+                "zh-Hant": "請等候"
+              },
+              "kana": "まってください"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I sat and waited in the clinic until my name was called.",
+          "ja": "名前を呼ばれるまで、診療所で座って待ちました。",
+          "zh-Hant": "我在診所坐著等候，直到有人叫我的名字。",
+          "cefr_proposal": "B1",
+          "en_spans": [
+            {
+              "text": "I",
+              "tappable": true,
+              "gloss": {
+                "en": "I",
+                "ja": "私",
+                "zh-Hant": "我"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "sat",
+              "tappable": true,
+              "gloss": {
+                "en": "sat",
+                "ja": "座った",
+                "zh-Hant": "坐著"
+              }
+            },
+            {
+              "text": " and ",
+              "tappable": false
+            },
+            {
+              "text": "waited",
+              "tappable": true,
+              "gloss": {
+                "en": "waited",
+                "ja": "待った",
+                "zh-Hant": "等候"
+              }
+            },
+            {
+              "text": " in the ",
+              "tappable": false
+            },
+            {
+              "text": "clinic",
+              "tappable": true,
+              "gloss": {
+                "en": "clinic",
+                "ja": "診療所",
+                "zh-Hant": "診所"
+              }
+            },
+            {
+              "text": " until my ",
+              "tappable": false
+            },
+            {
+              "text": "name",
+              "tappable": true,
+              "gloss": {
+                "en": "name",
+                "ja": "名前",
+                "zh-Hant": "名字"
+              }
+            },
+            {
+              "text": " was ",
+              "tappable": false
+            },
+            {
+              "text": "called",
+              "tappable": true,
+              "gloss": {
+                "en": "called",
+                "ja": "呼ばれた",
+                "zh-Hant": "被叫到"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "名前",
+              "tappable": true,
+              "gloss": {
+                "en": "name",
+                "ja": "名前",
+                "zh-Hant": "名字"
+              },
+              "kana": "なまえ"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "呼ばれる",
+              "tappable": true,
+              "gloss": {
+                "en": "be called",
+                "ja": "呼ばれる",
+                "zh-Hant": "被叫到"
+              },
+              "kana": "よばれる"
+            },
+            {
+              "text": "まで、",
+              "tappable": false
+            },
+            {
+              "text": "診療所",
+              "tappable": true,
+              "gloss": {
+                "en": "clinic",
+                "ja": "診療所",
+                "zh-Hant": "診所"
+              },
+              "kana": "しんりょうじょ"
+            },
+            {
+              "text": "で",
+              "tappable": false
+            },
+            {
+              "text": "座って",
+              "tappable": true,
+              "gloss": {
+                "en": "sit",
+                "ja": "座って",
+                "zh-Hant": "坐著"
+              },
+              "kana": "すわって"
+            },
+            {
+              "text": "待ちました",
+              "tappable": true,
+              "gloss": {
+                "en": "waited",
+                "ja": "待った",
+                "zh-Hant": "等候"
+              },
+              "kana": "まちました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
