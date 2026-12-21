@@ -541,9 +541,11 @@ struct ReviewFlowCoordinatorTests {
     func leavingDuringTheRevealBeatDoesNotRaiseTheSheet() async throws {
         let queue = try self.makeQueue()
         let clock = ManualClock()
+        let audio = UnitTestSpeechPlaying()
         let c = ReviewFlowCoordinator(
             queue: queue,
             writer: SpyAnswerWriter(),
+            audio: audio,
             beat: { _ in
                 // Long enough that the cancellation lands first.
                 try? await Task.sleep(for: .milliseconds(200))
@@ -553,6 +555,7 @@ struct ReviewFlowCoordinatorTests {
         clock.advance(10)
         c.pick("fork")
         c.leave()
+        #expect(audio.stops == 1)
         try? await Task.sleep(for: .milliseconds(300))
 
         #expect(c.revealMode == nil)
@@ -570,13 +573,15 @@ struct ReviewFlowCoordinatorTests {
     @Test
     func leavingDuringTheAdvanceBeatDoesNotFinishTheSession() async throws {
         let queue = try Array(self.makeQueue().prefix(1))
-        let c = ReviewFlowCoordinator(queue: queue, writer: SpyAnswerWriter(), beat: { _ in
+        let audio = UnitTestSpeechPlaying()
+        let c = ReviewFlowCoordinator(queue: queue, writer: SpyAnswerWriter(), audio: audio, beat: { _ in
             // Long enough that the cancellation lands first.
             try? await Task.sleep(for: .milliseconds(200))
         })
 
         c.pick("fork") // fast + correct ⇒ auto-rate ⇒ scheduleAdvance
         c.leave()
+        #expect(audio.stops == 1)
         try? await Task.sleep(for: .milliseconds(300))
 
         #expect(!c.finished)
@@ -604,13 +609,15 @@ struct ReviewFlowCoordinatorTests {
     @Test
     func leavingDuringTheAdvanceBeatDoesNotMoveToTheNextItem() async throws {
         let queue = try self.makeQueue() // two items
-        let c = ReviewFlowCoordinator(queue: queue, writer: SpyAnswerWriter(), beat: { _ in
+        let audio = UnitTestSpeechPlaying()
+        let c = ReviewFlowCoordinator(queue: queue, writer: SpyAnswerWriter(), audio: audio, beat: { _ in
             try? await Task.sleep(for: .milliseconds(200))
         })
         let before = c.current?.word.id
 
         c.pick("fork")
         c.leave()
+        #expect(audio.stops == 1)
         try? await Task.sleep(for: .milliseconds(300))
 
         #expect(c.current?.word.id == before)
