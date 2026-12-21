@@ -435,7 +435,11 @@
         "text": "改札の中ですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "station-transfer.gate.response.mp3"
-      }
+      },
+      "wordIds": [
+        "ticket-gate"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "station-transfer.direction",

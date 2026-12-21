@@ -58,6 +58,11 @@
 
 在歷史 schema 3 主稿基礎升為隔離 schema 4，對 `station-transfer.destination` 加入既有日本詞庫 `station`（駅／車站）與 `wordReveal: afterResolution`；三問法均明示「駅」，指目的站的車站概念，不標示具體車站、不表示已抵達。答前「車站」仍可能提示正選主詞，故只提案題目解決後展示，實際 UI／跳過時序待驗，並保留先前[洩答審查](../station-destination-wordid-isolated-2026-12-21/README.md)的限制。原題級收件和聲音接受均不擴為詞條、App 呈現或新版本已批准。
 
-[逐項證據及可逆驗證](reviewed-destination-after-resolution-2026-12-21/evidence.json) SHA `9744d5f55c4fce3fad0c10334849015a5a99f3fc4391ec84c1632b6451d1936a`；歷史場面 `fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422`，現行 `d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7`；歷史側車 `157506c0db0fb7c8ce4abec844430070668517dccd4a84a349a625c14db2e4e1`，現行 `b3aa53c15e1a308ed0a1933c617cdab83fd59cb45752272307572bc6f4ea3a72`。原題文字、選項、題目／問法 ID、revision、5 個已接受 Kore p2 與所有 29 原音 bytes 保留；此前審核與來源 pin 只固定其歷史版本，不能推為新稿通過。原 Aoede 音亦保留。
+[逐項證據及可逆驗證](reviewed-destination-after-resolution-2026-12-21/evidence.json) SHA `9744d5f55c4fce3fad0c10334849015a5a99f3fc4391ec84c1632b6451d1936a`；歷史場面 `fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422`，當時版本（歷史） `d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7`；歷史側車 `157506c0db0fb7c8ce4abec844430070668517dccd4a84a349a625c14db2e4e1`，當時版本（歷史） `b3aa53c15e1a308ed0a1933c617cdab83fd59cb45752272307572bc6f4ea3a72`。原題文字、選項、題目／問法 ID、revision、5 個已接受 Kore p2 與所有 29 原音 bytes 保留；此前審核與來源 pin 只固定其歷史版本，不能推為新稿通過。原 Aoede 音亦保留。
 
 固定 iOS 806df39 驗證器與全部音檔隔離檢查，[前](reviewed-destination-after-resolution-2026-12-21/validator-before.log)／[後](reviewed-destination-after-resolution-2026-12-21/validator-after.log)均 exit 1，10／9 項，尚有兩題缺詞和七個複習聲線問題，無法發布。詞圖原觀察未保存 bytes，現圖內容及權利待核；題前標題、圖片、讀屏、盲測、兩端端到端與後續複習時序均未完成。afterResolution 依賴兩端工作分支對應功能（iOS 草稿 `806df39` 後續格式修訂、Android 草稿 `04be683`；仍須檢查實際合併及正式支援）；schema4 shelf 關，未驗伺服器、舊版或 usedPhrasingIds 的相容性，**不可發布**。未播放或解碼音訊。
+
+
+## 2026-12-22 閘門答後相關詞
+
+`station-transfer.gate` 三問法均有改札；既有 `ticket-gate` 指相關自動閘機，不等同不出閘轉乘、亦不聲稱題目指定自動閘機。僅候選 `afterResolution`，圖像權利、盲測、兩端 UI／跳過時序待驗。來源及音檔 [證據](reviewed-gate-after-resolution-2026-12-22/evidence.json) SHA `6c47c388f690be5af1dda6b538253124073d08255632483988127a8e9ad819e7`；歷史 scene `d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7`，現行 `3707a14e1716dc175d0f8df3207c77fc71473549a7e7d2cbe1b131f0e8cfdfe6`；歷史 sidecar `b3aa53c15e1a308ed0a1933c617cdab83fd59cb45752272307572bc6f4ea3a72`，現行 `57fec6ce50d44ecc06a6a0d5fdc1a42ff2f5eebff7774223513562308da7f4b9`。原收件及音檔不改，舊審限歷史。前後 validator 均未通過，不可發布。

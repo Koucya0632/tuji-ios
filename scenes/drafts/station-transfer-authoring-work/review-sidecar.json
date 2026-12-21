@@ -1081,5 +1081,11 @@
     "evidence_sha256": "9744d5f55c4fce3fad0c10334849015a5a99f3fc4391ec84c1632b6451d1936a",
     "current_scene_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
     "historical_scene_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422"
+  },
+  "reviewed_gate_after_resolution_2026_12_22": {
+    "historical_scene_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
+    "current_scene_sha256": "3707a14e1716dc175d0f8df3207c77fc71473549a7e7d2cbe1b131f0e8cfdfe6",
+    "evidence_sha256": "6c47c388f690be5af1dda6b538253124073d08255632483988127a8e9ad819e7",
+    "scope": "draft related object only; after resolution pending UI/skip and image rights; no expansion of earlier acceptance"
   }
 }
