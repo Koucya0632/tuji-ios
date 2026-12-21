@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "page": "au-bank-image-direction-2026-12-22-v2",
+  "candidate_sha256": "9bd3a61539249b421cfaf8c1b5099c3f441527cae4d1bd48c2e26f235628d9db",
+  "image_review_source_sha256": "601b28ef91c462feee2e77b591fbddd83c91119759b3d3b62692a5d074f9c01b",
+  "items": [
+    {
+      "id": "address",
+      "images": [
+        {
+          "version": "v1",
+          "file": "address-v1-source.png",
+          "sha256": "d53436a63e4cdf53d9cc75cd8634a73df53536574d9fd31bfe815144806d332d"
+        },
+        {
+          "version": "v2",
+          "file": "address-v2-source.png",
+          "sha256": "2e2eac0426018b60231e659ae4ed5bbcc7f333e8da2a0073796c045b1adcb7fd"
+        },
+        {
+          "version": "v3",
+          "file": "address-v3-source.png",
+          "sha256": "25b8ac707d9914e498ccda3df7e6a42392964b2ddd05ffa5481aa17093acd418"
+        }
+      ]
+    },
+    {
+      "id": "account-type",
+      "images": [
+        {
+          "version": "v1",
+          "file": "account-type-v1-source.png",
+          "sha256": "7619b0c2762f56d8bdbe9dc8c567bec9a0a99bf146ddace625c94c742db4001f"
+        },
+        {
+          "version": "v2",
+          "file": "account-type-v2-source.png",
+          "sha256": "ec03299434187a743fc0d2f4624d3845687596d4097d561d6c0cc9b19b50cde0"
+        }
+      ]
+    }
+  ]
+}
