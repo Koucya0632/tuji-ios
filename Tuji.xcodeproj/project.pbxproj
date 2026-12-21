@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6EF6C22997E7E9A20BC84F6A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA3B053724C27BA878A7EB8E /* Foundation.framework */; };
+		A34D799280175C4EDB7F6184 /* Schema4DeliveryFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F5230DDFF60536BD625BCE /* Schema4DeliveryFlowUITests.swift */; };
 		CD3365FA2FD81B1200EF2A26 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = CD3365F92FD81B1200EF2A26 /* Supabase */; };
 		CD3365FD2FD81B3500EF2A26 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = CD3365FC2FD81B3500EF2A26 /* GoogleSignIn */; };
 		CD3365FF2FD81B3500EF2A26 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = CD3365FE2FD81B3500EF2A26 /* GoogleSignInSwift */; };
@@ -18,6 +20,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		8285A87B77C22BFD39D53F93 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CD3365BE2FD8134A00EF2A26 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD3365C52FD8134A00EF2A26;
+			remoteInfo = Tuji;
+		};
 		CDE5700120250702000000A7 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = CD3365BE2FD8134A00EF2A26 /* Project object */;
@@ -28,31 +37,46 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		65F5230DDFF60536BD625BCE /* Schema4DeliveryFlowUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Schema4DeliveryFlowUITests.swift; sourceTree = "<group>"; };
 		CD3365C62FD8134A00EF2A26 /* Tuji.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tuji.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CD3365DA2FD8150B00EF2A26 /* Config/Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Debug.xcconfig; sourceTree = "<group>"; };
-		CD3365DB2FD8150B00EF2A26 /* Config/Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Release.xcconfig; sourceTree = "<group>"; };
-		CD3365DC2FD8150B00EF2A26 /* Config/Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Secrets.xcconfig; sourceTree = "<group>"; };
-		CD3365DD2FD8150B00EF2A26 /* Config/TestFlight.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/TestFlight.xcconfig; sourceTree = "<group>"; };
-		CD3365DE2FD8150B00EF2A26 /* Config/Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Version.xcconfig; sourceTree = "<group>"; };
+		CD3365DA2FD8150B00EF2A26 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Debug.xcconfig; sourceTree = "<group>"; };
+		CD3365DB2FD8150B00EF2A26 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Release.xcconfig; sourceTree = "<group>"; };
+		CD3365DC2FD8150B00EF2A26 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Secrets.xcconfig; sourceTree = "<group>"; };
+		CD3365DD2FD8150B00EF2A26 /* TestFlight.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/TestFlight.xcconfig; sourceTree = "<group>"; };
+		CD3365DE2FD8150B00EF2A26 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Version.xcconfig; sourceTree = "<group>"; };
 		CDE5700120250702000000A2 /* TujiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TujiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		CDEC10012026100400000001 /* Config/CreditsSandbox.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/CreditsSandbox.xcconfig; sourceTree = "<group>"; };
-		CDEC10012026100500000001 /* Config/CreditsTestFlight.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/CreditsTestFlight.xcconfig; sourceTree = "<group>"; };
+		CDEC10012026100400000001 /* CreditsSandbox.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/CreditsSandbox.xcconfig; sourceTree = "<group>"; };
+		CDEC10012026100500000001 /* CreditsTestFlight.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/CreditsTestFlight.xcconfig; sourceTree = "<group>"; };
+		EAAB50CC6D9925FF2368FA7B /* TujiSceneUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TujiSceneUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA3B053724C27BA878A7EB8E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		CD3365C82FD8134A00EF2A26 /* Tuji */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = Tuji;
 			sourceTree = "<group>";
 		};
 		CDE5700120250702000000A3 /* TujiTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = TujiTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		6BDDA3D66FADA54CFB253666 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EF6C22997E7E9A20BC84F6A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CD3365C32FD8134A00EF2A26 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -78,19 +102,46 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0EBDB05F74504F4B2EDD7C59 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				FA3B053724C27BA878A7EB8E /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		1D96D690EF1B0FD827743946 /* TujiUITests */ = {
+			isa = PBXGroup;
+			children = (
+				65F5230DDFF60536BD625BCE /* Schema4DeliveryFlowUITests.swift */,
+			);
+			name = TujiUITests;
+			path = TujiUITests;
+			sourceTree = "<group>";
+		};
+		4D22D5050761F407B944C46D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0EBDB05F74504F4B2EDD7C59 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		CD3365BD2FD8134A00EF2A26 = {
 			isa = PBXGroup;
 			children = (
-				CD3365DA2FD8150B00EF2A26 /* Config/Debug.xcconfig */,
-				CD3365DB2FD8150B00EF2A26 /* Config/Release.xcconfig */,
-				CD3365DC2FD8150B00EF2A26 /* Config/Secrets.xcconfig */,
-				CD3365DD2FD8150B00EF2A26 /* Config/TestFlight.xcconfig */,
-				CD3365DE2FD8150B00EF2A26 /* Config/Version.xcconfig */,
-				CDEC10012026100400000001 /* Config/CreditsSandbox.xcconfig */,
-				CDEC10012026100500000001 /* Config/CreditsTestFlight.xcconfig */,
+				CD3365DA2FD8150B00EF2A26 /* Debug.xcconfig */,
+				CD3365DB2FD8150B00EF2A26 /* Release.xcconfig */,
+				CD3365DC2FD8150B00EF2A26 /* Secrets.xcconfig */,
+				CD3365DD2FD8150B00EF2A26 /* TestFlight.xcconfig */,
+				CD3365DE2FD8150B00EF2A26 /* Version.xcconfig */,
+				CDEC10012026100400000001 /* CreditsSandbox.xcconfig */,
+				CDEC10012026100500000001 /* CreditsTestFlight.xcconfig */,
 				CD3365C82FD8134A00EF2A26 /* Tuji */,
 				CDE5700120250702000000A3 /* TujiTests */,
 				CD3365C72FD8134A00EF2A26 /* Products */,
+				4D22D5050761F407B944C46D /* Frameworks */,
+				1D96D690EF1B0FD827743946 /* TujiUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -99,6 +150,7 @@
 			children = (
 				CD3365C62FD8134A00EF2A26 /* Tuji.app */,
 				CDE5700120250702000000A2 /* TujiTests.xctest */,
+				EAAB50CC6D9925FF2368FA7B /* TujiSceneUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -106,6 +158,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		CB223A1101399BC05337E3F2 /* TujiSceneUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41526B6C1A9CBEFA0CF2E4D3 /* Build configuration list for PBXNativeTarget "TujiSceneUITests" */;
+			buildPhases = (
+				00678A58D0462140DD56F1D4 /* Sources */,
+				6BDDA3D66FADA54CFB253666 /* Frameworks */,
+				123221FE37B3286F11DDA3AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D874CBDC8EA17225B907C561 /* PBXTargetDependency */,
+			);
+			name = TujiSceneUITests;
+			productName = TujiSceneUITests;
+			productReference = EAAB50CC6D9925FF2368FA7B /* TujiSceneUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		CD3365C52FD8134A00EF2A26 /* Tuji */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CD3365D12FD8134B00EF2A26 /* Build configuration list for PBXNativeTarget "Tuji" */;
@@ -154,8 +224,6 @@
 				CDE5700120250702000000A3 /* TujiTests */,
 			);
 			name = TujiTests;
-			packageProductDependencies = (
-			);
 			productName = TujiTests;
 			productReference = CDE5700120250702000000A2 /* TujiTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -205,11 +273,19 @@
 			targets = (
 				CD3365C52FD8134A00EF2A26 /* Tuji */,
 				CDE5700120250702000000A1 /* TujiTests */,
+				CB223A1101399BC05337E3F2 /* TujiSceneUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		123221FE37B3286F11DDA3AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CD3365C42FD8134A00EF2A26 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -256,6 +332,14 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		00678A58D0462140DD56F1D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A34D799280175C4EDB7F6184 /* Schema4DeliveryFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CD3365C22FD8134A00EF2A26 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -278,12 +362,65 @@
 			target = CD3365C52FD8134A00EF2A26 /* Tuji */;
 			targetProxy = CDE5700120250702000000A7 /* PBXContainerItemProxy */;
 		};
+		D874CBDC8EA17225B907C561 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Tuji;
+			target = CD3365C52FD8134A00EF2A26 /* Tuji */;
+			targetProxy = 8285A87B77C22BFD39D53F93 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0149AF750B1F0F7CA089EF77 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.tuji.ios.scene-uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tuji;
+			};
+			name = Debug;
+		};
+		A40F175FB6E21C40F787FB14 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.tuji.ios.scene-uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tuji;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AB4A3270D48AD6D92C532CB2 /* TestFlight */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.tuji.ios.scene-uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tuji;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = TestFlight;
+		};
 		CD3365CF2FD8134B00EF2A26 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CD3365DA2FD8150B00EF2A26 /* Config/Debug.xcconfig */;
+			baseConfigurationReference = CD3365DA2FD8150B00EF2A26 /* Debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -348,7 +485,7 @@
 		};
 		CD3365D02FD8134B00EF2A26 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CD3365DB2FD8150B00EF2A26 /* Config/Release.xcconfig */;
+			baseConfigurationReference = CD3365DB2FD8150B00EF2A26 /* Release.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -447,7 +584,7 @@
 		};
 		CD3365E42FD8163C00EF2A26 /* TestFlight */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CD3365DD2FD8150B00EF2A26 /* Config/TestFlight.xcconfig */;
+			baseConfigurationReference = CD3365DD2FD8150B00EF2A26 /* TestFlight.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -588,7 +725,7 @@
 		};
 		CDEC10012026100400000002 /* CreditsSandbox */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CDEC10012026100400000001 /* Config/CreditsSandbox.xcconfig */;
+			baseConfigurationReference = CDEC10012026100400000001 /* CreditsSandbox.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -695,7 +832,7 @@
 		};
 		CDEC10012026100500000002 /* CreditsTestFlight */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CDEC10012026100500000001 /* Config/CreditsTestFlight.xcconfig */;
+			baseConfigurationReference = CDEC10012026100500000001 /* CreditsTestFlight.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -794,9 +931,52 @@
 			};
 			name = CreditsTestFlight;
 		};
+		D437753D426945ED60D795EA /* CreditsSandbox */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.tuji.ios.scene-uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tuji;
+			};
+			name = CreditsSandbox;
+		};
+		EF7BEB08757E1A2D832C1BED /* CreditsTestFlight */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "app.tuji.ios.scene-uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tuji;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = CreditsTestFlight;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		41526B6C1A9CBEFA0CF2E4D3 /* Build configuration list for PBXNativeTarget "TujiSceneUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A40F175FB6E21C40F787FB14 /* Release */,
+				0149AF750B1F0F7CA089EF77 /* Debug */,
+				D437753D426945ED60D795EA /* CreditsSandbox */,
+				AB4A3270D48AD6D92C532CB2 /* TestFlight */,
+				EF7BEB08757E1A2D832C1BED /* CreditsTestFlight */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		CD3365C12FD8134A00EF2A26 /* Build configuration list for PBXProject "Tuji" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

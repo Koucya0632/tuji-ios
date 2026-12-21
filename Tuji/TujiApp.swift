@@ -162,6 +162,8 @@ struct TujiApp: App {
             // them, and freeing those models while XCTest runs crashed the
             // host (see AnimatedMascotRenderingTests).
             Color.clear
+        } else if SceneDeliveryDemo.requested {
+            SceneDeliveryDemo()
         } else if let scene = StoryStageDemo.requestedScene {
             StoryStageDemo(sceneId: scene)
         } else {
