@@ -55,3 +55,10 @@
 大學課堂四題首練／複習為內容部新提案，不是來源標記，page 與 roll-call 排除；見 `role-proposal-evidence-2026-12-18.json` SHA-256 084606875375db283f532c2ebbd0755bc65897f96c2fb241facacead04f9baf6，側車 SHA-256 4d54ac4df8cd113399e785f0e5ad93a13bd3fa34244bd263a9b134566b9b1625。可反向還原，母語、聽審與正式 App 未驗。
 
 p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採用事實；語用與母語仍待核。
+
+
+### handouts 答後動作（2026-12-21）
+
+依同版題級收件與答後個案，將空口語回應改為繁簡英動作「把講義傳給後方的同學。／把讲义传给后方的同学。／Pass the handouts to the student behind you.」；示範不代表現實操作完成。題前不得洩答，顯示時序、盲測、實際 UI 與素材權利待驗。原問法、選項及音檔保留；schema4 草稿不可發布。
+
+[證據](reviewed-handouts-action-2026-12-21/evidence.json) SHA `fd1ae5c7f8feae8600bdec074812e989b92417ac46432acec1774986425b4aae`，scene SHA `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227`，sidecar SHA `eb19015d5f81fb4eb80317b67bbf7a555bcb33c557908000bff5548697eaabe7`。完整既有音檔驗證前後 exit 1，分別 62／61 項；先前版本與驗證紀錄為歷史。

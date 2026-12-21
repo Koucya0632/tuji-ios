@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "university-class",
   "revision": 1,
   "destination": "japan",
@@ -146,7 +146,11 @@
         "zh-Hant": "講義往後傳。"
       },
       "response": {
-        "text": ""
+        "action": {
+          "en": "Pass the handouts to the student behind you.",
+          "zh-Hans": "把讲义传给后方的同学。",
+          "zh-Hant": "把講義傳給後方的同學。"
+        }
       },
       "kind": "listening"
     },

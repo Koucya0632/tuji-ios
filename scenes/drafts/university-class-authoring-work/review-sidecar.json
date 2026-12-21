@@ -1388,5 +1388,9 @@
     "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
     "excluded": "university-class.page：p3 邀請語氣；roll-call 的在場與出席語用待核",
     "p1_audio_limitation": "p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採用事實；語用與母語仍待核。"
+  },
+  "reviewed_handouts_action_2026_12_21": {
+    "scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
+    "evidence_sha256": "fd1ae5c7f8feae8600bdec074812e989b92417ac46432acec1774986425b4aae"
   }
 }
