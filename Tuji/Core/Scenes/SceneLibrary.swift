@@ -93,6 +93,9 @@ final class SceneLibrary {
     }
 
     private func load() async {
+        #if DEBUG
+        await SceneDeliveryDemo.delayCacheForTest()
+        #endif
         let found = await Self.read(self.store, bundle: self.bundle)
         self.index = found.index
         self.packages = found.packages
