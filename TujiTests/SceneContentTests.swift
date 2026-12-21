@@ -503,7 +503,7 @@ struct SceneContentTests {
         json["destination"] = "australia"
         #expect(try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
             .questions[0].response.action?.zhHans == "传讲义")
-        #expect(!SceneShelf.supportedSchemas.contains(4))
+        #expect(SceneShelf.supports(schema: 4, destination: "japan"))
     }
 
     @Test

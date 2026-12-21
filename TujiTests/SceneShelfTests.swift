@@ -190,6 +190,46 @@ struct SceneShelfTests {
     }
 
     @Test
+    func japaneseSchemaFourDownloadsAndAustralianSchemaFourStaysUnavailable() throws {
+        let japan = SceneFixture.stored(
+            SceneFixture.sceneJSON("jp-new", schema: 4)
+                .replacingOccurrences(
+                    of: #""wordIds":[]"#,
+                    with:
+                    #""beforeQuestion":{"zh-Hant":"背景","zh-Hans":"背景","en":"Context"},"wordReveal":"afterResolution","wordIds":["door"]"#
+                ),
+            media: ["jp-new.q0.p1.mp3": "jp clip", "bg-jp-new": "jp photo"]
+        )
+        let australia = SceneFixture.stored(
+            SceneFixture.sceneJSON("au-new", schema: 4, destination: "australia"),
+            media: ["au-new.q0.p1.mp3": "au clip", "bg-au-new": "au photo"]
+        )
+        let index = SceneFixture.index(
+            [SceneFixture.entry(japan), SceneFixture.entry(australia)],
+            groups: ["town": ["jp-new"], "sydney": ["au-new"]]
+        )
+        #expect(self.toFetch(index, []) == ["jp-new r1"])
+        #expect(SceneShelf.packagesToFetch(
+            bundle: self.bundle, index: index, packages: [], destination: .australia
+        ).isEmpty)
+        let stored = [japan, australia]
+        let files: Set<String> = [
+            SceneFixture.file("jp clip", "mp3"),
+            SceneFixture.file("jp photo", "jpg"),
+            SceneFixture.file("au clip", "mp3"),
+            SceneFixture.file("au photo", "jpg")
+        ]
+        let online = self.contents(index, stored, files: files)
+        let loaded = try #require(online.catalog.scene(SceneID(rawValue: "jp-new")))
+        #expect(loaded.media.isReady)
+        #expect(loaded.questions.first?.beforeQuestion?.en == "Context")
+        #expect(loaded.questions.first?.wordReveal == .afterResolution)
+        #expect(online.catalog.scene(SceneID(rawValue: "au-new")) == nil)
+        #expect(self.contents(nil, stored, files: files).catalog.scene(SceneID(rawValue: "au-new")) == nil)
+        #expect(self.missing("au-new", index, stored, files: []).isEmpty)
+    }
+
+    @Test
     func aSceneThisAppCannotPlayIsNowhere() {
         let future = SceneFixture.stored(
             SceneFixture.sceneJSON("cafe", revision: 2, schema: 99),
