@@ -1,0 +1,260 @@
+{
+  "status": "authoring_work_only_pending_independent_review_not_publishable",
+  "scene_id": "au-beach-lifeguard",
+  "before_scene_sha256": "408d78037ab7620fd4484ee68db5692ff818c56f86efa81da6b0478ab875d3de",
+  "after_scene_sha256": "d41af2b266d6ff0768d1df06533c06a0b200f8941571179f38e0d54ebb7349ac",
+  "before_sidecar_sha256": "505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b",
+  "before_readme_sha256": "b6e5a0a78cff55e15d0bd1f928c75e0ee4f59aec960e56556b71330077126ea4",
+  "source_candidate": "scenes/drafts/au-beach-lifeguard-authoring-work/lifeguard-speaker-isolated-2026-12-20/scene-working.json",
+  "source_candidate_sha256": "32c392d7067e28d806aeb6cb3018cee9642898fae411d53c10f62807b909b85d",
+  "source_role_evidence": "scenes/drafts/au-beach-lifeguard-authoring-work/lifeguard-speaker-isolated-2026-12-20/evidence.json",
+  "source_role_evidence_sha256": "8c532cfb975c9208b41e0ea7fe943303d7b9a1922934f16088289b1551713301",
+  "validator_sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+  "validator_before_sha256": "e98a4466e741308980fb8679e224a71ed9d3eae44bab612aedd7f637994a51a3",
+  "validator_after_sha256": "43e106b207b56e9f5a26bc46f26165b8e4580a8d9487bef9562eda8c5a4d1977",
+  "all_prior_audio_sha256": {
+    "au-beach-lifeguard.safety-signs.p3.mp3": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620",
+    "au-beach-lifeguard.safety-signs.p2.mp3": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927",
+    "au-beach-lifeguard.between-flags.response.mp3": "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425",
+    "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6.mp3": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6",
+    "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d.mp3": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d",
+    "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624.mp3": "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624",
+    "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787.mp3": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787",
+    "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e.mp3": "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e",
+    "au-beach-lifeguard.safety-signs.p1.mp3": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7",
+    "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620.mp3": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620",
+    "au-beach-lifeguard.between-flags.p2.mp3": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3",
+    "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538.mp3": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538",
+    "au-beach-lifeguard.between-flags.p3.mp3": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2",
+    "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c.mp3": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c",
+    "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3.mp3": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3",
+    "au-beach-lifeguard.help.response.mp3": "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624",
+    "au-beach-lifeguard.between-flags.p1.mp3": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566",
+    "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3.mp3": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3",
+    "au-beach-lifeguard.closed.response.mp3": "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e",
+    "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412.mp3": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412",
+    "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927.mp3": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927",
+    "au-beach-lifeguard.return-flags.response.mp3": "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405",
+    "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64.mp3": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64",
+    "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2.mp3": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2",
+    "au-beach-lifeguard.return-flags.p2.mp3": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584",
+    "au-beach-lifeguard.return-flags.p3.mp3": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938",
+    "au-beach-lifeguard.return-flags.p1.mp3": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6",
+    "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425.mp3": "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425",
+    "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938.mp3": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938",
+    "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1.mp3": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1",
+    "au-beach-lifeguard.closed.p1.mp3": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3",
+    "au-beach-lifeguard.closed.p3.mp3": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787",
+    "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584.mp3": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584",
+    "au-beach-lifeguard.closed.p2.mp3": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2",
+    "au-beach-lifeguard.rip-warning.response.mp3": "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3",
+    "au-beach-lifeguard.rip-warning.p2.mp3": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538",
+    "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405.mp3": "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405",
+    "au-beach-lifeguard.help.p2.mp3": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c",
+    "au-beach-lifeguard.help.p3.mp3": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64",
+    "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3.mp3": "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3",
+    "au-beach-lifeguard.rip-warning.p3.mp3": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d",
+    "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7.mp3": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7",
+    "au-beach-lifeguard.rip-warning.p1.mp3": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412",
+    "au-beach-lifeguard.help.p1.mp3": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1",
+    "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2.mp3": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2",
+    "au-beach-lifeguard.safety-signs.response.mp3": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+    "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566.mp3": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566",
+    "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611.mp3": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611"
+  },
+  "changes": [
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "phrasing_id": "au-beach-lifeguard.between-flags.p1",
+      "speaker": "lifeguard",
+      "text": "Please swim between the red and yellow flags.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "phrasing_id": "au-beach-lifeguard.between-flags.p2",
+      "speaker": "lifeguard",
+      "text": "Stay between the red and yellow flags when you swim.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "phrasing_id": "au-beach-lifeguard.between-flags.p3",
+      "speaker": "lifeguard",
+      "text": "Swim in between those red and yellow flags, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "phrasing_id": "au-beach-lifeguard.rip-warning.p1",
+      "speaker": "lifeguard",
+      "text": "There’s a rip over there.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "phrasing_id": "au-beach-lifeguard.rip-warning.p2",
+      "speaker": "lifeguard",
+      "text": "There’s a rip current over there.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "phrasing_id": "au-beach-lifeguard.rip-warning.p3",
+      "speaker": "lifeguard",
+      "text": "That area over there has a rip.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "phrasing_id": "au-beach-lifeguard.closed.p1",
+      "speaker": "lifeguard",
+      "text": "The beach is closed. Please don’t enter the water.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "phrasing_id": "au-beach-lifeguard.closed.p2",
+      "speaker": "lifeguard",
+      "text": "The beach is closed, so stay out of the water.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "phrasing_id": "au-beach-lifeguard.closed.p3",
+      "speaker": "lifeguard",
+      "text": "The beach is closed. Don’t go into the water.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "phrasing_id": "au-beach-lifeguard.help.p1",
+      "speaker": "lifeguard",
+      "text": "If you need help, raise your arm and call out.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "phrasing_id": "au-beach-lifeguard.help.p2",
+      "speaker": "lifeguard",
+      "text": "Raise your arm and call out if you need help.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "phrasing_id": "au-beach-lifeguard.help.p3",
+      "speaker": "lifeguard",
+      "text": "If you need help, put your arm up and call out.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "phrasing_id": "au-beach-lifeguard.return-flags.p1",
+      "speaker": "lifeguard",
+      "text": "Please come back between the flags.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "phrasing_id": "au-beach-lifeguard.return-flags.p2",
+      "speaker": "lifeguard",
+      "text": "Come back to the area between the flags, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "phrasing_id": "au-beach-lifeguard.return-flags.p3",
+      "speaker": "lifeguard",
+      "text": "Please return to the area between the flags.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "phrasing_id": "au-beach-lifeguard.safety-signs.p1",
+      "speaker": "lifeguard",
+      "text": "Check the safety signs before you go in.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "phrasing_id": "au-beach-lifeguard.safety-signs.p2",
+      "speaker": "lifeguard",
+      "text": "Please read the safety signs before entering the water.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "phrasing_id": "au-beach-lifeguard.safety-signs.p3",
+      "speaker": "lifeguard",
+      "text": "Before you go in, check the beach safety signs.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_sha256": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620"
+    }
+  ],
+  "safety": {
+    "question_id": "au-beach-lifeguard.return-flags",
+    "text": {
+      "zh-Hans": "这是救生员在此例中的指示。如果被离岸流困住，保持冷静、漂浮，举手并呼救，不要逆流硬游。",
+      "zh-Hant": "這是救生員在此例中的指示。若被離岸流困住，保持冷靜、漂浮，舉手並呼救，不要逆流硬游。"
+    },
+    "source_data_sha256": "f661f7f78a204dc72b4ded81f201bcaf388bd737c35a4f55f8ae02c90b9ac343",
+    "source_question_version": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+    "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+    "receipt_sha256": "a178ea7c67af8eced9ba5aec2898b90392c4743038e795bcb2b339854713d4ad",
+    "receipt_entries": [
+      {
+        "question_id": "au-beach-lifeguard.return-flags",
+        "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+        "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+        "locale": "zh-Hant",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-15T05:43:08.216Z"
+      },
+      {
+        "question_id": "au-beach-lifeguard.return-flags",
+        "version_sha256": "4639471a91bc2aac4c00dbb2db6cb659774de04e81cfb015354c54cfb8e01495",
+        "source_version": "ee08baad2d52d308d09b6dd1f60cf88c583b4094a961bf040b49f1b035e07667",
+        "locale": "zh-Hans",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-15T05:43:39.065Z"
+      }
+    ],
+    "timing": "right and wrong immediately after attempt; skip must also show immediately, but skip is not yet implemented in target safe build"
+  },
+  "reversal": "remove listed speaker values, remove safety field if any, restore original schemaVersion; resulting JSON equals original scene",
+  "limits": [
+    "working copy schema4 only; shelf and official index unchanged",
+    "no expanded user approval of enum, playback, rights or UI",
+    "existing audio preserved; no decoding, listening or new voice",
+    "safety must show after right/wrong/skip; current safe product skip not implemented",
+    "wordIds, media rights and progress compatibility remain unresolved"
+  ],
+  "safety_timing_reconciliation": {
+    "historical_sidecar_field": "required_safety_timing",
+    "historical_note": "原欄位及其跳過進度待決語句保留為早期記錄",
+    "subsequent_user_choice": "A：略過題目於下次練習再處理，不將場面標為完成",
+    "source": "scenes/drafts/skip-progress-review-2026-12-20/README.md",
+    "source_sha256": "305088c37ff7924246f999dd7e92e2d9a255e2e53acdecb235fa227f2b1803e6",
+    "runtime": "安全跳題與保存尚未實作，跳過後安全提示尚未驗；不可發布",
+    "cross_question_timing": "仍待決"
+  }
+}

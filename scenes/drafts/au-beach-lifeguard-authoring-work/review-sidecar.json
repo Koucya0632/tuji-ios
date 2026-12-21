@@ -925,5 +925,22 @@
       "receipt_same_source_version_not_same_visual_version": true
     }
   ],
-  "required_safety_timing": "return-flags 答對、答錯、跳過後立即顯示已採繁簡安全補充；不可刪改、延遲或題前展示；skip 進度與跨題時序待決。"
+  "required_safety_timing": "return-flags 答對、答錯、跳過後立即顯示已採繁簡安全補充；不可刪改、延遲或題前展示；skip 進度與跨題時序待決。",
+  "reviewed_speaker_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_publishable",
+    "evidence": "reviewed-speaker-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "bd56905ce3a5cf23e51d2774810f94ea96b4ffcdf7955056349a51fb22a64423",
+    "historical_scene_sha256": "408d78037ab7620fd4484ee68db5692ff818c56f86efa81da6b0478ab875d3de",
+    "current_scene_sha256": "d41af2b266d6ff0768d1df06533c06a0b200f8941571179f38e0d54ebb7349ac",
+    "scope": "fixed role and existing safety only; no expanded user/audio/UI approval",
+    "safety_timing_reconciliation": {
+      "historical_sidecar_field": "required_safety_timing",
+      "historical_note": "原欄位及其跳過進度待決語句保留為早期記錄",
+      "subsequent_user_choice": "A：略過題目於下次練習再處理，不將場面標為完成",
+      "source": "scenes/drafts/skip-progress-review-2026-12-20/README.md",
+      "source_sha256": "305088c37ff7924246f999dd7e92e2d9a255e2e53acdecb235fa227f2b1803e6",
+      "runtime": "安全跳題與保存尚未實作，跳過後安全提示尚未驗；不可發布",
+      "cross_question_timing": "仍待決"
+    }
+  }
 }
