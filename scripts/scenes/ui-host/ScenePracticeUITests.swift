@@ -1,6 +1,48 @@
 import XCTest
 
 final class ScenePracticeUITests: XCTestCase {
+    func testCacheGateWaitsBeforeStartingPlayback() {
+        let app = XCUIApplication()
+        app.launchArguments.append("cacheGate")
+        app.launch()
+        XCTAssertTrue(app.buttons["scene-cache-exit"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        app.buttons["finish-cache-fixture"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-a"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["fake-playback-requests"].label.contains("0"))
+    }
+
+    func testCacheGateCanReturnBeforeLoadingCompletes() {
+        let app = XCUIApplication()
+        app.launchArguments.append("cacheGate")
+        app.launch()
+        XCTAssertTrue(app.buttons["scene-cache-exit"].waitForExistence(timeout: 10))
+        app.buttons["scene-cache-exit"].tap()
+        XCTAssertTrue(app.staticTexts["host-parent"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+    }
+
+    func testLockedDirectPracticeReturnsWithoutPlayback() {
+        let app = XCUIApplication()
+        app.launchArguments.append("lockedPractice")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["host-parent"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+    }
+
+    func testMissingDirectPracticeShowsErrorAndReturn() {
+        let app = XCUIApplication()
+        app.launchArguments.append("missingPractice")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["scene-unavailable"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        app.buttons["scene-unavailable-exit"].tap()
+        XCTAssertTrue(app.staticTexts["host-parent"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+    }
+
     func testProtectedDetailAndRecapViewsHideSecretInJapanese() {
         let app = XCUIApplication()
         app.launchArguments.append("protectedViews")

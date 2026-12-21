@@ -61,6 +61,9 @@ struct SceneDetailView: View {
                 }
             } else {
                 Spacer()
+                Text("找不到資源")
+                    .foregroundStyle(.tujiInk2)
+                Spacer()
             }
         }
         .background(.tujiPaper)

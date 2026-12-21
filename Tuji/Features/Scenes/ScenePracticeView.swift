@@ -32,6 +32,7 @@ struct ScenePracticeView: View {
     @State private var playbackLease: ScenePlaybackLease
     @State private var showsTranscript = false
     @State private var progressReadFailed = false
+    @State private var sceneUnavailable = false
     @State private var failedOwnerEpoch: UUID?
     @State private var saveOwnerEpoch: UUID?
     @State private var isVisible = false
@@ -119,6 +120,14 @@ struct ScenePracticeView: View {
                 case let .finished(summary):
                     SceneDoneView(scene: session.scene, summary: summary)
                 }
+            } else if self.sceneUnavailable {
+                VStack(spacing: Space.s3) {
+                    Text("找不到資源")
+                        .accessibilityIdentifier("scene-unavailable")
+                    Button("返回") { self.dismiss() }
+                        .accessibilityIdentifier("scene-unavailable-exit")
+                }
+                .padding()
             } else if self.progressReadFailed {
                 VStack(spacing: Space.s3) {
                     Text("無法讀取練習進度，原有紀錄未被覆寫。")
@@ -176,10 +185,13 @@ struct ScenePracticeView: View {
     }
 
     private func startPractice(isRetry: Bool = false) {
-        guard self.session == nil, let user,
-              let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId)
-        else { return }
-        guard scene.media.isReady else { self.dismiss()
+        guard self.session == nil else { return }
+        guard let user, let scene = (self.catalog ?? SceneLibrary.shared.catalog).scene(self.sceneId) else {
+            self.sceneUnavailable = true
+            return
+        }
+        guard scene.media.isReady, scene.canPractise(LiveEffectiveEntitlement.shared.tier) else {
+            self.dismiss()
             return
         }
         let store = self.progressStore

@@ -82,12 +82,17 @@ private struct SceneDestination: View {
     let user: SessionUser?
 
     var body: some View {
-        switch self.route {
-        case .sceneList: SceneListView(user: self.user)
-        case let .sceneDetail(id): SceneDetailView(sceneId: id, user: self.user)
-        case let .scenePractice(id, route): ScenePracticeView(sceneId: id, routeId: route, user: self.user)
-        case let .sceneWord(id, scene): WordDetailView(id: id, fromScene: scene)
-        default: EmptyView()
+        if case let .sceneWord(id, scene) = self.route {
+            WordDetailView(id: id, fromScene: scene)
+        } else {
+            SceneCacheGate(ready: SceneLibrary.shared.cacheReady) {
+                switch self.route {
+                case .sceneList: SceneListView(user: self.user)
+                case let .sceneDetail(id): SceneDetailView(sceneId: id, user: self.user)
+                case let .scenePractice(id, route): ScenePracticeView(sceneId: id, routeId: route, user: self.user)
+                default: EmptyView()
+                }
+            }
         }
     }
 }

@@ -110,6 +110,17 @@ struct SceneLibraryTests {
         #expect(try Data(contentsOf: path) == bank.package.data)
     }
 
+    @Test
+    func cacheIsReadyOnlyAfterTheSavedCatalogueIsLoaded() async {
+        defer { self.cleanUp() }
+        self.network.isConnected = false
+        let library = self.library()
+        #expect(!library.cacheReady)
+        await library.refresh(destination: .japan, tier: .free)
+        #expect(library.cacheReady)
+        #expect(self.ready(library) == ["taxi r1"])
+    }
+
     // MARK: - Which catalogue
 
     @Test
