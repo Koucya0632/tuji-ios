@@ -24,13 +24,15 @@ final class HostModel {
 
     init() {
         let icBalance = ProcessInfo.processInfo.arguments.contains("icBalance")
-        let name = icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
+        let wardResidence = ProcessInfo.processInfo.arguments.contains("wardResidence")
+        let name = wardResidence ? "ward-move02-candidate" : icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
         let url = Bundle.main.url(forResource: name, withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
-        let expected = icBalance ? "445caeed20a4e0c8ce58f3ee0cae225df0b43a4e8e56e3d07a2e46df51796141"
+        let expected = wardResidence ? "b932c25de6519b300ed674dbd57b93cbed53ba357c5ad19dae7a9a74f69d14a9"
+            : icBalance ? "445caeed20a4e0c8ce58f3ee0cae225df0b43a4e8e56e3d07a2e46df51796141"
             : "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53"
         precondition(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() == expected)
-        if !icBalance {
+        if !icBalance && !wardResidence {
             do { _ = try JSONDecoder().decode(PracticeScene.self, from: bytes)
                 fatalError("raw fixture unexpectedly decoded")
             } catch let DecodingError.keyNotFound(key, _) { precondition(key.stringValue == "wordIds") }
@@ -38,7 +40,17 @@ final class HostModel {
         }
         var obj = try! JSONSerialization.jsonObject(with: bytes) as! [String: Any]
         var qs = obj["questions"] as! [[String: Any]]
-        if icBalance {
+        if wardResidence {
+            qs = qs.filter { ($0["id"] as? String) == "ward-office-move-in.move-02" }
+            precondition(qs.count == 1)
+            var phrasings = qs[0]["phrasings"] as! [[String: Any]]
+            for index in phrasings.indices {
+                precondition(phrasings[index]["role"] == nil)
+                // Test-only scaffolding; not an approval of the missing role order.
+                phrasings[index]["role"] = index == 0 ? "first" : "review"
+            }
+            qs[0]["phrasings"] = phrasings
+        } else if icBalance {
             qs = qs.filter { ($0["id"] as? String) == "ic-card-top-up.topup-05" }
             precondition(qs.count == 1 && qs[0]["wordIds"] == nil)
             // Test-only scaffold: the candidate still has unresolved vocabulary dependencies.
