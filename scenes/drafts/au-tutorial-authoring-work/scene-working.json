@@ -325,6 +325,10 @@
         "text": "Friday, five p.m.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-tutorial.tutorial-04.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "老師將說明這份作業的截止時間，時間以雪梨當地時間為準。",
+        "zh-Hans": "老师将说明这份作业的截止时间，时间以悉尼当地时间为准。"
       }
     },
     {

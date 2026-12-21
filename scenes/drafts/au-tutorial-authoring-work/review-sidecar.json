@@ -1810,5 +1810,12 @@
     "historical_scene_sha256": "3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7",
     "current_scene_sha256": "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53",
     "scope": "fixed tutor and action content proposal only; user, UI, rights and release scope not expanded"
+  },
+  "deadline_before_question_2026_12_22": {
+    "question_id": "au-tutorial.tutorial-04",
+    "scene_before_sha256": "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53",
+    "scene_after_sha256": "31e6e109dcb81370b94e119303b63a0b23900fcba4c37899728e262d97358c2f",
+    "receipt_version_sha256": "590d285916928d8c6b8876482aefb046e9962ca4b7f81abb4d1d8115cae3330c",
+    "scope": "逐字承接已採題前中性時區；確認步驟與實際 UI 尚待驗。"
   }
 }

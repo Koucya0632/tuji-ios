@@ -1,8 +1,8 @@
 # au-tutorial：結構化內容工作包
 
-**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 3 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的可編輯 schema 4 稿；題前／答後、日文字幕、歷史版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不得把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定來源 SHA `b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a`、原始題級收件 SHA `40e57e89305d204bedc8c8fb1f86f730e2fc67fb3697f3b945dd2e9cba7a9f21`、隔離候選 SHA `f86ed1fb708374defb54c6b013831398f433df681a5151997a660a0ada66bcaf`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。以校準整合 v2 為基準，04 僅星期五下午五點（雪梨時間）且不帶舊具體日期；四題為動作，無口語回應不得捏造；tutor 非現行角色。
+固定來源 SHA `b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a`、原始題級收件 SHA `40e57e89305d204bedc8c8fb1f86f730e2fc67fb3697f3b945dd2e9cba7a9f21`、隔離候選 SHA `f86ed1fb708374defb54c6b013831398f433df681a5151997a660a0ada66bcaf`。本包六題依同版來源核對正選及繁簡選項、問法和音軌；tutorial 以已採校準整合 v2 為準，不混為其他 30 場。日文字幕收件僅限各自對應音軌及版本，不擴大為日文選項、介面或視覺採用；候選日文選項與說明保留側車，未填入正式形狀稿。以校準整合 v2 為基準，04 僅星期五下午五點（雪梨時間）且不帶舊具體日期；四題為動作，無口語回應不得捏造；tutor 已按下述來源作工作稿角色整合。
 
 **以下為 12/18 回覆前歷史紀錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅為目標格式與新場初版，不代表可發布。目標客群及權益沿隔離候選，仍需正式核定；title、summary 尚未填；一題已有 wordIds 工作候選，其餘未填。五場以 `tuji-track-sha256` 為內部音軌綁定而非正式問法 ID，未假定其可用作正式 ID，完整綁定留側車／音訊證據；需要產品確認 ID 與進度。原題 ID 不變。舊例及待決內容不得視為產品定案；題前不得提前展示答案或答後個案。
 
@@ -21,7 +21,7 @@
 
 ### 圖鑑詞條工作候選（待獨立複核）
 
-本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `077dedd94c2cc6e67efaa77eeb70b12d37f80ea6abf93ed5e11804e03ece5cbb`，現行 `8d92c4ee3c4863a35286e0dee0dd33d3a5f46f8fe703c3d5468a4caca14887d5`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `77a62e9d508adfa52311e8bbe40af2711351622749f531a0676245750cfccc5c`，exit 1，29 行，仍未通過。
+本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `077dedd94c2cc6e67efaa77eeb70b12d37f80ea6abf93ed5e11804e03ece5cbb`，當時版本 `8d92c4ee3c4863a35286e0dee0dd33d3a5f46f8fe703c3d5468a4caca14887d5`。既有日誌與舊審查僅適用歷史版本。以當時工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `77a62e9d508adfa52311e8bbe40af2711351622749f531a0676245750cfccc5c`，exit 1，29 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
 
@@ -31,12 +31,20 @@
 
 ## 2026-12-18 標題摘要
 
-使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `8d92c4ee3c4863a35286e0dee0dd33d3a5f46f8fe703c3d5468a4caca14887d5`，現行 SHA `3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `7b8365da62c38b6351fffcebe20a1cfab2c0117eb54072f488c91791863856c3`，exit 1。不可發布，待獨立複核。
+使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `8d92c4ee3c4863a35286e0dee0dd33d3a5f46f8fe703c3d5468a4caca14887d5`，當時 SHA `3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `7b8365da62c38b6351fffcebe20a1cfab2c0117eb54072f488c91791863856c3`，exit 1。不可發布，待獨立複核。
 
 ## 2026-12-21 導師角色及動作整合至工作稿
 
-現行 [scene-working.json](scene-working.json) SHA `8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53`，與兩端測試使用的[固定候選](../au-tutorial-tutor-actions-isolated-2026-12-20/candidate-schema4.json) bytes 相同；較早 `3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7` 及此前工作稿 pin 為歷史，原稿保存在 [scene-before.json](tutor-actions-integrated-2026-12-21/scene-before.json)。schema 4 僅是工作稿，正式 index、內建內容及 App shelf 未動。
+當時 [scene-after.json](tutor-actions-integrated-2026-12-21/scene-after.json) SHA `8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53`，與兩端測試使用的[固定候選](../au-tutorial-tutor-actions-isolated-2026-12-20/candidate-schema4.json) bytes 相同；較早 `3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7` 及此前工作稿 pin 為歷史，原稿保存在 [scene-before.json](tutor-actions-integrated-2026-12-21/scene-before.json)。schema 4 僅是工作稿，正式 index、內建內容及 App shelf 未動。
 
 18 句 `tutor` 對應原始逐句文字、聲線及音檔 SHA；01、02、03、05 四個動作提示取同版已收件正選的繁簡原文，是內容編製安排，不表示用戶另行核准新欄位、App 時序或實際動作成功。04／06 保留原口說；沒有虛構動作音訊或英文文案。使用者已表示母語審查通過，既有音訊接受／免重聽仍按原範圍，不擴為新整合版的聲音權利、UI、設備或發布驗收。
 
-[可逆差異與來源](tutor-actions-integrated-2026-12-21/evidence.json) SHA `8243df9373b89ddbe616889c7c3cd37705634c9a6c224144ea13156ee453162d`；現行側車 SHA `04a71ce7f36a2d414e9960dd05eed9e4d36d5d7c4d00bfdf92f282a72fd32002`，舊證據與 pin 皆為各自歷史版本。反向移除 18 個 speaker、還原四個空口說及 schema 3 後等於舊稿；38 個既有音檔 bytes 均保留。固定驗證器在相同全部可用音檔、未提供詞表的臨時環境實跑，[前](tutor-actions-integrated-2026-12-21/validator-before.log)／[後](tutor-actions-integrated-2026-12-21/validator-after.log)均 exit 1，分別 27／5 條問題；後版仍缺 01、02、04、05、06 的詞條，03 的既有 `student-portal` 保留。此結果不驗詞條內容、權利、實際音質或發布。
+[可逆差異與來源](tutor-actions-integrated-2026-12-21/evidence.json) SHA `8243df9373b89ddbe616889c7c3cd37705634c9a6c224144ea13156ee453162d`；當時側車 SHA `04a71ce7f36a2d414e9960dd05eed9e4d36d5d7c4d00bfdf92f282a72fd32002`，舊證據與 pin 皆為各自歷史版本。反向移除 18 個 speaker、還原四個空口說及 schema 3 後等於舊稿；38 個既有音檔 bytes 均保留。固定驗證器在相同全部可用音檔、未提供詞表的臨時環境實跑，[前](tutor-actions-integrated-2026-12-21/validator-before.log)／[後](tutor-actions-integrated-2026-12-21/validator-after.log)均 exit 1，分別 27／5 條問題；後版仍缺 01、02、04、05、06 的詞條，03 的既有 `student-portal` 保留。此結果不驗詞條內容、權利、實際音質或發布。
+
+## 2026-12-22 截止時間題前情境
+
+現行工作稿 SHA `31e6e109dcb81370b94e119303b63a0b23900fcba4c37899728e262d97358c2f`；側車 SHA `4291be4fc5499c4bb992687f5dd7ab8e67971c195810b856a31dea9968596022`。04 題 `beforeQuestion` 逐字承接已採題版的繁簡題前情境，交代雪梨當地時間；三句皆問截止時間，三個選項均依此時區，前提不含星期或時刻，不能由此直接判定正選。原題、問法、音、詞條和其他內容不變。
+
+[固定來源與可逆驗證](reviewed-deadline-before-question-2026-12-22/evidence.json) 保留原題收件、舊稿與音檔 hash；`verify.py` 可驗原件、三句、前提、反向差異與 38 檔 bytes。使用固定驗證器及所有現有音檔前後驗證均未通過，日誌見同目錄；仍缺五題 wordIds，未聲稱可發布。舊 `8ea87…` 及兩端測試只證歷史版本。
+
+靜態程式顯示兩端皆先顯題前情境、明確確認後才進入問句與選項；iOS 確認後不持續顯示，Android 確認後仍顯示。這是新增確認步驟，實際裝置、無障礙與操作體驗尚待驗證，不能視為使用者已驗收 UI；不擴大音訊與權利決議。schema 4 shelf 仍關，正式索引和內建資源未改。
