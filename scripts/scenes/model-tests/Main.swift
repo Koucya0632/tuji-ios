@@ -83,6 +83,49 @@ struct Main {
                 from: JSONSerialization.data(withJSONObject: json)
             )
         }
+        // Context-only illustrations are passive and valid only on schema 4 listening.
+        var passiveContextJSON = sceneJSON
+        passiveContextJSON.removeValue(forKey: "stage")
+        var passiveContextQuestion = question("s.context", includeSafety: false)
+        var passiveContextPhrasings = passiveContextQuestion["phrasings"] as! [[String: Any]]
+        let passiveContextScreen: [String: Any] = [
+            "heading": "Example app", "interaction": "context-only",
+            "buttons": [
+                ["choiceId": "a", "text": "Clock in"],
+                ["choiceId": "b", "text": "Roster"],
+                ["choiceId": "c", "text": "Help"]
+            ]
+        ]
+        passiveContextPhrasings[0]["screen"] = passiveContextScreen
+        passiveContextQuestion["phrasings"] = passiveContextPhrasings
+        passiveContextJSON["questions"] = [passiveContextQuestion]
+        let passiveContextScene = try decode(passiveContextJSON)
+        check(passiveContextScene.questions[0].phrasings[0].screen?.interaction == .contextOnly, "context decode")
+        check(passiveContextScene.questions[0].phrasings[1].screen == nil, "review no screen")
+        for version in [3, 5] {
+            var invalid = passiveContextJSON
+            invalid["schemaVersion"] = version
+            do { _ = try decode(invalid)
+                fatalError("accepted context version")
+            } catch is DecodingError {}
+        }
+        var passiveBadContext = passiveContextScreen
+        passiveBadContext["choiceOrder"] = ["a", "b", "c"]
+        passiveContextPhrasings[0]["screen"] = passiveBadContext
+        passiveContextQuestion["phrasings"] = passiveContextPhrasings
+        var passiveBadContextJSON = passiveContextJSON
+        passiveBadContextJSON["questions"] = [passiveContextQuestion]
+        do { _ = try decode(passiveBadContextJSON)
+            fatalError("accepted context choice order")
+        } catch is DecodingError {}
+        passiveBadContext.removeValue(forKey: "choiceOrder")
+        passiveBadContext["buttons"] = [["choiceId": "a", "text": "One"], ["choiceId": "a", "text": "Two"]]
+        passiveContextPhrasings[0]["screen"] = passiveBadContext
+        passiveContextQuestion["phrasings"] = passiveContextPhrasings
+        passiveBadContextJSON["questions"] = [passiveContextQuestion]
+        do { _ = try decode(passiveBadContextJSON)
+            fatalError("accepted duplicate context choices")
+        } catch is DecodingError {}
         // Read-only screens show separate localized choices in per-phrasing order.
         var readOnlyJSON = sceneJSON
         readOnlyJSON.removeValue(forKey: "stage")

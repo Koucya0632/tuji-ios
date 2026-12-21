@@ -92,13 +92,6 @@ extension SceneQuestion {
         self.kind == .listening ? self.correctChoice?.text : self.goal
     }
 
-    /// The line 進店前看一眼 shows and plays: the first practice's, or for a
-    /// screen with nothing said over it, the first phrasing that does speak.
-    var lookLine: SpokenLine? {
-        (self.phrasings.filter { $0.role == .first } + self.phrasings.filter { $0.role == .review })
-            .lazy.compactMap(\.spoken).first
-    }
-
     var correctChoice: SceneChoice? {
         self.choices.first(where: \.correct)
     }

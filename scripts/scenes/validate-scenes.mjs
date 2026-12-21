@@ -65,7 +65,7 @@ function checkScreen(where, screen, question, schemaVersion) {
     problem(where, "screen.detail must be a non-empty string or left out");
   }
   if (!Array.isArray(screen.buttons)) return problem(where, "screen.buttons must be an array");
-  if (!isAbsent(screen.interaction) && screen.interaction !== "read-only") problem(where, "unknown screen interaction");
+  if (!isAbsent(screen.interaction) && !["read-only", "context-only"].includes(screen.interaction)) problem(where, "unknown screen interaction");
   if (screen.interaction === "read-only") {
     if (schemaVersion !== 4) problem(where, "read-only screen requires schema 4");
     if (question.kind !== "screen") problem(where, "read-only screen requires a screen question");
@@ -76,6 +76,18 @@ function checkScreen(where, screen, question, schemaVersion) {
     const order = screen.choiceOrder;
     const ids = Array.isArray(question.choices) ? question.choices.map(c => c?.id) : [];
     if (!Array.isArray(order) || order.some(id => !isString(id)) || order.length !== ids.length || new Set(order).size !== order.length || order.some(id => !ids.includes(id))) problem(where, "read-only screen choiceOrder must cover choices exactly once");
+    return;
+  }
+  if (screen.interaction === "context-only") {
+    if (schemaVersion !== 4 || question.kind !== "listening") problem(where, "context-only screen requires schema 4 listening");
+    if (isString(screen.heading) && screen.heading.trim() === "") problem(where, "context-only screen heading must be nonblank");
+    if (isString(screen.detail) && screen.detail.trim() === "") problem(where, "context-only screen detail must be nonblank");
+    if (!isAbsent(screen.choiceOrder)) problem(where, "context-only screen cannot use choiceOrder");
+    const ids = Array.isArray(question.choices) ? question.choices.map(c => c?.id) : [];
+    const buttons = screen.buttons.map(b => b?.choiceId);
+    if (!ids.length || ids.some(id => !isString(id) || !id.trim()) || new Set(ids).size !== ids.length || buttons.length !== ids.length || new Set(buttons).size !== buttons.length || buttons.some(id => !ids.includes(id))) problem(where, "context-only screen buttons must cover distinct choices exactly once");
+    if (screen.buttons.some(b => !isString(b?.text) || !b.text.trim())) problem(where, "context-only screen button text must be nonblank");
+    if (!Array.isArray(question.choices) || question.choices.filter(c => c?.correct === true).length !== 1) problem(where, "context-only screen requires one correct choice");
     return;
   }
   if (!isAbsent(screen.choiceOrder)) problem(where, "choiceOrder requires read-only screen");
@@ -111,7 +123,7 @@ function checkPhrasing(question, p, schemaVersion) {
   if (!isAbsent(p.screen)) checkScreen(where, p.screen, question, schemaVersion);
   if (question.kind === "listening") {
     if (!isSpoken) problem(where, "a listening phrasing needs text, voice and audio");
-    if (!isAbsent(p.screen)) problem(where, "a listening phrasing has no screen");
+    if (!isAbsent(p.screen) && p.screen?.interaction !== "context-only") problem(where, "a listening phrasing has no screen unless context-only");
   } else if (question.kind === "screen" && isAbsent(p.screen)) {
     problem(where, "a screen phrasing needs a screen");
   }
@@ -142,6 +154,7 @@ function hasDistinctSilentReadOnlyScreens(scene, question, phrasings) {
 
 function checkQuestion(scene, q, ids, copy) {
   const where = q?.id ?? `${scene.id}.questions[?]`;
+  if (Array.isArray(q?.phrasings) && q.phrasings.some(p => p?.screen?.interaction === "context-only") && scene.stage?.steps?.[q.id] != null) problem(where, "context-only screen cannot use a staged question");
   if (Array.isArray(q?.phrasings) && q.phrasings.some(p => p?.screen?.interaction === "read-only")) {
     if (scene.stage?.steps?.[q.id]?.machine != null) problem(where, "read-only screen cannot use a staged machine");
     if (!Array.isArray(q.choices) || q.choices.filter(c => c?.correct === true).length !== 1) problem(where, "read-only screen requires exactly one correct choice");

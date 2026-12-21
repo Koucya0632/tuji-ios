@@ -13,6 +13,21 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["LEGACY_GOAL"].exists)
     }
 
+    func testContextOnlyProtectsPreviewAndRecapWithoutWordReveal() {
+        let app = XCUIApplication()
+        app.launchArguments = ["protectedViews", "contextOnly"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["問題の内容は練習中に表示されます"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["保護された問題"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_DETAIL"].exists)
+        XCTAssertFalse(app.staticTexts["SECRET_GOAL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_DETAIL"].exists)
+        XCTAssertTrue(app.staticTexts["LEGACY_GOAL"].exists)
+        XCTAssertTrue(app.staticTexts["protected-no-line"].exists)
+        XCTAssertTrue(app.staticTexts["protected-no-meaning"].exists)
+        XCTAssertTrue(app.staticTexts["legacy-line"].exists)
+    }
+
     func testProtectedWordsOnlyAfterCorrectAndResetOnNext() {
         let app = XCUIApplication()
         app.launchArguments.append("protectedWords")
@@ -45,6 +60,56 @@ final class ScenePracticeUITests: XCTestCase {
 
     func testReviewSimplified() {
         runFlow(review: true, hans: true)
+    }
+
+    func testContextOnlyFirstWrongThenCorrect() {
+        let app = XCUIApplication()
+        app.launchArguments.append("contextOnly")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["已登入虛構 app"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["Clock in"].exists)
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.staticTexts["Clock in"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Roster"].exists)
+        XCTAssertTrue(app.staticTexts["Help"].exists)
+        XCTAssertFalse(app.buttons["Clock in"].exists)
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+        app.buttons["scene-choice-b"].tap()
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+        app.buttons["scene-choice-a"].tap()
+        XCTAssertTrue(app.staticTexts["scene-context-demonstrated"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["scene-context-demonstrated"].isHittable)
+        app.buttons["scene-next"].tap()
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
+        XCTAssertFalse(app.staticTexts["Clock in"].exists)
+    }
+
+    func testContextOnlyNoticeLanguages() {
+        for (argument, notice) in [
+            ("hans", "示意画面，无法操作"),
+            ("english", "Illustration only; not interactive"),
+            ("japanese", "操作できない画面の例です")
+        ] {
+            let app = XCUIApplication()
+            app.launchArguments = ["contextOnly", argument]
+            app.launch()
+            XCTAssertTrue(app.buttons["scene-before-question-start"].waitForExistence(timeout: 10))
+            app.buttons["scene-before-question-start"].tap()
+            XCTAssertTrue(app.staticTexts[notice].waitForExistence(timeout: 5))
+            XCTAssertFalse(app.buttons["Clock in"].exists)
+            app.terminate()
+        }
+    }
+
+    func testContextOnlyReviewWithoutScreen() {
+        let app = XCUIApplication()
+        app.launchArguments += ["contextOnly", "review"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["已登入虛構 app"].waitForExistence(timeout: 10))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-a"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Clock in"].exists)
+        XCTAssertFalse(app.staticTexts["scene-context-demonstrated"].exists)
     }
 
     func testReadOnlyFirstChoiceOrder() {

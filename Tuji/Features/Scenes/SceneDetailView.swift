@@ -235,7 +235,7 @@ struct SceneDetailView: View {
                 SceneProtectedDetail(question: question, language: self.language) {
                     HStack(spacing: Space.s2) {
                         SceneSpeakerTag(speaker: question.lookSpeaker)
-                        if let meaning = question.meaning {
+                        if let meaning = question.previewMeaning {
                             Text(verbatim: meaning.resolved(self.language))
                                 .font(.tujiBodySm(.strong))
                                 .foregroundStyle(.tujiInk2)

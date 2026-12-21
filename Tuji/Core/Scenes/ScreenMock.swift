@@ -11,6 +11,7 @@ import Foundation
 nonisolated struct ScreenMock: Hashable, Decodable {
     enum Interaction: String, Hashable, Decodable {
         case readOnly = "read-only"
+        case contextOnly = "context-only"
     }
 
     struct Button: Hashable, Decodable {

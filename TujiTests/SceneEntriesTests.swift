@@ -185,6 +185,30 @@ struct SceneLinksTests {
     }
 
     @Test
+    func contextOnlyQuestionHidesPreviewLinesAndReverseLinks() throws {
+        let buttonJSON = #"{"heading":"Example","interaction":"context-only","buttons":[{"choiceId":"a","text":"Clock in"},{"choiceId":"b","text":"Roster"},{"choiceId":"c","text":"Help"}]}"#
+        var q = Build.question("context.q0", words: ["secret"])
+        let range = try #require(q.range(of: #""screen":null"#))
+        q.replaceSubrange(range, with: #""screen":"# + buttonJSON)
+        let json = """
+        {"schemaVersion":4,"id":"context","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"free",
+         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
+         "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},"questions":[\(q)]}
+        """
+        let context = try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        let question = try #require(context.questions.first)
+        #expect(question.hidesPreviewContent)
+        #expect(question.lookLine == nil)
+        #expect(question.previewMeaning == nil)
+        #expect(question.meaning != nil) // The answer remains available to the resolved view.
+        let catalog = SceneCatalog(scenes: [context, Build.scene("ordinary", words: [["secret"]])])
+        #expect(SceneLinks.mentions(of: "secret", in: catalog, excluding: nil).map(\.scene.id.rawValue) == ["ordinary"])
+        #expect(SceneLinks.scenes(forTopic: "topic", topicOf: ["secret": "topic"], in: catalog)
+            .map(\.id.rawValue) == ["ordinary"])
+    }
+
+    @Test
     func wordRevealIsSchemaFourOnlyAndUnknownValuesFailClosed() throws {
         #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0]
             .wordReveal == .afterResolution)

@@ -26,7 +26,9 @@ final class HostModel {
             qs[i]["wordIds"] = [String]()
         }
         if ProcessInfo.processInfo.arguments.contains("protectedViews") {
-            qs[0]["wordReveal"] = "afterResolution"
+            if !ProcessInfo.processInfo.arguments.contains("contextOnly") {
+                qs[0]["wordReveal"] = "afterResolution"
+            }
             qs[0]["goal"] = ["zh-Hant": "SECRET_GOAL", "zh-Hans": "SECRET_GOAL"]
             qs[1]["goal"] = ["zh-Hant": "LEGACY_GOAL", "zh-Hans": "LEGACY_GOAL"]
         }
@@ -35,6 +37,20 @@ final class HostModel {
                 qs[index]["wordIds"] = ["SECRET_WORD_\(index)"]
                 qs[index]["wordReveal"] = "afterResolution"
             }
+        }
+        if ProcessInfo.processInfo.arguments.contains("contextOnly") {
+            qs[0]["beforeQuestion"] = ["zh-Hant": "已登入虛構 app", "zh-Hans": "已登录虚构 app"]
+            var phrasings = qs[0]["phrasings"] as! [[String: Any]]
+            phrasings[0]["screen"] = [
+                "heading": "Example app",
+                "interaction": "context-only",
+                "buttons": [
+                    ["choiceId": "a", "text": "Clock in"],
+                    ["choiceId": "b", "text": "Roster"],
+                    ["choiceId": "c", "text": "Help"]
+                ]
+            ]
+            qs[0]["phrasings"] = phrasings
         }
         if ProcessInfo.processInfo.arguments.contains("readOnly") {
             qs[0]["kind"] = "screen"
@@ -72,6 +88,8 @@ final class HostModel {
             }
         }
         if ProcessInfo.processInfo.arguments.contains("hans") { settings.current.uiLanguage = .zhHans }
+        if ProcessInfo.processInfo.arguments.contains("english") { settings.current.uiLanguage = .en }
+        if ProcessInfo.processInfo.arguments.contains("japanese") { settings.current.uiLanguage = .ja }
         session = ScenePracticeSession(scene: scene, store: store)
     }
 
@@ -103,6 +121,13 @@ struct IsolatedSceneHost: App {
                         }
                         SceneProtectedDetail(question: model.session.scene.questions[1], language: .ja) {
                             Text("LEGACY_DETAIL")
+                        }
+                        if ProcessInfo.processInfo.arguments.contains("contextOnly") {
+                            Text(model.session.scene.questions[0].lookLine == nil ? "protected-no-line" : "leaked-line")
+                            Text(model.session.scene.questions[0]
+                                .previewMeaning == nil ? "protected-no-meaning" : "leaked-meaning")
+                            Text(model.session.scene.questions[1]
+                                .lookLine == nil ? "missing-legacy-line" : "legacy-line")
                         }
                         SceneWalkRecapGoalText(question: model.session.scene.questions[0], language: .ja)
                         SceneWalkRecapGoalText(question: model.session.scene.questions[1], language: .ja)

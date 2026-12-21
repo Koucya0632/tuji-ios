@@ -7,7 +7,7 @@ struct SceneProtectedDetail<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        if question.wordReveal == nil {
+        if !question.hidesPreviewContent {
             self.content()
         } else {
             Text(verbatim: question.protectedDetailLabel(self.language))
@@ -23,7 +23,7 @@ struct SceneWalkRecapGoalText: View {
     let language: UILanguage
 
     var body: some View {
-        Text(verbatim: self.question.wordReveal == nil
+        Text(verbatim: !self.question.hidesPreviewContent
             ? self.question.goal.resolved(self.language) : self.question.protectedRecapLabel(self.language))
     }
 }

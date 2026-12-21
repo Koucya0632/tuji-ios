@@ -115,3 +115,56 @@ struct ScreenMockThumbnail: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+/// A non-interactive contextual illustration; it never receives answer callbacks.
+struct SceneContextScreenView: View {
+    let screen: ScreenMock
+    let demonstratedChoiceID: String?
+    let language: UILanguage
+
+    static func notice(_ language: UILanguage) -> String {
+        switch language {
+        case .zhHant: "示意畫面，無法操作"
+        case .zhHans: "示意画面，无法操作"
+        case .en: "Illustration only; not interactive"
+        case .ja: "操作できない画面の例です"
+        }
+    }
+
+    static func demonstrated(_ language: UILanguage) -> String {
+        switch language {
+        case .zhHant: "示範操作"
+        case .zhHans: "示范操作"
+        case .en: "Example action"
+        case .ja: "操作例"
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: Self.notice(self.language)).font(.tujiLabel)
+            Text(verbatim: self.screen.heading).font(.tujiBodySm(.strong))
+            if let detail = self.screen.detail { Text(verbatim: detail).font(.tujiBody(.strong)) }
+            ForEach(self.screen.buttons, id: \.choiceId) { item in
+                let selected = self.demonstratedChoiceID == item.choiceId
+                HStack {
+                    Text(verbatim: item.text).font(.tujiBody(.strong))
+                    Spacer()
+                    if selected {
+                        Text(verbatim: Self.demonstrated(self.language))
+                            .font(.tujiLabel)
+                            .accessibilityIdentifier("scene-context-demonstrated")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(12)
+                .overlay(Rectangle().strokeBorder(
+                    selected ? Color.tujiAccumulation : Color.tujiRule,
+                    lineWidth: selected ? 3 : 1
+                ))
+            }
+        }
+        .padding(14)
+        .background(.tujiPaper2)
+    }
+}

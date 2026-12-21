@@ -235,7 +235,7 @@ struct WordSceneSection: View {
                                 .font(.scene(17))
                                 .foregroundStyle(.tujiInk)
                         }
-                        if let meaning = question.meaning {
+                        if let meaning = question.previewMeaning {
                             Text(verbatim: meaning.resolved(language))
                                 .font(.tujiBodySm(.strong))
                                 .foregroundStyle(.tujiInk3)

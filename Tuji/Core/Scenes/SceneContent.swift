@@ -206,6 +206,27 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                             debugDescription: "read-only screen requires schema 4, no buttons and a complete choiceOrder"
                         )
                     }
+                } else if screen.interaction == .contextOnly {
+                    let choiceIDs = question.choices.map(\.id)
+                    let buttonIDs = screen.buttons.map(\.choiceId)
+                    guard self.schemaVersion == 4, question.kind == .listening,
+                          self.stage?.steps[question.id.rawValue] == nil,
+                          !screen.heading.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                          screen.detail.map({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) ?? true,
+                          screen.choiceOrder == nil, !choiceIDs.isEmpty,
+                          choiceIDs.allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
+                          Set(choiceIDs).count == choiceIDs.count,
+                          question.choices.filter(\.correct).count == 1,
+                          buttonIDs.count == choiceIDs.count, Set(buttonIDs).count == buttonIDs.count,
+                          Set(buttonIDs) == Set(choiceIDs),
+                          screen.buttons
+                          .allSatisfy({ !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+                    else {
+                        throw DecodingError.dataCorruptedError(
+                            forKey: .questions, in: c,
+                            debugDescription: "context-only requires schema 4 listening, distinct complete noninteractive items"
+                        )
+                    }
                 } else if screen.choiceOrder != nil {
                     throw DecodingError.dataCorruptedError(
                         forKey: .questions, in: c,
@@ -452,6 +473,22 @@ nonisolated struct SceneQuestion: Identifiable, Hashable, Decodable {
     let wordIds: [String]
     enum WordReveal: String, Decodable { case afterResolution }
     let wordReveal: WordReveal?
+
+    /// Preview surfaces must not reveal the answer or its playback before practice.
+    var hidesPreviewContent: Bool {
+        self.wordReveal != nil || self.phrasings.contains { $0.screen?.interaction == .contextOnly }
+    }
+
+    var previewMeaning: LocalizedText? {
+        guard !self.hidesPreviewContent else { return nil }
+        return self.kind == .listening ? self.choices.first(where: \.correct)?.text : self.goal
+    }
+
+    var lookLine: SpokenLine? {
+        guard !self.hidesPreviewContent else { return nil }
+        return (self.phrasings.filter { $0.role == .first } + self.phrasings.filter { $0.role == .review })
+            .lazy.compactMap(\.spoken).first
+    }
 
     func protectedDetailLabel(_ language: UILanguage) -> String {
         switch language {

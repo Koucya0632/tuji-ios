@@ -307,29 +307,51 @@ struct ScenePracticeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(Space.s3)
             }
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    switch question.kind {
-                    case .listening:
-                        if revealed {
-                            self.revealPanel(question, step: step, session: session)
-                        } else if let line = step.phrasing.spoken {
-                            self.listenPanel(line, step: step, session: session)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        switch question.kind {
+                        case .listening:
+                            if let screen = step.phrasing.screen, screen.interaction == .contextOnly {
+                                SceneContextScreenView(
+                                    screen: screen,
+                                    demonstratedChoiceID: revealed ? question.correctChoice?.id : nil,
+                                    language: self.language
+                                )
+                                .padding(.bottom, Space.s3)
+                                .id("context-screen")
+                            }
+                            if revealed {
+                                self.revealPanel(question, step: step, session: session)
+                            } else if let line = step.phrasing.spoken {
+                                self.listenPanel(line, step: step, session: session)
+                            }
+                            Text(step.phrasing.speaker.asking)
+                                .font(.tujiH3)
+                                .foregroundStyle(.tujiInk)
+                                .padding(.horizontal, Space.s2)
+                                .padding(.top, 20)
+                            self.choices(question, step: step, tried: tried, revealed: revealed, session: session)
+                                .padding(.top, Space.s3)
+                        case .screen:
+                            self.screenQuestion(
+                                question,
+                                step: step,
+                                tried: tried,
+                                revealed: revealed,
+                                session: session
+                            )
                         }
-                        Text(step.phrasing.speaker.asking)
-                            .font(.tujiH3)
-                            .foregroundStyle(.tujiInk)
-                            .padding(.horizontal, Space.s2)
-                            .padding(.top, 20)
-                        self.choices(question, step: step, tried: tried, revealed: revealed, session: session)
-                            .padding(.top, Space.s3)
-                    case .screen:
-                        self.screenQuestion(question, step: step, tried: tried, revealed: revealed, session: session)
+                    }
+                    .padding(.horizontal, Space.s3)
+                    .padding(.top, Space.s3)
+                    .padding(.bottom, Space.s4)
+                }
+                .onChange(of: revealed) { _, didReveal in
+                    if didReveal, step.phrasing.screen?.interaction == .contextOnly {
+                        proxy.scrollTo("context-screen", anchor: .top)
                     }
                 }
-                .padding(.horizontal, Space.s3)
-                .padding(.top, Space.s3)
-                .padding(.bottom, Space.s4)
             }
             if revealed {
                 let last = session.position?.current == session.position?.total
