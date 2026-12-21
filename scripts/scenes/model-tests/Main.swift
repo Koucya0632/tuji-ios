@@ -522,6 +522,41 @@ struct Main {
                 fatalError("non-schema4 accepted stationStaff")
             } catch is DecodingError {}
         }
+        for (wire, expected) in [("driver", Phrasing.Speaker.driver), ("announcement", .announcement)] {
+            var transportJSON = sceneJSON
+            var transportQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
+            var transportPhrasings = transportQuestions[0]["phrasings"] as! [[String: Any]]
+            for i in transportPhrasings.indices {
+                transportPhrasings[i]["speaker"] = wire
+            }
+            transportQuestions[0]["phrasings"] = transportPhrasings
+            transportJSON["questions"] = transportQuestions
+            let scene = try decode(transportJSON)
+            check(scene.hasUnsupportedWalkSpeaker, "transport speaker must reject walk")
+            let q = scene.questions[0]
+            check(q.firstPhrasing?.speaker == expected, "first transport speaker missing")
+            check(
+                q.phrasings.filter { $0.role == .review }.allSatisfy { $0.speaker == expected },
+                "review speaker missing"
+            )
+            check(
+                ScenePractice.phrasing(for: q, progress: QuestionProgress(), mode: .first)?.speaker == expected,
+                "first planner"
+            )
+            var due = QuestionProgress()
+            due.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
+            check(ScenePractice.phrasing(for: q, progress: due, mode: .review)?.speaker == expected, "review planner")
+            for schema in [3, 5] {
+                transportJSON["schemaVersion"] = schema
+                do { _ = try decode(transportJSON)
+                    fatalError("non-schema4 accepted transport role")
+                } catch is DecodingError {}
+            }
+        }
+        check(
+            Phrasing.Speaker.driver != .stationStaff && Phrasing.Speaker.announcement != .driver,
+            "distinct transport roles"
+        )
         check(Phrasing.Speaker.stationStaff != .staff, "stationStaff and staff must be distinct")
         check(Phrasing.Speaker.coworker != .manager, "coworker and manager must be distinct")
         check(Phrasing.Speaker.headTenant != .guest, "headTenant and guest must be distinct")

@@ -302,6 +302,20 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                 debugDescription: "stationStaff speaker requires schema 4"
             )
         }
+        try self.validateTransportSpeakers(c)
+    }
+
+    private func validateTransportSpeakers(_ c: KeyedDecodingContainer<CodingKeys>) throws {
+        if self.schemaVersion != 4,
+           self.questions
+           .contains(where: { $0.phrasings.contains(where: { $0.speaker == .driver || $0.speaker == .announcement }) })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "driver and announcement speakers require schema 4"
+            )
+        }
     }
 
     private func validateSafetyAndResponse(_ c: KeyedDecodingContainer<CodingKeys>) throws {
@@ -359,7 +373,8 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                     .contains {
                         $0.speaker == .lifeguard || $0.speaker == .customer || $0.speaker == .manager || $0
                             .speaker == .supervisor || $0.speaker == .guest || $0.speaker == .tutor || $0
-                            .speaker == .headTenant || $0.speaker == .coworker || $0.speaker == .stationStaff
+                            .speaker == .headTenant || $0.speaker == .coworker || $0.speaker == .stationStaff || $0
+                            .speaker == .driver || $0.speaker == .announcement
                     }
             }
     }
@@ -446,6 +461,8 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         case headTenant
         case coworker
         case stationStaff
+        case driver
+        case announcement
         case register
         case screen
     }

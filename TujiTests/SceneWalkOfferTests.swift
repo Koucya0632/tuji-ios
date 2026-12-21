@@ -238,6 +238,18 @@ struct SceneWalkOfferTests {
     }
 
     @Test
+    func transportRolesNeverBecomeWalkPartners() {
+        for role in ["driver", "announcement"] {
+            let mixed = Self.scene("mixed-" + role, speakers: ["staff", role], schema: 4)
+            #expect(mixed.questions[0].phrasings[1].speaker.rawValue == role)
+            #expect(SceneWalkOffer.partner(of: mixed) == nil)
+            #expect(!SceneWalkOffer.canOffer(
+                Self.entry(available: 5), scene: mixed, hasLifetime: true, on: .done, finished: []
+            ))
+        }
+    }
+
+    @Test
     func stationStaffNeverBecomesAWalkPartner() {
         let mixed = Self.scene("mixed-stationStaff", speakers: ["staff", "stationStaff"], schema: 4)
         #expect(SceneWalkOffer.partner(of: mixed) == nil)
