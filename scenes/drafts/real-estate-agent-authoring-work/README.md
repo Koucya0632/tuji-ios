@@ -89,4 +89,11 @@ p1 實際清晰度與首練適用性未逐段聽審，非原始採用事實；�
 
 獨立複核後移除 real-estate-agent.budget 的角色提案，相關前提仍待確認；其餘三題保留。
 
-11 題用戶建議決定的現行主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；側車現行 SHA-256 44478464581b37b3c4f67769725ddef02ba82b758ed68f22153c2915efd6a5bd。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+11 題用戶建議決定的當時主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；當時側車 SHA-256 44478464581b37b3c4f67769725ddef02ba82b758ed68f22153c2915efd6a5bd。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
+
+
+### 清冊正常音訊資料（2026-12-21）
+
+依固定製音清冊與程式、逐句文字／聲線／檔案 SHA，為七題 p1/p2 共14段補 `normal`／無音床；這是製作設定，不證聲學速度或聽感。初期費用新候選不以舊題級收件外推為使用者已採用；guarantor 待決與原稿、角色、音檔、schema3/revision 均保留。來源未逐句明示說話身分，未填 speaker；題前後／盲測、素材權利、圖鑑及 UI 待驗，不可發布。
+
+[證據](reviewed-normal-integrated-2026-12-21/evidence.json) SHA `a8412b79b196a406301f1958dff1d9cf602d2a341b8871b57d3abe21f2e6ee03`；scene SHA `1c0d85325f0fd1f5cb697a22c6bfc62b72388c367ace64fe72ddb25f30594e6e`；sidecar SHA `b69d65300461fecccc2a7e1e5366b71d019ecc1b7be59b1a50d57c5972345866`。a2f8c9b 固定 validator 全部原音前／後 exit 1／1，79／51 項；先前 pin 與結果為歷史。

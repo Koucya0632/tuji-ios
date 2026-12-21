@@ -53,14 +53,18 @@
           "id": "real-estate-agent.move-in.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.move-in.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "ご入居はいつごろをご希望ですか。",
           "id": "real-estate-agent.move-in.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.move-in.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "ご入居の時期はいつごろをお考えですか。",
@@ -125,13 +129,17 @@
           "text": "家賃のご予算はいくらですか。",
           "id": "real-estate-agent.budget.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.budget.p1.mp3"
+          "audio": "real-estate-agent.budget.p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "月々の家賃はおいくらぐらいをお考えですか。",
           "id": "real-estate-agent.budget.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.budget.p2.mp3"
+          "audio": "real-estate-agent.budget.p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "家賃の予算を教えてください。",
@@ -195,13 +203,17 @@
           "text": "どちらの駅の近くがよろしいですか。",
           "id": "real-estate-agent.station.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.station.p1.mp3"
+          "audio": "real-estate-agent.station.p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "ご希望の駅はありますか。",
           "id": "real-estate-agent.station.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.station.p2.mp3"
+          "audio": "real-estate-agent.station.p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "何駅の近くでお探しですか。",
@@ -269,14 +281,18 @@
           "id": "real-estate-agent.layout.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.layout.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "ご希望の間取りはありますか。",
           "id": "real-estate-agent.layout.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.layout.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "どんな間取りのお部屋をお探しですか。",
@@ -341,13 +357,17 @@
           "text": "連帯保証人と保証会社、どちらを利用しますか。",
           "id": "real-estate-agent.guarantor.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.guarantor.p1.mp3"
+          "audio": "real-estate-agent.guarantor.p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "連帯保証人を立てますか、それとも保証会社を使いますか。",
           "id": "real-estate-agent.guarantor.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "audio": "real-estate-agent.guarantor.p2.mp3"
+          "audio": "real-estate-agent.guarantor.p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "連帯保証人と保証会社のどちらをお考えですか。",
@@ -412,14 +432,18 @@
           "id": "real-estate-agent.viewing.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.viewing.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "お部屋を見に行きますか。",
           "id": "real-estate-agent.viewing.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "real-estate-agent.viewing.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "内見をご希望ですか。",
@@ -493,13 +517,17 @@
           "text": "敷金、礼金、仲介手数料についてご説明します。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "real-estate-agent.initial-cost-names.p1",
-          "audio": "real-estate-agent.initial-cost-names.p1.mp3"
+          "audio": "real-estate-agent.initial-cost-names.p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "real-estate-agent.initial-cost-names.p2",
-          "audio": "real-estate-agent.initial-cost-names.p2.mp3"
+          "audio": "real-estate-agent.initial-cost-names.p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "敷金と礼金、それから仲介手数料についてご案内します。",
