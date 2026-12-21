@@ -23,7 +23,12 @@ nonisolated enum SceneDownload: Equatable {
 @MainActor
 @Observable
 final class SceneLibrary {
-    static let shared = SceneLibrary()
+    static let shared: SceneLibrary = {
+        #if DEBUG
+        if SceneDeliveryDemo.requested { return SceneDeliveryDemo.makeLibrary() }
+        #endif
+        return SceneLibrary()
+    }()
 
     #if DEBUG
     private static let checksEveryTime = true

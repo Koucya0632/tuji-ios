@@ -6,6 +6,9 @@ final class Schema4DeliveryFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--scene-delivery-ui-test"]
         app.launch()
+        let list = app.buttons["Open scene list"]
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        list.tap()
         let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
         guard scene.waitForExistence(timeout: 20) else {
             print("SCENE DELIVERY HIERARCHY: \(app.debugDescription)")

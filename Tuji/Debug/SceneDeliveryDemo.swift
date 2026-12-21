@@ -12,29 +12,24 @@ struct SceneDeliveryDemo: View {
     private let user = SessionUser(id: UUID(), email: nil, username: nil, nickname: nil, avatar: nil)
     @State private var library: SceneLibrary
 
-    init() {
-        SettingsStore.shared.setLearningDirection(.zhJa, persist: false)
+    static func makeLibrary() -> SceneLibrary {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scene-delivery-\(UUID().uuidString)")
         let bundle = SceneBundle(catalog: SceneCatalog(scenes: [])) { _, _ in false }
-        self._library = State(initialValue: SceneLibrary(
+        return SceneLibrary(
             bundle: bundle, store: SceneStore(directory: dir), remote: SceneDeliveryRemote(),
             network: SceneDeliveryNetwork(), checksEveryTime: true
-        ))
+        )
+    }
+
+    init() {
+        SettingsStore.shared.setLearningDirection(.zhJa, persist: false)
+        self._library = State(initialValue: SceneLibrary.shared)
     }
 
     var body: some View {
         NavigationStack {
-            SceneListView(user: self.user, catalog: self.library.catalog)
-                .navigationDestination(for: NavRoute.self) { route in
-                    switch route {
-                    case let .sceneDetail(id):
-                        SceneDetailView(sceneId: id, user: self.user, catalog: self.library.catalog)
-                    case let .scenePractice(id, route):
-                        ScenePracticeView(sceneId: id, routeId: route, user: self.user, catalog: self.library.catalog)
-                    default:
-                        EmptyView()
-                    }
-                }
+            NavigationLink("Open scene list", value: NavRoute.sceneList)
+                .tujiNavDestinations(user: self.user)
         }
         .task { await self.library.refresh(destination: .japan, tier: .free) }
     }
