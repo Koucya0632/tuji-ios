@@ -66,6 +66,12 @@
 
 ## 2026-12-21 生啤酒詞條保護與題前情境
 
-[現行工作稿](scene-working.json) SHA `6c8b88928963191cc75f74bcc998963e9550fdb70a1458ade1739e99fb898c8a`；上節標示的 `99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a` 為本次修改前歷史版本。drink 三問法均提 `生ビール`、正選為生啤酒，既有 `draft-beer` 若題前出現會提示答案。新增 `wordReveal: afterResolution`；同時將同題側車已受審、只說「客人點飲料」的繁簡英題前情境逐字填入 `beforeQuestion`，保留問句前背景，不指定生啤或排除水。實際題前顯示及答後揭示仍須 UI／盲測，題級接受不擴至產品時序。
+當時工作稿 SHA `6c8b88928963191cc75f74bcc998963e9550fdb70a1458ade1739e99fb898c8a`（已封存）；上節標示的 `99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a` 為本次修改前歷史版本。drink 三問法均提 `生ビール`、正選為生啤酒，既有 `draft-beer` 若題前出現會提示答案。新增 `wordReveal: afterResolution`；同時將同題側車已受審、只說「客人點飲料」的繁簡英題前情境逐字填入 `beforeQuestion`，保留問句前背景，不指定生啤或排除水。實際題前顯示及答後揭示仍須 UI／盲測，題級接受不擴至產品時序。
 
 [證據](reviewed-drink-protection-2026-12-21/evidence.json) SHA `4b74a4598bd4aed72e90e014d0438057a735c0ef78a8769ebbee07856f5770c1`；[驗證](reviewed-drink-protection-2026-12-21/verify.py) 核對固定詞庫、題級收件、三語題前、55 段既有音檔 bytes、反向還原與前後日誌。validator 前後均 exit 1、各六項；舊角色驗證器明示只核封存歷史版。詞條圖片與音訊權利、實際素材和介面尚待核；schema4 shelf 未開，不可發布。待獨立複核。
+
+## 2026-12-22 其餘六題題前情境（待獨立審查）
+
+依六份固定題級收件與側車逐題、逐語核對，將原已審且與各題 goal 一致的背景複製至 `beforeQuestion`：extra、plates、water、wrong、bill、deliver。兩端 listening 原本不顯示 goal，此改動會在問句前顯示背景，並增加使用者確認步驟；它不是無互動變更。內容不直接指定正選的菜品、用品或桌號，但部分提示本題主題（如飲料或送菜），須獨立盲測、評估洩答與呈現時序。使用者原先題級採用不擴為新 App 時序及發布通過，drink 既有詞條答後保護不變。
+
+[證據](reviewed-six-before-context-2026-12-22/evidence.json) SHA `881861cd4b1afc8ce09199be7777be301879d044a4d7229120661e198a0da90f`，前稿 SHA `6c8b88928963191cc75f74bcc998963e9550fdb70a1458ade1739e99fb898c8a`，本版 `dbfb7682f46c4267f53bcf184ea3fc292b84123c91081f8c606fd9810b1ee05e`。六欄刪除後可結構還原前稿；固定 e227 validator 前後均 exit 1、各七行含 exit 行。原 drink 驗證器在現稿變動時只核 SHA 符合的封存舊版並明示。55 個原音未更動；圖詞、素材權利、讀屏、UI 與兩端實際時序仍待驗，schema4 載入閘未開，工作稿不可發布。

@@ -178,6 +178,11 @@
         "zh-Hant": "追加一份毛豆",
         "zh-Hans": "追加一份毛豆",
         "en": "Add one serving of edamame"
+      },
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer places an order.",
+        "zh-Hans": "你是外场店员，客人向你点餐。",
+        "zh-Hant": "你是外場店員，客人向你點餐。"
       }
     },
     {
@@ -258,6 +263,11 @@
         "zh-Hant": "客人要分食用小盤",
         "zh-Hans": "客人要分食用小盘",
         "en": "The customer asks for small sharing plates"
+      },
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer asks for an item.",
+        "zh-Hans": "你是外场店员，客人向你提出用品需求。",
+        "zh-Hant": "你是外場店員，客人向你提出用品需求。"
       }
     },
     {
@@ -338,6 +348,11 @@
         "zh-Hant": "客人要加冰塊的水",
         "zh-Hans": "客人要加冰块的水",
         "en": "The customer asks for water with ice"
+      },
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer requests a drink.",
+        "zh-Hans": "你是外场店员，客人向你提出饮料需求。",
+        "zh-Hant": "你是外場店員，客人向你提出飲料需求。"
       }
     },
     {
@@ -418,6 +433,11 @@
         "zh-Hant": "客人說這道菜沒有點",
         "zh-Hans": "客人说这道菜没有点",
         "en": "The customer says they did not order this dish"
+      },
+      "beforeQuestion": {
+        "en": "You deliver a dish and the customer responds.",
+        "zh-Hans": "你送上一道菜，客人向你反映。",
+        "zh-Hant": "你送上一道菜，客人向你反映。"
       }
     },
     {
@@ -498,7 +518,12 @@
         "audio": "izakaya-floor-shift.bill.response.mp3",
         "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer speaks to you.",
+        "zh-Hans": "你是外场店员，客人向你说话。",
+        "zh-Hant": "你是外場店員，客人向你說話。"
+      }
     },
     {
       "id": "izakaya-floor-shift.deliver",
@@ -578,6 +603,11 @@
         "zh-Hant": "把菜送到三號桌",
         "zh-Hans": "把菜送到三号桌",
         "en": "Take the dish to table three"
+      },
+      "beforeQuestion": {
+        "en": "The manager hands you a checked dish.",
+        "zh-Hans": "店长把一盘已确认的菜交给你。",
+        "zh-Hant": "店長把一盤已確認的菜交給你。"
       }
     }
   ],
