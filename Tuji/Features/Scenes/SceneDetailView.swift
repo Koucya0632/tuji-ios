@@ -232,6 +232,7 @@ struct SceneDetailView: View {
                 .frame(width: 16, alignment: .leading)
                 .padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
+                if question.wordReveal == nil {
                 HStack(spacing: Space.s2) {
                     SceneSpeakerTag(speaker: question.lookSpeaker)
                     if let meaning = question.meaning {
@@ -310,6 +311,14 @@ struct SceneDetailView: View {
                 if !words.isEmpty {
                     SceneWordList(words: words, opening: .push(from: scene.id))
                         .padding(.top, Space.s2)
+                }
+                } else {
+                    Text(verbatim: LocalizedText(
+                        zhHant: "題目內容於練習中顯示", zhHans: "题目内容在练习中显示",
+                        en: "Question content appears in practice"
+                    ).resolved(self.language))
+                        .font(.tujiLabel)
+                        .foregroundStyle(.tujiInk3)
                 }
             }
         }

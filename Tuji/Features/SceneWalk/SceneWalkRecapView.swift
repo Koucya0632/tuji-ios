@@ -6,6 +6,15 @@
 
 import SwiftUI
 
+extension SceneQuestion {
+    /// Walk recap does not prove a correct resolution; keep protected goals hidden.
+    var walkRecapGoal: LocalizedText {
+        self.wordReveal == nil ? self.goal : LocalizedText(
+            zhHant: "受保護的題目", zhHans: "受保护的题目", en: "Protected question"
+        )
+    }
+}
+
 enum SceneWalkRecapRow: Equatable {
     case understood(SceneQuestion)
     case missed(SceneQuestion)
@@ -97,7 +106,7 @@ struct SceneWalkRecapContent: View {
                                 .padding(.bottom, Space.s1)
                             ForEach(Array(self.screen.enumerated()), id: \.offset) { _, item in
                                 self.row(
-                                    goal: item.0.goal, label: item.asked ? nil : Text("這次沒問到"), asked: item.asked
+                                    goal: item.0.walkRecapGoal, label: item.asked ? nil : Text("這次沒問到"), asked: item.asked
                                 )
                             }
                         }
@@ -114,11 +123,11 @@ struct SceneWalkRecapContent: View {
     private func listeningRow(_ row: SceneWalkRecapRow) -> some View {
         switch row {
         case let .understood(question):
-            self.row(goal: question.goal, label: Text("一次聽懂"), asked: true)
+            self.row(goal: question.walkRecapGoal, label: Text("一次聽懂"), asked: true)
         case let .missed(question):
-            self.row(goal: question.goal, label: Text("要再聽"), asked: true, emphasis: true)
+            self.row(goal: question.walkRecapGoal, label: Text("要再聽"), asked: true, emphasis: true)
         case let .notAsked(question):
-            self.row(goal: question.goal, label: Text("這次沒問到"), asked: false)
+            self.row(goal: question.walkRecapGoal, label: Text("這次沒問到"), asked: false)
         }
     }
 

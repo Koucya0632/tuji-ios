@@ -436,6 +436,36 @@ struct ScenePracticeSessionTests {
     private let evening = { Fixture.date(2026, 11, 8, 20) }
 
     @Test
+    func protectedQuestionRevealsOnlyAfterCorrectAndOldPresentationCannotRevealNext() throws {
+        let questions = ["s.q0", "s.q1"].map { id in
+            Fixture.question(id).replacingOccurrences(
+                of: "\"wordIds\":[]", with: #""wordIds":["secret"],"wordReveal":"afterResolution""#
+            )
+        }.joined(separator: ",")
+        let json = """
+        {"schemaVersion":4,"id":"s","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"free",
+         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
+         "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},"questions":[\(questions)]}
+        """
+        let scene = try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+        let (store, directory) = self.store()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let session = ScenePracticeSession(scene: scene, store: store, now: self.evening, calendar: Fixture.calendar)
+        let old = session.presentationID
+        #expect(session.currentQuestion?.wordReveal == .afterResolution)
+        #expect(session.phase == .practising(step: 0, .presenting))
+        #expect(session.answer("b", presentation: old))
+        #expect(session.phase == .practising(step: 0, .answeredWrong(tried: ["b"])))
+        #expect(session.answer("a", presentation: old))
+        #expect(session.phase == .practising(step: 0, .revealed(firstTry: false)))
+        session.next(presentation: old)
+        #expect(session.phase == .practising(step: 1, .presenting))
+        #expect(!session.answer("a", presentation: old))
+        #expect(session.phase == .practising(step: 1, .presenting))
+    }
+
+    @Test
     func safetyAppearsAfterWrongAndCorrectWithoutLeakingToNextQuestion() throws {
         let first = Fixture.question("s.q0").replacingOccurrences(
             of: "\"wordIds\":[]",

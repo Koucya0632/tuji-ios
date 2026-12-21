@@ -160,6 +160,9 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
     }
 
     private func validateReadOnlyAndContext(_ c: KeyedDecodingContainer<CodingKeys>) throws {
+        if self.schemaVersion != 4, self.questions.contains(where: { $0.wordReveal != nil }) {
+            throw DecodingError.dataCorruptedError(forKey: .questions, in: c, debugDescription: "wordReveal requires schema 4")
+        }
         if self.schemaVersion != 4, self.questions.contains(where: { $0.beforeQuestion != nil }) {
             throw DecodingError.dataCorruptedError(
                 forKey: .questions,
@@ -436,6 +439,8 @@ nonisolated struct SceneQuestion: Identifiable, Hashable, Decodable {
     let response: SceneResponse
     let explanation: LocalizedText
     let wordIds: [String]
+    enum WordReveal: String, Decodable { case afterResolution }
+    let wordReveal: WordReveal?
 
     /// The legacy screen goal is hidden when separate pre-question context exists.
     var showsPracticeGoal: Bool {

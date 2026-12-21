@@ -52,6 +52,20 @@ private nonisolated enum Build {
         }
     }
 
+    static func revealScene(schema: Int, value: String?) throws -> PracticeScene {
+        let field = value.map { ",\"wordReveal\":\($0)" } ?? ""
+        let q = self.question("reveal.q0", words: ["secret"]).replacingOccurrences(
+            of: "\"wordIds\":[\"secret\"]", with: "\"wordIds\":[\"secret\"]\(field)"
+        )
+        let json = """
+        {"schemaVersion":\(schema),"id":"reveal","revision":1,"destination":"japan",
+         "audience":{"primary":"travel"},"access":"free",
+         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},"summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
+         "questions":[\(q)]}
+        """
+        return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
+    }
+
     static let today = LocalDay(year: 2026, month: 11, day: 9)
     static let yesterday = LocalDay(year: 2026, month: 11, day: 8)
 }
@@ -148,6 +162,26 @@ struct SceneLinksTests {
         Build.scene("restaurant", words: [["menu"], ["receipt"]]),
         Build.scene("drugstore", words: [["receipt"], []])
     ])
+
+    @Test
+    func protectedWordsAreNeverIncludedInReverseLinksOrTopicRecommendations() throws {
+        let protected = try Build.revealScene(schema: 4, value: "\"afterResolution\"")
+        let catalog = SceneCatalog(scenes: [protected, Build.scene("ordinary", words: [["secret"]])])
+        #expect(SceneLinks.mentions(of: "secret", in: catalog, excluding: nil).map(\.scene.id.rawValue) == ["ordinary"])
+        #expect(SceneLinks.scenes(forTopic: "topic", topicOf: ["secret": "topic"], in: catalog).map(\.id.rawValue) == ["ordinary"])
+    }
+
+    @Test
+    func wordRevealIsSchemaFourOnlyAndUnknownValuesFailClosed() throws {
+        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0].wordReveal == .afterResolution)
+        #expect(try Build.revealScene(schema: 4, value: "\"afterResolution\"").questions[0].walkRecapGoal.zhHant == "受保護的題目")
+        #expect(try Build.revealScene(schema: 3, value: nil).questions[0].walkRecapGoal.zhHant == "g")
+        #expect(try Build.revealScene(schema: 3, value: nil).questions[0].wordReveal == nil)
+        #expect(try Build.revealScene(schema: 3, value: "null").questions[0].wordReveal == nil)
+        #expect(throws: (any Error).self) { try Build.revealScene(schema: 3, value: "\"afterResolution\"") }
+        #expect(throws: (any Error).self) { try Build.revealScene(schema: 5, value: "\"afterResolution\"") }
+        #expect(throws: (any Error).self) { try Build.revealScene(schema: 4, value: "\"unknown\"") }
+    }
 
     @Test
     func aWordListsTheQuestionsThatAskAboutItGroupedByScene() {
