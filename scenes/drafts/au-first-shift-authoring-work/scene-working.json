@@ -101,7 +101,10 @@
         }
       ],
       "response": {
-        "text": ""
+        "action": {
+          "zh-Hant": "點選 Clock in。",
+          "zh-Hans": "点击 Clock in。"
+        }
       }
     },
     {

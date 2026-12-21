@@ -55,3 +55,10 @@
 固定驗證器（SHA `02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6`）在臨時目錄放入全部現有音檔、未提供詞表，[前](reviewed-roles-integrated-2026-12-21/validator-before.log)／[後](reviewed-roles-integrated-2026-12-21/validator-after.log)皆 exit 1，分別 28／9 條問題；後版仍有 clock-in 既有 screen 類型／choiceOrder 不合與空回應，以及 4 題 wordIds；打卡僅為模擬。結果不代表詞條實際存在、音質、權利或發布已驗。
 
 [可重跑驗證器](reviewed-roles-integrated-2026-12-21/verify.py) 核對逐句來源、音檔 bytes、歷史側車及前後 validator；若現行主稿已不同，會明示只驗本次封存版，不能將結果冒稱適用現行主稿。可用 `python3 -O` 執行，驗證不依賴 assert。
+
+
+### clock-in 答後動作（2026-12-21）
+
+依同版題級收件與繁簡回應，將空回應改為 schema4 動作「點選 Clock in。／点击 Clock in。」；這只示範操作，不表示真實打卡。原 p1 示意畫面不符合唯讀契約（含按鈕、題型及 choiceOrder），p2/p3 亦無畫面，故原樣保留而未強行接入。題前不得提示正解，答後呈現、盲測及實際 UI 待驗。原有角色和音檔未變；舊角色合流驗證 pin 為歷史。
+
+本次 [證據](reviewed-clock-in-action-2026-12-21/evidence.json) SHA `9ac2a127cb7d6c7c2401eec401483758f557f49f7939f29c8b4ca96a20e36fc5`；scene SHA `e670f73111f8e912d1a989aa259898e316d3e737d61f042b90eeba58ae8209d6`；sidecar SHA `e12b7b098ac52a6aade9374b8c76dac8561c88dd40fb7a276e88f1e6396c923d`。固定驗證器完整音檔前後均 exit 1，9／8 項；仍有畫面契約與四題 wordIds 缺口。不可發布。

@@ -2240,5 +2240,10 @@
     "historical_scene_sha256": "0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739",
     "current_scene_sha256": "698a2dcb552dae0823e4eeb7188ddaafb156aa75f6a8be0d5c8d36c00125746f",
     "scope": "source roles only; no expanded user/audio/UI approval"
+  },
+  "reviewed_clock_in_action_2026_12_21": {
+    "scene_sha256": "e670f73111f8e912d1a989aa259898e316d3e737d61f042b90eeba58ae8209d6",
+    "evidence_sha256": "9ac2a127cb7d6c7c2401eec401483758f557f49f7939f29c8b4ca96a20e36fc5",
+    "screen_status": "原有 p1 畫面保留但不符合 read-only 契約，未聲稱接入；題前/答後時序與盲測待驗。"
   }
 }
