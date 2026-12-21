@@ -43,6 +43,44 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
     }
 
+    func testWardResidenceWordAppearsOnlyAfterCorrectAnswer() {
+        let app = XCUIApplication()
+        app.launchArguments.append("wardResidence")
+        app.launch()
+        let word = app.staticTexts["test-word-residence-card"]
+        XCTAssertTrue(app.staticTexts["你在區役所窗口，桌上有文件。"].waitForExistence(timeout: 10))
+        XCTAssertFalse(word.exists)
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 5))
+        XCTAssertFalse(word.exists)
+        let wrong = app.buttons["scene-choice-b"]
+        if !wrong.isHittable { app.swipeUp() }
+        wrong.tap()
+        XCTAssertFalse(word.exists)
+        let correct = app.buttons["scene-choice-a"]
+        if !correct.isHittable { app.swipeUp() }
+        correct.tap()
+        if !word.isHittable { app.swipeUp() }
+        XCTAssertTrue(word.waitForExistence(timeout: 5))
+    }
+
+    func testWardResidenceSkipNeverRevealsWord() {
+        let app = XCUIApplication()
+        app.launchArguments.append("wardResidence")
+        app.launch()
+        let word = app.staticTexts["test-word-residence-card"]
+        XCTAssertTrue(app.buttons["scene-before-question-start"].waitForExistence(timeout: 10))
+        XCTAssertFalse(word.exists)
+        app.buttons["scene-before-question-start"].tap()
+        let skip = app.buttons["scene-skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 5))
+        if !skip.isHittable { app.swipeUp() }
+        skip.tap()
+        XCTAssertTrue(app.buttons["scene-skip-continue"].waitForExistence(timeout: 5))
+        XCTAssertFalse(word.exists)
+    }
+
     func testICBalanceFirstPracticeTraditionalChinese() {
         self.runICBalance(variant: 1, language: nil, before: "加值程序完成，請閱讀畫面並選出卡片餘額。", action: "1,500 円")
     }

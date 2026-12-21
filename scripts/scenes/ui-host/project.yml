@@ -37,6 +37,8 @@ targets:
         buildPhase: resources
       - path: fixtures/ic-topup05-candidate.json
         buildPhase: resources
+      - path: fixtures/ward-move02-candidate.json
+        buildPhase: resources
   IsolatedSceneUITests:
     type: bundle.ui-testing
     platform: iOS
