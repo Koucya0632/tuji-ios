@@ -9,3 +9,6 @@
 [譯文側車 v4](response-translation-sidecar-v4.json) SHA `027164c4aee127ca3861cb339b7866616b6d392f4db5daa99a93c28c0c1d70ba`：p3 屬性更新後逐題確認回應文字未變並固定新版場面；仍僅答後、非 App 驗收。
 
 回應音檔接線後文字核對及版本重綁：`response-translation-sidecar-v5.json` SHA-256 10ecb99098486744a84c912a15531f582612e55c5e7bdf3acb1fddc50ca48947；v4 為歷史，譯文與採用範圍不變。
+
+
+2026-12-21 來源重綁：[v6](response-translation-sidecar-v6.json) SHA `9b50507881db6ea4492f6fc685b06c9398030be1d28c3d985f4a7119fd2d3742` 綁工作稿 `384b624ee11a1b3e3b5f6e8d116a452236cc564554facf1ab589c79a49070fdf`；v5 SHA `10ecb99098486744a84c912a15531f582612e55c5e7bdf3acb1fddc50ca48947` 保留歷史。七題逐題核完整 response 與日文口語未變，原用戶接受只限既有譯文，不擴為角色、語速、UI、權利或發布通過。

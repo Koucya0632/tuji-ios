@@ -1,8 +1,12 @@
 # first-shift：結構化內容工作包
 
+**現行狀態：schema 4 工作稿已加入 14 句有來源的店長角色及 9 組語速／音床資料；仍不可發布，詳見文末。**
+
+**以下為角色合流前的歷史說明。**
+
 **不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 是未完成的可編輯 schema 3 工作稿；答前／答後、回應譯文、動作、視覺及完整已審資料保存在 `review-sidecar.json`，不得把全部側車當作題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-受審資料 SHA `818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470`，12/07 原始收件 SHA `38ed6c396bbafb30c5233e60a6eb7681583157f34d002e1041d441489d719f60`，隔離 staging SHA `a2d6ecf9e057f35f43ec424721850df9604a9d47daeed9eaeb7b78c32ea41c51`；本包逐題核對題 ID、來源與題版，7 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。實景外層選項的 experiment ID 來自隔離候選，非歷史或使用者審過 ID；打卡、換制服與其他動作僅示意，不推實際完成。
+受審資料 SHA `818e7b27d8208fcd3c3e810c89f8667f0b1ae7f239c1aa740d16de5ee2928470`，12/07 原始收件 SHA `38ed6c396bbafb30c5233e60a6eb7681583157f34d002e1041d441489d719f60`，隔離 staging SHA `a2d6ecf9e057f35f43ec424721850df9604a9d47daeed9eaeb7b78c32ea41c51`；本包逐題核對題 ID、來源與題版，7 題對上。逐題選項優先受審外層；實景外層選項的 experiment ID 來自隔離候選，非歷史或使用者審過 ID；打卡、換制服與其他動作僅示意，不推實際完成。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 目標格式 `schemaVersion: 3`、新場面初始 `revision: 1` 不表示可發布；目的地、客群、權益沿既有隔離 staging，待正式來源與權益核定。未填待核 title、summary、wordIds；無足夠證據的問法 ID／role／speaker／speed／ambience／voice 不猜，已知文字、選項、正選及答後解說保留。某些無口語回應題保留空回應，不虛構回應；原題 ID 不變。題前不得展示答案及答後個案，角色、動作、畫面、制度與實際 UI 時序仍須核定。
 
@@ -49,6 +53,14 @@
 2026-12-18 依固定 v4 聲線及 fast-mix-v5 字面、聲線、音床與 bytes 逐題核對，補 7 筆 p3 speed／ambience；[證據](fast-mix-evidence-2026-12-18.json) SHA `88fa0332399d7a05bfa81e38fdf085f7428acd9ef6d44fc2be83678c4652d97b`、scene SHA `fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36`。隔離 validator 前後 exit 1／1，仍不可發布；未證聽審、權利、母語或 App。
 
 
-回應音檔接線（主稿）：7 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36，現版 5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
+回應音檔接線（主稿）：7 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36，當時版 5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 2b4be0915a958831126da2aea57a3a377b40112f34f32e3e1543bce251b04ca4）；側車 `review-sidecar.json` SHA-256 68115da3d5e916610804025f5289aa6067edfae884be2a37b76e3713fff33911。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
+
+## 2026-12-21 角色與來源語速資料整合
+
+現行工作稿 SHA `384b624ee11a1b3e3b5f6e8d116a452236cc564554facf1ab589c79a49070fdf`（歷史 `5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971`），schema 4、revision 不變；來源五題店長中 14 句有直接音檔鏈，標為 manager；locker p2 未找到匹配 v4 成品、兩題前輩角色不能猜，均保留原狀。9 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 55 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `0f19d418b70bdef4c184d86e23695def217bb3c6b5f60ed5a9069d52d6df2afe`），側車現行 SHA `98491e86671f20a91c590e9b826c225a2df1f39d839bc63780e5abadd1f8d208`。歷史題級收件不自動擴及新版角色、聲音或 UI。
+
+固定 e2272e6 驗證器於全部舊音及未提供詞表下，前 56／後 24 項，均 exit 1；此為不可發布工作稿，角色顯示時序、題前洩答、詞條、權利與進度待驗，不表示真實動作完成。原音未播放或解碼。
+
+已接受回應譯文的 [v6 側車](accepted-response-translations-2026-12-18/response-translation-sidecar-v6.json) SHA `9b50507881db6ea4492f6fc685b06c9398030be1d28c3d985f4a7119fd2d3742` 綁定現稿；七題 response 逐題未變。v5 與 `response-audio-final-rebind-2026-12-18.json` 等舊來源 pin 僅屬各自歷史版，原收件範圍不擴及本次新增角色、UI、音質或權利。

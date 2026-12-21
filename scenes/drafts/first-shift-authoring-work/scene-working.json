@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "first-shift",
   "revision": 1,
   "destination": "japan",
@@ -53,14 +53,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.clockin.p1",
           "role": "first",
-          "audio": "first-shift.clockin.p1.mp3"
+          "audio": "first-shift.clockin.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "最初に社員カードを機械にかざして、出勤を打刻してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.clockin.p2",
           "role": "review",
-          "audio": "first-shift.clockin.p2.mp3"
+          "audio": "first-shift.clockin.p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
@@ -69,7 +75,8 @@
           "role": "review",
           "audio": "first-shift.clockin.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -126,14 +133,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.uniform.p1",
           "role": "first",
-          "audio": "first-shift.uniform.p1.mp3"
+          "audio": "first-shift.uniform.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "制服は更衣室で着替えてくださいね。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.uniform.p2",
           "role": "review",
-          "audio": "first-shift.uniform.p2.mp3"
+          "audio": "first-shift.uniform.p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "まず更衣室で制服に着替えましょう。",
@@ -142,7 +155,8 @@
           "role": "review",
           "audio": "first-shift.uniform.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -199,7 +213,10 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.locker.p1",
           "role": "first",
-          "audio": "first-shift.locker.p1.mp3"
+          "audio": "first-shift.locker.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "私物はこのロッカーを使ってください。",
@@ -215,7 +232,8 @@
           "role": "review",
           "audio": "first-shift.locker.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -272,14 +290,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.break.p1",
           "role": "first",
-          "audio": "first-shift.break.p1.mp3"
+          "audio": "first-shift.break.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "休憩時間は三十分取ってください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.break.p2",
           "role": "review",
-          "audio": "first-shift.break.p2.mp3"
+          "audio": "first-shift.break.p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "休憩は三十分取れます。",
@@ -288,7 +312,8 @@
           "role": "review",
           "audio": "first-shift.break.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -491,14 +516,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.leaving.p1",
           "role": "first",
-          "audio": "first-shift.leaving.p1.mp3"
+          "audio": "first-shift.leaving.p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "今日はもう仕事を終えていいですよ。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "first-shift.leaving.p2",
           "role": "review",
-          "audio": "first-shift.leaving.p2.mp3"
+          "audio": "first-shift.leaving.p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "今日の勤務はこれで終わりです。",
@@ -507,7 +538,8 @@
           "role": "review",
           "audio": "first-shift.leaving.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "response": {

@@ -1,0 +1,57 @@
+exit 1
+first-shift.clockin.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.clockin.p1: speed must be one of normal | fast, got undefined
+first-shift.clockin.p1: ambience must be true or false
+first-shift.clockin.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.clockin.p2: speed must be one of normal | fast, got undefined
+first-shift.clockin.p2: ambience must be true or false
+first-shift.clockin.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.clockin: wordIds must be an array
+first-shift.uniform.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.uniform.p1: speed must be one of normal | fast, got undefined
+first-shift.uniform.p1: ambience must be true or false
+first-shift.uniform.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.uniform.p2: speed must be one of normal | fast, got undefined
+first-shift.uniform.p2: ambience must be true or false
+first-shift.uniform.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.uniform: wordIds must be an array
+first-shift.locker.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.locker.p1: speed must be one of normal | fast, got undefined
+first-shift.locker.p1: ambience must be true or false
+first-shift.locker.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.locker.p2: speed must be one of normal | fast, got undefined
+first-shift.locker.p2: ambience must be true or false
+first-shift.locker.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.locker: wordIds must be an array
+first-shift.break.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.break.p1: speed must be one of normal | fast, got undefined
+first-shift.break.p1: ambience must be true or false
+first-shift.break.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.break.p2: speed must be one of normal | fast, got undefined
+first-shift.break.p2: ambience must be true or false
+first-shift.break.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.break: wordIds must be an array
+first-shift.observe.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.observe.p1: speed must be one of normal | fast, got undefined
+first-shift.observe.p1: ambience must be true or false
+first-shift.observe.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.observe.p2: speed must be one of normal | fast, got undefined
+first-shift.observe.p2: ambience must be true or false
+first-shift.observe.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.observe: wordIds must be an array
+first-shift.ask.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.ask.p1: speed must be one of normal | fast, got undefined
+first-shift.ask.p1: ambience must be true or false
+first-shift.ask.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.ask.p2: speed must be one of normal | fast, got undefined
+first-shift.ask.p2: ambience must be true or false
+first-shift.ask.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.ask: wordIds must be an array
+first-shift.leaving.p1: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.leaving.p1: speed must be one of normal | fast, got undefined
+first-shift.leaving.p1: ambience must be true or false
+first-shift.leaving.p2: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.leaving.p2: speed must be one of normal | fast, got undefined
+first-shift.leaving.p2: ambience must be true or false
+first-shift.leaving.p3: speaker must be one of clerk | staff | register | screen, got undefined
+first-shift.leaving: wordIds must be an array
