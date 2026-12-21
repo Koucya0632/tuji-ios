@@ -23,20 +23,32 @@ final class HostModel {
     }
 
     init() {
-        let url = Bundle.main.url(forResource: "au-tutorial-action-schema4", withExtension: "json")!
+        let icBalance = ProcessInfo.processInfo.arguments.contains("icBalance")
+        let name = icBalance ? "ic-topup05-candidate" : "au-tutorial-action-schema4"
+        let url = Bundle.main.url(forResource: name, withExtension: "json")!
         let bytes = try! Data(contentsOf: url)
-        precondition(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }
-            .joined() == "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53")
-        do { _ = try JSONDecoder().decode(PracticeScene.self, from: bytes)
-            fatalError("raw fixture unexpectedly decoded")
-        } catch let DecodingError.keyNotFound(key, _) { precondition(key.stringValue == "wordIds") }
-        catch { fatalError("unexpected raw fixture error") }
+        let expected = icBalance ? "0ea96023f1817dabbada762bad13ff5f271455ff54059aa1be3687828365eeb7"
+            : "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53"
+        precondition(SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() == expected)
+        if !icBalance {
+            do { _ = try JSONDecoder().decode(PracticeScene.self, from: bytes)
+                fatalError("raw fixture unexpectedly decoded")
+            } catch let DecodingError.keyNotFound(key, _) { precondition(key.stringValue == "wordIds") }
+            catch { fatalError("unexpected raw fixture error") }
+        }
         var obj = try! JSONSerialization.jsonObject(with: bytes) as! [String: Any]
         var qs = obj["questions"] as! [[String: Any]]
-        let missing = qs.indices.filter { qs[$0]["wordIds"] == nil }
-        precondition(missing.count == 5)
-        for i in missing {
-            qs[i]["wordIds"] = [String]()
+        if icBalance {
+            qs = qs.filter { ($0["id"] as? String) == "ic-card-top-up.topup-05" }
+            precondition(qs.count == 1 && qs[0]["wordIds"] == nil)
+            // Test-only scaffold: the candidate still has unresolved vocabulary dependencies.
+            qs[0]["wordIds"] = [String]()
+        } else {
+            let missing = qs.indices.filter { qs[$0]["wordIds"] == nil }
+            precondition(missing.count == 5)
+            for i in missing {
+                qs[i]["wordIds"] = [String]()
+            }
         }
         if ProcessInfo.processInfo.arguments.contains("protectedViews") {
             if !ProcessInfo.processInfo.arguments.contains("contextOnly") {
@@ -159,6 +171,9 @@ final class HostModel {
                     var progress = QuestionProgress()
                     progress.stage = .awaitingReview(due: LocalDay(year: 2000, month: 1, day: 1))
                     if ProcessInfo.processInfo.arguments.contains("fastReview") { progress.passes = 1 }
+                    if ProcessInfo.processInfo.arguments.contains("icThirdReview") {
+                        progress.usedPhrasingIds.insert(q.phrasings[1].id)
+                    }
                     book.questions[q.id] = progress
                 }
             }

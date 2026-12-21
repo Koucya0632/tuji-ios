@@ -35,6 +35,8 @@ targets:
       - ../../../Tuji/Features/Scenes/ScreenMockView.swift
       - path: ../model-tests/fixtures/au-tutorial-action-schema4.json
         buildPhase: resources
+      - path: fixtures/ic-topup05-candidate.json
+        buildPhase: resources
   IsolatedSceneUITests:
     type: bundle.ui-testing
     platform: iOS

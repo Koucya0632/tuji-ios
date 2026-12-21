@@ -43,6 +43,54 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
     }
 
+    func testICBalanceFirstPracticeTraditionalChinese() {
+        self.runICBalance(variant: 1, language: nil, before: "加值程序完成，請閱讀畫面並選出卡片餘額。", action: "選擇 1,500 円")
+    }
+
+    func testICBalanceFirstReviewSimplifiedChinese() {
+        self.runICBalance(variant: 2, language: "hans", before: "充值完成，请阅读屏幕并选择卡片余额。", action: "选择 1,500 日元")
+    }
+
+    func testICBalanceSecondReviewEnglish() {
+        self.runICBalance(
+            variant: 3,
+            language: "english",
+            before: "The top-up is complete. Read the screen and choose the card balance.",
+            action: "Select ¥1,500"
+        )
+    }
+
+    private func runICBalance(variant: Int, language: String?, before: String, action: String) {
+        let app = XCUIApplication()
+        app.launchArguments.append("icBalance")
+        if variant > 1 { app.launchArguments.append("review") }
+        if variant == 3 { app.launchArguments.append("icThirdReview") }
+        if let language { app.launchArguments.append(language) }
+        app.launch()
+        XCTAssertTrue(app.staticTexts[before].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["scene-screen-heading"].exists)
+        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.staticTexts["scene-screen-heading"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["scene-screen-heading"].label, "チャージ完了")
+        let a = app.buttons["scene-choice-a"], b = app.buttons["scene-choice-b"], c = app.buttons["scene-choice-c"]
+        XCTAssertTrue(a.exists && b.exists && c.exists)
+        if variant == 1 { XCTAssertTrue(b.frame.minY < c.frame.minY && c.frame.minY < a.frame.minY) }
+        if variant == 2 { XCTAssertTrue(a.frame.minY < c.frame.minY && c.frame.minY < b.frame.minY) }
+        if variant == 3 { XCTAssertTrue(b.frame.minY < a.frame.minY && a.frame.minY < c.frame.minY) }
+        if !b.isHittable { app.swipeUp() }
+        b.tap()
+        XCTAssertFalse(app.staticTexts["scene-response-action"].exists)
+        if !a.isHittable { app.swipeUp() }
+        a.tap()
+        let response = app.staticTexts["scene-response-action"]
+        if !response.isHittable { app.swipeUp() }
+        XCTAssertTrue(response.waitForExistence(timeout: 5))
+        XCTAssertEqual(response.label, action)
+        XCTAssertFalse(app.buttons["scene-response-play"].exists)
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+    }
+
     func testProtectedDetailAndRecapViewsHideSecretInJapanese() {
         let app = XCUIApplication()
         app.launchArguments.append("protectedViews")
