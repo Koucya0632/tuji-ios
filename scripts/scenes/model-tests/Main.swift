@@ -522,7 +522,12 @@ struct Main {
                 fatalError("non-schema4 accepted stationStaff")
             } catch is DecodingError {}
         }
-        for (wire, expected) in [("driver", Phrasing.Speaker.driver), ("announcement", .announcement)] {
+        for (wire, expected) in [
+            ("driver", Phrasing.Speaker.driver),
+            ("announcement", .announcement),
+            ("teacher", .teacher),
+            ("seniorColleague", .seniorColleague)
+        ] {
             var transportJSON = sceneJSON
             var transportQuestions = [question("s.q0", includeSafety: false), question("s.q1", includeSafety: false)]
             var transportPhrasings = transportQuestions[0]["phrasings"] as! [[String: Any]]

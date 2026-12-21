@@ -303,6 +303,22 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
             )
         }
         try self.validateTransportSpeakers(c)
+        try self.validateEducationSpeakers(c)
+    }
+
+    private func validateEducationSpeakers(_ c: KeyedDecodingContainer<CodingKeys>) throws {
+        if self.schemaVersion != 4,
+           self.questions
+           .contains(where: {
+               $0.phrasings.contains(where: { $0.speaker == .teacher || $0.speaker == .seniorColleague })
+           })
+        {
+            throw DecodingError.dataCorruptedError(
+                forKey: .questions,
+                in: c,
+                debugDescription: "teacher and seniorColleague speakers require schema 4"
+            )
+        }
     }
 
     private func validateTransportSpeakers(_ c: KeyedDecodingContainer<CodingKeys>) throws {
@@ -374,7 +390,8 @@ nonisolated struct PracticeScene: Identifiable, Hashable, Decodable {
                         $0.speaker == .lifeguard || $0.speaker == .customer || $0.speaker == .manager || $0
                             .speaker == .supervisor || $0.speaker == .guest || $0.speaker == .tutor || $0
                             .speaker == .headTenant || $0.speaker == .coworker || $0.speaker == .stationStaff || $0
-                            .speaker == .driver || $0.speaker == .announcement
+                            .speaker == .driver || $0.speaker == .announcement || $0.speaker == .teacher || $0
+                            .speaker == .seniorColleague
                     }
             }
     }
@@ -463,6 +480,8 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         case stationStaff
         case driver
         case announcement
+        case teacher
+        case seniorColleague
         case register
         case screen
     }

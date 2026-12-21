@@ -239,7 +239,7 @@ struct SceneWalkOfferTests {
 
     @Test
     func transportRolesNeverBecomeWalkPartners() {
-        for role in ["driver", "announcement"] {
+        for role in ["driver", "announcement", "teacher", "seniorColleague"] {
             let mixed = Self.scene("mixed-" + role, speakers: ["staff", role], schema: 4)
             #expect(mixed.questions[0].phrasings[1].speaker.rawValue == role)
             #expect(SceneWalkOffer.partner(of: mixed) == nil)
