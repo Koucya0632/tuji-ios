@@ -2467,5 +2467,15 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  },
+  "oral_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_releaseable",
+    "evidence": "oral-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "249506e0587f2f1973836496b515f11d1963217f0f487d9338557ae47ae6c745",
+    "historical_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964",
+    "current_scene_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+    "scope": "accepted content and exact dry audio only; question/phrasing IDs, p3 mix, rights and UI remain unresolved",
+    "response_translations": "oral-integrated-2026-12-21/response-translations.json",
+    "response_translations_sha256": "7d5f50a7b696a42117963bde4aa9760118b4aaf5d46dd6c67f57fd681d682d3d"
   }
 }

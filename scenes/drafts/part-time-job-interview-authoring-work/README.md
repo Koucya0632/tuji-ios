@@ -63,6 +63,18 @@
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 f630660a6d3468358c662ed5062539e20321d912ff712ad75fa5f726bc536009）；側車 `review-sidecar.json` SHA-256 b891aa022d4662819b97cc4dd56d8013063da178362e24ac3acdd097dfac4f47。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
 
-### 12/20 口頭確認完整場面隔離候選
+### 12/20 口頭確認完整場面隔離候選（歷史版本）
 
-目前 `scene-working.json` 仍保留舊示卡題 `part-time-job-interview.residence`；使用者授權按建議處理的是不同的口頭確認新題，不將舊題審稿、音檔或進度轉用。完整[隔離場面候選](residence-oral-scene-isolated-2026-12-20/scene-candidate.json) SHA `c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a`；[版本及還原證據](residence-oral-scene-isolated-2026-12-20/evidence.json) SHA `2f4245e39a09493a2da8ca214570a8c6c5600b470bf323e25b27337b179769d6`；[官方來源限定補核](residence-oral-scene-isolated-2026-12-20/official-scope-supplement-2026-12-20.md) SHA `d624397d5058d5e97131529422fe61fd55f55e990831466d85c8ad5b66e13a9f`。該候選尚不可發布：新題/選項 ID、歷史進度、日語母語及專業、四段新聲音與混音、權利、題前防洩答與實際顯示時序和 App 仍待核；入管資料本次僅搜尋摘錄，不能冒稱直接讀到正文。既有側車與舊 pin 保留歷史，不因本入口轉移任何採用範圍。
+當時的 [舊工作稿備份](oral-integrated-2026-12-21/scene-before.json) SHA `ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964` 保留舊示卡題 `part-time-job-interview.residence`；現行工作稿已改為下述口頭確認題。使用者授權按建議處理的是不同的口頭確認新題，不將舊題審稿、音檔或進度轉用。完整[隔離場面候選](residence-oral-scene-isolated-2026-12-20/scene-candidate.json) SHA `c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a`；[版本及還原證據](residence-oral-scene-isolated-2026-12-20/evidence.json) SHA `2f4245e39a09493a2da8ca214570a8c6c5600b470bf323e25b27337b179769d6`；[官方來源限定補核](residence-oral-scene-isolated-2026-12-20/official-scope-supplement-2026-12-20.md) SHA `d624397d5058d5e97131529422fe61fd55f55e990831466d85c8ad5b66e13a9f`。該候選尚不可發布：新題/選項 ID、歷史進度、日語母語及專業、四段新聲音與混音、權利、題前防洩答與實際顯示時序和 App 仍待核；入管資料本次僅搜尋摘錄，不能冒稱直接讀到正文。既有側車與舊 pin 保留歷史，不因本入口轉移任何採用範圍。
+
+## 2026-12-21 口頭確認與五題整合至工作稿
+
+現行 [scene-working.json](scene-working.json) SHA `eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535`；之前 `ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964` 與本頁更早 pin 均為歷史。已將使用者授權之新口頭確認題、指定三段已通過乾聲、其餘五題已獨審的說話者與正常乾聲欄位、五題同版三語題前合入；舊示卡題與所有舊音保存在 [scene-before.json](oral-integrated-2026-12-21/scene-before.json) 與原 audio，未覆寫。schema 4 只用於此隔離工作稿；新題、問法／選項 ID 與舊進度相容未核，正式 index、App 與 shelf 均未改。
+
+[可逆差異及來源](oral-integrated-2026-12-21/evidence.json) SHA `249506e0587f2f1973836496b515f11d1963217f0f487d9338557ae47ae6c745`；現行側車 SHA `2314fb6f34191c6a117f421a3d91cb756c4d147a45cc81513e737688874bcf8d`。歷史聲音證據與側車中的舊版 SHA 指向原版本，不能誤認為現行 pin。對原 scene 倒轉口頭題替換、五題新增的題前／speaker／正常乾聲欄及 schema 版本後，與原工作稿完全相同；44 個原有音檔 bytes 保留，另複製三段固定 SHA 的已審乾聲。口頭題 p3 只有乾聲通過，**尚未混音，未接入本稿音軌**。
+
+同一固定驗證器與全部現有音檔在隔離目錄實跑，[前](oral-integrated-2026-12-21/validator-before.log)／[後](oral-integrated-2026-12-21/validator-after.log)皆 exit 1（分別 62／11 條問題），未提供詞表；後版仍缺六題詞條與口頭 p3 混音／音軌。五道既有題首練與 p2 同 Aoede，不同複習聲線尚待完成，即使驗證器未因 manager 角色輸出該問題也不能認為通過。使用者乾聲通過僅限指定原文與 bytes，不代表音床、權利、ID、UI／時序或整體發布已驗。使用者表示母語審查通過；不將其擴大到以上其他項目。
+
+[回應譯文重新綁定](oral-integrated-2026-12-21/response-translations.json) SHA `7d5f50a7b696a42117963bde4aa9760118b4aaf5d46dd6c67f57fd681d682d3d`：五題沿用原先已接受、同文回應的譯文；舊示卡題譯文只保留歷史，新口頭題的譯文來自另行授權之口頭候選，不承接舊題決定。譯文仍為側車，不宣稱 App 已呈現。
+
+[整合驗證器](oral-integrated-2026-12-21/verify.py) 若主稿 SHA 已非本次整合版，會明示只驗保存的歷史 `scene-after.json`，不得將該結果解讀為現行主稿已驗。

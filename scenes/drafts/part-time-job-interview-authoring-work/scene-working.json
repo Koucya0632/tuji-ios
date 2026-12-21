@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "part-time-job-interview",
   "revision": 1,
   "destination": "japan",
@@ -53,14 +53,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.start.p1",
           "role": "first",
-          "audio": "part-time-job-interview.start.p1.mp3"
+          "audio": "part-time-job-interview.start.p1.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "お仕事はいつから始められますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.start.p2",
           "role": "review",
-          "audio": "part-time-job-interview.start.p2.mp3"
+          "audio": "part-time-job-interview.start.p2.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "勤務開始はいつから可能ですか。",
@@ -69,7 +75,8 @@
           "role": "review",
           "audio": "part-time-job-interview.start.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -82,7 +89,12 @@
         "audio": "part-time-job-interview.start.response.mp3",
         "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "beforeQuestion": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      }
     },
     {
       "id": "part-time-job-interview.availability",
@@ -126,14 +138,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.availability.p1",
           "role": "first",
-          "audio": "part-time-job-interview.availability.p1.mp3"
+          "audio": "part-time-job-interview.availability.p1.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "一週間で何日、何曜日に入れますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.availability.p2",
           "role": "review",
-          "audio": "part-time-job-interview.availability.p2.mp3"
+          "audio": "part-time-job-interview.availability.p2.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "週何日で、入れる曜日はいつですか。",
@@ -142,7 +160,8 @@
           "role": "review",
           "audio": "part-time-job-interview.availability.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -155,7 +174,12 @@
         "audio": "part-time-job-interview.availability.response.mp3",
         "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "beforeQuestion": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      }
     },
     {
       "id": "part-time-job-interview.japanese",
@@ -199,14 +223,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.japanese.p1",
           "role": "first",
-          "audio": "part-time-job-interview.japanese.p1.mp3"
+          "audio": "part-time-job-interview.japanese.p1.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "日本語での会話はどの程度できますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.japanese.p2",
           "role": "review",
-          "audio": "part-time-job-interview.japanese.p2.mp3"
+          "audio": "part-time-job-interview.japanese.p2.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "日本語での会話はどのくらいできますか。",
@@ -215,7 +245,8 @@
           "role": "review",
           "audio": "part-time-job-interview.japanese.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -228,7 +259,12 @@
         "audio": "part-time-job-interview.japanese.response.mp3",
         "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "beforeQuestion": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      }
     },
     {
       "id": "part-time-job-interview.experience",
@@ -272,14 +308,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.experience.p1",
           "role": "first",
-          "audio": "part-time-job-interview.experience.p1.mp3"
+          "audio": "part-time-job-interview.experience.p1.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "飲食店での勤務経験はありますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.experience.p2",
           "role": "review",
-          "audio": "part-time-job-interview.experience.p2.mp3"
+          "audio": "part-time-job-interview.experience.p2.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "飲食店のお仕事は経験がありますか。",
@@ -288,7 +330,8 @@
           "role": "review",
           "audio": "part-time-job-interview.experience.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -301,70 +344,93 @@
         "audio": "part-time-job-interview.experience.response.mp3",
         "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
-    },
-    {
-      "id": "part-time-job-interview.residence",
-      "goal": {
+      "kind": "listening",
+      "beforeQuestion": {
         "en": "You are interviewing at a fictional restaurant. The manager speaks.",
         "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
         "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      }
+    },
+    {
+      "id": "part-time-job-interview.residence-oral-confirmation",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在日本的虛構餐飲店參加面試。店長想口頭詢問與這份工作相關的資訊。",
+        "zh-Hans": "你在日本的虚构餐饮店参加面试。店长想口头询问与这份工作相关的信息。",
+        "en": "You are interviewing at a fictional restaurant in Japan. The manager wants to ask you about information relevant to the job."
       },
       "choices": [
         {
+          "id": "oral-status-permission",
           "correct": true,
-          "id": "a",
           "text": {
-            "en": "Ask to see your residence card",
-            "zh-Hans": "请你出示在留卡供确认",
-            "zh-Hant": "請你出示在留卡供確認"
+            "zh-Hant": "詢問能否口頭確認在留資格和工作所需許可",
+            "zh-Hans": "询问能否口头确认在留资格和工作所需许可",
+            "en": "Asks to confirm residence status and any permission needed for work orally"
           }
         },
         {
+          "id": "commute",
           "correct": false,
-          "id": "b",
           "text": {
-            "en": "Ask you to complete a roster",
-            "zh-Hans": "请你填班表",
-            "zh-Hant": "請你填班表"
+            "zh-Hant": "詢問通勤方式",
+            "zh-Hans": "询问通勤方式",
+            "en": "Asks how you commute"
           }
         },
         {
+          "id": "restaurant-experience",
           "correct": false,
-          "id": "c",
           "text": {
-            "en": "Ask for your student ID",
-            "zh-Hans": "请你交学生证",
-            "zh-Hant": "請你交學生證"
+            "zh-Hant": "詢問餐飲工作經驗",
+            "zh-Hans": "询问餐饮工作经验",
+            "en": "Asks about restaurant work experience"
           }
         }
       ],
       "phrasings": [
         {
-          "text": "在留カードを見せていただけますか。",
+          "text": "在留資格と、必要な就労の許可について口頭で確認してもよろしいですか。",
+          "id": "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d",
+          "audio": "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d.mp3",
           "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "part-time-job-interview.residence.p1"
+          "role": "first",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
-          "text": "在留カードを確認してもよろしいですか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "part-time-job-interview.residence.p2"
+          "text": "在留資格や就労に必要な許可について、口頭でお伺いできますか。",
+          "id": "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188",
+          "audio": "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188.mp3",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "role": "review",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
-          "text": "在留カードを拝見できますか。",
-          "voice": "ja-JP-Chirp3-HD-Aoede",
-          "id": "part-time-job-interview.residence.p3"
+          "text": "お仕事に必要な在留資格や許可について、口頭で確認できますか。",
+          "role": "review",
+          "speaker": "manager",
+          "id": "part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95"
         }
       ],
-      "explanation": {
-        "en": "Ask to see your residence card",
-        "zh-Hans": "请你出示在留卡供确认",
-        "zh-Hant": "請你出示在留卡供確認"
-      },
       "response": {
-        "text": "はい、こちらです。"
+        "text": "はい、必要な情報をお伝えします。",
+        "audio": "part-time-job-interview.residence-oral-confirmation.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
+      "explanation": {
+        "zh-Hant": "對方詢問能否口頭確認你的在留資格及工作所需許可；這段對話本身不表示資格已經確認。",
+        "zh-Hans": "对方询问能否口头确认你的在留资格及工作所需许可；这段对话本身不表示资格已经确认。",
+        "en": "The manager asks to confirm your residence status and any permission needed for work orally. The exchange itself does not establish eligibility."
+      },
+      "beforeQuestion": {
+        "zh-Hant": "你在日本的虛構餐飲店參加面試。店長想口頭詢問與這份工作相關的資訊。",
+        "zh-Hans": "你在日本的虚构餐饮店参加面试。店长想口头询问与这份工作相关的信息。",
+        "en": "You are interviewing at a fictional restaurant in Japan. The manager wants to ask you about information relevant to the job."
+      }
     },
     {
       "id": "part-time-job-interview.commute",
@@ -408,14 +474,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.commute.p1",
           "role": "first",
-          "audio": "part-time-job-interview.commute.p1.mp3"
+          "audio": "part-time-job-interview.commute.p1.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "通勤には何を使いますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "part-time-job-interview.commute.p2",
           "role": "review",
-          "audio": "part-time-job-interview.commute.p2.mp3"
+          "audio": "part-time-job-interview.commute.p2.mp3",
+          "speaker": "manager",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "お店まではどうやって通いますか。",
@@ -424,7 +496,8 @@
           "role": "review",
           "audio": "part-time-job-interview.commute.p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -437,7 +510,12 @@
         "audio": "part-time-job-interview.commute.response.mp3",
         "voice": "ja-JP-Chirp3-HD-Orus"
       },
-      "kind": "listening"
+      "kind": "listening",
+      "beforeQuestion": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      }
     }
   ],
   "title": {
