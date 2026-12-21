@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "izakaya-floor-shift",
   "revision": 1,
   "destination": "japan",
@@ -53,14 +53,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.drink.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.drink.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.drink.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "生ビール、一つお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.drink.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.drink.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.drink.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "生ビールを一つお願いします。",
@@ -69,7 +75,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.drink.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "customer"
         }
       ],
       "response": {
@@ -129,14 +136,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.extra.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.extra.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.extra.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "枝豆を一つ追加でお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.extra.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.extra.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.extra.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "枝豆、もう一皿お願いします。",
@@ -145,7 +158,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.extra.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "customer"
         }
       ],
       "response": {
@@ -202,14 +216,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.plates.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.plates.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.plates.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "取り皿をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.plates.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.plates.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.plates.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "取り皿をもらえますか。",
@@ -218,7 +238,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.plates.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "customer"
         }
       ],
       "response": {
@@ -275,14 +296,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.water.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.water.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.water.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "お水に氷を入れてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.water.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.water.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.water.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "氷を入れたお水をお願いします。",
@@ -291,7 +318,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.water.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "customer"
         }
       ],
       "response": {
@@ -348,14 +376,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.wrong.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.wrong.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.wrong.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "この料理は注文していないです。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.wrong.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.wrong.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.wrong.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "こちらは頼んでいないんですが。",
@@ -364,7 +398,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.wrong.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "customer"
         }
       ],
       "response": {
@@ -421,14 +456,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.bill.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.bill.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.bill.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "お勘定をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.bill.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.bill.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.bill.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "customer"
         },
         {
           "text": "すみません、お会計をお願いします。",
@@ -437,7 +478,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.bill.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "customer"
         }
       ],
       "explanation": {
@@ -494,14 +536,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.deliver.draft-p1",
           "role": "first",
-          "audio": "izakaya-floor-shift.deliver.draft-p1.mp3"
+          "audio": "izakaya-floor-shift.deliver.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "これ、三番テーブルにお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "izakaya-floor-shift.deliver.draft-p2",
           "role": "review",
-          "audio": "izakaya-floor-shift.deliver.draft-p2.mp3"
+          "audio": "izakaya-floor-shift.deliver.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "この料理、三番へ持っていってください。",
@@ -510,7 +558,8 @@
           "role": "review",
           "audio": "izakaya-floor-shift.deliver.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "response": {

@@ -1,8 +1,12 @@
 # izakaya-floor-shift：結構化內容工作包
 
+**現行狀態：schema 4 工作稿已加入 21 句來源角色及 14 組語速／音床資料；不可發布，詳見文末整合紀錄。**
+
+**以下兩段為角色合流前的歷史說明。**
+
 **不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為可編輯未完成 schema 3 稿；題前／答後、原版本、回應譯文、畫面與動作保存在 `review-sidecar.json`，不可直接拿整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定同版受審資料 SHA `cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073`；隔離來源候選 SHA `f56a11c17b9b277435d3942ebfad820472efd6922b58152164225dd4415ca525`。本包有 7 題，逐題對照原收件及來源版本；便利商店以獨立校準整合 v2 和其題級受審交接對照，不混為其他 30 場收件。外層受審三語選項優先，歷史 ID 和新賦 ID 不混同，題目 ID 不變。bill 為已證同版歷史 ID；顧客／店員與付款、送餐及服務動作不假設真實完成。
+固定同版受審資料 SHA `cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073`；隔離來源候選 SHA `f56a11c17b9b277435d3942ebfad820472efd6922b58152164225dd4415ca525`。本包有 7 題，逐題對照原收件及來源版本；外層受審三語選項優先，歷史 ID 和新賦 ID 不混同，題目 ID 不變。bill 為已證同版歷史 ID；顧客／店員與付款、送餐及服務動作不假設真實完成。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅為目標格式及新場初版，不代表可發布。title、summary 尚未填，部分題目補入 wordIds 工作候選，其餘未填；以及無證據的問法 ID／role／speaker／speed／ambience／voice；無聲畫面題完整原資料及版位保留側車而不造可執行畫面。目標客群及權益沿既有隔離候選，仍須核定；畫面、回應與動作時序、素材權利、防洩答和 UI 實測未通過或未驗。
 
@@ -53,3 +57,9 @@
 回應音檔接線（主稿）：7 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 9b543d554a54b1cc3015458022d2741ac0102c868a37b7b7fba87305bd2c6ae5，現版 e2c91b62afb5050609e5ea751da3588f7657faa984cbdf7e88f98a61fa03c167。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 b9a61af46a6dfebd0619eec2b8023006ee538d193785e07b7122c82a4d4b18e6）；側車 `review-sidecar.json` SHA-256 15a06da8d9a6185f20ab51a1d4bea43de772bc4a3797e784137464b512bcf8ff。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
+
+## 2026-12-21 角色與來源語速資料整合
+
+現行工作稿 SHA `99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a`（歷史 `e2c91b62afb5050609e5ea751da3588f7657faa984cbdf7e88f98a61fa03c167`），schema 4、revision 不變；來源六題客人／一題店長對應 18 customer／3 manager。14 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 55 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `fd7bdab219c61ecfef825e45b13d35faec3f8f8a5664c4173377800a98186ba7`），側車現行 SHA `ffacf9998c9401c344bf6fd4b174750cb2fc58a2cc116287375b3dc826624158`。歷史題級收件不自動擴及新版角色、聲音或 UI。
+
+固定 e2272e6 驗證器於全部舊音及未提供詞表下，前 55／後 6 項，均 exit 1；此為不可發布工作稿，角色顯示時序、題前洩答、詞條、權利與進度待驗，不表示真實動作完成。原音未播放或解碼。
