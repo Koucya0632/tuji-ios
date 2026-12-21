@@ -1,4 +1,5 @@
 import Foundation
+
 nonisolated enum SceneAudience: String, Decodable, CaseIterable {
     case student
     case workingHoliday = "working-holiday"
@@ -21,8 +22,13 @@ nonisolated struct SceneAudiences: Hashable, Decodable {
     }
 }
 
-for raw in ["{\"primary\":\"student\",\"also\":null}", "{\"primary\":\"student\"}", "{\"primary\":\"student\",\"also\":[]}", "{\"primary\":\"working-holiday\",\"also\":[]}"] {
- let value = try JSONDecoder().decode(SceneAudiences.self, from: Data(raw.utf8))
- guard value.also.isEmpty else { fatalError("not empty") }
- print("ok primary=\(value.primary.rawValue) also=empty")
+for raw in [
+    "{\"primary\":\"student\",\"also\":null}",
+    "{\"primary\":\"student\"}",
+    "{\"primary\":\"student\",\"also\":[]}",
+    "{\"primary\":\"working-holiday\",\"also\":[]}"
+] {
+    let value = try JSONDecoder().decode(SceneAudiences.self, from: Data(raw.utf8))
+    guard value.also.isEmpty else { fatalError("not empty") }
+    print("ok primary=\(value.primary.rawValue) also=empty")
 }

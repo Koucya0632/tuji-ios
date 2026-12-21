@@ -12,11 +12,13 @@
 
 ## 兩端 audience 解碼語義
 
-- iOS：以工作樹 `aa374ec0b06e7bb3d7ece047298654922cde4855` 的 `SceneContent.swift` 中 `SceneAudience` 和 `SceneAudiences` 原文製作獨立 `ios-audience-fixture.swift`；實際執行 Swift JSONDecoder，student 的 `also:null`、省略及 `[]` 均得到空陣列，working-holiday 的 `[]` 同樣為空。這是**只包含 audience 類型的合成 fixture**，不代表三個實際場面完整解碼。程式 SHA `a0df7297fde6dd82f5c25d00bb5d8e9f59b938be1e9d54134009b11f14fdb44b`、輸出 `ios-fixture.log` SHA `835c2289419c79755b96402cc40927d0393590c93c46517f101db3d434ebc34d`。
+- iOS：以工作樹 `aa374ec0b06e7bb3d7ece047298654922cde4855` 的 `SceneContent.swift` 中 `SceneAudience` 和 `SceneAudiences` 原文製作獨立 `ios-audience-fixture.swift`；實際執行 Swift JSONDecoder，student 的 `also:null`、省略及 `[]` 均得到空陣列，working-holiday 的 `[]` 同樣為空。這是**只包含 audience 類型的合成 fixture**，不代表三個實際場面完整解碼。程式 SHA `ae7d5cb8b105fffc978a1ca75a2be9b03b675b2964a1103b7a8a6594838aa16f`、輸出 `ios-fixture.log` SHA `835c2289419c79755b96402cc40927d0393590c93c46517f101db3d434ebc34d`。
 - Android：主 agent 回報以 [draft PR #206](https://github.com/Koucya0632/tuji-android/pull/206) 的提交 `1bd97f2` 執行 `:core:scenes:test --tests app.tuji.android.core.scenes.SceneAudienceDecodeTest` 通過；此包的 `android-audience-fixture.kt` 是該測試 bytes 複本，SHA `68b0119ca3e86bdc1f95c821e64d2f18834a4a2b6860980a8f19c645c4c57d0c`。其合成 schema 4 場面使用 `SceneCatalog.json`／`PracticeScene` decoder：`also:null` 拋錯、`[]` 與省略為空。此為主 agent 的測試回報與測試碼核對，本 agent 未重跑 Android；它不是三份實稿完整解碼，也不將網路層 `TujiJson` 的 coercion 套到獨立的場面 decoder。
 
 ## 固定與可重現檢查
 
-`python3 verify.py` 和 `python3 -O verify.py` 核需求三列、固定原稿與候選、反向唯一差異，以及各場完整音檔引用集合及 SHA。`build.py` SHA `3f2be924516e21be679736256a79a279f197ba0d202b9ceb4efa103401bcfec8`；`evidence.json` `c289d54e15f628f5b3c6f7c2026bf5e3219ec1d0612ce8a8316bee25711413be`；`verify.py` `b486d8765bedf01e0c2649e2f701950aae7d3bf94ef1d550212103555d94db34`。上述檢查不證用戶批准新版、音訊聽感、素材權益、畫面或實機行為。
+`python3 verify.py` 和 `python3 -O verify.py` 核需求三列、固定原稿與候選、反向唯一差異，以及各場完整音檔引用集合及 SHA。`build.py` SHA `3f2be924516e21be679736256a79a279f197ba0d202b9ceb4efa103401bcfec8`；`evidence.json` `c289d54e15f628f5b3c6f7c2026bf5e3219ec1d0612ce8a8316bee25711413be`；`verify.py` `9c7dac04815c1e7b32c34eaad815f5ff784feee719e36586f8b79ca6b17b67e1`。上述檢查不證用戶批准新版、音訊聽感、素材權益、畫面或實機行為。
 
 以 `validator-f1a9eab.mjs`（SHA `f1a9eab227959eea323fdc691dbbb457b3836357b2d281e63b12c88e5c5face2`）及 `--allow-schema4 --format-only` 分別檢查原稿與候選，三場前後皆 exit 1；問題數分別維持 17、29、6，前後日誌各場 bytes 相同。這個 validator 本身未對此 null→[] 在前後產生差異，且未檢音檔、完整詞庫或兩端實際 decode；其餘欄位缺口保留，不得把空額外客群當全場通過。沒有修改主稿、原音或其他場面，供獨立複審。
+
+後續 SwiftFormat 僅整理合成 fixture 的空行、換行及縮排以通過 CI；其原始審查版本與本版本的程式行為相同。

@@ -11,3 +11,7 @@ iOS 指定工作樹 SceneContent.swift 的 SceneAudiences 使用 `decodeIfPresen
 一般/-O verify 成功；於臨時副本正常/-O 重建成功，分別篡改候選、音檔及需求副本 bytes 均被拒絕。固定 validator `f1a9eab227959eea323fdc691dbbb457b3836357b2d281e63b12c88e5c5face2` 於臨時目錄 `--allow-schema4 --format-only` 重跑，原稿與候選均 exit 1，三場分別 17／29／6 個問題且數目不變。這證明該 validator 對此改動未改善其列出的錯誤，並非媒體、完整詞庫、雙端 decoder 或權益驗收。
 
 原稿未修改；未播音或訪受阻素材。三場詞條、問法／角色、素材及權利、聽審、實機／讀屏和用戶對新稿採用仍待完成，未發布。
+
+## SwiftFormat 後續複核
+
+以 Git HEAD `5e3662b` 之原受審版比較：Swift fixture 僅新增空行、陣列逐項換行與縮排，程式 token／字串及控制流程不變；verify.py 僅更新固定 fixture SHA；README 同步更新 fixture／verify SHA 並記格式化說明。新 fixture SHA `ae7d5cb8b105fffc978a1ca75a2be9b03b675b2964a1103b7a8a6594838aa16f`、verify SHA `9c7dac04815c1e7b32c34eaad815f5ff784feee719e36586f8b79ca6b17b67e1`、README SHA `56ea25f6c2f2cc488608db4b35c64354e2356a6b770ea382229dae9dbdc03a85`。重跑 Swift fixture exit 0，其 stdout 與固定 `ios-fixture.log` SHA `835c2289419c79755b96402cc40927d0393590c93c46517f101db3d434ebc34d` bytes 相等；`swiftformat --lint ios-audience-fixture.swift` exit 0、0/1 需格式化；一般及 -O verify 均成功。以上仍是單一 audience 合成 fixture，不代表三個原稿全場解碼、音訊聽審或上線；未改場面或音檔。
