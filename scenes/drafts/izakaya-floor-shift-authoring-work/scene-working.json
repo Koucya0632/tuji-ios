@@ -92,7 +92,13 @@
       },
       "wordIds": [
         "draft-beer"
-      ]
+      ],
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer is ordering a drink.",
+        "zh-Hans": "你是外场店员，客人准备点饮料。",
+        "zh-Hant": "你是外場店員，客人準備點飲料。"
+      },
+      "wordReveal": "afterResolution"
     },
     {
       "id": "izakaya-floor-shift.extra",

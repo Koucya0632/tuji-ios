@@ -60,6 +60,12 @@
 
 ## 2026-12-21 角色與來源語速資料整合
 
-現行工作稿 SHA `99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a`（歷史 `e2c91b62afb5050609e5ea751da3588f7657faa984cbdf7e88f98a61fa03c167`），schema 4、revision 不變；來源六題客人／一題店長對應 18 customer／3 manager。14 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 55 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `fd7bdab219c61ecfef825e45b13d35faec3f8f8a5664c4173377800a98186ba7`），側車現行 SHA `ffacf9998c9401c344bf6fd4b174750cb2fc58a2cc116287375b3dc826624158`。歷史題級收件不自動擴及新版角色、聲音或 UI。
+當時工作稿 SHA `99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a`（現為歷史版本）（歷史 `e2c91b62afb5050609e5ea751da3588f7657faa984cbdf7e88f98a61fa03c167`），schema 4、revision 不變；來源六題客人／一題店長對應 18 customer／3 manager。14 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 55 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `fd7bdab219c61ecfef825e45b13d35faec3f8f8a5664c4173377800a98186ba7`），側車現行 SHA `ffacf9998c9401c344bf6fd4b174750cb2fc58a2cc116287375b3dc826624158`。歷史題級收件不自動擴及新版角色、聲音或 UI。
 
 固定 e2272e6 驗證器於全部舊音及未提供詞表下，前 55／後 6 項，均 exit 1；此為不可發布工作稿，角色顯示時序、題前洩答、詞條、權利與進度待驗，不表示真實動作完成。原音未播放或解碼。
+
+## 2026-12-21 生啤酒詞條保護與題前情境
+
+[現行工作稿](scene-working.json) SHA `6c8b88928963191cc75f74bcc998963e9550fdb70a1458ade1739e99fb898c8a`；上節標示的 `99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a` 為本次修改前歷史版本。drink 三問法均提 `生ビール`、正選為生啤酒，既有 `draft-beer` 若題前出現會提示答案。新增 `wordReveal: afterResolution`；同時將同題側車已受審、只說「客人點飲料」的繁簡英題前情境逐字填入 `beforeQuestion`，保留問句前背景，不指定生啤或排除水。實際題前顯示及答後揭示仍須 UI／盲測，題級接受不擴至產品時序。
+
+[證據](reviewed-drink-protection-2026-12-21/evidence.json) SHA `4b74a4598bd4aed72e90e014d0438057a735c0ef78a8769ebbee07856f5770c1`；[驗證](reviewed-drink-protection-2026-12-21/verify.py) 核對固定詞庫、題級收件、三語題前、55 段既有音檔 bytes、反向還原與前後日誌。validator 前後均 exit 1、各六項；舊角色驗證器明示只核封存歷史版。詞條圖片與音訊權利、實際素材和介面尚待核；schema4 shelf 未開，不可發布。待獨立複核。

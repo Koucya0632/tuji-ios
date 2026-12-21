@@ -1,0 +1,142 @@
+{
+  "before_sha256": "99812944538ddeec1cd3e4781468db45e70e62378d4739b658c44e81d2d69b8a",
+  "after_sha256": "6c8b88928963191cc75f74bcc998963e9550fdb70a1458ade1739e99fb898c8a",
+  "sidecar_sha256": "ffacf9998c9401c344bf6fd4b174750cb2fc58a2cc116287375b3dc826624158",
+  "snapshot": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-ja-2026-12-18.json",
+  "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "word": {
+    "id": "draft-beer",
+    "word": "生ビール",
+    "chinese": "生啤酒",
+    "imageUrl": "https://img.nexflow.team/word-images/draft-beer-ai-8ee99b8143de.webp",
+    "category": "alcoholic-drinks",
+    "pronunciation": "なまビール",
+    "reading": "なまビール",
+    "readingSegments": [
+      {
+        "ruby": "なま",
+        "text": "生"
+      },
+      {
+        "ruby": null,
+        "text": "ビール"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/draft-beer/ja-JP/1a71c31896ad9c7f3812.mp3"
+    }
+  },
+  "question_id": "izakaya-floor-shift.drink",
+  "beforeQuestion": {
+    "en": "You are serving tables; a customer is ordering a drink.",
+    "zh-Hans": "你是外场店员，客人准备点饮料。",
+    "zh-Hant": "你是外場店員，客人準備點飲料。"
+  },
+  "choices": [
+    {
+      "correct": true,
+      "id": "a",
+      "text": {
+        "en": "A customer orders one draft beer",
+        "zh-Hans": "客人点一杯生啤酒",
+        "zh-Hant": "客人點一杯生啤酒"
+      }
+    },
+    {
+      "correct": false,
+      "id": "b",
+      "text": {
+        "en": "A customer asks for water",
+        "zh-Hans": "客人要一杯冰水",
+        "zh-Hant": "客人要一杯冰水"
+      }
+    },
+    {
+      "correct": false,
+      "id": "c",
+      "text": {
+        "en": "A customer asks to pay",
+        "zh-Hans": "客人要结帐",
+        "zh-Hant": "客人要結帳"
+      }
+    }
+  ],
+  "phrasings": [
+    "生ビールを一つください。",
+    "生ビール、一つお願いします。",
+    "生ビールを一つお願いします。"
+  ],
+  "receipt": "scenes/drafts/portable-review-receipts-2026-12-17/d810ee63f0e7d6e0c75296365962a1718c3a208733449e76d8a150409bd8827d.json",
+  "receipt_sha256": "d810ee63f0e7d6e0c75296365962a1718c3a208733449e76d8a150409bd8827d",
+  "receipt_entries": [
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "version_sha256": "d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2",
+      "source_version": "cc2dbe2a085e5a377f713682550b204bf24856c65caf4e5c8d83d3de61ad11f5",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:18:20.177Z"
+    }
+  ],
+  "audio_sha256": {
+    "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9.mp3": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+    "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94.mp3": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+    "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd.mp3": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+    "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d.mp3": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+    "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94.mp3": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+    "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b.mp3": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+    "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8.mp3": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+    "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c.mp3": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+    "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584.mp3": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+    "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f.mp3": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+    "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959.mp3": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+    "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803.mp3": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+    "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b.mp3": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+    "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc.mp3": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+    "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc.mp3": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+    "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df.mp3": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+    "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d.mp3": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+    "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed.mp3": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+    "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0.mp3": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+    "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d.mp3": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+    "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd.mp3": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+    "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d.mp3": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+    "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad.mp3": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+    "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17.mp3": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+    "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b.mp3": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+    "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391.mp3": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+    "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983.mp3": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+    "izakaya-floor-shift.bill.draft-p1.mp3": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+    "izakaya-floor-shift.bill.draft-p2.mp3": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+    "izakaya-floor-shift.bill.draft-p3.mp3": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+    "izakaya-floor-shift.bill.response.mp3": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+    "izakaya-floor-shift.deliver.draft-p1.mp3": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+    "izakaya-floor-shift.deliver.draft-p2.mp3": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+    "izakaya-floor-shift.deliver.draft-p3.mp3": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+    "izakaya-floor-shift.deliver.response.mp3": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+    "izakaya-floor-shift.drink.draft-p1.mp3": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+    "izakaya-floor-shift.drink.draft-p2.mp3": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+    "izakaya-floor-shift.drink.draft-p3.mp3": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+    "izakaya-floor-shift.drink.response.mp3": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+    "izakaya-floor-shift.extra.draft-p1.mp3": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+    "izakaya-floor-shift.extra.draft-p2.mp3": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+    "izakaya-floor-shift.extra.draft-p3.mp3": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+    "izakaya-floor-shift.extra.response.mp3": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+    "izakaya-floor-shift.plates.draft-p1.mp3": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+    "izakaya-floor-shift.plates.draft-p2.mp3": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+    "izakaya-floor-shift.plates.draft-p3.mp3": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+    "izakaya-floor-shift.plates.response.mp3": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+    "izakaya-floor-shift.water.draft-p1.mp3": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+    "izakaya-floor-shift.water.draft-p2.mp3": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+    "izakaya-floor-shift.water.draft-p3.mp3": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+    "izakaya-floor-shift.water.response.mp3": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+    "izakaya-floor-shift.wrong.draft-p1.mp3": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+    "izakaya-floor-shift.wrong.draft-p2.mp3": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+    "izakaya-floor-shift.wrong.draft-p3.mp3": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+    "izakaya-floor-shift.wrong.response.mp3": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8"
+  },
+  "validator_commit": "9179c809a609368cd9035633959f10d8d2f013a6",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "limits": "Existing draft-beer matches all three utterances and the correct option. The accepted before text says only a drink and does not select draft beer over water. Expected after resolution; real UI, visual and blind tests remain unverified. Image, Japanese pronunciation asset and rights are not proven by snapshot. User question-level acceptance does not extend to new display sequencing. Schema4 shelf is closed; not publishable."
+}
