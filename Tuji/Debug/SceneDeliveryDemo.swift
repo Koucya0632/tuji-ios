@@ -41,6 +41,10 @@ struct SceneDeliveryDemo: View {
         ProcessInfo.processInfo.arguments.contains("--scene-delivery-ui-test")
     }
 
+    static var wordFixtureRequested: Bool {
+        ProcessInfo.processInfo.arguments.contains("--scene-protected-word-ui-test")
+    }
+
     static func delayCacheForTest() async {
         guard self.requested,
               ProcessInfo.processInfo.arguments.contains("--scene-delay-cache-ui-test")
@@ -51,6 +55,7 @@ struct SceneDeliveryDemo: View {
     private let user = SessionUser(id: UUID(), email: nil, username: nil, nickname: nil, avatar: nil)
     private let updates = AppUpdateStore(lookup: SceneDeliveryUpdateLookup())
     @State private var library: SceneLibrary
+    @State private var fixtureWords = WordsStore(repository: SceneDeliveryCatalog())
     @State private var revisionReady = false
 
     static func makeLibrary() -> SceneLibrary {
@@ -80,6 +85,7 @@ struct SceneDeliveryDemo: View {
                     NavigationLink("Open scene list", value: NavRoute.sceneList)
                         .tujiNavDestinations(user: self.user)
                 }
+                .environment(Self.wordFixtureRequested ? self.fixtureWords : WordsStore.shared)
             }
         }
         .overlay(alignment: .topTrailing) {
@@ -109,7 +115,10 @@ struct SceneDeliveryDemo: View {
                 .background(.white)
             }
         }
-        .task { await self.library.refresh(destination: .japan, tier: .free) }
+        .task {
+            if Self.wordFixtureRequested { await self.fixtureWords.loadIfNeeded() }
+            await self.library.refresh(destination: .japan, tier: .free)
+        }
     }
 }
 
@@ -149,14 +158,17 @@ private actor SceneDeliveryRemote: SceneRemote {
      "response":{"text":"OK"},"explanation":{"zh-Hant":"Explanation","zh-Hans":"Explanation","en":"Explanation"}}]}
     """#
     private static let effectiveScene: String = {
-        guard ProcessInfo.processInfo.arguments.contains("--scene-audio-access-ui-test") else { return scene }
+        let base = SceneDeliveryDemo.wordFixtureRequested
+            ? scene.replacingOccurrences(of: "\"wordIds\":[\"door\"]", with: "\"wordIds\":[\"fixture-protected-word\"]")
+            : scene
+        guard ProcessInfo.processInfo.arguments.contains("--scene-audio-access-ui-test") else { return base }
         let spoken = #"""
         "phrasings":[{"id":"fixture-delivery.q1.p1","role":"first","speaker":"staff","speed":"normal","ambience":false,
           "text":"Synthetic silence","voice":"test","audio":"silence.caf"}],
         """#
-        let start = scene.range(of: "\"phrasings\":[")!.lowerBound
-        let end = scene.range(of: "\"choices\":[", range: start..<scene.endIndex)!.lowerBound
-        let content = String(scene[..<start]) + spoken + String(scene[end...])
+        let start = base.range(of: "\"phrasings\":[")!.lowerBound
+        let end = base.range(of: "\"choices\":[", range: start..<base.endIndex)!.lowerBound
+        let content = String(base[..<start]) + spoken + String(base[end...])
         return content.replacingOccurrences(of: "\"kind\":\"screen\"", with: "\"kind\":\"listening\"")
     }()
 
@@ -197,5 +209,37 @@ private actor SceneDeliveryRemote: SceneRemote {
         if name == Self.lifetimeFile { return Self.lifetimeBytes }
         throw CocoaError(.fileNoSuchFile)
     }
+}
+
+@MainActor
+private struct SceneDeliveryCatalog: CatalogRepository {
+    func loadCategories(lang: String, learning: String) async throws -> CategoriesResponse {
+        throw FixtureError.unused
+    }
+
+    func loadWords(lang: String, learning: String) async throws -> WordsListResponse {
+        WordsListResponse(words: [CardWord(
+            id: "fixture-protected-word", word: "SYNTHETIC SECRET WORD", chinese: "Fixture meaning",
+            imageUrl: "", category: "fixture", pronunciation: ""
+        )], total: 1)
+    }
+
+    func loadCustomWords(lang: String, learning: String) async throws -> WordsListResponse {
+        WordsListResponse(words: [], total: 0)
+    }
+
+    func loadSavedWords(lang: String, learning: String) async throws -> WordsListResponse {
+        WordsListResponse(words: [], total: 0)
+    }
+
+    func search(_ query: String) async throws -> SearchResponse {
+        throw FixtureError.unused
+    }
+
+    func word(id: String, lang: String, learning: String) async throws -> Word {
+        throw FixtureError.unused
+    }
+
+    private enum FixtureError: Error { case unused }
 }
 #endif

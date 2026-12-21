@@ -109,7 +109,9 @@ final class Schema4DeliveryFlowUITests: XCTestCase {
 
     func testDownloadedSceneFromListToPractice() {
         let app = XCUIApplication()
-        app.launchArguments = ["--scene-delivery-ui-test"]
+        let protectedWord = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "SYNTHETIC SECRET WORD")).firstMatch
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-protected-word-ui-test"]
         app.launch()
         let list = app.buttons["Open scene list"]
         XCTAssertTrue(list.waitForExistence(timeout: 10))
@@ -121,19 +123,48 @@ final class Schema4DeliveryFlowUITests: XCTestCase {
             return
         }
         scene.tap()
+        XCTAssertFalse(protectedWord.exists)
         XCTAssertFalse(app.staticTexts["SECRET GOAL"].exists)
         let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         start.tap()
         XCTAssertTrue(app.staticTexts["Neutral context"].waitForExistence(timeout: 10))
+        XCTAssertFalse(protectedWord.exists)
         XCTAssertFalse(app.staticTexts["SECRET GOAL"].exists)
         app.buttons["scene-before-question-start"].tap()
         XCTAssertTrue(app.buttons["scene-choice-b"].waitForExistence(timeout: 5))
         app.buttons["scene-choice-b"].tap()
         XCTAssertFalse(app.staticTexts["Explanation"].exists)
+        XCTAssertFalse(protectedWord.exists)
         app.buttons["scene-choice-a"].tap()
         XCTAssertTrue(app.staticTexts["Explanation"].waitForExistence(timeout: 5))
+        app.swipeUp()
+        XCTAssertTrue(protectedWord.waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["SECRET GOAL"].exists)
         XCTAssertFalse(app.buttons["scene-response-play"].exists)
+    }
+
+    func testDownloadedProtectedWordRemainsHiddenAfterSkip() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-protected-word-ui-test"]
+        app.launch()
+        let protectedWord = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "SYNTHETIC SECRET WORD")).firstMatch
+        let list = app.buttons["Open scene list"]
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        list.tap()
+        let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
+        XCTAssertTrue(scene.waitForExistence(timeout: 20))
+        scene.tap()
+        XCTAssertFalse(protectedWord.exists)
+        let start = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Start")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        start.tap()
+        XCTAssertTrue(app.buttons["scene-before-question-start"].waitForExistence(timeout: 10))
+        app.buttons["scene-before-question-start"].tap()
+        XCTAssertTrue(app.buttons["scene-skip"].waitForExistence(timeout: 5))
+        app.buttons["scene-skip"].tap()
+        XCTAssertTrue(app.buttons["scene-skip-continue"].waitForExistence(timeout: 5))
+        XCTAssertFalse(protectedWord.exists)
     }
 }
