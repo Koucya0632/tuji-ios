@@ -359,7 +359,9 @@
         },
         {
           "text": "この口座をどのように使う予定ですか。",
-          "id": "bank-account-opening.purpose.draft-new-0d07b7517296"
+          "id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+          "audio": "bank-account-opening.purpose.draft-new-0d07b7517296.mp3",
+          "voice": "ja-JP-Chirp3-HD-Kore"
         },
         {
           "text": "この口座のご利用目的は何ですか。",

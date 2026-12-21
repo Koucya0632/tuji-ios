@@ -140,4 +140,13 @@ service／seal 保留原句並增加內容排序提案；限定獨審可共同�
 
 現行 [review-sidecar.json](review-sidecar.json) SHA `9c229aa6903a46c9611b36c741e102da0535e210dc4dca69a959b8de0afa2bf5`；原審稿紀錄保留，側車僅追加版本提示，其內既有 scene pin 為歷史；本輪版本關係見上述獨立證據。此為不可發布草稿，新音、母語、權利、伺服器 ID 唯一性、usedPhrasingIds、既有及跨裝置進度均待工程與相關審查；不能宣稱相容。隔離 validator 前後均未通過，新增 ID 後觸發的其他缺項見證據日誌。
 
+**以下為 2026-12-18 歷史狀態；purpose p2 現行接線見後文。**
+
 銀行 service/documents 的 staff 為內容提案（非來源 enum 或使用者指定）；需工程與語用核查。p1 清晰、母語、聲音權利/App 未驗；purpose 新 p2 已有 draft-new-0d07b7517296 草稿 ID、尚無新音，正式與進度相容未驗。證據 `staff-speaker-proposal-2026-12-18/evidence.json` SHA-256 8dc020db1912b729ff618b7e928e8b7866f048c3b8a3e1d690ef435cf34be2b0，側車 SHA-256 700a103c51cc687f7e505ab6e609d99c2aec7f3a85c2fe6178f28b1b0ebde954；舊 pin 保留歷史。
+
+
+## 2026-12-21 用途 p2 已審乾聲接回主工作稿
+
+主工作稿由歷史 `6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55` 更新為 `4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11`；僅加入已審乾聲的 audio／voice，既有提案 ID、文字、選項與其他音訊均不變。舊工作稿、旁支與前述 sidecar pin 均是各自歷史版本。逐筆及反向證據見 [purpose-p2 接線紀錄](purpose-p2-accepted-dry-2026-12-21/evidence.json)，SHA `cd5210da18bf7b39e303bf2d85243e370f80fd0508d4ac313fc5a27472927dfb`；現行 sidecar SHA `543ab82784bc750292567094f8e777148aeebfcdf45b8cc31edb05e5b1adf6b4`。此場仍不可發布，user pass 僅限指定乾聲，不表示權利、App、ID／進度相容或其他素材通過；舊及待混音音檔不變。隔離 validator 用既有音檔加本次 p2、未提供詞表，前 51／後 49 條、均 exit 1。
+
+候選 README 的 `45e074ddff68ce639ad69bc9697ab3dc7d918d5b9a9b3fe97e550c127592081d` 固定於提交 `a790cc0f577517a732900cddd822d30a310de3bd` 的 `scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/README.md`；[固定副本](purpose-p2-accepted-dry-2026-12-21/candidate-readme-historical.md) 可離線驗證。原 evidence `b2fbb8e4d7cd03970434746f12b9edb113fa362c4305c714563e05ece950be49` 保留於 [歷史副本](purpose-p2-accepted-dry-2026-12-21/evidence-before-readme-rebind.json)，現行 evidence 與 sidecar 只補歷史來源綁定，原意見不變。

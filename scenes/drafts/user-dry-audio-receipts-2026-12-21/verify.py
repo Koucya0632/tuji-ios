@@ -36,6 +36,20 @@ def sha(path):
     return digest.hexdigest()
 
 
+def pinned_source(relative, expected):
+    current = ROOT / relative
+    if current.is_file() and sha(current) == expected:
+        return current
+    # The accepted bank candidate retains the byte-identical historical input.
+    # Only this exact old path and hash may resolve to that snapshot.
+    if (relative == "scenes/drafts/bank-account-opening-authoring-work/scene-working.json"
+            and expected == "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55"):
+        historical = ROOT / "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/bank/source-before.json"
+        require(historical.is_file() and sha(historical) == expected, "bank historical snapshot missing or changed")
+        return historical
+    raise ValueError(f"source missing or changed: {relative}")
+
+
 def checked_bundle(export_name, page_name, prep_name, expected_count, expected_mixes):
     export_path = HERE / export_name
     page = ROOT / "scenes" / "drafts" / page_name
@@ -90,7 +104,7 @@ def checked_bundle(export_name, page_name, prep_name, expected_count, expected_m
         for field in ("field", "phrasing_index"):
             if field in fixed:
                 require(fixed[field] == job[field], f"{item['id']}: {field}")
-        source = ROOT / job["source_path"]
+        source = pinned_source(job["source_path"], fixed["source_sha256"])
         require(sha(source) == fixed["source_sha256"], f"{item['id']}: source hash")
         scene = load(source)
         require(scene["id"] == job["scene_id"], f"{item['id']}: source scene ID")

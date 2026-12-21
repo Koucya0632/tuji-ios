@@ -1841,5 +1841,16 @@
       }
     ],
     "status": "內容提案，非使用者指定、非原始逐句 enum 事實；需獨立複核"
+  },
+  "purpose_p2_accepted_dry_2026_12_21": {
+    "status": "working_draft_only_pending_independent_review",
+    "evidence": "purpose-p2-accepted-dry-2026-12-21/evidence.json",
+    "evidence_sha256": "cd5210da18bf7b39e303bf2d85243e370f80fd0508d4ac313fc5a27472927dfb",
+    "previous_scene_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55",
+    "current_scene_sha256": "4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11",
+    "question_id": "bank-account-opening.purpose",
+    "phrasing_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+    "audio_sha256": "c910f0f9658097ca91f531f98019e7cfee719f936fbef41426489dc881056d67",
+    "scope": "only specified user-accepted dry bytes and text; old pins remain historical; no p3, app, rights or progress compatibility implied"
   }
 }

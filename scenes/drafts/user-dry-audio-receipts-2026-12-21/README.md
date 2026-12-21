@@ -19,3 +19,5 @@
 [逐筆收件](receipt.json)列出題目、版本、文字、乾聲路徑、檔案 SHA／大小、指定聲線及請求速率。兩份匯出均與各自固定 manifest 的項目及數量一致，無重複、缺失或額外項；對照產製 jobs、成功 journal、場景 SHA、題目文字與實際九個音檔 bytes 均吻合。五句的 draft 問法 ID 已存在其固定來源場景；面試隔離場景的三個問法與回應尚無來源 ID，收件 ID 是生成清冊中的提案識別，不代表已接入或相容舊進度。生成 journal 的 `unreviewed` 是生成當時歷史狀態，不改寫該紀錄。
 
 在本 repository 根目錄執行 `python3 scenes/drafts/user-dry-audio-receipts-2026-12-21/verify.py` 可唯讀重核九筆；亦已執行兩個審稿頁的 `test-bindings.mjs`。核對只讀取檔案 bytes 與文字資料，未播放、解碼、混音或生成聲音。聲線與速率是清冊／產製紀錄中的請求，不是本次聽感、實測或權利認證。五段 p3 待建立及審查混音；其餘四段即使清冊標記不需 p3 混音，也不等於已成為可發布的最終資產。
+
+2026-12-21：銀行用途 p2 乾聲接回銀行 authoring 主工作稿後，收件中的銀行 `source_path` 表示歷史版本。驗證腳本只對該精確原路徑及原 SHA `6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55`，在現行檔不再吻合時改讀 [固定原稿快照](../accepted-unmixed-dry-integration-2026-12-21/bank/source-before.json)，並再次核對該 SHA；其他來源不套用此後備。原始匯出與 `receipt.json` 均未改寫。銀行接線與限制見[新版本證據](../bank-account-opening-authoring-work/purpose-p2-accepted-dry-2026-12-21/evidence.json)，此變更待獨立複核。

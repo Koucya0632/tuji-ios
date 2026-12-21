@@ -59,6 +59,11 @@ def build():
         entries = [rows[id] for id in ids]
         source_path = ROOT / entries[0]["source_path"]
         source_bytes = source_path.read_bytes()
+        if label == "bank" and digest(source_bytes) != entries[0]["source_sha256"]:
+            # Once the main working scene advances, use the pinned historical
+            # pre-integration bytes; never accept a differently hashed version.
+            snapshot = HERE / "bank/source-before.json"
+            source_bytes = snapshot.read_bytes()
         require(all(x["source_path"] == entries[0]["source_path"] and x["source_sha256"] == digest(source_bytes) for x in entries), f"{label}: source pin")
         before = json.loads(source_bytes)
         after = copy.deepcopy(before)

@@ -16,3 +16,5 @@
 從 repository 根目錄執行 `python3 scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/assemble.py` 可唯讀重建對照：先核原始收件、來源、音檔 bytes 與驗證器 pin，再比較候選、音檔與前後日誌；逐題還原本次欄位後，整份 JSON 必須與來源相同。`--create` 只在所有輸出不存在時建立，拒絕覆寫。音檔僅複製與計算雜湊，未播放、解碼、生成或混音；正式 App、內建資源和索引未改。
 
 獨立複查：四份音檔的位元組與雜湊均對應本次已通過乾聲且無須混音的收件；逐欄比對確認銀行僅新增用途 p2 的音檔與聲線，面試僅新增兩個問法提案 ID 及三處音檔／聲線，其他內容可還原至固定來源。本次五段待混音 p3 乾聲均未接入。以固定驗證器獨立核對的兩場前後結果均未通過；臨時驗證環境未包含其他舊音與詞表，不能因此推論素材、權利、舊進度相容或 App 驗收完成。
+
+2026-12-21：銀行受審候選已接回 authoring 主工作稿，現行檔與本包銀行候選 SHA 相同；[新的接線證據](../bank-account-opening-authoring-work/purpose-p2-accepted-dry-2026-12-21/evidence.json)另待獨立複核。本包原 `source_path` 表示接線前歷史版本；唯讀對照腳本僅當銀行現行來源不再符合原 pin 時，改用本包原有的 [source-before.json](bank/source-before.json) 並核對原 SHA，不改其他來源或擴大審稿範圍。
