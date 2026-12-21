@@ -1,0 +1,50 @@
+{
+  "version": "station-direction-dry-v1",
+  "status": "not generated; not reviewed; not publishable",
+  "evidence_path": "scenes/drafts/station-transfer-review-voice-gap-2026-12-21/jobs-evidence.json",
+  "evidence_sha256": "4227ff80133526a95f465b06f45a504c8cc4e57c255a0f82fa633e4da9f9c113",
+  "question_receipt": {
+    "question_id": "station-transfer.direction",
+    "version_sha256": "f4cf3687358227dd2cb53a8a90e19a643f5a9087523a68e0cf68cce3e4249d3c",
+    "source_version": "9ad20b4ec549b90a8cac1e5ad1178badc5dbb1381b37aaf3d6f9685d835b3ed1",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:23:44.404Z"
+  },
+  "jobs": [
+    {
+      "source_path": "scenes/drafts/station-transfer-authoring-work/scene-working.json",
+      "source_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.direction",
+      "phrasing_index": 1,
+      "original_id": "station-transfer.direction.p2",
+      "text": "右の階段を上がると２番ホームです。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "requires_mix": false,
+      "old_voice": "ja-JP-Chirp3-HD-Aoede",
+      "old_audio": "station-transfer.direction.p2.mp3",
+      "old_audio_sha256": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1",
+      "output_name": "station-transfer.direction.p2.new-kore.mp3"
+    },
+    {
+      "source_path": "scenes/drafts/station-transfer-authoring-work/scene-working.json",
+      "source_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.direction",
+      "phrasing_index": 2,
+      "original_id": "station-transfer.direction.p3",
+      "text": "２番ホームへは右の階段をお上がりください。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "requires_mix": true,
+      "old_voice": "ja-JP-Chirp3-HD-Aoede",
+      "old_audio": "station-transfer.direction.p3.mp3",
+      "old_audio_sha256": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d",
+      "output_name": "station-transfer.direction.p3.new-kore.mp3"
+    }
+  ]
+}
