@@ -1,0 +1,59 @@
+{
+  "snapshot-zh-en.json": {
+    "total": 1488,
+    "terms": [
+      "super fund",
+      "superannuation",
+      "emergency contact",
+      "緊急連絡",
+      "緊急聯絡",
+      "緊急联系人",
+      "退休金",
+      "退職年金"
+    ],
+    "hits": [
+      {
+        "id": "superannuation",
+        "word": "superannuation",
+        "chinese": "退休金",
+        "matched": [
+          "superannuation",
+          "退休金"
+        ]
+      },
+      {
+        "id": "emergency-contact-card",
+        "word": "emergency contact card",
+        "chinese": "緊急聯絡卡",
+        "matched": [
+          "emergency contact",
+          "緊急聯絡"
+        ]
+      }
+    ]
+  },
+  "snapshot-zh-ja.json": {
+    "total": 1469,
+    "terms": [
+      "super fund",
+      "superannuation",
+      "emergency contact",
+      "緊急連絡",
+      "緊急聯絡",
+      "緊急联系人",
+      "退休金",
+      "退職年金"
+    ],
+    "hits": [
+      {
+        "id": "emergency-contact-card",
+        "word": "緊急連絡カード",
+        "chinese": "緊急聯絡卡",
+        "matched": [
+          "緊急連絡",
+          "緊急聯絡"
+        ]
+      }
+    ]
+  }
+}
