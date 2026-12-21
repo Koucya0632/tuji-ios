@@ -2470,5 +2470,11 @@
       "scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
       "restriction": "標題用詞與此題唯一正選文字重疊，可能提供作答線索；建議該題答前不顯示此標題，受控顯示時序和盲測待審。這不代表使用者已決定 App 時序，亦不刪除或隱藏學習者必須讀取的機台文字。"
     }
-  ]
+  ],
+  "reviewed_action_answers_2026_12_22": {
+    "historical_scene_sha256": "8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985",
+    "current_scene_sha256": "9220c7f54bf357d2a5fa6f90fe1a66942ef87620db6fe2ddc86451d9c9ad6ea5",
+    "evidence_sha256": "38637300d39749bdf621a0620d6229bb49080719c9a5a30d4c65358eae670d26",
+    "scope": "four answer labels only; original receipts remain historical, not proof of full scene, UI or actual action"
+  }
 }

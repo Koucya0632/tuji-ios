@@ -35,7 +35,7 @@
 
 使用者對[固定頁面](../calibration-titles-response-2026-12-18/README.md)回覆「沒有意見」，依頁面逐字填入適用語言；此回覆僅限該候選文案，不涵蓋題前顯示時序、防洩答、題目、素材、權利或 App。區役所與 IC 題前線索仍待驗。此前審查及驗證僅適用各自舊版本；修改前 SHA `797d2266a76fa31b83aefab0aec3e908af7c754fbf9d2becdbf140a9cf2ea007`，當時 SHA `316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `62895f05a71d37b16e10a3a1b7905713da54fdf1be55828ddfc9072899b17a6f`，exit 1。不可發布，待獨立複核。
 
-IC topup-01（繁簡英）及 topup-06（繁簡）標題線索依[側車](review-sidecar.json)逐字對照正誤選項；建議答前不顯示該標題，保留機台必要文字，盲測與 App 時序待審。側車前版 SHA `622a1375c14a6c55129fc1f294589c5d0b4e49debd8adb6f407cd8ab32de0a79`，現行 SHA `80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020`，待獨立複核。
+IC topup-01（繁簡英）及 topup-06（繁簡）標題線索依[側車](review-sidecar.json)逐字對照正誤選項；建議答前不顯示該標題，保留機台必要文字，盲測與 App 時序待審。側車前版 SHA `622a1375c14a6c55129fc1f294589c5d0b4e49debd8adb6f407cd8ab32de0a79`，當時歷史 SHA `80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020`，待獨立複核。
 
 2026-12-18 依日本詞庫既有「交通系ICカード」為 topup-01、topup-04 填入 `transit-ic-card`，僅指卡片，非機台或真實操作完成；僅答後候選，04 題前畫面與防洩答仍待驗。[證據](wordids-ic-evidence-2026-12-18.json) SHA `76ddd7ffd74cd9387c785067eb95625edae7cbb0c20a53152db7ef553002454f`；工作稿前 SHA `316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945`、當時 SHA `0dd92f7d7265e236f16b5235651ba7f498a7e6f805170d1b4bc45d4784b1388e`（後續 p3 屬性更新見下文）。隔離 validator 前 exit 1、後 exit 1（[前](validator-wordids-ic-before-2026-12-18.log)、[後](validator-wordids-ic-after-2026-12-18.log)）；仍不可發布，待獨立審查。
 
@@ -49,8 +49,15 @@ IC topup-01（繁簡英）及 topup-06（繁簡）標題線索依[側車](review
 
 ### 12/18 第 6 題回應音源候選
 
-現行工作稿 SHA `8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985`：`topup-06` 原回應文字不變，依固定原生候選與原始 audio-v3 清冊逐字比對，補入 Orus 聲線及同 bytes 的 `ic-card-top-up.topup-06.response.mp3`；原音檔保留。[來源、SHA 與可逆綁定](response-link-evidence-2026-12-18.json)連結修改前工作稿 SHA `b65e4991fdaf4f80382e8dedf159af9c379bb568a3a857eea5a08485b4b10d3d` 和既有詞條證據；刪除新增的兩個 response 欄位即可還原修改前資料。舊側車及其 SHA 均屬歷史紀錄，不擴大既有審稿範圍。
+當時歷史工作稿 SHA `8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985`：`topup-06` 原回應文字不變，依固定原生候選與原始 audio-v3 清冊逐字比對，補入 Orus 聲線及同 bytes 的 `ic-card-top-up.topup-06.response.mp3`；原音檔保留。[來源、SHA 與可逆綁定](response-link-evidence-2026-12-18.json)連結修改前工作稿 SHA `b65e4991fdaf4f80382e8dedf159af9c379bb568a3a857eea5a08485b4b10d3d` 和既有詞條證據；刪除新增的兩個 response 欄位即可還原修改前資料。舊側車及其 SHA 均屬歷史紀錄，不擴大既有審稿範圍。
 
 隔離 validator 前後均 exit 1，42 行輸出一致；現存缺項仍待處理，不能解讀為驗證通過。此為待獨立複核候選；來源對應不代表已確認最終選音，聽感、母語、權利、回應時序及 App 均未驗。本次未播放或產生音訊。
 
 原側車兩筆標題防洩答記錄直接固定舊工作稿 `316f0732…`；逐筆核對當前標題、摘要、選項與原記錄一致，且 topup-01／04 的既有 `transit-ic-card` 綁定不變。[新舊版關聯與反向還原核對](response-sidecar-rebind-2026-12-18.json)保留各階段證據與原側車；使用者「沒有意見」僅限固定候選文案，顯示時序、盲測、音訊、權利及 App 未獲此決議涵蓋。
+
+
+## 2026-12-22 加值畫面答後示意
+
+依逐題已採用的同版正選，01–04 原 `screen` 題分別加入三語 `response.action`；只呈現選擇的示意操作，不代表真實按下、投錢、取卡或成功。05 是餘額讀數而非動作，保持未補。各題仍缺三版機台畫面及位置映射，不能改視為聽力或聲稱場面完成；UI／讀屏／跳題／舊進度及音權待驗。
+
+[來源與可逆證據](reviewed-action-answers-2026-12-22/evidence.json) SHA `38637300d39749bdf621a0620d6229bb49080719c9a5a30d4c65358eae670d26`；歷史 scene `8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985`、現行候選 `9220c7f54bf357d2a5fa6f90fe1a66942ef87620db6fe2ddc86451d9c9ad6ea5`；歷史 sidecar `80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020`、現行 sidecar `d1f983e8f3ff5818c8dc8b8f9d6be6ca997cf7be5ee54636e06e8b9720d9a511`。原收件與音檔保留，未把舊審擴為新整場批准；schema4 為不可發布草稿，固定 validator 前後均未過。

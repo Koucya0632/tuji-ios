@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "ic-card-top-up",
   "revision": 1,
   "destination": "japan",
@@ -50,7 +50,11 @@
       ],
       "phrasings": [],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Select top-up",
+          "zh-Hans": "选择画面中的充值键",
+          "zh-Hant": "選畫面中的加值鍵"
+        }
       },
       "kind": "screen",
       "explanation": {
@@ -100,7 +104,11 @@
       ],
       "phrasings": [],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Select ¥1,000",
+          "zh-Hans": "选择 1,000 日元",
+          "zh-Hant": "選 1,000 円"
+        }
       },
       "kind": "screen",
       "explanation": {
@@ -147,7 +155,11 @@
       ],
       "phrasings": [],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Insert a ¥1,000 note",
+          "zh-Hans": "放入 1,000 日元纸币",
+          "zh-Hant": "放入 1,000 円紙鈔"
+        }
       },
       "kind": "screen",
       "explanation": {
@@ -194,7 +206,11 @@
       ],
       "phrasings": [],
       "response": {
-        "text": ""
+        "action": {
+          "en": "Take the card",
+          "zh-Hans": "取卡",
+          "zh-Hant": "取卡"
+        }
       },
       "kind": "screen",
       "explanation": {
