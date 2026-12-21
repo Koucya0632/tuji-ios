@@ -45,8 +45,14 @@
 
 ## 2026-12-21 surcharge 題的題前告示
 
-[現行工作稿](scene-working.json) SHA `4935d5964a81fae169ad7bb03aff98cde6b151cc5085b4018c46d45b6e663a0e`；修改前 `22abf6fc5c539d1809af46ce9cbdc2488f031e791c41144f194b77491ea80509` 逐 bytes 留存。surcharge-pending 使用同題既有中性題前，加上側車固定英文告示全文「Weekend surcharge: 10% / Applies regardless of payment method」及同題既有繁簡說明首句，組成 schema4 `beforeQuestion`；題目問的是是否接受附加費，告示本身不提供正選。題目、選項、回應及 42 段既有音檔不變。
+[當時工作稿](scene-working.json) SHA `4935d5964a81fae169ad7bb03aff98cde6b151cc5085b4018c46d45b6e663a0e`（現為歷史版本）；修改前 `22abf6fc5c539d1809af46ce9cbdc2488f031e791c41144f194b77491ea80509` 逐 bytes 留存。surcharge-pending 使用同題既有中性題前，加上側車固定英文告示全文「Weekend surcharge: 10% / Applies regardless of payment method」及同題既有繁簡說明首句，組成 schema4 `beforeQuestion`；題目問的是是否接受附加費，告示本身不提供正選。題目、選項、回應及 42 段既有音檔不變。
 
 [來源與逐筆證據](reviewed-surcharge-notice-before-2026-12-21/evidence.json) SHA `199f7e60d50b05ec90804cc304db016f2064139578433922938af67c2a429a32`；同題收件與來源版本一致，原告示 SVG SHA `759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3f307a120fd44` 經唯讀核對，未以該圖片當 App 資產。[驗證](reviewed-surcharge-notice-before-2026-12-21/verify.py) 核對收件、文字組合、反向還原及 42 段音檔 bytes；固定 validator 前後均 exit 1、各 18 行。
 
-此組合僅處理 surcharge-pending；獨立 order 題及其音訊版本仍須另核並確保告示在點餐前可見。原題接受不代表此新組合、顯示時序、圖片權利或 UI 已獲驗；舊 p3 原始來源鏈限制保留。schema4 shelf 仍關閉，不可發布，待獨立複核。
+該版僅處理 surcharge-pending；當時獨立 order 題及其音訊版本仍待另核，後續見下節。原題接受不代表此新組合、顯示時序、圖片權利或 UI 已獲驗；舊 p3 原始來源鏈限制保留。schema4 shelf 仍關閉，不可發布，待獨立複核。
+
+## 2026-12-21 獨立點餐題的題前告示
+
+[現行工作稿](scene-working.json) SHA `2864ac53e3b2ee6635bae35baf95271a2198698f7092624567b5165af54be56b`；前版 `4935d5964a81fae169ad7bb03aff98cde6b151cc5085b4018c46d45b6e663a0e` 留存為歷史。order 題保留同版已受審中性前提，將上一題同一英文完整告示及既有繁簡說明逐字帶入 `beforeQuestion`，讓獨立進題亦可看到告示；沒有改問句、選項或音檔。原告示及翻譯的使用不表示使用者已審此新 UI 組合。
+
+[逐題證據](reviewed-order-notice-before-2026-12-21/evidence.json) SHA `49de3d58cd0e0f71ef540b1baa8fcadb2b95c26070e1a35de137f1babbcd6771`；[驗證](reviewed-order-notice-before-2026-12-21/verify.py) 核同版題前／收件、與來源版本不同的音訊綁定、告示組合、反向還原及 42 段音檔 bytes。固定 validator 前後均 exit 1、各 18 行；前一項 verifier 在主稿更新後只驗固定歷史版。原題級收件不外推新版音訊接受；實際跨題與 UI 告示顯示、圖像及權利仍待核。schema4 shelf 關閉，不可發布；待獨立複核。

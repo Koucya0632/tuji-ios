@@ -170,6 +170,10 @@
         "text": "A flat white, please.",
         "voice": "en-AU-Chirp3-HD-Aoede",
         "audio": "au-cafe-order.order.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n這家虛構店週末加收 10%，與付款方式無關。",
+        "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n这家虚构店周末加收 10%，与付款方式无关。"
       }
     },
     {

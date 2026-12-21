@@ -1,0 +1,105 @@
+{
+  "before_sha256": "4935d5964a81fae169ad7bb03aff98cde6b151cc5085b4018c46d45b6e663a0e",
+  "after_sha256": "2864ac53e3b2ee6635bae35baf95271a2198698f7092624567b5165af54be56b",
+  "sidecar_sha256": "0277475aba79f1e92b81c2362f9feae8ad7d8c9e1e81a953ba41c418bab81eca",
+  "question_id": "au-cafe-order.order",
+  "goal": {
+    "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。",
+    "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。"
+  },
+  "beforeQuestion": {
+    "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n這家虛構店週末加收 10%，與付款方式無關。",
+    "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n这家虚构店周末加收 10%，与付款方式无关。"
+  },
+  "choices": [
+    {
+      "id": "a",
+      "correct": true,
+      "text": {
+        "zh-Hant": "詢問要點什麼",
+        "zh-Hans": "询问要点什么"
+      }
+    },
+    {
+      "id": "b",
+      "correct": false,
+      "text": {
+        "zh-Hant": "詢問要坐哪裡",
+        "zh-Hans": "询问要坐哪里"
+      }
+    },
+    {
+      "id": "c",
+      "correct": false,
+      "text": {
+        "zh-Hant": "詢問何時打烊",
+        "zh-Hans": "询问何时打烊"
+      }
+    }
+  ],
+  "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+  "receipt_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+  "receipt_entries": [
+    {
+      "question_id": "au-cafe-order.order",
+      "version_sha256": "14ad80d95e7136b68952b060852a48a6ce80d782545bc6a20f7d7da269fc4e6b",
+      "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:54:08.138Z"
+    }
+  ],
+  "audio_source_version": "6b6780283b9a5aae7a12288c20751aea735c66c1b62ebf76d2a82ba78bdf2e38",
+  "notice": {
+    "requirement": "full_notice_before_surcharge_question; order_question_has_already_seen_notice",
+    "sha256": "759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3e7f307a120fd44",
+    "source_asset": "docs/content/scenes-three-audiences/delivery-gaps-followup-v4-2026-12-02/weekend-disclosure.svg",
+    "text": "Weekend surcharge: 10%\nApplies regardless of payment method"
+  },
+  "audio_sha256": {
+    "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814.mp3": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814",
+    "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689.mp3": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689",
+    "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45.mp3": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45",
+    "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0.mp3": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+    "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf.mp3": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf",
+    "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a.mp3": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a",
+    "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277.mp3": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+    "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a.mp3": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a",
+    "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a.mp3": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a",
+    "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75.mp3": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75",
+    "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899.mp3": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899",
+    "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65.mp3": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+    "au-cafe-order.milk.p1.mp3": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a",
+    "au-cafe-order.milk.p2.mp3": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a",
+    "au-cafe-order.milk.p3.mp3": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509",
+    "au-cafe-order.milk.response.mp3": "3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057",
+    "au-cafe-order.name.p1.mp3": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696",
+    "au-cafe-order.name.p2.mp3": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899",
+    "au-cafe-order.name.p3.mp3": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8",
+    "au-cafe-order.name.response.mp3": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+    "au-cafe-order.order.p1.mp3": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+    "au-cafe-order.order.p2.mp3": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814",
+    "au-cafe-order.order.p3.mp3": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926",
+    "au-cafe-order.order.response.mp3": "e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca",
+    "au-cafe-order.size.p1.mp3": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+    "au-cafe-order.size.p2.mp3": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+    "au-cafe-order.size.p3.mp3": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45",
+    "au-cafe-order.size.response.mp3": "30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c",
+    "au-cafe-order.surcharge-pending.p1.mp3": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75",
+    "au-cafe-order.surcharge-pending.p2.mp3": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0",
+    "au-cafe-order.surcharge-pending.p3.mp3": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf",
+    "au-cafe-order.surcharge-pending.response.mp3": "6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352",
+    "au-cafe-order.takeaway.p1.mp3": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689",
+    "au-cafe-order.takeaway.p2.mp3": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+    "au-cafe-order.takeaway.p3.mp3": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a",
+    "au-cafe-order.takeaway.response.mp3": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+    "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509.mp3": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509",
+    "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8.mp3": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8",
+    "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0.mp3": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0",
+    "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1.mp3": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+    "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696.mp3": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696",
+    "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926.mp3": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "limits": "The same fixed notice is displayed again in this independently presented order question; previously reviewed question context is unchanged. Old question receipt does not approve the later audio source or new UI composition. Asset image, rights, actual ordering and UI/device behavior remain unverified. Existing p3 source provenance limitation and all other decisions unchanged. Schema4 shelf closed; not publishable."
+}
