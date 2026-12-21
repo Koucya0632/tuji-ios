@@ -1,0 +1,87 @@
+{
+  "source": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "date": "2026-12-21 (UTC)",
+  "scope": "公開 zh-ja 快照中 id/word/chinese/reading/pronunciation 的 NFKC + casefold 子字串；不含例句、別名、私有或未發布資料；語義須人工另核",
+  "sha256": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+  "total": 1469,
+  "words": 1469,
+  "groups": {
+    "front-door": {
+      "queries": [
+        "前のドア",
+        "前扉",
+        "前ドア",
+        "前門",
+        "front door"
+      ],
+      "matches": []
+    },
+    "numbered-ticket": {
+      "queries": [
+        "整理券",
+        "番号券",
+        "numbered ticket"
+      ],
+      "matches": []
+    },
+    "exchange": {
+      "queries": [
+        "両替",
+        "換錢",
+        "換幣",
+        "change money"
+      ],
+      "matches": [
+        {
+          "id": "change-machine",
+          "word": "両替機",
+          "chinese": "兌幣機",
+          "reading": "りょうがえき"
+        }
+      ]
+    },
+    "transfer": {
+      "queries": [
+        "乗り換え",
+        "乗換",
+        "のりかえ",
+        "轉乘",
+        "換乘",
+        "transfer"
+      ],
+      "matches": [
+        {
+          "id": "bank-transfer-form",
+          "word": "振込依頼書",
+          "chinese": "匯款申請書",
+          "reading": "ふりこみいらいしょ"
+        }
+      ]
+    },
+    "gate": {
+      "queries": [
+        "改札",
+        "閘門",
+        "ticket gate"
+      ],
+      "matches": [
+        {
+          "id": "platform-screen-door",
+          "word": "ホームドア",
+          "chinese": "月台閘門",
+          "reading": "ホームドア"
+        },
+        {
+          "id": "ticket-gate",
+          "word": "自動改札機",
+          "chinese": "自動驗票閘門",
+          "reading": "じどうかいさつき"
+        }
+      ]
+    }
+  },
+  "scene_sha256": {
+    "city-bus-scene.json": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+    "station-transfer-scene.json": "3707a14e1716dc175d0f8df3207c77fc71473549a7e7d2cbe1b131f0e8cfdfe6"
+  }
+}
