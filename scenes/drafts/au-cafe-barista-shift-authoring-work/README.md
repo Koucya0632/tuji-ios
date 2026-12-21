@@ -35,3 +35,9 @@
 ## 2026-12-18 p3 最終混音版本
 
 前版場面 SHA `bd7d5a0b56531483529ef618f9474b51e72ed3cb5245c0d3e50c9053faaee05f` 為歷史，現行 SHA `c77cf9a095239455ae8ce3b2a3a9bfcc9c5b0750a842154baeb3be2d492a6776`；[既有證據重綁](p3-calibration-prior-rebinding-2026-12-18.json) 核對逐題反向移除新增 ID/audio 可還原前稿，保留原收件與原音。依使用者既有決定，最終混音不需再聽；來源權利、母語、App 及實際播放未驗。待獨立複核。
+
+## 2026-12-21 顧客角色整合至工作稿
+
+主工作稿從歷史 `c77cf9a095239455ae8ce3b2a3a9bfcc9c5b0750a842154baeb3be2d492a6776` 更新為 `a4cdda791b0735ea5140699331720daa5a8c4a7128ac6c3ef11d590aed256867`，schema 3→4、revision 不變；18 句依來源逐句加入 customer，去除角色並還原 schema 後等於舊稿。舊稿、舊側車及原 README 保存在 [證據目錄](reviewed-customer-integrated-2026-12-21/)，42 個舊音 bytes 保留。原題級收件只適用各自版本，v5 與校準來源不同，不推定新角色或聲音獲採用。
+
+[逐句證據](reviewed-customer-integrated-2026-12-21/evidence.json) SHA `1dcd51a89d424931054d430c272729a6c9211ee45906dc22712ae89eb4d5bc0d`；現行 sidecar SHA `0bf29e6acd940c7db40e28a8cf087c0d6bcf8b85365122ec113de9154df261e6`，先前 pin 為歷史。固定驗證器以全部 42 段音及未提供詞表在臨時目錄執行，前 24／後 6 項，均 exit 1；不代表詞條、音質、權利或 UI 通過。來源角色只為內容提案，仍需獨立審查、素材權利、App 時序與進度相容驗證；未播或解碼音訊，不得發布。

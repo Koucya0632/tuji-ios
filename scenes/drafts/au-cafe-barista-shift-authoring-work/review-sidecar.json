@@ -2909,5 +2909,12 @@
       "sha256": "2edadc581fc82ccc8188fe542511f419b2f524575c8559fbad58531101a95a58",
       "scope": "共用審稿頁十二題各自題級版本可採用，不代表其他圖像版、畫面工具、音訊、使用權或 App 全部獲准。"
     }
+  },
+  "reviewed_customer_integrated_2026_12_21": {
+    "evidence_path": "reviewed-customer-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "1dcd51a89d424931054d430c272729a6c9211ee45906dc22712ae89eb4d5bc0d",
+    "prior_scene_sha256": "c77cf9a095239455ae8ce3b2a3a9bfcc9c5b0750a842154baeb3be2d492a6776",
+    "current_scene_sha256": "a4cdda791b0735ea5140699331720daa5a8c4a7128ac6c3ef11d590aed256867",
+    "scope": "historical receipts remain limited to their reviewed versions; role mapping is authoring proposal, not audio or UI approval"
   }
 }
