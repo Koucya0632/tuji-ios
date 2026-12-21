@@ -1,0 +1,22 @@
+import {spawn} from 'node:child_process';
+import {mkdtempSync,readFileSync,readdirSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,extname,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import http from 'node:http';
+const root=dirname(fileURLToPath(import.meta.url));
+const tmp=mkdtempSync(join(tmpdir(),'tuji-review-browser-'));
+const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';if(name.includes('/')||name.includes('..')){res.writeHead(404).end();return}try{const data=readFileSync(join(root,name));res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png'})[extname(name)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const proc=spawn(process.env.TUJI_TEST_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0',`--user-data-dir=${tmp}`,'about:blank'],{stdio:'ignore'});
+const pause=ms=>new Promise(r=>setTimeout(r,ms)); let ws;
+try{
+ let info;for(let i=0;i<100;i++){if(existsSync(join(tmp,'DevToolsActivePort'))){info=readFileSync(join(tmp,'DevToolsActivePort'),'utf8').split('\n');break}await pause(100)} if(!info)throw Error('Chrome did not start');
+ let targets=await (await fetch(`http://127.0.0.1:${info[0]}/json/list`)).json();ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});let id=0,pending=new Map();ws.onmessage=e=>{let x=JSON.parse(e.data);if(x.id&&pending.has(x.id)){let [r,j]=pending.get(x.id);pending.delete(x.id);x.error?j(Error(x.error.message)):r(x.result)}};const call=(method,params={})=>new Promise((r,j)=>{let n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}))});
+ const ev=async expression=>{const x=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(JSON.stringify(x.exceptionDetails));return x.result.value};
+ await call('Page.enable');await call('Page.setDownloadBehavior',{behavior:'allow',downloadPath:tmp});await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await call('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/index.html`});for(let i=0;i<100;i++){if(await ev("document.readyState==='complete' && !!document.querySelector('#save')"))break;await pause(100)}
+ let initial=await ev("({selected:document.querySelectorAll('input[name=choice]:checked').length,imgs:[...document.images].map(i=>[i.complete,i.naturalWidth]),scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth})");if(initial.selected!==0||initial.imgs.some(i=>!i[0]||!i[1])||initial.scrollWidth>initial.clientWidth)throw Error('Initial screen failed: '+JSON.stringify(initial));
+ await ev("document.querySelector('input[value=C]').click(); document.querySelector('#note').value='隔離測試'; document.querySelector('#note').dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('#save').click()");await pause(400);let saved=await ev("({status:document.querySelector('#status').textContent,raw:localStorage.getItem('tuji-ic-topup-04-version-review-2026-12-22-v1')})");if(!saved.status.includes('已暫存')||JSON.parse(saved.raw).decision!=='C')throw Error('Save failed: '+JSON.stringify(saved));
+ await call('Page.reload');await pause(700);let restored=await ev("({choice:document.querySelector('input[name=choice]:checked')?.value,note:document.querySelector('#note').value})");if(restored.choice!=='C'||restored.note!=='隔離測試')throw Error('Reload failed '+JSON.stringify(restored));
+ await ev("document.querySelector('#export').click()");let path=join(tmp,'ic-topup-04-version-review.json');for(let i=0;i<60&&!existsSync(path);i++)await pause(100);if(!existsSync(path))throw Error('Download missing '+readdirSync(tmp));let data=JSON.parse(readFileSync(path,'utf8'));if(data.decision!=='C'||data.note!=='隔離測試'||data.question_id!=='ic-card-top-up.topup-04')throw Error('Export mismatch');console.log(JSON.stringify({result:'PASS',device_width:390,initial,saved:true,reloaded:true,download:true,decision:data.decision,isolated_origin:true,isolated_profile:true}));
+} finally {if(ws)ws.close();proc.kill('SIGTERM');server.close();await pause(500);rmSync(tmp,{recursive:true,force:true});}
