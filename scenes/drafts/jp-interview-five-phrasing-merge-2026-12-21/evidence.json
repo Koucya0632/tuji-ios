@@ -1,0 +1,584 @@
+{
+  "status": "isolated_candidate_pending_independent_review_not_releaseable",
+  "prior_scene_sha256": "d474050248eb2fb63a0fc1ce2c33b06f80b57214189b664d455403dfd9e2e278",
+  "scene_sha256": "b682f639833d51dd3032cac11419a3ea5a9225d81f527dcb5967a417bf776ffe",
+  "fixed_sources": {
+    "draft-v4.json": "034cbf2016fe610ebcb9e784f1e0f9b2db28e258d306dbc4235c4a52de3d1c99",
+    "audio-draft-v1-manifest.json": "35d636826ac681565710b7928158849af5977130ffd1b9cd488aec31c4a5af30",
+    "audio-draft-v3-manifest.json": "d326cfdb27e306e73e724b2b8a75e2961f6d5db5c0dbf8cee4465132a857bbc3",
+    "audio-draft-v4-manifest.json": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+    "fast-mix-v5-manifest.json": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851"
+  },
+  "voice_evidence_sha256": "87d80e9973bd8b7623fe54eb78a6404c240f37f7ae4fd5db5c9985641751b670",
+  "generator_sources": {
+    "generate-audio.py": "ec8e519a9a50843e20affb9a4ce2ada056537fb7bb7665e3612c8935c0436f45",
+    "generate-audio-v4.py": "f0bd8427b86a998c522059a164969d00fdb9ab01deb828ee85bad036dc3a97f0",
+    "limited_interpretation": "v1 generator fast=false uses raw TTS with postprocess none; v4 generator fast=false either retains previous or uses direct dry TTS and may apply volume normalization; no bed branch for these jobs. These are recorded production operations, not listening or acoustic measurements."
+  },
+  "records": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "index": 0,
+      "text": "いつから働けますか。",
+      "draft_question_pointer": "/scenes/0/questions/0",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.start",
+        "version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+        "source_version": "f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:57.549Z"
+      },
+      "audio_sha256": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+      "speaker": "manager",
+      "prior_role": "first",
+      "v1_pointer": "/jobs/0",
+      "v4_pointer": "/jobs/0",
+      "v3_pointer": "/jobs/0",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.start",
+      "index": 1,
+      "text": "お仕事はいつから始められますか。",
+      "draft_question_pointer": "/scenes/0/questions/0",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.start",
+        "version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+        "source_version": "f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:57.549Z"
+      },
+      "audio_sha256": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+      "speaker": "manager",
+      "prior_role": "review",
+      "v1_pointer": "/jobs/1",
+      "v4_pointer": "/jobs/1",
+      "v3_pointer": "/jobs/1",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.start",
+      "index": 2,
+      "text": "勤務開始はいつから可能ですか。",
+      "draft_question_pointer": "/scenes/0/questions/0",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.start",
+        "version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+        "source_version": "f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:57.549Z"
+      },
+      "audio_sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+      "speaker": "manager",
+      "prior_role": "review",
+      "existing_mix_evidence": {
+        "question_id": "part-time-job-interview.start",
+        "mix_job_id": "part-time-job-interview.start.p3",
+        "text": "勤務開始はいつから可能ですか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "selected_audio_sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "v4_source_sha256": "48a9e417380953a836936af628180e168d549134adbb45c241923d4e8ee4d592"
+      }
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "index": 0,
+      "text": "週に何日、何曜日に働けますか。",
+      "draft_question_pointer": "/scenes/0/questions/1",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.availability",
+        "version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+        "source_version": "c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:06.136Z"
+      },
+      "audio_sha256": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+      "speaker": "manager",
+      "prior_role": "first",
+      "v1_pointer": "/jobs/4",
+      "v4_pointer": "/jobs/4",
+      "v3_pointer": "/jobs/4",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": -1.7,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "index": 1,
+      "text": "一週間で何日、何曜日に入れますか。",
+      "draft_question_pointer": "/scenes/0/questions/1",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.availability",
+        "version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+        "source_version": "c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:06.136Z"
+      },
+      "audio_sha256": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+      "speaker": "manager",
+      "prior_role": "review",
+      "v1_pointer": "/jobs/5",
+      "v4_pointer": "/jobs/5",
+      "v3_pointer": "/jobs/5",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "index": 2,
+      "text": "週何日で、入れる曜日はいつですか。",
+      "draft_question_pointer": "/scenes/0/questions/1",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.availability",
+        "version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+        "source_version": "c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:06.136Z"
+      },
+      "audio_sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+      "speaker": "manager",
+      "prior_role": "review",
+      "existing_mix_evidence": {
+        "question_id": "part-time-job-interview.availability",
+        "mix_job_id": "part-time-job-interview.availability.p3",
+        "text": "週何日で、入れる曜日はいつですか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "selected_audio_sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "v4_source_sha256": "3195aba835a020eb5f8474d7c257d5b5b1246dd806b4c9ad77f8a9de3f95a18f"
+      }
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "index": 0,
+      "text": "日本語はどのくらい話せますか。",
+      "draft_question_pointer": "/scenes/0/questions/2",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.japanese",
+        "version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+        "source_version": "b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:13.605Z"
+      },
+      "audio_sha256": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+      "speaker": "manager",
+      "prior_role": "first",
+      "v1_pointer": "/jobs/8",
+      "v4_pointer": "/jobs/8",
+      "v3_pointer": "/jobs/8",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "index": 1,
+      "text": "日本語での会話はどの程度できますか。",
+      "draft_question_pointer": "/scenes/0/questions/2",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.japanese",
+        "version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+        "source_version": "b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:13.605Z"
+      },
+      "audio_sha256": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+      "speaker": "manager",
+      "prior_role": "review",
+      "v4_pointer": "/jobs/9",
+      "v3_pointer": "/jobs/9",
+      "fast": false,
+      "speech_changed": true,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "index": 2,
+      "text": "日本語での会話はどのくらいできますか。",
+      "draft_question_pointer": "/scenes/0/questions/2",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.japanese",
+        "version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+        "source_version": "b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:13.605Z"
+      },
+      "audio_sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+      "speaker": "manager",
+      "prior_role": "review",
+      "existing_mix_evidence": {
+        "question_id": "part-time-job-interview.japanese",
+        "mix_job_id": "part-time-job-interview.japanese.p3",
+        "text": "日本語での会話はどのくらいできますか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "selected_audio_sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "v4_source_sha256": "11e9ea186e4cb09de2dd230c6911aa6d91f8e3458c9274cfee00a2f41a7b25da"
+      }
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "index": 0,
+      "text": "飲食店で働いた経験はありますか。",
+      "draft_question_pointer": "/scenes/0/questions/3",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.experience",
+        "version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+        "source_version": "3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:21.590Z"
+      },
+      "audio_sha256": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+      "speaker": "manager",
+      "prior_role": "first",
+      "v1_pointer": "/jobs/12",
+      "v4_pointer": "/jobs/12",
+      "v3_pointer": "/jobs/12",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "index": 1,
+      "text": "飲食店での勤務経験はありますか。",
+      "draft_question_pointer": "/scenes/0/questions/3",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.experience",
+        "version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+        "source_version": "3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:21.590Z"
+      },
+      "audio_sha256": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+      "speaker": "manager",
+      "prior_role": "review",
+      "v1_pointer": "/jobs/13",
+      "v4_pointer": "/jobs/13",
+      "v3_pointer": "/jobs/13",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "index": 2,
+      "text": "飲食店のお仕事は経験がありますか。",
+      "draft_question_pointer": "/scenes/0/questions/3",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.experience",
+        "version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+        "source_version": "3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:21.590Z"
+      },
+      "audio_sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+      "speaker": "manager",
+      "prior_role": "review",
+      "existing_mix_evidence": {
+        "question_id": "part-time-job-interview.experience",
+        "mix_job_id": "part-time-job-interview.experience.p3",
+        "text": "飲食店のお仕事は経験がありますか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "selected_audio_sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "v4_source_sha256": "3252c5f429835f1a22b73525b36d4b292c3355c7d88e6b3c6c63fd8ec58fbd3e"
+      }
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "index": 0,
+      "text": "ここまでは何で来ますか。",
+      "draft_question_pointer": "/scenes/0/questions/5",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.commute",
+        "version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+        "source_version": "79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:33.124Z"
+      },
+      "audio_sha256": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+      "speaker": "manager",
+      "prior_role": "first",
+      "v1_pointer": "/jobs/20",
+      "v4_pointer": "/jobs/20",
+      "v3_pointer": "/jobs/20",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "index": 1,
+      "text": "通勤には何を使いますか。",
+      "draft_question_pointer": "/scenes/0/questions/5",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.commute",
+        "version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+        "source_version": "79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:33.124Z"
+      },
+      "audio_sha256": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+      "speaker": "manager",
+      "prior_role": "review",
+      "v1_pointer": "/jobs/21",
+      "v4_pointer": "/jobs/21",
+      "v3_pointer": "/jobs/21",
+      "fast": false,
+      "speech_changed": false,
+      "gain_db": 0,
+      "added_speed": "normal",
+      "added_ambience": false
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "index": 2,
+      "text": "お店まではどうやって通いますか。",
+      "draft_question_pointer": "/scenes/0/questions/5",
+      "source_speaker": "店長",
+      "receipt": {
+        "question_id": "part-time-job-interview.commute",
+        "version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+        "source_version": "79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:33.124Z"
+      },
+      "audio_sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+      "speaker": "manager",
+      "prior_role": "review",
+      "existing_mix_evidence": {
+        "question_id": "part-time-job-interview.commute",
+        "mix_job_id": "part-time-job-interview.commute.p3",
+        "text": "お店まではどうやって通いますか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "selected_audio_sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "v4_source_sha256": "6a92185d2751282f0beb50528cf3bdcddbccebae4b0a36053d56f13d78171416"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "file": "part-time-job-interview.start.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.p1.mp3",
+      "sha256": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+      "question_id": "part-time-job-interview.start",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.start.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.p2.mp3",
+      "sha256": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+      "question_id": "part-time-job-interview.start",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.start.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.p3.mp3",
+      "sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+      "question_id": "part-time-job-interview.start",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.start.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.response.mp3",
+      "sha256": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76",
+      "question_id": "part-time-job-interview.start",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.availability.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.p1.mp3",
+      "sha256": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+      "question_id": "part-time-job-interview.availability",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.availability.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.p2.mp3",
+      "sha256": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+      "question_id": "part-time-job-interview.availability",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.availability.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.p3.mp3",
+      "sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+      "question_id": "part-time-job-interview.availability",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.availability.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.response.mp3",
+      "sha256": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+      "question_id": "part-time-job-interview.availability",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.japanese.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.p1.mp3",
+      "sha256": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.japanese.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.p2.mp3",
+      "sha256": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.japanese.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.p3.mp3",
+      "sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.japanese.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.response.mp3",
+      "sha256": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.experience.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.p1.mp3",
+      "sha256": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+      "question_id": "part-time-job-interview.experience",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.experience.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.p2.mp3",
+      "sha256": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+      "question_id": "part-time-job-interview.experience",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.experience.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.p3.mp3",
+      "sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+      "question_id": "part-time-job-interview.experience",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.experience.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.response.mp3",
+      "sha256": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+      "question_id": "part-time-job-interview.experience",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d.mp3",
+      "source": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/audio/part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d.mp3",
+      "sha256": "687ec4405c03eba2231d097445eb9fb2c094698f2a13e64156c358608b854f8f",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188.mp3",
+      "source": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/audio/part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188.mp3",
+      "sha256": "14ab9b3d884d1be680abcaf23dc24b5c24781701001ba4ece02f8b8d47fe30a9",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.residence-oral-confirmation.response.mp3",
+      "source": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/audio/part-time-job-interview.residence-oral-confirmation.response.mp3",
+      "sha256": "88f1f269de01cd502f5eec5a7b1e1d1ef92f47e0ca2a9822aa92544333a0ec1b",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.commute.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.p1.mp3",
+      "sha256": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+      "question_id": "part-time-job-interview.commute",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.commute.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.p2.mp3",
+      "sha256": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+      "question_id": "part-time-job-interview.commute",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.commute.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.p3.mp3",
+      "sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+      "question_id": "part-time-job-interview.commute",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.commute.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.response.mp3",
+      "sha256": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+      "question_id": "part-time-job-interview.commute",
+      "role": "response"
+    }
+  ],
+  "limitations": [
+    "receipt pertains to question version only, not newly accepted sound or UI",
+    "p1 and p2 of five questions use the same recorded Aoede; review voice requirement remains to resolve",
+    "oral p3 is accepted dry only, no final mix or p3 audio connected",
+    "schema4 shelf closed, wordIds missing, IDs and existing progress compatibility unverified",
+    "rights, original TTS project provenance and final playback/mix not established"
+  ]
+}
