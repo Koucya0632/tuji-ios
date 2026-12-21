@@ -650,7 +650,8 @@ extension ScenePracticeView {
                                 .background(.tujiInk)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(Text("重播店員的話"))
+                        .accessibilityLabel(Text("重播"))
+                        .accessibilityIdentifier("scene-screen-replay")
                         Text(step.phrasing.speaker.label).font(.tujiLabel).foregroundStyle(.tujiInk2)
                         Spacer(minLength: 0)
                         if step.mode != .review, !revealed {
