@@ -2700,5 +2700,9 @@
   "reviewed_manager_integrated_2026_12_21": {
     "scene_sha256": "d0a41874a5ced7ede2a6c6e3057db2c25d605397fab56c18ecab4b6d2aba6f9a",
     "evidence_sha256": "f8fc47903d3cbcc13fd0199e4afa37ae7a0db165de6d623f537cb19bbd8b7700"
+  },
+  "reviewed_protected_wordids_2026_12_21": {
+    "scene_sha256": "2150ef3c5083c7c347daad5dfbfb6a2879f61a72182cbe10a2abcb99c66b9d71",
+    "evidence_sha256": "26c0f2e7756af75c2c54a571b4e6f64fdd99db572d8846db8eb0f0a053db9526"
   }
 }

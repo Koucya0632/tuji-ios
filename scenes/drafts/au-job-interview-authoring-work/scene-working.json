@@ -87,7 +87,11 @@
         "text": "Monday to Wednesday.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-job-interview.availability.response.mp3"
-      }
+      },
+      "wordIds": [
+        "availability"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-job-interview.weekend",
@@ -165,7 +169,11 @@
         "text": "I can work weekends.",
         "voice": "en-AU-Chirp3-HD-Orus",
         "audio": "au-job-interview.weekend.response.mp3"
-      }
+      },
+      "wordIds": [
+        "availability"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "au-job-interview.experience",
@@ -483,7 +491,8 @@
       },
       "wordIds": [
         "trial-shift"
-      ]
+      ],
+      "wordReveal": "afterResolution"
     }
   ],
   "title": {

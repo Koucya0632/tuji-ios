@@ -21,7 +21,7 @@
 
 ### 圖鑑詞條工作候選（待獨立複核）
 
-本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `def0057976aaf105b063813ea24e1e78b665a717c8e6ce6d87f2b973dd93cdbe`，現行 `885e7f9ba7bca87cd8d220ff68dcd7c2c1872932c686fb6abdd2cb4c55e95b73`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `242b0788e16965d35031890f1baa11564568eee884437dd39f34750c390c025d`，exit 1，25 行，仍未通過。
+本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `def0057976aaf105b063813ea24e1e78b665a717c8e6ce6d87f2b973dd93cdbe`，當時版 `885e7f9ba7bca87cd8d220ff68dcd7c2c1872932c686fb6abdd2cb4c55e95b73`。既有日誌與舊審查僅適用歷史版本。以當時工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `242b0788e16965d35031890f1baa11564568eee884437dd39f34750c390c025d`，exit 1，25 行，仍未通過。
 
 詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
 
@@ -31,7 +31,7 @@
 
 ## 2026-12-18 標題與摘要
 
-依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `885e7f9ba7bca87cd8d220ff68dcd7c2c1872932c686fb6abdd2cb4c55e95b73`，現行 SHA `249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `7314815c2476b11a550fb14fe7b5a55afb38ce9ae9c7fcc736d914cf20f5d4d8`，exit 1。不可發布，仍須獨立複核。
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `885e7f9ba7bca87cd8d220ff68dcd7c2c1872932c686fb6abdd2cb4c55e95b73`，當時版 SHA `249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `7314815c2476b11a550fb14fe7b5a55afb38ce9ae9c7fcc736d914cf20f5d4d8`，exit 1。不可發布，仍須獨立複核。
 
 ## 已接受摘要的答前限制
 
@@ -39,17 +39,17 @@
 
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `bb7713c9404bd88ee6ab1024ae05506334df9900dd78bafa8e1a19e0b84e9913`、本版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
 
-獨審修正：au-job-interview.availability 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`、現行 SHA `363406c506d7e1e839056aec60359e0a9a3a55d2caa0c5d605c5d39998bad627`，待原審複核。
+獨審修正：au-job-interview.availability 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `c1253b73082de688d18db9522dd1ee9a600a7d2bdfe0b47e519980b2719afae5`、當時版 SHA `363406c506d7e1e839056aec60359e0a9a3a55d2caa0c5d605c5d39998bad627`，待原審複核。
 
 
 ## 2026-12-18 p3 引用與既有證據
 
-本次 p3 前版場面 SHA `d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6` 為歷史版本，現行 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。 到職日 A 決定仍依原始收件；p2 的 earliest 與 p3 的 how soon 和 p1 不保證完全等義，須母語／內容複核。
+本次 p3 前版場面 SHA `d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6` 為歷史版本，當時版 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。 到職日 A 決定仍依原始收件；p2 的 earliest 與 p3 的 how soon 和 p1 不保證完全等義，須母語／內容複核。
 
 
 ## 2026-12-18 面試經驗圖鑑候選
 
-前場面 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417` 為歷史，現行 SHA `9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81`；面試經驗題的三句問法均提 restaurant，題前與三個選項亦都已提餐廳，不以地點暗示有無工作經驗。固定公開英語詞庫的 `restaurant`（餐廳）已加為詞條候選，非工作經驗本身。[語義及範圍](experience-word-candidate-evidence-2026-12-18.json)、[原決定重綁](experience-word-prior-rebinding-2026-12-18.json)。圖片、地區、權利、可及性與實際題前時序未驗；到職日 A 及原音保持，待獨立複核。
+前場面 SHA `d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417` 為歷史，當時版 SHA `9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81`；面試經驗題的三句問法均提 restaurant，題前與三個選項亦都已提餐廳，不以地點暗示有無工作經驗。固定公開英語詞庫的 `restaurant`（餐廳）已加為詞條候選，非工作經驗本身。[語義及範圍](experience-word-candidate-evidence-2026-12-18.json)、[原決定重綁](experience-word-prior-rebinding-2026-12-18.json)。圖片、地區、權利、可及性與實際題前時序未驗；到職日 A 及原音保持，待獨立複核。
 
 11 題用戶建議決定的歷史主稿版本見 `../eleven-decisions-main-integration-2026-12-18/evidence.json` SHA-256 fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8；當時側車 SHA-256 5838bf6eb2adbd6885c34960450ceadb9f666d82f7d24a802df0de0afe6b0a45。舊版 pin 為歷史；新問句需新音及驗證，不擴大舊決定。
 
@@ -59,3 +59,10 @@
 將同版逐句證據核實的 18 句 `manager` 合入 schema4 工作稿；原問法、用戶改寫、題目及音檔保留。保留面試開始日期等既有決定與限制，不以此擴大聲音採用。音權、顯示時序、素材與 UI 待驗，schema4 shelf 關、不可發布。
 
 [證據](reviewed-manager-integrated-2026-12-21/evidence.json) SHA `f8fc47903d3cbcc13fd0199e4afa37ae7a0db165de6d623f537cb19bbd8b7700`，scene SHA `d0a41874a5ced7ede2a6c6e3057db2c25d605397fab56c18ecab4b6d2aba6f9a`，sidecar SHA `6ef20376a85a6e210189565e3195b525c3bac8c8a7e144f5b0bd96709f6e7d33`。固定 iOS 07424b1 validator 與全部原音前／後 exit 1／1，22／4 項；先前版本與驗證均為歷史。
+
+
+### 答後詞條（2026-12-21）
+
+依固定公開英文詞庫與三問法，availability、weekend 題各加 `availability`（可上班時段；週末是其具體範圍），並與既有 trial 題 `trial-shift` 一同加 `wordReveal=afterResolution`。只處理答案型詞條，不能把可上班時間說成已排班或把試工說成已完成／一定合法。既有已採摘要含可上班時間主題，先前側車仍標可能線索、須盲測；詞圖/音權、兩端實際 UI、詳情/反向/回顧與版本兼容待驗，schema4 shelf 關，不可發布。
+
+[逐題證據](reviewed-protected-wordids-2026-12-21/evidence.json) SHA `26c0f2e7756af75c2c54a571b4e6f64fdd99db572d8846db8eb0f0a053db9526`，scene SHA `2150ef3c5083c7c347daad5dfbfb6a2879f61a72182cbe10a2abcb99c66b9d71`，sidecar SHA `3fcf098373486248c8252e3c3b593ec4ed4264bff00934410d11221e6d9f913e`。固定 806df39 validator 全音前／後 exit 1／1、4／2 項；舊 manager 合流與 SHA 為歷史、原資料不改。
