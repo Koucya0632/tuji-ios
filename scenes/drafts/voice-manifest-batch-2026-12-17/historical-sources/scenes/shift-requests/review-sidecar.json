@@ -1,0 +1,4333 @@
+{
+  "source_directory": "jp-shift-requests-realistic-2026-12-04",
+  "source_data_sha256": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "f6cac1f2fec6f159fdadf397e9b425261492494433096da88d0b3af0fbad27a3",
+      "roster.png": "d91facdafa38832c5da7a792aa7da021b0ba49bd4f439be299a5d3cd42fc2ca6",
+      "read-roster-screen1.svg": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+      "read-roster-screen2.svg": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+      "read-roster-screen3.svg": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966",
+      "index.html": "8a09add03a7ee7915c3416dbbe532ec7a494c697a485ee0fdc4ff50c2abe3acb",
+      "app.js": "e3332820f64d0a771349f95934d52531167daff3680e99a144fc43fe6b516b5f",
+      "data.json": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0"
+    },
+    "versions": {
+      "shift-requests.submit": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+      "shift-requests.day": "760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90",
+      "shift-requests.cover": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+      "shift-requests.advance": "cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3",
+      "shift-requests.phone": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+      "shift-requests.roster": "a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a",
+      "shift-requests.read-roster": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39"
+    }
+  },
+  "manifest_sha256": "3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed",
+  "source_readme": "# 日本排班與請假：隔離實景審稿候選 v1\n\n七題均在 `../review-intake-2026-12-04-0025/` 固定快照及原始匯出中有唯一同版可採用，六題共 24 音、讀班表題無音。新視覺尚待獨立審查及使用者確認。此頁把題前及答後資料並列供審稿，不是正式練習的防洩答介面。獨立 localStorage 鍵 `tuji-jp-shift-requests-realistic-2026-12-04-v1`；舊頁、意見與 App 未修改。\n\n逐題畫面：\n\n- submit：中性主管畫面，不預先顯示下週或遞交班表。\n- day：不顯示星期六或預先暗示週末中的某一天。\n- cover：不顯示星期三、代班動作或指定日期。\n- advance：不顯示提前通知或當日通知的規則。\n- phone：不顯示電話、app 或電郵聯絡動作。\n- roster：觀看班表的前提以持有模糊表格呈現，日期及時間不可辨，不預先顯示週五 17:00。\n- read-roster：閱讀題題前需看清虛構班表，展示原稿三版 SVG，依原圖保留不同問法及選項位置。窄螢幕可橫向捲動；三版僅供審稿並列，正式練習每回合呈現一版。\n\n素材均為虛構，生成時 transparent_background=false：\n\n- `background.png` 原圖 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-8542f15d-6471-481f-abc8-5eafc0ffcadf.png`，SHA-256 `f6cac1f2fec6f159fdadf397e9b425261492494433096da88d0b3af0fbad27a3`。\n- `roster.png` 由共用圖編輯 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-dc597f0c-ad92-498b-9568-fb6e9e42124a.png`，SHA-256 `d91facdafa38832c5da7a792aa7da021b0ba49bd4f439be299a5d3cd42fc2ca6`。\n- 原始 SVG 分別源於 `../../scenes-jp-wh-01/screen-v5/read-roster-screen1.svg`、`screen2.svg`、`screen3.svg`，SHA-256 分別為 `4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91`、`9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853`、`e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966`；build 依來源清單核實。\n\n`python3 test.py` 核對七題原欄位、24 音 HTTP 雜湊與 manifest。隔離 Chrome 實測七題資源、三版畫面、同頁播放器互斥與切題停播；390px 已檢視並加入水平捲動。未在正式 App 或實機測試。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-shift-requests-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0';\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){let q=data.questions[Number($('question').value)],v=$('view');v.querySelectorAll('audio').forEach(x=>{x.pause();try{x.currentTime=0}catch(_){}});v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=type==='roster'?'roster.png':'background.png';img.alt=type==='roster'?'虛構店舖主管與觀看中的班表，細節不可辨識。':'虛構店舖主管。';pic.append(img);let arrow=null;\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let src=rt['原題資料']||rt;let displayed={'三種問法':rt['三種問法']||(src.prompts||[]).map(x=>x.text),'選項':rt['選項']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,(src.learner_facing?.[l]?.choices||[]).map(c=>c.text)])),'答後個案與回應':rt['答後個案與回應']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,src.learner_facing?.[l]?.after_feedback||''])),'回應':src.short_response};show(displayed);grid.append(pic,panel);s.append(h,grid);if(type==='read-roster'){let screen=make('section');screen.className='screens';screen.append(make('h2','三種班表題畫面（原始 SVG，供審稿）'),make('p','窄螢幕可左右捲動畫面。')); for(let i=1;i<=3;i++){let im=make('img');im.src='read-roster-screen'+i+'.svg';im.alt='虛構班表第 '+i+' 版，含題目和選項';im.style.width='100%';screen.append(im)}s.append(screen)}v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));let active=null;q.audio.forEach((x,i)=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.addEventListener('play',()=>{active=el;v.querySelectorAll('audio').forEach(other=>{if(other!==el){other.pause();try{other.currentTime=0}catch(_){}}});if(arrow)arrow.hidden=i>=3});for(const event of ['pause','ended','error'])el.addEventListener(event,()=>{if(arrow&&active===el){arrow.hidden=true;active=null}});el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p',q.audio.length?'已確認的音檔不因新畫面要求重聽。':'本題為讀畫面題，不含音檔。')); v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-shift-requests-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-shift-requests-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-shift-requests-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==7)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本排班與請假｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.bus-label{position:absolute;background:#fff;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;color:#142b2b;font-size:clamp(11px,1.5vw,15px);font-weight:700}.front-door{left:17%;top:25%;transform:translateX(-50%)}.middle-door{left:59%;top:25%;transform:translateX(-50%)}.pointer{position:absolute;left:70%;top:45%;background:#fff;border:2px solid #a71919;color:#a71919;border-radius:5px;padding:.2rem .4rem;font-weight:700;font-size:clamp(15px,2vw,22px)}.train-pointer{left:48%;top:15%}.stairs-pointer{left:80%;top:29%}.moving{position:absolute;left:3%;bottom:4%;background:white;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;font-weight:700}.screens{overflow-x:auto}.screens img{min-width:650px;max-width:none}.after-scene{padding:1rem;border:1px solid #78948a;border-radius:8px}.mock-object{display:inline-block;padding:.6rem;border:2px solid #245c54;border-radius:6px;background:#fff;color:#122b2b;font-weight:bold}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本排班與請假｜實景風格候選</h1><p>虛構日本店舖；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "a628d448e19905790fc71fe10a889f857840cd489016556174a0db8094782b32",
+  "normalized_working_text": "# shift-requests：逐題內容工作稿\n\n**非正式格式、不可發布；含答案、非盲測。** 固定實景題級收件，不能推每一語言、音軌、素材權利或實機已驗。題前與答後必須分開，歷史版本不可覆蓋較新決定。\n\n來源 `jp-shift-requests-realistic-2026-12-04/data.json` SHA `d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0`；使用者原始匯出 SHA `96eedce7cea5adb8946e9338c43387149f8cab52f08f3c79a24bfa87c7c1e324`；收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`；圖片與頁面 manifest SHA `3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed`。圖片未複製，權利與 UI 尚未完成。\n\n## shift-requests.submit\n\n- 收件題版 `ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080`；來源版本 `3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are working at a fictional shop. The manager speaks.\", \"zh-Hans\": \"你在虚构店铺上班，主管开始说话。\", \"zh-Hant\": \"你在虛構店舖上班，主管開始說話。\"}\n- 三語選項（受審外層優先）：[\"交出下週希望班表 / 交出本週希望班表 / 交出下下週希望班表\", \"提交下周希望班表 / 提交本周希望班表 / 提交下下周希望班表\", \"Submit your preferred shifts for next week / Submit your preferred shifts for this week / Submit your preferred shifts for the week after next\"]\n- 答後三語解說：{\"en\": \"Submit next week’s shift preferences\", \"zh-Hans\": \"交出下周希望班表\", \"zh-Hant\": \"交出下週希望班表\"}\n- 歷史 stable ID 與受審外層選項的映射未證；以下為本次新賦 ID，不宣稱沿用。\n- 內容部新 ID 提案（非正式、不可題前揭露正選）：[{\"new_id\": \"submit-next-week\", \"text\": {\"zh-Hant\": \"交出下週希望班表\", \"zh-Hans\": \"提交下周希望班表\", \"en\": \"Submit your preferred shifts for next week\"}, \"proposed_correct\": true}, {\"new_id\": \"submit-this-week\", \"text\": {\"zh-Hant\": \"交出本週希望班表\", \"zh-Hans\": \"提交本周希望班表\", \"en\": \"Submit your preferred shifts for this week\"}, \"proposed_correct\": false}, {\"new_id\": \"submit-week-after-next\", \"text\": {\"zh-Hant\": \"交出下下週希望班表\", \"zh-Hans\": \"提交下下周希望班表\", \"en\": \"Submit your preferred shifts for the week after next\"}, \"proposed_correct\": false}]；依同版問句及答後語意判斷，待獨審。\n- 回應：\"分かりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 来週のシフト希望を出してください。\", \"sha256\": \"da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c\", \"text\": \"来週のシフト希望を出してください。\"}, {\"label\": \"review 来週の希望シフトを提出してください。\", \"sha256\": \"1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab\", \"text\": \"来週の希望シフトを提出してください。\"}, {\"label\": \"review-fast 来週のシフト希望、出してね。\", \"sha256\": \"471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e\", \"text\": \"来週のシフト希望、出してね。\"}, {\"label\": \"回應\", \"sha256\": \"b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb\", \"text\": \"分かりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## shift-requests.day\n\n- 收件題版 `760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90`；來源版本 `1f0515a165d3a21a68f2e7da5e79b70a467b1ab57c6421a0f1e77ed9cb1d0dbd`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"The manager asks about a shift; you are available both days this weekend.\", \"zh-Hans\": \"主管询问班次，你周末两天都有空。\", \"zh-Hant\": \"主管詢問班次，你週末兩天都有空。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Ask whether you can work Saturday\"}, {\"id\": \"b\", \"text\": \"Ask whether you can work Sunday\"}, {\"id\": \"c\", \"text\": \"Say the store is closed Saturday\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"询问周六能否上班\"}, {\"id\": \"b\", \"text\": \"询问周日能否上班\"}, {\"id\": \"c\", \"text\": \"通知周六休店\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"詢問週六能否上班\"}, {\"id\": \"b\", \"text\": \"詢問週日能否上班\"}, {\"id\": \"c\", \"text\": \"通知週六休店\"}]}\n- 答後三語解說：{\"en\": \"Ask whether you can work Saturday\", \"zh-Hans\": \"询问周六能否上班\", \"zh-Hant\": \"詢問週六能否上班\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"土曜日は入れます。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 土曜日は入れますか。\", \"sha256\": \"11b98bc54c233a23f1ceb8d764ae9b0716fbd3ae0247c1a9f8c2331e48b04249\", \"text\": \"土曜日は入れますか。\"}, {\"label\": \"review 土曜、シフトに入れますか。\", \"sha256\": \"59f3a75bb68a33c8d280920c0a7d3cbc1dcd6c77627ce45f629e66052cf506da\", \"text\": \"土曜、シフトに入れますか。\"}, {\"label\": \"review-fast 土曜日は勤務できますか。\", \"sha256\": \"965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2\", \"text\": \"土曜日は勤務できますか。\"}, {\"label\": \"回應\", \"sha256\": \"b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0\", \"text\": \"土曜日は入れます。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## shift-requests.cover\n\n- 收件題版 `2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b`；來源版本 `7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are working at a fictional shop. The manager speaks.\", \"zh-Hans\": \"你在虚构店铺上班，主管开始说话。\", \"zh-Hant\": \"你在虛構店舖上班，主管開始說話。\"}\n- 三語選項（受審外層優先）：[\"詢問週三能否代班 / 詢問週二能否代班 / 詢問週四能否代班\", \"询问周三能否代班 / 询问周二能否代班 / 询问周四能否代班\", \"Ask whether you can cover Wednesday / Ask whether you can cover Tuesday / Ask whether you can cover Thursday\"]\n- 答後三語解說：{\"en\": \"Ask whether you can cover Wednesday\", \"zh-Hans\": \"询问周三能否代班\", \"zh-Hant\": \"詢問週三能否代班\"}\n- 歷史 stable ID 與受審外層選項的映射未證；以下為本次新賦 ID，不宣稱沿用。\n- 內容部新 ID 提案（非正式、不可題前揭露正選）：[{\"new_id\": \"cover-wednesday\", \"text\": {\"zh-Hant\": \"詢問週三能否代班\", \"zh-Hans\": \"询问周三能否代班\", \"en\": \"Ask whether you can cover Wednesday\"}, \"proposed_correct\": true}, {\"new_id\": \"cover-tuesday\", \"text\": {\"zh-Hant\": \"詢問週二能否代班\", \"zh-Hans\": \"询问周二能否代班\", \"en\": \"Ask whether you can cover Tuesday\"}, \"proposed_correct\": false}, {\"new_id\": \"cover-thursday\", \"text\": {\"zh-Hant\": \"詢問週四能否代班\", \"zh-Hans\": \"询问周四能否代班\", \"en\": \"Ask whether you can cover Thursday\"}, \"proposed_correct\": false}]；依同版問句及答後語意判斷，待獨審。\n- 回應：\"水曜日、代われます。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 水曜日、代わりに入れますか。\", \"sha256\": \"48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e\", \"text\": \"水曜日、代わりに入れますか。\"}, {\"label\": \"review 水曜のシフト、代わってもらえますか。\", \"sha256\": \"8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d\", \"text\": \"水曜のシフト、代わってもらえますか。\"}, {\"label\": \"review-fast 水曜日に代わりに勤務できますか。\", \"sha256\": \"73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea\", \"text\": \"水曜日に代わりに勤務できますか。\"}, {\"label\": \"回應\", \"sha256\": \"20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1\", \"text\": \"水曜日、代われます。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## shift-requests.advance\n\n- 收件題版 `cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3`；來源版本 `b192b5bb29dc88f7e99559e856b24764ed37ab13d38f217cf1e2a15595e07f8c`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"The manager explains the fictional shop’s leave procedure.\", \"zh-Hans\": \"主管说明虚构店家的请假方式。\", \"zh-Hant\": \"主管說明虛構店家的請假方式。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Tell you to give advance notice when taking leave\"}, {\"id\": \"b\", \"text\": \"Say same-day notice is sufficient\"}, {\"id\": \"c\", \"text\": \"Ask a customer to notify the manager\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"请假要提早通知\"}, {\"id\": \"b\", \"text\": \"请假当天才通知即可\"}, {\"id\": \"c\", \"text\": \"请客人通知\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"請假要提早通知\"}, {\"id\": \"b\", \"text\": \"請假當天才通知即可\"}, {\"id\": \"c\", \"text\": \"請客人通知\"}]}\n- 答後三語解說：{\"en\": \"Tell you to give advance notice when taking leave\", \"zh-Hans\": \"请假要提早通知\", \"zh-Hant\": \"請假要提早通知\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"分かりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 休むときは早めに知らせてください。\", \"sha256\": \"d355060d339e1c6b4875da44a497f40cdade0c6566af663b41ca25df9b4aa184\", \"text\": \"休むときは早めに知らせてください。\"}, {\"label\": \"review お休みする場合は早めに連絡してください。\", \"sha256\": \"0116c7bf07196207b759db677f4b81f66440c9208647931f57489e899b24a11b\", \"text\": \"お休みする場合は早めに連絡してください。\"}, {\"label\": \"review-fast 休みたいときは前もって言ってね。\", \"sha256\": \"2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b\", \"text\": \"休みたいときは前もって言ってね。\"}, {\"label\": \"回應\", \"sha256\": \"8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418\", \"text\": \"分かりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## shift-requests.phone\n\n- 收件題版 `d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51`；來源版本 `addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"The manager explains how to report lateness or absence at this fictional shop.\", \"zh-Hans\": \"主管说明虚构店家的迟到与缺勤联络方式。\", \"zh-Hant\": \"主管說明虛構店家的遲到與缺勤聯絡方式。\"}\n- 三語選項（受審外層優先）：[\"遲到或缺勤時打電話聯絡 / 遲到或缺勤時以 app 傳訊主管 / 遲到或缺勤時以電子郵件通知主管\", \"迟到或缺勤时打电话联系 / 迟到或缺勤时以 app 传讯给主管 / 迟到或缺勤时以电子邮件通知主管\", \"Call when late or absent / Message the supervisor in the app when late or absent / Email the supervisor when late or absent\"]\n- 答後三語解說：{\"en\": \"Call if late or absent\", \"zh-Hans\": \"迟到或缺勤时打电话联络\", \"zh-Hant\": \"遲到或缺勤時打電話聯絡\"}\n- 歷史 stable ID 與受審外層選項的映射未證；以下為本次新賦 ID，不宣稱沿用。\n- 內容部新 ID 提案（非正式、不可題前揭露正選）：[{\"new_id\": \"call-when-late-or-absent\", \"text\": {\"zh-Hant\": \"遲到或缺勤時打電話聯絡\", \"zh-Hans\": \"迟到或缺勤时打电话联系\", \"en\": \"Call when late or absent\"}, \"proposed_correct\": true}, {\"new_id\": \"app-message-when-late-or-absent\", \"text\": {\"zh-Hant\": \"遲到或缺勤時以 app 傳訊主管\", \"zh-Hans\": \"迟到或缺勤时以 app 传讯给主管\", \"en\": \"Message the supervisor in the app when late or absent\"}, \"proposed_correct\": false}, {\"new_id\": \"email-when-late-or-absent\", \"text\": {\"zh-Hant\": \"遲到或缺勤時以電子郵件通知主管\", \"zh-Hans\": \"迟到或缺勤时以电子邮件通知主管\", \"en\": \"Email the supervisor when late or absent\"}, \"proposed_correct\": false}]；依同版問句及答後語意判斷，待獨審。\n- 回應：\"電話で連絡します。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 遅刻や欠勤のときは電話してください。\", \"sha256\": \"c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1\", \"text\": \"遅刻や欠勤のときは電話してください。\"}, {\"label\": \"review 遅れるか休むときは電話で連絡してください。\", \"sha256\": \"1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855\", \"text\": \"遅れるか休むときは電話で連絡してください。\"}, {\"label\": \"review-fast 遅刻や欠勤は電話で知らせてね。\", \"sha256\": \"ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5\", \"text\": \"遅刻や欠勤は電話で知らせてね。\"}, {\"label\": \"回應\", \"sha256\": \"15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6\", \"text\": \"電話で連絡します。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## shift-requests.roster\n\n- 收件題版 `a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a`；來源版本 `cf14c5f78eef0565040b3a4d048f73388b14d953c5a2740bdfcbec4bfc496d4c`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are looking at the roster; the manager tells you a shift time.\", \"zh-Hans\": \"你在看班表，主管告诉你班次时间。\", \"zh-Hant\": \"你在看班表，主管告訴你班次時間。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Say the Friday shift starts at 17:00\"}, {\"id\": \"b\", \"text\": \"Say Friday starts at 15:00\"}, {\"id\": \"c\", \"text\": \"Say Saturday starts at 17:00\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"告知周五十七点开始\"}, {\"id\": \"b\", \"text\": \"周五十五点开始\"}, {\"id\": \"c\", \"text\": \"周六十七点开始\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"告知週五十七點開始\"}, {\"id\": \"b\", \"text\": \"週五十五點開始\"}, {\"id\": \"c\", \"text\": \"週六十七點開始\"}]}\n- 答後三語解說：{\"en\": \"Say the Friday shift starts at 17:00\", \"zh-Hans\": \"告知周五十七点开始\", \"zh-Hant\": \"告知週五十七點開始\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"金曜日の十七時ですね。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 金曜日は十七時からです。\", \"sha256\": \"fc397afba854830520b1ac9d3d0b5a313f43873798e60f5a2debbdcc04f53949\", \"text\": \"金曜日は十七時からです。\"}, {\"label\": \"review 金曜のシフトは十七時開始です。\", \"sha256\": \"31a7032e9c43e5f4b68023635f886b751292f690f4c5331354840334955d1b16\", \"text\": \"金曜のシフトは十七時開始です。\"}, {\"label\": \"review-fast 金曜日は午後五時から入ってください。\", \"sha256\": \"a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2\", \"text\": \"金曜日は午後五時から入ってください。\"}, {\"label\": \"回應\", \"sha256\": \"51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16\", \"text\": \"金曜日の十七時ですね。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## shift-requests.read-roster\n\n- 收件題版 `f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39`；來源版本 `854958291b4d57b420925a43ad128f2133536e74a8df5032716c142786d9a29e`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"Read the fictional roster and find Friday’s shift start time.\", \"zh-Hans\": \"请看虚构排班表，找出周五的上班开始时间。\", \"zh-Hant\": \"請看虛構班表，找出週五的上班開始時間。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"17:00\"}, {\"id\": \"b\", \"text\": \"15:00\"}, {\"id\": \"c\", \"text\": \"19:00\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"17:00\"}, {\"id\": \"b\", \"text\": \"15:00\"}, {\"id\": \"c\", \"text\": \"19:00\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"17:00\"}, {\"id\": \"b\", \"text\": \"15:00\"}, {\"id\": \"c\", \"text\": \"19:00\"}]}\n- 答後三語解說：{\"en\": \"The Friday shift starts at 17:00.\", \"zh-Hans\": \"周五的班次从 17:00 开始。\", \"zh-Hant\": \"週五的班次從 17:00 開始。\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"17:00\"\n- 答後內部狀態（非真實完成）：\"標示週五開始時間 17:00；靜態SVG不直接互動。\"\n- 有聲問法：無；以下按來源畫面題處理。\n- 畫面版本、題面與選項位置映射：[{\"correct_position_internal\": \"A\", \"id\": \"shift-requests.read-roster.screen1\", \"path\": \"screen-v5/read-roster-screen1.svg\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"sha256\": \"4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91\", \"target_prompt\": \"金曜日は何時から？\"}, {\"correct_position_internal\": \"B\", \"id\": \"shift-requests.read-roster.screen2\", \"path\": \"screen-v5/read-roster-screen2.svg\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"sha256\": \"9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853\", \"target_prompt\": \"金曜の開始時刻は？\"}, {\"correct_position_internal\": \"C\", \"id\": \"shift-requests.read-roster.screen3\", \"path\": \"screen-v5/read-roster-screen3.svg\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"sha256\": \"e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966\", \"target_prompt\": \"金曜日の開始時間を選択\"}]\n- 本題為無聲畫面；逐版 stable ID／位置應依上列原始映射，真實 UI 與讀屏待驗。\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## 圖片與來源檔案固定證據\n\n以下清冊僅提供版本及 SHA，未將媒體納入本工作樹：\n\n```json\n{\n  \"background.png\": \"f6cac1f2fec6f159fdadf397e9b425261492494433096da88d0b3af0fbad27a3\",\n  \"roster.png\": \"d91facdafa38832c5da7a792aa7da021b0ba49bd4f439be299a5d3cd42fc2ca6\",\n  \"read-roster-screen1.svg\": \"4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91\",\n  \"read-roster-screen2.svg\": \"9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853\",\n  \"read-roster-screen3.svg\": \"e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966\",\n  \"index.html\": \"8a09add03a7ee7915c3416dbbe532ec7a494c697a485ee0fdc4ff50c2abe3acb\",\n  \"app.js\": \"e3332820f64d0a771349f95934d52531167daff3680e99a144fc43fe6b516b5f\",\n  \"data.json\": \"d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0\"\n}\n```\n\n未決的母語、時序、防洩答、無障礙、真 UI 與媒體權利須完成；同版題級採用不代替這些工作。\n",
+  "staging_scene_sha256": "e17fa3e07def37b6c515adca26579f596d3caff7fa23139317c2621921162768",
+  "questions": [
+    {
+      "id": "shift-requests.submit",
+      "version_sha256": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+      "source_version": "3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671",
+      "receipt": {
+        "question_id": "shift-requests.submit",
+        "version_sha256": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+        "source_version": "3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:20:17.892Z"
+      },
+      "context": {
+        "en": "You are working at a fictional shop. The manager speaks.",
+        "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+        "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "来週のシフト希望を出してください。",
+          "来週の希望シフトを提出してください。",
+          "来週のシフト希望、出してね。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Submit next week’s shift preferences",
+              "before": "The manager discusses next week’s roster; this shop uses paper forms.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Submit next week’s shift preferences"
+                },
+                {
+                  "id": "b",
+                  "text": "Collect this week’s pay"
+                },
+                {
+                  "id": "c",
+                  "text": "Submit last week’s receipts"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "交出下周希望班表",
+              "before": "主管正在说明下周班表的安排；店里使用纸本。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "交出下周希望班表"
+                },
+                {
+                  "id": "b",
+                  "text": "领取本周薪水"
+                },
+                {
+                  "id": "c",
+                  "text": "交出上周收据"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "交出下週希望班表",
+              "before": "主管正在說明下週班表的安排；店裡使用紙本。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "交出下週希望班表"
+                },
+                {
+                  "id": "b",
+                  "text": "領取本週薪水"
+                },
+                {
+                  "id": "c",
+                  "text": "交出上週收據"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "交出下週希望班表",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/shift-requests.submit.p1.mp3",
+              "audio_sha256": "da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c",
+              "id": "shift-requests.submit.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "来週のシフト希望を出してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/shift-requests.submit.p2.mp3",
+              "audio_sha256": "1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab",
+              "id": "shift-requests.submit.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "来週の希望シフトを提出してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/shift-requests.submit.p3.mp3",
+              "audio_sha256": "471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e",
+              "id": "shift-requests.submit.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "来週のシフト希望、出してね。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "shift-requests.submit",
+          "response_audio_path": "audio-draft-v4/shift-requests.submit.response.mp3",
+          "response_audio_sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "你要提出下週可上班時間，店內用紙本收集。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "The manager discusses next week’s roster; this shop uses paper forms.",
+            "before": "You are working at a fictional shop. The manager speaks.",
+            "correct_feedback": "Submit next week’s shift preferences",
+            "original_context": "The manager discusses next week’s roster; this shop uses paper forms.",
+            "response": "分かりました。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "主管正在说明下周班表的安排；店里使用纸本。",
+            "before": "你在虚构店铺上班，主管开始说话。",
+            "correct_feedback": "交出下周希望班表",
+            "original_context": "主管正在说明下周班表的安排；店里使用纸本。",
+            "response": "分かりました。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "主管正在說明下週班表的安排；店裡使用紙本。",
+            "before": "你在虛構店舖上班，主管開始說話。",
+            "correct_feedback": "交出下週希望班表",
+            "original_context": "主管正在說明下週班表的安排；店裡使用紙本。",
+            "response": "分かりました。"
+          }
+        },
+        "解說": {
+          "en": "Submit next week’s shift preferences",
+          "zh-Hans": "交出下周希望班表",
+          "zh-Hant": "交出下週希望班表"
+        },
+        "選項": [
+          "交出下週希望班表 / 交出本週希望班表 / 交出下下週希望班表",
+          "提交下周希望班表 / 提交本周希望班表 / 提交下下周希望班表",
+          "Submit your preferred shifts for next week / Submit your preferred shifts for this week / Submit your preferred shifts for the week after next"
+        ]
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.submit",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": "You are working at a fictional shop. The manager speaks.",
+          "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+          "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+        },
+        "audio": [
+          {
+            "label": "first 来週のシフト希望を出してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/shift-requests.submit.p1.mp3",
+            "sha256": "da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c",
+            "transcript_verified": "来週のシフト希望を出してください。",
+            "url": "/media/da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c"
+          },
+          {
+            "label": "review 来週の希望シフトを提出してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/shift-requests.submit.p2.mp3",
+            "sha256": "1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab",
+            "transcript_verified": "来週の希望シフトを提出してください。",
+            "url": "/media/1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab"
+          },
+          {
+            "label": "review-fast 来週のシフト希望、出してね。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/shift-requests.submit.p3.mp3",
+            "sha256": "471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e",
+            "transcript_verified": "来週のシフト希望、出してね。",
+            "url": "/media/471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v4/shift-requests.submit.response.mp3",
+            "sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+            "transcript_verified": "分かりました。",
+            "url": "/media/b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb"
+          }
+        ],
+        "review_text": {
+          "三種問法": [
+            "来週のシフト希望を出してください。",
+            "来週の希望シフトを提出してください。",
+            "来週のシフト希望、出してね。"
+          ],
+          "原題資料": {
+            "atlas": {
+              "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+              "candidate_ids": [],
+              "candidate_word": {},
+              "learning": "zh-ja",
+              "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+            },
+            "evaluation_internal": {
+              "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+              "correct_choice_id": "a"
+            },
+            "learner_facing": {
+              "en": {
+                "after_feedback": "Submit next week’s shift preferences",
+                "before": "The manager discusses next week’s roster; this shop uses paper forms.",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "Submit next week’s shift preferences"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Collect this week’s pay"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Submit last week’s receipts"
+                  }
+                ]
+              },
+              "zh-Hans": {
+                "after_feedback": "交出下周希望班表",
+                "before": "主管正在说明下周班表的安排；店里使用纸本。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "交出下周希望班表"
+                  },
+                  {
+                    "id": "b",
+                    "text": "领取本周薪水"
+                  },
+                  {
+                    "id": "c",
+                    "text": "交出上周收据"
+                  }
+                ]
+              },
+              "zh-Hant": {
+                "after_feedback": "交出下週希望班表",
+                "before": "主管正在說明下週班表的安排；店裡使用紙本。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "交出下週希望班表"
+                  },
+                  {
+                    "id": "b",
+                    "text": "領取本週薪水"
+                  },
+                  {
+                    "id": "c",
+                    "text": "交出上週收據"
+                  }
+                ]
+              }
+            },
+            "meaning_zh_hant": "交出下週希望班表",
+            "prompts": [
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v4/shift-requests.submit.p1.mp3",
+                "audio_sha256": "da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c",
+                "id": "shift-requests.submit.p1",
+                "role": "first",
+                "speech_rate": "normal",
+                "text": "来週のシフト希望を出してください。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v4/shift-requests.submit.p2.mp3",
+                "audio_sha256": "1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab",
+                "id": "shift-requests.submit.p2",
+                "role": "review",
+                "speech_rate": "normal",
+                "text": "来週の希望シフトを提出してください。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_already_mixed": true,
+                "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+                "ambience_path_base": "project_root",
+                "ambience_required": true,
+                "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+                "audio_path": "fast-mix-v5/shift-requests.submit.p3.mp3",
+                "audio_sha256": "471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e",
+                "id": "shift-requests.submit.p3",
+                "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+                "processing_manifest": "fast-mix-v5-manifest.json",
+                "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+                "role": "review-fast",
+                "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+                "subjective_listening": "未進行",
+                "text": "来週のシフト希望、出してね。",
+                "voice_locale": "ja-JP"
+              }
+            ],
+            "question_id": "shift-requests.submit",
+            "response_audio_path": "audio-draft-v4/shift-requests.submit.response.mp3",
+            "response_audio_sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+            "review": {
+              "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+              "independent": "待審查",
+              "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+            },
+            "short_response": "分かりました。",
+            "situation_internal": "你要提出下週可上班時間，店內用紙本收集。",
+            "speaker": "主管",
+            "work_time": {
+              "draft": "未逐題計時",
+              "review": "未進行",
+              "rework": "已返工，未逐題計時"
+            }
+          },
+          "答後個案與回應": {
+            "en": {
+              "action": "",
+              "after_example": "The manager discusses next week’s roster; this shop uses paper forms.",
+              "before": "You are working at a fictional shop. The manager speaks.",
+              "correct_feedback": "Submit next week’s shift preferences",
+              "original_context": "The manager discusses next week’s roster; this shop uses paper forms.",
+              "response": "分かりました。"
+            },
+            "zh-Hans": {
+              "action": "",
+              "after_example": "主管正在说明下周班表的安排；店里使用纸本。",
+              "before": "你在虚构店铺上班，主管开始说话。",
+              "correct_feedback": "交出下周希望班表",
+              "original_context": "主管正在说明下周班表的安排；店里使用纸本。",
+              "response": "分かりました。"
+            },
+            "zh-Hant": {
+              "action": "",
+              "after_example": "主管正在說明下週班表的安排；店裡使用紙本。",
+              "before": "你在虛構店舖上班，主管開始說話。",
+              "correct_feedback": "交出下週希望班表",
+              "original_context": "主管正在說明下週班表的安排；店裡使用紙本。",
+              "response": "分かりました。"
+            }
+          },
+          "解說": {
+            "en": "Submit next week’s shift preferences",
+            "zh-Hans": "交出下周希望班表",
+            "zh-Hant": "交出下週希望班表"
+          },
+          "選項": [
+            "交出下週希望班表 / 交出本週希望班表 / 交出下下週希望班表",
+            "提交下周希望班表 / 提交本周希望班表 / 提交下下周希望班表",
+            "Submit your preferred shifts for next week / Submit your preferred shifts for this week / Submit your preferred shifts for the week after next"
+          ]
+        },
+        "warning": null,
+        "source_version": "3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671",
+        "version_sha256": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-ee2f64d8228c9beb053524232e2f947faeac22f14d9fa393f7bbcbe280b600af",
+            "text": {
+              "en": "Submit your preferred shifts for next week",
+              "zh-Hans": "提交下周希望班表",
+              "zh-Hant": "交出下週希望班表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-6ec40e6c0fc3f27429a6f9d92e7aca52c15b72bbc60fe187729a7fd09d62a1a6",
+            "text": {
+              "en": "Submit your preferred shifts for this week",
+              "zh-Hans": "提交本周希望班表",
+              "zh-Hant": "交出本週希望班表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-89d6afa5abda38a13d87ce8b8eee45403e4c0b68dff7aef02718cd0d03a213b4",
+            "text": {
+              "en": "Submit your preferred shifts for the week after next",
+              "zh-Hans": "提交下下周希望班表",
+              "zh-Hant": "交出下下週希望班表"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Submit next week’s shift preferences",
+          "zh-Hans": "交出下周希望班表",
+          "zh-Hant": "交出下週希望班表"
+        },
+        "goal": {
+          "en": "You are working at a fictional shop. The manager speaks.",
+          "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+          "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+        },
+        "id": "shift-requests.submit",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "来週のシフト希望を出してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "来週の希望シフトを提出してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "来週のシフト希望、出してね。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "The manager discusses next week’s roster; this shop uses paper forms.",
+            "zh-Hans": "主管正在说明下周班表的安排；店里使用纸本。",
+            "zh-Hant": "主管正在說明下週班表的安排；店裡使用紙本。"
+          },
+          "before": {
+            "en": "You are working at a fictional shop. The manager speaks.",
+            "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+            "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "shift-requests.submit",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+          "visual_source": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.submit",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "da2c2bbb84115972a9e5b145b3ac8b7d8f9f92a2e18e634482349a2c53a2380c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/shift-requests.submit.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1d4743aa2717767e4b58d88044b7955e4f06b3fbbed0ec86b1563ede5a4727ab",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/shift-requests.submit.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/shift-requests.submit.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/shift-requests.submit.response.mp3",
+              "audio_pointer": "/1/scenes/2/questions/0/audio/3",
+              "audio_sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/0/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/data.json",
+          "data_sha256": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed",
+          "question_id": "shift-requests.submit",
+          "question_version_sha256": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080"
+        }
+      },
+      "new_choice_id_evidence": {
+        "question_id": "shift-requests.submit",
+        "source_version": "3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671",
+        "review_version": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+        "receipt_status": "可採用（題級，未記逐語）",
+        "prompts": [
+          "来週のシフト希望を出してください。",
+          "来週の希望シフトを提出してください。",
+          "来週のシフト希望、出してね。"
+        ],
+        "after_explanations": {
+          "en": "Submit next week’s shift preferences",
+          "zh-Hans": "交出下周希望班表",
+          "zh-Hant": "交出下週希望班表"
+        },
+        "reviewed_options_raw": [
+          "交出下週希望班表 / 交出本週希望班表 / 交出下下週希望班表",
+          "提交下周希望班表 / 提交本周希望班表 / 提交下下周希望班表",
+          "Submit your preferred shifts for next week / Submit your preferred shifts for this week / Submit your preferred shifts for the week after next"
+        ],
+        "new_id_proposals": [
+          {
+            "new_id": "submit-next-week",
+            "text": {
+              "zh-Hant": "交出下週希望班表",
+              "zh-Hans": "提交下周希望班表",
+              "en": "Submit your preferred shifts for next week"
+            },
+            "proposed_correct": true
+          },
+          {
+            "new_id": "submit-this-week",
+            "text": {
+              "zh-Hant": "交出本週希望班表",
+              "zh-Hans": "提交本周希望班表",
+              "en": "Submit your preferred shifts for this week"
+            },
+            "proposed_correct": false
+          },
+          {
+            "new_id": "submit-week-after-next",
+            "text": {
+              "zh-Hant": "交出下下週希望班表",
+              "zh-Hans": "提交下下周希望班表",
+              "en": "Submit your preferred shifts for the week after next"
+            },
+            "proposed_correct": false
+          }
+        ],
+        "reason": "三句及三語解說均指下週的希望班次；本週與下下週為不同期間。",
+        "provenance": "人工新賦 ID，不是歷史 ID、用戶審過 ID 或正式判分"
+      }
+    },
+    {
+      "id": "shift-requests.day",
+      "version_sha256": "760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90",
+      "source_version": "1f0515a165d3a21a68f2e7da5e79b70a467b1ab57c6421a0f1e77ed9cb1d0dbd",
+      "receipt": {
+        "question_id": "shift-requests.day",
+        "version_sha256": "760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90",
+        "source_version": "1f0515a165d3a21a68f2e7da5e79b70a467b1ab57c6421a0f1e77ed9cb1d0dbd",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:20:28.640Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Ask whether you can work Saturday",
+          "before": "The manager asks about a shift; you are available both days this weekend.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Ask whether you can work Saturday"
+            },
+            {
+              "id": "b",
+              "text": "Ask whether you can work Sunday"
+            },
+            {
+              "id": "c",
+              "text": "Say the store is closed Saturday"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "询问周六能否上班",
+          "before": "主管询问班次，你周末两天都有空。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "询问周六能否上班"
+            },
+            {
+              "id": "b",
+              "text": "询问周日能否上班"
+            },
+            {
+              "id": "c",
+              "text": "通知周六休店"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "詢問週六能否上班",
+          "before": "主管詢問班次，你週末兩天都有空。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "詢問週六能否上班"
+            },
+            {
+              "id": "b",
+              "text": "詢問週日能否上班"
+            },
+            {
+              "id": "c",
+              "text": "通知週六休店"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Ask whether you can work Saturday",
+            "before": "The manager asks about a shift; you are available both days this weekend.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ask whether you can work Saturday"
+              },
+              {
+                "id": "b",
+                "text": "Ask whether you can work Sunday"
+              },
+              {
+                "id": "c",
+                "text": "Say the store is closed Saturday"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "询问周六能否上班",
+            "before": "主管询问班次，你周末两天都有空。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "询问周六能否上班"
+              },
+              {
+                "id": "b",
+                "text": "询问周日能否上班"
+              },
+              {
+                "id": "c",
+                "text": "通知周六休店"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "詢問週六能否上班",
+            "before": "主管詢問班次，你週末兩天都有空。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "詢問週六能否上班"
+              },
+              {
+                "id": "b",
+                "text": "詢問週日能否上班"
+              },
+              {
+                "id": "c",
+                "text": "通知週六休店"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "詢問週六能否上班",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/shift-requests.day.p1.mp3",
+            "audio_sha256": "11b98bc54c233a23f1ceb8d764ae9b0716fbd3ae0247c1a9f8c2331e48b04249",
+            "id": "shift-requests.day.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "土曜日は入れますか。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/shift-requests.day.p2.mp3",
+            "audio_sha256": "59f3a75bb68a33c8d280920c0a7d3cbc1dcd6c77627ce45f629e66052cf506da",
+            "id": "shift-requests.day.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "土曜、シフトに入れますか。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/shift-requests.day.p3.mp3",
+            "audio_sha256": "965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2",
+            "id": "shift-requests.day.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "土曜日は勤務できますか。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "shift-requests.day",
+        "response_audio_path": "audio-draft-v1/shift-requests.day.response.mp3",
+        "response_audio_sha256": "b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "土曜日は入れます。",
+        "situation_internal": "你週六可以上班。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.day",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Ask whether you can work Saturday",
+            "before": "The manager asks about a shift; you are available both days this weekend.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ask whether you can work Saturday"
+              },
+              {
+                "id": "b",
+                "text": "Ask whether you can work Sunday"
+              },
+              {
+                "id": "c",
+                "text": "Say the store is closed Saturday"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "询问周六能否上班",
+            "before": "主管询问班次，你周末两天都有空。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "询问周六能否上班"
+              },
+              {
+                "id": "b",
+                "text": "询问周日能否上班"
+              },
+              {
+                "id": "c",
+                "text": "通知周六休店"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "詢問週六能否上班",
+            "before": "主管詢問班次，你週末兩天都有空。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "詢問週六能否上班"
+              },
+              {
+                "id": "b",
+                "text": "詢問週日能否上班"
+              },
+              {
+                "id": "c",
+                "text": "通知週六休店"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 土曜日は入れますか。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.day.p1.mp3",
+            "sha256": "11b98bc54c233a23f1ceb8d764ae9b0716fbd3ae0247c1a9f8c2331e48b04249",
+            "transcript_verified": "土曜日は入れますか。",
+            "url": "/media/11b98bc54c233a23f1ceb8d764ae9b0716fbd3ae0247c1a9f8c2331e48b04249"
+          },
+          {
+            "label": "review 土曜、シフトに入れますか。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.day.p2.mp3",
+            "sha256": "59f3a75bb68a33c8d280920c0a7d3cbc1dcd6c77627ce45f629e66052cf506da",
+            "transcript_verified": "土曜、シフトに入れますか。",
+            "url": "/media/59f3a75bb68a33c8d280920c0a7d3cbc1dcd6c77627ce45f629e66052cf506da"
+          },
+          {
+            "label": "review-fast 土曜日は勤務できますか。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/shift-requests.day.p3.mp3",
+            "sha256": "965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2",
+            "transcript_verified": "土曜日は勤務できますか。",
+            "url": "/media/965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.day.response.mp3",
+            "sha256": "b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0",
+            "transcript_verified": "土曜日は入れます。",
+            "url": "/media/b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask whether you can work Saturday",
+              "before": "The manager asks about a shift; you are available both days this weekend.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask whether you can work Saturday"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask whether you can work Sunday"
+                },
+                {
+                  "id": "c",
+                  "text": "Say the store is closed Saturday"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问周六能否上班",
+              "before": "主管询问班次，你周末两天都有空。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问周六能否上班"
+                },
+                {
+                  "id": "b",
+                  "text": "询问周日能否上班"
+                },
+                {
+                  "id": "c",
+                  "text": "通知周六休店"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問週六能否上班",
+              "before": "主管詢問班次，你週末兩天都有空。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問週六能否上班"
+                },
+                {
+                  "id": "b",
+                  "text": "詢問週日能否上班"
+                },
+                {
+                  "id": "c",
+                  "text": "通知週六休店"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問週六能否上班",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.day.p1.mp3",
+              "audio_sha256": "11b98bc54c233a23f1ceb8d764ae9b0716fbd3ae0247c1a9f8c2331e48b04249",
+              "id": "shift-requests.day.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "土曜日は入れますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.day.p2.mp3",
+              "audio_sha256": "59f3a75bb68a33c8d280920c0a7d3cbc1dcd6c77627ce45f629e66052cf506da",
+              "id": "shift-requests.day.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "土曜、シフトに入れますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/shift-requests.day.p3.mp3",
+              "audio_sha256": "965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2",
+              "id": "shift-requests.day.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "土曜日は勤務できますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "shift-requests.day",
+          "response_audio_path": "audio-draft-v1/shift-requests.day.response.mp3",
+          "response_audio_sha256": "b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "土曜日は入れます。",
+          "situation_internal": "你週六可以上班。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "1f0515a165d3a21a68f2e7da5e79b70a467b1ab57c6421a0f1e77ed9cb1d0dbd",
+        "version_sha256": "760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask whether you can work Saturday",
+              "zh-Hans": "询问周六能否上班",
+              "zh-Hant": "詢問週六能否上班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask whether you can work Sunday",
+              "zh-Hans": "询问周日能否上班",
+              "zh-Hant": "詢問週日能否上班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Say the store is closed Saturday",
+              "zh-Hans": "通知周六休店",
+              "zh-Hant": "通知週六休店"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "The manager asks about a shift; you are available both days this weekend.",
+          "zh-Hans": "主管询问班次，你周末两天都有空。",
+          "zh-Hant": "主管詢問班次，你週末兩天都有空。"
+        },
+        "id": "shift-requests.day",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "土曜日は入れますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "土曜、シフトに入れますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "土曜日は勤務できますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "土曜日は入れます。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "The manager asks about a shift; you are available both days this weekend.",
+            "zh-Hans": "主管询问班次，你周末两天都有空。",
+            "zh-Hant": "主管詢問班次，你週末兩天都有空。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.day",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "11b98bc54c233a23f1ceb8d764ae9b0716fbd3ae0247c1a9f8c2331e48b04249",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.day.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "59f3a75bb68a33c8d280920c0a7d3cbc1dcd6c77627ce45f629e66052cf506da",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.day.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/shift-requests.day.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.day.response.mp3",
+              "audio_pointer": "/1/scenes/2/questions/1/audio/3",
+              "audio_sha256": "b4927840ff5192b9a5617fb52fe5478beee765852d48f2859a0e2076161159c0",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/1/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "土曜日は入れます。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "shift-requests.cover",
+      "version_sha256": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+      "source_version": "7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0",
+      "receipt": {
+        "question_id": "shift-requests.cover",
+        "version_sha256": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+        "source_version": "7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:20:38.706Z"
+      },
+      "context": {
+        "en": "You are working at a fictional shop. The manager speaks.",
+        "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+        "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "水曜日、代わりに入れますか。",
+          "水曜のシフト、代わってもらえますか。",
+          "水曜日に代わりに勤務できますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask whether you can cover Wednesday",
+              "before": "The manager asks about a shift; you can cover shifts on weekdays.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask whether you can cover Wednesday"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask to take Wednesday off"
+                },
+                {
+                  "id": "c",
+                  "text": "Say payday is Wednesday"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问周三能否代班",
+              "before": "主管询问某个班次，你工作日都有空代班。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问周三能否代班"
+                },
+                {
+                  "id": "b",
+                  "text": "要求周三请假"
+                },
+                {
+                  "id": "c",
+                  "text": "通知周三发薪"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問週三能否代班",
+              "before": "主管詢問某個班次，你工作日都有空代班。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問週三能否代班"
+                },
+                {
+                  "id": "b",
+                  "text": "要求週三請假"
+                },
+                {
+                  "id": "c",
+                  "text": "通知週三發薪"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問週三能否代班",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.cover.p1.mp3",
+              "audio_sha256": "48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e",
+              "id": "shift-requests.cover.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "水曜日、代わりに入れますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.cover.p2.mp3",
+              "audio_sha256": "8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d",
+              "id": "shift-requests.cover.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "水曜のシフト、代わってもらえますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/shift-requests.cover.p3.mp3",
+              "audio_sha256": "73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea",
+              "id": "shift-requests.cover.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "水曜日に代わりに勤務できますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "shift-requests.cover",
+          "response_audio_path": "audio-draft-v1/shift-requests.cover.response.mp3",
+          "response_audio_sha256": "20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "水曜日、代われます。",
+          "situation_internal": "主管指週三的班，你有空可代班。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "The manager asks about a shift; you can cover shifts on weekdays.",
+            "before": "You are working at a fictional shop. The manager speaks.",
+            "correct_feedback": "Ask whether you can cover Wednesday",
+            "original_context": "The manager asks about a shift; you can cover shifts on weekdays.",
+            "response": "水曜日、代われます。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "主管询问某个班次，你工作日都有空代班。",
+            "before": "你在虚构店铺上班，主管开始说话。",
+            "correct_feedback": "询问周三能否代班",
+            "original_context": "主管询问某个班次，你工作日都有空代班。",
+            "response": "水曜日、代われます。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "主管詢問某個班次，你工作日都有空代班。",
+            "before": "你在虛構店舖上班，主管開始說話。",
+            "correct_feedback": "詢問週三能否代班",
+            "original_context": "主管詢問某個班次，你工作日都有空代班。",
+            "response": "水曜日、代われます。"
+          }
+        },
+        "解說": {
+          "en": "Ask whether you can cover Wednesday",
+          "zh-Hans": "询问周三能否代班",
+          "zh-Hant": "詢問週三能否代班"
+        },
+        "選項": [
+          "詢問週三能否代班 / 詢問週二能否代班 / 詢問週四能否代班",
+          "询问周三能否代班 / 询问周二能否代班 / 询问周四能否代班",
+          "Ask whether you can cover Wednesday / Ask whether you can cover Tuesday / Ask whether you can cover Thursday"
+        ]
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.cover",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": "You are working at a fictional shop. The manager speaks.",
+          "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+          "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+        },
+        "audio": [
+          {
+            "label": "first 水曜日、代わりに入れますか。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.cover.p1.mp3",
+            "sha256": "48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e",
+            "transcript_verified": "水曜日、代わりに入れますか。",
+            "url": "/media/48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e"
+          },
+          {
+            "label": "review 水曜のシフト、代わってもらえますか。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.cover.p2.mp3",
+            "sha256": "8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d",
+            "transcript_verified": "水曜のシフト、代わってもらえますか。",
+            "url": "/media/8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d"
+          },
+          {
+            "label": "review-fast 水曜日に代わりに勤務できますか。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/shift-requests.cover.p3.mp3",
+            "sha256": "73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea",
+            "transcript_verified": "水曜日に代わりに勤務できますか。",
+            "url": "/media/73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.cover.response.mp3",
+            "sha256": "20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1",
+            "transcript_verified": "水曜日、代われます。",
+            "url": "/media/20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1"
+          }
+        ],
+        "review_text": {
+          "三種問法": [
+            "水曜日、代わりに入れますか。",
+            "水曜のシフト、代わってもらえますか。",
+            "水曜日に代わりに勤務できますか。"
+          ],
+          "原題資料": {
+            "atlas": {
+              "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+              "candidate_ids": [],
+              "candidate_word": {},
+              "learning": "zh-ja",
+              "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+            },
+            "evaluation_internal": {
+              "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+              "correct_choice_id": "a"
+            },
+            "learner_facing": {
+              "en": {
+                "after_feedback": "Ask whether you can cover Wednesday",
+                "before": "The manager asks about a shift; you can cover shifts on weekdays.",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "Ask whether you can cover Wednesday"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Ask to take Wednesday off"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Say payday is Wednesday"
+                  }
+                ]
+              },
+              "zh-Hans": {
+                "after_feedback": "询问周三能否代班",
+                "before": "主管询问某个班次，你工作日都有空代班。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "询问周三能否代班"
+                  },
+                  {
+                    "id": "b",
+                    "text": "要求周三请假"
+                  },
+                  {
+                    "id": "c",
+                    "text": "通知周三发薪"
+                  }
+                ]
+              },
+              "zh-Hant": {
+                "after_feedback": "詢問週三能否代班",
+                "before": "主管詢問某個班次，你工作日都有空代班。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "詢問週三能否代班"
+                  },
+                  {
+                    "id": "b",
+                    "text": "要求週三請假"
+                  },
+                  {
+                    "id": "c",
+                    "text": "通知週三發薪"
+                  }
+                ]
+              }
+            },
+            "meaning_zh_hant": "詢問週三能否代班",
+            "prompts": [
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v1/shift-requests.cover.p1.mp3",
+                "audio_sha256": "48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e",
+                "id": "shift-requests.cover.p1",
+                "role": "first",
+                "speech_rate": "normal",
+                "text": "水曜日、代わりに入れますか。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v1/shift-requests.cover.p2.mp3",
+                "audio_sha256": "8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d",
+                "id": "shift-requests.cover.p2",
+                "role": "review",
+                "speech_rate": "normal",
+                "text": "水曜のシフト、代わってもらえますか。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_already_mixed": true,
+                "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+                "ambience_path_base": "project_root",
+                "ambience_required": true,
+                "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+                "audio_path": "fast-mix-v5/shift-requests.cover.p3.mp3",
+                "audio_sha256": "73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea",
+                "id": "shift-requests.cover.p3",
+                "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+                "processing_manifest": "fast-mix-v5-manifest.json",
+                "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+                "role": "review-fast",
+                "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+                "subjective_listening": "未進行",
+                "text": "水曜日に代わりに勤務できますか。",
+                "voice_locale": "ja-JP"
+              }
+            ],
+            "question_id": "shift-requests.cover",
+            "response_audio_path": "audio-draft-v1/shift-requests.cover.response.mp3",
+            "response_audio_sha256": "20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1",
+            "review": {
+              "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+              "independent": "待審查",
+              "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+            },
+            "short_response": "水曜日、代われます。",
+            "situation_internal": "主管指週三的班，你有空可代班。",
+            "speaker": "主管",
+            "work_time": {
+              "draft": "未逐題計時",
+              "review": "未進行",
+              "rework": "已返工，未逐題計時"
+            }
+          },
+          "答後個案與回應": {
+            "en": {
+              "action": "",
+              "after_example": "The manager asks about a shift; you can cover shifts on weekdays.",
+              "before": "You are working at a fictional shop. The manager speaks.",
+              "correct_feedback": "Ask whether you can cover Wednesday",
+              "original_context": "The manager asks about a shift; you can cover shifts on weekdays.",
+              "response": "水曜日、代われます。"
+            },
+            "zh-Hans": {
+              "action": "",
+              "after_example": "主管询问某个班次，你工作日都有空代班。",
+              "before": "你在虚构店铺上班，主管开始说话。",
+              "correct_feedback": "询问周三能否代班",
+              "original_context": "主管询问某个班次，你工作日都有空代班。",
+              "response": "水曜日、代われます。"
+            },
+            "zh-Hant": {
+              "action": "",
+              "after_example": "主管詢問某個班次，你工作日都有空代班。",
+              "before": "你在虛構店舖上班，主管開始說話。",
+              "correct_feedback": "詢問週三能否代班",
+              "original_context": "主管詢問某個班次，你工作日都有空代班。",
+              "response": "水曜日、代われます。"
+            }
+          },
+          "解說": {
+            "en": "Ask whether you can cover Wednesday",
+            "zh-Hans": "询问周三能否代班",
+            "zh-Hant": "詢問週三能否代班"
+          },
+          "選項": [
+            "詢問週三能否代班 / 詢問週二能否代班 / 詢問週四能否代班",
+            "询问周三能否代班 / 询问周二能否代班 / 询问周四能否代班",
+            "Ask whether you can cover Wednesday / Ask whether you can cover Tuesday / Ask whether you can cover Thursday"
+          ]
+        },
+        "warning": null,
+        "source_version": "7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0",
+        "version_sha256": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-a1e51f4bad1e8c15f4d54f0e5d0a1629ff088e53258fdb80191850ebcb126ce2",
+            "text": {
+              "en": "Ask whether you can cover Wednesday",
+              "zh-Hans": "询问周三能否代班",
+              "zh-Hant": "詢問週三能否代班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-a7eae5653eaf77ad9b03ef6956703c3f4cb2523410a20db1fcdf2639fbfc658e",
+            "text": {
+              "en": "Ask whether you can cover Tuesday",
+              "zh-Hans": "询问周二能否代班",
+              "zh-Hant": "詢問週二能否代班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-b8c03864542c66b4f176705671f55260edecd2e76b4fb51d575819bc5002d9ea",
+            "text": {
+              "en": "Ask whether you can cover Thursday",
+              "zh-Hans": "询问周四能否代班",
+              "zh-Hant": "詢問週四能否代班"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask whether you can cover Wednesday",
+          "zh-Hans": "询问周三能否代班",
+          "zh-Hant": "詢問週三能否代班"
+        },
+        "goal": {
+          "en": "You are working at a fictional shop. The manager speaks.",
+          "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+          "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+        },
+        "id": "shift-requests.cover",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "水曜日、代わりに入れますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "水曜のシフト、代わってもらえますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "水曜日に代わりに勤務できますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "水曜日、代われます。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "The manager asks about a shift; you can cover shifts on weekdays.",
+            "zh-Hans": "主管询问某个班次，你工作日都有空代班。",
+            "zh-Hant": "主管詢問某個班次，你工作日都有空代班。"
+          },
+          "before": {
+            "en": "You are working at a fictional shop. The manager speaks.",
+            "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+            "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "shift-requests.cover",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+          "visual_source": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.cover",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "48e9553c766a5a911f971cb76ee98a072e50376aa0206906f602284377c4750e",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.cover.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "8f3535eedf618c6305fb7dd8a61f8d444dcfea2b8b59cc8f6300eeb54507752d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.cover.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/shift-requests.cover.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.cover.response.mp3",
+              "audio_pointer": "/1/scenes/2/questions/2/audio/3",
+              "audio_sha256": "20795a2a0824afd7058d4ebd7217bdcd331e6d7f4a20bb7cdde1ef2f015d35f1",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/2/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "水曜日、代われます。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/data.json",
+          "data_sha256": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed",
+          "question_id": "shift-requests.cover",
+          "question_version_sha256": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b"
+        }
+      },
+      "new_choice_id_evidence": {
+        "question_id": "shift-requests.cover",
+        "source_version": "7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0",
+        "review_version": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+        "receipt_status": "可採用（題級，未記逐語）",
+        "prompts": [
+          "水曜日、代わりに入れますか。",
+          "水曜のシフト、代わってもらえますか。",
+          "水曜日に代わりに勤務できますか。"
+        ],
+        "after_explanations": {
+          "en": "Ask whether you can cover Wednesday",
+          "zh-Hans": "询问周三能否代班",
+          "zh-Hant": "詢問週三能否代班"
+        },
+        "reviewed_options_raw": [
+          "詢問週三能否代班 / 詢問週二能否代班 / 詢問週四能否代班",
+          "询问周三能否代班 / 询问周二能否代班 / 询问周四能否代班",
+          "Ask whether you can cover Wednesday / Ask whether you can cover Tuesday / Ask whether you can cover Thursday"
+        ],
+        "new_id_proposals": [
+          {
+            "new_id": "cover-wednesday",
+            "text": {
+              "zh-Hant": "詢問週三能否代班",
+              "zh-Hans": "询问周三能否代班",
+              "en": "Ask whether you can cover Wednesday"
+            },
+            "proposed_correct": true
+          },
+          {
+            "new_id": "cover-tuesday",
+            "text": {
+              "zh-Hant": "詢問週二能否代班",
+              "zh-Hans": "询问周二能否代班",
+              "en": "Ask whether you can cover Tuesday"
+            },
+            "proposed_correct": false
+          },
+          {
+            "new_id": "cover-thursday",
+            "text": {
+              "zh-Hant": "詢問週四能否代班",
+              "zh-Hans": "询问周四能否代班",
+              "en": "Ask whether you can cover Thursday"
+            },
+            "proposed_correct": false
+          }
+        ],
+        "reason": "三句及三語解說均問週三能否代班；週二與週四為不同日期。",
+        "provenance": "人工新賦 ID，不是歷史 ID、用戶審過 ID 或正式判分"
+      }
+    },
+    {
+      "id": "shift-requests.advance",
+      "version_sha256": "cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3",
+      "source_version": "b192b5bb29dc88f7e99559e856b24764ed37ab13d38f217cf1e2a15595e07f8c",
+      "receipt": {
+        "question_id": "shift-requests.advance",
+        "version_sha256": "cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3",
+        "source_version": "b192b5bb29dc88f7e99559e856b24764ed37ab13d38f217cf1e2a15595e07f8c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:20:47.857Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Tell you to give advance notice when taking leave",
+          "before": "The manager explains the fictional shop’s leave procedure.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Tell you to give advance notice when taking leave"
+            },
+            {
+              "id": "b",
+              "text": "Say same-day notice is sufficient"
+            },
+            {
+              "id": "c",
+              "text": "Ask a customer to notify the manager"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "请假要提早通知",
+          "before": "主管说明虚构店家的请假方式。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "请假要提早通知"
+            },
+            {
+              "id": "b",
+              "text": "请假当天才通知即可"
+            },
+            {
+              "id": "c",
+              "text": "请客人通知"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "請假要提早通知",
+          "before": "主管說明虛構店家的請假方式。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "請假要提早通知"
+            },
+            {
+              "id": "b",
+              "text": "請假當天才通知即可"
+            },
+            {
+              "id": "c",
+              "text": "請客人通知"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Tell you to give advance notice when taking leave",
+            "before": "The manager explains the fictional shop’s leave procedure.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell you to give advance notice when taking leave"
+              },
+              {
+                "id": "b",
+                "text": "Say same-day notice is sufficient"
+              },
+              {
+                "id": "c",
+                "text": "Ask a customer to notify the manager"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "请假要提早通知",
+            "before": "主管说明虚构店家的请假方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "请假要提早通知"
+              },
+              {
+                "id": "b",
+                "text": "请假当天才通知即可"
+              },
+              {
+                "id": "c",
+                "text": "请客人通知"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "請假要提早通知",
+            "before": "主管說明虛構店家的請假方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "請假要提早通知"
+              },
+              {
+                "id": "b",
+                "text": "請假當天才通知即可"
+              },
+              {
+                "id": "c",
+                "text": "請客人通知"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "請假要提早通知",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/shift-requests.advance.p1.mp3",
+            "audio_sha256": "d355060d339e1c6b4875da44a497f40cdade0c6566af663b41ca25df9b4aa184",
+            "id": "shift-requests.advance.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "休むときは早めに知らせてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/shift-requests.advance.p2.mp3",
+            "audio_sha256": "0116c7bf07196207b759db677f4b81f66440c9208647931f57489e899b24a11b",
+            "id": "shift-requests.advance.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "お休みする場合は早めに連絡してください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/shift-requests.advance.p3.mp3",
+            "audio_sha256": "2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b",
+            "id": "shift-requests.advance.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "休みたいときは前もって言ってね。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "shift-requests.advance",
+        "response_audio_path": "audio-draft-v1/shift-requests.advance.response.mp3",
+        "response_audio_sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "分かりました。",
+        "situation_internal": "虛構店家的請假流程以主管事前通知為準。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.advance",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Tell you to give advance notice when taking leave",
+            "before": "The manager explains the fictional shop’s leave procedure.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell you to give advance notice when taking leave"
+              },
+              {
+                "id": "b",
+                "text": "Say same-day notice is sufficient"
+              },
+              {
+                "id": "c",
+                "text": "Ask a customer to notify the manager"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "请假要提早通知",
+            "before": "主管说明虚构店家的请假方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "请假要提早通知"
+              },
+              {
+                "id": "b",
+                "text": "请假当天才通知即可"
+              },
+              {
+                "id": "c",
+                "text": "请客人通知"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "請假要提早通知",
+            "before": "主管說明虛構店家的請假方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "請假要提早通知"
+              },
+              {
+                "id": "b",
+                "text": "請假當天才通知即可"
+              },
+              {
+                "id": "c",
+                "text": "請客人通知"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 休むときは早めに知らせてください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.advance.p1.mp3",
+            "sha256": "d355060d339e1c6b4875da44a497f40cdade0c6566af663b41ca25df9b4aa184",
+            "transcript_verified": "休むときは早めに知らせてください。",
+            "url": "/media/d355060d339e1c6b4875da44a497f40cdade0c6566af663b41ca25df9b4aa184"
+          },
+          {
+            "label": "review お休みする場合は早めに連絡してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.advance.p2.mp3",
+            "sha256": "0116c7bf07196207b759db677f4b81f66440c9208647931f57489e899b24a11b",
+            "transcript_verified": "お休みする場合は早めに連絡してください。",
+            "url": "/media/0116c7bf07196207b759db677f4b81f66440c9208647931f57489e899b24a11b"
+          },
+          {
+            "label": "review-fast 休みたいときは前もって言ってね。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/shift-requests.advance.p3.mp3",
+            "sha256": "2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b",
+            "transcript_verified": "休みたいときは前もって言ってね。",
+            "url": "/media/2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.advance.response.mp3",
+            "sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+            "transcript_verified": "分かりました。",
+            "url": "/media/8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Tell you to give advance notice when taking leave",
+              "before": "The manager explains the fictional shop’s leave procedure.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Tell you to give advance notice when taking leave"
+                },
+                {
+                  "id": "b",
+                  "text": "Say same-day notice is sufficient"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask a customer to notify the manager"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "请假要提早通知",
+              "before": "主管说明虚构店家的请假方式。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "请假要提早通知"
+                },
+                {
+                  "id": "b",
+                  "text": "请假当天才通知即可"
+                },
+                {
+                  "id": "c",
+                  "text": "请客人通知"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "請假要提早通知",
+              "before": "主管說明虛構店家的請假方式。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "請假要提早通知"
+                },
+                {
+                  "id": "b",
+                  "text": "請假當天才通知即可"
+                },
+                {
+                  "id": "c",
+                  "text": "請客人通知"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "請假要提早通知",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.advance.p1.mp3",
+              "audio_sha256": "d355060d339e1c6b4875da44a497f40cdade0c6566af663b41ca25df9b4aa184",
+              "id": "shift-requests.advance.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "休むときは早めに知らせてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.advance.p2.mp3",
+              "audio_sha256": "0116c7bf07196207b759db677f4b81f66440c9208647931f57489e899b24a11b",
+              "id": "shift-requests.advance.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "お休みする場合は早めに連絡してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/shift-requests.advance.p3.mp3",
+              "audio_sha256": "2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b",
+              "id": "shift-requests.advance.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "休みたいときは前もって言ってね。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "shift-requests.advance",
+          "response_audio_path": "audio-draft-v1/shift-requests.advance.response.mp3",
+          "response_audio_sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "分かりました。",
+          "situation_internal": "虛構店家的請假流程以主管事前通知為準。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "b192b5bb29dc88f7e99559e856b24764ed37ab13d38f217cf1e2a15595e07f8c",
+        "version_sha256": "cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Tell you to give advance notice when taking leave",
+              "zh-Hans": "请假要提早通知",
+              "zh-Hant": "請假要提早通知"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Say same-day notice is sufficient",
+              "zh-Hans": "请假当天才通知即可",
+              "zh-Hant": "請假當天才通知即可"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask a customer to notify the manager",
+              "zh-Hans": "请客人通知",
+              "zh-Hant": "請客人通知"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "The manager explains the fictional shop’s leave procedure.",
+          "zh-Hans": "主管说明虚构店家的请假方式。",
+          "zh-Hant": "主管說明虛構店家的請假方式。"
+        },
+        "id": "shift-requests.advance",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "休むときは早めに知らせてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お休みする場合は早めに連絡してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "休みたいときは前もって言ってね。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "分かりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "The manager explains the fictional shop’s leave procedure.",
+            "zh-Hans": "主管说明虚构店家的请假方式。",
+            "zh-Hant": "主管說明虛構店家的請假方式。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.advance",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "d355060d339e1c6b4875da44a497f40cdade0c6566af663b41ca25df9b4aa184",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.advance.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "0116c7bf07196207b759db677f4b81f66440c9208647931f57489e899b24a11b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.advance.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/shift-requests.advance.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.advance.response.mp3",
+              "audio_pointer": "/1/scenes/2/questions/3/audio/3",
+              "audio_sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/3/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "分かりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "shift-requests.phone",
+      "version_sha256": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+      "source_version": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa",
+      "receipt": {
+        "question_id": "shift-requests.phone",
+        "version_sha256": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+        "source_version": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:20:53.690Z"
+      },
+      "context": {
+        "en": "The manager explains how to report lateness or absence at this fictional shop.",
+        "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+        "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+      },
+      "review_text": {
+        "三種問法": [
+          "遅刻や欠勤のときは電話してください。",
+          "遅れるか休むときは電話で連絡してください。",
+          "遅刻や欠勤は電話で知らせてね。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Call if late or absent",
+              "before": "The manager explains how to report lateness or absence at this fictional shop.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Call if late or absent"
+                },
+                {
+                  "id": "b",
+                  "text": "Message a customer"
+                },
+                {
+                  "id": "c",
+                  "text": "Wait until your next shift"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "迟到或缺勤时打电话联络",
+              "before": "主管说明虚构店家的迟到与缺勤联络方式。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "迟到或缺勤时打电话联络"
+                },
+                {
+                  "id": "b",
+                  "text": "传讯息告诉客人"
+                },
+                {
+                  "id": "c",
+                  "text": "等下次上班再说"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "遲到或缺勤時打電話聯絡",
+              "before": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "遲到或缺勤時打電話聯絡"
+                },
+                {
+                  "id": "b",
+                  "text": "傳訊息告訴客人"
+                },
+                {
+                  "id": "c",
+                  "text": "等下次上班再說"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "遲到或缺勤時打電話聯絡",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.phone.p1.mp3",
+              "audio_sha256": "c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1",
+              "id": "shift-requests.phone.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "遅刻や欠勤のときは電話してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/shift-requests.phone.p2.mp3",
+              "audio_sha256": "1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855",
+              "id": "shift-requests.phone.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "遅れるか休むときは電話で連絡してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/shift-requests.phone.p3.mp3",
+              "audio_sha256": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5",
+              "id": "shift-requests.phone.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "遅刻や欠勤は電話で知らせてね。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "shift-requests.phone",
+          "response_audio_path": "audio-draft-v4/shift-requests.phone.response.mp3",
+          "response_audio_sha256": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "電話で連絡します。",
+          "situation_internal": "虛構店家要求遲到或缺勤時電話通知。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "The manager explains how to report lateness or absence at this fictional shop.",
+            "before": "The manager explains how to report lateness or absence at this fictional shop.",
+            "correct_feedback": "Call if late or absent",
+            "original_context": "The manager explains how to report lateness or absence at this fictional shop.",
+            "response": "電話で連絡します。",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "after_example": "主管说明虚构店家的迟到与缺勤联络方式。",
+            "before": "主管说明虚构店家的迟到与缺勤联络方式。",
+            "correct_feedback": "迟到或缺勤时打电话联络",
+            "original_context": "主管说明虚构店家的迟到与缺勤联络方式。",
+            "response": "電話で連絡します。",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "after_example": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+            "before": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+            "correct_feedback": "遲到或缺勤時打電話聯絡",
+            "original_context": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+            "response": "電話で連絡します。",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "Call if late or absent",
+          "zh-Hans": "迟到或缺勤时打电话联络",
+          "zh-Hant": "遲到或缺勤時打電話聯絡"
+        },
+        "選項": [
+          "遲到或缺勤時打電話聯絡 / 遲到或缺勤時以 app 傳訊主管 / 遲到或缺勤時以電子郵件通知主管",
+          "迟到或缺勤时打电话联系 / 迟到或缺勤时以 app 传讯给主管 / 迟到或缺勤时以电子邮件通知主管",
+          "Call when late or absent / Message the supervisor in the app when late or absent / Email the supervisor when late or absent"
+        ]
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.phone",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": "The manager explains how to report lateness or absence at this fictional shop.",
+          "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+          "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+        },
+        "audio": [
+          {
+            "label": "first 遅刻や欠勤のときは電話してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.phone.p1.mp3",
+            "sha256": "c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1",
+            "transcript_verified": "遅刻や欠勤のときは電話してください。",
+            "url": "/media/c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1"
+          },
+          {
+            "label": "review 遅れるか休むときは電話で連絡してください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/shift-requests.phone.p2.mp3",
+            "sha256": "1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855",
+            "transcript_verified": "遅れるか休むときは電話で連絡してください。",
+            "url": "/media/1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855"
+          },
+          {
+            "label": "review-fast 遅刻や欠勤は電話で知らせてね。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/shift-requests.phone.p3.mp3",
+            "sha256": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5",
+            "transcript_verified": "遅刻や欠勤は電話で知らせてね。",
+            "url": "/media/ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v4/shift-requests.phone.response.mp3",
+            "sha256": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6",
+            "transcript_verified": "電話で連絡します。",
+            "url": "/media/15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6"
+          }
+        ],
+        "review_text": {
+          "三種問法": [
+            "遅刻や欠勤のときは電話してください。",
+            "遅れるか休むときは電話で連絡してください。",
+            "遅刻や欠勤は電話で知らせてね。"
+          ],
+          "原題資料": {
+            "atlas": {
+              "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+              "candidate_ids": [],
+              "candidate_word": {},
+              "learning": "zh-ja",
+              "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+            },
+            "evaluation_internal": {
+              "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+              "correct_choice_id": "a"
+            },
+            "learner_facing": {
+              "en": {
+                "after_feedback": "Call if late or absent",
+                "before": "The manager explains how to report lateness or absence at this fictional shop.",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "Call if late or absent"
+                  },
+                  {
+                    "id": "b",
+                    "text": "Message a customer"
+                  },
+                  {
+                    "id": "c",
+                    "text": "Wait until your next shift"
+                  }
+                ]
+              },
+              "zh-Hans": {
+                "after_feedback": "迟到或缺勤时打电话联络",
+                "before": "主管说明虚构店家的迟到与缺勤联络方式。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "迟到或缺勤时打电话联络"
+                  },
+                  {
+                    "id": "b",
+                    "text": "传讯息告诉客人"
+                  },
+                  {
+                    "id": "c",
+                    "text": "等下次上班再说"
+                  }
+                ]
+              },
+              "zh-Hant": {
+                "after_feedback": "遲到或缺勤時打電話聯絡",
+                "before": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "遲到或缺勤時打電話聯絡"
+                  },
+                  {
+                    "id": "b",
+                    "text": "傳訊息告訴客人"
+                  },
+                  {
+                    "id": "c",
+                    "text": "等下次上班再說"
+                  }
+                ]
+              }
+            },
+            "meaning_zh_hant": "遲到或缺勤時打電話聯絡",
+            "prompts": [
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v1/shift-requests.phone.p1.mp3",
+                "audio_sha256": "c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1",
+                "id": "shift-requests.phone.p1",
+                "role": "first",
+                "speech_rate": "normal",
+                "text": "遅刻や欠勤のときは電話してください。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v4/shift-requests.phone.p2.mp3",
+                "audio_sha256": "1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855",
+                "id": "shift-requests.phone.p2",
+                "role": "review",
+                "speech_rate": "normal",
+                "text": "遅れるか休むときは電話で連絡してください。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_already_mixed": true,
+                "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+                "ambience_path_base": "project_root",
+                "ambience_required": true,
+                "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+                "audio_path": "fast-mix-v5/shift-requests.phone.p3.mp3",
+                "audio_sha256": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5",
+                "id": "shift-requests.phone.p3",
+                "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+                "processing_manifest": "fast-mix-v5-manifest.json",
+                "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+                "role": "review-fast",
+                "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+                "subjective_listening": "未進行",
+                "text": "遅刻や欠勤は電話で知らせてね。",
+                "voice_locale": "ja-JP"
+              }
+            ],
+            "question_id": "shift-requests.phone",
+            "response_audio_path": "audio-draft-v4/shift-requests.phone.response.mp3",
+            "response_audio_sha256": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6",
+            "review": {
+              "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+              "independent": "待審查",
+              "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+            },
+            "short_response": "電話で連絡します。",
+            "situation_internal": "虛構店家要求遲到或缺勤時電話通知。",
+            "speaker": "主管",
+            "work_time": {
+              "draft": "未逐題計時",
+              "review": "未進行",
+              "rework": "已返工，未逐題計時"
+            }
+          },
+          "答後個案與回應": {
+            "en": {
+              "after_example": "The manager explains how to report lateness or absence at this fictional shop.",
+              "before": "The manager explains how to report lateness or absence at this fictional shop.",
+              "correct_feedback": "Call if late or absent",
+              "original_context": "The manager explains how to report lateness or absence at this fictional shop.",
+              "response": "電話で連絡します。",
+              "response_translation": ""
+            },
+            "zh-Hans": {
+              "after_example": "主管说明虚构店家的迟到与缺勤联络方式。",
+              "before": "主管说明虚构店家的迟到与缺勤联络方式。",
+              "correct_feedback": "迟到或缺勤时打电话联络",
+              "original_context": "主管说明虚构店家的迟到与缺勤联络方式。",
+              "response": "電話で連絡します。",
+              "response_translation": ""
+            },
+            "zh-Hant": {
+              "after_example": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+              "before": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+              "correct_feedback": "遲到或缺勤時打電話聯絡",
+              "original_context": "主管說明虛構店家的遲到與缺勤聯絡方式。",
+              "response": "電話で連絡します。",
+              "response_translation": ""
+            }
+          },
+          "解說": {
+            "en": "Call if late or absent",
+            "zh-Hans": "迟到或缺勤时打电话联络",
+            "zh-Hant": "遲到或缺勤時打電話聯絡"
+          },
+          "選項": [
+            "遲到或缺勤時打電話聯絡 / 遲到或缺勤時以 app 傳訊主管 / 遲到或缺勤時以電子郵件通知主管",
+            "迟到或缺勤时打电话联系 / 迟到或缺勤时以 app 传讯给主管 / 迟到或缺勤时以电子邮件通知主管",
+            "Call when late or absent / Message the supervisor in the app when late or absent / Email the supervisor when late or absent"
+          ]
+        },
+        "warning": null,
+        "source_version": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa",
+        "version_sha256": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-02c10447ff93c21aa9788570bac9f825af988049c2ab31ac50720fe58c7e22f3",
+            "text": {
+              "en": "Call when late or absent",
+              "zh-Hans": "迟到或缺勤时打电话联系",
+              "zh-Hant": "遲到或缺勤時打電話聯絡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-4b1d9a29a700c8cd0497de4e8390436e1588fb2848070274be3e42f304601927",
+            "text": {
+              "en": "Message the supervisor in the app when late or absent",
+              "zh-Hans": "迟到或缺勤时以 app 传讯给主管",
+              "zh-Hant": "遲到或缺勤時以 app 傳訊主管"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-17fc30c4fbb2f56d79024672802864e3c722aabbc715467fe5d4371dfe9431d5",
+            "text": {
+              "en": "Email the supervisor when late or absent",
+              "zh-Hans": "迟到或缺勤时以电子邮件通知主管",
+              "zh-Hant": "遲到或缺勤時以電子郵件通知主管"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Call if late or absent",
+          "zh-Hans": "迟到或缺勤时打电话联络",
+          "zh-Hant": "遲到或缺勤時打電話聯絡"
+        },
+        "goal": {
+          "en": "The manager explains how to report lateness or absence at this fictional shop.",
+          "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+          "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+        },
+        "id": "shift-requests.phone",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "遅刻や欠勤のときは電話してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "遅れるか休むときは電話で連絡してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "遅刻や欠勤は電話で知らせてね。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "電話で連絡します。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "The manager explains how to report lateness or absence at this fictional shop.",
+            "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+            "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+          },
+          "before": {
+            "en": "The manager explains how to report lateness or absence at this fictional shop.",
+            "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+            "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "shift-requests.phone",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+          "visual_source": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.phone",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.phone.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/shift-requests.phone.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/shift-requests.phone.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/shift-requests.phone.response.mp3",
+              "audio_pointer": "/1/scenes/2/questions/4/audio/3",
+              "audio_sha256": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/4/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "電話で連絡します。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/data.json",
+          "data_sha256": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed",
+          "question_id": "shift-requests.phone",
+          "question_version_sha256": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51"
+        }
+      },
+      "new_choice_id_evidence": {
+        "question_id": "shift-requests.phone",
+        "source_version": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa",
+        "review_version": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+        "receipt_status": "可採用（題級，未記逐語）",
+        "prompts": [
+          "遅刻や欠勤のときは電話してください。",
+          "遅れるか休むときは電話で連絡してください。",
+          "遅刻や欠勤は電話で知らせてね。"
+        ],
+        "after_explanations": {
+          "en": "Call if late or absent",
+          "zh-Hans": "迟到或缺勤时打电话联络",
+          "zh-Hant": "遲到或缺勤時打電話聯絡"
+        },
+        "reviewed_options_raw": [
+          "遲到或缺勤時打電話聯絡 / 遲到或缺勤時以 app 傳訊主管 / 遲到或缺勤時以電子郵件通知主管",
+          "迟到或缺勤时打电话联系 / 迟到或缺勤时以 app 传讯给主管 / 迟到或缺勤时以电子邮件通知主管",
+          "Call when late or absent / Message the supervisor in the app when late or absent / Email the supervisor when late or absent"
+        ],
+        "new_id_proposals": [
+          {
+            "new_id": "call-when-late-or-absent",
+            "text": {
+              "zh-Hant": "遲到或缺勤時打電話聯絡",
+              "zh-Hans": "迟到或缺勤时打电话联系",
+              "en": "Call when late or absent"
+            },
+            "proposed_correct": true
+          },
+          {
+            "new_id": "app-message-when-late-or-absent",
+            "text": {
+              "zh-Hant": "遲到或缺勤時以 app 傳訊主管",
+              "zh-Hans": "迟到或缺勤时以 app 传讯给主管",
+              "en": "Message the supervisor in the app when late or absent"
+            },
+            "proposed_correct": false
+          },
+          {
+            "new_id": "email-when-late-or-absent",
+            "text": {
+              "zh-Hant": "遲到或缺勤時以電子郵件通知主管",
+              "zh-Hans": "迟到或缺勤时以电子邮件通知主管",
+              "en": "Email the supervisor when late or absent"
+            },
+            "proposed_correct": false
+          }
+        ],
+        "reason": "三句及三語解說均要求遲到或缺勤時電話聯絡；app 和電子郵件是不同聯絡方式。",
+        "provenance": "人工新賦 ID，不是歷史 ID、用戶審過 ID 或正式判分"
+      }
+    },
+    {
+      "id": "shift-requests.roster",
+      "version_sha256": "a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a",
+      "source_version": "cf14c5f78eef0565040b3a4d048f73388b14d953c5a2740bdfcbec4bfc496d4c",
+      "receipt": {
+        "question_id": "shift-requests.roster",
+        "version_sha256": "a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a",
+        "source_version": "cf14c5f78eef0565040b3a4d048f73388b14d953c5a2740bdfcbec4bfc496d4c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:21:03.490Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Say the Friday shift starts at 17:00",
+          "before": "You are looking at the roster; the manager tells you a shift time.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Say the Friday shift starts at 17:00"
+            },
+            {
+              "id": "b",
+              "text": "Say Friday starts at 15:00"
+            },
+            {
+              "id": "c",
+              "text": "Say Saturday starts at 17:00"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "告知周五十七点开始",
+          "before": "你在看班表，主管告诉你班次时间。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "告知周五十七点开始"
+            },
+            {
+              "id": "b",
+              "text": "周五十五点开始"
+            },
+            {
+              "id": "c",
+              "text": "周六十七点开始"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "告知週五十七點開始",
+          "before": "你在看班表，主管告訴你班次時間。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "告知週五十七點開始"
+            },
+            {
+              "id": "b",
+              "text": "週五十五點開始"
+            },
+            {
+              "id": "c",
+              "text": "週六十七點開始"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Say the Friday shift starts at 17:00",
+            "before": "You are looking at the roster; the manager tells you a shift time.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say the Friday shift starts at 17:00"
+              },
+              {
+                "id": "b",
+                "text": "Say Friday starts at 15:00"
+              },
+              {
+                "id": "c",
+                "text": "Say Saturday starts at 17:00"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "告知周五十七点开始",
+            "before": "你在看班表，主管告诉你班次时间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "告知周五十七点开始"
+              },
+              {
+                "id": "b",
+                "text": "周五十五点开始"
+              },
+              {
+                "id": "c",
+                "text": "周六十七点开始"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "告知週五十七點開始",
+            "before": "你在看班表，主管告訴你班次時間。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "告知週五十七點開始"
+              },
+              {
+                "id": "b",
+                "text": "週五十五點開始"
+              },
+              {
+                "id": "c",
+                "text": "週六十七點開始"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "告知週五十七點開始",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/shift-requests.roster.p1.mp3",
+            "audio_sha256": "fc397afba854830520b1ac9d3d0b5a313f43873798e60f5a2debbdcc04f53949",
+            "id": "shift-requests.roster.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "金曜日は十七時からです。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/shift-requests.roster.p2.mp3",
+            "audio_sha256": "31a7032e9c43e5f4b68023635f886b751292f690f4c5331354840334955d1b16",
+            "id": "shift-requests.roster.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "金曜のシフトは十七時開始です。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+            "audio_path": "fast-mix-v5/shift-requests.roster.p3.mp3",
+            "audio_sha256": "a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2",
+            "id": "shift-requests.roster.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "金曜日は午後五時から入ってください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "shift-requests.roster",
+        "response_audio_path": "audio-draft-v1/shift-requests.roster.response.mp3",
+        "response_audio_sha256": "51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "金曜日の十七時ですね。",
+        "situation_internal": "已貼出班表，本例上你週五十七點上班。",
+        "speaker": "主管",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.roster",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Say the Friday shift starts at 17:00",
+            "before": "You are looking at the roster; the manager tells you a shift time.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say the Friday shift starts at 17:00"
+              },
+              {
+                "id": "b",
+                "text": "Say Friday starts at 15:00"
+              },
+              {
+                "id": "c",
+                "text": "Say Saturday starts at 17:00"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "告知周五十七点开始",
+            "before": "你在看班表，主管告诉你班次时间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "告知周五十七点开始"
+              },
+              {
+                "id": "b",
+                "text": "周五十五点开始"
+              },
+              {
+                "id": "c",
+                "text": "周六十七点开始"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "告知週五十七點開始",
+            "before": "你在看班表，主管告訴你班次時間。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "告知週五十七點開始"
+              },
+              {
+                "id": "b",
+                "text": "週五十五點開始"
+              },
+              {
+                "id": "c",
+                "text": "週六十七點開始"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 金曜日は十七時からです。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.roster.p1.mp3",
+            "sha256": "fc397afba854830520b1ac9d3d0b5a313f43873798e60f5a2debbdcc04f53949",
+            "transcript_verified": "金曜日は十七時からです。",
+            "url": "/media/fc397afba854830520b1ac9d3d0b5a313f43873798e60f5a2debbdcc04f53949"
+          },
+          {
+            "label": "review 金曜のシフトは十七時開始です。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.roster.p2.mp3",
+            "sha256": "31a7032e9c43e5f4b68023635f886b751292f690f4c5331354840334955d1b16",
+            "transcript_verified": "金曜のシフトは十七時開始です。",
+            "url": "/media/31a7032e9c43e5f4b68023635f886b751292f690f4c5331354840334955d1b16"
+          },
+          {
+            "label": "review-fast 金曜日は午後五時から入ってください。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/shift-requests.roster.p3.mp3",
+            "sha256": "a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2",
+            "transcript_verified": "金曜日は午後五時から入ってください。",
+            "url": "/media/a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/shift-requests.roster.response.mp3",
+            "sha256": "51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16",
+            "transcript_verified": "金曜日の十七時ですね。",
+            "url": "/media/51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Say the Friday shift starts at 17:00",
+              "before": "You are looking at the roster; the manager tells you a shift time.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Say the Friday shift starts at 17:00"
+                },
+                {
+                  "id": "b",
+                  "text": "Say Friday starts at 15:00"
+                },
+                {
+                  "id": "c",
+                  "text": "Say Saturday starts at 17:00"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "告知周五十七点开始",
+              "before": "你在看班表，主管告诉你班次时间。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "告知周五十七点开始"
+                },
+                {
+                  "id": "b",
+                  "text": "周五十五点开始"
+                },
+                {
+                  "id": "c",
+                  "text": "周六十七点开始"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "告知週五十七點開始",
+              "before": "你在看班表，主管告訴你班次時間。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "告知週五十七點開始"
+                },
+                {
+                  "id": "b",
+                  "text": "週五十五點開始"
+                },
+                {
+                  "id": "c",
+                  "text": "週六十七點開始"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "告知週五十七點開始",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.roster.p1.mp3",
+              "audio_sha256": "fc397afba854830520b1ac9d3d0b5a313f43873798e60f5a2debbdcc04f53949",
+              "id": "shift-requests.roster.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "金曜日は十七時からです。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/shift-requests.roster.p2.mp3",
+              "audio_sha256": "31a7032e9c43e5f4b68023635f886b751292f690f4c5331354840334955d1b16",
+              "id": "shift-requests.roster.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "金曜のシフトは十七時開始です。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/shift-requests.roster.p3.mp3",
+              "audio_sha256": "a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2",
+              "id": "shift-requests.roster.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "金曜日は午後五時から入ってください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "shift-requests.roster",
+          "response_audio_path": "audio-draft-v1/shift-requests.roster.response.mp3",
+          "response_audio_sha256": "51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "金曜日の十七時ですね。",
+          "situation_internal": "已貼出班表，本例上你週五十七點上班。",
+          "speaker": "主管",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "cf14c5f78eef0565040b3a4d048f73388b14d953c5a2740bdfcbec4bfc496d4c",
+        "version_sha256": "a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Say the Friday shift starts at 17:00",
+              "zh-Hans": "告知周五十七点开始",
+              "zh-Hant": "告知週五十七點開始"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Say Friday starts at 15:00",
+              "zh-Hans": "周五十五点开始",
+              "zh-Hant": "週五十五點開始"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Say Saturday starts at 17:00",
+              "zh-Hans": "周六十七点开始",
+              "zh-Hant": "週六十七點開始"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are looking at the roster; the manager tells you a shift time.",
+          "zh-Hans": "你在看班表，主管告诉你班次时间。",
+          "zh-Hant": "你在看班表，主管告訴你班次時間。"
+        },
+        "id": "shift-requests.roster",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "金曜日は十七時からです。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "金曜のシフトは十七時開始です。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "金曜日は午後五時から入ってください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "金曜日の十七時ですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are looking at the roster; the manager tells you a shift time.",
+            "zh-Hans": "你在看班表，主管告诉你班次时间。",
+            "zh-Hant": "你在看班表，主管告訴你班次時間。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.roster",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "fc397afba854830520b1ac9d3d0b5a313f43873798e60f5a2debbdcc04f53949",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.roster.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "31a7032e9c43e5f4b68023635f886b751292f690f4c5331354840334955d1b16",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.roster.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/shift-requests.roster.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/shift-requests.roster.response.mp3",
+              "audio_pointer": "/1/scenes/2/questions/5/audio/3",
+              "audio_sha256": "51fae0cdaa73fda4e5adaeaf2f451db9e149dba0f04179484ec2651c85435c16",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/5/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "金曜日の十七時ですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "shift-requests.read-roster",
+      "version_sha256": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39",
+      "source_version": "854958291b4d57b420925a43ad128f2133536e74a8df5032716c142786d9a29e",
+      "receipt": {
+        "question_id": "shift-requests.read-roster",
+        "version_sha256": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39",
+        "source_version": "854958291b4d57b420925a43ad128f2133536e74a8df5032716c142786d9a29e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:21:21.273Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "The Friday shift starts at 17:00.",
+          "before": "Read the fictional roster and find Friday’s shift start time.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "17:00"
+            },
+            {
+              "id": "b",
+              "text": "15:00"
+            },
+            {
+              "id": "c",
+              "text": "19:00"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "周五的班次从 17:00 开始。",
+          "before": "请看虚构排班表，找出周五的上班开始时间。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "17:00"
+            },
+            {
+              "id": "b",
+              "text": "15:00"
+            },
+            {
+              "id": "c",
+              "text": "19:00"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "週五的班次從 17:00 開始。",
+          "before": "請看虛構班表，找出週五的上班開始時間。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "17:00"
+            },
+            {
+              "id": "b",
+              "text": "15:00"
+            },
+            {
+              "id": "c",
+              "text": "19:00"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得直接班表候選；待圖鑑查重或產品確認空列。"
+        },
+        "evaluation_internal": {
+          "action_result": "標示週五開始時間 17:00；靜態SVG不直接互動。",
+          "correct_choice_id": "a"
+        },
+        "kind": "screen",
+        "learner_facing": {
+          "en": {
+            "after_feedback": "The Friday shift starts at 17:00.",
+            "before": "Read the fictional roster and find Friday’s shift start time.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "17:00"
+              },
+              {
+                "id": "b",
+                "text": "15:00"
+              },
+              {
+                "id": "c",
+                "text": "19:00"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "周五的班次从 17:00 开始。",
+            "before": "请看虚构排班表，找出周五的上班开始时间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "17:00"
+              },
+              {
+                "id": "b",
+                "text": "15:00"
+              },
+              {
+                "id": "c",
+                "text": "19:00"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "週五的班次從 17:00 開始。",
+            "before": "請看虛構班表，找出週五的上班開始時間。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "17:00"
+              },
+              {
+                "id": "b",
+                "text": "15:00"
+              },
+              {
+                "id": "c",
+                "text": "19:00"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "找出週五班次開始時間",
+        "prompts": [
+          {
+            "audio_path": null,
+            "id": "shift-requests.read-roster.p1",
+            "role": "first",
+            "screen_id": "shift-requests.read-roster.screen1",
+            "speaker": "screen",
+            "text": "金曜日は何時から？"
+          },
+          {
+            "audio_path": null,
+            "id": "shift-requests.read-roster.p2",
+            "role": "review",
+            "screen_id": "shift-requests.read-roster.screen2",
+            "speaker": "screen",
+            "text": "金曜の開始時刻は？"
+          },
+          {
+            "audio_path": null,
+            "id": "shift-requests.read-roster.p3",
+            "role": "review",
+            "screen_id": "shift-requests.read-roster.screen3",
+            "speaker": "screen",
+            "text": "金曜日の開始時間を選択"
+          }
+        ],
+        "question_id": "shift-requests.read-roster",
+        "response_audio_path": null,
+        "review": {
+          "audio": "螢幕題不製作問句或回應音訊",
+          "independent": "待審查",
+          "native": "非制度類"
+        },
+        "screens": [
+          {
+            "correct_position_internal": "A",
+            "id": "shift-requests.read-roster.screen1",
+            "path": "screen-v5/read-roster-screen1.svg",
+            "position_to_choice_id": {
+              "A": "a",
+              "B": "b",
+              "C": "c"
+            },
+            "sha256": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+            "target_prompt": "金曜日は何時から？"
+          },
+          {
+            "correct_position_internal": "B",
+            "id": "shift-requests.read-roster.screen2",
+            "path": "screen-v5/read-roster-screen2.svg",
+            "position_to_choice_id": {
+              "A": "c",
+              "B": "a",
+              "C": "b"
+            },
+            "sha256": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+            "target_prompt": "金曜の開始時刻は？"
+          },
+          {
+            "correct_position_internal": "C",
+            "id": "shift-requests.read-roster.screen3",
+            "path": "screen-v5/read-roster-screen3.svg",
+            "position_to_choice_id": {
+              "A": "b",
+              "B": "c",
+              "C": "a"
+            },
+            "sha256": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966",
+            "target_prompt": "金曜日の開始時間を選択"
+          }
+        ],
+        "short_response": "17:00",
+        "situation_internal": "虛構下週班表：週五 17:00–21:00；三版數值相同。",
+        "speaker": "screen",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "shift-requests.read-roster",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "The Friday shift starts at 17:00.",
+            "before": "Read the fictional roster and find Friday’s shift start time.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "17:00"
+              },
+              {
+                "id": "b",
+                "text": "15:00"
+              },
+              {
+                "id": "c",
+                "text": "19:00"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "周五的班次从 17:00 开始。",
+            "before": "请看虚构排班表，找出周五的上班开始时间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "17:00"
+              },
+              {
+                "id": "b",
+                "text": "15:00"
+              },
+              {
+                "id": "c",
+                "text": "19:00"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "週五的班次從 17:00 開始。",
+            "before": "請看虛構班表，找出週五的上班開始時間。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "17:00"
+              },
+              {
+                "id": "b",
+                "text": "15:00"
+              },
+              {
+                "id": "c",
+                "text": "19:00"
+              }
+            ]
+          }
+        },
+        "audio": [],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得直接班表候選；待圖鑑查重或產品確認空列。"
+          },
+          "evaluation_internal": {
+            "action_result": "標示週五開始時間 17:00；靜態SVG不直接互動。",
+            "correct_choice_id": "a"
+          },
+          "kind": "screen",
+          "learner_facing": {
+            "en": {
+              "after_feedback": "The Friday shift starts at 17:00.",
+              "before": "Read the fictional roster and find Friday’s shift start time.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "17:00"
+                },
+                {
+                  "id": "b",
+                  "text": "15:00"
+                },
+                {
+                  "id": "c",
+                  "text": "19:00"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "周五的班次从 17:00 开始。",
+              "before": "请看虚构排班表，找出周五的上班开始时间。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "17:00"
+                },
+                {
+                  "id": "b",
+                  "text": "15:00"
+                },
+                {
+                  "id": "c",
+                  "text": "19:00"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "週五的班次從 17:00 開始。",
+              "before": "請看虛構班表，找出週五的上班開始時間。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "17:00"
+                },
+                {
+                  "id": "b",
+                  "text": "15:00"
+                },
+                {
+                  "id": "c",
+                  "text": "19:00"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "找出週五班次開始時間",
+          "prompts": [
+            {
+              "audio_path": null,
+              "id": "shift-requests.read-roster.p1",
+              "role": "first",
+              "screen_id": "shift-requests.read-roster.screen1",
+              "speaker": "screen",
+              "text": "金曜日は何時から？"
+            },
+            {
+              "audio_path": null,
+              "id": "shift-requests.read-roster.p2",
+              "role": "review",
+              "screen_id": "shift-requests.read-roster.screen2",
+              "speaker": "screen",
+              "text": "金曜の開始時刻は？"
+            },
+            {
+              "audio_path": null,
+              "id": "shift-requests.read-roster.p3",
+              "role": "review",
+              "screen_id": "shift-requests.read-roster.screen3",
+              "speaker": "screen",
+              "text": "金曜日の開始時間を選択"
+            }
+          ],
+          "question_id": "shift-requests.read-roster",
+          "response_audio_path": null,
+          "review": {
+            "audio": "螢幕題不製作問句或回應音訊",
+            "independent": "待審查",
+            "native": "非制度類"
+          },
+          "screens": [
+            {
+              "correct_position_internal": "A",
+              "id": "shift-requests.read-roster.screen1",
+              "path": "screen-v5/read-roster-screen1.svg",
+              "position_to_choice_id": {
+                "A": "a",
+                "B": "b",
+                "C": "c"
+              },
+              "sha256": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+              "target_prompt": "金曜日は何時から？"
+            },
+            {
+              "correct_position_internal": "B",
+              "id": "shift-requests.read-roster.screen2",
+              "path": "screen-v5/read-roster-screen2.svg",
+              "position_to_choice_id": {
+                "A": "c",
+                "B": "a",
+                "C": "b"
+              },
+              "sha256": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+              "target_prompt": "金曜の開始時刻は？"
+            },
+            {
+              "correct_position_internal": "C",
+              "id": "shift-requests.read-roster.screen3",
+              "path": "screen-v5/read-roster-screen3.svg",
+              "position_to_choice_id": {
+                "A": "b",
+                "B": "c",
+                "C": "a"
+              },
+              "sha256": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966",
+              "target_prompt": "金曜日の開始時間を選択"
+            }
+          ],
+          "short_response": "17:00",
+          "situation_internal": "虛構下週班表：週五 17:00–21:00；三版數值相同。",
+          "speaker": "screen",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "854958291b4d57b420925a43ad128f2133536e74a8df5032716c142786d9a29e",
+        "version_sha256": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "17:00",
+              "zh-Hans": "17:00",
+              "zh-Hant": "17:00"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "15:00",
+              "zh-Hans": "15:00",
+              "zh-Hant": "15:00"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "19:00",
+              "zh-Hans": "19:00",
+              "zh-Hant": "19:00"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "Read the fictional roster and find Friday’s shift start time.",
+          "zh-Hans": "请看虚构排班表，找出周五的上班开始时间。",
+          "zh-Hant": "請看虛構班表，找出週五的上班開始時間。"
+        },
+        "id": "shift-requests.read-roster",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": null,
+            "voice": null
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "Read the fictional roster and find Friday’s shift start time.",
+            "zh-Hans": "请看虚构排班表，找出周五的上班开始时间。",
+            "zh-Hant": "請看虛構班表，找出週五的上班開始時間。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 6,
+          "field_evidence_scene": "shift-requests",
+          "join_question_id": "shift-requests.read-roster",
+          "join_scene": "shift-requests"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": null,
+            "source_group": "source_phrasings",
+            "source_path": null
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": null,
+            "source_group": "source_phrasings",
+            "source_path": null
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": null,
+            "source_group": "source_phrasings",
+            "source_path": null
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": null,
+              "audio_pointer": null,
+              "audio_sha256": null,
+              "blockers": [
+                "response_native_id_role_speed_unresolved",
+                "audio_text_not_uniquely_linked_or_missing"
+              ],
+              "evidence_method": null,
+              "native_complete": false,
+              "source_pointer": "/1/scenes/2/questions/6/review_text/short_response",
+              "status": "blocked",
+              "text": "17:00",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    }
+  ]
+}

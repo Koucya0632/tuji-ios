@@ -10,4 +10,8 @@
 
 十場隔離 validator 重跑後仍未通過，結果與補錄前日誌位元組相同；原日誌副本保留於本目錄。沒有將聲線相同問題稱為 validator 已檢出。其他標題、摘要、詞條、角色、時序、權利、母語和 UI 等缺口仍依各工作包記錄。
 
-[verify.py](verify.py) 可重核固定清冊、收件、題文、140 筆補錄、選用檔 bytes SHA、各場輸入與日誌 SHA；執行 `python3 scenes/drafts/voice-manifest-batch-2026-12-17/verify.py`。其 SHA-256 為 `72ac05ee04acd0b95f656694a5664731f9fd01c2f35092ee880473a421dc9674`。[scan.py](scan.py) 是補錄前的搜尋方法紀錄；因欄位現已補入，不應期待重跑後仍找出相同 140 個缺欄。其 SHA-256 為 `1beb6dd60432daec6dbe96aec4b7bc0fee93797e9ddd8e5766cc226e5f368004`。
+[verify.py](verify.py) 可重核固定清冊、收件、題文、140 筆補錄、選用檔 bytes SHA、各場輸入與日誌 SHA；執行 `python3 scenes/drafts/voice-manifest-batch-2026-12-17/verify.py`。目前驗證程式 SHA-256 為 `c25ad9d1a689b113afc414365de20aa03c4036185cffde7149eb633a74cb5090`；舊版 `72ac05ee04acd0b95f656694a5664731f9fd01c2f35092ee880473a421dc9674` 僅為歷史紀錄。[scan.py](scan.py) 是補錄前的搜尋方法紀錄；因欄位現已補入，不應期待重跑後仍找出相同 140 個缺欄。其 SHA-256 為 `1beb6dd60432daec6dbe96aec4b7bc0fee93797e9ddd8e5766cc226e5f368004`。
+
+## 歷史快照與重驗範圍
+
+`historical-sources/` 保存六份原始清冊，以及提交 `683e4f2` 當時十場的 scene、收件側車、音訊證據與 validator 日誌原始 bytes；各 SHA 均由原 evidence 固定。驗證不依賴桌面路徑或 Git 歷史，也不攜帶音床，仍需各工作包既有選用音檔供 SHA 核對。此驗證只證明當時的歷史版本與選用音檔匹配，不代表現行場面、收件或 validator 狀態；音床權利、混音鏈和實際聽感均不由此證實。若缺少選用音檔或快照、SHA 不符，驗證會失敗。一般和 Python 最佳化模式皆執行相同檢查。
