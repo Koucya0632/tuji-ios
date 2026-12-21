@@ -1,0 +1,1341 @@
+{
+  "scope": "presence-only audit; not native decode, validation, semantics, release readiness",
+  "source_groups_sha256": "bdb6555018fe9599ae96504e4955aa7d098bb328f28c977b2690bb5daa97bab2",
+  "scenes": [
+    {
+      "scene": "airport-bus",
+      "source_sha256": "6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f",
+      "schemaVersion": 3,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "airport-bus.destination",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "airport-bus.departure-time",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "airport-bus.party-size",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "airport-bus.one-way",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "airport-bus.boarding-point",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "airport-bus.luggage",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "bank-account-opening",
+      "source_sha256": "53e449543aad91dbfd221d556a19f4dc17186887f86eacd8c302908233dc5398",
+      "schemaVersion": 3,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "bank-account-opening.service",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "bank-account-opening.seal-signature-guidance",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "bank-account-opening.seal-signature-guidance.draft-p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "bank-account-opening.seal-signature-guidance.accepted-kore-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "bank-account-opening.seal-signature-guidance.draft-p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bank-account-opening.address",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "bank-account-opening.address.p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "bank-account-opening.address.p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "bank-account-opening.address.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bank-account-opening.purpose",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "bank-account-opening.purpose.p1",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "bank-account-opening.purpose.p3",
+              "missing": [
+                "role"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bank-account-opening.card-delivery",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "bank-account-opening.card-delivery.draft-p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "bank-account-opening.card-delivery.draft-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "bank-account-opening.card-delivery.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "city-bus",
+      "source_sha256": "221d4efc9f546624968986e1e55891ffdbcc1b138924c9c5c6c6bcce0d839f67",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "city-bus.front-door",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "city-bus.numbered-ticket",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "city-bus.change-when-stopped",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "clinic-reception",
+      "source_sha256": "975f09c13cb58ea5026886fe2a10a267d9b1a0e406407c961bff9632b4718a5f",
+      "schemaVersion": 4,
+      "questions": 7,
+      "field_gaps": [
+        {
+          "id": "clinic-reception.first-visit",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "clinic-reception.insurance",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "clinic-reception.insurance.draft-p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.insurance.draft-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.insurance.draft-p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clinic-reception.form",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "clinic-reception.form.p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.form.accepted-kore-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.form.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clinic-reception.temperature",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "clinic-reception.temperature.p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.temperature.p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.temperature.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clinic-reception.wait",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "clinic-reception.wait.p1",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.wait.p2",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.wait.draft-new-1d1fd0bca17a",
+              "missing": [
+                "role",
+                "speaker",
+                "speed",
+                "ambience",
+                "spoken-incomplete:text"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clinic-reception.payment",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "clinic-reception.payment.draft-p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.payment.draft-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "clinic-reception.payment.draft-p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clinic-reception.next",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "first-shift",
+      "source_sha256": "d7dfffc985f57c77202bc06f07dade7310cd7c0fc11c55371c38006315bf8d91",
+      "schemaVersion": 4,
+      "questions": 7,
+      "field_gaps": [
+        {
+          "id": "first-shift.clockin",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "first-shift.uniform",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "first-shift.locker",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "first-shift.locker.p2",
+              "missing": [
+                "speaker",
+                "speed",
+                "ambience"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first-shift.break",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "first-shift.observe",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "first-shift.observe.p1",
+              "missing": [
+                "speed",
+                "ambience"
+              ]
+            },
+            {
+              "id": "first-shift.observe.p2",
+              "missing": [
+                "speed",
+                "ambience"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first-shift.ask",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "first-shift.ask.p1",
+              "missing": [
+                "speed",
+                "ambience"
+              ]
+            },
+            {
+              "id": "first-shift.ask.p2",
+              "missing": [
+                "speed",
+                "ambience"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "first-shift.leaving",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "ic-card-top-up",
+      "source_sha256": "9220c7f54bf357d2a5fa6f90fe1a66942ef87620db6fe2ddc86451d9c9ad6ea5",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "ic-card-top-up.topup-02",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "ic-card-top-up.topup-03",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "ic-card-top-up.topup-05",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "ic-card-top-up.topup-06",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "ic-card-top-up.topup-06.draft-p1",
+              "missing": [
+                "role",
+                "speaker",
+                "speed",
+                "ambience"
+              ]
+            },
+            {
+              "id": "ic-card-top-up.topup-06.draft-p2",
+              "missing": [
+                "role",
+                "speaker",
+                "speed",
+                "ambience"
+              ]
+            },
+            {
+              "id": "ic-card-top-up.topup-06.draft-p3",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "izakaya-floor-shift",
+      "source_sha256": "dbfb7682f46c4267f53bcf184ea3fc292b84123c91081f8c606fd9810b1ee05e",
+      "schemaVersion": 4,
+      "questions": 7,
+      "field_gaps": [
+        {
+          "id": "izakaya-floor-shift.extra",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "izakaya-floor-shift.plates",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "izakaya-floor-shift.water",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "izakaya-floor-shift.wrong",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "izakaya-floor-shift.bill",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "izakaya-floor-shift.deliver",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "konbini-cashier-shift",
+      "source_sha256": "113c3649e70903dda28b7059b0dc0b3840df20b1ee557d35dc1987cc41b1bc73",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "konbini-cashier-shift.konbini-01",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "konbini-cashier-shift.konbini-03",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "konbini-cashier-shift.konbini-04",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "konbini-cashier-shift.konbini-06",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "part-time-job-interview",
+      "source_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "part-time-job-interview.start",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "part-time-job-interview.availability",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "part-time-job-interview.japanese",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "part-time-job-interview.experience",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "part-time-job-interview.residence-oral-confirmation",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95",
+              "missing": [
+                "speed",
+                "ambience",
+                "spoken-incomplete:text"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "part-time-job-interview.commute",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "real-estate-agent",
+      "source_sha256": "1c0d85325f0fd1f5cb697a22c6bfc62b72388c367ace64fe72ddb25f30594e6e",
+      "schemaVersion": 3,
+      "questions": 7,
+      "field_gaps": [
+        {
+          "id": "real-estate-agent.move-in",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.move-in.p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.move-in.p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.move-in.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "real-estate-agent.budget",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.budget.p1",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.budget.p2",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.budget.p3",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "real-estate-agent.station",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.station.p1",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.station.p2",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.station.p3",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "real-estate-agent.layout",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.layout.p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.layout.p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.layout.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "real-estate-agent.guarantor",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.guarantor.p1",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.guarantor.p2",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.guarantor.p3",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "real-estate-agent.viewing",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.viewing.p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.viewing.p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.viewing.p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "real-estate-agent.initial-cost-names",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "real-estate-agent.initial-cost-names.p1",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.initial-cost-names.p2",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "real-estate-agent.initial-cost-names.p3",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "resort-housekeeping-shift",
+      "source_sha256": "1ea69a629ddfaac7b94c57077e56654e8638f4590ac8e2c75394e77299835cab",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "resort-housekeeping-shift.checkout",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "resort-housekeeping-shift.checkout.draft-p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "resort-housekeeping-shift.checkout.draft-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "resort-housekeeping-shift.checkout.draft-p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resort-housekeeping-shift.stayover",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "resort-housekeeping-shift.supplies",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "restaurant-waitlist",
+      "source_sha256": "41dab73b7daef96e6e89262a87a1b03609173c22c98cc738705fb8f94380bb64",
+      "schemaVersion": 3,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "restaurant-waitlist.party-size",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "restaurant-waitlist.reservation",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "restaurant-waitlist.write-name",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "restaurant-waitlist.estimated-wait",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "restaurant-waitlist.stay-nearby",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "shift-requests",
+      "source_sha256": "1395016560b413dbb51e72a9a43eeb9e43cb0144177272fe87cc2cf04c5ef6ab",
+      "schemaVersion": 4,
+      "questions": 7,
+      "field_gaps": [
+        {
+          "id": "shift-requests.submit",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "shift-requests.day",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "shift-requests.cover",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "shift-requests.advance",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "shift-requests.phone",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "shift-requests.roster",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "shift-requests.read-roster",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "station-transfer",
+      "source_sha256": "3707a14e1716dc175d0f8df3207c77fc71473549a7e7d2cbe1b131f0e8cfdfe6",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "station-transfer.transfer-station",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "timed-entry-tickets",
+      "source_sha256": "dd7c854237524978966e280a3b95c6f45f3382986953a9831469998bd512e053",
+      "schemaVersion": 3,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "timed-entry-tickets.time-slot",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "timed-entry-tickets.ticket-count",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "timed-entry-tickets.ticket-type",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "timed-entry-tickets.show-qr",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "timed-entry-tickets.no-reentry",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "timed-entry-tickets.large-luggage",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "university-class",
+      "source_sha256": "80f180642ab17bfe0344813b5375c70c3e5ad8fb4b0ab75eadb3ee7d712cab5c",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "university-class.roll-call",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "university-class.roll-call.draft-p1",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "university-class.roll-call.draft-p2",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "university-class.roll-call.draft-p3",
+              "missing": [
+                "role"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "university-class.handouts",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "university-class.page",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "university-class.page.draft-p1",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "university-class.page.draft-p2",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "university-class.page.draft-p3",
+              "missing": [
+                "role"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "university-class.pairs",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "university-class.submission",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "university-class.questions",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        }
+      ]
+    },
+    {
+      "scene": "university-international-office",
+      "source_sha256": "45498c4fb545fd9e11d7abfac40571f753aea63e40e6c33f4b313907c68509d8",
+      "schemaVersion": 3,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "university-international-office.photo",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "university-international-office.photo.draft-p1",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "university-international-office.photo.draft-p2",
+              "missing": [
+                "speaker"
+              ]
+            },
+            {
+              "id": "university-international-office.photo.draft-p3",
+              "missing": [
+                "speaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "university-international-office.address",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "university-international-office.health-insurance",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "university-international-office.health-insurance.p1",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "university-international-office.health-insurance.p2",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "university-international-office.health-insurance.p3",
+              "missing": [
+                "role"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "university-international-office.student-insurance",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "university-international-office.orientation",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "university-international-office.orientation.draft-p1",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "university-international-office.orientation.draft-p2",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            },
+            {
+              "id": "university-international-office.orientation.draft-p3",
+              "missing": [
+                "role",
+                "speaker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "ward-office-move-in",
+      "source_sha256": "aa2739e492f83eb2adb873d87d5ef93e14de2d8bd2ded6a0675f10bba1ada1e8",
+      "schemaVersion": 4,
+      "questions": 6,
+      "field_gaps": [
+        {
+          "id": "ward-office-move-in.move-01",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "ward-office-move-in.move-02",
+          "missing_question_fields": [],
+          "phrasing_missing": [
+            {
+              "id": "ward-office-move-in.move-02.draft-p1",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "ward-office-move-in.move-02.draft-p2",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "ward-office-move-in.move-02.draft-p3",
+              "missing": [
+                "role"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ward-office-move-in.move-03",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "ward-office-move-in.move-04",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": []
+        },
+        {
+          "id": "ward-office-move-in.move-05",
+          "missing_question_fields": [
+            "wordIds"
+          ],
+          "phrasing_missing": [
+            {
+              "id": "ward-office-move-in.move-05.draft-p1",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "ward-office-move-in.move-05.draft-p2",
+              "missing": [
+                "role"
+              ]
+            },
+            {
+              "id": "ward-office-move-in.move-05.draft-p3",
+              "missing": [
+                "role"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "questions_missing_wordIds": 85,
+    "questions": 113,
+    "questions_missing_role": 13
+  }
+}
