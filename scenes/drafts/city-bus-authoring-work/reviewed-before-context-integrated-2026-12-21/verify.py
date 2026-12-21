@@ -13,7 +13,11 @@ for row in e['rows']:
  q=next(x for x in rev['questions'] if x['id']==row['question_id']);s=next(x for x in side['questions'] if x['id']==q['id']);req(row['receipt'] in receipts and row['receipt']==s['receipt'] and row['receipt']['status']=='可採用' and row['receipt']['source_version']==row['source_version'] and row['receipt']['version_sha256']==row['question_version'],'receipt');req(q.pop('beforeQuestion')==row['context']==q['goal']==s['context']==s['candidate_reviewed_context']['before'] and q['choices']==row['choices'],'context')
 req(rev==b and a['schemaVersion']==4 and a['revision']==b['revision'],'reverse')
 for n,h in e['audio_sha256'].items():req(sha(P/'audio'/n)==h,'audio '+n)
-s=json.loads((P/'review-sidecar.json').read_text());binding=s.pop('reviewed_before_context_integrated_2026_12_21');req(s==side and binding['evidence_sha256']==sha(D/'evidence.json'),'sidecar');req(sha(D/'validator-a2f8c9b.mjs')==e['validator_sha256'],'validator')
+current_side=P/'review-sidecar.json'; current_data=json.loads(current_side.read_text())
+if 'reviewed_next_stop_after_resolution_2026_12_21' in current_data:
+ archived=P/'reviewed-next-stop-after-resolution-2026-12-21/sidecar-before.json';req(sha(archived)=='2ff8583f1152e4ab66fb21b76f96e219901ea2282a97759789806c2df5985af2','later historical sidecar pin');s=json.loads(archived.read_text());print('checking archived historical sidecar only')
+else:s=current_data
+binding=s.pop('reviewed_before_context_integrated_2026_12_21');req(s==side and binding['evidence_sha256']==sha(D/'evidence.json'),'sidecar');req(sha(D/'validator-a2f8c9b.mjs')==e['validator_sha256'],'validator')
 for label,path in [('before',D/'scene-before.json'),('after',selected)]:
  with tempfile.TemporaryDirectory() as tmp:
   t=Path(tmp);shutil.copyfile(path,t/'city-bus.json');shutil.copytree(P/'audio',t/'audio');r=subprocess.run(['node',str(D/'validator-a2f8c9b.mjs'),'--dir',tmp,'--allow-schema4'],capture_output=True,text=True);out=(f'exit {r.returncode}\n'+r.stdout+r.stderr).encode();req(out==(D/f'validator-{label}.log').read_bytes() and sha(D/f'validator-{label}.log')==e['validator_results'][label]['sha256'],'validator '+label)

@@ -350,7 +350,11 @@
         "text": "次は桜公園ですね。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "city-bus.next-stop.response.mp3"
-      }
+      },
+      "wordIds": [
+        "bus-stop"
+      ],
+      "wordReveal": "afterResolution"
     },
     {
       "id": "city-bus.stop-button",

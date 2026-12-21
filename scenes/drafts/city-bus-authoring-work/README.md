@@ -56,8 +56,17 @@
 [證據](reviewed-driver-announcement-integrated-2026-12-21/evidence.json) SHA `386ed1b4b5fb2401c6a5fd9b2735f95d71eecd034784168e10b52db0475bf091`，scene SHA `91ce256a9fd974524924431caafee160f007b29be706711341d20e1c2eb67c89`，sidecar SHA `555f3149d22067f7bbe0467dbf0c492a7f742bb4ab6b9f94a679a706032dc751`；使用 iOS `07424b1` 固定驗證器與所有既有音檔，前／後分別 exit 1／1、22／4 項；歷史日誌保留。
 
 
-### 三題題前情境合入（2026-12-21）
+### 三題題前情境合入（2026-12-21，歷史版本）
 
-依同版題級收件，front-door、stop-button、change-when-stopped 原有繁簡英情境逐字填入 schema4 `beforeQuestion`，保留原 goal 與全題文字；此為題前情境，未填入正答，仍須盲測及實際 UI 時序驗證。其他三題未冒然搬入；既有司機／廣播角色、答後動作及全部音檔保留。四題尚未填入 wordIds；未證可用精確詞及答前安全，圖片權利及設備驗證仍未完成；schema4 shelf 關，不可發布。
+依同版題級收件，front-door、stop-button、change-when-stopped 原有繁簡英情境逐字填入 schema4 `beforeQuestion`，保留原 goal 與全題文字；此為題前情境，未填入正答，仍須盲測及實際 UI 時序驗證。其他三題未冒然搬入；既有司機／廣播角色、答後動作及全部音檔保留。當時四題尚未填入 wordIds；未證可用精確詞及答前安全，圖片權利及設備驗證仍未完成；schema4 shelf 關，不可發布。
 
 [證據](reviewed-before-context-integrated-2026-12-21/evidence.json) SHA `870cec5230ab37c91dd07c8b9690eeb27f312dffe701e59977b2b0f47dd47522`，scene SHA `43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef`，sidecar SHA `2ff8583f1152e4ab66fb21b76f96e219901ea2282a97759789806c2df5985af2`。固定 a2f8c9b validator 全音檔前／後 exit 1／1、4／4 項；既有角色合入版本與驗證日誌為歷史。
+
+
+## 2026-12-21 下一站答後詞條候選
+
+依完整日本方向公開快照（1,450／1,450）及同題三問法，`city-bus.next-stop` 加入既有詞條 `bus-stop`（バス停／公車站），以 schema 4 `wordReveal: afterResolution` 限答對揭示後使用。第二問法明示停留所；第一、三問法依公車報站情境指下一停留所。詞條不是具體站名，不代表已到站或已下車。原題、三問法、正選、題前設定、角色、原音及 revision 均保留；本場無 stage／route。原題級收件不等於使用者已審核新詞條或顯示時序。
+
+[來源與可逆證據](reviewed-next-stop-after-resolution-2026-12-21/evidence.json) SHA `ceb1f767218ae56e022ed6cb3a9065b90fae7f350615957abdbb80e7abb4ec68`；前 scene `43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef`、新 scene `4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e`，前側車 `2ff8583f1152e4ab66fb21b76f96e219901ea2282a97759789806c2df5985af2`、新側車 `60396e00a1799f4ca5aa907eed11188ccc9436634a0720b6b35326002aa9492d`。前段「scene SHA」與側車均為各自歷史版本；其驗證器只驗封存版，不驗新稿。固定 806df39 validator 與全部 23 個原音 bytes，前後 exit 1，4／3 項，仍未通過。
+
+詞圖 URL 未固定 bytes，尚未目視核對，圖像、權利、詞卡適切性及盲測仍待審；App 的 afterResolution 尚未合併及端到端驗證，讀屏與回顧其他入口均待核。shelf 未開，不可發布。未播放或解碼音訊。

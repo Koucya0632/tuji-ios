@@ -1280,5 +1280,10 @@
   "reviewed_before_context_integrated_2026_12_21": {
     "scene_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef",
     "evidence_sha256": "870cec5230ab37c91dd07c8b9690eeb27f312dffe701e59977b2b0f47dd47522"
+  },
+  "reviewed_next_stop_after_resolution_2026_12_21": {
+    "evidence_sha256": "ceb1f767218ae56e022ed6cb3a9065b90fae7f350615957abdbb80e7abb4ec68",
+    "current_scene_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+    "historical_scene_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef"
   }
 }
