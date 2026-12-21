@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "shift-requests",
   "revision": 1,
   "destination": "japan",
@@ -53,14 +53,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.submit.draft-p1",
           "role": "first",
-          "audio": "shift-requests.submit.draft-p1.mp3"
+          "audio": "shift-requests.submit.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "来週の希望シフトを提出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.submit.draft-p2",
           "role": "review",
-          "audio": "shift-requests.submit.draft-p2.mp3"
+          "audio": "shift-requests.submit.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "来週のシフト希望、出してね。",
@@ -69,7 +75,8 @@
           "role": "review",
           "audio": "shift-requests.submit.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -126,14 +133,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.day.draft-p1",
           "role": "first",
-          "audio": "shift-requests.day.draft-p1.mp3"
+          "audio": "shift-requests.day.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "土曜、シフトに入れますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.day.draft-p2",
           "role": "review",
-          "audio": "shift-requests.day.draft-p2.mp3"
+          "audio": "shift-requests.day.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "土曜日は勤務できますか。",
@@ -142,7 +155,8 @@
           "role": "review",
           "audio": "shift-requests.day.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -199,14 +213,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.cover.draft-p1",
           "role": "first",
-          "audio": "shift-requests.cover.draft-p1.mp3"
+          "audio": "shift-requests.cover.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "水曜のシフト、代わってもらえますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.cover.draft-p2",
           "role": "review",
-          "audio": "shift-requests.cover.draft-p2.mp3"
+          "audio": "shift-requests.cover.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "水曜日に代わりに勤務できますか。",
@@ -215,7 +235,8 @@
           "role": "review",
           "audio": "shift-requests.cover.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -272,14 +293,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.advance.draft-p1",
           "role": "first",
-          "audio": "shift-requests.advance.draft-p1.mp3"
+          "audio": "shift-requests.advance.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "お休みする場合は早めに連絡してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.advance.draft-p2",
           "role": "review",
-          "audio": "shift-requests.advance.draft-p2.mp3"
+          "audio": "shift-requests.advance.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "休みたいときは前もって言ってね。",
@@ -288,7 +315,8 @@
           "role": "review",
           "audio": "shift-requests.advance.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -345,14 +373,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.phone.draft-p1",
           "role": "first",
-          "audio": "shift-requests.phone.draft-p1.mp3"
+          "audio": "shift-requests.phone.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "遅れるか休むときは電話で連絡してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.phone.draft-p2",
           "role": "review",
-          "audio": "shift-requests.phone.draft-p2.mp3"
+          "audio": "shift-requests.phone.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "遅刻や欠勤は電話で知らせてね。",
@@ -361,7 +395,8 @@
           "role": "review",
           "audio": "shift-requests.phone.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "explanation": {
@@ -418,14 +453,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.roster.draft-p1",
           "role": "first",
-          "audio": "shift-requests.roster.draft-p1.mp3"
+          "audio": "shift-requests.roster.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "金曜のシフトは十七時開始です。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "shift-requests.roster.draft-p2",
           "role": "review",
-          "audio": "shift-requests.roster.draft-p2.mp3"
+          "audio": "shift-requests.roster.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
         },
         {
           "text": "金曜日は午後五時から入ってください。",
@@ -434,7 +475,8 @@
           "role": "review",
           "audio": "shift-requests.roster.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "manager"
         }
       ],
       "response": {

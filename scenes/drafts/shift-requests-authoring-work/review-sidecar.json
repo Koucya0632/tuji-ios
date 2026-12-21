@@ -4366,5 +4366,12 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  },
+  "reviewed_roles_metadata_2026_12_21": {
+    "evidence_path": "reviewed-roles-metadata-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "5be7ce79a317d790058da461c9c1906b0a84cd6880b76c9e4effb711e84540ef",
+    "prior_scene_sha256": "c80fc83ed1506963eb37979d44429b868132ac0252e9cb5a21d8b17171a49cc6",
+    "current_scene_sha256": "1395016560b413dbb51e72a9a43eeb9e43cb0144177272fe87cc2cf04c5ef6ab",
+    "scope": "role and source production metadata are proposals; historical receipts apply only to their original versions"
   }
 }

@@ -1,8 +1,12 @@
 # shift-requests：結構化內容工作包
 
+**現行狀態：schema 4 工作稿已加入 18 句來源主管角色及 12 組語速／音床資料；無聲畫面題未完成，詳見文末。**
+
+**以下兩段為角色合流前的歷史說明。**
+
 **不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為可編輯未完成 schema 3 稿；題前／答後、原版本、回應譯文、畫面與動作保存在 `review-sidecar.json`，不可直接拿整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
 
-固定同版受審資料 SHA `d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0`；隔離來源候選 SHA `e17fa3e07def37b6c515adca26579f596d3caff7fa23139317c2621921162768`。本包有 7 題，逐題對照原收件及來源版本；便利商店以獨立校準整合 v2 和其題級受審交接對照，不混為其他 30 場收件。外層受審三語選項優先，歷史 ID 和新賦 ID 不混同，題目 ID 不變。submit、cover、phone 為內容部新賦 ID，非歷史 ID 或用戶審過 ID；read-roster 無聲畫面各版與穩定位置留側車，不假設真實提交或改班完成。
+固定同版受審資料 SHA `d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0`；隔離來源候選 SHA `e17fa3e07def37b6c515adca26579f596d3caff7fa23139317c2621921162768`。本包有 7 題，逐題對照原收件及來源版本；外層受審三語選項優先，歷史 ID 和新賦 ID 不混同，題目 ID 不變。submit、cover、phone 為內容部新賦 ID，非歷史 ID 或用戶審過 ID；read-roster 無聲畫面各版與穩定位置留側車，不假設真實提交或改班完成。
 
 **以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅為目標格式及新場初版，不代表可發布。未填 title、summary、wordIds 與無證據的問法 ID／role／speaker／speed／ambience／voice；無聲畫面題完整原資料及版位保留側車而不造可執行畫面。目標客群及權益沿既有隔離候選，仍須核定；畫面、回應與動作時序、素材權利、防洩答和 UI 實測未通過或未驗。
 
@@ -49,3 +53,9 @@
 回應音檔接線（主稿）：6 題以固定清冊同題逐字、聲線及 bytes SHA 綁定；前版 ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7，現版 c80fc83ed1506963eb37979d44429b868132ac0252e9cb5a21d8b17171a49cc6。詳見 `response-audio-link-2026-12-18-evidence.json`；前後隔離驗證仍為 exit 1/1。既有版本及其 pin 為歷史；此接線不代表聽審、權利、角色或正式發布通過。
 
 回應接線後版本重綁：`response-audio-final-rebind-2026-12-18.json`（SHA-256 2750fd609c14ecdd7c9b9e42e2a16fde7dc8dd141ad0fb3bcc14ae3a65a0a78a）；側車 `review-sidecar.json` SHA-256 e22ef5f8e90ac0010c558e8b88dcee50955099366961c50a1f0e3365314aab8a。證據逐版可反向還原至先前 scene SHA；舊證據與側車原 pin 均保留為歷史，主稿與已接受 p2 副本差異詳見該證據。不擴大既有採用。
+
+## 2026-12-21 角色與來源語速資料整合
+
+現行工作稿 SHA `1395016560b413dbb51e72a9a43eeb9e43cb0144177272fe87cc2cf04c5ef6ab`（歷史 `c80fc83ed1506963eb37979d44429b868132ac0252e9cb5a21d8b17171a49cc6`），schema 4、revision 不變；來源六題主管對應 18 manager；第七題無問法的畫面資料原樣保留。12 段 p1/p2 補 normal／無音床，依固定製音清冊與產製程式，並非聽感或實測速度；既有 p3 不改。舊稿、側車、README 與 48 個既有音檔 SHA 固定於[證據包](reviewed-roles-metadata-integrated-2026-12-21/evidence.json)（SHA `5be7ce79a317d790058da461c9c1906b0a84cd6880b76c9e4effb711e84540ef`），側車現行 SHA `20d60a90d454db07b686222694bb3169f9ad2ef3b6532a594b974fd116c5c1ba`。歷史題級收件不自動擴及新版角色、聲音或 UI。
+
+固定 e2272e6 驗證器於全部舊音及未提供詞表下，前 54／後 12 項，均 exit 1；此為不可發布工作稿，角色顯示時序、題前洩答、詞條、權利與進度待驗，不表示真實動作完成。原音未播放或解碼。
