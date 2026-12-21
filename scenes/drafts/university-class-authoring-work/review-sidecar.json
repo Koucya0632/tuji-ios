@@ -1392,5 +1392,12 @@
   "reviewed_handouts_action_2026_12_21": {
     "scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
     "evidence_sha256": "fd1ae5c7f8feae8600bdec074812e989b92417ac46432acec1774986425b4aae"
+  },
+  "reviewed_normal_audio_2026_12_21": {
+    "evidence_path": "reviewed-normal-audio-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "01d2dff149d0fe1d05393b008fd409ee1f1a6e040664ee9e49c535250277eed9",
+    "prior_scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
+    "current_scene_sha256": "28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e",
+    "scope": "source production metadata is a proposal; historical receipts remain scoped to prior question versions"
   }
 }

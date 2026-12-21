@@ -1,5 +1,9 @@
 # university-class：結構化內容工作包
 
+**現行狀態：schema 4 工作稿保留講義動作，已補 12 組一般語速／音床資料；仍不可發布，詳見文末。**
+
+**以下為合流前的歷史說明。**
+
 **不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 是未完成的可編輯 schema 3 工作稿；答前／答後、回應譯文、動作、視覺及完整已審資料保存在 `review-sidecar.json`，不得把全部側車當作題前內容。題級採用不推逐語聽審、正式 UI 或素材權利。
 
 受審資料 SHA `5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b`，12/07 原始收件 SHA `eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4`，隔離 staging SHA `feda9dadb363d055b261070cc0f66068bad825965201125ae58a129d678ac91d`；本包逐題核對題 ID、來源與題版，6 題對上。逐題選項優先受審外層；銀行、診所及課堂的歷史正選採 `jp-student-correct-id-evidence-2026-12-17.json` 的有限來源對照，診所三題例外依新賦提案。教師角色與分組／繳交等行動待 UI 契約核實，不推定實際操作完成。
@@ -62,3 +66,11 @@ p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採�
 依同版題級收件與答後個案，將空口語回應改為繁簡英動作「把講義傳給後方的同學。／把讲义传给后方的同学。／Pass the handouts to the student behind you.」；示範不代表現實操作完成。題前不得洩答，顯示時序、盲測、實際 UI 與素材權利待驗。原問法、選項及音檔保留；schema4 草稿不可發布。
 
 [證據](reviewed-handouts-action-2026-12-21/evidence.json) SHA `fd1ae5c7f8feae8600bdec074812e989b92417ac46432acec1774986425b4aae`，scene SHA `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227`，sidecar SHA `eb19015d5f81fb4eb80317b67bbf7a555bcb33c557908000bff5548697eaabe7`。完整既有音檔驗證前後 exit 1，分別 62／61 項；先前版本與驗證紀錄為歷史。
+
+## 2026-12-21 一般語速來源資料整合
+
+現行場面 SHA `28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e`（前版 `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227`），schema 4、revision 未變；依固定 student-media 清冊與產製腳本，6 題 12 段 p1/p2 補 normal／無音床，並非實測速度或聽審。教師角色與 roll-call/page 未決角色不猜；既有 handouts action、原文及 p3 未改。42 個既有音檔 SHA 與歷史稿、側車及 README 保存於[證據包](reviewed-normal-audio-integrated-2026-12-21/evidence.json)，SHA `01d2dff149d0fe1d05393b008fd409ee1f1a6e040664ee9e49c535250277eed9`；現行側車 SHA `95e709af05232b12363f82f3b99866f075654f88414ba89dbddc98a665fca4eb`。題級收件只限原版本，未擴大為新 metadata、聲音或 UI 採用。
+
+固定 e2272e6 驗證器使用原音及未提供詞表，前 61／後 37 項、皆 exit 1；本稿不可發布，動作時序/詞條/語音權利/ID與進度待驗；未播或解碼音訊。
+
+既有 `reviewed-handouts-action-2026-12-21` 的 scene pin `5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227` 為角色資料整合前的歷史版本；本次反向移除 12 組資料可還原該版，講義動作及其他欄位未變。原題級收件或既有動作審查不自動擴為新增音訊資料、App 時序或發布驗收。

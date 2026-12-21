@@ -50,13 +50,17 @@
           "text": "林さん、いますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.roll-call.draft-p1",
-          "audio": "university-class.roll-call.draft-p1.mp3"
+          "audio": "university-class.roll-call.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "林さん、出席していますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.roll-call.draft-p2",
-          "audio": "university-class.roll-call.draft-p2.mp3"
+          "audio": "university-class.roll-call.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "林さん、来ていますか。",
@@ -121,14 +125,18 @@
           "id": "university-class.handouts.p1",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-class.handouts.p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "このプリントを後ろの人に回してください。",
           "id": "university-class.handouts.p2",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "audio": "university-class.handouts.p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "講義のプリントを後ろへ回してください。",
@@ -195,13 +203,17 @@
           "text": "十二ページを開いてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.page.draft-p1",
-          "audio": "university-class.page.draft-p1.mp3"
+          "audio": "university-class.page.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "十二ページを開けてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.page.draft-p2",
-          "audio": "university-class.page.draft-p2.mp3"
+          "audio": "university-class.page.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "教科書の十二ページを開きましょう。",
@@ -267,14 +279,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.pairs.draft-p1",
           "audio": "university-class.pairs.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "二人ずつ組んでください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.pairs.draft-p2",
           "audio": "university-class.pairs.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "二人でペアを作ってください。",
@@ -338,14 +354,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.submission.draft-p1",
           "audio": "university-class.submission.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "金曜の午後五時までにポータルからレポートを提出してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.submission.draft-p2",
           "audio": "university-class.submission.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
@@ -411,14 +431,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.questions.draft-p1",
           "audio": "university-class.questions.draft-p1.mp3",
-          "role": "first"
+          "role": "first",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "質問は授業が終わってから聞いてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "university-class.questions.draft-p2",
           "audio": "university-class.questions.draft-p2.mp3",
-          "role": "review"
+          "role": "review",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "質問があれば、授業後にお願いします。",
