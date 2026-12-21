@@ -1,0 +1,565 @@
+{
+  "status": "assessment_only_not_approved_not_publishable",
+  "source_path": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/jp-ic-topup-realistic-2026-12-04",
+  "sidecar_sha256": "d1f983e8f3ff5818c8dc8b8f9d6be6ca997cf7be5ee54636e06e8b9720d9a511",
+  "renderer": {
+    "sharp": "0.35.4",
+    "librsvg": "2.62.91",
+    "pango": "1.58.2",
+    "fontconfig": "2.18.3"
+  },
+  "viewport": "80 250 920 550",
+  "warnings": [
+    "local fonts and rendering do not prove glyph identity or portability",
+    "04 source conflict unresolved",
+    "small images are inspection only"
+  ],
+  "items": [
+    {
+      "question_id": "ic-card-top-up.topup-01",
+      "version_sha256": "3de501b2a8d58de01a23cd0b257d70e09b93354b0a8ec0d831ab1edecfa51b00",
+      "source_svg": "topup-01-p1.svg",
+      "svg_sha256": "3b8f1ac186003fa2cd404f537a220c6a92460629a46ab716b5560c502b4c6ae2",
+      "source_original_sha256": "a0ecc93f56505afaa921a15cc4b4b82dd62bb0edb90af71cdd26a6b9be02993f",
+      "sidecar_map": {
+        "A": "b",
+        "B": "a",
+        "C": "c"
+      },
+      "original_prompt": "チャージ",
+      "visible_svg_text": [
+        "操作を選んでください",
+        "カード挿入済み　残高 500円",
+        "チャージ",
+        "取消",
+        "履歴を印刷"
+      ],
+      "png_sha256": "a3937ae9d525e2efc0c70835ba750d29b320282f083ea4216335ac4d2bad10e1",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "80eb88333a97d324ec2f635bc2b60f3dd78a206ddf989752e8523ca5a0a85cf8",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-01",
+      "version_sha256": "3de501b2a8d58de01a23cd0b257d70e09b93354b0a8ec0d831ab1edecfa51b00",
+      "source_svg": "topup-01-p2.svg",
+      "svg_sha256": "ced6750466f5e43ed4103ef12c1a65b196a282275a20271c427110459a017717",
+      "source_original_sha256": "8a46857492ae0bab94023e85d4e2f73aa8284e879ceb53d34593dda13f49c4fd",
+      "sidecar_map": {
+        "A": "c",
+        "B": "b",
+        "C": "a"
+      },
+      "original_prompt": "入金（チャージ）",
+      "visible_svg_text": [
+        "操作を選んでください",
+        "カード挿入済み　残高 500円",
+        "取消",
+        "入金（チャージ）",
+        "履歴を印刷"
+      ],
+      "png_sha256": "4fb927b53a4cdc3be1beb0f9b7af17b81cddfa3aca9adac97f5f989f265e1944",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "cc63c34297f9dcb98b4b5a469d47fa33102da82cce75fd97dc9b52c3e102512f",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-01",
+      "version_sha256": "3de501b2a8d58de01a23cd0b257d70e09b93354b0a8ec0d831ab1edecfa51b00",
+      "source_svg": "topup-01-p3.svg",
+      "svg_sha256": "1e4a58acbacfd489841476c5282bb528d81d1ed0b420c62549ab3f1a9080a7c0",
+      "source_original_sha256": "6b02ba3e91a013812bb12bd6d9df1c470b0bdd515490105dd9fb55da47ce8bb5",
+      "sidecar_map": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "original_prompt": "チャージする",
+      "visible_svg_text": [
+        "操作を選んでください",
+        "カード挿入済み　残高 500円",
+        "取消",
+        "履歴を印刷",
+        "チャージする"
+      ],
+      "png_sha256": "1f933ce9b40c0bb46f3ccc69e53a778bf50faf7d270d57e302fb526e7605600d",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "9cf4d1147037fcea66dae6c57200353519a1259602b76c6ad1fccc3dad5560e3",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-02",
+      "version_sha256": "831098604c832eec2658844794b28cacc5b20cddd9b51d502edc34e518f10d31",
+      "source_svg": "topup-02-p1.svg",
+      "svg_sha256": "702c3ad6187a24e6fd2bc42b8374e9c295cd42703f672812a73e446723c044f1",
+      "source_original_sha256": "37be2b2f9ed7c85ce3ba2fc0a52ebbb26743163f49dfb9b4c7f497e86fe9b190",
+      "sidecar_map": {
+        "A": "c",
+        "B": "b",
+        "C": "a"
+      },
+      "original_prompt": "1,000円",
+      "visible_svg_text": [
+        "チャージ金額を選んでください",
+        "カード挿入済み　残高 500円",
+        "1,000円",
+        "500円",
+        "2,000円"
+      ],
+      "png_sha256": "84b46235a9ee521ca79503d98b71413c15f3e363cb836abcb4c538d4a920d562",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "4c40248af5b348c2da875d05591a3471b3c27acdffe247b575cbb26060d2eb37",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-02",
+      "version_sha256": "831098604c832eec2658844794b28cacc5b20cddd9b51d502edc34e518f10d31",
+      "source_svg": "topup-02-p2.svg",
+      "svg_sha256": "62e6d2881a4d276bc8fbe7333986a394e090f037f6629cce8728447a72aeb452",
+      "source_original_sha256": "2c926b3052e5a2753d26dd7114974aeb3db5505d6f2901f5d99770281f1a626f",
+      "sidecar_map": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "original_prompt": "￥1,000",
+      "visible_svg_text": [
+        "チャージ金額を選んでください",
+        "カード挿入済み　残高 500円",
+        "500円",
+        "￥1,000",
+        "2,000円"
+      ],
+      "png_sha256": "b3595623d6872c69bd9ff1190355ea1e38826aee07f1e1855138f33f671f55e6",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "b5f7e6f63d683b219e0ef05a18b0444745c6e22d54867dff4fdf4958a98a27b7",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-02",
+      "version_sha256": "831098604c832eec2658844794b28cacc5b20cddd9b51d502edc34e518f10d31",
+      "source_svg": "topup-02-p3.svg",
+      "svg_sha256": "55caad9d89bfc3ff42f42d03071aabe2b733a8ac731ce1c4afff7aa46adc880f",
+      "source_original_sha256": "dc842a5ca9ea352e47df3e2182669a60fd7706203e2a82c7f85956c2f13f13c3",
+      "sidecar_map": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "original_prompt": "1,000 円をチャージ",
+      "visible_svg_text": [
+        "チャージ金額を選んでください",
+        "カード挿入済み　残高 500円",
+        "500円",
+        "2,000円",
+        "1,000 円をチャージ"
+      ],
+      "png_sha256": "c7cc48f707555a346a61148a993c34cc2fdb014f0643d64178fad425953059aa",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "9cf6c03b2e4789ad695f1b3a884b2367b060b1904304cf52f1ff618e2bbb000d",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-03",
+      "version_sha256": "00240ab8fe35084665a46d87a3041fcfa414099c06dacc6fe79c422e81c35cac",
+      "source_svg": "topup-03-p1.svg",
+      "svg_sha256": "57331d18ffea4bacb911d9bd6cce125cc4179b176f454dd9b15aadcd82a1c564",
+      "source_original_sha256": "92dcf1f56e0954060ea93050dde88cc3621581eef47bd3cec7a8431cd072d84b",
+      "sidecar_map": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "original_prompt": "紙幣を入れてください",
+      "visible_svg_text": [
+        "紙幣を入れてください",
+        "選択金額 1,000円",
+        "投入前",
+        "紙幣口",
+        "カード口",
+        "1,000円札"
+      ],
+      "png_sha256": "87820e732a3bd871114b5c928d17c448caa7ab080364b0d05b6f192c16b3d134",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "a45f41db0b0147ac509a6b21e556e4288d0023b7bab4340660ed74fe2979bcee",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-03",
+      "version_sha256": "00240ab8fe35084665a46d87a3041fcfa414099c06dacc6fe79c422e81c35cac",
+      "source_svg": "topup-03-p2.svg",
+      "svg_sha256": "2c32f5282bf7d4648d8e7a40b85f17d4079d9fc810a2be2e1195a8dbedf9ebf1",
+      "source_original_sha256": "e70c2f2220fe595a603d2bb04e86bfeefca8637de1bc60ad4296edaab9497e62",
+      "sidecar_map": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "original_prompt": "お札を入れてください",
+      "visible_svg_text": [
+        "お札を入れてください",
+        "選択金額 1,000円",
+        "投入前",
+        "紙幣口",
+        "カード口",
+        "1,000円札"
+      ],
+      "png_sha256": "fb3d9ece40a68ec430694a753ce8567a765955e7768354788d625a62016e780b",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "2130102ab699937f29c61425e7775d049b7f2565e7df37eb98b416a05710f7af",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-03",
+      "version_sha256": "00240ab8fe35084665a46d87a3041fcfa414099c06dacc6fe79c422e81c35cac",
+      "source_svg": "topup-03-p3.svg",
+      "svg_sha256": "50a7e151a816595de173aafa4dd9539847e7f0f82c56dda5343d37fe59582dac",
+      "source_original_sha256": "262d165f2e0cd941defd36ecd715b16cbc7c36f8ae78718a5056d5609b681691",
+      "sidecar_map": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "original_prompt": "紙幣を投入してください",
+      "visible_svg_text": [
+        "紙幣を投入してください",
+        "選択金額 1,000円",
+        "投入前",
+        "紙幣口",
+        "カード口",
+        "1,000円札"
+      ],
+      "png_sha256": "e57166b32e4c1eeead48f926ffb899a97a61d11ebd42b3e4fc20ee7fbc8024c9",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "4cd25e1c261ad852f433566d1d489c231033c37dc3955d5b728fabd69b891b46",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-04",
+      "version_sha256": "41954bf40e816a34641fbcee4ee713d8dd85f07379eba4175d4b8f614308daf9",
+      "source_svg": "topup-04-p1.svg",
+      "svg_sha256": "16ea131fb49128ae82937eefb61b08b440e5574ce2f25d4e8dea7a7db9b64cb9",
+      "source_original_sha256": "215a3035d11776885825a6fdf3a24ff05b4a94ecb8053444c507a2e3b76eed79",
+      "sidecar_map": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "original_prompt": "カードをお取りください",
+      "visible_svg_text": [
+        "カードをお取りください",
+        "チャージ完了",
+        "おつりなし",
+        "残高 1,500円",
+        "紙幣口",
+        "カード口",
+        "CARD"
+      ],
+      "png_sha256": "4944d1e71bba8d9f732bc91f837c4dffe41a8bc85640ceeeaea6d28997ff6006",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "1136c81c31868439d73ffd0f84edb6a60c018f962cc86971218b9bd45566e01d",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "source-conflict-pending"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-04",
+      "version_sha256": "41954bf40e816a34641fbcee4ee713d8dd85f07379eba4175d4b8f614308daf9",
+      "source_svg": "topup-04-p2.svg",
+      "svg_sha256": "c4233f0333b081a1f412689f65f441eb9419df4cdce71b590c5766b59634b4ff",
+      "source_original_sha256": "505af5c6484fc0448aee2a46a0f19a07347d4ae0233aca93316aa65074371cf4",
+      "sidecar_map": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "original_prompt": "カードをお受け取りください",
+      "visible_svg_text": [
+        "カードをお受け取りください",
+        "チャージ完了",
+        "おつりなし",
+        "残高 1,500円",
+        "紙幣口",
+        "カード口",
+        "CARD"
+      ],
+      "png_sha256": "ceb418f470cb27e6919ae1051d703713e8d3753ed71817a7d4574c8cd59e2f50",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "6ca433c7181c1c78e44226fd427161b990398ee129de9e56a8e8bf5704bbdfa3",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "source-conflict-pending"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-04",
+      "version_sha256": "41954bf40e816a34641fbcee4ee713d8dd85f07379eba4175d4b8f614308daf9",
+      "source_svg": "topup-04-p3.svg",
+      "svg_sha256": "48db827989b785f7dfe2939ac52e0ed099c7eb13b6b07ddfb6371a1dee4ecd40",
+      "source_original_sha256": "060b333716ba1ca3591517c5b94ea206b350ad2c1cde0ff5d197ff9d006959fe",
+      "sidecar_map": {
+        "A": "a",
+        "B": "c",
+        "C": "b"
+      },
+      "original_prompt": "カードを取ってください",
+      "visible_svg_text": [
+        "カードを取ってください",
+        "チャージ完了",
+        "おつりなし",
+        "残高 1,500円",
+        "紙幣口",
+        "カード口",
+        "CARD"
+      ],
+      "png_sha256": "23ef9e31cc9781bb249e2f76de503dbfd224dd02a29ddecfc3f9da62717e4595",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "720a28fd5ab0a3cbd6017ce1e25d221199e9836ae8c83390fd82aed6b2aa3632",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "source-conflict-pending"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-05",
+      "version_sha256": "ae560a673e5843b0bc72706dc54ef7d1e6aa5ebf19e29db0ea1017d2b27647c4",
+      "source_svg": "topup-05-p1.svg",
+      "svg_sha256": "4d6c50d9ea3df2dec2181af9c0ab4bac43185ee3831284bdd262867acc98865c",
+      "source_original_sha256": "f41a7d0dc918509e1d048c6a8c9e2f9c63083973689dbb3f862d7abd36e000dc",
+      "sidecar_map": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "original_prompt": "残額 1,500円",
+      "visible_svg_text": [
+        "チャージ完了",
+        "元の残高  500円",
+        "チャージ額  1,000円",
+        "残額 1,500円"
+      ],
+      "png_sha256": "dde1f1b6b6993f53dd75585c9804f1431e099380a2cfee9d1ffc69db9e5ed1c9",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "20504077767d70e9f1f60828ae66bb0c22ed09a642d9fe9d00dbda374332b018",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-05",
+      "version_sha256": "ae560a673e5843b0bc72706dc54ef7d1e6aa5ebf19e29db0ea1017d2b27647c4",
+      "source_svg": "topup-05-p2.svg",
+      "svg_sha256": "476d830d82acdfae2acb2e55093c3f9151f7753cc40fccb6cd2f2103443b167d",
+      "source_original_sha256": "2ec7b38777aa27c24b16f962d6717a1bec996bbfe7660b12395cf8134b541b0c",
+      "sidecar_map": {
+        "A": "a",
+        "B": "c",
+        "C": "b"
+      },
+      "original_prompt": "残高 ¥1,500",
+      "visible_svg_text": [
+        "チャージ完了",
+        "元の残高  500円",
+        "チャージ額  1,000円",
+        "残高 ¥1,500"
+      ],
+      "png_sha256": "5af3a6f7cd98c3cb590584edd9ba27289160a6f1ca0f5d37f88f02178b0f0a27",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "1155c998fe52c55b053c20ad9d07dd23bc63e30f554e55328f47b487343936d9",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-05",
+      "version_sha256": "ae560a673e5843b0bc72706dc54ef7d1e6aa5ebf19e29db0ea1017d2b27647c4",
+      "source_svg": "topup-05-p3.svg",
+      "svg_sha256": "a495f7fc4d6f46084cefd43ef3232373849069953a8bab59797e1ff798fbaa59",
+      "source_original_sha256": "25647aa311bf8808eac82e4fa193e0f2a80ba5d83a4487899f3c96c7c85fc3f8",
+      "sidecar_map": {
+        "A": "b",
+        "B": "a",
+        "C": "c"
+      },
+      "original_prompt": "チャージ後残高 1,500円",
+      "visible_svg_text": [
+        "チャージ完了",
+        "元の残高  500円",
+        "チャージ額  1,000円",
+        "チャージ後残高 1,500円"
+      ],
+      "png_sha256": "9d34b39e6e7d9758e77bae467089d890e182d0ea301ace833a81b5027ce61cd5",
+      "png_size": [
+        920,
+        550
+      ],
+      "small_sha256": "a16e9621ad6c3ce80e05023289dad5d8ba797459de6cd11506610869166ff935",
+      "small_size": [
+        230,
+        138
+      ],
+      "corner_rgb": [
+        238,
+        245,
+        243
+      ],
+      "review_scope": "historical-candidate-only"
+    }
+  ]
+}
