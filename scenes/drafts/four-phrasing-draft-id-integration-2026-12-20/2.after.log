@@ -1,0 +1,65 @@
+clinic-reception.first-visit.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.first-visit.p1: speed must be one of normal | fast, got undefined
+clinic-reception.first-visit.p1: ambience must be true or false
+clinic-reception.first-visit.accepted-kore-p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.first-visit.accepted-kore-p2: speed must be one of normal | fast, got undefined
+clinic-reception.first-visit.accepted-kore-p2: ambience must be true or false
+clinic-reception.first-visit.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.first-visit: wordIds must be an array
+clinic-reception.insurance.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.insurance.draft-p1: speed must be one of normal | fast, got undefined
+clinic-reception.insurance.draft-p1: ambience must be true or false
+clinic-reception.insurance.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.insurance.draft-p2: speed must be one of normal | fast, got undefined
+clinic-reception.insurance.draft-p2: ambience must be true or false
+clinic-reception.insurance.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form.p1: speed must be one of normal | fast, got undefined
+clinic-reception.form.p1: ambience must be true or false
+clinic-reception.form.accepted-kore-p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form.accepted-kore-p2: speed must be one of normal | fast, got undefined
+clinic-reception.form.accepted-kore-p2: ambience must be true or false
+clinic-reception.form.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.form: wordIds must be an array
+clinic-reception.temperature.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.temperature.p1: speed must be one of normal | fast, got undefined
+clinic-reception.temperature.p1: ambience must be true or false
+clinic-reception.temperature.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.temperature.p2: speed must be one of normal | fast, got undefined
+clinic-reception.temperature.p2: ambience must be true or false
+clinic-reception.temperature.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.temperature: response.text is empty
+clinic-reception.wait.p1: role must be one of first | review, got undefined
+clinic-reception.wait.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.wait.p1: speed must be one of normal | fast, got undefined
+clinic-reception.wait.p1: ambience must be true or false
+clinic-reception.wait.p2: role must be one of first | review, got undefined
+clinic-reception.wait.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.wait.p2: speed must be one of normal | fast, got undefined
+clinic-reception.wait.p2: ambience must be true or false
+clinic-reception.wait.draft-new-1d1fd0bca17a: role must be one of first | review, got undefined
+clinic-reception.wait.draft-new-1d1fd0bca17a: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.wait.draft-new-1d1fd0bca17a: speed must be one of normal | fast, got undefined
+clinic-reception.wait.draft-new-1d1fd0bca17a: ambience must be true or false
+clinic-reception.wait.draft-new-1d1fd0bca17a: text, voice and audio must be all set or all null
+clinic-reception.wait.draft-new-1d1fd0bca17a: a listening phrasing needs text, voice and audio
+clinic-reception.wait: needs exactly 1 first phrasing, has 0
+clinic-reception.wait: needs at least 2 review phrasings, has 0
+clinic-reception.wait: needs a review phrasing with speed fast and ambience true
+clinic-reception.wait: wordIds must be an array
+clinic-reception.payment.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.payment.draft-p1: speed must be one of normal | fast, got undefined
+clinic-reception.payment.draft-p1: ambience must be true or false
+clinic-reception.payment.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.payment.draft-p2: speed must be one of normal | fast, got undefined
+clinic-reception.payment.draft-p2: ambience must be true or false
+clinic-reception.payment.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.payment: wordIds must be an array
+clinic-reception.next.p1: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.next.p1: speed must be one of normal | fast, got undefined
+clinic-reception.next.p1: ambience must be true or false
+clinic-reception.next.p2: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.next.p2: speed must be one of normal | fast, got undefined
+clinic-reception.next.p2: ambience must be true or false
+clinic-reception.next.p3: speaker must be one of clerk | staff | register | screen, got undefined
+clinic-reception.next: wordIds must be an array

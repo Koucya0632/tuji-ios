@@ -1,0 +1,412 @@
+{
+  "en": {
+    "break": {
+      "break": [],
+      "rest": [
+        {
+          "id": "bamboo-forest",
+          "word": "bamboo forest",
+          "chinese": "竹林",
+          "reading": null
+        },
+        {
+          "id": "forest",
+          "word": "forest",
+          "chinese": "樹木密集生長的廣大區域。",
+          "reading": null
+        },
+        {
+          "id": "restaurant-cook",
+          "word": "cook",
+          "chinese": "廚師",
+          "reading": null
+        },
+        {
+          "id": "forestry-worker",
+          "word": "forestry worker",
+          "chinese": "林業工作者",
+          "reading": null
+        },
+        {
+          "id": "restaurant-server",
+          "word": "restaurant server",
+          "chinese": "餐廳服務生",
+          "reading": null
+        },
+        {
+          "id": "restaurant-bill",
+          "word": "bill",
+          "chinese": "帳單",
+          "reading": null
+        },
+        {
+          "id": "restaurant-booth",
+          "word": "booth",
+          "chinese": "卡座",
+          "reading": null
+        },
+        {
+          "id": "chopstick-rest",
+          "word": "chopstick rest",
+          "chinese": "筷架",
+          "reading": null
+        },
+        {
+          "id": "restaurant",
+          "word": "restaurant",
+          "chinese": "餐廳",
+          "reading": null
+        }
+      ],
+      "休憩": [],
+      "休息": [
+        {
+          "id": "tea-house",
+          "word": "teahouse",
+          "chinese": "供客人喝茶休息的店或場所。",
+          "reading": null
+        }
+      ]
+    },
+    "wipe down": {
+      "wipe": [
+        {
+          "id": "makeup-remover-wipes",
+          "word": "makeup remover wipes",
+          "chinese": "卸妝濕巾",
+          "reading": null
+        }
+      ],
+      "clean": [
+        {
+          "id": "bathroom-cleaner",
+          "word": "bathroom cleaner",
+          "chinese": "浴室清潔劑",
+          "reading": null
+        },
+        {
+          "id": "cleaner",
+          "word": "cleaner",
+          "chinese": "清潔劑",
+          "reading": null
+        },
+        {
+          "id": "cleaning-brush",
+          "word": "cleaning brush",
+          "chinese": "清潔刷",
+          "reading": null
+        },
+        {
+          "id": "cleansing-oil",
+          "word": "cleansing oil",
+          "chinese": "卸妝油",
+          "reading": null
+        },
+        {
+          "id": "facial-cleanser",
+          "word": "facial cleanser",
+          "chinese": "洗面乳",
+          "reading": null
+        },
+        {
+          "id": "blackboard-eraser-cleaner",
+          "word": "blackboard eraser cleaner",
+          "chinese": "黑板擦清潔機",
+          "reading": null
+        },
+        {
+          "id": "building-cleaner",
+          "word": "building cleaner",
+          "chinese": "大樓清潔員",
+          "reading": null
+        },
+        {
+          "id": "street-cleaner",
+          "word": "street cleaner",
+          "chinese": "道路清潔員",
+          "reading": null
+        },
+        {
+          "id": "window-cleaner",
+          "word": "window cleaner",
+          "chinese": "玻璃清潔員",
+          "reading": null
+        }
+      ],
+      "拭く": [],
+      "擦拭": []
+    },
+    "help": {
+      "help": [],
+      "assist": [],
+      "hand": [
+        {
+          "id": "hand-soap",
+          "word": "hand soap",
+          "chinese": "洗手乳",
+          "reading": null
+        },
+        {
+          "id": "hand-towel",
+          "word": "hand towel",
+          "chinese": "手巾",
+          "reading": null
+        },
+        {
+          "id": "handbag",
+          "word": "handbag",
+          "chinese": "手提包",
+          "reading": null
+        },
+        {
+          "id": "merchandise-booth",
+          "word": "merchandise booth",
+          "chinese": "周邊販售攤位",
+          "reading": null
+        },
+        {
+          "id": "hand-cream",
+          "word": "hand cream",
+          "chinese": "護手霜",
+          "reading": null
+        },
+        {
+          "id": "hand-crank-radio",
+          "word": "hand-crank radio",
+          "chinese": "手搖收音機",
+          "reading": null
+        },
+        {
+          "id": "hand-mirror",
+          "word": "hand mirror",
+          "chinese": "手持鏡",
+          "reading": null
+        },
+        {
+          "id": "shift-handover",
+          "word": "shift handover",
+          "chinese": "交班",
+          "reading": null
+        },
+        {
+          "id": "wet-hand-towel",
+          "word": "wet hand towel",
+          "chinese": "濕毛巾",
+          "reading": null
+        }
+      ],
+      "手伝い": [],
+      "協助": [
+        {
+          "id": "water-cannon",
+          "word": "water cannon",
+          "chinese": "噴射大量水，以協助滅火或防止火勢蔓延的設備。",
+          "reading": null
+        }
+      ],
+      "幫忙": []
+    }
+  },
+  "ja": {
+    "break": {
+      "break": [],
+      "rest": [
+        {
+          "id": "bamboo-forest",
+          "word": "竹林",
+          "chinese": "竹林",
+          "reading": "ちくりん"
+        },
+        {
+          "id": "forest",
+          "word": "森",
+          "chinese": "樹木密集生長的廣大區域。",
+          "reading": "もり"
+        },
+        {
+          "id": "restaurant-cook",
+          "word": "調理師",
+          "chinese": "廚師",
+          "reading": "ちょうりし"
+        },
+        {
+          "id": "forestry-worker",
+          "word": "林業作業員",
+          "chinese": "林業工作者",
+          "reading": "りんぎょうさぎょういん"
+        },
+        {
+          "id": "restaurant-server",
+          "word": "飲食店ホールスタッフ",
+          "chinese": "餐廳服務生",
+          "reading": "いんしょくてんホールスタッフ"
+        },
+        {
+          "id": "restaurant-bill",
+          "word": "会計伝票",
+          "chinese": "帳單",
+          "reading": "かいけいでんぴょう"
+        },
+        {
+          "id": "restaurant-booth",
+          "word": "ボックス席",
+          "chinese": "卡座",
+          "reading": "ボックスせき"
+        },
+        {
+          "id": "chopstick-rest",
+          "word": "箸置き",
+          "chinese": "筷架",
+          "reading": "はしおき"
+        },
+        {
+          "id": "restaurant",
+          "word": "レストラン",
+          "chinese": "餐廳",
+          "reading": "レストラン"
+        }
+      ],
+      "休憩": [],
+      "休息": [
+        {
+          "id": "tea-house",
+          "word": "茶屋",
+          "chinese": "供客人喝茶休息的店或場所。",
+          "reading": "ちゃや"
+        }
+      ]
+    },
+    "wipe down": {
+      "wipe": [
+        {
+          "id": "makeup-remover-wipes",
+          "word": "クレンジングシート",
+          "chinese": "卸妝濕巾",
+          "reading": "クレンジングシート"
+        }
+      ],
+      "clean": [
+        {
+          "id": "bathroom-cleaner",
+          "word": "浴室用洗剤",
+          "chinese": "浴室清潔劑",
+          "reading": "よくしつようせんざい"
+        },
+        {
+          "id": "cleaner",
+          "word": "洗剤",
+          "chinese": "清潔劑",
+          "reading": "せんざい"
+        },
+        {
+          "id": "cleaning-brush",
+          "word": "掃除ブラシ",
+          "chinese": "清潔刷",
+          "reading": "そうじブラシ"
+        },
+        {
+          "id": "cleansing-oil",
+          "word": "クレンジングオイル",
+          "chinese": "卸妝油",
+          "reading": "クレンジングオイル"
+        },
+        {
+          "id": "facial-cleanser",
+          "word": "洗顔料",
+          "chinese": "洗面乳",
+          "reading": "せんがんりょう"
+        },
+        {
+          "id": "blackboard-eraser-cleaner",
+          "word": "黒板消しクリーナー",
+          "chinese": "黑板擦清潔機",
+          "reading": "こくばんけしクリーナー"
+        },
+        {
+          "id": "building-cleaner",
+          "word": "ビル清掃員",
+          "chinese": "大樓清潔員",
+          "reading": "ビルせいそういん"
+        },
+        {
+          "id": "street-cleaner",
+          "word": "道路清掃員",
+          "chinese": "道路清潔員",
+          "reading": "どうろせいそういん"
+        },
+        {
+          "id": "window-cleaner",
+          "word": "窓清掃員",
+          "chinese": "玻璃清潔員",
+          "reading": "まどせいそういん"
+        }
+      ],
+      "拭く": [],
+      "擦拭": []
+    },
+    "help": {
+      "help": [],
+      "assist": [],
+      "hand": [
+        {
+          "id": "hand-soap",
+          "word": "ハンドソープ",
+          "chinese": "洗手乳",
+          "reading": "ハンドソープ"
+        },
+        {
+          "id": "hand-towel",
+          "word": "ハンドタオル",
+          "chinese": "手巾",
+          "reading": "ハンドタオル"
+        },
+        {
+          "id": "handbag",
+          "word": "ハンドバッグ",
+          "chinese": "手提包",
+          "reading": "ハンドバッグ"
+        },
+        {
+          "id": "merchandise-booth",
+          "word": "物販ブース",
+          "chinese": "周邊販售攤位",
+          "reading": "ぶっぱんブース"
+        },
+        {
+          "id": "hand-cream",
+          "word": "ハンドクリーム",
+          "chinese": "護手霜",
+          "reading": "ハンドクリーム"
+        },
+        {
+          "id": "hand-crank-radio",
+          "word": "手回しラジオ",
+          "chinese": "手搖收音機",
+          "reading": "てまわしラジオ"
+        },
+        {
+          "id": "hand-mirror",
+          "word": "手鏡",
+          "chinese": "手持鏡",
+          "reading": "てかがみ"
+        },
+        {
+          "id": "wet-hand-towel",
+          "word": "おしぼり",
+          "chinese": "濕毛巾",
+          "reading": "おしぼり"
+        }
+      ],
+      "手伝い": [],
+      "協助": [
+        {
+          "id": "water-cannon",
+          "word": "放水銃",
+          "chinese": "噴射大量水，以協助滅火或防止火勢蔓延的設備。",
+          "reading": "ほうすいじゅう"
+        }
+      ],
+      "幫忙": []
+    }
+  }
+}

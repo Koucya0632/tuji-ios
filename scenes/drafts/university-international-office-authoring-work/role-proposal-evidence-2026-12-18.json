@@ -1,0 +1,42 @@
+{
+  "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "1d24c6c72a3bde079284ac75a046637633b31891f8a7ff7647bc7be84e90e0cb",
+      "after_sha256": "a2e5be38fe3170218d2a857894d7ad9484370508c860dda56e2b6ae5c8258ae7",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "university-international-office.residence-copy",
+          "phrases": [
+            "在留カードのコピーを提出してください。",
+            "在留カードの写しを出してください。",
+            "在留カードのコピーをお願いします。"
+          ]
+        },
+        {
+          "id": "university-international-office.address",
+          "phrases": [
+            "日本での住所を登録してください。",
+            "日本の住所を登録してください。",
+            "日本で住んでいる住所を登録してください。"
+          ]
+        },
+        {
+          "id": "university-international-office.student-insurance",
+          "phrases": [
+            "学生向け保険の説明を聞きますか。",
+            "学生保険について説明を聞きたいですか。",
+            "学生保険の案内をお聞きになりますか。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    }
+  ],
+  "excluded": "health-insurance、orientation：語氣與時點待核；university-international-office.photo：前提待確認",
+  "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
+}

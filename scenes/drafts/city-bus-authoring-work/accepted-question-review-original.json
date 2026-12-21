@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-city-bus-realistic-review-v1",
+  "exported_at": "2026-12-07T13:58:47.534Z",
+  "entries": [
+    {
+      "question_id": "city-bus.front-door",
+      "version_sha256": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+      "source_version": "aa302fbc4ff1cf4ff5649512020a472b89c5013174ccd2e5f414d07f953ac8e0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:57:57.336Z"
+    },
+    {
+      "question_id": "city-bus.numbered-ticket",
+      "version_sha256": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+      "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:58:05.819Z"
+    },
+    {
+      "question_id": "city-bus.ic-reader",
+      "version_sha256": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+      "source_version": "7aaaef757b82b36422c45f820b52252c40ebe2eca3b3ad02481608a92c48e755",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:58:27.235Z"
+    },
+    {
+      "question_id": "city-bus.next-stop",
+      "version_sha256": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+      "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:58:34.934Z"
+    },
+    {
+      "question_id": "city-bus.stop-button",
+      "version_sha256": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+      "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:58:40.701Z"
+    },
+    {
+      "question_id": "city-bus.change-when-stopped",
+      "version_sha256": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+      "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:58:45.435Z"
+    }
+  ]
+}

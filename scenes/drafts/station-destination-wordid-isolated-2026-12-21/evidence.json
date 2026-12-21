@@ -1,0 +1,139 @@
+{
+  "status": "isolated_candidate_pending_independent_review_not_publishable",
+  "source_scene": "scenes/drafts/station-transfer-authoring-work/scene-working.json",
+  "source_scene_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422",
+  "sidecar": "scenes/drafts/station-transfer-authoring-work/review-sidecar.json",
+  "sidecar_sha256": "157506c0db0fb7c8ce4abec844430070668517dccd4a84a349a625c14db2e4e1",
+  "receipt": "scenes/drafts/station-transfer-authoring-work/accepted-question-review-original.json",
+  "receipt_sha256": "75971737370d5340b9d946d41e1aa344e3555246d7b1be4d13e604b0a2b6d12f",
+  "reviewed_question_id": "station-transfer.destination",
+  "reviewed_source_version": "36d7fcd5f27dd23675c912a03a798b3f2398ba38bfaf9cae89caab4cbed2c81e",
+  "reviewed_version_sha256": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+  "reviewed_decision": {
+    "question_id": "station-transfer.destination",
+    "version_sha256": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+    "source_version": "36d7fcd5f27dd23675c912a03a798b3f2398ba38bfaf9cae89caab4cbed2c81e",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:22:43.622Z"
+  },
+  "question_before": {
+    "id": "station-transfer.destination",
+    "kind": "listening",
+    "goal": {
+      "en": "You are speaking with a station staff member.",
+      "zh-Hans": "你在车站与站务员交谈。",
+      "zh-Hant": "你在車站與站務員交談。"
+    },
+    "choices": [
+      {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Asks for the destination station",
+          "zh-Hans": "询问目的站",
+          "zh-Hant": "詢問目的站"
+        }
+      },
+      {
+        "correct": false,
+        "id": "b",
+        "text": {
+          "en": "Asks the departure time",
+          "zh-Hans": "询问出发时间",
+          "zh-Hant": "詢問出發時間"
+        }
+      },
+      {
+        "correct": false,
+        "id": "c",
+        "text": {
+          "en": "Asks the fare",
+          "zh-Hans": "询问票价",
+          "zh-Hant": "詢問票價"
+        }
+      }
+    ],
+    "explanation": {
+      "en": "駅 means station.",
+      "zh-Hans": "駅是车站。",
+      "zh-Hant": "駅是車站。"
+    },
+    "phrasings": [
+      {
+        "id": "station-transfer.destination.p1",
+        "role": "first",
+        "speaker": "staff",
+        "text": "どちらの駅へ行かれますか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "audio": "station-transfer.destination.p1.mp3"
+      },
+      {
+        "id": "station-transfer.destination.p2.accepted-kore",
+        "role": "review",
+        "speaker": "staff",
+        "text": "行き先の駅はどちらですか。",
+        "voice": "ja-JP-Chirp3-HD-Kore",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "audio": "station-transfer.destination.p2.accepted-kore.mp3"
+      },
+      {
+        "id": "station-transfer.destination.p3",
+        "role": "review",
+        "speaker": "staff",
+        "text": "どちらの駅までですか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "fast",
+        "ambience": true,
+        "screen": null,
+        "audio": "station-transfer.destination.p3.mp3"
+      }
+    ],
+    "response": {
+      "text": "みどり台駅です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "audio": "station-transfer.destination.response.mp3"
+    }
+  },
+  "snapshot": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-ja-2026-12-18.json",
+  "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "snapshot_total": 1450,
+  "word_row": {
+    "id": "station",
+    "word": "駅",
+    "chinese": "車站",
+    "imageUrl": "https://img.nexflow.team/word-images/station.webp",
+    "category": "street",
+    "pronunciation": "えき",
+    "reading": "えき",
+    "readingSegments": [
+      {
+        "ruby": "えき",
+        "text": "駅"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/station/ja-JP.mp3"
+    }
+  },
+  "image_observation": "2026-12-21 browser visual check: generic station platform, blank sign, no destination/time/fare; image bytes not pinned",
+  "possible_answer_clue": "station is the correct answer subject; although context already specifies station, before-answer word card may bias destination versus time or fare; blind test and accessibility not validated",
+  "candidate_sha256": "10828020a187bfd35d31624bb596f11d646ecb6b78028a935d901f73000351ad",
+  "validator_path": "/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs",
+  "validator_sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+  "validator_before_sha256": "e7d5669e79190026deb90d0728c17160219155b776abb61e714b4b934648dc9f",
+  "validator_after_sha256": "81c676ece131c8d1fc6d51c0e713ccf3751905736a8cba2933f1d3cfe209624f",
+  "limitations": [
+    "historical public snapshot is not current availability, regional or rights proof",
+    "blind test, accessibility, all app entry points and independent review pending",
+    "do not write main draft or release; previous acceptance does not cover new wordIds",
+    "p3 mix, existing audio rights and other gaps unresolved",
+    "no audio played or decoded"
+  ]
+}

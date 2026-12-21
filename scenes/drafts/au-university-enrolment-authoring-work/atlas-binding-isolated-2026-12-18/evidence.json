@@ -1,0 +1,18 @@
+{
+  "status": "isolated_candidate_pending_independent_review",
+  "releaseable": false,
+  "question_id": "au-university-enrolment.orientation",
+  "word_id": "orientation",
+  "english_headword": "orientation",
+  "zh_hant": "新生說明會",
+  "source_public_api_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "original_scene_sha256": "99e3cf4228ec9722ab163a66eacc14055b57d73498eb922e1493dc05a80e137f",
+  "candidate_scene_sha256": "c0063767bd2ba4773b119454e9917e357255e1e0a1a04e18acd0e189a1a65167",
+  "display_timing": "after answer only; actual UI, accessibility and blind test unverified",
+  "limitations": [
+    "not full database",
+    "regional image rights unverified",
+    "not released",
+    "no statement about performing action or actual account status"
+  ]
+}

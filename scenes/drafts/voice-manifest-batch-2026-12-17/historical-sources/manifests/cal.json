@@ -1,0 +1,3378 @@
+{
+  "status": "local_handoff_fast_dry_accepted_not_final_mix_or_release",
+  "source_hashes": {
+    "audio_selection_v3_sha256": "12075995e8b74893472546f83860bb52aa911ada63e0bed9d7d4a4127b93ea27",
+    "fast_audio_revision_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+    "user_review_snapshot_sha256": "9c6e9d66f4f295a287f3b2a4f341e279bf0eb2a8ed57b2ce940d40da24585abb",
+    "draft": "584079201e6bd31070d9c24b47fbab123a335d1e1000192e12d8901bbdd6e762",
+    "audio": "f24173736b06fba5f4e0a7c15a605fc981cffdf8a300a2a763fdc22ec973c2a1",
+    "screens": "ddf61a87dd7e484a807e01f86c58c1ec9a30f14214fb6ae9f1841065582dc528",
+    "spec": "bae7b06bef97ec707fffc2daa466f38847e923a562bce013cf1e4e9904d38bda",
+    "choices": "bfd428108f6a844d6581d7503531d17633fb203edcd030fb4ba5b744e288d11e",
+    "contexts": "8f85a8f7d5d8593be2e5d06e563f7958d204b75a3b3e1d33ef5d9c91df5f139b"
+  },
+  "decision": {
+    "date": "2026-12-01",
+    "scope": "30 fast dry candidates, individually accepted in user export",
+    "not_implied": [
+      "ambient sound choice",
+      "listening or acceptance of final mixed audio",
+      "native-speaker qualification",
+      "app verification",
+      "release or deployment"
+    ]
+  },
+  "counts": {
+    "media_ids": 113,
+    "accepted_fast_dry": 30,
+    "unchanged_v3_entries": 83
+  },
+  "changed_media_ids": [
+    "ward-office-move-in.move-01.p3.mp3",
+    "ward-office-move-in.move-02.p3.mp3",
+    "ward-office-move-in.move-03.p3.mp3",
+    "ward-office-move-in.move-04.p3.mp3",
+    "ward-office-move-in.move-05.p3.mp3",
+    "ward-office-move-in.move-06.p3.mp3",
+    "konbini-cashier-shift.konbini-01.p3.mp3",
+    "konbini-cashier-shift.konbini-02.p3.mp3",
+    "konbini-cashier-shift.konbini-03.p3.mp3",
+    "konbini-cashier-shift.konbini-04.p3.mp3",
+    "konbini-cashier-shift.konbini-05.p3.mp3",
+    "konbini-cashier-shift.konbini-06.p3.mp3",
+    "ic-card-top-up.topup-06.p3.mp3",
+    "au-tutorial.tutorial-01.p3.mp3",
+    "au-tutorial.tutorial-02.p3.mp3",
+    "au-tutorial.tutorial-03.p3.mp3",
+    "au-tutorial.tutorial-04.p3.mp3",
+    "au-tutorial.tutorial-05.p3.mp3",
+    "au-tutorial.tutorial-06.p3.mp3",
+    "au-cafe-barista-shift.cafe-01.p3.mp3",
+    "au-cafe-barista-shift.cafe-02.p3.mp3",
+    "au-cafe-barista-shift.cafe-03.p3.mp3",
+    "au-cafe-barista-shift.cafe-04.p3.mp3",
+    "au-cafe-barista-shift.cafe-05.p3.mp3",
+    "au-cafe-barista-shift.cafe-06.p3.mp3",
+    "au-airport-train.airport-01.p3.mp3",
+    "au-airport-train.airport-02.p3.mp3",
+    "au-airport-train.airport-03.p3.mp3",
+    "au-airport-train.airport-04.p3.mp3",
+    "au-airport-train.airport-05.p3.mp3"
+  ],
+  "caveat": "Each reviewed p3 is dry, without ambient sound. Final environmental beds and mixes remain unselected and unreviewed. Duration ratio is relative to the corresponding saved dry voice, not proof of relative speed across different phrasings.",
+  "entries": [
+    {
+      "media_id": "ward-office-move-in.move-01.p1.mp3",
+      "question_id": "move-01",
+      "kind": "phrasing",
+      "text": "転入のお手続きですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-01-p1.mp3",
+        "sha256": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-01.p2.mp3",
+      "question_id": "move-01",
+      "kind": "phrasing",
+      "text": "新宿区への転入届ですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-01-p2.mp3",
+        "sha256": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-01.p3.mp3",
+      "question_id": "move-01",
+      "kind": "phrasing",
+      "text": "転入の届け出でよろしいですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/move-01-p3.mp3",
+          "sha256": "65078e712d9c19b8e1b400725da106237adadc41c0fcecfe568cfd0678819207"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/move-01-p3.mp3",
+          "sha256": "58f114b1c9eb85c803541eede9a51bd7f714a73df33395db454c1b91c035b890"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "ward-office-move-in.move-01.p3.mp3",
+        "question_id": "move-01",
+        "kind": "phrasing",
+        "text": "転入の届け出でよろしいですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-01-p3.mp3",
+            "sha256": "65078e712d9c19b8e1b400725da106237adadc41c0fcecfe568cfd0678819207"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-01-p3.mp3",
+            "sha256": "58f114b1c9eb85c803541eede9a51bd7f714a73df33395db454c1b91c035b890"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/move-01-fast.mp3",
+        "sha256": "a7763be550e91b7a090e39bf8444b6f784cf4225a9e08f26d03141de058faf7f",
+        "derived_from_dry_sha256": "590caa28a72fea8e507e1e12ed084ff4e3f316c480e1c5955dcb5866d7734aa4",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "a7763be550e91b7a090e39bf8444b6f784cf4225a9e08f26d03141de058faf7f",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "ward-office-move-in.move-01.response.mp3",
+      "question_id": "move-01",
+      "kind": "response",
+      "text": "転入の届け出です。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-01-reply.mp3",
+        "sha256": "cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-02.p1.mp3",
+      "question_id": "move-02",
+      "kind": "phrasing",
+      "text": "在留カードを見せてください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "move-02-reading-revision",
+      "candidate_status": "reading_accepted_by_user_not_final_release",
+      "candidate": {
+        "file": "move-02-reading-revision/move-02-p1-kana-dry.mp3",
+        "sha256": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+        "ambience": false
+      },
+      "previous_v2_entry": {
+        "media_id": "ward-office-move-in.move-02.p1.mp3",
+        "question_id": "move-02",
+        "kind": "phrasing",
+        "text": "在留カードを見せてください。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "candidate": {
+          "file": "assets/audio-v3/move-02-p1.mp3",
+          "sha256": "d2223d36ea3bb6a3da80b36067ff24d4e9bed6f3c54b5e76ba209a4246531c7d"
+        }
+      },
+      "synthesis_text": "ざいりゅうカードを見せてください。",
+      "user_reading_decision": "2026-12-01 user reported listening and agreeing to adopt the new reading candidates for move-02; no claim of native-speaker qualification."
+    },
+    {
+      "media_id": "ward-office-move-in.move-02.p2.mp3",
+      "question_id": "move-02",
+      "kind": "phrasing",
+      "text": "在留カードをお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "move-02-reading-revision",
+      "candidate_status": "reading_accepted_by_user_not_final_release",
+      "candidate": {
+        "file": "move-02-reading-revision/move-02-p2-kana-dry.mp3",
+        "sha256": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+        "ambience": false
+      },
+      "previous_v2_entry": {
+        "media_id": "ward-office-move-in.move-02.p2.mp3",
+        "question_id": "move-02",
+        "kind": "phrasing",
+        "text": "在留カードをお願いします。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "candidate": {
+          "file": "assets/audio-v3/move-02-p2.mp3",
+          "sha256": "85869640c65ead873e718a4e9538a55664132eb0df8a4a26bbeeecb803dd6969"
+        }
+      },
+      "synthesis_text": "ざいりゅうカードをお願いします。",
+      "user_reading_decision": "2026-12-01 user reported listening and agreeing to adopt the new reading candidates for move-02; no claim of native-speaker qualification."
+    },
+    {
+      "media_id": "ward-office-move-in.move-02.p3.mp3",
+      "question_id": "move-02",
+      "kind": "phrasing",
+      "text": "在留カードをお預かりできますか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "move-02-reading-revision",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/move-02-p3.mp3",
+          "sha256": "7781a5b7511c1854324765e049614e805fec9b7d46e9180c4046ea536a3f9f20"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/move-02-p3.mp3",
+          "sha256": "4da98f38d614fc93fd88dc2208e00ebb7182ab9b59876d72a3df57180c06e4e1"
+        }
+      ],
+      "previous_v2_entry": {
+        "media_id": "ward-office-move-in.move-02.p3.mp3",
+        "question_id": "move-02",
+        "kind": "phrasing",
+        "text": "在留カードをお預かりできますか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-02-p3.mp3",
+            "sha256": "7781a5b7511c1854324765e049614e805fec9b7d46e9180c4046ea536a3f9f20"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-02-p3.mp3",
+            "sha256": "4da98f38d614fc93fd88dc2208e00ebb7182ab9b59876d72a3df57180c06e4e1"
+          }
+        ]
+      },
+      "synthesis_text": "ざいりゅうカードをお預かりできますか。",
+      "user_reading_decision": "2026-12-01 user reported listening and agreeing to adopt the new reading candidates for move-02; no claim of native-speaker qualification.",
+      "reading_dry_candidate": {
+        "file": "move-02-reading-revision/move-02-p3-kana-dry.mp3",
+        "sha256": "c0aa3c7cfd6255bb9e02ec8ba3d76ef28b8e705071dbdd8ff219795936dcf5ac",
+        "ambience": false
+      },
+      "fast_dry_candidate": {
+        "file": "fast-audio-revision/move-02-fast.mp3",
+        "sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7",
+        "derived_from_sha256": "c0aa3c7cfd6255bb9e02ec8ba3d76ef28b8e705071dbdd8ff219795936dcf5ac",
+        "filter": "atempo=1.25",
+        "ambience": false
+      },
+      "speed_and_mix_status": "fast_dry_accepted_by_user; final ambience mix not selected or reviewed",
+      "prior_mix_candidates_status": "historical, not accepted as final mix",
+      "previous_v3_entry": {
+        "media_id": "ward-office-move-in.move-02.p3.mp3",
+        "question_id": "move-02",
+        "kind": "phrasing",
+        "text": "在留カードをお預かりできますか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "source_version": "move-02-reading-revision",
+        "candidate_status": "reading_accepted_by_user_not_final_release",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-02-p3.mp3",
+            "sha256": "7781a5b7511c1854324765e049614e805fec9b7d46e9180c4046ea536a3f9f20"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-02-p3.mp3",
+            "sha256": "4da98f38d614fc93fd88dc2208e00ebb7182ab9b59876d72a3df57180c06e4e1"
+          }
+        ],
+        "previous_v2_entry": {
+          "media_id": "ward-office-move-in.move-02.p3.mp3",
+          "question_id": "move-02",
+          "kind": "phrasing",
+          "text": "在留カードをお預かりできますか。",
+          "language": "ja-JP",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "rate": 1.25,
+          "source_version": "v3_inherited",
+          "candidate_status": "not_listened_not_final",
+          "mix_selection": "unselected",
+          "mix_candidates": [
+            {
+              "kind": "existing_synthetic_placeholder",
+              "file": "assets/audio-v3/move-02-p3.mp3",
+              "sha256": "7781a5b7511c1854324765e049614e805fec9b7d46e9180c4046ea536a3f9f20"
+            },
+            {
+              "kind": "existing_synthetic_scene_bed",
+              "file": "assets/audio-v3-scene-beds/move-02-p3.mp3",
+              "sha256": "4da98f38d614fc93fd88dc2208e00ebb7182ab9b59876d72a3df57180c06e4e1"
+            }
+          ]
+        },
+        "synthesis_text": "ざいりゅうカードをお預かりできますか。",
+        "user_reading_decision": "2026-12-01 user reported listening and agreeing to adopt the new reading candidates for move-02; no claim of native-speaker qualification.",
+        "reading_dry_candidate": {
+          "file": "move-02-reading-revision/move-02-p3-kana-dry.mp3",
+          "sha256": "c0aa3c7cfd6255bb9e02ec8ba3d76ef28b8e705071dbdd8ff219795936dcf5ac",
+          "ambience": false
+        },
+        "fast_dry_candidate": {
+          "file": "fast-audio-revision/move-02-fast.mp3",
+          "sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7",
+          "derived_from_sha256": "c0aa3c7cfd6255bb9e02ec8ba3d76ef28b8e705071dbdd8ff219795936dcf5ac",
+          "filter": "atempo=1.25",
+          "ambience": false
+        },
+        "speed_and_mix_status": "not_approved_or_final; user accepted reading only; ambience and speed listening remain open",
+        "prior_mix_candidates_status": "historical only; not accepted as revised pronunciation"
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/move-02-fast.mp3",
+        "sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7",
+        "derived_from_dry_sha256": "c0aa3c7cfd6255bb9e02ec8ba3d76ef28b8e705071dbdd8ff219795936dcf5ac",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-02.response.mp3",
+      "question_id": "move-02",
+      "kind": "response",
+      "text": "こちらです。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-02-reply.mp3",
+        "sha256": "e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-03.p1.mp3",
+      "question_id": "move-03",
+      "kind": "phrasing",
+      "text": "新しい住所をこちらに書いてください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-03-p1.mp3",
+        "sha256": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-03.p2.mp3",
+      "question_id": "move-03",
+      "kind": "phrasing",
+      "text": "こちらに新住所をご記入ください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-03-p2.mp3",
+        "sha256": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-03.p3.mp3",
+      "question_id": "move-03",
+      "kind": "phrasing",
+      "text": "新しいご住所をここにお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/move-03-p3.mp3",
+          "sha256": "52a53052ca7981b9b44d96a0939717730aa1d9f6eac01f2bb6cdf5f00ebb820b"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/move-03-p3.mp3",
+          "sha256": "261ddd5ac8093c687629a5af306ecc57c9381793d4984088bb4d78c5287a2250"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "ward-office-move-in.move-03.p3.mp3",
+        "question_id": "move-03",
+        "kind": "phrasing",
+        "text": "新しいご住所をここにお願いします。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-03-p3.mp3",
+            "sha256": "52a53052ca7981b9b44d96a0939717730aa1d9f6eac01f2bb6cdf5f00ebb820b"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-03-p3.mp3",
+            "sha256": "261ddd5ac8093c687629a5af306ecc57c9381793d4984088bb4d78c5287a2250"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/move-03-fast.mp3",
+        "sha256": "d17ecdff539f21368bb8610280578476a8ee4c309cf6c054614509bfcacc67bb",
+        "derived_from_dry_sha256": "05238657d952c9e45476aa9c37ef9a8be2c091c0960779e8dd55f15e0c726c99",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "d17ecdff539f21368bb8610280578476a8ee4c309cf6c054614509bfcacc67bb",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "ward-office-move-in.move-04.p1.mp3",
+      "question_id": "move-04",
+      "kind": "phrasing",
+      "text": "世帯主はご本人ですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-04-p1.mp3",
+        "sha256": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-04.p2.mp3",
+      "question_id": "move-04",
+      "kind": "phrasing",
+      "text": "世帯主はあなたご自身ですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-04-p2.mp3",
+        "sha256": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-04.p3.mp3",
+      "question_id": "move-04",
+      "kind": "phrasing",
+      "text": "ご本人が世帯主でよろしいですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/move-04-p3.mp3",
+          "sha256": "55f7976f103fa867b0f2b22c57d1acb8c72c8a9feba71b3eec9bdbbdc8e66322"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/move-04-p3.mp3",
+          "sha256": "6162d0d7ae74534ef355969a5b993ac33eb258cb55af262e17671f0f51c3e242"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "ward-office-move-in.move-04.p3.mp3",
+        "question_id": "move-04",
+        "kind": "phrasing",
+        "text": "ご本人が世帯主でよろしいですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-04-p3.mp3",
+            "sha256": "55f7976f103fa867b0f2b22c57d1acb8c72c8a9feba71b3eec9bdbbdc8e66322"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-04-p3.mp3",
+            "sha256": "6162d0d7ae74534ef355969a5b993ac33eb258cb55af262e17671f0f51c3e242"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/move-04-fast.mp3",
+        "sha256": "606a1d9113df659f4b8816f91fd84ca2d161206253fea8fe5682bd9f05770c51",
+        "derived_from_dry_sha256": "361d6b6082e60075e883a281e567241cd06eeb4d31ce9ee86b78ed0ba8a8d212",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "606a1d9113df659f4b8816f91fd84ca2d161206253fea8fe5682bd9f05770c51",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "ward-office-move-in.move-04.response.mp3",
+      "question_id": "move-04",
+      "kind": "response",
+      "text": "私が世帯主です。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-04-reply.mp3",
+        "sha256": "d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-05.p1.mp3",
+      "question_id": "move-05",
+      "kind": "phrasing",
+      "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-05-p1.mp3",
+        "sha256": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-05.p2.mp3",
+      "question_id": "move-05",
+      "kind": "phrasing",
+      "text": "国保の手続きは、あちらの窓口へどうぞ。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-05-p2.mp3",
+        "sha256": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-05.p3.mp3",
+      "question_id": "move-05",
+      "kind": "phrasing",
+      "text": "国民健康保険については、あちらでお手続きください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/move-05-p3.mp3",
+          "sha256": "4f4a6a8160453411e3c27cea73c0411b1293ebbbecd40921454c34bdfc0e556e"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/move-05-p3.mp3",
+          "sha256": "4794108989598716075e20c874545e4b5504ef542891eeb6bddfc90d8392667f"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "ward-office-move-in.move-05.p3.mp3",
+        "question_id": "move-05",
+        "kind": "phrasing",
+        "text": "国民健康保険については、あちらでお手続きください。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-05-p3.mp3",
+            "sha256": "4f4a6a8160453411e3c27cea73c0411b1293ebbbecd40921454c34bdfc0e556e"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-05-p3.mp3",
+            "sha256": "4794108989598716075e20c874545e4b5504ef542891eeb6bddfc90d8392667f"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/move-05-fast.mp3",
+        "sha256": "590c4235ae9c813c36288664bafebb34dd45eed14b68bf6423b21f0b27f658c9",
+        "derived_from_dry_sha256": "9cf05a975637dfbbefa7e4d1a867070ba05596673f115eaf60a34060c7e348e4",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "590c4235ae9c813c36288664bafebb34dd45eed14b68bf6423b21f0b27f658c9",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "ward-office-move-in.move-05.response.mp3",
+      "question_id": "move-05",
+      "kind": "response",
+      "text": "あちらですね。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-05-reply.mp3",
+        "sha256": "310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-06.p1.mp3",
+      "question_id": "move-06",
+      "kind": "phrasing",
+      "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-06-p1.mp3",
+        "sha256": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-06.p2.mp3",
+      "question_id": "move-06",
+      "kind": "phrasing",
+      "text": "マイナンバーカードの申請方法をご案内しましょうか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-06-p2.mp3",
+        "sha256": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00"
+      }
+    },
+    {
+      "media_id": "ward-office-move-in.move-06.p3.mp3",
+      "question_id": "move-06",
+      "kind": "phrasing",
+      "text": "マイナンバーカードの申請の説明は必要ですか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/move-06-p3.mp3",
+          "sha256": "33a44940c914c5cd30df18c0fcc9c9af52debaa717d91c8204249ae48888b69f"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/move-06-p3.mp3",
+          "sha256": "acaa51ddc01133ad7131bdb4beb3c6ae795ac8bbeea483e3ccc6789eaf38fd82"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "ward-office-move-in.move-06.p3.mp3",
+        "question_id": "move-06",
+        "kind": "phrasing",
+        "text": "マイナンバーカードの申請の説明は必要ですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/move-06-p3.mp3",
+            "sha256": "33a44940c914c5cd30df18c0fcc9c9af52debaa717d91c8204249ae48888b69f"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/move-06-p3.mp3",
+            "sha256": "acaa51ddc01133ad7131bdb4beb3c6ae795ac8bbeea483e3ccc6789eaf38fd82"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/move-06-fast.mp3",
+        "sha256": "f78c1fd45c8f534b40e7987afc028c1603b7394b7a3c8b609ae8714cafd9fc46",
+        "derived_from_dry_sha256": "5c24f9a661b9a0ce3b28a8aad60d08dfe565fb89b4a65896b14c789d129f0a7e",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "f78c1fd45c8f534b40e7987afc028c1603b7394b7a3c8b609ae8714cafd9fc46",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "ward-office-move-in.move-06.response.mp3",
+      "question_id": "move-06",
+      "kind": "response",
+      "text": "お願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/move-06-reply.mp3",
+        "sha256": "2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-01.p1.mp3",
+      "question_id": "konbini-01",
+      "kind": "phrasing",
+      "text": "これ温めてください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-01-p1.mp3",
+        "sha256": "ccb26344b5a55e1278ac99a938f73c36432d3de9557c43528e86f2875ddb319b"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-01.p2.mp3",
+      "question_id": "konbini-01",
+      "kind": "phrasing",
+      "text": "お弁当、温めてもらえますか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-01-p2.mp3",
+        "sha256": "4346ea1065fbd11177790a0b35e926fd530696b13f6b50fa7b3a92ba8d3f82df"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-01.p3.mp3",
+      "question_id": "konbini-01",
+      "kind": "phrasing",
+      "text": "これ、レンジお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/konbini-01-p3.mp3",
+          "sha256": "ce31a6efd231dc4ad40befa702e60bb4cddc5ded6f57df9fbdbbcd9ed6e080f2"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/konbini-01-p3.mp3",
+          "sha256": "337f975e7c765eb89498108a416acb8b09e0416305badf29cbefba91e3b762c8"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "konbini-cashier-shift.konbini-01.p3.mp3",
+        "question_id": "konbini-01",
+        "kind": "phrasing",
+        "text": "これ、レンジお願いします。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/konbini-01-p3.mp3",
+            "sha256": "ce31a6efd231dc4ad40befa702e60bb4cddc5ded6f57df9fbdbbcd9ed6e080f2"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/konbini-01-p3.mp3",
+            "sha256": "337f975e7c765eb89498108a416acb8b09e0416305badf29cbefba91e3b762c8"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/konbini-01-fast.mp3",
+        "sha256": "14aa535a33b47f101390d26a6493e29a9795cf339eeef5553ae9a75fe5c6e086",
+        "derived_from_dry_sha256": "b9f6c0c99cd6065323c95727f3bc226bd12c7de9640711cb6fe2ee8fe4cfb046",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "14aa535a33b47f101390d26a6493e29a9795cf339eeef5553ae9a75fe5c6e086",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-01.response.mp3",
+      "question_id": "konbini-01",
+      "kind": "response",
+      "text": "かしこまりました。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-01-reply.mp3",
+        "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-02.p1.mp3",
+      "question_id": "konbini-02",
+      "kind": "phrasing",
+      "text": "袋いらないです。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-02-p1.mp3",
+        "sha256": "6668c44bc488caf7f6a7633a0c04186e8fa7e2c52e006b58b92863062904a359"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-02.p2.mp3",
+      "question_id": "konbini-02",
+      "kind": "phrasing",
+      "text": "袋は要りません。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-02-p2.mp3",
+        "sha256": "8300b7ff86c71e7af7634e4299040eecef7ffd29d448c2ec467db0a5d8b2cca6"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-02.p3.mp3",
+      "question_id": "konbini-02",
+      "kind": "phrasing",
+      "text": "袋なしでお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/konbini-02-p3.mp3",
+          "sha256": "cba7636a0310a957aac57b647bab4b09dfb3ab8c843b828d154a18f290cddc99"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/konbini-02-p3.mp3",
+          "sha256": "1e5ffd57ead8d4464c86e493c6d45ab5f449a6d96287d93626afd13c78ae22f0"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "konbini-cashier-shift.konbini-02.p3.mp3",
+        "question_id": "konbini-02",
+        "kind": "phrasing",
+        "text": "袋なしでお願いします。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/konbini-02-p3.mp3",
+            "sha256": "cba7636a0310a957aac57b647bab4b09dfb3ab8c843b828d154a18f290cddc99"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/konbini-02-p3.mp3",
+            "sha256": "1e5ffd57ead8d4464c86e493c6d45ab5f449a6d96287d93626afd13c78ae22f0"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/konbini-02-fast.mp3",
+        "sha256": "c878faefea00e64d1a09363a77f5d966d13a5008cc8ef2ce8b43fda683984a8d",
+        "derived_from_dry_sha256": "630b6afc54c0690adf69eeb4951202176514476a1b52c5192ecf1849a37cd8ed",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "c878faefea00e64d1a09363a77f5d966d13a5008cc8ef2ce8b43fda683984a8d",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-02.response.mp3",
+      "question_id": "konbini-02",
+      "kind": "response",
+      "text": "かしこまりました。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-02-reply.mp3",
+        "sha256": "e71b5e59426ccc424efd4804dd9aa46fbbf8644e865408b509b07433026d13d7"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-03.p1.mp3",
+      "question_id": "konbini-03",
+      "kind": "phrasing",
+      "text": "タバコの12番を一つください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-03-p1.mp3",
+        "sha256": "5633c786707b04e9b658bea093983ab7da257981ac2fdbf49da1a8b3e061677b"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-03.p2.mp3",
+      "question_id": "konbini-03",
+      "kind": "phrasing",
+      "text": "12番のたばこを一つお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-03-p2.mp3",
+        "sha256": "58ff8121d3b81fef7b009c2cb436d1535e66ac5c613344746aacfa9902e53d85"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-03.p3.mp3",
+      "question_id": "konbini-03",
+      "kind": "phrasing",
+      "text": "たばこ、12番を一つください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/konbini-03-p3.mp3",
+          "sha256": "b99620547ba53be16a92fd75cf0a0695059f1d10d8e54d17f590cbbaeacd1349"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/konbini-03-p3.mp3",
+          "sha256": "9b12d12f8491612c0ac863f0a28cdb73163744e68e36303a8377a5e1587046d1"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "konbini-cashier-shift.konbini-03.p3.mp3",
+        "question_id": "konbini-03",
+        "kind": "phrasing",
+        "text": "たばこ、12番を一つください。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/konbini-03-p3.mp3",
+            "sha256": "b99620547ba53be16a92fd75cf0a0695059f1d10d8e54d17f590cbbaeacd1349"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/konbini-03-p3.mp3",
+            "sha256": "9b12d12f8491612c0ac863f0a28cdb73163744e68e36303a8377a5e1587046d1"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/konbini-03-fast.mp3",
+        "sha256": "2dfa32c902651fefb08be8d5edaf20e5b3f5cf9c13c8b1450b6204fb4f61b0d2",
+        "derived_from_dry_sha256": "53b56ee1207c00160cbd0adda0c6fd7bb94d5b71e93f11f5bafab510327b9520",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "2dfa32c902651fefb08be8d5edaf20e5b3f5cf9c13c8b1450b6204fb4f61b0d2",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-03.response.mp3",
+      "question_id": "konbini-03",
+      "kind": "response",
+      "text": "12番ですね。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-03-reply.mp3",
+        "sha256": "f55fb11023f92864c765b4960adc53c25bae4ee5e6a9b265f595010a2f4854d3"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-04.p1.mp3",
+      "question_id": "konbini-04",
+      "kind": "phrasing",
+      "text": "荷物を送りたいです。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-04-p1.mp3",
+        "sha256": "70eb52f59e92db6695894d546af26b855d9f799ced3b2e20093f3de5ddeafa5a"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-04.p2.mp3",
+      "question_id": "konbini-04",
+      "kind": "phrasing",
+      "text": "宅配便を送りたいんですが。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-04-p2.mp3",
+        "sha256": "a1e3eb1bc50ddd29c0c26fcd34cd38a704ff754cfcc26ecf183f13e2e95fd385"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-04.p3.mp3",
+      "question_id": "konbini-04",
+      "kind": "phrasing",
+      "text": "この荷物、発送をお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/konbini-04-p3.mp3",
+          "sha256": "2526e459d367727d2659ed4567a68be0dbbe19c1eb1d8eb31a76371ab099e9c2"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/konbini-04-p3.mp3",
+          "sha256": "7bb79c0c37cdb649ae330f9703ff340770e239554609dedafd40126828e99e00"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "konbini-cashier-shift.konbini-04.p3.mp3",
+        "question_id": "konbini-04",
+        "kind": "phrasing",
+        "text": "この荷物、発送をお願いします。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/konbini-04-p3.mp3",
+            "sha256": "2526e459d367727d2659ed4567a68be0dbbe19c1eb1d8eb31a76371ab099e9c2"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/konbini-04-p3.mp3",
+            "sha256": "7bb79c0c37cdb649ae330f9703ff340770e239554609dedafd40126828e99e00"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/konbini-04-fast.mp3",
+        "sha256": "d3102662db20b1a26e5d22206ff8e843fe6e5c47e703684a0ccfc097255ea088",
+        "derived_from_dry_sha256": "c6cb94b6fc9f711b3a173ba4a1d0ef09c35fef67cd319b5f2de1de8d1f020d09",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "d3102662db20b1a26e5d22206ff8e843fe6e5c47e703684a0ccfc097255ea088",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-04.response.mp3",
+      "question_id": "konbini-04",
+      "kind": "response",
+      "text": "かしこまりました。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-04-reply.mp3",
+        "sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-05.p1.mp3",
+      "question_id": "konbini-05",
+      "kind": "phrasing",
+      "text": "お箸、二膳ください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-05-p1.mp3",
+        "sha256": "1b1fa48067f25bc92cf0511642585c0eadd9a6bd03a1c45c7049b8b9d699b727"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-05.p2.mp3",
+      "question_id": "konbini-05",
+      "kind": "phrasing",
+      "text": "お箸を二膳お願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-05-p2.mp3",
+        "sha256": "ed7ad6f352863b93dad4ce60405eb693af636024281351a8b25840b12d606bd3"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-05.p3.mp3",
+      "question_id": "konbini-05",
+      "kind": "phrasing",
+      "text": "お箸を二膳もらえますか。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/konbini-05-p3.mp3",
+          "sha256": "b21c0129720663a1fdc8d573dcdb7a613fbe73fc29aad82902911f1b8d3b4f6f"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/konbini-05-p3.mp3",
+          "sha256": "30eb22b5b8e643e1e82f82f2e3fa90a42b2a68e2bc781272f4c83a96df77b99e"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "konbini-cashier-shift.konbini-05.p3.mp3",
+        "question_id": "konbini-05",
+        "kind": "phrasing",
+        "text": "お箸を二膳もらえますか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/konbini-05-p3.mp3",
+            "sha256": "b21c0129720663a1fdc8d573dcdb7a613fbe73fc29aad82902911f1b8d3b4f6f"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/konbini-05-p3.mp3",
+            "sha256": "30eb22b5b8e643e1e82f82f2e3fa90a42b2a68e2bc781272f4c83a96df77b99e"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/konbini-05-fast.mp3",
+        "sha256": "3d99d6e812674c628eaf16841584b09ae1b1b6c06b66ed3a3ab82b23fb81ddf0",
+        "derived_from_dry_sha256": "62c0fefc6ae233e2b002e9577c1aad6f9ef8f6474b10df84ee43ea7a914af21f",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "3d99d6e812674c628eaf16841584b09ae1b1b6c06b66ed3a3ab82b23fb81ddf0",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-05.response.mp3",
+      "question_id": "konbini-05",
+      "kind": "response",
+      "text": "二膳ですね。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-05-reply.mp3",
+        "sha256": "30f7a6a4d53813776dfeb825daad92a0e4a2e27b2acd6a5b91084c9f60dda874"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-06.p1.mp3",
+      "question_id": "konbini-06",
+      "kind": "phrasing",
+      "text": "カードで払います。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-06-p1.mp3",
+        "sha256": "ebe67e2b9085e8334aef5147c66b070ef7427a2c10934f8177eaf1ff109c4fbc"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-06.p2.mp3",
+      "question_id": "konbini-06",
+      "kind": "phrasing",
+      "text": "カード払いでお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-06-p2.mp3",
+        "sha256": "13a34431071b46cb359d14d560de9528ed6f54e8e554c2c1b452de5b32c0d785"
+      }
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-06.p3.mp3",
+      "question_id": "konbini-06",
+      "kind": "phrasing",
+      "text": "支払いはカードで。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/konbini-06-p3.mp3",
+          "sha256": "eae069a57e95e6f8010ab5e7763d054d5e720075f4cae53caa28a2f5d76e146a"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/konbini-06-p3.mp3",
+          "sha256": "0bfc9d4af48bee1aee5bbe2ab174655c7b1488aa32608d838cc76f478acfab05"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "konbini-cashier-shift.konbini-06.p3.mp3",
+        "question_id": "konbini-06",
+        "kind": "phrasing",
+        "text": "支払いはカードで。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/konbini-06-p3.mp3",
+            "sha256": "eae069a57e95e6f8010ab5e7763d054d5e720075f4cae53caa28a2f5d76e146a"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/konbini-06-p3.mp3",
+            "sha256": "0bfc9d4af48bee1aee5bbe2ab174655c7b1488aa32608d838cc76f478acfab05"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/konbini-06-fast.mp3",
+        "sha256": "b9c6d232ad9985839ef8a1532168a564ecd823ff117bc1275c0d7647c39f1c24",
+        "derived_from_dry_sha256": "e8d915d3c726140d99f4b75f2e14830ef49d3e197c85befd2954bab3bcf8ac99",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "b9c6d232ad9985839ef8a1532168a564ecd823ff117bc1275c0d7647c39f1c24",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "konbini-cashier-shift.konbini-06.response.mp3",
+      "question_id": "konbini-06",
+      "kind": "response",
+      "text": "かしこまりました。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/konbini-06-reply.mp3",
+        "sha256": "fec27dd31a253295ce6a4135c18432bc03b6e7941ec26661f0c0e0370ba12c76"
+      }
+    },
+    {
+      "media_id": "ic-card-top-up.topup-06.p1.mp3",
+      "question_id": "topup-06",
+      "kind": "phrasing",
+      "text": "チャージは隣の機械でお願いします。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/topup-06-p1.mp3",
+        "sha256": "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173"
+      }
+    },
+    {
+      "media_id": "ic-card-top-up.topup-06.p2.mp3",
+      "question_id": "topup-06",
+      "kind": "phrasing",
+      "text": "入金は隣の機械をご利用ください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/topup-06-p2.mp3",
+        "sha256": "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6"
+      }
+    },
+    {
+      "media_id": "ic-card-top-up.topup-06.p3.mp3",
+      "question_id": "topup-06",
+      "kind": "phrasing",
+      "text": "チャージでしたら隣の機械をご利用ください。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/topup-06-p3.mp3",
+          "sha256": "81643c564272836198135b1347aecc981c6e4b4217c123c9a0af16ba4de7c101"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/topup-06-p3.mp3",
+          "sha256": "6fd659a1d023301c8da8f21580a5dd9d214cbc44a5df1b2d97de21fa83cc49fd"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/candidate-v2/mix/topup-06-p3.mp3",
+          "sha256": "6ae1c219fad18626fba3401a6e321f071b1cddfc2bcf552d856f0b3ec6397bc0"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "ic-card-top-up.topup-06.p3.mp3",
+        "question_id": "topup-06",
+        "kind": "phrasing",
+        "text": "チャージでしたら隣の機械をご利用ください。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/topup-06-p3.mp3",
+            "sha256": "81643c564272836198135b1347aecc981c6e4b4217c123c9a0af16ba4de7c101"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/topup-06-p3.mp3",
+            "sha256": "6fd659a1d023301c8da8f21580a5dd9d214cbc44a5df1b2d97de21fa83cc49fd"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/candidate-v2/mix/topup-06-p3.mp3",
+            "sha256": "6ae1c219fad18626fba3401a6e321f071b1cddfc2bcf552d856f0b3ec6397bc0"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/topup-06-fast.mp3",
+        "sha256": "4fdcd4669d0515796663c731b11fb847d10eb2470a8a415c61fa92c40e22863f",
+        "derived_from_dry_sha256": "86e3404f3be642147217c41b5f763dd7a769998bfbd6f44931bea8640a85a3d0",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "4fdcd4669d0515796663c731b11fb847d10eb2470a8a415c61fa92c40e22863f",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "ic-card-top-up.topup-06.response.mp3",
+      "question_id": "topup-06",
+      "kind": "response",
+      "text": "隣の機械ですね。",
+      "language": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/topup-06-reply.mp3",
+        "sha256": "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-01.p1.mp3",
+      "question_id": "tutorial-01",
+      "kind": "phrasing",
+      "text": "Get into groups of three.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-01-p1.mp3",
+        "sha256": "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-01.p2.mp3",
+      "question_id": "tutorial-01",
+      "kind": "phrasing",
+      "text": "Please form groups of three.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-01-p2.mp3",
+        "sha256": "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-01.p3.mp3",
+      "question_id": "tutorial-01",
+      "kind": "phrasing",
+      "text": "Work in groups of three, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/tutorial-01-p3.mp3",
+          "sha256": "e1a8404493f5e9516d3175c81c9221b0cd5ada3b5ffb57faf0cf617dd7a0f69b"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/tutorial-01-p3.mp3",
+          "sha256": "d5741cc636653759af0c528330cfec4ee4feb959e742d48389f248d0d6133823"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-tutorial.tutorial-01.p3.mp3",
+        "question_id": "tutorial-01",
+        "kind": "phrasing",
+        "text": "Work in groups of three, please.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/tutorial-01-p3.mp3",
+            "sha256": "e1a8404493f5e9516d3175c81c9221b0cd5ada3b5ffb57faf0cf617dd7a0f69b"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/tutorial-01-p3.mp3",
+            "sha256": "d5741cc636653759af0c528330cfec4ee4feb959e742d48389f248d0d6133823"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/tutorial-01-fast.mp3",
+        "sha256": "958597ddcf50648e8d790036f2e319dbbc18ad58f104af711f3134a654d93789",
+        "derived_from_dry_sha256": "4c1bf6ed6a81d16ed630d2cafe492addc143e662e46981cf49439c4993f037c1",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "958597ddcf50648e8d790036f2e319dbbc18ad58f104af711f3134a654d93789",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-tutorial.tutorial-02.p1.mp3",
+      "question_id": "tutorial-02",
+      "kind": "phrasing",
+      "text": "Look at slide four first.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-02-p1.mp3",
+        "sha256": "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-02.p2.mp3",
+      "question_id": "tutorial-02",
+      "kind": "phrasing",
+      "text": "Start with slide four.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-02-p2.mp3",
+        "sha256": "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-02.p3.mp3",
+      "question_id": "tutorial-02",
+      "kind": "phrasing",
+      "text": "Please begin by looking at slide four.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/tutorial-02-p3.mp3",
+          "sha256": "ca9ef6ac6f041fa53a2eda51db2d056f4ef52b7ccd30e4974528ab6a58521c2e"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/tutorial-02-p3.mp3",
+          "sha256": "e7657a90baaee4752e43bb328e5a424369eaaa9f28dc4431bea3314cb5a85672"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-tutorial.tutorial-02.p3.mp3",
+        "question_id": "tutorial-02",
+        "kind": "phrasing",
+        "text": "Please begin by looking at slide four.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/tutorial-02-p3.mp3",
+            "sha256": "ca9ef6ac6f041fa53a2eda51db2d056f4ef52b7ccd30e4974528ab6a58521c2e"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/tutorial-02-p3.mp3",
+            "sha256": "e7657a90baaee4752e43bb328e5a424369eaaa9f28dc4431bea3314cb5a85672"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/tutorial-02-fast.mp3",
+        "sha256": "e57dab703779e1017c58e497e8a87aeee607e7e311038abf81c27a01fe3eae5c",
+        "derived_from_dry_sha256": "b9c051c693849eb4c149fa54f494e92790d2cbaa7e3e7629469f1901fe2a63da",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "e57dab703779e1017c58e497e8a87aeee607e7e311038abf81c27a01fe3eae5c",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-tutorial.tutorial-03.p1.mp3",
+      "question_id": "tutorial-03",
+      "kind": "phrasing",
+      "text": "Submit your assignment through the student portal.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-03-p1.mp3",
+        "sha256": "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-03.p2.mp3",
+      "question_id": "tutorial-03",
+      "kind": "phrasing",
+      "text": "Upload your assignment to the student portal.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-03-p2.mp3",
+        "sha256": "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-03.p3.mp3",
+      "question_id": "tutorial-03",
+      "kind": "phrasing",
+      "text": "Please hand in your assignment via the student portal.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/tutorial-03-p3.mp3",
+          "sha256": "c2a741c258ae22b07ff39e200448c49207043fc51ff1dc5567578ebc44096274"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/tutorial-03-p3.mp3",
+          "sha256": "b7927bd1b2ea1a8727c84feb401103621ec23b893028d4f64e21e1101873a4a1"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-tutorial.tutorial-03.p3.mp3",
+        "question_id": "tutorial-03",
+        "kind": "phrasing",
+        "text": "Please hand in your assignment via the student portal.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/tutorial-03-p3.mp3",
+            "sha256": "c2a741c258ae22b07ff39e200448c49207043fc51ff1dc5567578ebc44096274"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/tutorial-03-p3.mp3",
+            "sha256": "b7927bd1b2ea1a8727c84feb401103621ec23b893028d4f64e21e1101873a4a1"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/tutorial-03-fast.mp3",
+        "sha256": "ce0cf38cb02c6961d7cf42b4c435aef96e5c6cf2b9fcdf5dde8f917940c1ef01",
+        "derived_from_dry_sha256": "88679d85a552927f3cac1e4ee592d2817abc429d85a6c1886ffd0570fae440b3",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "ce0cf38cb02c6961d7cf42b4c435aef96e5c6cf2b9fcdf5dde8f917940c1ef01",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-tutorial.tutorial-04.p1.mp3",
+      "question_id": "tutorial-04",
+      "kind": "phrasing",
+      "text": "It's due Friday at five p.m.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-04-p1.mp3",
+        "sha256": "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-04.p2.mp3",
+      "question_id": "tutorial-04",
+      "kind": "phrasing",
+      "text": "The deadline is five p.m. on Friday.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-04-p2.mp3",
+        "sha256": "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-04.p3.mp3",
+      "question_id": "tutorial-04",
+      "kind": "phrasing",
+      "text": "Please submit it by five on Friday afternoon.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/tutorial-04-p3.mp3",
+          "sha256": "bf7da5e0911a90653c1f5b6bc49c39fff12ea7f18c07d912f5a7ffe0e7932d95"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/tutorial-04-p3.mp3",
+          "sha256": "c013b44e1be1b34e566e1e0a0cfc216be5e5265fc19523befd561d9459d67381"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-tutorial.tutorial-04.p3.mp3",
+        "question_id": "tutorial-04",
+        "kind": "phrasing",
+        "text": "Please submit it by five on Friday afternoon.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/tutorial-04-p3.mp3",
+            "sha256": "bf7da5e0911a90653c1f5b6bc49c39fff12ea7f18c07d912f5a7ffe0e7932d95"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/tutorial-04-p3.mp3",
+            "sha256": "c013b44e1be1b34e566e1e0a0cfc216be5e5265fc19523befd561d9459d67381"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/tutorial-04-fast.mp3",
+        "sha256": "a9883770b458fd1e14045963d215df5b7de12b4a37134ee179d46049a5af2ea0",
+        "derived_from_dry_sha256": "c8d9b947fe2cc449be90ddbc328b380fcb766c076026a96a8247e431ebae2662",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "a9883770b458fd1e14045963d215df5b7de12b4a37134ee179d46049a5af2ea0",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-tutorial.tutorial-04.response.mp3",
+      "question_id": "tutorial-04",
+      "kind": "response",
+      "text": "Friday, five p.m.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-04-reply.mp3",
+        "sha256": "5c321bbeff0de7857b30029cde0fbf23348885e7c67a123c150eb89aeb49068c"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-05.p1.mp3",
+      "question_id": "tutorial-05",
+      "kind": "phrasing",
+      "text": "If you need an extension, use the extension application in the portal.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-05-p1.mp3",
+        "sha256": "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-05.p2.mp3",
+      "question_id": "tutorial-05",
+      "kind": "phrasing",
+      "text": "Apply for an extension through the portal if you need one.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-05-p2.mp3",
+        "sha256": "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-05.p3.mp3",
+      "question_id": "tutorial-05",
+      "kind": "phrasing",
+      "text": "Need an extension? Submit an extension application in the portal.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/tutorial-05-p3.mp3",
+          "sha256": "7df5ce600ccddb3d5fcf4f7ae9edc165332ae2132e40afb0cf988e94268864d8"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/tutorial-05-p3.mp3",
+          "sha256": "fbea6e69476f5f16c0904957d27c202a5e393b93832fb50f799ab5e035e3b9ef"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-tutorial.tutorial-05.p3.mp3",
+        "question_id": "tutorial-05",
+        "kind": "phrasing",
+        "text": "Need an extension? Submit an extension application in the portal.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/tutorial-05-p3.mp3",
+            "sha256": "7df5ce600ccddb3d5fcf4f7ae9edc165332ae2132e40afb0cf988e94268864d8"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/tutorial-05-p3.mp3",
+            "sha256": "fbea6e69476f5f16c0904957d27c202a5e393b93832fb50f799ab5e035e3b9ef"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/tutorial-05-fast.mp3",
+        "sha256": "c8b129ed428e2cb28c24fd0460e94d2e3af3d45925606fc54d23b89a0adbebad",
+        "derived_from_dry_sha256": "77a5bd5b8708dfb147c20089570994c8986848b08bca2a4df734831fdd08be2e",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "c8b129ed428e2cb28c24fd0460e94d2e3af3d45925606fc54d23b89a0adbebad",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-tutorial.tutorial-06.p1.mp3",
+      "question_id": "tutorial-06",
+      "kind": "phrasing",
+      "text": "Is Lin here?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-06-p1.mp3",
+        "sha256": "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-06.p2.mp3",
+      "question_id": "tutorial-06",
+      "kind": "phrasing",
+      "text": "Lin, are you here?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-06-p2.mp3",
+        "sha256": "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265"
+      }
+    },
+    {
+      "media_id": "au-tutorial.tutorial-06.p3.mp3",
+      "question_id": "tutorial-06",
+      "kind": "phrasing",
+      "text": "Is Lin present today?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/tutorial-06-p3.mp3",
+          "sha256": "e168352a14afb74057ea9f5968a324dd086e41f0d053c0c0a786e692ed821be2"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/tutorial-06-p3.mp3",
+          "sha256": "82de0491dfe81922f732c153e1ae65d1f8d8db9ec42dfdf92f62fe5145cbfb95"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-tutorial.tutorial-06.p3.mp3",
+        "question_id": "tutorial-06",
+        "kind": "phrasing",
+        "text": "Is Lin present today?",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/tutorial-06-p3.mp3",
+            "sha256": "e168352a14afb74057ea9f5968a324dd086e41f0d053c0c0a786e692ed821be2"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/tutorial-06-p3.mp3",
+            "sha256": "82de0491dfe81922f732c153e1ae65d1f8d8db9ec42dfdf92f62fe5145cbfb95"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/tutorial-06-fast.mp3",
+        "sha256": "56dddd6ff683e653ac37b1d09714f578a5a47a18c53e70f250410354afa6f533",
+        "derived_from_dry_sha256": "ac26e53ce6d723ccce7cbcb6ff884002db97c72f3555921db0cd2bd29f4b8be9",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "56dddd6ff683e653ac37b1d09714f578a5a47a18c53e70f250410354afa6f533",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-tutorial.tutorial-06.response.mp3",
+      "question_id": "tutorial-06",
+      "kind": "response",
+      "text": "Here.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/tutorial-06-reply.mp3",
+        "sha256": "e696f086e573c6c652de6dc8ebf9e9f77e7171f0ba455a07b3f28845952a9b13"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-01.p1.mp3",
+      "question_id": "cafe-01",
+      "kind": "phrasing",
+      "text": "Can I get a large flat white?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-01-p1.mp3",
+        "sha256": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-01.p2.mp3",
+      "question_id": "cafe-01",
+      "kind": "phrasing",
+      "text": "A large flat white, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-01-p2.mp3",
+        "sha256": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-01.p3.mp3",
+      "question_id": "cafe-01",
+      "kind": "phrasing",
+      "text": "Could I have a large flat white?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/cafe-01-p3.mp3",
+          "sha256": "31a4572c42441b3031264d27d319d30ff5248aedec6e0d5f09e9df366ca30618"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/cafe-01-p3.mp3",
+          "sha256": "2db0458ebadbab3675a2de8b2aa03c3f809f20ef2b87fcb28038fda72fa3eecb"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/cafe-01-p3.mp3",
+          "sha256": "688d6a6d4e75a07552721215bd7404ecfd9906458f249842ad1a8ae9c4e8d1a0"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-cafe-barista-shift.cafe-01.p3.mp3",
+        "question_id": "cafe-01",
+        "kind": "phrasing",
+        "text": "Could I have a large flat white?",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/cafe-01-p3.mp3",
+            "sha256": "31a4572c42441b3031264d27d319d30ff5248aedec6e0d5f09e9df366ca30618"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/cafe-01-p3.mp3",
+            "sha256": "2db0458ebadbab3675a2de8b2aa03c3f809f20ef2b87fcb28038fda72fa3eecb"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/cafe-01-p3.mp3",
+            "sha256": "688d6a6d4e75a07552721215bd7404ecfd9906458f249842ad1a8ae9c4e8d1a0"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/cafe-01-fast.mp3",
+        "sha256": "8756c40dad5620bfe12bccd9a62fa424131f4f8ed97d2b239a4036684ef9e624",
+        "derived_from_dry_sha256": "881e74104cd20a5aaf4cd8c6775eb5bdfa66a0b6f548898b2b43e530b21bfde7",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "8756c40dad5620bfe12bccd9a62fa424131f4f8ed97d2b239a4036684ef9e624",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-01.response.mp3",
+      "question_id": "cafe-01",
+      "kind": "response",
+      "text": "A large flat white.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-01-reply.mp3",
+        "sha256": "71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-02.p1.mp3",
+      "question_id": "cafe-02",
+      "kind": "phrasing",
+      "text": "Oat milk, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-02-p1.mp3",
+        "sha256": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-02.p2.mp3",
+      "question_id": "cafe-02",
+      "kind": "phrasing",
+      "text": "Could I have that with oat milk?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-02-p2.mp3",
+        "sha256": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-02.p3.mp3",
+      "question_id": "cafe-02",
+      "kind": "phrasing",
+      "text": "Make that with oat milk, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/cafe-02-p3.mp3",
+          "sha256": "57fdb2fb29f9f0283935276f74afb6f8ef90ac8f8f57063268781246aff35318"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/cafe-02-p3.mp3",
+          "sha256": "dbe3ecfd297216ded5788fc4057028f43aa9bdc9e2f490f434f511af0253781e"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/cafe-02-p3.mp3",
+          "sha256": "9ded787094f4c90426cbf53f94f6426b12663c4220917971f459741ce65dafc0"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-cafe-barista-shift.cafe-02.p3.mp3",
+        "question_id": "cafe-02",
+        "kind": "phrasing",
+        "text": "Make that with oat milk, please.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/cafe-02-p3.mp3",
+            "sha256": "57fdb2fb29f9f0283935276f74afb6f8ef90ac8f8f57063268781246aff35318"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/cafe-02-p3.mp3",
+            "sha256": "dbe3ecfd297216ded5788fc4057028f43aa9bdc9e2f490f434f511af0253781e"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/cafe-02-p3.mp3",
+            "sha256": "9ded787094f4c90426cbf53f94f6426b12663c4220917971f459741ce65dafc0"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/cafe-02-fast.mp3",
+        "sha256": "6c57c3fb1e81600cb7bca0ef9ff09383e9d8756fb4941cbf665fcd3223085dd6",
+        "derived_from_dry_sha256": "cf122d1afd086e6f996c359c73512cac3e65e27302bebc4b3699adbbb16bc999",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "6c57c3fb1e81600cb7bca0ef9ff09383e9d8756fb4941cbf665fcd3223085dd6",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-02.response.mp3",
+      "question_id": "cafe-02",
+      "kind": "response",
+      "text": "With oat milk.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-02-reply.mp3",
+        "sha256": "727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-03.p1.mp3",
+      "question_id": "cafe-03",
+      "kind": "phrasing",
+      "text": "Extra hot, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-03-p1.mp3",
+        "sha256": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-03.p2.mp3",
+      "question_id": "cafe-03",
+      "kind": "phrasing",
+      "text": "Could you make it extra hot?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-03-p2.mp3",
+        "sha256": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-03.p3.mp3",
+      "question_id": "cafe-03",
+      "kind": "phrasing",
+      "text": "Can I have that extra hot?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/cafe-03-p3.mp3",
+          "sha256": "3714809dc38f640996fe11579e6b25c171f71df951f331fc3c896abdd1b580c1"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/cafe-03-p3.mp3",
+          "sha256": "2e4b64bab0b724a87731f30b562e694ecf13aa30fdb28c36420f675e9fa804b3"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/cafe-03-p3.mp3",
+          "sha256": "e1a1feb73f395424c52ac426242713241dfdef613b135b981d837b413aa8f681"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-cafe-barista-shift.cafe-03.p3.mp3",
+        "question_id": "cafe-03",
+        "kind": "phrasing",
+        "text": "Can I have that extra hot?",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/cafe-03-p3.mp3",
+            "sha256": "3714809dc38f640996fe11579e6b25c171f71df951f331fc3c896abdd1b580c1"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/cafe-03-p3.mp3",
+            "sha256": "2e4b64bab0b724a87731f30b562e694ecf13aa30fdb28c36420f675e9fa804b3"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/cafe-03-p3.mp3",
+            "sha256": "e1a1feb73f395424c52ac426242713241dfdef613b135b981d837b413aa8f681"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/cafe-03-fast.mp3",
+        "sha256": "50d7cbfadb0f5dcda9e63a81b9ad2b4fc4b941ee47349dddab1831e750503d6e",
+        "derived_from_dry_sha256": "9593319d88eba583bd637d3c0e0586b9dd3abbc6b2a8473f56c517720689f17a",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "50d7cbfadb0f5dcda9e63a81b9ad2b4fc4b941ee47349dddab1831e750503d6e",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-03.response.mp3",
+      "question_id": "cafe-03",
+      "kind": "response",
+      "text": "Extra hot.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-03-reply.mp3",
+        "sha256": "417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-04.p1.mp3",
+      "question_id": "cafe-04",
+      "kind": "phrasing",
+      "text": "Takeaway, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-04-p1.mp3",
+        "sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-04.p2.mp3",
+      "question_id": "cafe-04",
+      "kind": "phrasing",
+      "text": "I'll take it away.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-04-p2.mp3",
+        "sha256": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-04.p3.mp3",
+      "question_id": "cafe-04",
+      "kind": "phrasing",
+      "text": "Can I get that to take away?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/cafe-04-p3.mp3",
+          "sha256": "c6d7c454a371c5dc525000ce5e9df12d0edab661652a08e7cab59065915d84af"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/cafe-04-p3.mp3",
+          "sha256": "10cfb7fb3a21e60dc35d419a4158e0412f6c081ffacbb8278d9a58a00b8c6146"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/cafe-04-p3.mp3",
+          "sha256": "b17cac5cc53b338defe0b04002b4ca403cf10373ed94cbc8bebf1a48b63c94b3"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-cafe-barista-shift.cafe-04.p3.mp3",
+        "question_id": "cafe-04",
+        "kind": "phrasing",
+        "text": "Can I get that to take away?",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/cafe-04-p3.mp3",
+            "sha256": "c6d7c454a371c5dc525000ce5e9df12d0edab661652a08e7cab59065915d84af"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/cafe-04-p3.mp3",
+            "sha256": "10cfb7fb3a21e60dc35d419a4158e0412f6c081ffacbb8278d9a58a00b8c6146"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/cafe-04-p3.mp3",
+            "sha256": "b17cac5cc53b338defe0b04002b4ca403cf10373ed94cbc8bebf1a48b63c94b3"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/cafe-04-fast.mp3",
+        "sha256": "70d75553e8cf98e19efc7ee0e61e4ba61cc4c4fe9dee70270abfaadb209f6a10",
+        "derived_from_dry_sha256": "650f171f4f1597fe78904da935dbe092f011bcb8abce105111a63db6baca0127",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "70d75553e8cf98e19efc7ee0e61e4ba61cc4c4fe9dee70270abfaadb209f6a10",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-04.response.mp3",
+      "question_id": "cafe-04",
+      "kind": "response",
+      "text": "Takeaway.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-04-reply.mp3",
+        "sha256": "8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-05.p1.mp3",
+      "question_id": "cafe-05",
+      "kind": "phrasing",
+      "text": "Sam.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-05-p1.mp3",
+        "sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-05.p2.mp3",
+      "question_id": "cafe-05",
+      "kind": "phrasing",
+      "text": "It's Sam.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-05-p2.mp3",
+        "sha256": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-05.p3.mp3",
+      "question_id": "cafe-05",
+      "kind": "phrasing",
+      "text": "The name's Sam.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/cafe-05-p3.mp3",
+          "sha256": "8afb5803c998b0278f38316ecdd34a52b4aa4387807080e3910910a1a82d59a7"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/cafe-05-p3.mp3",
+          "sha256": "f311665e7b6b1b7b2fe54e3319e853055f1310debb41cf1d414e91f13b4dd149"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/cafe-05-p3.mp3",
+          "sha256": "5db972f154ebbe1c550cedc3568b5966f71b71487430720f9f702965363f4307"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-cafe-barista-shift.cafe-05.p3.mp3",
+        "question_id": "cafe-05",
+        "kind": "phrasing",
+        "text": "The name's Sam.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/cafe-05-p3.mp3",
+            "sha256": "8afb5803c998b0278f38316ecdd34a52b4aa4387807080e3910910a1a82d59a7"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/cafe-05-p3.mp3",
+            "sha256": "f311665e7b6b1b7b2fe54e3319e853055f1310debb41cf1d414e91f13b4dd149"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/cafe-05-p3.mp3",
+            "sha256": "5db972f154ebbe1c550cedc3568b5966f71b71487430720f9f702965363f4307"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/cafe-05-fast.mp3",
+        "sha256": "d5d5ce2c4f834e45b0f0a08e438089fe5ac94d7d0644df4b6df374b1f67275a4",
+        "derived_from_dry_sha256": "c6fe928ca56ce43bd4d63c007b7825d363925db78a173e110ae719dc18f13428",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "d5d5ce2c4f834e45b0f0a08e438089fe5ac94d7d0644df4b6df374b1f67275a4",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-05.response.mp3",
+      "question_id": "cafe-05",
+      "kind": "response",
+      "text": "Sam, thanks.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-05-reply.mp3",
+        "sha256": "4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-06.p1.mp3",
+      "question_id": "cafe-06",
+      "kind": "phrasing",
+      "text": "I'll pay by card.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-06-p1.mp3",
+        "sha256": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-06.p2.mp3",
+      "question_id": "cafe-06",
+      "kind": "phrasing",
+      "text": "Card, please.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-06-p2.mp3",
+        "sha256": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92"
+      }
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-06.p3.mp3",
+      "question_id": "cafe-06",
+      "kind": "phrasing",
+      "text": "Can I pay with card?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/cafe-06-p3.mp3",
+          "sha256": "54c96cb9660d684e2ca4cd238faea5f2d7236a1bfbdd728a545fb0b38b5aa45a"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/cafe-06-p3.mp3",
+          "sha256": "ea1a1e4da20a859524d82c1c9201c4a3cb659017912b88073bec39d1f064a606"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/cafe-06-p3.mp3",
+          "sha256": "4f76894e93232fef43ed991b647be6f08ba28b4d9d2a8a45dbcbf1d57325b25e"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-cafe-barista-shift.cafe-06.p3.mp3",
+        "question_id": "cafe-06",
+        "kind": "phrasing",
+        "text": "Can I pay with card?",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/cafe-06-p3.mp3",
+            "sha256": "54c96cb9660d684e2ca4cd238faea5f2d7236a1bfbdd728a545fb0b38b5aa45a"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/cafe-06-p3.mp3",
+            "sha256": "ea1a1e4da20a859524d82c1c9201c4a3cb659017912b88073bec39d1f064a606"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/cafe-06-p3.mp3",
+            "sha256": "4f76894e93232fef43ed991b647be6f08ba28b4d9d2a8a45dbcbf1d57325b25e"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/cafe-06-fast.mp3",
+        "sha256": "a93dabf0a7fa413509c4f2bce88e5e3b8cfbabce42e05359913abe67d3028391",
+        "derived_from_dry_sha256": "1a5f60919a0df1c46e894323eaadbefb5d76b70217aff52f7f803dd856b8318e",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "a93dabf0a7fa413509c4f2bce88e5e3b8cfbabce42e05359913abe67d3028391",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-cafe-barista-shift.cafe-06.response.mp3",
+      "question_id": "cafe-06",
+      "kind": "response",
+      "text": "Sure.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/cafe-06-reply.mp3",
+        "sha256": "d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-01.p1.mp3",
+      "question_id": "airport-01",
+      "kind": "phrasing",
+      "text": "Tap your card to enter.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-01-p1.mp3",
+        "sha256": "feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-01.p2.mp3",
+      "question_id": "airport-01",
+      "kind": "phrasing",
+      "text": "Please tap on at the gate.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-01-p2.mp3",
+        "sha256": "a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-01.p3.mp3",
+      "question_id": "airport-01",
+      "kind": "phrasing",
+      "text": "Tap your card at the reader to go in.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/airport-01-p3.mp3",
+          "sha256": "965e2ca85d0a6c8e3217350f250551c0601141237b60762fa11bd229de8fca12"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/airport-01-p3.mp3",
+          "sha256": "8873d0f7cf13309480ad826808dcea4fca0cd424de9eee656ae396d654f59ffb"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/airport-01-p3.mp3",
+          "sha256": "9e710f264f6c5c806417496b9d60b07f032bc5257f31e1b18d3701a88f051e8e"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-airport-train.airport-01.p3.mp3",
+        "question_id": "airport-01",
+        "kind": "phrasing",
+        "text": "Tap your card at the reader to go in.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/airport-01-p3.mp3",
+            "sha256": "965e2ca85d0a6c8e3217350f250551c0601141237b60762fa11bd229de8fca12"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/airport-01-p3.mp3",
+            "sha256": "8873d0f7cf13309480ad826808dcea4fca0cd424de9eee656ae396d654f59ffb"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/airport-01-p3.mp3",
+            "sha256": "9e710f264f6c5c806417496b9d60b07f032bc5257f31e1b18d3701a88f051e8e"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/airport-01-fast.mp3",
+        "sha256": "a469c516788a3ff9422d3f734e4ec8bfd1ed23f34ecedc9c9e9ed96650a86ce5",
+        "derived_from_dry_sha256": "347c7d49082bb1f76d7f0ca9256426aead000abf1868b3fb7fa88192c03e041c",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "a469c516788a3ff9422d3f734e4ec8bfd1ed23f34ecedc9c9e9ed96650a86ce5",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-airport-train.airport-02.p1.mp3",
+      "question_id": "airport-02",
+      "kind": "phrasing",
+      "text": "For this trip, there's a station access fee on top of the train fare.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "facts_proposal_v3_replacement",
+      "candidate_status": "not_listened_not_final",
+      "obsolete_prior": {
+        "file": "assets/audio-v3/airport-02-p1.mp3",
+        "sha256": "e40674fcb4abb4eec92d8268e4ade8a81aa5ff28b9510d7741088e5a2b2eaba2"
+      },
+      "candidate": {
+        "file": "ambient-candidates/airport02-facts-v3/airport-02-p1-facts-v3-voice.mp3",
+        "sha256": "37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-02.p2.mp3",
+      "question_id": "airport-02",
+      "kind": "phrasing",
+      "text": "For your trip, the airport station fee is extra to the train fare.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "facts_proposal_v3_replacement",
+      "candidate_status": "not_listened_not_final",
+      "obsolete_prior": {
+        "file": "assets/audio-v3/airport-02-p2.mp3",
+        "sha256": "17118cb26c4d1462c4b7bbfe9ae12873c289fc12101558383c14eb5f7ac07833"
+      },
+      "candidate": {
+        "file": "ambient-candidates/airport02-facts-v3/airport-02-p2-facts-v3-voice.mp3",
+        "sha256": "a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-02.p3.mp3",
+      "question_id": "airport-02",
+      "kind": "phrasing",
+      "text": "This trip also has an airport station access fee on top of the fare.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "facts_proposal_v3_replacement",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "obsolete_prior": {
+        "file": "assets/audio-v3/airport-02-p3.mp3",
+        "sha256": "bd93354472f5f73840861946eef67e09f939e2d069b10788608602787b6255b7"
+      },
+      "obsolete_comparison_files": [
+        {
+          "file": "assets/audio-v3-scene-beds/airport-02-p3.mp3",
+          "sha256": "39d4446d2cfb480fc1d4d136858e8d6a76b04acaeccab1837ea833ec8f856f90"
+        },
+        {
+          "file": "ambient-candidates/mix/airport-02-p3.mp3",
+          "sha256": "44dfa0dda592c79c9875390402fbbf8d261f3f12aa18bdef5e1cc9bbf5d131ab"
+        }
+      ],
+      "dry_voice_candidate": {
+        "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-voice.mp3",
+        "sha256": "57620c3613105dcd921ba2e29912324059d79e475938d6cfa6bce8771a5ba340"
+      },
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "synthetic-placeholder",
+          "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-synthetic-placeholder.mp3",
+          "sha256": "5e855036c9f53b1ece0d19e11aecc4f34b7308912ba15410aff59f6e9b6bf295"
+        },
+        {
+          "kind": "station-tampere",
+          "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-station-tampere.mp3",
+          "sha256": "c9a173345dac24742a9134e978ae2a727d43c061f41cefcaf9bb1774dd06d9dc"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-airport-train.airport-02.p3.mp3",
+        "question_id": "airport-02",
+        "kind": "phrasing",
+        "text": "This trip also has an airport station access fee on top of the fare.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "facts_proposal_v3_replacement",
+        "candidate_status": "not_listened_not_final",
+        "obsolete_prior": {
+          "file": "assets/audio-v3/airport-02-p3.mp3",
+          "sha256": "bd93354472f5f73840861946eef67e09f939e2d069b10788608602787b6255b7"
+        },
+        "obsolete_comparison_files": [
+          {
+            "file": "assets/audio-v3-scene-beds/airport-02-p3.mp3",
+            "sha256": "39d4446d2cfb480fc1d4d136858e8d6a76b04acaeccab1837ea833ec8f856f90"
+          },
+          {
+            "file": "ambient-candidates/mix/airport-02-p3.mp3",
+            "sha256": "44dfa0dda592c79c9875390402fbbf8d261f3f12aa18bdef5e1cc9bbf5d131ab"
+          }
+        ],
+        "dry_voice_candidate": {
+          "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-voice.mp3",
+          "sha256": "57620c3613105dcd921ba2e29912324059d79e475938d6cfa6bce8771a5ba340"
+        },
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "synthetic-placeholder",
+            "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-synthetic-placeholder.mp3",
+            "sha256": "5e855036c9f53b1ece0d19e11aecc4f34b7308912ba15410aff59f6e9b6bf295"
+          },
+          {
+            "kind": "station-tampere",
+            "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-station-tampere.mp3",
+            "sha256": "c9a173345dac24742a9134e978ae2a727d43c061f41cefcaf9bb1774dd06d9dc"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/airport-02-fast.mp3",
+        "sha256": "8247906ef9ac1f4ef9fd34f254cca675a19e68a5bf4e0591f5ed33c555c61bd9",
+        "derived_from_dry_sha256": "57620c3613105dcd921ba2e29912324059d79e475938d6cfa6bce8771a5ba340",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "8247906ef9ac1f4ef9fd34f254cca675a19e68a5bf4e0591f5ed33c555c61bd9",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-airport-train.airport-02.response.mp3",
+      "question_id": "airport-02",
+      "kind": "response",
+      "text": "I understand.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-02-reply.mp3",
+        "sha256": "0e6e41db5bfd7de8ca720df0b90bab6790f107d166eb5dfaa5eb989fb5c3dbf4"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-03.p1.mp3",
+      "question_id": "airport-03",
+      "kind": "phrasing",
+      "text": "Where are you travelling to?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-03-p1.mp3",
+        "sha256": "d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-03.p2.mp3",
+      "question_id": "airport-03",
+      "kind": "phrasing",
+      "text": "Which station are you going to?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-03-p2.mp3",
+        "sha256": "684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-03.p3.mp3",
+      "question_id": "airport-03",
+      "kind": "phrasing",
+      "text": "Where would you like to go?",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/airport-03-p3.mp3",
+          "sha256": "90d3c90162e9f499af7f9e476c870f5b5d7f481a72884956ed72676b9ba05924"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/airport-03-p3.mp3",
+          "sha256": "37c9a0df902031fa422e99d7efcb50d0092a52a259518faffe91ad1ce2e8114c"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/airport-03-p3.mp3",
+          "sha256": "7e27800b98f2c107a135b0ac86c2acea4130bc6ff64c93ddefe7258f79b5a129"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-airport-train.airport-03.p3.mp3",
+        "question_id": "airport-03",
+        "kind": "phrasing",
+        "text": "Where would you like to go?",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/airport-03-p3.mp3",
+            "sha256": "90d3c90162e9f499af7f9e476c870f5b5d7f481a72884956ed72676b9ba05924"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/airport-03-p3.mp3",
+            "sha256": "37c9a0df902031fa422e99d7efcb50d0092a52a259518faffe91ad1ce2e8114c"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/airport-03-p3.mp3",
+            "sha256": "7e27800b98f2c107a135b0ac86c2acea4130bc6ff64c93ddefe7258f79b5a129"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/airport-03-fast.mp3",
+        "sha256": "c25daba35ddd83974b68128b5d280a91369072ad99f315e9b0e531906e17dc40",
+        "derived_from_dry_sha256": "b6853269c10b86cab44d78787c8b115164f90677703424c21ce318dc46fb2bf7",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "c25daba35ddd83974b68128b5d280a91369072ad99f315e9b0e531906e17dc40",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-airport-train.airport-03.response.mp3",
+      "question_id": "airport-03",
+      "kind": "response",
+      "text": "Parramatta.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-03-reply.mp3",
+        "sha256": "f7129f521b9af02aa1bfd52cdb88419d22d230133a966295a2d7830514bb8a4b"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-04.p1.mp3",
+      "question_id": "airport-04",
+      "kind": "phrasing",
+      "text": "Change trains at Central.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-04-p1.mp3",
+        "sha256": "3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-04.p2.mp3",
+      "question_id": "airport-04",
+      "kind": "phrasing",
+      "text": "You'll need to change at Central.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-04-p2.mp3",
+        "sha256": "0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-04.p3.mp3",
+      "question_id": "airport-04",
+      "kind": "phrasing",
+      "text": "At Central, transfer to the other train.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/airport-04-p3.mp3",
+          "sha256": "bf2d278c01e657c010507310959c92a1cbca728e15f72fc817f98579071a1c89"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/airport-04-p3.mp3",
+          "sha256": "84023cb16fa32cfd62e13dac136f42aae538105d00e668712763aa95dd7161fa"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/airport-04-p3.mp3",
+          "sha256": "0af359ff76e276a271dc47f3be398c00cb80f4655d2a4a83f50f9d99658b81fd"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-airport-train.airport-04.p3.mp3",
+        "question_id": "airport-04",
+        "kind": "phrasing",
+        "text": "At Central, transfer to the other train.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/airport-04-p3.mp3",
+            "sha256": "bf2d278c01e657c010507310959c92a1cbca728e15f72fc817f98579071a1c89"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/airport-04-p3.mp3",
+            "sha256": "84023cb16fa32cfd62e13dac136f42aae538105d00e668712763aa95dd7161fa"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/airport-04-p3.mp3",
+            "sha256": "0af359ff76e276a271dc47f3be398c00cb80f4655d2a4a83f50f9d99658b81fd"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/airport-04-fast.mp3",
+        "sha256": "42ac1b2a4389ff8416ab9ad395e35473e60581399024dfb8e3685c843d0dfbf3",
+        "derived_from_dry_sha256": "8dc84f291a7cc4c18bce0ee1bb9382e3b2400de1be8a912e6e25c66368aab77c",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "42ac1b2a4389ff8416ab9ad395e35473e60581399024dfb8e3685c843d0dfbf3",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    },
+    {
+      "media_id": "au-airport-train.airport-04.response.mp3",
+      "question_id": "airport-04",
+      "kind": "response",
+      "text": "Change at Central.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-04-reply.mp3",
+        "sha256": "32255efb2f3baac5dcac687fdd64d5b50acde6513114d49643ebbf5fb8c67f47"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-05.p1.mp3",
+      "question_id": "airport-05",
+      "kind": "phrasing",
+      "text": "Remember to tap off when you leave the station.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-05-p1.mp3",
+        "sha256": "9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-05.p2.mp3",
+      "question_id": "airport-05",
+      "kind": "phrasing",
+      "text": "Tap off at the exit gate.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "rate": 1.0,
+      "source_version": "v3_inherited",
+      "candidate_status": "not_listened_not_final",
+      "candidate": {
+        "file": "assets/audio-v3/airport-05-p2.mp3",
+        "sha256": "3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3"
+      }
+    },
+    {
+      "media_id": "au-airport-train.airport-05.p3.mp3",
+      "question_id": "airport-05",
+      "kind": "phrasing",
+      "text": "Don't forget to tap off as you exit.",
+      "language": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_version": "v3_inherited",
+      "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+      "mix_selection": "unselected",
+      "mix_candidates": [
+        {
+          "kind": "existing_synthetic_placeholder",
+          "file": "assets/audio-v3/airport-05-p3.mp3",
+          "sha256": "6270b1372dc0a95508bfe88e53ce5fe66a2d6d5f42a4f4b66e4e7c983ed5222f"
+        },
+        {
+          "kind": "existing_synthetic_scene_bed",
+          "file": "assets/audio-v3-scene-beds/airport-05-p3.mp3",
+          "sha256": "573b5f30a093dd310b22de8c6bc31847c5fccdcc74e76b207fc5583a5c252f56"
+        },
+        {
+          "kind": "unverified_real_world_ambient_candidate",
+          "file": "ambient-candidates/mix/airport-05-p3.mp3",
+          "sha256": "464a82c5bbfe33ab1930c46425805845d3d968e0a7e7289434eba4f06d1ec159"
+        }
+      ],
+      "previous_v3_entry": {
+        "media_id": "au-airport-train.airport-05.p3.mp3",
+        "question_id": "airport-05",
+        "kind": "phrasing",
+        "text": "Don't forget to tap off as you exit.",
+        "language": "en-AU",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "rate": 1.25,
+        "source_version": "v3_inherited",
+        "candidate_status": "not_listened_not_final",
+        "mix_selection": "unselected",
+        "mix_candidates": [
+          {
+            "kind": "existing_synthetic_placeholder",
+            "file": "assets/audio-v3/airport-05-p3.mp3",
+            "sha256": "6270b1372dc0a95508bfe88e53ce5fe66a2d6d5f42a4f4b66e4e7c983ed5222f"
+          },
+          {
+            "kind": "existing_synthetic_scene_bed",
+            "file": "assets/audio-v3-scene-beds/airport-05-p3.mp3",
+            "sha256": "573b5f30a093dd310b22de8c6bc31847c5fccdcc74e76b207fc5583a5c252f56"
+          },
+          {
+            "kind": "unverified_real_world_ambient_candidate",
+            "file": "ambient-candidates/mix/airport-05-p3.mp3",
+            "sha256": "464a82c5bbfe33ab1930c46425805845d3d968e0a7e7289434eba4f06d1ec159"
+          }
+        ]
+      },
+      "user_accepted_fast_dry": {
+        "file": "fast-audio-revision/airport-05-fast.mp3",
+        "sha256": "ab28bbd129888d2a6b07c45b90c5cfc92df69e0b3712f43196c5898af73cc593",
+        "derived_from_dry_sha256": "1bc96bfa67dc117c263c51125c061a111d5a0762a177d54a264a5928f6533e36",
+        "filter": "atempo=1.25",
+        "ambience": false,
+        "user_review_status": "accepted",
+        "user_review_note": "",
+        "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+        "user_review_file_sha256": "ab28bbd129888d2a6b07c45b90c5cfc92df69e0b3712f43196c5898af73cc593",
+        "scope": "user accepted this fast dry candidate only; not a final mix or release"
+      },
+      "prior_mix_candidates_status": "historical, not accepted as final mix"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+  "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+  "files": {
+    "background.png": "f6cac1f2fec6f159fdadf397e9b425261492494433096da88d0b3af0fbad27a3",
+    "roster.png": "d91facdafa38832c5da7a792aa7da021b0ba49bd4f439be299a5d3cd42fc2ca6",
+    "read-roster-screen1.svg": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+    "read-roster-screen2.svg": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+    "read-roster-screen3.svg": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966",
+    "index.html": "8a09add03a7ee7915c3416dbbe532ec7a494c697a485ee0fdc4ff50c2abe3acb",
+    "app.js": "e3332820f64d0a771349f95934d52531167daff3680e99a144fc43fe6b516b5f",
+    "data.json": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0"
+  },
+  "versions": {
+    "shift-requests.submit": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+    "shift-requests.day": "760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90",
+    "shift-requests.cover": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+    "shift-requests.advance": "cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3",
+    "shift-requests.phone": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+    "shift-requests.roster": "a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a",
+    "shift-requests.read-roster": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39"
+  }
+}

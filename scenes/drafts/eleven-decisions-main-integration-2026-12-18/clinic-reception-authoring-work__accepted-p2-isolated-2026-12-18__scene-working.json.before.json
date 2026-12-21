@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 3,
+  "id": "clinic-reception",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "clinic-reception.first-visit",
+      "goal": {
+        "en": "You are at the clinic reception. A staff member speaks.",
+        "zh-Hans": "你在诊所前台，工作人员开始说话。",
+        "zh-Hant": "你在診所櫃台，職員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether this is your first visit",
+            "zh-Hans": "问是否第一次来",
+            "zh-Hant": "問是否第一次來"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you paid",
+            "zh-Hans": "问是否已付款",
+            "zh-Hant": "問是否已付費"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether to view a room",
+            "zh-Hans": "问是否要看房",
+            "zh-Hant": "問是否要看房"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "当院は初めてですか。",
+          "id": "clinic-reception.first-visit.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.first-visit.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "こちらのクリニックは初めてですか。",
+          "id": "clinic-reception.first-visit.p2",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "audio": "clinic-reception.first-visit.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "当院の受診は初めてでしょうか。",
+          "id": "clinic-reception.first-visit.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.first-visit.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Say this is your first visit.",
+        "zh-Hans": "告知第一次来。",
+        "zh-Hant": "告知第一次來。"
+      },
+      "response": {
+        "text": "初めてです。",
+        "audio": "clinic-reception.first-visit.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "clinic-reception.insurance",
+      "goal": {
+        "en": "You are at a clinic reception for your first visit.",
+        "zh-Hans": "你在诊所柜台办理初诊。",
+        "zh-Hant": "你在診所櫃台辦理初診。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Request the qualification certificate",
+            "zh-Hans": "请出示资格确认书",
+            "zh-Hant": "請出示資格確認書"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Request a student ID",
+            "zh-Hans": "请出示学生证",
+            "zh-Hant": "請出示學生證"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Request an address",
+            "zh-Hans": "请填地址",
+            "zh-Hant": "請填地址"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "資格確認書を見せてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.insurance.draft-p1",
+          "audio": "clinic-reception.insurance.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "資格確認書をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.insurance.draft-p2",
+          "audio": "clinic-reception.insurance.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "資格確認書をご提示ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.insurance.draft-p3",
+          "audio": "clinic-reception.insurance.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "response": {
+        "text": "こちらです。",
+        "audio": "clinic-reception.insurance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "出示資格確認書；其他人可使用適用的マイナ保険証。",
+        "zh-Hans": "出示资格确认书；其他人可使用适用的マイナ保険証。",
+        "en": "Show the qualification certificate; others may use an applicable My Number health insurance card."
+      },
+      "kind": "listening",
+      "wordIds": [
+        "health-insurance-eligibility-certificate"
+      ]
+    },
+    {
+      "id": "clinic-reception.form",
+      "goal": {
+        "en": "Reception hands you a fictional form.",
+        "zh-Hans": "前台递给你一张虚构表格。",
+        "zh-Hant": "櫃台遞給你一張虛構表單。"
+      },
+      "choices": [
+        {
+          "id": "fill-form",
+          "text": {
+            "zh-Hant": "請填問診表",
+            "zh-Hans": "请填问诊表",
+            "en": "Ask you to fill out the questionnaire"
+          },
+          "correct": true
+        },
+        {
+          "id": "keep-blank-form",
+          "text": {
+            "zh-Hant": "請保管空白問診表",
+            "zh-Hans": "请保管空白问诊表",
+            "en": "Ask you to keep the blank questionnaire"
+          },
+          "correct": false
+        },
+        {
+          "id": "return-completed-form",
+          "text": {
+            "zh-Hant": "請交回已填妥的問診表",
+            "zh-Hans": "请交回已填妥的问诊表",
+            "en": "Ask you to return the completed questionnaire"
+          },
+          "correct": false
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "こちらの問診票をご記入ください。",
+          "id": "clinic-reception.form.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.form.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "問診票に記入をお願いします。",
+          "id": "clinic-reception.form.p2",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "audio": "clinic-reception.form.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "この問診票をお書きください。",
+          "id": "clinic-reception.form.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.form.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Fill in the questionnaire; the exercise does not ask for medical information.",
+        "zh-Hans": "填写问诊表；不回答医疗问题。",
+        "zh-Hant": "填寫問診表；不回答醫療問題。"
+      },
+      "response": {
+        "text": "わかりました。",
+        "audio": "clinic-reception.form.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "clinic-reception.temperature",
+      "goal": {
+        "en": "You are at a clinic reception, where a thermometer is available.",
+        "zh-Hans": "你在诊所前台旁，现场有体温计。",
+        "zh-Hant": "你在診所櫃台旁，現場有體溫計。"
+      },
+      "choices": [
+        {
+          "id": "take-temperature",
+          "text": {
+            "zh-Hant": "請量體溫",
+            "zh-Hans": "请测量体温",
+            "en": "Ask you to take your temperature"
+          },
+          "correct": true
+        },
+        {
+          "id": "hand-thermometer-to-reception",
+          "text": {
+            "zh-Hant": "請把體溫計交給櫃台",
+            "zh-Hans": "请把体温计交给前台",
+            "en": "Ask you to hand the thermometer to reception"
+          },
+          "correct": false
+        },
+        {
+          "id": "ask-thermometer-power",
+          "text": {
+            "zh-Hant": "請詢問體溫計是否有電",
+            "zh-Hans": "请询问体温计是否有电",
+            "en": "Ask whether the thermometer has power"
+          },
+          "correct": false
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "体温を測ってください。",
+          "id": "clinic-reception.temperature.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.temperature.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "こちらで熱を測ってください。",
+          "id": "clinic-reception.temperature.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.temperature.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "体温測定をお願いします。",
+          "id": "clinic-reception.temperature.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.temperature.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Take your temperature as directed.",
+        "zh-Hans": "按前台指示测体温。",
+        "zh-Hant": "照櫃台指示量溫。"
+      },
+      "response": {
+        "text": ""
+      },
+      "kind": "listening",
+      "wordIds": [
+        "thermometer"
+      ]
+    },
+    {
+      "id": "clinic-reception.wait",
+      "goal": {
+        "en": "You are waiting in the reception area.",
+        "zh-Hans": "你在候诊区等候。",
+        "zh-Hant": "你在候診區等候。"
+      },
+      "choices": [
+        {
+          "id": "wait-for-name",
+          "text": {
+            "zh-Hant": "等工作人員叫名字",
+            "zh-Hans": "等工作人员叫名字",
+            "en": "Wait for staff to call your name"
+          },
+          "correct": true
+        },
+        {
+          "id": "wait-for-number-called",
+          "text": {
+            "zh-Hant": "等工作人員叫號碼",
+            "zh-Hans": "等工作人员叫号码",
+            "en": "Wait for staff to call a number"
+          },
+          "correct": false
+        },
+        {
+          "id": "wait-for-screen-number",
+          "text": {
+            "zh-Hant": "等螢幕顯示號碼",
+            "zh-Hans": "等屏幕显示号码",
+            "en": "Wait for a number to appear on a screen"
+          },
+          "correct": false
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "お名前をお呼びするまでお待ちください。",
+          "id": "clinic-reception.wait.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.wait.p1.mp3"
+        },
+        {
+          "text": "名前を呼ばれるまでお待ちください。",
+          "id": "clinic-reception.wait.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.wait.p2.mp3"
+        },
+        {
+          "text": "お名前をお呼びしますので、お待ちください。",
+          "id": "clinic-reception.wait.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.wait.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "explanation": {
+        "en": "Wait until your name is called; clinics differ.",
+        "zh-Hans": "等叫名字；各诊所方式不同。",
+        "zh-Hant": "等叫名字；每間診所方式不同。"
+      },
+      "response": {
+        "text": "わかりました。",
+        "audio": "clinic-reception.wait.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "clinic-reception.payment",
+      "goal": {
+        "en": "Time jumps to the administrative counter after the consultation; medical care is not shown.",
+        "zh-Hans": "时间跳转至诊后行政前台；诊疗不在练习内。",
+        "zh-Hant": "時間跳轉至診後行政櫃台；診療不在練習內。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The fictional charge is ¥1,000",
+            "zh-Hans": "本例结账一千日元",
+            "zh-Hant": "本例結帳一千日圓"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "¥100",
+            "zh-Hans": "一百日元",
+            "zh-Hant": "一百日圓"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "¥10,000",
+            "zh-Hans": "一万日元",
+            "zh-Hant": "一萬日圓"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "お会計は千円です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.payment.draft-p1",
+          "audio": "clinic-reception.payment.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "お支払いは千円になります。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.payment.draft-p2",
+          "audio": "clinic-reception.payment.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "お会計、千円をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "clinic-reception.payment.draft-p3",
+          "audio": "clinic-reception.payment.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "response": {
+        "text": "千円ですね。",
+        "audio": "clinic-reception.payment.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "本例結帳一千日圓；不推算診療費。",
+        "zh-Hans": "本例结账一千日元；不推算诊疗费。",
+        "en": "The fictional charge is ¥1,000; it is not an estimate of medical cost."
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "clinic-reception.next",
+      "goal": {
+        "en": "At the administrative desk after the consultation, a staff member speaks.",
+        "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+        "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether to make the next appointment",
+            "zh-Hans": "问是否预约下次",
+            "zh-Hant": "問是否預約下次"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether this is your first visit",
+            "zh-Hans": "问是否第一次来",
+            "zh-Hant": "問是否第一次來"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether you want a receipt",
+            "zh-Hans": "问是否要收据",
+            "zh-Hant": "問是否要收據"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "次回の予約は取りますか。",
+          "id": "clinic-reception.next.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.next.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "次のご予約をお取りしますか。",
+          "id": "clinic-reception.next.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.next.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "次回のご予約をなさいますか。",
+          "id": "clinic-reception.next.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "clinic-reception.next.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Ask to make the next appointment; medical decisions are out of scope.",
+        "zh-Hans": "回应要预约，诊疗决定不在练习范围。",
+        "zh-Hant": "回應要預約，診療決定不在練習範圍。"
+      },
+      "response": {
+        "text": "お願いします。",
+        "audio": "clinic-reception.next.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    }
+  ],
+  "title": {
+    "zh-Hant": "診所櫃台",
+    "zh-Hans": "诊所柜台",
+    "en": "At the clinic reception"
+  },
+  "summary": {
+    "zh-Hant": "在日本以就診者身分，練習理解有關初診、表格與等候的對話與提示。",
+    "zh-Hans": "在日本以就诊者身份，练习理解有关初诊、表格与等候的对话和提示。",
+    "en": "As a visitor in Japan, practise understanding dialogue and prompts about first visits, forms and waiting."
+  }
+}

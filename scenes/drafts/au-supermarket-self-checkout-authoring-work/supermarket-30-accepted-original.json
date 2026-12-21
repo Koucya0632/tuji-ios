@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "exported_at": "2026-12-07T15:06:27.053Z",
+  "current_version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+  "records": [
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 1,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:12.055Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 2,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:17.355Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 3,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:20.705Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 1,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:29.988Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 1,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:34.937Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 1,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:00:27.567Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 1,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:00:43.651Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 1,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:00:55.018Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 1,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:01:06.518Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 1,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:01:10.084Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 1,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:01:14.200Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 1,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-03T16:01:18.568Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 3,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:27.052Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 3,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:42.904Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 3,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:44.387Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 3,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T12:50:46.111Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 3,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T12:50:50.360Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 3,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T12:50:54.794Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 3,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:24.619Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 3,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T12:51:03.827Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 3,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T12:51:07.360Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 2,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:27.305Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 2,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:38.870Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 2,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:55.188Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 2,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:05:59.937Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 2,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:04.153Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 2,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:09.803Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 2,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:14.953Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 2,
+      "locale": "zh-Hant",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:18.986Z"
+    },
+    {
+      "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 2,
+      "locale": "zh-Hans",
+      "status": "accept",
+      "notes": "",
+      "updated_at": "2026-12-07T15:06:22.235Z"
+    }
+  ]
+}

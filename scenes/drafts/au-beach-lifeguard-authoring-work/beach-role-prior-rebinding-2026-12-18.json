@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "old_scene_sha256": "9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31",
+  "new_scene_sha256": "f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2",
+  "prior_p3_evidence_sha256": "13cee3e67f9e1f91af6ec306db0a566c2546b5b33ba963daaa531f4cee9579ed",
+  "role_evidence_sha256": "f5aeaf3894fb6134e3051daa4693cd7f7251b2d29f1663d77c35ff214fce2fc2",
+  "safety_sidecar_sha256": "505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b",
+  "scope": "only role and source-confirmed normal/ambience fields changed; immediate safety timing remains requirement, not verified runtime"
+}

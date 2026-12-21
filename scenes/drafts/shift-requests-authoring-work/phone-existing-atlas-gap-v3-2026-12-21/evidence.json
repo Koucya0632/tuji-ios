@@ -1,0 +1,116 @@
+{
+  "status": "gap-no-binding-not-adopted",
+  "scene_sha256": "1395016560b413dbb51e72a9a43eeb9e43cb0144177272fe87cc2cf04c5ef6ab",
+  "snapshot_sha256": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+  "question": {
+    "id": "shift-requests.phone",
+    "goal": {
+      "en": "The manager explains how to report lateness or absence at this fictional shop.",
+      "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+      "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+    },
+    "choices": [
+      {
+        "id": "call-when-late-or-absent",
+        "text": {
+          "zh-Hant": "遲到或缺勤時打電話聯絡",
+          "zh-Hans": "迟到或缺勤时打电话联系",
+          "en": "Call when late or absent"
+        },
+        "correct": true
+      },
+      {
+        "id": "app-message-when-late-or-absent",
+        "text": {
+          "zh-Hant": "遲到或缺勤時以 app 傳訊主管",
+          "zh-Hans": "迟到或缺勤时以 app 传讯给主管",
+          "en": "Message the supervisor in the app when late or absent"
+        },
+        "correct": false
+      },
+      {
+        "id": "email-when-late-or-absent",
+        "text": {
+          "zh-Hant": "遲到或缺勤時以電子郵件通知主管",
+          "zh-Hans": "迟到或缺勤时以电子邮件通知主管",
+          "en": "Email the supervisor when late or absent"
+        },
+        "correct": false
+      }
+    ],
+    "phrasings": [
+      {
+        "text": "遅刻や欠勤のときは電話してください。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "id": "shift-requests.phone.draft-p1",
+        "role": "first",
+        "audio": "shift-requests.phone.draft-p1.mp3",
+        "speed": "normal",
+        "ambience": false,
+        "speaker": "manager"
+      },
+      {
+        "text": "遅れるか休むときは電話で連絡してください。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "id": "shift-requests.phone.draft-p2",
+        "role": "review",
+        "audio": "shift-requests.phone.draft-p2.mp3",
+        "speed": "normal",
+        "ambience": false,
+        "speaker": "manager"
+      },
+      {
+        "text": "遅刻や欠勤は電話で知らせてね。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "id": "shift-requests.phone.draft-p3",
+        "role": "review",
+        "audio": "shift-requests.phone.draft-p3.mp3",
+        "speed": "fast",
+        "ambience": true,
+        "speaker": "manager"
+      }
+    ],
+    "explanation": {
+      "en": "Call if late or absent",
+      "zh-Hans": "迟到或缺勤时打电话联络",
+      "zh-Hant": "遲到或缺勤時打電話聯絡"
+    },
+    "response": {
+      "text": "電話で連絡します。",
+      "audio": "shift-requests.phone.response.mp3",
+      "voice": "ja-JP-Chirp3-HD-Orus"
+    },
+    "kind": "listening"
+  },
+  "telephone_public_row": {
+    "id": "telephone",
+    "word": "電話",
+    "chinese": "電話",
+    "imageUrl": "https://img.nexflow.team/word-images/telephone.webp",
+    "category": "living-room",
+    "pronunciation": "でんわ",
+    "reading": "でんわ",
+    "readingSegments": [
+      {
+        "ruby": "でん",
+        "text": "電"
+      },
+      {
+        "ruby": "わ",
+        "text": "話"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/telephone/ja-JP.mp3"
+    }
+  },
+  "question_audio_sha256": {
+    "shift-requests.phone.draft-p1.mp3": "c77c8016b70e26d59bcb9f44ffb6b324b91bbd485b06fa058dd6cfc34efc8ae1",
+    "shift-requests.phone.draft-p2.mp3": "1f4a891d0ccc7b34e2bb6262ddb450062d57bcbb7236fddb887e976bc19f2855",
+    "shift-requests.phone.draft-p3.mp3": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5",
+    "shift-requests.phone.response.mp3": "15f72476636cc113e9f4d727dce0a06d161cea229a4ba9602f3aa836249f1ad6"
+  },
+  "historical_visual_review_sha256": "e442d95b452d129d033a2a9240b0c6faadbfd7a485b749b20be69ede6beb422b",
+  "unpublished_action_candidate_sha256": "32cfd38b1216eb151c418cb097201fa968e35c7ff9534fdb35e3196726713ad4"
+}

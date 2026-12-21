@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-tutorial-realistic-review-v1",
+  "exported_at": "2026-12-07T04:03:24.589Z",
+  "entries": [
+    {
+      "question_id": "au-tutorial.tutorial-01",
+      "version_sha256": "c7fc1c34784fd34d370191cde867b37156549161f93f1269c30ca6c3c5aa4eaa",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T03:59:00.598Z"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-02",
+      "version_sha256": "c43a1866e6f0637e5f24ce25dadbb4a295cd13ff54e578fec47904f3329e6fa1",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:01:18.643Z"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-03",
+      "version_sha256": "76b9b9c4e4a8b4c40699158440c9cd0acb9c1f4400cf9974d98495fc417f8502",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:02:18.659Z"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-04",
+      "version_sha256": "590d285916928d8c6b8876482aefb046e9962ca4b7f81abb4d1d8115cae3330c",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:02:37.125Z"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-05",
+      "version_sha256": "e62bd194e5828979db670db1702bdc0163d63625c7b4de5bd7a5d47133015a27",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:03:02.873Z"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-06",
+      "version_sha256": "7c7630a84e129abe7e05eb3bb6becb18d4c792027a59f15ef08f05478cfa5940",
+      "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:03:12.524Z"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "releaseable": false,
+  "original_scene_sha256": "1543e581c989740215264e67a3c165d1c6c307bf12982f55efa6da680af66809",
+  "new_scene_sha256": "b6e8c40e4acfe73bdb4dcf764231b41ca3cee695985a0291b940ea960bde8267",
+  "binding_sha256": "769180b1e75a2b83aae5ba6827bc9dc8fe74d5a55a83c58cce6b66d32c37d56e",
+  "changes": [
+    {
+      "id": "station-transfer.platform.p2",
+      "old_audio_sha256": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+      "new_audio_sha256": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b",
+      "candidate": "review-voice-additional-2026-12-17/audio/station-transfer.platform.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "station-transfer.stops-here.p2",
+      "old_audio_sha256": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+      "new_audio_sha256": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f",
+      "candidate": "review-voice-additional-2026-12-17/audio/station-transfer.stops-here.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "station-transfer.transfer-station.p2",
+      "old_audio_sha256": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+      "new_audio_sha256": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3",
+      "candidate": "review-voice-additional-2026-12-17/audio/station-transfer.transfer-station.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "station-transfer.destination.p2",
+      "old_audio_sha256": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+      "new_audio_sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+      "candidate": "review-voice-candidates-2026-12-17/audio/station-transfer.destination.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "station-transfer.gate.p2",
+      "old_audio_sha256": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+      "new_audio_sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+      "candidate": "review-voice-candidates-2026-12-17/audio/station-transfer.gate.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    }
+  ],
+  "p3": "original retained; accepted p3 dry not mixed or integrated",
+  "note": "Only isolated candidate changed; original scene and audio retained in parent. Some scene fields may remain incomplete."
+}

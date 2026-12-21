@@ -1,0 +1,67 @@
+{
+  "status": "content_working_direction_authorized_not_releasable",
+  "decision_scope": "使用者授權先按建議處理新題；這不是逐字母語、專業或音訊驗收，也不代表正式 schema／App 可用。",
+  "candidate_source": "../jp-interview-oral-residence-question-candidate-2026-12-18.md",
+  "candidate_source_sha256": "418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f",
+  "historical_question_id": "part-time-job-interview.residence",
+  "question_id_candidate": "part-time-job-interview.residence-oral-confirmation",
+  "id_status": "proposed_not_published_compatibility_not_verified",
+  "premise": {
+    "zh-Hant": "你在日本的虛構餐飲店參加面試。店長想口頭詢問與這份工作相關的資訊。",
+    "zh-Hans": "你在日本的虚构餐饮店参加面试。店长想口头询问与这份工作相关的信息。",
+    "en": "You are interviewing at a fictional restaurant in Japan. The manager wants to ask you about information relevant to the job."
+  },
+  "phrasings": [
+    "在留資格と、必要な就労の許可について口頭で確認してもよろしいですか。",
+    "在留資格や就労に必要な許可について、口頭でお伺いできますか。",
+    "お仕事に必要な在留資格や許可について、口頭で確認できますか。"
+  ],
+  "choices": [
+    {
+      "id_candidate": "oral-status-permission",
+      "correct": true,
+      "text": {
+        "zh-Hant": "詢問能否口頭確認在留資格和工作所需許可",
+        "zh-Hans": "询问能否口头确认在留资格和工作所需许可",
+        "en": "Asks to confirm residence status and any permission needed for work orally"
+      }
+    },
+    {
+      "id_candidate": "commute",
+      "correct": false,
+      "text": {
+        "zh-Hant": "詢問通勤方式",
+        "zh-Hans": "询问通勤方式",
+        "en": "Asks how you commute"
+      }
+    },
+    {
+      "id_candidate": "restaurant-experience",
+      "correct": false,
+      "text": {
+        "zh-Hant": "詢問餐飲工作經驗",
+        "zh-Hans": "询问餐饮工作经验",
+        "en": "Asks about restaurant work experience"
+      }
+    }
+  ],
+  "response": {
+    "ja": "はい、必要な情報をお伝えします。",
+    "zh-Hant": "好的，我會提供必要資訊。",
+    "zh-Hans": "好的，我会提供必要信息。",
+    "en": "Yes, I can provide the necessary information."
+  },
+  "explanation": {
+    "zh-Hant": "對方詢問能否口頭確認你的在留資格及工作所需許可；這段對話本身不表示資格已經確認。",
+    "zh-Hans": "对方询问能否口头确认你的在留资格及工作所需许可；这段对话本身不表示资格已经确认。",
+    "en": "The manager asks to confirm your residence status and any permission needed for work orally. The exchange itself does not establish eligibility."
+  },
+  "blockers": [
+    "新題及選項 ID、歷史進度相容未核",
+    "三問法與語境待日語母語及相關專業複核",
+    "p1、p2、p3、回應需新音；p3 另需混音與驗收",
+    "題前防洩答、UI 時序、聲音及素材權利未驗",
+    "不收集真證件、不判斷資格或結果",
+    "正式 schema 與 App 未驗；舊示卡音不得作本題聲音"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "decision": "使用者選擇 A；前提及題文為此方案的虛構個案，不代表原背景已證住戶關係。",
+  "source_page_sha256": "d0a29e73c881975a2a55dfba2fe0cede47846eb62e23f14bb693050fa732946f",
+  "before_scene_sha256": "bbea4df1f9e3d44d45b4619d79be66470a7041dde0c4b026b8d68fa485eec1eb",
+  "after_scene_sha256": "c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e",
+  "historical_question": {
+    "id": "au-share-house-inspection.residents",
+    "kind": "listening",
+    "goal": {
+      "zh-Hant": "你已詢問還有誰住在這間合租屋。",
+      "zh-Hans": "你已询问还有谁住在这间合租屋。"
+    },
+    "choices": [
+      {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "zh-Hans": "另外有两人住这里",
+          "zh-Hant": "另外有兩人住這裡"
+        }
+      },
+      {
+        "correct": false,
+        "id": "other-one",
+        "text": {
+          "zh-Hans": "另外有一人住这里",
+          "zh-Hant": "另外有一人住這裡"
+        }
+      },
+      {
+        "correct": false,
+        "id": "other-three",
+        "text": {
+          "zh-Hans": "另外有三人住这里",
+          "zh-Hant": "另外有三人住這裡"
+        }
+      }
+    ],
+    "explanation": {
+      "zh-Hans": "另外有两人住这里。",
+      "zh-Hant": "另外有兩人住這裡。"
+    },
+    "phrasings": [
+      {
+        "role": "first",
+        "text": "Two other people live here.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "id": "au-share-house-inspection.residents.p1",
+        "audio": "au-share-house-inspection.residents.p1.mp3"
+      },
+      {
+        "role": "review",
+        "text": "There are two other people living here.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "id": "au-share-house-inspection.residents.p2",
+        "audio": "au-share-house-inspection.residents.p2.mp3"
+      },
+      {
+        "role": "review",
+        "text": "Two other housemates live here.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "speed": "fast",
+        "ambience": true,
+        "screen": null
+      }
+    ],
+    "response": {
+      "text": "Two other people.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "audio": "au-share-house-inspection.residents.response.mp3"
+    }
+  },
+  "english_review_aid": {
+    "goal": "You know the head tenant lives here and ask who else lives here besides them. The head tenant answers.",
+    "correct": "Two people besides the head tenant live here."
+  },
+  "limitations": [
+    "p1/p2 與回應維持原音及原決定",
+    "p3 新句無已製聲音，需新快語音和混音、重新審查；舊 p3 不綁新文字",
+    "具體干擾及答後依 A 方案一致參照，仍需母語與逐版複核",
+    "不代表看房者居住、總住戶數或法律身份",
+    "題前防洩答、視覺時序、權利與 App 待驗"
+  ],
+  "before_exit": 1,
+  "after_exit": 1,
+  "prior_evidence_sha256": "c1b1401c907e2fba4c1be05c5ee2062de5d38389443580f7ab81e38c11cc5ab5",
+  "prior_scene_sha256": "fd8154336b95c6ba8d454513e39d6645de5a601556cb86da123f1a1074d0fd40",
+  "clarification": "主租客是回答者，與以主租客為參照的選項一致；非新增法律或個人資格判斷。"
+}

@@ -1,0 +1,16 @@
+{
+  "before_scene_sha256": "4780c61ad2cdde28343008c99550e898bead106a240ae64b4bdb6a27461830b3",
+  "scene_sha256": "3c7994bef5add3c3a156c6473ac2db9519fb834ce0163b3b9e126915e4ebc82d",
+  "audio_evidence_sha256": "fe2c58e5e12a4ff8651e42b8ab25fa75b71993d60aa5c2ed1ec82d5ccc045328",
+  "fast_evidence_sha256": "346315dd5c42748bb23ee9f11a7798b526589b7dcc5b90e63c428320b6d2d5cb",
+  "entries": [
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "candidate_phrasing_id": "ic-card-top-up.topup-06.draft-p3",
+      "text": "チャージでしたら隣の機械をご利用ください。",
+      "audio_sha256": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42",
+      "source_file": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42.mp3"
+    }
+  ],
+  "limitations": "draft-p3 為未發布 ID 提案；role/speaker 不猜；音檔 bytes 複製不代表 App、權利或進度相容。"
+}

@@ -1,0 +1,65 @@
+{
+  "status": "original_retained_alternative_not_adopted",
+  "question_id": "university-class.page",
+  "source_scene_sha256": "6bddc53abf013cedc31ec4ce7eaa1082f08411372a7c547332f46e62a1a1f4f6",
+  "source_normalized": "../university-class-normalized-working.md",
+  "source_normalized_sha256": "dd27631e315ea82cf03b876469952eef18995a28e8e0eebf825d94fa65269fe5",
+  "reason": "p3 開きましょう 為邀請語氣，p1/p2 為請求；不是已確定錯誤，同題是否可接受仍待母語與情境審查。",
+  "retained_phrasings": [
+    "十二ページを開いてください。",
+    "十二ページを開けてください。"
+  ],
+  "original_p3": "教科書の十二ページを開きましょう。",
+  "proposed_p3": "教科書の十二ページを開いてください。",
+  "purpose": "在保留教科書與第十二頁的前提下，以請求語氣縮小 p3 與 p1/p2 的差異；仍需母語審查，不宣稱逐字等義。",
+  "unchanged_choices": [
+    {
+      "correct": true,
+      "id": "a",
+      "text": {
+        "en": "Open page twelve",
+        "zh-Hans": "打开第十二页",
+        "zh-Hant": "翻開第十二頁"
+      }
+    },
+    {
+      "correct": false,
+      "id": "b",
+      "text": {
+        "en": "Open page two",
+        "zh-Hans": "打开第二页",
+        "zh-Hant": "翻開第二頁"
+      }
+    },
+    {
+      "correct": false,
+      "id": "c",
+      "text": {
+        "en": "Open page twenty",
+        "zh-Hans": "打开第二十页",
+        "zh-Hant": "翻開第二十頁"
+      }
+    }
+  ],
+  "unchanged_goal": {
+    "en": "Your textbook is closed.",
+    "zh-Hans": "你的课本合着。",
+    "zh-Hant": "你的課本合著。"
+  },
+  "unchanged_response": {
+    "text": ""
+  },
+  "unchanged_explanation": {
+    "zh-Hant": "翻到第十二頁。",
+    "zh-Hans": "翻到第十二页。",
+    "en": "Open to page twelve."
+  },
+  "limitations": [
+    "保留原句；替代候選未採用。原句母語及情境仍待審，不代表音訊或其他驗收完成。",
+    "p3 文字改變須新製快語音與音床並審查，舊音不能綁新文",
+    "問法穩定 ID 與進度相容需確認",
+    "不得假設內容已呈現或實際操作完成"
+  ],
+  "audio_generated": false,
+  "decision": "依使用者授權按內容建議處理：保留原 p3；原句在課堂可作邀請全班翻頁，與正選無已證實矛盾。語氣與情境仍待母語者審查。"
+}

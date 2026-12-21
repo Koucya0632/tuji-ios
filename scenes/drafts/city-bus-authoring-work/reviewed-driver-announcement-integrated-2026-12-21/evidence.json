@@ -1,0 +1,246 @@
+{
+  "scene_before_sha256": "45053dfdfc5682a21e59d6412c76268a5a2e427cd81e19cef6d1e993ca95c866",
+  "scene_after_sha256": "91ce256a9fd974524924431caafee160f007b29be706711341d20e1c2eb67c89",
+  "sidecar_before_sha256": "c7a6f395f26b277414cefa15b164d52788c20301a6564330c89ef77122bc4db0",
+  "role_evidence_sha256": "6f6d4d8f843788495cecb9e7e5d79608b882f02ca34c3ceda36be30f00b1ef97",
+  "roles": [
+    {
+      "question_id": "city-bus.front-door",
+      "phrasing_id": "city-bus.front-door.p1",
+      "text": "前のドアからお乗りください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.front-door.p1.mp3",
+      "audio_sha256": "9c64bb0c5130796329eaa3fed1d124c327701bee49345727a1d6134dddad9599",
+      "source_role": "driver",
+      "question_version": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+      "source_version": "aa302fbc4ff1cf4ff5649512020a472b89c5013174ccd2e5f414d07f953ac8e0"
+    },
+    {
+      "question_id": "city-bus.front-door",
+      "phrasing_id": "city-bus.front-door.p2",
+      "text": "ご乗車は前のドアからお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.front-door.p2.mp3",
+      "audio_sha256": "4cc65be30519edeece365838f7b71c712f80eddfc84a569eac64a3e1b1b48730",
+      "source_role": "driver",
+      "question_version": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+      "source_version": "aa302fbc4ff1cf4ff5649512020a472b89c5013174ccd2e5f414d07f953ac8e0"
+    },
+    {
+      "question_id": "city-bus.front-door",
+      "phrasing_id": "city-bus.front-door.p3",
+      "text": "前からお乗りください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.front-door.p3.mp3",
+      "audio_sha256": "81f3cb29697b0b2342e07394c8fd640bf73728548be953cc1c04f1637e01a3fc",
+      "source_role": "driver",
+      "question_version": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+      "source_version": "aa302fbc4ff1cf4ff5649512020a472b89c5013174ccd2e5f414d07f953ac8e0"
+    },
+    {
+      "question_id": "city-bus.numbered-ticket",
+      "phrasing_id": "city-bus.numbered-ticket.p1",
+      "text": "整理券をお取りください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.numbered-ticket.p1.mp3",
+      "audio_sha256": "708aa6844939858faac41fc21338a9feaaef8fcd3e228535fcc9798065007cd9",
+      "source_role": "driver",
+      "question_version": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+      "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93"
+    },
+    {
+      "question_id": "city-bus.numbered-ticket",
+      "phrasing_id": "city-bus.numbered-ticket.p2",
+      "text": "ご乗車の際に中ドアで整理券をお取りください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.numbered-ticket.p2.mp3",
+      "audio_sha256": "c41f20bfd258f140814b1493854bb4eedf662387e613504e8e7027a6abcd4498",
+      "source_role": "driver",
+      "question_version": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+      "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93"
+    },
+    {
+      "question_id": "city-bus.numbered-ticket",
+      "phrasing_id": "city-bus.numbered-ticket.p3",
+      "text": "現金のお客様は整理券をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.numbered-ticket.p3.mp3",
+      "audio_sha256": "ff137bebf2dcc6e138ea083c824420e59b0a3878a4e2bb3589109d7f2d8d0c00",
+      "source_role": "driver",
+      "question_version": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+      "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93"
+    },
+    {
+      "question_id": "city-bus.ic-reader",
+      "phrasing_id": "city-bus.ic-reader.p1",
+      "text": "ICカードは、こちらの読み取り機にタッチしてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.ic-reader.p1.mp3",
+      "audio_sha256": "47a41bb989b16525e69359d846b1cf1d9e55fa4f05bdbf069bd0b143519bfdc3",
+      "source_role": "driver",
+      "question_version": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+      "source_version": "7aaaef757b82b36422c45f820b52252c40ebe2eca3b3ad02481608a92c48e755"
+    },
+    {
+      "question_id": "city-bus.ic-reader",
+      "phrasing_id": "city-bus.ic-reader.p2",
+      "text": "カードはこちらの読み取り機にタッチしてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.ic-reader.p2.mp3",
+      "audio_sha256": "03aa0036ee4816d9f6a21a2112f093b378f3f9705ac4ba7293e4f39b45d2eb50",
+      "source_role": "driver",
+      "question_version": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+      "source_version": "7aaaef757b82b36422c45f820b52252c40ebe2eca3b3ad02481608a92c48e755"
+    },
+    {
+      "question_id": "city-bus.ic-reader",
+      "phrasing_id": "city-bus.ic-reader.p3",
+      "text": "ICカードはこちらにタッチをお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.ic-reader.p3.mp3",
+      "audio_sha256": "ae7fd90c4ed1b5958f0c04d93a29f04f0207c258bb50d37a247164c9e0c6effe",
+      "source_role": "driver",
+      "question_version": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+      "source_version": "7aaaef757b82b36422c45f820b52252c40ebe2eca3b3ad02481608a92c48e755"
+    },
+    {
+      "question_id": "city-bus.next-stop",
+      "phrasing_id": "city-bus.next-stop.p1",
+      "text": "次は、桜公園です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.next-stop.p1.mp3",
+      "audio_sha256": "fc56f9f3187cab5bbe60ad5da08041b9645afb3c4521f26a384517bdbb62d3fe",
+      "source_role": "announcement",
+      "question_version": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+      "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a"
+    },
+    {
+      "question_id": "city-bus.next-stop",
+      "phrasing_id": "city-bus.next-stop.p2",
+      "text": "次の停留所は桜公園です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.next-stop.p2.mp3",
+      "audio_sha256": "dc999a3334f9a57e865edd322acafe2d2671a0234c82fbff88f70713a88324a1",
+      "source_role": "announcement",
+      "question_version": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+      "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a"
+    },
+    {
+      "question_id": "city-bus.next-stop",
+      "phrasing_id": "city-bus.next-stop.p3",
+      "text": "次は桜公園、まもなく到着します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.next-stop.p3.mp3",
+      "audio_sha256": "464ed21519aa26952fc321dba76baccacccd2abc9d5b2e2ca1d9cf7663c8f13f",
+      "source_role": "announcement",
+      "question_version": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+      "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a"
+    },
+    {
+      "question_id": "city-bus.stop-button",
+      "phrasing_id": "city-bus.stop-button.p1",
+      "text": "お降りの方は降車ボタンを押してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.stop-button.p1.mp3",
+      "audio_sha256": "0643040f2f6cbbd3e340cd875d3eb0c8ac9a4c1659267aaaa825dfbceed57d26",
+      "source_role": "announcement",
+      "question_version": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+      "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580"
+    },
+    {
+      "question_id": "city-bus.stop-button",
+      "phrasing_id": "city-bus.stop-button.p2",
+      "text": "次で降りる方はボタンを押してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.stop-button.p2.mp3",
+      "audio_sha256": "6eebfbec1049c4c1cca54cb443879bde1ef54147accc41496213f82249c5f5a7",
+      "source_role": "announcement",
+      "question_version": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+      "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580"
+    },
+    {
+      "question_id": "city-bus.stop-button",
+      "phrasing_id": "city-bus.stop-button.p3",
+      "text": "降車される方はボタンでお知らせください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.stop-button.p3.mp3",
+      "audio_sha256": "daa340ddac50853c1ac3ee1ec08b3fee0f87ace1d9d209abf14cfcced5144719",
+      "source_role": "announcement",
+      "question_version": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+      "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580"
+    },
+    {
+      "question_id": "city-bus.change-when-stopped",
+      "phrasing_id": "city-bus.change-when-stopped.p1",
+      "text": "両替はバスが止まってからお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.change-when-stopped.p1.mp3",
+      "audio_sha256": "18209fa880cea0c7213cd91d9d08d1a2ba9278e903643f51b82b20a5bce45396",
+      "source_role": "driver",
+      "question_version": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+      "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a"
+    },
+    {
+      "question_id": "city-bus.change-when-stopped",
+      "phrasing_id": "city-bus.change-when-stopped.p2",
+      "text": "両替は停車中にお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.change-when-stopped.p2.mp3",
+      "audio_sha256": "368fbf60a49a238f2fe3708727d55d47b0d0ba694a55bdcc38d2f0744088604d",
+      "source_role": "driver",
+      "question_version": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+      "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a"
+    },
+    {
+      "question_id": "city-bus.change-when-stopped",
+      "phrasing_id": "city-bus.change-when-stopped.p3",
+      "text": "バスが停車してから両替してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "city-bus.change-when-stopped.p3.mp3",
+      "audio_sha256": "acd6b774dc63e80928f70b7f853256e3a691704537262775ed4fcd90d7aaf6f4",
+      "source_role": "driver",
+      "question_version": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+      "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a"
+    }
+  ],
+  "audio_sha256": {
+    "city-bus.change-when-stopped.p1.mp3": "18209fa880cea0c7213cd91d9d08d1a2ba9278e903643f51b82b20a5bce45396",
+    "city-bus.change-when-stopped.p2.mp3": "368fbf60a49a238f2fe3708727d55d47b0d0ba694a55bdcc38d2f0744088604d",
+    "city-bus.change-when-stopped.p3.mp3": "acd6b774dc63e80928f70b7f853256e3a691704537262775ed4fcd90d7aaf6f4",
+    "city-bus.change-when-stopped.response.mp3": "e0184bde7fb29b4910a4310f1dac156e77dfb0295b3ed011b168e84711bc1d98",
+    "city-bus.front-door.p1.mp3": "9c64bb0c5130796329eaa3fed1d124c327701bee49345727a1d6134dddad9599",
+    "city-bus.front-door.p2.mp3": "4cc65be30519edeece365838f7b71c712f80eddfc84a569eac64a3e1b1b48730",
+    "city-bus.front-door.p3.mp3": "81f3cb29697b0b2342e07394c8fd640bf73728548be953cc1c04f1637e01a3fc",
+    "city-bus.front-door.response.mp3": "cbaf512ba5683bba1d9369b8d0e6751d343c4283e9c9c22baabd757e7cba6dcc",
+    "city-bus.ic-reader.p1.mp3": "47a41bb989b16525e69359d846b1cf1d9e55fa4f05bdbf069bd0b143519bfdc3",
+    "city-bus.ic-reader.p2.mp3": "03aa0036ee4816d9f6a21a2112f093b378f3f9705ac4ba7293e4f39b45d2eb50",
+    "city-bus.ic-reader.p3.mp3": "ae7fd90c4ed1b5958f0c04d93a29f04f0207c258bb50d37a247164c9e0c6effe",
+    "city-bus.ic-reader.response.mp3": "0a0957afa81cfdab7dd78a14d48fafdc5d61bef4f93e76e1a0622b236f29090b",
+    "city-bus.next-stop.p1.mp3": "fc56f9f3187cab5bbe60ad5da08041b9645afb3c4521f26a384517bdbb62d3fe",
+    "city-bus.next-stop.p2.mp3": "dc999a3334f9a57e865edd322acafe2d2671a0234c82fbff88f70713a88324a1",
+    "city-bus.next-stop.p3.mp3": "464ed21519aa26952fc321dba76baccacccd2abc9d5b2e2ca1d9cf7663c8f13f",
+    "city-bus.next-stop.response.mp3": "a689e1c2c57b27af807852a9557cef9779f12f10349762bf198b030cf8fcfbf0",
+    "city-bus.numbered-ticket.p1.mp3": "708aa6844939858faac41fc21338a9feaaef8fcd3e228535fcc9798065007cd9",
+    "city-bus.numbered-ticket.p2.mp3": "c41f20bfd258f140814b1493854bb4eedf662387e613504e8e7027a6abcd4498",
+    "city-bus.numbered-ticket.p3.mp3": "ff137bebf2dcc6e138ea083c824420e59b0a3878a4e2bb3589109d7f2d8d0c00",
+    "city-bus.numbered-ticket.response.mp3": "787295283a8bcf0e2deabc141605e9c316698e0b38edfcb297f8a9a40ef0aebe",
+    "city-bus.stop-button.p1.mp3": "0643040f2f6cbbd3e340cd875d3eb0c8ac9a4c1659267aaaa825dfbceed57d26",
+    "city-bus.stop-button.p2.mp3": "6eebfbec1049c4c1cca54cb443879bde1ef54147accc41496213f82249c5f5a7",
+    "city-bus.stop-button.p3.mp3": "daa340ddac50853c1ac3ee1ec08b3fee0f87ace1d9d209abf14cfcced5144719"
+  },
+  "validator_commit": "07424b1a3b4e592920087257fb0af954386a0e08",
+  "validator_sha256": "6a3dd864aaa92b2caefc850ae73fef67b2bd99b7c3e14d7bb29912428fd9dc94",
+  "validator_results": {
+    "before": {
+      "exit": 1,
+      "issues": 22,
+      "sha256": "a5176dc4ecceac642c89de202c76c348a0a9080b5c431594847db97564beadaf"
+    },
+    "after": {
+      "exit": 1,
+      "issues": 4,
+      "sha256": "11bd0928292c2932e3f47ae8c80a0fae81447f258ce572026f94ee92d8493184"
+    }
+  },
+  "limits": "司機與車內廣播按同版來源區分；題級收件不擴為逐欄角色、音訊權利或 App 驗收。保留答後動作與防洩答；schema4 shelf 未開，不可發布。"
+}

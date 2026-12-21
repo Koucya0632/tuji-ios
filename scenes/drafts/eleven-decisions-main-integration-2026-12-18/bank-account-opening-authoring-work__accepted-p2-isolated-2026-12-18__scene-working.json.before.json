@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 3,
+  "id": "bank-account-opening",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "bank-account-opening.service",
+      "goal": {
+        "en": "You are at a bank counter. The teller begins speaking.",
+        "zh-Hans": "你在银行柜台，工作人员开始说话。",
+        "zh-Hant": "你在銀行窗口，行員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask what you want to do",
+            "zh-Hans": "询问要办什么",
+            "zh-Hant": "詢問要辦什麼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask where you live",
+            "zh-Hans": "询问住在哪里",
+            "zh-Hant": "詢問住哪裡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask when you leave",
+            "zh-Hans": "询问几点离开",
+            "zh-Hant": "詢問幾點離開"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "本日はどのようなお手続きですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.service.draft-p1",
+          "audio": "bank-account-opening.service.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "今日はどんなお手続きでしょうか。",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "id": "bank-account-opening.service.draft-p2",
+          "audio": "bank-account-opening.service.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "本日のお手続きをお伺いできますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.service.draft-p3",
+          "audio": "bank-account-opening.service.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "response": {
+        "text": "口座を開きたいです。",
+        "audio": "bank-account-opening.service.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "辦理開戶。",
+        "zh-Hans": "办理开户。",
+        "en": "Ask to open an account."
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "bank-account-opening.documents",
+      "goal": {
+        "en": "You are at a bank counter. The teller begins speaking.",
+        "zh-Hans": "你在银行柜台，工作人员开始说话。",
+        "zh-Hant": "你在銀行窗口，行員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Request residence card and student ID",
+            "zh-Hans": "要在留卡和学生证",
+            "zh-Hant": "要在留卡和學生證"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Request only a passport",
+            "zh-Hans": "只要护照",
+            "zh-Hant": "只要護照"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Request a rent receipt",
+            "zh-Hans": "要房租收据",
+            "zh-Hant": "要房租收據"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "在留カードと学生証を見せてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.documents.draft-p1",
+          "audio": "bank-account-opening.documents.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "在留カードと学生証をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.documents.draft-p2",
+          "audio": "bank-account-opening.documents.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "在留カードと学生証をご提示ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.documents.p3",
+          "audio": "bank-account-opening.documents.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Show both your residence card and student ID.",
+        "zh-Hans": "出示在留卡与学生证。",
+        "zh-Hant": "出示在留卡與學生證。"
+      },
+      "response": {
+        "text": "こちらです。",
+        "audio": "bank-account-opening.documents.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening",
+      "wordIds": [
+        "residence-card",
+        "student-id-card"
+      ]
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance",
+      "goal": {
+        "en": "You have a seal and have asked the teller whether a signature can be used.",
+        "zh-Hans": "你带着印章，先向柜台询问过签名是否可用。",
+        "zh-Hant": "你帶著印章，先向窗口詢問過簽名是否可用。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Bring a seal; signature use will be checked",
+            "zh-Hans": "请准备印章，签名是否可用待确认",
+            "zh-Hant": "請備印章，簽名可否待確認"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Bring a seal; signature use has been refused",
+            "zh-Hans": "请准备印章，签名已被拒绝",
+            "zh-Hant": "請備印章，簽名已被拒絕"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Only a signature is needed; no seal is required",
+            "zh-Hans": "只需签名，不需印章",
+            "zh-Hant": "只要簽名，不需印章"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "印鑑をお持ちください。サインについては確認いたします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.seal-signature-guidance.draft-p1",
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "id": "bank-account-opening.seal-signature-guidance.draft-p2",
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.seal-signature-guidance.draft-p3",
+          "audio": "bank-account-opening.seal-signature-guidance.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "response": {
+        "text": "はい、印鑑を持っています。",
+        "audio": "bank-account-opening.seal-signature-guidance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "請備印章，簽名可否另行確認；不代表已接受或拒絕簽名。",
+        "zh-Hans": "请准备印章，签名是否可用另行确认；不代表已接受或拒绝签名。",
+        "en": "Bring a seal; whether a signature can be used will be checked. This does not mean it has been accepted or refused."
+      },
+      "kind": "listening",
+      "wordIds": [
+        "personal-seal"
+      ]
+    },
+    {
+      "id": "bank-account-opening.address",
+      "goal": {
+        "en": "A fictional form and pen are in front of you.",
+        "zh-Hans": "面前有虚构表单与笔。",
+        "zh-Hant": "面前有虛構表單與筆。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Write address and phone number",
+            "zh-Hans": "填地址及电话",
+            "zh-Hant": "填住址及電話"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Write school name",
+            "zh-Hans": "填学校名称",
+            "zh-Hant": "填學校名稱"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Write passport number",
+            "zh-Hans": "填护照号码",
+            "zh-Hant": "填護照號碼"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "こちらに住所と電話番号をご記入ください。",
+          "id": "bank-account-opening.address.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "bank-account-opening.address.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "ご住所と電話番号をここに書いてください。",
+          "id": "bank-account-opening.address.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "bank-account-opening.address.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "住所と電話番号をこちらにご記入ください。",
+          "id": "bank-account-opening.address.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "bank-account-opening.address.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Write the address and phone number.",
+        "zh-Hans": "填写地址和电话。",
+        "zh-Hant": "填住址與電話。"
+      },
+      "response": {
+        "text": ""
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "goal": {
+        "en": "You are at a bank counter. The teller begins speaking.",
+        "zh-Hans": "你在银行柜台，工作人员开始说话。",
+        "zh-Hant": "你在銀行窗口，行員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask the purpose of the account",
+            "zh-Hans": "问开户用途",
+            "zh-Hant": "問開戶用途"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask the room layout",
+            "zh-Hans": "问房间户型",
+            "zh-Hant": "問房間格局"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask when class ends",
+            "zh-Hans": "问下课时间",
+            "zh-Hant": "問下課時間"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "口座は何にお使いになりますか。",
+          "id": "bank-account-opening.purpose.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "bank-account-opening.purpose.p1.mp3"
+        },
+        {
+          "text": "口座を開く目的を教えてください。",
+          "id": "bank-account-opening.purpose.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "bank-account-opening.purpose.p2.mp3"
+        },
+        {
+          "text": "この口座のご利用目的は何ですか。",
+          "id": "bank-account-opening.purpose.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "bank-account-opening.purpose.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "explanation": {
+        "en": "Say the account is for living expenses.",
+        "zh-Hans": "说明生活费用途。",
+        "zh-Hant": "說明生活費用途。"
+      },
+      "response": {
+        "text": "生活費のためです。",
+        "audio": "bank-account-opening.purpose.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "bank-account-opening.card-delivery",
+      "goal": {
+        "en": "Your current home address matches your registered address.",
+        "zh-Hans": "你的现居地址与银行登记地址相同。",
+        "zh-Hant": "你的現居住址與銀行登記住址相同。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Card will be mailed to the registered address",
+            "zh-Hans": "卡寄至登记地址",
+            "zh-Hant": "卡寄至登記住址"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Collect it immediately",
+            "zh-Hans": "当场领卡",
+            "zh-Hant": "當場領卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Card will be mailed to school",
+            "zh-Hans": "卡寄至学校",
+            "zh-Hant": "卡寄至學校"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "キャッシュカードはご住所に郵送します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.card-delivery.draft-p1",
+          "audio": "bank-account-opening.card-delivery.draft-p1.mp3"
+        },
+        {
+          "text": "カードはご登録の住所へお送りします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.card-delivery.draft-p2",
+          "audio": "bank-account-opening.card-delivery.draft-p2.mp3"
+        },
+        {
+          "text": "キャッシュカードはご自宅にお届けします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "bank-account-opening.card-delivery.p3",
+          "audio": "bank-account-opening.card-delivery.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "response": {
+        "text": "わかりました。",
+        "audio": "bank-account-opening.card-delivery.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "本例卡片會寄到登記住址；實際以銀行通知為準。",
+        "zh-Hans": "本例卡片会寄到登记地址；实际以银行通知为准。",
+        "en": "In this example, the card will be mailed to the registered address; check with your bank for actual arrangements."
+      },
+      "kind": "listening",
+      "wordIds": [
+        "cash-card"
+      ]
+    }
+  ],
+  "title": {
+    "zh-Hant": "銀行窗口",
+    "zh-Hans": "银行柜台",
+    "en": "At the bank counter"
+  },
+  "summary": {
+    "zh-Hant": "在日本以辦事者身分，練習理解有關窗口提問、文件與卡片寄送的對話與提示。",
+    "zh-Hans": "在日本以办事者身份，练习理解有关柜台提问、文件与卡片寄送的对话和提示。",
+    "en": "As a visitor in Japan, practise understanding dialogue and prompts about counter questions, documents and card delivery."
+  }
+}

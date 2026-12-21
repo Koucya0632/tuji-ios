@@ -1,0 +1,68 @@
+{
+  "scene": "real-estate-agent",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+  "scene_sha256_after": "8237db9756a7761fa6885f41a787242baf7cad88bfd5dc0a7e70a5fa048e06bb",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/media-v1/manifest.json",
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "selected_evidence_sha256": "cd4d26a6355360eee954534f0110d0b0a970f53a13aaa5fcf5e4894e0800b4f5",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "real-estate-agent.move-in",
+      "text": "四月ごろです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "b2156ba8a53a69a9a8ebd863abb52b26613fda66484a41dfd8a86589b37842b3",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/61",
+      "audio": "real-estate-agent.move-in.response.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.budget",
+      "text": "月七万円です。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "d599ad1f56a2286cfb4cc60c1515dbd7f13509e069ea0aeb924404ac6a13eeb3",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/49",
+      "audio": "real-estate-agent.budget.response.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.station",
+      "text": "青葉駅の近くです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "ba40e0784eee17fb80f5c071f07f553f8345b1f277e0f89128fed2e5dfec9fef",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/65",
+      "audio": "real-estate-agent.station.response.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.layout",
+      "text": "1LDKがいいです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "d33b1416ea0afd5a7c13584c7e2c2fd2c6041d33b3c4d8754ff4726a19f75209",
+      "selection_pointer": "/clips/15",
+      "manifest_pointer": "/jobs/57",
+      "audio": "real-estate-agent.layout.response.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.guarantor",
+      "text": "保証会社を利用します。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "d48711331b1d6c4b6e1948b0e228f6533a3abadce88e7e7eb7fa6c3457578c82",
+      "selection_pointer": "/clips/19",
+      "manifest_pointer": "/jobs/53",
+      "audio": "real-estate-agent.guarantor.response.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.viewing",
+      "text": "お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "ca1e7fb1bc4e7a056f785203dc772496dbde1b7fe9c2db738f29507049b31b8e",
+      "selection_pointer": "/clips/23",
+      "manifest_pointer": "/jobs/69",
+      "audio": "real-estate-agent.viewing.response.mp3"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "before_sha256": "0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc",
+  "after_sha256": "96f10efde1f9dd9f15092e2b687f1f288207f7a416610f047f6c47e0f01a5f1c",
+  "sidecar_sha256": "21e7c0809aab41dee06d133b413db4625937782782a320932272a196b43a259d",
+  "question_id": "au-hostel-check-in.passport",
+  "goal": {
+    "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。",
+    "zh-Hans": "你是预订房客，正在虚构旅馆柜台。"
+  },
+  "choices": [
+    {
+      "id": "a",
+      "correct": true,
+      "text": {
+        "zh-Hant": "出示護照",
+        "zh-Hans": "出示护照"
+      }
+    },
+    {
+      "id": "b",
+      "correct": false,
+      "text": {
+        "zh-Hant": "提供信用卡密碼",
+        "zh-Hans": "提供银行卡密码"
+      }
+    },
+    {
+      "id": "c",
+      "correct": false,
+      "text": {
+        "zh-Hant": "填寫菜單",
+        "zh-Hans": "填写菜单"
+      }
+    }
+  ],
+  "phrasings": [
+    "Could I see your passport, please?",
+    "May I see your passport?",
+    "Can you show me your passport, please?"
+  ],
+  "snapshot": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-en-2026-12-18.json",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "word": {
+    "id": "passport",
+    "word": "passport",
+    "chinese": "護照",
+    "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+    "category": "identity-documents",
+    "pronunciation": "/ˈpæs.pɔːrt/",
+    "targetLanguage": "en",
+    "audioUrls": {
+      "en-US": "https://img.nexflow.team/word-audio/passport/en-US/d0ee4b36412569eb524b.mp3",
+      "en-GB": "https://img.nexflow.team/word-audio/passport/en-GB/23959e333fabefa9e881.mp3"
+    }
+  },
+  "receipt": "scenes/drafts/portable-review-receipts-2026-12-17/b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55.json",
+  "receipt_sha256": "b4c2860e43e5dfb43fe623940754956fed7101e1f3cd44bd4d5580eba9657a55",
+  "receipt_entries": [
+    {
+      "question_id": "au-hostel-check-in.passport",
+      "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+      "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:21.621Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.passport",
+      "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+      "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:57:17.069Z"
+    }
+  ],
+  "audio_sha256": {
+    "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49.mp3": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49",
+    "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1.mp3": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1",
+    "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083.mp3": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083",
+    "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2.mp3": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2",
+    "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22.mp3": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22",
+    "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e.mp3": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e",
+    "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174.mp3": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174",
+    "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915.mp3": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915",
+    "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad.mp3": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad",
+    "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82.mp3": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82",
+    "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef.mp3": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef",
+    "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4.mp3": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4",
+    "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99.mp3": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99",
+    "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1.mp3": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1",
+    "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611.mp3": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+    "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10.mp3": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10",
+    "au-hostel-check-in.bed.p1.mp3": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8",
+    "au-hostel-check-in.bed.p2.mp3": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f",
+    "au-hostel-check-in.bed.p3.mp3": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f",
+    "au-hostel-check-in.bed.response.mp3": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22",
+    "au-hostel-check-in.checkout.p1.mp3": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65",
+    "au-hostel-check-in.checkout.p2.mp3": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e",
+    "au-hostel-check-in.checkout.p3.mp3": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad",
+    "au-hostel-check-in.checkout.response.mp3": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef",
+    "au-hostel-check-in.key-deposit.p1.mp3": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915",
+    "au-hostel-check-in.key-deposit.p2.mp3": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174",
+    "au-hostel-check-in.key-deposit.p3.mp3": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e",
+    "au-hostel-check-in.key-deposit.response.mp3": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+    "au-hostel-check-in.kitchen.p1.mp3": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82",
+    "au-hostel-check-in.kitchen.p2.mp3": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7",
+    "au-hostel-check-in.kitchen.p3.mp3": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2",
+    "au-hostel-check-in.kitchen.response.mp3": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49",
+    "au-hostel-check-in.passport.p1.mp3": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49",
+    "au-hostel-check-in.passport.p2.mp3": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99",
+    "au-hostel-check-in.passport.p3.mp3": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965",
+    "au-hostel-check-in.passport.response.mp3": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4",
+    "au-hostel-check-in.wifi.p1.mp3": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10",
+    "au-hostel-check-in.wifi.p2.mp3": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1",
+    "au-hostel-check-in.wifi.p3.mp3": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083",
+    "au-hostel-check-in.wifi.response.mp3": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1",
+    "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f.mp3": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f",
+    "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7.mp3": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7",
+    "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65.mp3": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65",
+    "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e.mp3": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e",
+    "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49.mp3": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49",
+    "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f.mp3": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f",
+    "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965.mp3": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965",
+    "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8.mp3": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "validator_commit": "9179c809a609368cd9035633959f10d8d2f013a6",
+  "limits": "Passport is the unique correct object; protect the existing word and present the fixed accepted neutral context through beforeQuestion. This adds an explicit pre-question confirmation step in the inspected apps and is not equivalent to the former flow; product and device UI acceptance remains unverified. Wi-Fi password appears in every option; do not infer its illustration reveals the correct location. Existing title/summary mentions identity documents and may hint; blind testing remains open. No changes to checkout at/by, sounds or other content; schema4 shelf closed, not publishable.",
+  "beforeQuestion": {
+    "zh-Hant": "你是預訂房客，正在虛構旅館櫃台。",
+    "zh-Hans": "你是预订房客，正在虚构旅馆柜台。"
+  }
+}

@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 3,
+  "id": "real-estate-agent",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "real-estate-agent.move-in",
+      "goal": {
+        "en": "You are speaking with a real-estate agent.",
+        "zh-Hans": "你在房地产公司与店员对话。",
+        "zh-Hant": "你在不動產公司與店員對話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask when you want to move in",
+            "zh-Hans": "问何时入住",
+            "zh-Hant": "問何時入住"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask your budget",
+            "zh-Hans": "问预算多少",
+            "zh-Hant": "問預算多少"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask how many rooms",
+            "zh-Hans": "问要几间房",
+            "zh-Hant": "問要幾間房"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "いつごろ入居したいですか。",
+          "id": "real-estate-agent.move-in.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.move-in.p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
+        },
+        {
+          "text": "ご入居はいつごろをご希望ですか。",
+          "id": "real-estate-agent.move-in.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.move-in.p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
+        },
+        {
+          "text": "ご入居の時期はいつごろをお考えですか。",
+          "id": "real-estate-agent.move-in.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.move-in.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "staff"
+        }
+      ],
+      "explanation": {
+        "en": "Say when you would like to move in.",
+        "zh-Hans": "回答预计入住时间。",
+        "zh-Hant": "回答預計入住時間。"
+      },
+      "response": {
+        "text": "四月ごろです。",
+        "audio": "real-estate-agent.move-in.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "real-estate-agent.budget",
+      "goal": {
+        "en": "You are speaking with a real-estate agent.",
+        "zh-Hans": "你在房地产公司与店员对话。",
+        "zh-Hant": "你在不動產公司與店員對話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hant": "問房租預算",
+            "zh-Hans": "问房租预算",
+            "en": "Ask your rent budget"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask your move-in date",
+            "zh-Hans": "问入住日期",
+            "zh-Hant": "問入住日期"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask the station name",
+            "zh-Hans": "问车站名称",
+            "zh-Hant": "問車站名稱"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "家賃のご予算はいくらですか。",
+          "id": "real-estate-agent.budget.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.budget.p1.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "月々の家賃はおいくらぐらいをお考えですか。",
+          "id": "real-estate-agent.budget.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.budget.p2.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "家賃の予算を教えてください。",
+          "id": "real-estate-agent.budget.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.budget.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "回答房租預算。",
+        "zh-Hans": "回答房租预算。",
+        "en": "Give your rent budget."
+      },
+      "response": {
+        "text": "月七万円です。",
+        "audio": "real-estate-agent.budget.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "real-estate-agent.station",
+      "goal": {
+        "en": "You are speaking with a real-estate agent.",
+        "zh-Hans": "你在房地产公司与店员对话。",
+        "zh-Hant": "你在不動產公司與店員對話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask which station you prefer",
+            "zh-Hans": "问希望靠近哪一站",
+            "zh-Hant": "問希望靠近哪一站"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you have a seal",
+            "zh-Hans": "问是否有印章",
+            "zh-Hant": "問是否有印章"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether to pay",
+            "zh-Hans": "问是否结账",
+            "zh-Hant": "問是否結帳"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "どちらの駅の近くがよろしいですか。",
+          "id": "real-estate-agent.station.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.station.p1.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "ご希望の駅はありますか。",
+          "id": "real-estate-agent.station.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.station.p2.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "何駅の近くでお探しですか。",
+          "id": "real-estate-agent.station.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.station.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "explanation": {
+        "en": "Name the station you prefer.",
+        "zh-Hans": "告知希望的车站。",
+        "zh-Hant": "告知希望的車站。"
+      },
+      "response": {
+        "text": "青葉駅の近くです。",
+        "audio": "real-estate-agent.station.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening",
+      "wordIds": [
+        "station"
+      ]
+    },
+    {
+      "id": "real-estate-agent.layout",
+      "goal": {
+        "en": "You are speaking with a real-estate agent.",
+        "zh-Hans": "你在房地产公司与店员对话。",
+        "zh-Hant": "你在不動產公司與店員對話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask what layout you want",
+            "zh-Hans": "问想要的房屋户型",
+            "zh-Hant": "問想要的房屋格局"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask your phone number",
+            "zh-Hans": "问电话号码",
+            "zh-Hant": "問電話號碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask the insurance type",
+            "zh-Hans": "问保险种类",
+            "zh-Hant": "問保險種類"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "間取りはどのようなものをご希望ですか。",
+          "id": "real-estate-agent.layout.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.layout.p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
+        },
+        {
+          "text": "ご希望の間取りはありますか。",
+          "id": "real-estate-agent.layout.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.layout.p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
+        },
+        {
+          "text": "どんな間取りのお部屋をお探しですか。",
+          "id": "real-estate-agent.layout.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.layout.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "staff"
+        }
+      ],
+      "explanation": {
+        "en": "State your preferred layout.",
+        "zh-Hans": "告知期望户型。",
+        "zh-Hant": "告知期望格局。"
+      },
+      "response": {
+        "text": "1LDKがいいです。",
+        "audio": "real-estate-agent.layout.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "real-estate-agent.guarantor",
+      "goal": {
+        "en": "You are speaking with a real-estate agent.",
+        "zh-Hans": "你在房地产公司与店员对话。",
+        "zh-Hant": "你在不動產公司與店員對話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether to use an individual guarantor or a company",
+            "zh-Hans": "问用个人保证人或保证公司",
+            "zh-Hant": "問用個人保證人或保證公司"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask about parking",
+            "zh-Hans": "问是否有停车位",
+            "zh-Hant": "問是否有停車位"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether rent is paid",
+            "zh-Hans": "问房租是否已付",
+            "zh-Hant": "問房租是否已付"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "連帯保証人と保証会社、どちらを利用しますか。",
+          "id": "real-estate-agent.guarantor.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.guarantor.p1.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "連帯保証人を立てますか、それとも保証会社を使いますか。",
+          "id": "real-estate-agent.guarantor.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.guarantor.p2.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "連帯保証人と保証会社のどちらをお考えですか。",
+          "id": "real-estate-agent.guarantor.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.guarantor.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "explanation": {
+        "en": "Choose an individual guarantor or a guarantor company; conditions and approval vary.",
+        "zh-Hans": "选择个人保证人或保证公司；条件和审核因房源而异。",
+        "zh-Hant": "選擇個人保證人或保證公司；條件與審核因物件而異。"
+      },
+      "response": {
+        "text": "保証会社を利用します。",
+        "audio": "real-estate-agent.guarantor.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "real-estate-agent.viewing",
+      "goal": {
+        "en": "You are speaking with a real-estate agent.",
+        "zh-Hans": "你在房地产公司与店员对话。",
+        "zh-Hant": "你在不動產公司與店員對話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether you want to view the room",
+            "zh-Hans": "问是否要看房",
+            "zh-Hant": "問是否要看房"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether to sign",
+            "zh-Hans": "问是否签约",
+            "zh-Hant": "問是否簽約"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether to move out",
+            "zh-Hans": "问是否退房",
+            "zh-Hant": "問是否退房"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "内見に行きますか。",
+          "id": "real-estate-agent.viewing.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.viewing.p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
+        },
+        {
+          "text": "お部屋を見に行きますか。",
+          "id": "real-estate-agent.viewing.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.viewing.p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "staff"
+        },
+        {
+          "text": "内見をご希望ですか。",
+          "id": "real-estate-agent.viewing.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "real-estate-agent.viewing.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "staff"
+        }
+      ],
+      "explanation": {
+        "en": "Agree to view the room, not to sign a lease.",
+        "zh-Hans": "答应看房，不代表签约。",
+        "zh-Hant": "答應看房，不代表簽約。"
+      },
+      "response": {
+        "text": "お願いします。",
+        "audio": "real-estate-agent.viewing.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "real-estate-agent.initial-cost-names",
+      "goal": {
+        "zh-Hant": "你在虛構的不動產公司和店員對話。",
+        "zh-Hans": "你在虚构的房地产公司和店员对话。",
+        "en": "You are speaking with a staff member at a fictional real-estate agency."
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Security deposit, key money, agency fee",
+            "zh-Hans": "押金、礼金、中介手续费",
+            "zh-Hant": "押金、禮金、仲介手續費"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Management fee, renewal fee, security deposit",
+            "zh-Hans": "管理费、更新费、押金",
+            "zh-Hant": "管理費、更新費、押金"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Fire insurance premium, management fee, key money",
+            "zh-Hans": "火灾保险费、管理费、礼金",
+            "zh-Hant": "火災保險費、管理費、禮金"
+          }
+        },
+        {
+          "correct": false,
+          "id": "d",
+          "text": {
+            "en": "Agency fee, fire insurance premium, renewal fee",
+            "zh-Hans": "中介手续费、火灾保险费、更新费",
+            "zh-Hant": "仲介手續費、火災保險費、更新費"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "敷金、礼金、仲介手数料についてご説明します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "real-estate-agent.initial-cost-names.p1",
+          "audio": "real-estate-agent.initial-cost-names.p1.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "real-estate-agent.initial-cost-names.p2",
+          "audio": "real-estate-agent.initial-cost-names.p2.mp3",
+          "speed": "normal",
+          "ambience": false
+        },
+        {
+          "text": "敷金と礼金、それから仲介手数料についてご案内します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "real-estate-agent.initial-cost-names.p3",
+          "audio": "real-estate-agent.initial-cost-names.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "response": {
+        "text": "はい、お願いします。",
+        "audio": "real-estate-agent.initial-cost-names.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "敷金是押金，礼金是付給房東的禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。",
+        "zh-Hans": "敷金是押金，礼金是付给房东的礼金，仲介手数料是中介手续费。是否收取及金额因房源而异；本题只是听辨名称。",
+        "en": "敷金 is a security deposit, 礼金 is key money paid to the landlord, and 仲介手数料 is an agency fee. Whether they apply and their amounts vary by property; this exercise only identifies the names."
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "不動產公司",
+    "zh-Hans": "房产中介",
+    "en": "At the real estate agency"
+  },
+  "summary": {
+    "zh-Hant": "在日本以找房者身分，練習理解有關入住時間、預算與看房的對話與提示。",
+    "zh-Hans": "在日本以找房者身份，练习理解有关入住时间、预算与看房的对话和提示。",
+    "en": "As a housing seeker in Japan, practise understanding dialogue and prompts about move-in timing, budget and viewings."
+  }
+}

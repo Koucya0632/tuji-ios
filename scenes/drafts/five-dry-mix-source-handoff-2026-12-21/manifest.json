@@ -1,0 +1,210 @@
+{
+  "scope": "Five pending p3 dry recordings from two independent reviews, plus already integrated bank p2 for historical trace. User passes apply only to each exact dry recording, not the final mix. No audio decoded, played or mixed.",
+  "references": {
+    "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/jobs.json": "2a9bc423f0cd61b1ee207d379b5e9fda4f79b950d9a3aa4c32002edb743e1347",
+    "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/journal.jsonl": "7659b11de7e89c08f4bc7a4d8275c8db30f46031bc891762d3acdee87f8501c1",
+    "scenes/drafts/five-rewrite-dry-review-2026-12-20/manifest.json": "fa4c9abe4057fb15bb51bd7baaf63a84b3c3b20aaedd437441149843018ebf92",
+    "scenes/drafts/user-dry-audio-receipts-2026-12-21/five-dry-review-2026-12-20.json": "f27c2e10d7a8381d039dfc83eb093c4e66a15c639cb53d7d2fb2d91616188332",
+    "scenes/drafts/jp-interview-oral-tts-prep-2026-12-20/jobs.json": "84718b5d5af0d852f05b9a15b08c7a5a7644e375f60c2449467ca8a3f833e33d",
+    "scenes/drafts/jp-interview-oral-tts-prep-2026-12-20/results/journal.jsonl": "b9667c7ab8a1002aee324eec05688ba0d7561c1285a7b46a3357c1f4d8b2ecb3",
+    "scenes/drafts/jp-interview-oral-dry-review-2026-12-20/manifest.json": "56b9f7e4bf2d7cae06cfdde2f2a66ad51a48fe276670e54d65cb74c513544c72",
+    "scenes/drafts/user-dry-audio-receipts-2026-12-21/interview-oral-dry-review-2026-12-20.json": "b7af87ad5829d523a849069fb48a97880dceb78c4f773d883a90d03c168285e9",
+    "scenes/drafts/part-time-job-interview.md": "7316ec3d99c556f92cd60b792c74b7757566c89c2f1c74804722e8b2d3b6dac9",
+    "scenes/drafts/part-time-job-interview-authoring-work/residence-oral-scene-isolated-2026-12-20/scene-candidate.json": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a"
+  },
+  "copied_sources": {
+    "student-v2-manifest.json": {
+      "original": "/Users/rex/Desktop/tuji/docs/content/scenes-au-student-01/audio-candidate-v2/manifest.json",
+      "sha256": "f817dfad94f0253b2fe9c6766111c5641c45a37fa44f37c6abd455dee1bdc0e4"
+    },
+    "student-v2-build.py": {
+      "original": "/Users/rex/Desktop/tuji/docs/content/scenes-au-student-01/audio-candidate-v2/build.py",
+      "sha256": "b06739276ade0b9294fb9d355ff950b8ea7c22f20754c4109e081a40607aa7f4"
+    },
+    "onboarding-nine-manifest.json": {
+      "original": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e"
+    },
+    "onboarding-nine-build.py": {
+      "original": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/build.py",
+      "sha256": "2fa9d1a525b320c16d7a6fedf6e558d6b568967effe97f1eb71bd80d96eab319"
+    }
+  },
+  "items": [
+    {
+      "label": "日本銀行：帳戶用途 p2",
+      "id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "scene_id": "bank-account-opening",
+      "question_id": "bank-account-opening.purpose",
+      "text": "この口座をどのように使う予定ですか。",
+      "source_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55",
+      "audio_sha256": "c910f0f9658097ca91f531f98019e7cfee719f936fbef41426489dc881056d67",
+      "audio_bytes": 10944,
+      "audio_path": "../five-rewrite-tts-dry-prep-2026-12-20/results/bank-account-opening.purpose.draft-new-0d07b7517296.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false,
+      "path_from_worktree": "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/bank-account-opening.purpose.draft-new-0d07b7517296.mp3",
+      "user_decision": "pass for exact dry audio only",
+      "bed_reference": "none-p2",
+      "receipt_set": "five-rewrite-dry-review-v1"
+    },
+    {
+      "label": "日本診所：等候叫名 p3",
+      "id": "clinic-reception.wait.draft-new-1d1fd0bca17a",
+      "scene_id": "clinic-reception",
+      "question_id": "clinic-reception.wait",
+      "text": "お名前をお呼びするまで、こちらでお待ちください。",
+      "source_sha256": "eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42",
+      "audio_sha256": "e6c7e109c6907f8b5e75f27c13d7d2c9147f149a14d1cd9b61952766688e7962",
+      "audio_bytes": 11616,
+      "audio_path": "../five-rewrite-tts-dry-prep-2026-12-20/results/clinic-reception.wait.draft-new-1d1fd0bca17a.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "requires_mix": true,
+      "path_from_worktree": "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/clinic-reception.wait.draft-new-1d1fd0bca17a.mp3",
+      "user_decision": "pass for exact dry audio only",
+      "bed_reference": "move-wav-historical",
+      "receipt_set": "five-rewrite-dry-review-v1"
+    },
+    {
+      "label": "澳洲入職：退休金 p3",
+      "id": "au-onboarding-paperwork.super.draft-new-228e92cf37b1",
+      "scene_id": "au-onboarding-paperwork",
+      "question_id": "au-onboarding-paperwork.super",
+      "text": "Have you already got a super fund?",
+      "source_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+      "audio_sha256": "a42e58811b618244e5d51ef3ceb2e2d664e4a957578bceac93902ece500a4072",
+      "audio_bytes": 5472,
+      "audio_path": "../five-rewrite-tts-dry-prep-2026-12-20/results/au-onboarding-paperwork.super.draft-new-228e92cf37b1.mp3",
+      "locale": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "requested_rate": 1.25,
+      "requires_mix": true,
+      "path_from_worktree": "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/au-onboarding-paperwork.super.draft-new-228e92cf37b1.mp3",
+      "user_decision": "pass for exact dry audio only",
+      "bed_reference": "onboarding-pink-historical-super-excluded",
+      "receipt_set": "five-rewrite-dry-review-v1"
+    },
+    {
+      "label": "澳洲診所：看診費用 p3",
+      "id": "au-gp-reception.fees.draft-new-91f25bbc468f",
+      "scene_id": "au-gp-reception",
+      "question_id": "au-gp-reception.fees",
+      "text": "The fee is eighty dollars. Pay here first, then claim with your OSHC insurer.",
+      "source_sha256": "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc",
+      "audio_sha256": "4517e0004b9c9e6fd32954906c2bfcc2cad2a0aecc32f8a95141a3f9848cce2d",
+      "audio_bytes": 15744,
+      "audio_path": "../five-rewrite-tts-dry-prep-2026-12-20/results/au-gp-reception.fees.draft-new-91f25bbc468f.mp3",
+      "locale": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "requested_rate": 1.25,
+      "requires_mix": true,
+      "path_from_worktree": "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/au-gp-reception.fees.draft-new-91f25bbc468f.mp3",
+      "user_decision": "pass for exact dry audio only",
+      "bed_reference": "student-pink-parameters-only",
+      "receipt_set": "five-rewrite-dry-review-v1"
+    },
+    {
+      "label": "澳洲合租：住戶人數 p3",
+      "id": "au-share-house-inspection.residents.draft-new-583293f995dc",
+      "scene_id": "au-share-house-inspection",
+      "question_id": "au-share-house-inspection.residents",
+      "text": "Two other people live in this house.",
+      "source_sha256": "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a",
+      "audio_sha256": "4bad7369417e988f4861f528cfe32c24fc1a97617c838db0263460ce81ee8752",
+      "audio_bytes": 7776,
+      "audio_path": "../five-rewrite-tts-dry-prep-2026-12-20/results/au-share-house-inspection.residents.draft-new-583293f995dc.mp3",
+      "locale": "en-AU",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "requested_rate": 1.25,
+      "requires_mix": true,
+      "path_from_worktree": "scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/au-share-house-inspection.residents.draft-new-583293f995dc.mp3",
+      "user_decision": "pass for exact dry audio only",
+      "bed_reference": "student-pink-parameters-only",
+      "receipt_set": "five-rewrite-dry-review-v1"
+    },
+    {
+      "label": "日本面試：口頭確認　p3",
+      "id": "part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95",
+      "field": "phrasing",
+      "phrasing_index": 2,
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "text": "お仕事に必要な在留資格や許可について、口頭で確認できますか。",
+      "source_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+      "audio_sha256": "5de7bfc6366bac8acbb1228a59924eb72ec8f29ccf1122e9ca371001041cc7aa",
+      "audio_bytes": 17568,
+      "audio_path": "../jp-interview-oral-tts-prep-2026-12-20/results/part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95.mp3",
+      "locale": "ja-JP",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "requires_mix": true,
+      "path_from_worktree": "scenes/drafts/jp-interview-oral-tts-prep-2026-12-20/results/part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95.mp3",
+      "user_decision": "pass for exact dry audio only",
+      "bed_reference": "move-wav-historical",
+      "receipt_set": "interview-oral-dry-review-v1"
+    }
+  ],
+  "historical_beds": {
+    "move-wav-historical": {
+      "source_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+      "sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "portable_evidence": "scenes/drafts/clinic-reception-authoring-work/student-fast-evidence.json",
+      "qualification": "Earlier same-scene reference; no approval for this new voice or proof of rights.",
+      "portable_evidence_sha256": "0bd7e64b2161ce84a6880e73d85f1c146f3d1b132e93eb53ef4f2c7ead72fe31",
+      "other_scene_evidence": "scenes/drafts/part-time-job-interview.md",
+      "other_scene_evidence_sha256": "7316ec3d99c556f92cd60b792c74b7757566c89c2f1c74804722e8b2d3b6dac9"
+    },
+    "onboarding-pink-historical-super-excluded": {
+      "source_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-onboarding-paperwork-synthetic.wav",
+      "sha256": "714c463ea93bf09bf94dbd4d4246bed43f235968c281f73c4b6d3276d2562bd9",
+      "manifest": "onboarding-nine-manifest.json",
+      "qualification": "Other same-scene questions only; super excluded. No selection, approval, or proof of rights."
+    },
+    "student-pink-parameters-only": {
+      "manifest": "student-v2-manifest.json",
+      "historical_entries": [
+        {
+          "question": "au-share-house-inspection.residents",
+          "role": "p3",
+          "text": "Two other housemates live here.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "file": "au-share-house-inspection.residents.p3.mp3",
+          "sha256": "53b97a137024bf1db604518be4849757b1e8c97dbd4e5a8398fa81496b6dc3fc",
+          "seconds": 1.776,
+          "fast_mix": {
+            "file": "au-share-house-inspection.residents.p3-fast-mix.mp3",
+            "sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+            "seconds": 2.256,
+            "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+          },
+          "source_v1_sha256": "c7f13353dc28dffcbb420f2c6f8032a929d6192718e143f229ed698621fcbedb",
+          "gain_db": -4
+        },
+        {
+          "question": "au-gp-reception.fees",
+          "role": "p3",
+          "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "file": "au-gp-reception.fees.p3.mp3",
+          "sha256": "ac9fc980c77c7db41b0a1746ca4e44f93b78abc6901c06a7b77556ca1e40995a",
+          "seconds": 4.608,
+          "fast_mix": {
+            "file": "au-gp-reception.fees.p3-fast-mix.mp3",
+            "sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+            "seconds": 4.512,
+            "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+          },
+          "source_v1_sha256": "6bfe359f6bcef93736322de259f6dce1a64bf3011454da63a3ea8d0cf02bafee",
+          "gain_db": -4
+        }
+      ],
+      "build_script": "student-v2-build.py",
+      "qualification": "Historical pipeline evidence and parameters only; no separate bed SHA, no proof the script was run for these records; old sentences differ."
+    }
+  },
+  "warning": "Five p3 TTS requests already specified rate 1.25. Do not repeat atempo 1.25. Request rate is not proof of measured speaking speed or equivalent to a previous postprocess; actual pace and final mix require review. Bank p2 was requested at 1.0, is already integrated and is not pending mixing. No final mix is approved or produced here."
+}

@@ -1,0 +1,76 @@
+{
+  "releaseable": false,
+  "before_sha256": "d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6",
+  "after_sha256": "d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417",
+  "normalized_sha256": "a954f9d80a9e862da87c4fc43130451727a1d07fc1bc7c1e564f929fde1c16a7",
+  "audio_evidence_sha256": "2b1b6412b2a2a9c7d10c46c7beb668d533f4d46bfe7453fd218079b44145802e",
+  "entries": [
+    {
+      "id": "au-job-interview.availability.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "88c56ad5e23516b4bc0257c58380e8fabc289ff1a9cf0d7690beaf168466ce20",
+      "fast_sha256": "84ed97929ab4f5bd0cc82dd4a6ecad469f72d8ac0e888f9cff2654358442f194",
+      "bed_sha256": "0bf75754f22dc27e168f8037d2aee90b4e377a350286178a79ad28c2ab15d31c",
+      "mix_sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0"
+    },
+    {
+      "id": "au-job-interview.weekend.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "1752f9c3f117d8911358f1d021570c8338b2c2e98dedfb6d2b4e595fdd0d57ac",
+      "fast_sha256": "01ea0219421fa5ed800f4255c5619495ea8d1fef10bdd0cd3f2503f6bafaa181",
+      "bed_sha256": "0bf75754f22dc27e168f8037d2aee90b4e377a350286178a79ad28c2ab15d31c",
+      "mix_sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e"
+    },
+    {
+      "id": "au-job-interview.experience.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "9cea439ca19c2c85d662b2fe29f20d14f02ef35c41bf4177759b7e873073e716",
+      "fast_sha256": "969a52cf6b0f2ceebb09e265b4c077c6ef7dd6b107a03623489c36ae1c66e9d7",
+      "bed_sha256": "0bf75754f22dc27e168f8037d2aee90b4e377a350286178a79ad28c2ab15d31c",
+      "mix_sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c"
+    },
+    {
+      "id": "au-job-interview.work-rights.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "2e9de33323f1bc3c21024c159dd0a83ff7c29a9cbb2bace99c173f23433c489a",
+      "fast_sha256": "7cf8a71962a179c252c1f5da3e8fd62ba60397ed94228c978bb1f1484f714746",
+      "bed_sha256": "0bf75754f22dc27e168f8037d2aee90b4e377a350286178a79ad28c2ab15d31c",
+      "mix_sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad"
+    },
+    {
+      "id": "au-job-interview.start-date.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "3789c8fef2610abc8573c50f535920a06c2a65e82a6fb80521eadfd1e5d03820",
+      "fast_sha256": "3f6e0ae269b255c0b5f7508b74c5545396bf7f6a929d0a7eb1632d33d99de1b3",
+      "bed_sha256": "0bf75754f22dc27e168f8037d2aee90b4e377a350286178a79ad28c2ab15d31c",
+      "mix_sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102"
+    },
+    {
+      "id": "au-job-interview.trial.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "ccf3f286f3a24de7fe9e76512562c46fa2f326cd1d646f32f0f82fd02b39200a",
+      "fast_sha256": "1b9c26f86dcd09433cc9fe579ecc36cc433296ebeb1e22bf2243b870b94f8955",
+      "bed_sha256": "0bf75754f22dc27e168f8037d2aee90b4e377a350286178a79ad28c2ab15d31c",
+      "mix_sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

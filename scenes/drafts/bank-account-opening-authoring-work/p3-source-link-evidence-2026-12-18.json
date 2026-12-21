@@ -1,0 +1,26 @@
+{
+  "releaseable": false,
+  "before_sha256": "a455c689592437ac8e1c3d204008a8b12173cb4b7351d4d61d9a8d83a0da00f2",
+  "after_sha256": "b93be1690891f644c3276a47fcf92cdddd47e02a3bd75a21d5060e6ccbeedbde",
+  "normalized_sha256": "97b2bee8ac52f0ebf4a10cea07244795794b9a0a0709ff2a2631da56cf12997e",
+  "audio_evidence_sha256": "6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b",
+  "entries": [
+    {
+      "id": "bank-account-opening.documents.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/manifest.json",
+      "manifest_sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636",
+      "raw_sha256": "bd323b55abaaa2685a51e92fa81d87664de79e376775900d40b6cf0aae42b5a3",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "mix_sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7"
+    },
+    {
+      "id": "bank-account-opening.card-delivery.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/source-followup-audio-v1/manifest.json",
+      "manifest_sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb",
+      "raw_sha256": "fea3768a22b8ffb7c8791e2dc4599d43ac009e41bf2d33835949ed10079b7b0a",
+      "mix_sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+      "note": "single filtergraph; no independent bed hash"
+    }
+  ],
+  "scope": "candidate ID only; no assertion of historical ID/progress compatibility, user hearing acceptance, rights or App; prior audio retained"
+}

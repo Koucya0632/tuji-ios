@@ -1,0 +1,62 @@
+{
+  "status": "isolated ID proposal only; DO NOT SHIP; independent review pending",
+  "scope": "四筆 ID 未寫入任何 scene；不新增用戶決定。",
+  "source_integration_evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+  "contract": "root docs/adr/0006-scenes-are-published-from-the-server.md:32; iOS origin/main b4a110ef7beb7dc0356d441cb79fe849a6aee83a (PR #371), usedPhrasingIds remains persisted",
+  "collision_check": "僅掃 36 場 current scene-working 已填 phrasing IDs 及四項提案；未驗伺服器、其他歷史/草稿或用戶資料，不能宣稱全域唯一。",
+  "limitations": "新 ID 非正式發佈批准；usedPhrasingIds、舊進度及多裝置相容需工程驗證；四句需新音與聽審，不能套舊音。",
+  "proposals": [
+    {
+      "question_id": "bank-account-opening.purpose",
+      "phrasing_index_zero_based": 1,
+      "old_id": "bank-account-opening.purpose.p2",
+      "old_text": "口座を開く目的を教えてください。",
+      "new_proposed_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "new_text": "この口座をどのように使う予定ですか。",
+      "prior_scene_path": "scenes/drafts/eleven-decisions-main-integration-2026-12-18/bank-account-opening-authoring-work__scene-working.json.before.json",
+      "prior_scene_sha256": "e1c43c61ab3093048d2a3332391b96c16fd79cde9ccadb6a96711621d53dcea4",
+      "current_scene_path": "scenes/drafts/bank-account-opening-authoring-work/scene-working.json",
+      "current_scene_sha256": "84d79d3a1f9481c24f0c03300d65d32b36882c03d0d051742ab9bce14fcf9f82",
+      "reason": "改寫後文字與舊問法不同；依內容版號原則為新內容提案獨立標識，不沿用舊 ID。"
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "phrasing_index_zero_based": 2,
+      "old_id": "clinic-reception.wait.p3",
+      "old_text": "お名前をお呼びしますので、お待ちください。",
+      "new_proposed_id": "clinic-reception.wait.draft-new-1d1fd0bca17a",
+      "new_text": "お名前をお呼びするまで、こちらでお待ちください。",
+      "prior_scene_path": "scenes/drafts/eleven-decisions-main-integration-2026-12-18/clinic-reception-authoring-work__scene-working.json.before.json",
+      "prior_scene_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "current_scene_path": "scenes/drafts/clinic-reception-authoring-work/scene-working.json",
+      "current_scene_sha256": "482f1fdef1f87c409c5ae4b60b6a6ac8aefb8aa23befc044aa608a31cdccdd88",
+      "reason": "改寫後文字與舊問法不同；依內容版號原則為新內容提案獨立標識，不沿用舊 ID。"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.super",
+      "phrasing_index_zero_based": 2,
+      "old_id": "au-onboarding-paperwork.super.p3",
+      "old_text": "Do you already have a super account?",
+      "new_proposed_id": "au-onboarding-paperwork.super.draft-new-228e92cf37b1",
+      "new_text": "Have you already got a super fund?",
+      "prior_scene_path": "scenes/drafts/eleven-decisions-main-integration-2026-12-18/au-onboarding-paperwork-authoring-work__scene-working.json.before.json",
+      "prior_scene_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+      "current_scene_path": "scenes/drafts/au-onboarding-paperwork-authoring-work/scene-working.json",
+      "current_scene_sha256": "078479d545eb25fa5ee74332ab8e6f197e4e3e6d8fb5a2136360a760da83e239",
+      "reason": "改寫後文字與舊問法不同；依內容版號原則為新內容提案獨立標識，不沿用舊 ID。"
+    },
+    {
+      "question_id": "au-gp-reception.fees",
+      "phrasing_index_zero_based": 2,
+      "old_id": "au-gp-reception.fees.p3",
+      "old_text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+      "new_proposed_id": "au-gp-reception.fees.draft-new-91f25bbc468f",
+      "new_text": "The fee is eighty dollars. Pay here first, then claim with your OSHC insurer.",
+      "prior_scene_path": "scenes/drafts/eleven-decisions-main-integration-2026-12-18/au-gp-reception-authoring-work__scene-working.json.before.json",
+      "prior_scene_sha256": "934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19",
+      "current_scene_path": "scenes/drafts/au-gp-reception-authoring-work/scene-working.json",
+      "current_scene_sha256": "caf7571b476a49af8363dd0354e00c0720fde70fe066deb88dfb8705899b940e",
+      "reason": "改寫後文字與舊問法不同；依內容版號原則為新內容提案獨立標識，不沿用舊 ID。"
+    }
+  ]
+}

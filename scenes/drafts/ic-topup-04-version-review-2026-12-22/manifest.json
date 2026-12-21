@@ -1,0 +1,21 @@
+{
+  "version": "ic-topup-04-version-review-2026-12-22-v1",
+  "question_id": "ic-card-top-up.topup-04",
+  "source_v6_sha256": "7d1ff06fd7e63aeed84b0a181666ef5134b39a966d34cd6e7ffff6685d10fbe9",
+  "source_user_review_sha256": "7853297b8e0da24f3c7e0932f3545eae4e811c38cb115da414387c704f8ddf28",
+  "source_neutral_sha256": "98801a33ae16d5ce64def7ffe14628f8954a1d3eecf4d1f65f61dfefa5445414",
+  "image_sha256": {
+    "topup-04-p1.png": "4944d1e71bba8d9f732bc91f837c4dffe41a8bc85640ceeeaea6d28997ff6006",
+    "topup-04-p2.png": "ceb418f470cb27e6919ae1051d703713e8d3753ed71817a7d4574c8cd59e2f50",
+    "topup-04-p3.png": "23ef9e31cc9781bb249e2f76de503dbfd224dd02a29ddecfc3f9da62717e4595"
+  },
+  "decisions": {
+    "A": "保留已採 v6 題前與原圖；承認提示風險",
+    "B": "改用中性題前，仍保留原圖；圖內提示風險仍在",
+    "C": "中性題前並另設計減少非必要圖像線索；尚需新圖與再審",
+    "D": "暫緩此題",
+    "E": "提供其他方向，須填意見"
+  },
+  "source_neutral_receipt_sha256": "0b58a6be95f7c6403f2352f4dcda1a78db0dac11cc248730f1d4aae288fe1522",
+  "source_image_assessment_sha256": "f283e4839ea30f903a66e7ecd2deb186397e0ba4ba8cf51fa6d494d081ef2378"
+}

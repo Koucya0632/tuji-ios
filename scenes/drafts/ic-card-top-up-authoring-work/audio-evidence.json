@@ -1,0 +1,40 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "ic-card-top-up.topup-06",
+      "text": "チャージは隣の機械でお願いします。",
+      "voice": null,
+      "sha256": "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173",
+      "source": "assets/audio-v3/topup-06-p1.mp3",
+      "working_file": "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "ic-card-top-up.topup-06",
+      "text": "入金は隣の機械をご利用ください。",
+      "voice": null,
+      "sha256": "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6",
+      "source": "assets/audio-v3/topup-06-p2.mp3",
+      "working_file": "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "ic-card-top-up.topup-06",
+      "text": "チャージでしたら隣の機械をご利用ください。",
+      "voice": null,
+      "sha256": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42",
+      "source": "final-mix-v1/mix/topup-06-p3.mp3",
+      "working_file": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42.mp3"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "type": "response",
+      "text": "隣の機械ですね。",
+      "voice": null,
+      "sha256": "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c",
+      "source": "assets/audio-v3/topup-06-reply.mp3",
+      "working_file": "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c.mp3"
+    }
+  ]
+}

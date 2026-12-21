@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-station-transfer-realistic-review-v1",
+  "exported_at": "2026-12-07T13:23:48.137Z",
+  "entries": [
+    {
+      "question_id": "station-transfer.destination",
+      "version_sha256": "b88c362861078b538acf6eb75073b738d077f34e8255be6bfdd8e18ba4a86026",
+      "source_version": "36d7fcd5f27dd23675c912a03a798b3f2398ba38bfaf9cae89caab4cbed2c81e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:22:43.622Z"
+    },
+    {
+      "question_id": "station-transfer.platform",
+      "version_sha256": "f4d1602147284251489b75dfb49fe8f5916ddd6c577c17592e22e9b9d01a53ae",
+      "source_version": "32ebd6826610c1fe263f302c3510405ba3ef7ddca94da58df3ad54a1e8920540",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:22:51.972Z"
+    },
+    {
+      "question_id": "station-transfer.stops-here",
+      "version_sha256": "e668587c8624f58e768ba48fe33faf96a24f17c7722ae31c970e09d13a372778",
+      "source_version": "69ff9b65f173bb2343e838117965e8627aeb5ea8dda418e0d8eb4f098e975c1e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:23:13.838Z"
+    },
+    {
+      "question_id": "station-transfer.transfer-station",
+      "version_sha256": "575dc829fb3d2e7555472def5c4d639e27c2d8f2e35674bf984b3b1b142e99b9",
+      "source_version": "637e0eaeea1d557fbf711d4aa25f47ac1167ec62f38188ff542e1081d1ccf462",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:23:34.837Z"
+    },
+    {
+      "question_id": "station-transfer.gate",
+      "version_sha256": "a488216ca76532a43c7cfb8fda1aed53ddaa6bf2616599c3651199849ffbf4ec",
+      "source_version": "2e8dd77443f72c188ac1345452ad619094ed797d85ae70dfb24b757abbbb0937",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:23:39.454Z"
+    },
+    {
+      "question_id": "station-transfer.direction",
+      "version_sha256": "f4cf3687358227dd2cb53a8a90e19a643f5a9087523a68e0cf68cce3e4249d3c",
+      "source_version": "9ad20b4ec549b90a8cac1e5ad1178badc5dbb1381b37aaf3d6f9685d835b3ed1",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:23:44.404Z"
+    }
+  ]
+}

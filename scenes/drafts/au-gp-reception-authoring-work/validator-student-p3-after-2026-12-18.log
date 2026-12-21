@@ -1,0 +1,19 @@
+exit 1
+au-gp-reception.first-visit.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.first-visit.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.first-visit: wordIds must be an array
+au-gp-reception.insurance.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.insurance.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.insurance: wordIds must be an array
+au-gp-reception.new-patient-form.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.new-patient-form.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.new-patient-form: wordIds must be an array
+au-gp-reception.delay.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.delay.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.delay: wordIds must be an array
+au-gp-reception.fees.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.fees.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.fees: wordIds must be an array
+au-gp-reception.wait.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.wait.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-gp-reception.wait: wordIds must be an array

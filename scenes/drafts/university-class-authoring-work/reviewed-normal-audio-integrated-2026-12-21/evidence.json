@@ -1,0 +1,283 @@
+{
+  "status": "authoring_only_pending_independent_review_not_publishable",
+  "before_scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
+  "after_scene_sha256": "28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e",
+  "before_sidecar_sha256": "eb19015d5f81fb4eb80317b67bbf7a555bcb33c557908000bff5548697eaabe7",
+  "before_readme_sha256": "2f68e0bf8a6b1cd2ff539825493dfa6b403105c0b827c91dd2851e2abc269228",
+  "source_files_sha256": {
+    "manifest.json": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+    "build.py": "62bca25d35060da9d01ee7b0d750b299b8b38f497ac4ce1329ef88a502082396",
+    "validator-e2272e6.mjs": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6"
+  },
+  "receipt_path": "scenes/drafts/portable-review-receipts-2026-12-17/eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4.json",
+  "receipt_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4",
+  "audio_evidence_sha256": "fbe0640461afda0255eb98a934d11428639044b10b5177009a6be880f3b278a9",
+  "all_prior_audio_sha256": {
+    "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf.mp3": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+    "university-class.page.draft-p1.mp3": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+    "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f.mp3": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+    "university-class.page.draft-p3.mp3": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+    "university-class.page.draft-p2.mp3": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+    "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08.mp3": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+    "university-class.questions.response.mp3": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+    "university-class.submission.draft-p1.mp3": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+    "university-class.roll-call.response.mp3": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+    "university-class.submission.draft-p2.mp3": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+    "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c.mp3": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+    "university-class.submission.draft-p3.mp3": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+    "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493.mp3": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+    "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066.mp3": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+    "university-class.pairs.draft-p3.mp3": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d",
+    "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd.mp3": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+    "university-class.pairs.draft-p2.mp3": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+    "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877.mp3": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+    "university-class.pairs.draft-p1.mp3": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+    "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096.mp3": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+    "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67.mp3": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+    "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb.mp3": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb",
+    "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc.mp3": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+    "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9.mp3": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+    "university-class.handouts.p1.mp3": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+    "university-class.roll-call.draft-p3.mp3": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+    "university-class.questions.draft-p1.mp3": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+    "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8.mp3": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+    "university-class.roll-call.draft-p2.mp3": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+    "university-class.submission.response.mp3": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb",
+    "university-class.handouts.p2.mp3": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+    "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb.mp3": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+    "university-class.questions.draft-p3.mp3": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+    "university-class.questions.draft-p2.mp3": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+    "university-class.roll-call.draft-p1.mp3": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+    "university-class.handouts.p3.mp3": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446",
+    "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446.mp3": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446",
+    "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf.mp3": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+    "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c.mp3": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+    "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789.mp3": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+    "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18.mp3": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+    "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d.mp3": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d"
+  },
+  "changes": [
+    {
+      "question_id": "university-class.roll-call",
+      "phrasing_id": "university-class.roll-call.draft-p1",
+      "text": "林さん、いますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+      "manifest_job_id": "university-class.roll-call.p1",
+      "manifest_sha256": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+      "receipt": {
+        "question_id": "university-class.roll-call",
+        "version_sha256": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+        "source_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:04:44.459Z"
+      }
+    },
+    {
+      "question_id": "university-class.roll-call",
+      "phrasing_id": "university-class.roll-call.draft-p2",
+      "text": "林さん、出席していますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+      "manifest_job_id": "university-class.roll-call.p2",
+      "manifest_sha256": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+      "receipt": {
+        "question_id": "university-class.roll-call",
+        "version_sha256": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+        "source_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:04:44.459Z"
+      }
+    },
+    {
+      "question_id": "university-class.handouts",
+      "phrasing_id": "university-class.handouts.p1",
+      "text": "プリントを後ろに回してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+      "manifest_job_id": "university-class.handouts.p1",
+      "manifest_sha256": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+      "receipt": {
+        "question_id": "university-class.handouts",
+        "version_sha256": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+        "source_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:04:59.007Z"
+      }
+    },
+    {
+      "question_id": "university-class.handouts",
+      "phrasing_id": "university-class.handouts.p2",
+      "text": "このプリントを後ろの人に回してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+      "manifest_job_id": "university-class.handouts.p2",
+      "manifest_sha256": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+      "receipt": {
+        "question_id": "university-class.handouts",
+        "version_sha256": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+        "source_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:04:59.007Z"
+      }
+    },
+    {
+      "question_id": "university-class.page",
+      "phrasing_id": "university-class.page.draft-p1",
+      "text": "十二ページを開いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+      "manifest_job_id": "university-class.page.p1",
+      "manifest_sha256": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+      "receipt": {
+        "question_id": "university-class.page",
+        "version_sha256": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+        "source_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:09.241Z"
+      }
+    },
+    {
+      "question_id": "university-class.page",
+      "phrasing_id": "university-class.page.draft-p2",
+      "text": "十二ページを開けてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+      "manifest_job_id": "university-class.page.p2",
+      "manifest_sha256": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+      "receipt": {
+        "question_id": "university-class.page",
+        "version_sha256": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+        "source_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:09.241Z"
+      }
+    },
+    {
+      "question_id": "university-class.pairs",
+      "phrasing_id": "university-class.pairs.draft-p1",
+      "text": "二人一組になってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+      "manifest_job_id": "university-class.pairs.p1",
+      "manifest_sha256": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+      "receipt": {
+        "question_id": "university-class.pairs",
+        "version_sha256": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+        "source_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:17.925Z"
+      }
+    },
+    {
+      "question_id": "university-class.pairs",
+      "phrasing_id": "university-class.pairs.draft-p2",
+      "text": "二人ずつ組んでください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+      "manifest_job_id": "university-class.pairs.p2",
+      "manifest_sha256": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+      "receipt": {
+        "question_id": "university-class.pairs",
+        "version_sha256": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+        "source_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:17.925Z"
+      }
+    },
+    {
+      "question_id": "university-class.submission",
+      "phrasing_id": "university-class.submission.draft-p1",
+      "text": "レポートは金曜日の午後五時までにポータルに出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+      "manifest_job_id": "university-class.submission.p1",
+      "manifest_sha256": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+      "receipt": {
+        "question_id": "university-class.submission",
+        "version_sha256": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+        "source_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:34.191Z"
+      }
+    },
+    {
+      "question_id": "university-class.submission",
+      "phrasing_id": "university-class.submission.draft-p2",
+      "text": "金曜の午後五時までにポータルからレポートを提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+      "manifest_job_id": "university-class.submission.p2",
+      "manifest_sha256": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+      "receipt": {
+        "question_id": "university-class.submission",
+        "version_sha256": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+        "source_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:34.191Z"
+      }
+    },
+    {
+      "question_id": "university-class.questions",
+      "phrasing_id": "university-class.questions.draft-p1",
+      "text": "質問は授業の後でお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+      "manifest_job_id": "university-class.questions.p1",
+      "manifest_sha256": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+      "receipt": {
+        "question_id": "university-class.questions",
+        "version_sha256": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+        "source_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:39.142Z"
+      }
+    },
+    {
+      "question_id": "university-class.questions",
+      "phrasing_id": "university-class.questions.draft-p2",
+      "text": "質問は授業が終わってから聞いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+      "manifest_job_id": "university-class.questions.p2",
+      "manifest_sha256": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+      "receipt": {
+        "question_id": "university-class.questions",
+        "version_sha256": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+        "source_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:39.142Z"
+      }
+    }
+  ],
+  "validator": {
+    "before": {
+      "exit": 1,
+      "sha256": "bef9604d92289bea78e8d6e99b05f03d5b42d65b4e7020e2501f4b3a26e99f30",
+      "errors": 61
+    },
+    "after": {
+      "exit": 1,
+      "sha256": "9c8526bce58730bded982ed95106e57752b491b955b5cebe82f5f48aa65bd75b",
+      "errors": 37
+    }
+  },
+  "limits": [
+    "user acceptance remains limited to historical question versions, not newly added metadata, UI or sound",
+    "normal / no ambience reflects production record, not acoustic measurement or hearing review",
+    "teacher speaker and uncertain first/review arrangements not guessed",
+    "wordIds, other action responses, display timing, rights and progress remain unresolved"
+  ]
+}

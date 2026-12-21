@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-university-office-realistic-review-v2",
+  "exported_at": "2026-12-07T14:07:48.906Z",
+  "entries": [
+    {
+      "question_id": "university-international-office.residence-copy",
+      "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+      "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:07:07.225Z"
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "version_sha256": "aefa95e8fbe6491bf13aba3228828a510320de172fd3b945d4a24e14e0d3cbcd",
+      "source_version": "3df014e7c7ba39a0055c5f39fbe9491bd46faf7fcc9271684f36444aa4ebb1c4",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:07:15.574Z"
+    },
+    {
+      "question_id": "university-international-office.address",
+      "version_sha256": "258ee778fe3e82fb65e31e209781dd00c8ecc606272c8974faee3d35531ae052",
+      "source_version": "38e4e28f32b10d7bc3590dd0335dcd95e3cec12ab060c58703478ca0843d7172",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:07:25.057Z"
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "version_sha256": "6533b57562adb8f134b8e6993aa6a3b3eebe9d280f868ff95119ee0ddc038da6",
+      "source_version": "c751e515a605399e1e00942bbbd5148050233af580b0e4d20517fae2bdbae7f3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:07:33.007Z"
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "version_sha256": "f539a2359c1d7b9dce6e5192c64d8d9fd969cd740463f23009bf6343f59984c1",
+      "source_version": "7515845c45717660f68f466f9e5cb609b927c53ec0ee2e0eac608d722c2f2ab4",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:07:39.341Z"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "version_sha256": "a3c01529a2fab3784267a3a7d35dbd28e6712323e922b739bf04ecf83a0b286e",
+      "source_version": "5b787c71b0efb5f35bd67e5db1efa5c376ea7f50c1f2d65558bda32171470e44",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:07:47.407Z"
+    }
+  ]
+}

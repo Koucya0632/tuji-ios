@@ -1,0 +1,33 @@
+{
+  "status": "derived-local-minimal-id-list-not-independent-validation",
+  "source_description": "12/02 au-image-usage-matrix matrix-v2.json items[].id",
+  "source_sha256": "7dcc928e4fa6885fa61aace1560616fc86e423916993dcd80a74da8b866d1259",
+  "ids": [
+    "availability",
+    "bills-included",
+    "cash-register",
+    "menu",
+    "mobile-data",
+    "orientation",
+    "passport",
+    "payment-terminal",
+    "point-card",
+    "proof-of-enrolment",
+    "rental-bond",
+    "roster",
+    "share-house",
+    "shift-handover",
+    "sim-card",
+    "station",
+    "student-portal",
+    "student-services-desk",
+    "superannuation",
+    "tax-file-number",
+    "ticket-gate",
+    "towel",
+    "train",
+    "transit-ic-card",
+    "trial-shift",
+    "view-a-room"
+  ]
+}

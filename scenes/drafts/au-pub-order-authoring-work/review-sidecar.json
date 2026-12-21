@@ -1,0 +1,2582 @@
+{
+  "candidate_evidence": {
+    "english_goal_choice_explanation": "not provided; do not fabricate",
+    "not_added_to_catalog": true,
+    "notice_display": "blocked_not_wired_or_tested",
+    "questions": [
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-pub-order.surcharge-pending",
+        "raw_response_action_zh_hant": null,
+        "required_before_and_throughout_scene_notice": {
+          "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+          "context": "虛構店家週末附加費；費率與付款方式無關。",
+          "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+          "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "吧台店員",
+        "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p1.mp3",
+              "audio_pointer": "/5/scenes/1/questions/0/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1d024f0370c077786766a2621b6ef26e201d5302f77d2f06f262849c0a5c01df",
+              "identity": {
+                "audio_sha256": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.surcharge-pending",
+                "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+                "text_en": "Just so you know, there is a 15 per cent weekend surcharge. Is that okay?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末は15%の追加料金がかかります。よろしいですか。",
+              "text_pointer": "/5/scenes/1/questions/0/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p2.mp3",
+              "audio_pointer": "/5/scenes/1/questions/0/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:c72f96ecc397825a801d351d78056fc712dfae6343d0ee74c1e100d0dc427555",
+              "identity": {
+                "audio_sha256": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.surcharge-pending",
+                "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+                "text_en": "We have a 15 per cent surcharge on weekends. Is that all right?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末は15%の追加料金がかかります。よろしいですか。",
+              "text_pointer": "/5/scenes/1/questions/0/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/mix/au-pub-order.surcharge-pending-p3.mp3",
+              "audio_pointer": "/5/scenes/1/questions/0/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:c11807b21adc6cb1c7d0e7163deb5451e587023a7e24db9a86117e9025756474",
+              "identity": {
+                "audio_sha256": "8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.surcharge-pending",
+                "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+                "text_en": "There is an extra 15 per cent on weekends. Is that okay?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末は15%の追加料金がかかります。よろしいですか。",
+              "text_pointer": "/5/scenes/1/questions/0/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-response.mp3",
+              "audio_pointer": "/5/scenes/1/questions/0/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:ee6de8bd21773c8cf6564f3c653086a9f102472460c263e4d5799bddc4f921dd",
+              "identity": {
+                "audio_sha256": "77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-pub-order.surcharge-pending",
+                "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+                "text_en": "Yes, that’s fine."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "はい、大丈夫です。",
+              "text_pointer": "/5/scenes/1/questions/0/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hant",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hans",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-pub-order.at-bar",
+        "raw_response_action_zh_hant": "到吧台點餐",
+        "required_before_and_throughout_scene_notice": {
+          "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+          "context": "虛構店家週末附加費；費率與付款方式無關。",
+          "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+          "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "吧台店員",
+        "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p1.mp3",
+              "audio_pointer": "/5/scenes/1/questions/1/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:e23c0819323a098c89cd15d1ebea1f699548b5d58831be0b752eeebc2e3fb6e7",
+              "identity": {
+                "audio_sha256": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.at-bar",
+                "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+                "text_en": "Please order at the bar."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "カウンターで注文してください。",
+              "text_pointer": "/5/scenes/1/questions/1/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p2.mp3",
+              "audio_pointer": "/5/scenes/1/questions/1/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:b535f87cf26019520e2762ec17efe28c190aea798c7ee52a63fffd60fec3c4f5",
+              "identity": {
+                "audio_sha256": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.at-bar",
+                "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+                "text_en": "You can order at the bar."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "カウンターで注文できます。",
+              "text_pointer": "/5/scenes/1/questions/1/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-pub-order.at-bar-p3.mp3",
+              "audio_pointer": "/5/scenes/1/questions/1/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:03e390b62bfa9ed49187cb94e2e61cb3905ae1aab0d23c2172e0a96e55fa41c1",
+              "identity": {
+                "audio_sha256": "a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.at-bar",
+                "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+                "text_en": "Orders are taken at the bar."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "注文はカウンターで受け付けています。",
+              "text_pointer": "/5/scenes/1/questions/1/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-response.mp3",
+              "audio_pointer": "/5/scenes/1/questions/1/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:64463db184b0969103c09945fb5913b58faee4d0ca0e2514f27519befc1df723",
+              "identity": {
+                "audio_sha256": "791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-pub-order.at-bar",
+                "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+                "text_en": "Thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ありがとうございます。",
+              "text_pointer": "/5/scenes/1/questions/1/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hant",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hans",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-pub-order.table-number",
+        "raw_response_action_zh_hant": null,
+        "required_before_and_throughout_scene_notice": {
+          "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+          "context": "虛構店家週末附加費；費率與付款方式無關。",
+          "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+          "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "吧台店員",
+        "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p1.mp3",
+              "audio_pointer": "/5/scenes/1/questions/2/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:b19b4424ec2b9f89486420f65e81058289139b3350cade67c35042e3bf54f33f",
+              "identity": {
+                "audio_sha256": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.table-number",
+                "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+                "text_en": "What table are you at?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "どちらのテーブルですか。",
+              "text_pointer": "/5/scenes/1/questions/2/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p2.mp3",
+              "audio_pointer": "/5/scenes/1/questions/2/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:d95ce9157f5d2501ac65d016665ee4a3876dd19c76ace958e519e080ef0da1f2",
+              "identity": {
+                "audio_sha256": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.table-number",
+                "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+                "text_en": "What’s your table number?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "テーブル番号は何番ですか。",
+              "text_pointer": "/5/scenes/1/questions/2/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-pub-order.table-number-p3.mp3",
+              "audio_pointer": "/5/scenes/1/questions/2/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:109e07fcc7242c648708fb944b1c1bd06f7934f216ae574b721fa5404931ecdd",
+              "identity": {
+                "audio_sha256": "1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.table-number",
+                "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+                "text_en": "Which table are you sitting at?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "どちらのテーブルにお座りですか。",
+              "text_pointer": "/5/scenes/1/questions/2/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-response.mp3",
+              "audio_pointer": "/5/scenes/1/questions/2/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:20953baf6a22bd0ce23da52dfd6b621fcf10c15046b121b4607a656d09e23cfb",
+              "identity": {
+                "audio_sha256": "f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-pub-order.table-number",
+                "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+                "text_en": "Table twelve."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "12番テーブルです。",
+              "text_pointer": "/5/scenes/1/questions/2/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hant",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hans",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-pub-order.tab",
+        "raw_response_action_zh_hant": null,
+        "required_before_and_throughout_scene_notice": {
+          "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+          "context": "虛構店家週末附加費；費率與付款方式無關。",
+          "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+          "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "吧台店員",
+        "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p1.mp3",
+              "audio_pointer": "/5/scenes/1/questions/3/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1081e5471ccae4b0036e862e9cc91f1efab9874800e95856f9e0752ec80e05d1",
+              "identity": {
+                "audio_sha256": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.tab",
+                "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+                "text_en": "Would you like to open a tab?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "後払い用のタブを開きますか。",
+              "text_pointer": "/5/scenes/1/questions/3/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p2.mp3",
+              "audio_pointer": "/5/scenes/1/questions/3/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:51a9971d18b4a71d461e4c0d36a11ea9d77111e33635e776197736535d91d82d",
+              "identity": {
+                "audio_sha256": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.tab",
+                "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+                "text_en": "Do you want to start a tab?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "後払い用のタブを開きますか。",
+              "text_pointer": "/5/scenes/1/questions/3/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-pub-order.tab-p3.mp3",
+              "audio_pointer": "/5/scenes/1/questions/3/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:f9acd23b0c9bbc60e694b48a3d3203ce8d81b11ef08b7d48b933a072d80feefa",
+              "identity": {
+                "audio_sha256": "6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.tab",
+                "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+                "text_en": "Would you like to start a tab for this?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "こちらを後払いのタブにしますか。",
+              "text_pointer": "/5/scenes/1/questions/3/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-response.mp3",
+              "audio_pointer": "/5/scenes/1/questions/3/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:3000efb8edf8caef090a9ccfccb77457b98015bca6088decb7bdc9568f9c1c88",
+              "identity": {
+                "audio_sha256": "6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-pub-order.tab",
+                "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+                "text_en": "I’ll pay now, thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "今払います。ありがとうございます。",
+              "text_pointer": "/5/scenes/1/questions/3/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hant",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hans",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [
+            {
+              "binding": "候選；正式綁定及地區圖片待核",
+              "id": "passport",
+              "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+              "image_verdict": "本機歷史候選為日本護照外觀，hash僅吻合URL前綴；需中性或符合旅客的版本，CDN未讀取",
+              "presentation_policy": "完成核對且答後展示",
+              "word": "passport"
+            }
+          ],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-pub-order.id",
+        "raw_response_action_zh_hant": "出示有效護照",
+        "required_before_and_throughout_scene_notice": {
+          "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+          "context": "虛構店家週末附加費；費率與付款方式無關。",
+          "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+          "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "吧台店員",
+        "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p1.mp3",
+              "audio_pointer": "/5/scenes/1/questions/4/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ad5aaed7b7a2565ab9248c0d7dcb26117a4c0421a31d44217a5ab944bcc3a38f",
+              "identity": {
+                "audio_sha256": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.id",
+                "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+                "text_en": "Could I see your ID, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "身分証明書を見せていただけますか。",
+              "text_pointer": "/5/scenes/1/questions/4/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p2.mp3",
+              "audio_pointer": "/5/scenes/1/questions/4/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:e1228ed01d8f4cbfcf022a7d6ded7a4a46a92b8f0e2f530bfdc05f91caf89a0f",
+              "identity": {
+                "audio_sha256": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.id",
+                "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+                "text_en": "Can I check your ID, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "身分証明書を確認してもよろしいですか。",
+              "text_pointer": "/5/scenes/1/questions/4/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-pub-order.id-p3.mp3",
+              "audio_pointer": "/5/scenes/1/questions/4/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:61d36efc7c2662c04d25ae7143e42d421cf7eb1cad26325a75a7f700ed35bfe6",
+              "identity": {
+                "audio_sha256": "f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.id",
+                "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+                "text_en": "May I see some ID?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "身分証明書を見せていただけますか。",
+              "text_pointer": "/5/scenes/1/questions/4/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.id-response.mp3",
+              "audio_pointer": "/5/scenes/1/questions/4/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:849add89be5ee58a59779d7986159fd00722f33596e0c98c338ee6cea48fbaf1",
+              "identity": {
+                "audio_sha256": "54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-pub-order.id",
+                "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+                "text_en": "Here it is."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "こちらです。",
+              "text_pointer": "/5/scenes/1/questions/4/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hant",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hans",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-pub-order.deliver",
+        "raw_response_action_zh_hant": null,
+        "required_before_and_throughout_scene_notice": {
+          "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+          "context": "虛構店家週末附加費；費率與付款方式無關。",
+          "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+          "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "吧台店員",
+        "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p1.mp3",
+              "audio_pointer": "/5/scenes/1/questions/5/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:99ebe342f0528881e11d4a6692c24f809756d17b2f6ac6e002ef094bf967479d",
+              "identity": {
+                "audio_sha256": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.deliver",
+                "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+                "text_en": "We’ll bring it to your table."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "テーブルまでお持ちします。",
+              "text_pointer": "/5/scenes/1/questions/5/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p2.mp3",
+              "audio_pointer": "/5/scenes/1/questions/5/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:e70d63c010215f4916112ab0b26577223445b8db7f9e4577cc6c53f87e0b352c",
+              "identity": {
+                "audio_sha256": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.deliver",
+                "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+                "text_en": "We’ll bring your order over to your table."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文をテーブルまでお持ちします。",
+              "text_pointer": "/5/scenes/1/questions/5/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-pub-order.deliver-p3.mp3",
+              "audio_pointer": "/5/scenes/1/questions/5/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:378238d6e1c48547b44f4677c6819ea1e0bd35b6d1e667d7a7e463dd0de0e9f1",
+              "identity": {
+                "audio_sha256": "8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-pub-order.deliver",
+                "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+                "text_en": "We’ll bring your order to the table."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文をテーブルまでお持ちします。",
+              "text_pointer": "/5/scenes/1/questions/5/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-response.mp3",
+              "audio_pointer": "/5/scenes/1/questions/5/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:3d106c7a236a3bbbcdaff5f9a3ac7962b4f3c7d51cb32c17eb7f71b8046ad6a8",
+              "identity": {
+                "audio_sha256": "991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-pub-order.deliver",
+                "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+                "text_en": "Thanks."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "ebfd40f51c128add7b86cad132ade5031d73040cb12ba5667fab3876e11a038f",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ありがとうございます。",
+              "text_pointer": "/5/scenes/1/questions/5/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hant",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+            "data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+            "locale_recorded": "zh-Hans",
+            "page": "au-pub-realistic-v3-2026-12-04",
+            "page_manifest_sha256": "f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e",
+            "question_version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-pub-realistic-v3-review.json",
+            "review_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+            "scope": "locale_specific",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "required_full_notice": {
+      "binding_sha256": "c48eaa0076f04349e6a4018f8f3dbf5b2501c4a1656346cd6feaf590f9885637",
+      "context": "虛構店家週末附加費；費率與付款方式無關。",
+      "text": "Weekend surcharge: 15%\nApplies regardless of payment method",
+      "warning": "共用告示是外層文字候選。其餘五題舊靜態圖未內嵌告示，非正式 App 已完成持續揭示。"
+    },
+    "source_pins": {
+      "docs/content/scenes-au-travel-01/audio-fee-v1/manifest.json": "2a3b2b7bd8e86f289a785fdf309f1dd652387b8f6d06e1b54e72b91b446763d3",
+      "docs/content/scenes-au-travel-01/audio-v2/manifest.json": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-pub-order.json": "4614741e6dc1c00cfe4d4f5b7ffd4160b74f673334ad982deae450bcee2d79c1",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833",
+      "docs/content/scenes-three-audiences/pub-scene-integration-2026-12-03/scene.json": "03cf228e1aa1d3cdfd71060e2c97c0fdaafb8889769686002f40191bc9711c61",
+      "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "summary": "new editorial, Japanese missing and pending review"
+  },
+  "candidate_evidence_sha256": "8df7f4cb9d2bcef4222f6a7b0ce8bc653c037024446b512622f56178649a8db6",
+  "source_data_sha256": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34",
+  "source_manifest": {
+    "source_path": "content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json",
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "files": {
+      "background.png": "41a0e4f2d67c94d0b4c9aa85049c402f8a80c541094fd01ab412754da9007217",
+      "index.html": "e696a0b60d4166c8314e36bf7c19d2738aae211e33eef401605ce1f763d96550",
+      "app.js": "236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5",
+      "data.json": "a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34"
+    },
+    "versions": {
+      "au-pub-order.surcharge-pending": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+      "au-pub-order.at-bar": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+      "au-pub-order.table-number": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+      "au-pub-order.tab": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+      "au-pub-order.id": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+      "au-pub-order.deliver": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f"
+    }
+  },
+  "source_readme": "# au-pub-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../au-pub-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題或切換語言前停止舊題。原題、圖片、狀態與音訊保留；介面改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-pub-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-pub-realistic-review-2026-12-04-v3`，正式匯出 `tuji-au-pub-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片及固定來源；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-5-2026-12-04/verify-change.py`、`test-fixed.py` 及 `test-states.py`，核四頁精確變更、暫存 Chrome 逐題音訊來源／互斥／切題、逐題合成意見 JSON 匯出，並回歸 Pub 決定和海灘圖層／跳過狀態。靜音與自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=id=>document.getElementById(id),mk=(t,s)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst storageKey='tuji-au-pub-realistic-review-2026-12-04-v3';let data,notes={},raw=null,locked=false,dirty=false,draft=null,previous='0',lastLocale='zh-Hant',activeAudio=null;\nfunction download(text,name){let u=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=mk('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；停止儲存，請匯出草稿與原始紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',ev=>{if(ev.key===storageKey&&ev.newValue!==raw)lock('另一頁已修改審稿意見')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}const q=data.questions[+$('question').value],lang=$('locale').value,root=$('view');root.replaceChildren();let section=mk('section'),h=mk('h2',q.id);section.append(h);let scene=mk('div');scene.className='scene';let img=mk('img');img.src='background.png';img.alt='虛構澳洲酒吧，顧客看向吧台與座位。';scene.append(img);let panel=mk('div');panel.className='screen';panel.append(mk('h3','題前情境'),mk('p',q.before[lang]||q.context[lang]||''));if(q.id.endsWith('.table-number'))panel.append(mk('p','桌號牌 / Table number: 12'));let field=mk('fieldset'),legend=mk('legend','聽完後，選出店員的意思');field.append(legend);q.choices.forEach(c=>{let label=mk('label');label.className='choice';let radio=mk('input');radio.type='radio';radio.name='choice';radio.value=c.id;label.append(radio,document.createTextNode(' '+(c[lang]||'')));field.append(label)});panel.append(field);let submit=mk('button','確認答案'),skip=mk('button','跳過'),reset=mk('button','重新練習'),feedback=mk('div');feedback.setAttribute('role','status');submit.onclick=()=>{let selected=field.querySelector('input:checked');feedback.replaceChildren();if(!selected){feedback.append(mk('p','請先選擇一個答案。'));return}if(selected.value!==q.correct){feedback.append(mk('p','再試一次。'));return}feedback.append(mk('h3','答對後示範'),mk('p',q.after_feedback?.[lang]||''));if(!q.id.endsWith('.surcharge-pending'))feedback.append(mk('p','回應：'+(q.response?.[lang]||q.response?.spoken_en_AU||''))); if(q.localized_action?.[lang])feedback.append(mk('p',(lang==='zh-Hans'?'建议动作：':'建議動作：')+q.localized_action[lang]));if(q.id.endsWith('.surcharge-pending')){feedback.append(mk('p','你可另外決定是否繼續點餐；答對不代表同意、下單或付款。'));for(const name of (lang==='zh-Hans'?['接受附加费并继续','继续考虑','暂不点餐']:['接受附加費並繼續','繼續考慮','暫不點餐'])){let b=mk('button',name);b.onclick=()=>{decision.textContent='已選擇「'+name+'」；尚未下單或付款。'+((name==='接受附加費並繼續'||name==='接受附加费并继续')?' 範例回應：'+(q.response?.[lang]||'')+' / '+(q.response?.spoken_en_AU||''):'')};feedback.append(b)}let decision=mk('p');decision.setAttribute('role','status');feedback.append(decision)}};skip.onclick=()=>{field.querySelectorAll('input').forEach(x=>x.checked=false);field.disabled=true;submit.disabled=true;feedback.replaceChildren(mk('p','已跳過本題；沒有下單或付款。'))};reset.onclick=()=>{field.querySelectorAll('input').forEach(x=>x.checked=false);field.disabled=false;submit.disabled=false;feedback.replaceChildren()};panel.append(submit,skip,reset,feedback);scene.append(panel);section.append(scene);root.append(section);\n let sound=mk('section');sound.append(mk('h2','原音訊（供審稿，不代表學習時序）')); q.audio.forEach(a=>{let p=mk('p',a.label),player=mk('audio');player.controls=true;player.preload='none';player.onplay=()=>{if(activeAudio&&activeAudio!==player)activeAudio.pause();activeAudio=player};player.src='http://127.0.0.1:8766'+a.url;player.setAttribute('aria-label',a.label);sound.append(p,player)});sound.append(mk('p','已確認的音檔不需因新畫面重聽。'));root.append(sound);\n let rev=mk('section'),key=q.id+'@'+q.version_sha256+'@'+lang,prior=notes[key]||{status:'未審',comment:''};rev.append(mk('h2','本題畫面審稿意見'));let lab=mk('label','狀態 '),select=mk('select');['未審','可採用','需修改'].forEach(s=>{let op=mk('option',s);op.value=s;select.append(op)});select.value=prior.status;lab.append(select);let cl=mk('label','修改意見'),ta=mk('textarea');ta.value=prior.comment;cl.append(ta);let msg=mk('p','意見按新版本、題目及語言分開保存。');msg.setAttribute('role','status');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,locale:lang,status:select.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(storageKey)!==raw){lock('另一頁已修改審稿意見');return}let n={...notes,[key]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(storageKey,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};select.onchange=save;ta.oninput=save;rev.append(lab,cl,msg);root.append(rev)}\nfunction change(){if(dirty||locked){$('question').value=previous;$('locale').value=lastLocale;$('warning').textContent='有未儲存草稿或跨頁衝突，請先匯出。';return}previous=$('question').value;lastLocale=$('locale').value;render()}\n$('question').onchange=change;$('locale').onchange=change;$('draft').onclick=()=>download(JSON.stringify({draft:draft?.(),storage:localStorage.getItem(storageKey)},null,2),'tuji-au-pub-realistic-v3-draft.json');$('export').onclick=()=>{if(dirty||locked){lock('有尚未儲存意見');return}download(JSON.stringify({schema:'tuji-au-pub-realistic-review-v3',exported_at:new Date().toISOString(),entries:Object.values(notes)},null,2),'tuji-au-pub-realistic-v3-review.json')};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(storageKey);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||typeof v!=='object'||k!==v.question_id+'@'+v.version_sha256+'@'+v.locale||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('審稿資料無法讀取')}try{let res=await fetch('data.json',{cache:'no-store'});if(!res.ok)throw Error('data');data=await res.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=mk('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲酒吧實景審稿</title><style>body{font:16px/1.6 system-ui;background:#f5f3ef;color:#202829;margin:0}main{max-width:1000px;margin:auto;padding:16px}section{background:white;border:1px solid #d7dcd7;border-radius:12px;padding:18px;margin:16px 0}select,button,textarea{font:inherit;padding:.55em}textarea{display:block;width:100%;box-sizing:border-box;min-height:6em}audio{max-width:100%}.notice{position:sticky;top:0;z-index:2;background:#fff2c9;border:2px solid #725c24;padding:8px;border-radius:8px}.scene{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scene img{width:100%;height:auto;border-radius:8px}.screen{padding:12px;background:#f3f6f5;border-radius:8px}label.choice{display:block;border:1px solid #bbb;padding:10px;margin:8px 0}button{margin:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:700px){.scene{display:block}}</style></head><body><main><h1>澳洲酒吧實景風格候選 v2</h1><p>虛構店家、獨立審稿；不執行點餐或付款。舊版本審稿及已確認音檔保留。</p><aside class=\"notice\" aria-label=\"店內週末附加費告示\"><strong>Weekend surcharge: 15%</strong><br>Applies regardless of payment method<br><small>虛構店家的週末費率，與付款方式無關。</small></aside><section><label>題目 <select id=\"question\"></select></label><label> 說明語言 <select id=\"locale\"><option value=\"zh-Hant\">繁體中文</option><option value=\"zh-Hans\">简体中文</option></select></label><button id=\"export\">匯出全部審稿意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p></section><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc",
+  "candidate_sha256": "79dff59f5afc91dee6ca0027ccde2f16c65cc1da0749354a2e1f86610ec0a02d",
+  "normalized_working_sha256": "311be438c4a70d1fa038b06545cf4b00e3a9b26c017d7ad6ca3853802262ec33",
+  "normalized_working_text": "# au-pub-order：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `79dff59f5afc91dee6ca0027ccde2f16c65cc1da0749354a2e1f86610ec0a02d`；題級證據 SHA `8df7f4cb9d2bcef4222f6a7b0ce8bc653c037024446b512622f56178649a8db6`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- 週末附加費 15% 告示須先可見；詢問是否接受不等於付款，保留否定回答。\n\n## au-pub-order.surcharge-pending\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空のパブで注文するか決めようとしていると、店員が話しかけます。\", \"zh-Hans\": \"你在虚构酒吧，准备决定是否点餐；店员开口。\", \"zh-Hant\": \"你在虛構酒吧，準備決定是否點餐；店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"accept\", \"text\": {\"ja\": \"追加料金を了承するか確認する\", \"zh-Hans\": \"确认你是否接受这笔附加费\", \"zh-Hant\": \"確認你是否接受這筆附加費\"}}, {\"correct\": false, \"id\": \"calculation\", \"text\": {\"ja\": \"追加料金の計算方法を知りたいか確認する\", \"zh-Hans\": \"确认你是否想了解附加费的计算方式\", \"zh-Hant\": \"確認你是否想了解附加費的計算方式\"}}, {\"correct\": false, \"id\": \"total\", \"text\": {\"ja\": \"追加料金込みの合計を先に見たいか確認する\", \"zh-Hans\": \"确认你是否想先查看含附加费的总额\", \"zh-Hant\": \"確認你是否想先查看含附加費的總額\"}}]\n- 正選 ID：[\"accept\"]\n- 回應：{\"audio\": \"77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f.mp3\", \"text\": \"Yes, that’s fine.\", \"translation\": {\"ja\": \"はい、大丈夫です。\", \"zh-Hans\": \"好的，没问题。\", \"zh-Hant\": \"好的，沒問題。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"店員は週末に15%を加算すると説明し、了承するか聞いています。これは架空の店の料率で、支払方法には関係しません。\", \"zh-Hans\": \"店员说明周末加收 15% 并询问是否接受；这是虚构店家的费率，与付款方式无关。\", \"zh-Hant\": \"店員說明週末加收 15% 並詢問是否接受；這是虛構店家的費率，與付款方式無關。\"}\n- 問法／畫面 tuji-track-sha256:1d024f0370c077786766a2621b6ef26e201d5302f77d2f06f262849c0a5c01df：{\"audio_sha_if_named\": \"c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925\", \"screen\": null, \"text\": \"Just so you know, there is a 15 per cent weekend surcharge. Is that okay?\"}\n- 問法／畫面 tuji-track-sha256:c72f96ecc397825a801d351d78056fc712dfae6343d0ee74c1e100d0dc427555：{\"audio_sha_if_named\": \"d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03\", \"screen\": null, \"text\": \"We have a 15 per cent surcharge on weekends. Is that all right?\"}\n- 問法／畫面 tuji-track-sha256:c11807b21adc6cb1c7d0e7163deb5451e587023a7e24db9a86117e9025756474：{\"audio_sha_if_named\": \"8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94\", \"screen\": null, \"text\": \"There is an extra 15 per cent on weekends. Is that okay?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\"}, \"source_version\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"週末は15%の追加料金がかかります。よろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末は15%の追加料金がかかります。よろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末は15%の追加料金がかかります。よろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、大丈夫です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-pub-order.at-bar\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"席に着き、注文しようとしています。\", \"zh-Hans\": \"你刚坐下，想点餐。\", \"zh-Hant\": \"你剛坐下，想點餐。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"バーカウンターで注文する\", \"zh-Hans\": \"到吧台点餐\", \"zh-Hant\": \"到吧台點餐\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"席で注文を待つ\", \"zh-Hans\": \"在座位等待点餐\", \"zh-Hant\": \"在座位等待點餐\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"セルフ端末で注文する\", \"zh-Hans\": \"用自助机点餐\", \"zh-Hant\": \"用自助機點餐\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f.mp3\", \"text\": \"Thanks.\", \"translation\": {\"ja\": \"ありがとうございます。\", \"zh-Hans\": \"谢谢。\", \"zh-Hant\": \"謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"バーカウンターで注文します。\", \"zh-Hans\": \"到吧台点餐。\", \"zh-Hant\": \"到吧台點餐。\"}\n- 問法／畫面 tuji-track-sha256:e23c0819323a098c89cd15d1ebea1f699548b5d58831be0b752eeebc2e3fb6e7：{\"audio_sha_if_named\": \"8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7\", \"screen\": null, \"text\": \"Please order at the bar.\"}\n- 問法／畫面 tuji-track-sha256:b535f87cf26019520e2762ec17efe28c190aea798c7ee52a63fffd60fec3c4f5：{\"audio_sha_if_named\": \"692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158\", \"screen\": null, \"text\": \"You can order at the bar.\"}\n- 問法／畫面 tuji-track-sha256:03e390b62bfa9ed49187cb94e2e61cb3905ae1aab0d23c2172e0a96e55fa41c1：{\"audio_sha_if_named\": \"a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603\", \"screen\": null, \"text\": \"Orders are taken at the bar.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\"}, \"source_version\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"カウンターで注文してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"カウンターで注文できます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"注文はカウンターで受け付けています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-pub-order.table-number\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"12番テーブルに座っています。番号札が見えます。\", \"zh-Hans\": \"你坐在 12 号桌；桌号牌可见。\", \"zh-Hant\": \"你坐在 12 號桌；桌號牌可見。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"テーブル番号を聞く\", \"zh-Hans\": \"询问桌号\", \"zh-Hant\": \"詢問桌號\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"人数を聞く\", \"zh-Hans\": \"询问人数\", \"zh-Hant\": \"詢問人數\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"予約名を聞く\", \"zh-Hans\": \"询问订位姓名\", \"zh-Hant\": \"詢問訂位姓名\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a.mp3\", \"text\": \"Table twelve.\", \"translation\": {\"ja\": \"12番テーブルです。\", \"zh-Hans\": \"12 号桌。\", \"zh-Hant\": \"12 號桌。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"テーブル番号を聞いています。\", \"zh-Hans\": \"询问桌号。\", \"zh-Hant\": \"詢問桌號。\"}\n- 問法／畫面 tuji-track-sha256:b19b4424ec2b9f89486420f65e81058289139b3350cade67c35042e3bf54f33f：{\"audio_sha_if_named\": \"2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5\", \"screen\": null, \"text\": \"What table are you at?\"}\n- 問法／畫面 tuji-track-sha256:d95ce9157f5d2501ac65d016665ee4a3876dd19c76ace958e519e080ef0da1f2：{\"audio_sha_if_named\": \"0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36\", \"screen\": null, \"text\": \"What’s your table number?\"}\n- 問法／畫面 tuji-track-sha256:109e07fcc7242c648708fb944b1c1bd06f7934f216ae574b721fa5404931ecdd：{\"audio_sha_if_named\": \"1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4\", \"screen\": null, \"text\": \"Which table are you sitting at?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\"}, \"source_version\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"どちらのテーブルですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"テーブル番号は何番ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"どちらのテーブルにお座りですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"12番テーブルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-pub-order.tab\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"今回は注文するたびに支払いたいと考えています。\", \"zh-Hans\": \"你这次想每次点餐时付款。\", \"zh-Hant\": \"你這次想每次點餐時付款。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"代金をまとめて後払いする tab を開くか聞く\", \"zh-Hans\": \"询问是否开 tab 累计消费\", \"zh-Hant\": \"詢問是否開 tab 累計消費\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"予約するか聞く\", \"zh-Hans\": \"询问是否预约\", \"zh-Hant\": \"詢問是否預約\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"メニューが必要か聞く\", \"zh-Hans\": \"询问是否需要菜单\", \"zh-Hant\": \"詢問是否需要菜單\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa.mp3\", \"text\": \"I’ll pay now, thanks.\", \"translation\": {\"ja\": \"今払います。ありがとうございます。\", \"zh-Hans\": \"我现在付，谢谢。\", \"zh-Hant\": \"我現在付，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"代金をまとめて後払いする tab を開くか聞いています。\", \"zh-Hans\": \"询问是否开 tab 累计消费。\", \"zh-Hant\": \"詢問是否開 tab 累計消費。\"}\n- 問法／畫面 tuji-track-sha256:1081e5471ccae4b0036e862e9cc91f1efab9874800e95856f9e0752ec80e05d1：{\"audio_sha_if_named\": \"e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0\", \"screen\": null, \"text\": \"Would you like to open a tab?\"}\n- 問法／畫面 tuji-track-sha256:51a9971d18b4a71d461e4c0d36a11ea9d77111e33635e776197736535d91d82d：{\"audio_sha_if_named\": \"d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb\", \"screen\": null, \"text\": \"Do you want to start a tab?\"}\n- 問法／畫面 tuji-track-sha256:f9acd23b0c9bbc60e694b48a3d3203ce8d81b11ef08b7d48b933a072d80feefa：{\"audio_sha_if_named\": \"6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d\", \"screen\": null, \"text\": \"Would you like to start a tab for this?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\"}, \"source_version\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"後払い用のタブを開きますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"後払い用のタブを開きますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"こちらを後払いのタブにしますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"今払います。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-pub-order.id\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"あなたは成人で、有効なパスポートを持っています。\", \"zh-Hans\": \"你是成年人，身上带有有效护照。\", \"zh-Hant\": \"你是成年人，身上帶有有效護照。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"身分証の提示を求める\", \"zh-Hans\": \"要求出示证件\", \"zh-Hant\": \"要求出示證件\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"飲み物の数を聞く\", \"zh-Hans\": \"询问要几杯\", \"zh-Hant\": \"詢問要幾杯\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"予約記録の提示を求める\", \"zh-Hans\": \"要求出示订位记录\", \"zh-Hant\": \"要求出示訂位紀錄\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd.mp3\", \"text\": \"Here it is.\", \"translation\": {\"ja\": \"こちらです。\", \"zh-Hans\": \"在这里。\", \"zh-Hant\": \"在這裡。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"身分証の提示を求めています。\", \"zh-Hans\": \"要求出示证件。\", \"zh-Hant\": \"要求出示證件。\"}\n- 問法／畫面 tuji-track-sha256:ad5aaed7b7a2565ab9248c0d7dcb26117a4c0421a31d44217a5ab944bcc3a38f：{\"audio_sha_if_named\": \"3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197\", \"screen\": null, \"text\": \"Could I see your ID, please?\"}\n- 問法／畫面 tuji-track-sha256:e1228ed01d8f4cbfcf022a7d6ded7a4a46a92b8f0e2f530bfdc05f91caf89a0f：{\"audio_sha_if_named\": \"6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785\", \"screen\": null, \"text\": \"Can I check your ID, please?\"}\n- 問法／畫面 tuji-track-sha256:61d36efc7c2662c04d25ae7143e42d421cf7eb1cad26325a75a7f700ed35bfe6：{\"audio_sha_if_named\": \"f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf\", \"screen\": null, \"text\": \"May I see some ID?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\"}, \"source_version\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"身分証明書を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"身分証明書を確認してもよろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"身分証明書を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"こちらです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-pub-order.deliver\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"テーブル番号を伝えています。\", \"zh-Hans\": \"你已提供桌号。\", \"zh-Hant\": \"你已提供桌號。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"料理はテーブルまで運ばれる\", \"zh-Hans\": \"餐点会送到桌上\", \"zh-Hant\": \"餐點會送到桌上\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"バーカウンターで自分で受け取る\", \"zh-Hans\": \"要到吧台自行取餐\", \"zh-Hant\": \"要到吧台自行取餐\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"店の外で待つ\", \"zh-Hans\": \"要到门外等候\", \"zh-Hant\": \"要到門外等候\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307.mp3\", \"text\": \"Thanks.\", \"translation\": {\"ja\": \"ありがとうございます。\", \"zh-Hans\": \"谢谢。\", \"zh-Hant\": \"謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"料理はテーブルまで運ばれます。\", \"zh-Hans\": \"餐点会送到桌上。\", \"zh-Hant\": \"餐點會送到桌上。\"}\n- 問法／畫面 tuji-track-sha256:99ebe342f0528881e11d4a6692c24f809756d17b2f6ac6e002ef094bf967479d：{\"audio_sha_if_named\": \"e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2\", \"screen\": null, \"text\": \"We’ll bring it to your table.\"}\n- 問法／畫面 tuji-track-sha256:e70d63c010215f4916112ab0b26577223445b8db7f9e4577cc6c53f87e0b352c：{\"audio_sha_if_named\": \"14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e\", \"screen\": null, \"text\": \"We’ll bring your order over to your table.\"}\n- 問法／畫面 tuji-track-sha256:378238d6e1c48547b44f4677c6819ea1e0bd35b6d1e667d7a7e463dd0de0e9f1：{\"audio_sha_if_named\": \"8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c\", \"screen\": null, \"text\": \"We’ll bring your order to the table.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\"}, \"source_version\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hant\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\", \"status\": \"same_version_accepted\"}, {\"app_sha256\": \"236148536cbb7c6b2ec510e8d5430dd8be322fdcf0aaf916b6efe1aecaaa0fc5\", \"data_sha256\": \"a96e158dc6df8193330839388e950cb3f6f3c622899a96ad910198f9dc7f7f34\", \"locale_recorded\": \"zh-Hans\", \"page\": \"au-pub-realistic-v3-2026-12-04\", \"page_manifest_sha256\": \"f9b04fac4956ee6d510219817d715f3a76c3782a79f450729704af889b522f9e\", \"question_version_sha256\": \"dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-pub-realistic-v3-review.json\", \"review_sha256\": \"f3c0030ecf265e962c4eb5cfd56fa5917cb4e84d3b46681138f5900baa294dcc\", \"scope\": \"locale_specific\", \"selected_for_native\": false, \"server_sha256\": null, \"source_version_recorded\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"テーブルまでお持ちします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ご注文をテーブルまでお持ちします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ご注文をテーブルまでお持ちします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307\", \"source_sha256\": \"3868e4e43efd0bb11b36d1ca5c3e54ad381ad2a2fcbae71cda571fb5fb5ea533\", \"source_version\": \"50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-pub-order.surcharge-pending",
+      "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+      "version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+      "receipt": [
+        {
+          "question_id": "au-pub-order.surcharge-pending",
+          "version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+          "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:01.372Z"
+        },
+        {
+          "question_id": "au-pub-order.surcharge-pending",
+          "version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+          "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:58.920Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-pub-order.surcharge-pending",
+        "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+        "context": {
+          "zh-Hans": "你在虚构酒吧，准备决定是否点餐；店员开口。",
+          "zh-Hant": "你在虛構酒吧，準備決定是否點餐；店員開口。"
+        },
+        "before": {
+          "zh-Hans": "你在虚构酒吧，准备决定是否点餐；店员开口。",
+          "zh-Hant": "你在虛構酒吧，準備決定是否點餐；店員開口。"
+        },
+        "choices": [
+          {
+            "id": "accept",
+            "zh-Hans": "确认你是否接受这笔附加费",
+            "zh-Hant": "確認你是否接受這筆附加費"
+          },
+          {
+            "id": "calculation",
+            "zh-Hans": "确认你是否想了解附加费的计算方式",
+            "zh-Hant": "確認你是否想了解附加費的計算方式"
+          },
+          {
+            "id": "total",
+            "zh-Hans": "确认你是否想先查看含附加费的总额",
+            "zh-Hant": "確認你是否想先查看含附加費的總額"
+          }
+        ],
+        "correct": "accept",
+        "after_feedback": {
+          "zh-Hans": "店员说明周末加收 15% 并询问是否接受；这是虚构店家的费率，与付款方式无关。",
+          "zh-Hant": "店員說明週末加收 15% 並詢問是否接受；這是虛構店家的費率，與付款方式無關。"
+        },
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Yes, that’s fine.",
+          "zh-Hans": "好的，没问题。",
+          "zh-Hant": "好的，沒問題。"
+        },
+        "audio": [
+          {
+            "label": "p1 Just so you know, there is a 15 per cent weekend surcharge. Is that okay?",
+            "path": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p1.mp3",
+            "sha256": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925",
+            "transcript_verified": "Just so you know, there is a 15 per cent weekend surcharge. Is that okay?",
+            "url": "/media/c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925"
+          },
+          {
+            "label": "p2 We have a 15 per cent surcharge on weekends. Is that all right?",
+            "path": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p2.mp3",
+            "sha256": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03",
+            "transcript_verified": "We have a 15 per cent surcharge on weekends. Is that all right?",
+            "url": "/media/d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03"
+          },
+          {
+            "label": "p3_mix There is an extra 15 per cent on weekends. Is that okay?",
+            "path": "scenes-au-travel-01/audio-fee-v1/mix/au-pub-order.surcharge-pending-p3.mp3",
+            "sha256": "8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94",
+            "transcript_verified": "There is an extra 15 per cent on weekends. Is that okay?",
+            "url": "/media/8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-response.mp3",
+            "sha256": "77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f",
+            "transcript_verified": "Yes, that’s fine.",
+            "url": "/media/77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f"
+          }
+        ],
+        "version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "accept",
+            "text": {
+              "ja": "追加料金を了承するか確認する",
+              "zh-Hans": "确认你是否接受这笔附加费",
+              "zh-Hant": "確認你是否接受這筆附加費"
+            }
+          },
+          {
+            "correct": false,
+            "id": "calculation",
+            "text": {
+              "ja": "追加料金の計算方法を知りたいか確認する",
+              "zh-Hans": "确认你是否想了解附加费的计算方式",
+              "zh-Hant": "確認你是否想了解附加費的計算方式"
+            }
+          },
+          {
+            "correct": false,
+            "id": "total",
+            "text": {
+              "ja": "追加料金込みの合計を先に見たいか確認する",
+              "zh-Hans": "确认你是否想先查看含附加费的总额",
+              "zh-Hant": "確認你是否想先查看含附加費的總額"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "店員は週末に15%を加算すると説明し、了承するか聞いています。これは架空の店の料率で、支払方法には関係しません。",
+          "zh-Hans": "店员说明周末加收 15% 并询问是否接受；这是虚构店家的费率，与付款方式无关。",
+          "zh-Hant": "店員說明週末加收 15% 並詢問是否接受；這是虛構店家的費率，與付款方式無關。"
+        },
+        "goal": {
+          "ja": "架空のパブで注文するか決めようとしていると、店員が話しかけます。",
+          "zh-Hans": "你在虚构酒吧，准备决定是否点餐；店员开口。",
+          "zh-Hant": "你在虛構酒吧，準備決定是否點餐；店員開口。"
+        },
+        "id": "au-pub-order.surcharge-pending",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925.mp3",
+            "id": "tuji-track-sha256:1d024f0370c077786766a2621b6ef26e201d5302f77d2f06f262849c0a5c01df",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Just so you know, there is a 15 per cent weekend surcharge. Is that okay?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03.mp3",
+            "id": "tuji-track-sha256:c72f96ecc397825a801d351d78056fc712dfae6343d0ee74c1e100d0dc427555",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "We have a 15 per cent surcharge on weekends. Is that all right?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94.mp3",
+            "id": "tuji-track-sha256:c11807b21adc6cb1c7d0e7163deb5451e587023a7e24db9a86117e9025756474",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "There is an extra 15 per cent on weekends. Is that okay?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f.mp3",
+          "text": "Yes, that’s fine.",
+          "translation": {
+            "ja": "はい、大丈夫です。",
+            "zh-Hans": "好的，没问题。",
+            "zh-Hant": "好的，沒問題。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のパブで注文するか決めようとしていると、店員が話しかけます。",
+            "zh-Hans": "你在虚构酒吧，准备决定是否点餐；店员开口。",
+            "zh-Hant": "你在虛構酒吧，準備決定是否點餐；店員開口。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-pub-order.at-bar",
+      "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+      "version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+      "receipt": [
+        {
+          "question_id": "au-pub-order.at-bar",
+          "version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+          "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:08.954Z"
+        },
+        {
+          "question_id": "au-pub-order.at-bar",
+          "version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+          "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:55.304Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-pub-order.at-bar",
+        "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+        "context": {
+          "zh-Hans": "你刚坐下，想点餐。",
+          "zh-Hant": "你剛坐下，想點餐。"
+        },
+        "before": {
+          "zh-Hans": "你刚坐下，想点餐。",
+          "zh-Hant": "你剛坐下，想點餐。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "到吧台点餐",
+            "zh-Hant": "到吧台點餐"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "在座位等待点餐",
+            "zh-Hant": "在座位等待點餐"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "用自助机点餐",
+            "zh-Hant": "用自助機點餐"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "到吧台点餐。",
+          "zh-Hant": "到吧台點餐。"
+        },
+        "response": {
+          "action_zh-Hant": "到吧台點餐",
+          "spoken_en_AU": "Thanks.",
+          "zh-Hans": "谢谢。",
+          "zh-Hant": "謝謝。"
+        },
+        "audio": [
+          {
+            "label": "p1 Please order at the bar.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p1.mp3",
+            "sha256": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7",
+            "transcript_verified": "Please order at the bar.",
+            "url": "/media/8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7"
+          },
+          {
+            "label": "p2 You can order at the bar.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p2.mp3",
+            "sha256": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158",
+            "transcript_verified": "You can order at the bar.",
+            "url": "/media/692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158"
+          },
+          {
+            "label": "p3_mix Orders are taken at the bar.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-pub-order.at-bar-p3.mp3",
+            "sha256": "a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603",
+            "transcript_verified": "Orders are taken at the bar.",
+            "url": "/media/a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-response.mp3",
+            "sha256": "791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f",
+            "transcript_verified": "Thanks.",
+            "url": "/media/791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f"
+          }
+        ],
+        "localized_action": {
+          "zh-Hant": "到吧台點餐",
+          "zh-Hans": "到吧台点餐"
+        },
+        "version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "バーカウンターで注文する",
+              "zh-Hans": "到吧台点餐",
+              "zh-Hant": "到吧台點餐"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "席で注文を待つ",
+              "zh-Hans": "在座位等待点餐",
+              "zh-Hant": "在座位等待點餐"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "セルフ端末で注文する",
+              "zh-Hans": "用自助机点餐",
+              "zh-Hant": "用自助機點餐"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "バーカウンターで注文します。",
+          "zh-Hans": "到吧台点餐。",
+          "zh-Hant": "到吧台點餐。"
+        },
+        "goal": {
+          "ja": "席に着き、注文しようとしています。",
+          "zh-Hans": "你刚坐下，想点餐。",
+          "zh-Hant": "你剛坐下，想點餐。"
+        },
+        "id": "au-pub-order.at-bar",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7.mp3",
+            "id": "tuji-track-sha256:e23c0819323a098c89cd15d1ebea1f699548b5d58831be0b752eeebc2e3fb6e7",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Please order at the bar.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158.mp3",
+            "id": "tuji-track-sha256:b535f87cf26019520e2762ec17efe28c190aea798c7ee52a63fffd60fec3c4f5",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "You can order at the bar.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603.mp3",
+            "id": "tuji-track-sha256:03e390b62bfa9ed49187cb94e2e61cb3905ae1aab0d23c2172e0a96e55fa41c1",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Orders are taken at the bar.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f.mp3",
+          "text": "Thanks.",
+          "translation": {
+            "ja": "ありがとうございます。",
+            "zh-Hans": "谢谢。",
+            "zh-Hant": "謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "席に着き、注文しようとしています。",
+            "zh-Hans": "你刚坐下，想点餐。",
+            "zh-Hant": "你剛坐下，想點餐。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-pub-order.table-number",
+      "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+      "version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+      "receipt": [
+        {
+          "question_id": "au-pub-order.table-number",
+          "version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+          "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:15.921Z"
+        },
+        {
+          "question_id": "au-pub-order.table-number",
+          "version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+          "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:49.605Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-pub-order.table-number",
+        "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+        "context": {
+          "zh-Hans": "你坐在 12 号桌；桌号牌可见。",
+          "zh-Hant": "你坐在 12 號桌；桌號牌可見。"
+        },
+        "before": {
+          "zh-Hans": "你坐在 12 号桌；桌号牌可见。",
+          "zh-Hant": "你坐在 12 號桌；桌號牌可見。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "询问桌号",
+            "zh-Hant": "詢問桌號"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "询问人数",
+            "zh-Hant": "詢問人數"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "询问订位姓名",
+            "zh-Hant": "詢問訂位姓名"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "询问桌号。",
+          "zh-Hant": "詢問桌號。"
+        },
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Table twelve.",
+          "zh-Hans": "12 号桌。",
+          "zh-Hant": "12 號桌。"
+        },
+        "audio": [
+          {
+            "label": "p1 What table are you at?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p1.mp3",
+            "sha256": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5",
+            "transcript_verified": "What table are you at?",
+            "url": "/media/2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5"
+          },
+          {
+            "label": "p2 What’s your table number?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p2.mp3",
+            "sha256": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36",
+            "transcript_verified": "What’s your table number?",
+            "url": "/media/0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36"
+          },
+          {
+            "label": "p3_mix Which table are you sitting at?",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-pub-order.table-number-p3.mp3",
+            "sha256": "1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4",
+            "transcript_verified": "Which table are you sitting at?",
+            "url": "/media/1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-response.mp3",
+            "sha256": "f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a",
+            "transcript_verified": "Table twelve.",
+            "url": "/media/f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a"
+          }
+        ],
+        "version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "テーブル番号を聞く",
+              "zh-Hans": "询问桌号",
+              "zh-Hant": "詢問桌號"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "人数を聞く",
+              "zh-Hans": "询问人数",
+              "zh-Hant": "詢問人數"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "予約名を聞く",
+              "zh-Hans": "询问订位姓名",
+              "zh-Hant": "詢問訂位姓名"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "テーブル番号を聞いています。",
+          "zh-Hans": "询问桌号。",
+          "zh-Hant": "詢問桌號。"
+        },
+        "goal": {
+          "ja": "12番テーブルに座っています。番号札が見えます。",
+          "zh-Hans": "你坐在 12 号桌；桌号牌可见。",
+          "zh-Hant": "你坐在 12 號桌；桌號牌可見。"
+        },
+        "id": "au-pub-order.table-number",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5.mp3",
+            "id": "tuji-track-sha256:b19b4424ec2b9f89486420f65e81058289139b3350cade67c35042e3bf54f33f",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What table are you at?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36.mp3",
+            "id": "tuji-track-sha256:d95ce9157f5d2501ac65d016665ee4a3876dd19c76ace958e519e080ef0da1f2",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What’s your table number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4.mp3",
+            "id": "tuji-track-sha256:109e07fcc7242c648708fb944b1c1bd06f7934f216ae574b721fa5404931ecdd",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Which table are you sitting at?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a.mp3",
+          "text": "Table twelve.",
+          "translation": {
+            "ja": "12番テーブルです。",
+            "zh-Hans": "12 号桌。",
+            "zh-Hant": "12 號桌。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "12番テーブルに座っています。番号札が見えます。",
+            "zh-Hans": "你坐在 12 号桌；桌号牌可见。",
+            "zh-Hant": "你坐在 12 號桌；桌號牌可見。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-pub-order.tab",
+      "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+      "version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+      "receipt": [
+        {
+          "question_id": "au-pub-order.tab",
+          "version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+          "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:19.689Z"
+        },
+        {
+          "question_id": "au-pub-order.tab",
+          "version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+          "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:44.986Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-pub-order.tab",
+        "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+        "context": {
+          "zh-Hans": "你这次想每次点餐时付款。",
+          "zh-Hant": "你這次想每次點餐時付款。"
+        },
+        "before": {
+          "zh-Hans": "你这次想每次点餐时付款。",
+          "zh-Hant": "你這次想每次點餐時付款。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "询问是否开 tab 累计消费",
+            "zh-Hant": "詢問是否開 tab 累計消費"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "询问是否预约",
+            "zh-Hant": "詢問是否預約"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "询问是否需要菜单",
+            "zh-Hant": "詢問是否需要菜單"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "询问是否开 tab 累计消费。",
+          "zh-Hant": "詢問是否開 tab 累計消費。"
+        },
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "I’ll pay now, thanks.",
+          "zh-Hans": "我现在付，谢谢。",
+          "zh-Hant": "我現在付，謝謝。"
+        },
+        "audio": [
+          {
+            "label": "p1 Would you like to open a tab?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p1.mp3",
+            "sha256": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0",
+            "transcript_verified": "Would you like to open a tab?",
+            "url": "/media/e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0"
+          },
+          {
+            "label": "p2 Do you want to start a tab?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p2.mp3",
+            "sha256": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb",
+            "transcript_verified": "Do you want to start a tab?",
+            "url": "/media/d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb"
+          },
+          {
+            "label": "p3_mix Would you like to start a tab for this?",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-pub-order.tab-p3.mp3",
+            "sha256": "6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d",
+            "transcript_verified": "Would you like to start a tab for this?",
+            "url": "/media/6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-response.mp3",
+            "sha256": "6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa",
+            "transcript_verified": "I’ll pay now, thanks.",
+            "url": "/media/6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa"
+          }
+        ],
+        "version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "代金をまとめて後払いする tab を開くか聞く",
+              "zh-Hans": "询问是否开 tab 累计消费",
+              "zh-Hant": "詢問是否開 tab 累計消費"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "予約するか聞く",
+              "zh-Hans": "询问是否预约",
+              "zh-Hant": "詢問是否預約"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "メニューが必要か聞く",
+              "zh-Hans": "询问是否需要菜单",
+              "zh-Hant": "詢問是否需要菜單"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "代金をまとめて後払いする tab を開くか聞いています。",
+          "zh-Hans": "询问是否开 tab 累计消费。",
+          "zh-Hant": "詢問是否開 tab 累計消費。"
+        },
+        "goal": {
+          "ja": "今回は注文するたびに支払いたいと考えています。",
+          "zh-Hans": "你这次想每次点餐时付款。",
+          "zh-Hant": "你這次想每次點餐時付款。"
+        },
+        "id": "au-pub-order.tab",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0.mp3",
+            "id": "tuji-track-sha256:1081e5471ccae4b0036e862e9cc91f1efab9874800e95856f9e0752ec80e05d1",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Would you like to open a tab?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb.mp3",
+            "id": "tuji-track-sha256:51a9971d18b4a71d461e4c0d36a11ea9d77111e33635e776197736535d91d82d",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Do you want to start a tab?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d.mp3",
+            "id": "tuji-track-sha256:f9acd23b0c9bbc60e694b48a3d3203ce8d81b11ef08b7d48b933a072d80feefa",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Would you like to start a tab for this?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa.mp3",
+          "text": "I’ll pay now, thanks.",
+          "translation": {
+            "ja": "今払います。ありがとうございます。",
+            "zh-Hans": "我现在付，谢谢。",
+            "zh-Hant": "我現在付，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "今回は注文するたびに支払いたいと考えています。",
+            "zh-Hans": "你这次想每次点餐时付款。",
+            "zh-Hant": "你這次想每次點餐時付款。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-pub-order.id",
+      "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+      "version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+      "receipt": [
+        {
+          "question_id": "au-pub-order.id",
+          "version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+          "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:23.338Z"
+        },
+        {
+          "question_id": "au-pub-order.id",
+          "version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+          "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:37.471Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-pub-order.id",
+        "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+        "context": {
+          "zh-Hans": "你是成年人，身上带有有效护照。",
+          "zh-Hant": "你是成年人，身上帶有有效護照。"
+        },
+        "before": {
+          "zh-Hans": "你是成年人，身上带有有效护照。",
+          "zh-Hant": "你是成年人，身上帶有有效護照。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "要求出示证件",
+            "zh-Hant": "要求出示證件"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "询问要几杯",
+            "zh-Hant": "詢問要幾杯"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "要求出示订位记录",
+            "zh-Hant": "要求出示訂位紀錄"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "要求出示证件。",
+          "zh-Hant": "要求出示證件。"
+        },
+        "response": {
+          "action_zh-Hant": "出示有效護照",
+          "spoken_en_AU": "Here it is.",
+          "zh-Hans": "在这里。",
+          "zh-Hant": "在這裡。"
+        },
+        "audio": [
+          {
+            "label": "p1 Could I see your ID, please?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p1.mp3",
+            "sha256": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197",
+            "transcript_verified": "Could I see your ID, please?",
+            "url": "/media/3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197"
+          },
+          {
+            "label": "p2 Can I check your ID, please?",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p2.mp3",
+            "sha256": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785",
+            "transcript_verified": "Can I check your ID, please?",
+            "url": "/media/6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785"
+          },
+          {
+            "label": "p3_mix May I see some ID?",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-pub-order.id-p3.mp3",
+            "sha256": "f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf",
+            "transcript_verified": "May I see some ID?",
+            "url": "/media/f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-response.mp3",
+            "sha256": "54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd",
+            "transcript_verified": "Here it is.",
+            "url": "/media/54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd"
+          }
+        ],
+        "localized_action": {
+          "zh-Hant": "出示有效護照",
+          "zh-Hans": "出示有效护照"
+        },
+        "version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "身分証の提示を求める",
+              "zh-Hans": "要求出示证件",
+              "zh-Hant": "要求出示證件"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "飲み物の数を聞く",
+              "zh-Hans": "询问要几杯",
+              "zh-Hant": "詢問要幾杯"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "予約記録の提示を求める",
+              "zh-Hans": "要求出示订位记录",
+              "zh-Hant": "要求出示訂位紀錄"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "身分証の提示を求めています。",
+          "zh-Hans": "要求出示证件。",
+          "zh-Hant": "要求出示證件。"
+        },
+        "goal": {
+          "ja": "あなたは成人で、有効なパスポートを持っています。",
+          "zh-Hans": "你是成年人，身上带有有效护照。",
+          "zh-Hant": "你是成年人，身上帶有有效護照。"
+        },
+        "id": "au-pub-order.id",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197.mp3",
+            "id": "tuji-track-sha256:ad5aaed7b7a2565ab9248c0d7dcb26117a4c0421a31d44217a5ab944bcc3a38f",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could I see your ID, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785.mp3",
+            "id": "tuji-track-sha256:e1228ed01d8f4cbfcf022a7d6ded7a4a46a92b8f0e2f530bfdc05f91caf89a0f",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Can I check your ID, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf.mp3",
+            "id": "tuji-track-sha256:61d36efc7c2662c04d25ae7143e42d421cf7eb1cad26325a75a7f700ed35bfe6",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "May I see some ID?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd.mp3",
+          "text": "Here it is.",
+          "translation": {
+            "ja": "こちらです。",
+            "zh-Hans": "在这里。",
+            "zh-Hant": "在這裡。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "あなたは成人で、有効なパスポートを持っています。",
+            "zh-Hans": "你是成年人，身上带有有效护照。",
+            "zh-Hant": "你是成年人，身上帶有有效護照。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-pub-order.deliver",
+      "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+      "version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+      "receipt": [
+        {
+          "question_id": "au-pub-order.deliver",
+          "version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+          "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+          "locale": "zh-Hant",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:27.805Z"
+        },
+        {
+          "question_id": "au-pub-order.deliver",
+          "version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+          "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+          "locale": "zh-Hans",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:55:33.054Z"
+        }
+      ],
+      "source_question": {
+        "id": "au-pub-order.deliver",
+        "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+        "context": {
+          "zh-Hans": "你已提供桌号。",
+          "zh-Hant": "你已提供桌號。"
+        },
+        "before": {
+          "zh-Hans": "你已提供桌号。",
+          "zh-Hant": "你已提供桌號。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "zh-Hans": "餐点会送到桌上",
+            "zh-Hant": "餐點會送到桌上"
+          },
+          {
+            "id": "b",
+            "zh-Hans": "要到吧台自行取餐",
+            "zh-Hant": "要到吧台自行取餐"
+          },
+          {
+            "id": "c",
+            "zh-Hans": "要到门外等候",
+            "zh-Hant": "要到門外等候"
+          }
+        ],
+        "correct": "a",
+        "after_feedback": {
+          "zh-Hans": "餐点会送到桌上。",
+          "zh-Hant": "餐點會送到桌上。"
+        },
+        "response": {
+          "action_zh-Hant": null,
+          "spoken_en_AU": "Thanks.",
+          "zh-Hans": "谢谢。",
+          "zh-Hant": "謝謝。"
+        },
+        "audio": [
+          {
+            "label": "p1 We’ll bring it to your table.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p1.mp3",
+            "sha256": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2",
+            "transcript_verified": "We’ll bring it to your table.",
+            "url": "/media/e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2"
+          },
+          {
+            "label": "p2 We’ll bring your order over to your table.",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p2.mp3",
+            "sha256": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e",
+            "transcript_verified": "We’ll bring your order over to your table.",
+            "url": "/media/14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e"
+          },
+          {
+            "label": "p3_mix We’ll bring your order to the table.",
+            "path": "scenes-au-travel-01/audio-v2/mix/au-pub-order.deliver-p3.mp3",
+            "sha256": "8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c",
+            "transcript_verified": "We’ll bring your order to the table.",
+            "url": "/media/8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-response.mp3",
+            "sha256": "991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307",
+            "transcript_verified": "Thanks.",
+            "url": "/media/991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307"
+          }
+        ],
+        "version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "料理はテーブルまで運ばれる",
+              "zh-Hans": "餐点会送到桌上",
+              "zh-Hant": "餐點會送到桌上"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "バーカウンターで自分で受け取る",
+              "zh-Hans": "要到吧台自行取餐",
+              "zh-Hant": "要到吧台自行取餐"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "店の外で待つ",
+              "zh-Hans": "要到门外等候",
+              "zh-Hant": "要到門外等候"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "料理はテーブルまで運ばれます。",
+          "zh-Hans": "餐点会送到桌上。",
+          "zh-Hant": "餐點會送到桌上。"
+        },
+        "goal": {
+          "ja": "テーブル番号を伝えています。",
+          "zh-Hans": "你已提供桌号。",
+          "zh-Hant": "你已提供桌號。"
+        },
+        "id": "au-pub-order.deliver",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2.mp3",
+            "id": "tuji-track-sha256:99ebe342f0528881e11d4a6692c24f809756d17b2f6ac6e002ef094bf967479d",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "We’ll bring it to your table.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e.mp3",
+            "id": "tuji-track-sha256:e70d63c010215f4916112ab0b26577223445b8db7f9e4577cc6c53f87e0b352c",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "We’ll bring your order over to your table.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c.mp3",
+            "id": "tuji-track-sha256:378238d6e1c48547b44f4677c6819ea1e0bd35b6d1e667d7a7e463dd0de0e9f1",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "We’ll bring your order to the table.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307.mp3",
+          "text": "Thanks.",
+          "translation": {
+            "ja": "ありがとうございます。",
+            "zh-Hans": "谢谢。",
+            "zh-Hant": "謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "テーブル番号を伝えています。",
+            "zh-Hans": "你已提供桌号。",
+            "zh-Hant": "你已提供桌號。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-pub-order.id",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "Pub 點餐",
+          "summary": "在雪梨以客人身分，練習理解有關附加費、點餐與證件的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "Pub 点餐",
+          "summary": "在悉尼以顾客身份，练习理解有关附加费、点餐与证件的对话和提示。"
+        },
+        "en": {
+          "title": "Ordering at a pub",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about surcharges, ordering and identification."
+        }
+      },
+      "matching_term_zh_hant": "證件",
+      "correct_choice": {
+        "id": "a",
+        "correct": true,
+        "text": {
+          "zh-Hant": "要求出示證件",
+          "zh-Hans": "要求出示证件"
+        }
+      },
+      "other_choices": [
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問要幾杯",
+            "zh-Hans": "询问要几杯"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "要求出示訂位紀錄",
+            "zh-Hans": "要求出示订位记录"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "79cc520dbda0becfb79e15eb9733be805290c020af7b6ee9011b3e65e34d62e1"
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "79cc520dbda0becfb79e15eb9733be805290c020af7b6ee9011b3e65e34d62e1",
+    "prior_sidecar_sha256": "c49782d652dc567435195cfd79c8dd088f17328dd7f6757ffd0a051d237b48a8",
+    "records": [
+      {
+        "question_id": "au-pub-order.id",
+        "language": "zh-Hans",
+        "matched_text": "证件",
+        "accepted_title": "Pub 点餐",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关附加费、点餐与证件的对话和提示。",
+        "correct_choice": "要求出示证件",
+        "distractors": [
+          "询问要几杯",
+          "要求出示订位记录"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
+}

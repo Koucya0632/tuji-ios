@@ -1,0 +1,62 @@
+{
+  "schema": "tuji-jp-first-shift-realistic-review-v1",
+  "exported_at": "2026-12-07T13:17:42.626Z",
+  "entries": [
+    {
+      "question_id": "first-shift.clockin",
+      "version_sha256": "7590784b4434dd28bbad72720633e3bd400e2f1e905477b77de6a72c12313d75",
+      "source_version": "3802b5bab11e77f8133a5139f00a54fa9ad0f769cbd2f24a4603bf23f297ae83",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:16:25.662Z"
+    },
+    {
+      "question_id": "first-shift.uniform",
+      "version_sha256": "d68bf45efb1c86e049c8eb107d540b876606f08a12c4831485131acea4e6245b",
+      "source_version": "a56560a4dbb9d5aae0ca1b92d57ec227eec18193754c75117da52c48cd5a0ef3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:16:37.528Z"
+    },
+    {
+      "question_id": "first-shift.locker",
+      "version_sha256": "115f7792bd0dbe1226c2470159fe48e87f343ba5da4b0c1f257c1777b8d062c4",
+      "source_version": "917a0b8effafc0242e10b84e538573cc3d0e32fe9938545930bd7ff21a5d905e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:17:01.711Z"
+    },
+    {
+      "question_id": "first-shift.break",
+      "version_sha256": "cebc31b5c7cc5f0d99f597e6f0dd06596ba8464a15b81ac162d0133eadd2a1a6",
+      "source_version": "10697038601e1bee3310df3dc85b75b4c2668964c8fd3b419634fe48adba9239",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:17:13.143Z"
+    },
+    {
+      "question_id": "first-shift.observe",
+      "version_sha256": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+      "source_version": "69908d6955849a6fa0ed49f8d833403695a27aa44f7704940087c12b6675a87c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:17:19.660Z"
+    },
+    {
+      "question_id": "first-shift.ask",
+      "version_sha256": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+      "source_version": "6d973fb91e5a028f25cd8263a61d2bfa79644275db18143b6da27738ee7aa14e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:17:29.376Z"
+    },
+    {
+      "question_id": "first-shift.leaving",
+      "version_sha256": "11dbb5605287ea0cd8c63631fe7d58f5759e725a1fb7bda087932dc46d8d2507",
+      "source_version": "c1fcc8c9236d2cfd3e7874dbf536bfc9b8aa37b1f15392a6be80bfb930956b52",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:17:37.626Z"
+    }
+  ]
+}

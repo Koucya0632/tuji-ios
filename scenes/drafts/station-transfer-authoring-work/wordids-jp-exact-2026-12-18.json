@@ -1,0 +1,18 @@
+{
+  "prior_scene_sha256": "1543e581c989740215264e67a3c165d1c6c307bf12982f55efa6da680af66809",
+  "scene_sha256": "e1bd69412bc63976b3acd29b2e20c0fdcbf73304ada639f8a3fb149faa4a7652",
+  "records": [
+    {
+      "question_id": "station-transfer.direction",
+      "word_id": "station-platform",
+      "headword": "ホーム",
+      "source": "jp-hospitality-transit-atlas-evidence-2026-12-17.json",
+      "source_sha256": "1c3ee603e716ec6df2ead416b1d02ef6551d7964a8cd5576282005ad1959232e",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "limitation": "只指月台物件，不表示方向、已上樓或已抵達。",
+      "timing": "僅答後候選，題前防洩答、盲測及 App 時序未驗。"
+    }
+  ],
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

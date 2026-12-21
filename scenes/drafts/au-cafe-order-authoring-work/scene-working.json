@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 4,
+  "id": "au-cafe-order",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student",
+      "working-holiday"
+    ],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-cafe-order.surcharge-pending",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。",
+        "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。"
+      },
+      "choices": [
+        {
+          "id": "correct",
+          "correct": true,
+          "text": {
+            "zh-Hant": "確認你是否接受這筆附加費",
+            "zh-Hans": "确认你是否接受这笔附加费"
+          }
+        },
+        {
+          "id": "calculation",
+          "correct": false,
+          "text": {
+            "zh-Hant": "確認你是否想了解附加費的計算方式",
+            "zh-Hans": "确认你是否想了解附加费的计算方式"
+          }
+        },
+        {
+          "id": "total",
+          "correct": false,
+          "text": {
+            "zh-Hant": "確認你是否想先查看含附加費的總額",
+            "zh-Hans": "确认你是否想先查看含附加费的总额"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "這家虛構店週末加收 10%，與付款方式無關。聽辨後再決定是否點餐。",
+        "zh-Hans": "这家虚构店周末加收 10%，与付款方式无关。听辨后再决定是否点餐。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.surcharge-pending.p1",
+          "audio": "au-cafe-order.surcharge-pending.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We have a 10 per cent surcharge on weekends. Is that all right?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.surcharge-pending.p2",
+          "audio": "au-cafe-order.surcharge-pending.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "There is an extra 10 per cent on weekends. Is that okay?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.surcharge-pending.p3",
+          "audio": "au-cafe-order.surcharge-pending.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Yes, that’s fine.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-cafe-order.surcharge-pending.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n這家虛構店週末加收 10%，與付款方式無關。",
+        "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n这家虚构店周末加收 10%，与付款方式无关。"
+      }
+    },
+    {
+      "id": "au-cafe-order.order",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。",
+        "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問要點什麼",
+            "zh-Hans": "询问要点什么"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問要坐哪裡",
+            "zh-Hans": "询问要坐哪里"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問何時打烊",
+            "zh-Hans": "询问何时打烊"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問要點什麼。",
+        "zh-Hans": "询问要点什么。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What can I get you?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.order.p1",
+          "audio": "au-cafe-order.order.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What would you like to order?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.order.p2",
+          "audio": "au-cafe-order.order.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What can I get for you today?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.order.p3",
+          "audio": "au-cafe-order.order.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "A flat white, please.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-cafe-order.order.response.mp3"
+      },
+      "beforeQuestion": {
+        "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n這家虛構店週末加收 10%，與付款方式無關。",
+        "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。\nWeekend surcharge: 10%\nApplies regardless of payment method\n这家虚构店周末加收 10%，与付款方式无关。"
+      }
+    },
+    {
+      "id": "au-cafe-order.size",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在咖啡店櫃台，店員開口。",
+        "zh-Hans": "你在咖啡店柜台，店员开口。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問杯量",
+            "zh-Hans": "询问杯量"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問牛奶種類",
+            "zh-Hans": "询问牛奶种类"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問付款方式",
+            "zh-Hans": "询问付款方式"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問杯量。",
+        "zh-Hans": "询问杯量。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What size would you like?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.size.p1",
+          "audio": "au-cafe-order.size.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Would you like a small or a large?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.size.p2",
+          "audio": "au-cafe-order.size.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What size would you like your coffee?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.size.p3",
+          "audio": "au-cafe-order.size.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "A large, please.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-cafe-order.size.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-order.milk",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在咖啡店櫃台，店員開口。",
+        "zh-Hans": "你在咖啡店柜台，店员开口。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問牛奶種類",
+            "zh-Hans": "询问牛奶种类"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問杯量",
+            "zh-Hans": "询问杯量"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問外帶或內用",
+            "zh-Hans": "询问外带或堂食"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問牛奶種類。",
+        "zh-Hans": "询问牛奶种类。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What milk would you like?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.milk.p1",
+          "audio": "au-cafe-order.milk.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Which milk would you like in that?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.milk.p2",
+          "audio": "au-cafe-order.milk.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What kind of milk would you like?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.milk.p3",
+          "audio": "au-cafe-order.milk.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Oat milk, please.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-cafe-order.milk.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-order.takeaway",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在咖啡店櫃台，店員開口。",
+        "zh-Hans": "你在咖啡店柜台，店员开口。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問內用或外帶",
+            "zh-Hans": "询问堂食或外带"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問杯量",
+            "zh-Hans": "询问杯量"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問名字",
+            "zh-Hans": "询问名字"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問內用或外帶。",
+        "zh-Hans": "询问堂食或外带。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Is that for here or takeaway?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.takeaway.p1",
+          "audio": "au-cafe-order.takeaway.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Is that dine in or takeaway?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.takeaway.p2",
+          "audio": "au-cafe-order.takeaway.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Would you like that here or to take away?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.takeaway.p3",
+          "audio": "au-cafe-order.takeaway.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Takeaway, please.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-cafe-order.takeaway.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-order.name",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在咖啡店櫃台，店員開口。",
+        "zh-Hans": "你在咖啡店柜台，店员开口。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問訂單名字",
+            "zh-Hans": "询问订单名字"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問座位數",
+            "zh-Hans": "询问座位数"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問電話號碼",
+            "zh-Hans": "询问电话号码"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問訂單名字。",
+        "zh-Hans": "询问订单名字。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Can I get a name for the order?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.name.p1",
+          "audio": "au-cafe-order.name.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What name should I put on the order?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.name.p2",
+          "audio": "au-cafe-order.name.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I have your name for the order?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-cafe-order.name.p3",
+          "audio": "au-cafe-order.name.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sam.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-cafe-order.name.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "咖啡店點餐",
+    "zh-Hans": "咖啡店点餐"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以客人身分，練習理解有關附加費、飲品與外帶的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关附加费、饮品与外带的对话和提示。"
+  }
+}

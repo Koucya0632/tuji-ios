@@ -1,0 +1,76 @@
+{
+  "releaseable": false,
+  "before_sha256": "d2e890b1f530d9cd43cfa36968a4adb1b96a23e875badb0c0708ac3aea17da8d",
+  "after_sha256": "7da5e9c4d0f4f3788cad5edae1a9e5143e74e795ef88ad650346e5982f48e888",
+  "normalized_sha256": "133814216c0ef7f400c5d0c39f7d7e6caf78c84af107b7eecbb8c0ba180e7a88",
+  "audio_evidence_sha256": "93d77f588aadcbb4733525d11583745eea8974b785f6c15e0293d460dbdb0157",
+  "entries": [
+    {
+      "id": "au-hotel-housekeeping-shift.checkout-first.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "5f2b183e90316d1d062fbe8b865e1081cd1246417376ceeccec0bc428881f61b",
+      "fast_sha256": "562b1df983519045b3a6757a510fcb657bc29a7a59eeb71abdd516a3b4ffa1fe",
+      "bed_sha256": "d41f9f043d2356efdd8f503039d4a7f8b579397d5f60cba46f7940f3d9311a20",
+      "mix_sha256": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.stayover.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "11d95cdeb576302ae1a99cbeb9cdaab92baae4b15d61eac0b2628fde571ab849",
+      "fast_sha256": "5d75b20fc26281f8ae804a536a93022e4686e86773e32df48c248b1dcb17b382",
+      "bed_sha256": "d41f9f043d2356efdd8f503039d4a7f8b579397d5f60cba46f7940f3d9311a20",
+      "mix_sha256": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.dnd.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "505081dcfc052ef737bae6b581490d317cff3e49c2eb235db0e34cffc0a7d55f",
+      "fast_sha256": "75c8bda3404d8f43629d7b1d806057ac89127fdc516e3108a049cb28eefaf544",
+      "bed_sha256": "d41f9f043d2356efdd8f503039d4a7f8b579397d5f60cba46f7940f3d9311a20",
+      "mix_sha256": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.broken.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "f80052e3e7b2f91e5c4c35aeb90b1d6a398c66341bc48f13cd409673210d6b9d",
+      "fast_sha256": "e6fc57f46c64c3922a67578fa76ee61443d1af538fb7d5190cd8dd97ddfc9f38",
+      "bed_sha256": "d41f9f043d2356efdd8f503039d4a7f8b579397d5f60cba46f7940f3d9311a20",
+      "mix_sha256": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.towel.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "c1bedcd224f948cffabf12e582e001e8cf6f9d008cc2069a6acac2fb9dbdf104",
+      "fast_sha256": "8d6c3cc985726e85954798bca406941706b5297a02917e746d1ae3774f60f328",
+      "bed_sha256": "d41f9f043d2356efdd8f503039d4a7f8b579397d5f60cba46f7940f3d9311a20",
+      "mix_sha256": "7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.later.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json",
+      "mix_manifest_sha256": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json",
+      "dry_manifest_sha256": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "dry_sha256": "705fb92c3973a46e52285aa1179da67657dc7e34ad2e6f8ae011dc189a9d5d7e",
+      "fast_sha256": "3dfc522271f8bbf616785af77ff96c27c96ddbc3110b70a9be052a21ea288383",
+      "bed_sha256": "d41f9f043d2356efdd8f503039d4a7f8b579397d5f60cba46f7940f3d9311a20",
+      "mix_sha256": "c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

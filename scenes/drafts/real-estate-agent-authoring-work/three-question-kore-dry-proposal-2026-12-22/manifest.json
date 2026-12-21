@@ -1,0 +1,73 @@
+{
+  "status": "unreviewed_not_adopted_not_releasable",
+  "provider": "Google Cloud Text-to-Speech",
+  "scene_sha256": "1c0d85325f0fd1f5cb697a22c6bfc62b72388c367ace64fe72ddb25f30594e6e",
+  "sidecar_sha256": "b69d65300461fecccc2a7e1e5366b71d019ecc1b7be59b1a50d57c5972345866",
+  "receipt_sha256": "79cb8bd464692b6707db75942f7b65122a57a854c85c3dd42c8c1b639d362ed9",
+  "voice": "ja-JP-Chirp3-HD-Kore",
+  "audio_encoding": "MP3",
+  "ambience": "none added",
+  "requested_utc": "2026-12-21T19:15:31.558Z",
+  "records": [
+    {
+      "source_id": "real-estate-agent.move-in.p2",
+      "question_id": "real-estate-agent.move-in",
+      "text": "ご入居はいつごろをご希望ですか。",
+      "requested_speaking_rate": 1,
+      "file": "audio/real-estate-agent.move-in.p2.new-kore.mp3",
+      "bytes": 9312,
+      "sha256": "fd35bce337a13aa0acd91305c49de315df7b5e424519fca00bb2e6435a11fd5d",
+      "acceptance": "unreviewed"
+    },
+    {
+      "source_id": "real-estate-agent.move-in.p3",
+      "question_id": "real-estate-agent.move-in",
+      "text": "ご入居の時期はいつごろをお考えですか。",
+      "requested_speaking_rate": 1.25,
+      "file": "audio/real-estate-agent.move-in.p3.new-kore.mp3",
+      "bytes": 8640,
+      "sha256": "8e44b76c12cef2d58a7f105d4de8c3d39273d8b04f27ead09206fc60ed2d0f9e",
+      "acceptance": "unreviewed"
+    },
+    {
+      "source_id": "real-estate-agent.layout.p2",
+      "question_id": "real-estate-agent.layout",
+      "text": "ご希望の間取りはありますか。",
+      "requested_speaking_rate": 1,
+      "file": "audio/real-estate-agent.layout.p2.new-kore.mp3",
+      "bytes": 7776,
+      "sha256": "79ebd593280bbd9b08016beb5ab78ad395ef239d30c10c45638b70faa1124a8a",
+      "acceptance": "unreviewed"
+    },
+    {
+      "source_id": "real-estate-agent.layout.p3",
+      "question_id": "real-estate-agent.layout",
+      "text": "どんな間取りのお部屋をお探しですか。",
+      "requested_speaking_rate": 1.25,
+      "file": "audio/real-estate-agent.layout.p3.new-kore.mp3",
+      "bytes": 7776,
+      "sha256": "fc3087bb2b9d04833720172befa57438379b1ec10e6b29c71b1131ad365001b8",
+      "acceptance": "unreviewed"
+    },
+    {
+      "source_id": "real-estate-agent.viewing.p2",
+      "question_id": "real-estate-agent.viewing",
+      "text": "お部屋を見に行きますか。",
+      "requested_speaking_rate": 1,
+      "file": "audio/real-estate-agent.viewing.p2.new-kore.mp3",
+      "bytes": 8064,
+      "sha256": "87297c69af8aa3fe1922144b0c942621a26a720395986cb65022d564a3136d42",
+      "acceptance": "unreviewed"
+    },
+    {
+      "source_id": "real-estate-agent.viewing.p3",
+      "question_id": "real-estate-agent.viewing",
+      "text": "内見をご希望ですか。",
+      "requested_speaking_rate": 1.25,
+      "file": "audio/real-estate-agent.viewing.p3.new-kore.mp3",
+      "bytes": 5664,
+      "sha256": "70d27570e05bc40f389eb33cc12540925412dcf4484bca23ed861957172789f3",
+      "acceptance": "unreviewed"
+    }
+  ]
+}

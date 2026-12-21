@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 3,
+  "id": "resort-housekeeping-shift",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": null,
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "resort-housekeeping-shift.checkout",
+      "goal": {
+        "en": "You are a housekeeper; there are checked-out and stayover rooms today.",
+        "zh-Hans": "你是房务员，今日有退房及续住房间。",
+        "zh-Hant": "你是房務員，今日有退房及續住房間。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Clean checked-out rooms first",
+            "zh-Hans": "先打扫已退房房间",
+            "zh-Hant": "先打掃已退房房間"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Clean stayover rooms first",
+            "zh-Hans": "先打扫续住房间",
+            "zh-Hant": "先打掃續住房間"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Clean the restaurant first",
+            "zh-Hans": "先打扫餐厅",
+            "zh-Hant": "先打掃餐廳"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "チェックアウトした部屋から掃除してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "チェックアウト済みの部屋を先に清掃してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "まずチェックアウト後の部屋を掃除してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "先打掃已退房房間",
+        "zh-Hans": "先打扫已退房房间",
+        "en": "Clean checked-out rooms first"
+      }
+    },
+    {
+      "id": "resort-housekeeping-shift.stayover",
+      "goal": {
+        "en": "The guest has agreed to let staff enter the room; your supervisor explains the cleaning plan.",
+        "zh-Hans": "住客已同意员工进入房间；主管说明打扫安排。",
+        "zh-Hant": "住客已同意員工進入房間；主管說明打掃安排。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Tidy the stayover room briefly",
+            "zh-Hans": "续住房间做简单整理",
+            "zh-Hant": "續住房間做簡單整理"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Prepare a new check-in",
+            "zh-Hans": "先准备新的入住登记",
+            "zh-Hant": "先準備新的入住登記"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Stop replenishing supplies",
+            "zh-Hans": "停止补充备品",
+            "zh-Hant": "停止補充備品"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "連泊の部屋は簡単に整えてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "連泊中のお部屋は簡単な清掃をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "連泊のお部屋は簡単にお掃除してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "續住房間做簡單整理",
+        "zh-Hans": "续住房间做简单整理",
+        "en": "Tidy the stayover room briefly"
+      }
+    },
+    {
+      "id": "resort-housekeeping-shift.supplies",
+      "goal": {
+        "en": "You are preparing a guest room when your supervisor gives an instruction.",
+        "zh-Hans": "你正在整理客房，主管向你说明工作。",
+        "zh-Hant": "你正在整理客房，主管向你說明工作。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Replenish room amenities",
+            "zh-Hans": "补充客房备品",
+            "zh-Hant": "補充客房備品"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Remove all amenities",
+            "zh-Hans": "撤走所有备品",
+            "zh-Hant": "撤走所有備品"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Close the room",
+            "zh-Hans": "关闭客房",
+            "zh-Hant": "關閉客房"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "アメニティを補充してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "備品を補充しておいてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "お部屋のアメニティを補充してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "補充客房備品",
+        "zh-Hans": "补充客房备品",
+        "en": "Replenish room amenities"
+      }
+    },
+    {
+      "id": "resort-housekeeping-shift.futon",
+      "goal": {
+        "en": "The fictional inn uses futons; your supervisor gives an instruction.",
+        "zh-Hans": "虚构旅馆使用日式布团；主管向你说明工作。",
+        "zh-Hant": "虛構旅館使用日式布團；主管向你說明工作。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Lay out the futon",
+            "zh-Hans": "铺好布团",
+            "zh-Hant": "鋪好布團"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Put the futon away",
+            "zh-Hans": "把布团收起",
+            "zh-Hant": "把布團收起"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Clean the bath",
+            "zh-Hans": "清洗浴缸",
+            "zh-Hant": "清洗浴缸"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "布団を敷いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "お布団を敷いておいてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "布団を用意して敷いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "分かりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "鋪好布團",
+        "zh-Hans": "铺好布团",
+        "en": "Lay out the futon"
+      }
+    },
+    {
+      "id": "resort-housekeeping-shift.towel",
+      "goal": {
+        "en": "You meet a guest at the room door.",
+        "zh-Hans": "你在房门口遇到房客。",
+        "zh-Hant": "你在房門口遇到房客。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Bring one more towel",
+            "zh-Hans": "再给一条毛巾",
+            "zh-Hant": "再給一條毛巾"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Take away all towels",
+            "zh-Hans": "拿走所有毛巾",
+            "zh-Hant": "拿走所有毛巾"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Bring two more towels",
+            "zh-Hans": "再给两条毛巾",
+            "zh-Hant": "再給兩條毛巾"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "タオルをもう一枚ください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "タオルを一枚追加でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "タオルをもう一枚いただけますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "response": {
+        "text": "かしこまりました。"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "再給一條毛巾",
+        "zh-Hans": "再给一条毛巾",
+        "en": "Bring one more towel"
+      }
+    },
+    {
+      "id": "resort-housekeeping-shift.bath",
+      "goal": {
+        "en": "You are working at a fictional inn. A guest speaks.",
+        "zh-Hans": "你在虚构旅馆工作，客人开始说话。",
+        "zh-Hant": "你在虛構旅館工作，房客開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "The guest asks when the communal bath closes",
+            "zh-Hans": "房客询问大浴场开放到何时",
+            "zh-Hant": "房客詢問大浴場開放到何時"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "The guest asks where the communal bath is",
+            "zh-Hans": "房客询问大浴场在哪里",
+            "zh-Hant": "房客詢問大浴場在哪裡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "The guest asks when breakfast starts",
+            "zh-Hans": "房客询问早餐何时开始",
+            "zh-Hant": "房客詢問早餐何時開始"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "大浴場は何時までですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "大浴場は何時まで使えますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "大浴場は何時まで利用できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "The guest asks when the communal bath closes",
+        "zh-Hans": "房客询问大浴场开放到何时",
+        "zh-Hant": "房客詢問大浴場開放到何時"
+      },
+      "response": {
+        "text": "二十三時までです。"
+      },
+      "kind": "listening"
+    }
+  ]
+}

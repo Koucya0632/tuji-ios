@@ -1,0 +1,1083 @@
+[
+  {
+    "candidate_id": "draft-front-door-bus",
+    "headword_ja": "前のドア",
+    "reading": "まえのどあ",
+    "headword_en": "front door",
+    "zh-Hant": "前門",
+    "definition_ja": "バスなどの前方にある乗降用のドア。",
+    "definition_en": "A door at the front of a bus or other vehicle.",
+    "definition_zh-Hant": "巴士等車輛前方供上下車的門。",
+    "scope": "前方車門；前門上下車規則因車輛與路線不同。",
+    "scene": [
+      "city-bus.front-door"
+    ],
+    "examples": [
+      {
+        "cefr_proposed": "A2",
+        "en": "Please enter through the front door of the bus.",
+        "ja": "バスの前のドアからお入りください。",
+        "zh-Hant": "請從巴士前門進入。",
+        "en_spans": [
+          {
+            "text": "Please ",
+            "clickable": false
+          },
+          {
+            "text": "enter",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "進入",
+              "ja": "入る",
+              "en": "enter"
+            }
+          },
+          {
+            "text": " through the ",
+            "clickable": false
+          },
+          {
+            "text": "front door",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "前門",
+              "ja": "前のドア",
+              "en": "front door"
+            }
+          },
+          {
+            "text": " of the ",
+            "clickable": false
+          },
+          {
+            "text": "bus",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "バス",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            },
+            "kana": "ばす"
+          },
+          {
+            "text": "の",
+            "clickable": false
+          },
+          {
+            "text": "前",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "前方",
+              "ja": "前",
+              "en": "front"
+            },
+            "kana": "まえ"
+          },
+          {
+            "text": "の",
+            "clickable": false
+          },
+          {
+            "text": "ドア",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "門",
+              "ja": "ドア",
+              "en": "door"
+            },
+            "kana": "どあ"
+          },
+          {
+            "text": "から",
+            "clickable": false
+          },
+          {
+            "text": "お入りください",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "請進入",
+              "ja": "入ってください",
+              "en": "please enter"
+            },
+            "kana": "おはいりください"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "cefr_proposed": "B1",
+        "en": "When the bus stops, enter through the front door.",
+        "ja": "バスが止まったら、前のドアから入ってください。",
+        "zh-Hant": "巴士停下後，請從前門進入。",
+        "en_spans": [
+          {
+            "text": "When the ",
+            "clickable": false
+          },
+          {
+            "text": "bus",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "stops",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "停下",
+              "ja": "止まる",
+              "en": "stops"
+            }
+          },
+          {
+            "text": ", ",
+            "clickable": false
+          },
+          {
+            "text": "enter",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "進入",
+              "ja": "入る",
+              "en": "enter"
+            }
+          },
+          {
+            "text": " through the ",
+            "clickable": false
+          },
+          {
+            "text": "front door",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "前門",
+              "ja": "前のドア",
+              "en": "front door"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "バス",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            },
+            "kana": "ばす"
+          },
+          {
+            "text": "が",
+            "clickable": false
+          },
+          {
+            "text": "止まったら",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "停下後",
+              "ja": "止まったら",
+              "en": "when it stops"
+            },
+            "kana": "とまったら"
+          },
+          {
+            "text": "、",
+            "clickable": false
+          },
+          {
+            "text": "前",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "前方",
+              "ja": "前",
+              "en": "front"
+            },
+            "kana": "まえ"
+          },
+          {
+            "text": "の",
+            "clickable": false
+          },
+          {
+            "text": "ドア",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "門",
+              "ja": "ドア",
+              "en": "door"
+            },
+            "kana": "どあ"
+          },
+          {
+            "text": "から",
+            "clickable": false
+          },
+          {
+            "text": "入ってください",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "請進入",
+              "ja": "入ってください",
+              "en": "please enter"
+            },
+            "kana": "はいってください"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      }
+    ],
+    "reading_segments": [
+      {
+        "text": "前のドア",
+        "ruby": "まえのどあ"
+      }
+    ],
+    "ipa": "未核",
+    "status": "candidate_not_published",
+    "media": "未製作；權利及母語待審"
+  },
+  {
+    "candidate_id": "bus-numbered-ticket",
+    "headword_ja": "整理券",
+    "reading": "せいりけん",
+    "headword_en": "numbered bus ticket",
+    "zh-Hant": "巴士整理券",
+    "definition_ja": "バスで乗車した停留所などを示すために取る番号付きの券。",
+    "definition_en": "A numbered ticket used on some buses to indicate the boarding point.",
+    "definition_zh-Hant": "部分巴士用來標示上車地點等資訊的號碼券。",
+    "scope": "此處限定巴士上車整理券；亦有其他用途，不泛化所有巴士。",
+    "scene": [
+      "city-bus.numbered-ticket"
+    ],
+    "examples": [
+      {
+        "cefr_proposed": "A2",
+        "en": "Please take a numbered ticket.",
+        "ja": "整理券を取ってください。",
+        "zh-Hant": "請取一張整理券。",
+        "en_spans": [
+          {
+            "text": "Please ",
+            "clickable": false
+          },
+          {
+            "text": "take",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "拿取",
+              "ja": "取る",
+              "en": "take"
+            }
+          },
+          {
+            "text": " a ",
+            "clickable": false
+          },
+          {
+            "text": "numbered ticket",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "整理券",
+              "ja": "整理券",
+              "en": "numbered ticket"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "整理券",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "整理券",
+              "ja": "整理券",
+              "en": "numbered ticket"
+            },
+            "kana": "せいりけん"
+          },
+          {
+            "text": "を",
+            "clickable": false
+          },
+          {
+            "text": "取ってください",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "請拿取",
+              "ja": "取ってください",
+              "en": "please take"
+            },
+            "kana": "とってください"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "cefr_proposed": "B1",
+        "en": "When you board the bus, take a numbered ticket.",
+        "ja": "バスに乗るとき、整理券を取ってください。",
+        "zh-Hant": "搭乘巴士時，請取一張整理券。",
+        "en_spans": [
+          {
+            "text": "When ",
+            "clickable": false
+          },
+          {
+            "text": "you",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "你",
+              "ja": "あなた",
+              "en": "you"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "board",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "搭乘",
+              "ja": "乗る",
+              "en": "board"
+            }
+          },
+          {
+            "text": " the ",
+            "clickable": false
+          },
+          {
+            "text": "bus",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            }
+          },
+          {
+            "text": ", ",
+            "clickable": false
+          },
+          {
+            "text": "take",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "拿取",
+              "ja": "取る",
+              "en": "take"
+            }
+          },
+          {
+            "text": " a ",
+            "clickable": false
+          },
+          {
+            "text": "numbered ticket",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "整理券",
+              "ja": "整理券",
+              "en": "numbered ticket"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "バス",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            },
+            "kana": "ばす"
+          },
+          {
+            "text": "に",
+            "clickable": false
+          },
+          {
+            "text": "乗る",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "搭乘",
+              "ja": "乗る",
+              "en": "board"
+            },
+            "kana": "のる"
+          },
+          {
+            "text": "とき",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "時候",
+              "ja": "とき",
+              "en": "when"
+            },
+            "kana": "とき"
+          },
+          {
+            "text": "、",
+            "clickable": false
+          },
+          {
+            "text": "整理券",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "整理券",
+              "ja": "整理券",
+              "en": "numbered ticket"
+            },
+            "kana": "せいりけん"
+          },
+          {
+            "text": "を",
+            "clickable": false
+          },
+          {
+            "text": "取ってください",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "請拿取",
+              "ja": "取ってください",
+              "en": "please take"
+            },
+            "kana": "とってください"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      }
+    ],
+    "reading_segments": [
+      {
+        "text": "整理券",
+        "ruby": "せいりけん"
+      }
+    ],
+    "ipa": "未核",
+    "status": "candidate_not_published",
+    "media": "未製作；權利及母語待審",
+    "prior_candidate": "prior/jp-fourth-three-atlas-text-candidates-2026-12-18.json",
+    "merge_note": "沿用原候選 key 與同概念；本稿提供新版例句及分段，非保留兩個詞。原英文首句 I 不可點、日文「前に」含助詞；新版例句與分段待獨審，不視為舊審自動通過。"
+  },
+  {
+    "candidate_id": "draft-exchange-money",
+    "headword_ja": "両替",
+    "reading": "りょうがえ",
+    "headword_en": "change money",
+    "zh-Hant": "換錢",
+    "definition_ja": "お金を別の種類や額面のお金に替えること。",
+    "definition_en": "Exchanging money for money of a different denomination or currency.",
+    "definition_zh-Hant": "把錢換成其他面額或貨幣。",
+    "scope": "換幣／換零錢動作；不等於両替機，亦不等於停車後才可操作。",
+    "scene": [
+      "city-bus.change-when-stopped"
+    ],
+    "examples": [
+      {
+        "cefr_proposed": "A2",
+        "en": "I will change money at the station.",
+        "ja": "私は駅で両替します。",
+        "zh-Hant": "我會在車站換錢。",
+        "en_spans": [
+          {
+            "text": "I",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            }
+          },
+          {
+            "text": " will ",
+            "clickable": false
+          },
+          {
+            "text": "change money",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "換錢",
+              "ja": "両替する",
+              "en": "change money"
+            }
+          },
+          {
+            "text": " at the ",
+            "clickable": false
+          },
+          {
+            "text": "station",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "車站",
+              "ja": "駅",
+              "en": "station"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "私",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            },
+            "kana": "わたし"
+          },
+          {
+            "text": "は",
+            "clickable": false
+          },
+          {
+            "text": "駅",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "車站",
+              "ja": "駅",
+              "en": "station"
+            },
+            "kana": "えき"
+          },
+          {
+            "text": "で",
+            "clickable": false
+          },
+          {
+            "text": "両替します",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "會換錢",
+              "ja": "両替します",
+              "en": "will change money"
+            },
+            "kana": "りょうがえします"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "cefr_proposed": "B1",
+        "en": "I changed money before I boarded the bus.",
+        "ja": "バスに乗る前に、私は両替しました。",
+        "zh-Hant": "搭乘巴士之前，我換了錢。",
+        "en_spans": [
+          {
+            "text": "I",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "changed money",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "換了錢",
+              "ja": "両替した",
+              "en": "changed money"
+            }
+          },
+          {
+            "text": " before ",
+            "clickable": false
+          },
+          {
+            "text": "I",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "boarded",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "搭乘了",
+              "ja": "乗った",
+              "en": "boarded"
+            }
+          },
+          {
+            "text": " the ",
+            "clickable": false
+          },
+          {
+            "text": "bus",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "バス",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "巴士",
+              "ja": "バス",
+              "en": "bus"
+            },
+            "kana": "ばす"
+          },
+          {
+            "text": "に",
+            "clickable": false
+          },
+          {
+            "text": "乗る",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "搭乘",
+              "ja": "乗る",
+              "en": "board"
+            },
+            "kana": "のる"
+          },
+          {
+            "text": "前",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "之前",
+              "ja": "前",
+              "en": "before"
+            },
+            "kana": "まえ"
+          },
+          {
+            "text": "に、",
+            "clickable": false
+          },
+          {
+            "text": "私",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            },
+            "kana": "わたし"
+          },
+          {
+            "text": "は",
+            "clickable": false
+          },
+          {
+            "text": "両替しました",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "換了錢",
+              "ja": "両替しました",
+              "en": "changed money"
+            },
+            "kana": "りょうがえしました"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      }
+    ],
+    "reading_segments": [
+      {
+        "text": "両替",
+        "ruby": "りょうがえ"
+      }
+    ],
+    "ipa": "未核",
+    "status": "candidate_not_published",
+    "media": "未製作；權利及母語待審"
+  },
+  {
+    "candidate_id": "change-trains",
+    "headword_ja": "乗り換える",
+    "reading": "のりかえる",
+    "headword_en": "transfer",
+    "zh-Hant": "轉乘",
+    "definition_ja": "目的地へ行く途中で、別の電車やバスに乗り替える。",
+    "definition_en": "To change from one train or bus to another during a journey.",
+    "definition_zh-Hant": "旅途中改搭另一班電車或巴士。",
+    "scope": "交通工具轉乘；是否出改札與轉乘地點另由場景交代。",
+    "scene": [
+      "station-transfer.transfer-station",
+      "station-transfer.gate"
+    ],
+    "examples": [
+      {
+        "cefr_proposed": "A2",
+        "en": "I transfer at this station.",
+        "ja": "私はこの駅で乗り換えます。",
+        "zh-Hant": "我在這個車站轉乘。",
+        "en_spans": [
+          {
+            "text": "I",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "transfer",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "轉乘",
+              "ja": "乗り換える",
+              "en": "transfer"
+            }
+          },
+          {
+            "text": " at ",
+            "clickable": false
+          },
+          {
+            "text": "this",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "這個",
+              "ja": "この",
+              "en": "this"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "station",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "車站",
+              "ja": "駅",
+              "en": "station"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "私",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            },
+            "kana": "わたし"
+          },
+          {
+            "text": "は",
+            "clickable": false
+          },
+          {
+            "text": "この",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "這個",
+              "ja": "この",
+              "en": "this"
+            },
+            "kana": "この"
+          },
+          {
+            "text": "駅",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "車站",
+              "ja": "駅",
+              "en": "station"
+            },
+            "kana": "えき"
+          },
+          {
+            "text": "で",
+            "clickable": false
+          },
+          {
+            "text": "乗り換えます",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "轉乘",
+              "ja": "乗り換えます",
+              "en": "transfer"
+            },
+            "kana": "のりかえます"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "cefr_proposed": "B1",
+        "en": "I transfer to the green line after I reach this station.",
+        "ja": "この駅に着いたら、緑線に乗り換えます。",
+        "zh-Hant": "到達這個車站後，我轉乘綠線。",
+        "en_spans": [
+          {
+            "text": "I",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "transfer",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "轉乘",
+              "ja": "乗り換える",
+              "en": "transfer"
+            }
+          },
+          {
+            "text": " to the ",
+            "clickable": false
+          },
+          {
+            "text": "green line",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "綠線",
+              "ja": "緑線",
+              "en": "green line"
+            }
+          },
+          {
+            "text": " after ",
+            "clickable": false
+          },
+          {
+            "text": "I",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "我",
+              "ja": "私",
+              "en": "I"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "reach",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "到達",
+              "ja": "着く",
+              "en": "reach"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "this",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "這個",
+              "ja": "この",
+              "en": "this"
+            }
+          },
+          {
+            "text": " ",
+            "clickable": false
+          },
+          {
+            "text": "station",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "車站",
+              "ja": "駅",
+              "en": "station"
+            }
+          },
+          {
+            "text": ".",
+            "clickable": false
+          }
+        ],
+        "ja_spans": [
+          {
+            "text": "この",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "這個",
+              "ja": "この",
+              "en": "this"
+            },
+            "kana": "この"
+          },
+          {
+            "text": "駅",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "車站",
+              "ja": "駅",
+              "en": "station"
+            },
+            "kana": "えき"
+          },
+          {
+            "text": "に",
+            "clickable": false
+          },
+          {
+            "text": "着いたら",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "到達後",
+              "ja": "着いたら",
+              "en": "after reaching"
+            },
+            "kana": "ついたら"
+          },
+          {
+            "text": "、",
+            "clickable": false
+          },
+          {
+            "text": "緑線",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "綠線",
+              "ja": "緑線",
+              "en": "green line"
+            },
+            "kana": "みどりせん"
+          },
+          {
+            "text": "に",
+            "clickable": false
+          },
+          {
+            "text": "乗り換えます",
+            "clickable": true,
+            "gloss": {
+              "zh-Hant": "轉乘",
+              "ja": "乗り換えます",
+              "en": "transfer"
+            },
+            "kana": "のりかえます"
+          },
+          {
+            "text": "。",
+            "clickable": false
+          }
+        ]
+      }
+    ],
+    "reading_segments": [
+      {
+        "text": "乗り",
+        "ruby": "のり"
+      },
+      {
+        "text": "換える",
+        "ruby": "かえる"
+      }
+    ],
+    "ipa": "未核",
+    "status": "candidate_not_published",
+    "media": "未製作；權利及母語待審",
+    "part_of_speech": "verb",
+    "prior_candidate": "prior/jp-three-atlas-text-candidates-2026-12-18.json",
+    "merge_note": "沿用舊 change-trains 動詞詞頭；乗り換え為相關名詞，三問法含動詞、禮貌動詞與名詞，非三者逐字同詞。本稿改採新版活用例句與詞塊，等待詞性及母語複核。"
+  }
+]

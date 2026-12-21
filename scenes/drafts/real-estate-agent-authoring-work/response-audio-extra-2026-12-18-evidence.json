@@ -1,0 +1,23 @@
+{
+  "scene": "real-estate-agent",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "8237db9756a7761fa6885f41a787242baf7cad88bfd5dc0a7e70a5fa048e06bb",
+  "scene_sha256_after": "aee5c9e441a14706fbb2c18e41b10f2329a2d6a6ea0f023a2cf50862fec09020",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/rent-fees-candidate-2026-12-02/manifest.json",
+  "manifest_sha256": "7ae07720efffefb4c6aee07cc988b82e34374c5e84bf1caff7e960118fa959b0",
+  "selected_evidence_sha256": "cd4d26a6355360eee954534f0110d0b0a970f53a13aaa5fcf5e4894e0800b4f5",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "real-estate-agent.initial-cost-names",
+      "text": "はい、お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "3f5d674af5185a102004597e9365746d6b93bf27dd0989666fade382f865e8a1",
+      "selection_pointer": "/clips/27",
+      "manifest_pointer": "/audio/3",
+      "audio": "real-estate-agent.initial-cost-names.response.mp3"
+    }
+  ]
+}

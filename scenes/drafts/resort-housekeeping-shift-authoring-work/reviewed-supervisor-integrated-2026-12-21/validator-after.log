@@ -1,0 +1,7 @@
+exit 1
+resort-housekeeping-shift.checkout.draft-p1: speaker must be one of clerk | staff | register | screen | lifeguard | customer | manager | supervisor | guest | tutor | headTenant | coworker | stationStaff | driver | announcement, got undefined
+resort-housekeeping-shift.checkout.draft-p2: speaker must be one of clerk | staff | register | screen | lifeguard | customer | manager | supervisor | guest | tutor | headTenant | coworker | stationStaff | driver | announcement, got undefined
+resort-housekeeping-shift.checkout.draft-p3: speaker must be one of clerk | staff | register | screen | lifeguard | customer | manager | supervisor | guest | tutor | headTenant | coworker | stationStaff | driver | announcement, got undefined
+resort-housekeeping-shift.checkout: wordIds must be an array
+resort-housekeeping-shift.stayover: wordIds must be an array
+resort-housekeeping-shift.supplies: wordIds must be an array

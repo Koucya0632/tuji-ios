@@ -1,0 +1,84 @@
+{
+  "scene_before_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+  "scene_after_sha256": "221d4efc9f546624968986e1e55891ffdbcc1b138924c9c5c6c6bcce0d839f67",
+  "sidecar_before_sha256": "60396e00a1799f4ca5aa907eed11188ccc9436634a0720b6b35326002aa9492d",
+  "sidecar_after_sha256": "87e3fab1d9c14f7d60c20b12560c191dbded94ac9fe71e0bb2ed9cc09cf870b8",
+  "readme_before_sha256": "80ffef243a531b677b50ead3b540401584008f5f920ca4af400e3cc19d8db877",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "receipt_sha256": "15e08a459d30d518100f6cd2f5f6c3bcae4377fe8cca14b13e1915462f651457",
+  "receipt": {
+    "question_id": "city-bus.numbered-ticket",
+    "version_sha256": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+    "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:58:05.819Z"
+  },
+  "question_id": "city-bus.numbered-ticket",
+  "context": {
+    "en": "You are preparing to board this pay-on-exit bus after its first stop and will pay cash, without an IC card.",
+    "zh-Hans": "你准备乘坐这趟后付现金巴士，从非始发站上车，不使用 IC 卡。",
+    "zh-Hant": "你準備搭乘這趟後付現金巴士，從非起站上車，不使用 IC 卡。"
+  },
+  "choices": [
+    {
+      "correct": true,
+      "id": "review-v1-38a577cad162f53c7ea66376cf5ce78574222deadcd365739030731ab17d57bd",
+      "text": {
+        "en": "The cash passenger takes a numbered ticket",
+        "zh-Hans": "现金乘客取整理券",
+        "zh-Hant": "現金乘客取整理券"
+      }
+    },
+    {
+      "correct": false,
+      "id": "review-v1-6c8c404932cb2089aae495feda87b25aa672a13ccc8f2a8c34e2bfb89ac33637",
+      "text": {
+        "en": "The cash passenger takes a route map",
+        "zh-Hans": "现金乘客取路线图",
+        "zh-Hant": "現金乘客取路線圖"
+      }
+    },
+    {
+      "correct": false,
+      "id": "review-v1-747db098dfdbaefb9884f1d91cb8f2ef8e2ce99f23177cb05a9df60dd29c060a",
+      "text": {
+        "en": "The cash passenger takes a timetable",
+        "zh-Hans": "现金乘客取时刻表",
+        "zh-Hant": "現金乘客取時刻表"
+      }
+    }
+  ],
+  "phrasings": [
+    "整理券をお取りください。",
+    "ご乗車の際に中ドアで整理券をお取りください。",
+    "現金のお客様は整理券をお願いします。"
+  ],
+  "audio_sha256": {
+    "city-bus.change-when-stopped.p1.mp3": "18209fa880cea0c7213cd91d9d08d1a2ba9278e903643f51b82b20a5bce45396",
+    "city-bus.change-when-stopped.p2.mp3": "368fbf60a49a238f2fe3708727d55d47b0d0ba694a55bdcc38d2f0744088604d",
+    "city-bus.change-when-stopped.p3.mp3": "acd6b774dc63e80928f70b7f853256e3a691704537262775ed4fcd90d7aaf6f4",
+    "city-bus.change-when-stopped.response.mp3": "e0184bde7fb29b4910a4310f1dac156e77dfb0295b3ed011b168e84711bc1d98",
+    "city-bus.front-door.p1.mp3": "9c64bb0c5130796329eaa3fed1d124c327701bee49345727a1d6134dddad9599",
+    "city-bus.front-door.p2.mp3": "4cc65be30519edeece365838f7b71c712f80eddfc84a569eac64a3e1b1b48730",
+    "city-bus.front-door.p3.mp3": "81f3cb29697b0b2342e07394c8fd640bf73728548be953cc1c04f1637e01a3fc",
+    "city-bus.front-door.response.mp3": "cbaf512ba5683bba1d9369b8d0e6751d343c4283e9c9c22baabd757e7cba6dcc",
+    "city-bus.ic-reader.p1.mp3": "47a41bb989b16525e69359d846b1cf1d9e55fa4f05bdbf069bd0b143519bfdc3",
+    "city-bus.ic-reader.p2.mp3": "03aa0036ee4816d9f6a21a2112f093b378f3f9705ac4ba7293e4f39b45d2eb50",
+    "city-bus.ic-reader.p3.mp3": "ae7fd90c4ed1b5958f0c04d93a29f04f0207c258bb50d37a247164c9e0c6effe",
+    "city-bus.ic-reader.response.mp3": "0a0957afa81cfdab7dd78a14d48fafdc5d61bef4f93e76e1a0622b236f29090b",
+    "city-bus.next-stop.p1.mp3": "fc56f9f3187cab5bbe60ad5da08041b9645afb3c4521f26a384517bdbb62d3fe",
+    "city-bus.next-stop.p2.mp3": "dc999a3334f9a57e865edd322acafe2d2671a0234c82fbff88f70713a88324a1",
+    "city-bus.next-stop.p3.mp3": "464ed21519aa26952fc321dba76baccacccd2abc9d5b2e2ca1d9cf7663c8f13f",
+    "city-bus.next-stop.response.mp3": "a689e1c2c57b27af807852a9557cef9779f12f10349762bf198b030cf8fcfbf0",
+    "city-bus.numbered-ticket.p1.mp3": "708aa6844939858faac41fc21338a9feaaef8fcd3e228535fcc9798065007cd9",
+    "city-bus.numbered-ticket.p2.mp3": "c41f20bfd258f140814b1493854bb4eedf662387e613504e8e7027a6abcd4498",
+    "city-bus.numbered-ticket.p3.mp3": "ff137bebf2dcc6e138ea083c824420e59b0a3878a4e2bb3589109d7f2d8d0c00",
+    "city-bus.numbered-ticket.response.mp3": "787295283a8bcf0e2deabc141605e9c316698e0b38edfcb297f8a9a40ef0aebe",
+    "city-bus.stop-button.p1.mp3": "0643040f2f6cbbd3e340cd875d3eb0c8ac9a4c1659267aaaa825dfbceed57d26",
+    "city-bus.stop-button.p2.mp3": "6eebfbec1049c4c1cca54cb443879bde1ef54147accc41496213f82249c5f5a7",
+    "city-bus.stop-button.p3.mp3": "daa340ddac50853c1ac3ee1ec08b3fee0f87ace1d9d209abf14cfcced5144719"
+  },
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

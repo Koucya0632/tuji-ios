@@ -1,0 +1,7 @@
+exit 1
+au-cafe-barista-shift.cafe-01: wordIds must be an array
+au-cafe-barista-shift.cafe-02: wordIds must be an array
+au-cafe-barista-shift.cafe-03: wordIds must be an array
+au-cafe-barista-shift.cafe-04: wordIds must be an array
+au-cafe-barista-shift.cafe-05: wordIds must be an array
+au-cafe-barista-shift.cafe-06: wordIds must be an array

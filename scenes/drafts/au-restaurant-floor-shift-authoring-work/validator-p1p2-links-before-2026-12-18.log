@@ -1,0 +1,28 @@
+exit 1
+au-restaurant-floor-shift.party-size.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.party-size.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.party-size.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.party-size: wordIds must be an array
+au-restaurant-floor-shift.menu.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.menu.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.menu.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.ready.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.ready.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.ready.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.ready: wordIds must be an array
+au-restaurant-floor-shift.tap-water.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.tap-water.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.tap-water.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.tap-water: wordIds must be an array
+au-restaurant-floor-shift.split-bill.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.split-bill.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.split-bill.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.split-bill: wordIds must be an array
+au-restaurant-floor-shift.gluten.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.gluten.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.gluten.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.gluten: wordIds must be an array
+au-restaurant-floor-shift.table-ready.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.table-ready.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.table-ready.phrasings[?]: phrasing id missing
+au-restaurant-floor-shift.table-ready: wordIds must be an array

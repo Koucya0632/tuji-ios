@@ -1,0 +1,148 @@
+{
+  "status": "isolated handoff; independent review pending",
+  "scenes": [
+    {
+      "scene": "au-airport-train",
+      "scene_sha256": "7f1acbbd62efbd31f3032a09c36e3f01d17527b37317a7fdcc6509f60f86a7c2",
+      "sidecar_sha256": "bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d",
+      "normalized_sha256": "189f655bf882cd6fc7276db8efb01bf68d491b13199721f24db3de8b9bc27eac",
+      "question_ids": [
+        "au-airport-train.airport-01",
+        "au-airport-train.airport-05",
+        "au-airport-train.airport-06"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 28,
+      "explicit_response_empty_errors": [
+        "au-airport-train.airport-01",
+        "au-airport-train.airport-05",
+        "au-airport-train.airport-06"
+      ],
+      "source_actions": {
+        "au-airport-train.airport-01": "入站感應卡",
+        "au-airport-train.airport-05": "以入站同一卡或裝置感應出站；轉乘閘線依來源指示",
+        "au-airport-train.airport-06": "卡片碰讀卡機進站"
+      }
+    },
+    {
+      "scene": "au-first-shift",
+      "scene_sha256": "0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739",
+      "sidecar_sha256": "7f042f061794544e0c476b20a480474cd05bfe380ca3ac02cec456a31884b388",
+      "normalized_sha256": "327d928e54015132c31c9259ab054f61566b13e5a60837828958559c4ae5a0e0",
+      "question_ids": [
+        "au-first-shift.clock-in"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 24,
+      "explicit_response_empty_errors": [
+        "au-first-shift.clock-in"
+      ],
+      "source_actions": {
+        "au-first-shift.clock-in": "點選 Clock in"
+      }
+    },
+    {
+      "scene": "au-tutorial",
+      "scene_sha256": "3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7",
+      "sidecar_sha256": "7144bdfa62b63a6ecc345f9df71f73194b51e4e827d285ecf158f94e96b959ee",
+      "normalized_sha256": "b615c3f7a2ad35792ea44bc450bb36a597540c55493d06b59be557e2333abd25",
+      "question_ids": [
+        "au-tutorial.tutorial-01",
+        "au-tutorial.tutorial-02",
+        "au-tutorial.tutorial-03",
+        "au-tutorial.tutorial-05"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 27,
+      "explicit_response_empty_errors": [
+        "au-tutorial.tutorial-01",
+        "au-tutorial.tutorial-02",
+        "au-tutorial.tutorial-03",
+        "au-tutorial.tutorial-05"
+      ],
+      "source_actions": {
+        "au-tutorial.tutorial-01": "與另外兩人組隊",
+        "au-tutorial.tutorial-02": "打開第 4 張",
+        "au-tutorial.tutorial-03": "透過 portal 上傳",
+        "au-tutorial.tutorial-05": "使用 portal 延期申請"
+      }
+    },
+    {
+      "scene": "bank-account-opening",
+      "scene_sha256": "83e9a78aa98ab436295d8238707fd1755c88cc45371b20e6f2aeb88e715388a4",
+      "sidecar_sha256": "c716c01bd89e6c4425c2033e8cb554e2386437818dd36d082007b30858d6127c",
+      "normalized_sha256": "97b2bee8ac52f0ebf4a10cea07244795794b9a0a0709ff2a2631da56cf12997e",
+      "question_ids": [
+        "bank-account-opening.address"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 70,
+      "explicit_response_empty_errors": [
+        "bank-account-opening.address"
+      ],
+      "source_actions": {
+        "bank-account-opening.address": "以虛構資料示意填寫地址和電話"
+      }
+    },
+    {
+      "scene": "city-bus",
+      "scene_sha256": "d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f",
+      "sidecar_sha256": "ca0900a278311fcd8cc7f4ed6c0c676f7e17c80383f58b6bb671cd4241c171d7",
+      "normalized_sha256": "54e80e1a3cbe5ed14b7b750b391e78782c437af8e2d61b0302ab9db10510aba5",
+      "question_ids": [
+        "city-bus.stop-button"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 23,
+      "explicit_response_empty_errors": [
+        "city-bus.stop-button"
+      ],
+      "source_actions": {
+        "city-bus.stop-button": "按下車鈕"
+      }
+    },
+    {
+      "scene": "clinic-reception",
+      "scene_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "sidecar_sha256": "16d8d6b80ad2af44446eac702f7e44eacba3ae36f2869b09d052a083182ff5e5",
+      "normalized_sha256": "9e94aaa9147221b48e712c65a53ad6d3e90b34163052d9f78a0cc00818422390",
+      "question_ids": [
+        "clinic-reception.temperature"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 61,
+      "explicit_response_empty_errors": [
+        "clinic-reception.temperature"
+      ],
+      "source_actions": {
+        "clinic-reception.temperature": "示意量體溫"
+      }
+    },
+    {
+      "scene": "university-international-office",
+      "scene_sha256": "a2e5be38fe3170218d2a857894d7ad9484370508c860dda56e2b6ae5c8258ae7",
+      "sidecar_sha256": "5d1fbdf75772fc708e71d7113b90a9249b78a00f8fa9611163023d180c106686",
+      "normalized_sha256": "e110fbf25ffde2ea2004997875754f2d82144bf8159182a5ffcaa4fa02c7c97b",
+      "question_ids": [
+        "university-international-office.address"
+      ],
+      "validator_exit": 1,
+      "validator_lines": 65,
+      "explicit_response_empty_errors": [
+        "university-international-office.address"
+      ],
+      "source_actions": {
+        "university-international-office.address": "以虛構地址登記"
+      }
+    }
+  ],
+  "scope": "Only listed actions with source-backed sidecar/normalized evidence. Other blank responses excluded; screen presentation none does not prove action response.",
+  "limitations": "Do not add fictional speech, do not assert accepted timing or executed action; app/guard untouched.",
+  "excluded_unclassified": [
+    "au-supermarket-self-checkout: loyalty/bagging/unexpected/bags/payment source response presentation none; do not call action response",
+    "ic-card-top-up: topup-01 through topup-05 screen actions need separate question-level review",
+    "shift-requests.read-roster: source short response 17:00 is screen answer, not established spoken response",
+    "ward-office-move-in.move-03: source action mapping not independently verified in this pass",
+    "university-class: separately covered by action-response-handoff-2026-12-18.md"
+  ]
+}

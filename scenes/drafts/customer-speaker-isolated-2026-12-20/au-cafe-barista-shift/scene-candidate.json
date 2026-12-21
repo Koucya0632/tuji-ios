@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 3,
+  "id": "au-cafe-barista-shift",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-cafe-barista-shift.cafe-01",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "空白訂單，菜單顯示所有杯量及飲品。",
+        "zh-Hans": "订单为空，菜单上有杯量和饮品。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "large flat white",
+            "zh-Hans": "large flat white"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "small flat white",
+            "zh-Hans": "small flat white"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "large tea",
+            "zh-Hans": "large tea"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人點了一杯大杯 flat white。",
+        "zh-Hans": "订单加入 large flat white。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Can I get a large flat white?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-01.p1",
+          "audio": "au-cafe-barista-shift.cafe-01.p1.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "A large flat white, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-01.p2",
+          "audio": "au-cafe-barista-shift.cafe-01.p2.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Could I have a large flat white?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-01.p3",
+          "audio": "au-cafe-barista-shift.cafe-01.p3.mp3",
+          "speaker": "customer"
+        }
+      ],
+      "response": {
+        "text": "A large flat white.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-cafe-barista-shift.cafe-01.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-02",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "已點 large flat white，尚未選奶類。",
+        "zh-Hans": "订单已有 large flat white，还没选奶。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "oat milk",
+            "zh-Hans": "燕麦奶"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "dairy milk",
+            "zh-Hans": "普通牛奶"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "soy milk",
+            "zh-Hans": "豆奶"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人要燕麥奶。",
+        "zh-Hans": "订单加入燕麦奶。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Oat milk, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-02.p1",
+          "audio": "au-cafe-barista-shift.cafe-02.p1.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Could I have that with oat milk?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-02.p2",
+          "audio": "au-cafe-barista-shift.cafe-02.p2.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Make that with oat milk, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-02.p3",
+          "audio": "au-cafe-barista-shift.cafe-02.p3.mp3",
+          "speaker": "customer"
+        }
+      ],
+      "response": {
+        "text": "With oat milk.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-cafe-barista-shift.cafe-02.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-03",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "已點 large flat white 和 oat milk，尚未指定溫度。",
+        "zh-Hans": "订单已有 large flat white 和燕麦奶。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "extra hot",
+            "zh-Hans": "extra hot"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "iced",
+            "zh-Hans": "冰的"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "regular temperature",
+            "zh-Hans": "正常温度"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人要求 extra hot。",
+        "zh-Hans": "记录 extra hot。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Extra hot, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-03.p1",
+          "audio": "au-cafe-barista-shift.cafe-03.p1.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Could you make it extra hot?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-03.p2",
+          "audio": "au-cafe-barista-shift.cafe-03.p2.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Can I have that extra hot?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-03.p3",
+          "audio": "au-cafe-barista-shift.cafe-03.p3.mp3",
+          "speaker": "customer"
+        }
+      ],
+      "response": {
+        "text": "Extra hot.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-cafe-barista-shift.cafe-03.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-04",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "已記飲品、奶類及溫度，尚未選內用或外帶。",
+        "zh-Hans": "已记录饮品、奶类与温度。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "takeaway",
+            "zh-Hans": "外带"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "eat in",
+            "zh-Hans": "堂食"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "cancel order",
+            "zh-Hans": "取消订单"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人要外帶。",
+        "zh-Hans": "记录外带。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Takeaway, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-04.p1",
+          "audio": "au-cafe-barista-shift.cafe-04.p1.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "I'll take it away.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-04.p2",
+          "audio": "au-cafe-barista-shift.cafe-04.p2.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Can I get that to take away?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-04.p3",
+          "audio": "au-cafe-barista-shift.cafe-04.p3.mp3",
+          "speaker": "customer"
+        }
+      ],
+      "response": {
+        "text": "Takeaway.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-cafe-barista-shift.cafe-04.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-05",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "已詢問名字，姓名欄空白。",
+        "zh-Hans": "已询问客人的名字。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "Sam",
+            "zh-Hans": "Sam"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "Pam",
+            "zh-Hans": "Pam"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "Dan",
+            "zh-Hans": "Dan"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人的名字是 Sam。",
+        "zh-Hans": "在订单上记录 Sam。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Sam.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-05.p1",
+          "audio": "au-cafe-barista-shift.cafe-05.p1.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "It's Sam.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-05.p2",
+          "audio": "au-cafe-barista-shift.cafe-05.p2.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "The name's Sam.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-05.p3",
+          "audio": "au-cafe-barista-shift.cafe-05.p3.mp3",
+          "speaker": "customer"
+        }
+      ],
+      "response": {
+        "text": "Sam, thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-cafe-barista-shift.cafe-05.response.mp3"
+      }
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-06",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "已記 Sam 的訂單，付款方式尚未選。",
+        "zh-Hans": "已确认 Sam 的订单，终端接受刷卡。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "引導刷卡",
+            "zh-Hans": "引导刷卡"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "收現金",
+            "zh-Hans": "收现金"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "取消訂單",
+            "zh-Hans": "取消订单"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人選擇刷卡付款。",
+        "zh-Hans": "引导刷卡；示意不会完成付款。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "I'll pay by card.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-06.p1",
+          "audio": "au-cafe-barista-shift.cafe-06.p1.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Card, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-06.p2",
+          "audio": "au-cafe-barista-shift.cafe-06.p2.mp3",
+          "speaker": "customer"
+        },
+        {
+          "role": "review",
+          "text": "Can I pay with card?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-cafe-barista-shift.cafe-06.p3",
+          "audio": "au-cafe-barista-shift.cafe-06.p3.mp3",
+          "speaker": "customer"
+        }
+      ],
+      "response": {
+        "text": "Sure.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-cafe-barista-shift.cafe-06.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "咖啡店吧台（店員）",
+    "zh-Hans": "咖啡店吧台（店员）"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨的虛構咖啡店擔任吧台店員，練習聽懂客人點餐。",
+    "zh-Hans": "在悉尼的虚构咖啡店担任吧台店员，练习听懂顾客点单。"
+  }
+}

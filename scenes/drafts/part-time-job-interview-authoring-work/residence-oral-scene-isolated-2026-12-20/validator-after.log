@@ -1,0 +1,47 @@
+part-time-job-interview.start.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.start.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.start.p1: ambience must be true or false
+part-time-job-interview.start.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.start.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.start.p2: ambience must be true or false
+part-time-job-interview.start.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.start: wordIds must be an array
+part-time-job-interview.availability.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.availability.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.availability.p1: ambience must be true or false
+part-time-job-interview.availability.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.availability.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.availability.p2: ambience must be true or false
+part-time-job-interview.availability.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.availability: wordIds must be an array
+part-time-job-interview.japanese.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.japanese.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.japanese.p1: ambience must be true or false
+part-time-job-interview.japanese.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.japanese.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.japanese.p2: ambience must be true or false
+part-time-job-interview.japanese.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.japanese: wordIds must be an array
+part-time-job-interview.experience.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.experience.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.experience.p1: ambience must be true or false
+part-time-job-interview.experience.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.experience.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.experience.p2: ambience must be true or false
+part-time-job-interview.experience.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.experience: wordIds must be an array
+part-time-job-interview.residence-oral-confirmation.phrasings[?]: phrasing id missing
+part-time-job-interview.residence-oral-confirmation.phrasings[?]: phrasing id missing
+part-time-job-interview.residence-oral-confirmation.phrasings[?]: phrasing id missing
+part-time-job-interview.residence-oral-confirmation: needs exactly 1 first phrasing, has 0
+part-time-job-interview.residence-oral-confirmation: needs at least 2 review phrasings, has 0
+part-time-job-interview.residence-oral-confirmation: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.residence-oral-confirmation: wordIds must be an array
+part-time-job-interview.commute.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.commute.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.commute.p1: ambience must be true or false
+part-time-job-interview.commute.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.commute.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.commute.p2: ambience must be true or false
+part-time-job-interview.commute.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.commute: wordIds must be an array

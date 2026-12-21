@@ -1,0 +1,18 @@
+{
+  "releaseable": false,
+  "before_sha256": "9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a",
+  "after_sha256": "fffa42d0d2b51eeccf7ceca105f2f18f747c65ac55b8f30f5ae866019e95d6e4",
+  "normalized_sha256": "e110fbf25ffde2ea2004997875754f2d82144bf8159182a5ffcaa4fa02c7c97b",
+  "audio_evidence_sha256": "e7b023d5d1539183b950fe3f12cd85e74b55987b260c0b5b3e50915c7ee083ac",
+  "entries": [
+    {
+      "id": "university-international-office.residence-copy.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/manifest.json",
+      "manifest_sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636",
+      "raw_sha256": "49ad109e9c978020d675749d06f29f389dbcbc3685e4f8e5183ed9bad76ddc21",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "mix_sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d"
+    }
+  ],
+  "scope": "candidate ID only; no assertion of historical ID/progress compatibility, user hearing acceptance, rights or App; prior audio retained"
+}

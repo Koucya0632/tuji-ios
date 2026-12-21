@@ -1,0 +1,256 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.drink",
+      "text": "生ビールを一つください。",
+      "voice": null,
+      "sha256": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.p1.mp3",
+      "working_file": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.drink",
+      "text": "生ビール、一つお願いします。",
+      "voice": null,
+      "sha256": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.p2.mp3",
+      "working_file": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.drink",
+      "text": "生ビールを一つお願いします。",
+      "voice": null,
+      "sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.drink.p3.mp3",
+      "working_file": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "type": "response",
+      "text": "生ビールを一つですね。",
+      "voice": null,
+      "sha256": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.response.mp3",
+      "working_file": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.extra",
+      "text": "枝豆をもう一つください。",
+      "voice": null,
+      "sha256": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.p1.mp3",
+      "working_file": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.extra",
+      "text": "枝豆を一つ追加でお願いします。",
+      "voice": null,
+      "sha256": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.p2.mp3",
+      "working_file": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.extra",
+      "text": "枝豆、もう一皿お願いします。",
+      "voice": null,
+      "sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.extra.p3.mp3",
+      "working_file": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "type": "response",
+      "text": "枝豆をもう一つですね。",
+      "voice": null,
+      "sha256": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.response.mp3",
+      "working_file": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.plates",
+      "text": "取り皿をください。",
+      "voice": null,
+      "sha256": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.p1.mp3",
+      "working_file": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.plates",
+      "text": "取り皿をお願いします。",
+      "voice": null,
+      "sha256": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.p2.mp3",
+      "working_file": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.plates",
+      "text": "取り皿をもらえますか。",
+      "voice": null,
+      "sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.plates.p3.mp3",
+      "working_file": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "type": "response",
+      "text": "かしこまりました。",
+      "voice": null,
+      "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.response.mp3",
+      "working_file": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.water",
+      "text": "氷入りのお水をください。",
+      "voice": null,
+      "sha256": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+      "source": "scenes-jp-wh-01/audio-draft-v4/izakaya-floor-shift.water.p1.mp3",
+      "working_file": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.water",
+      "text": "お水に氷を入れてください。",
+      "voice": null,
+      "sha256": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+      "source": "scenes-jp-wh-01/audio-draft-v4/izakaya-floor-shift.water.p2.mp3",
+      "working_file": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.water",
+      "text": "氷を入れたお水をお願いします。",
+      "voice": null,
+      "sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.water.p3.mp3",
+      "working_file": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "type": "response",
+      "text": "かしこまりました。",
+      "voice": null,
+      "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.water.response.mp3",
+      "working_file": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.wrong",
+      "text": "これ、頼んでいません。",
+      "voice": null,
+      "sha256": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.p1.mp3",
+      "working_file": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.wrong",
+      "text": "この料理は注文していないです。",
+      "voice": null,
+      "sha256": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.p2.mp3",
+      "working_file": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.wrong",
+      "text": "こちらは頼んでいないんですが。",
+      "voice": null,
+      "sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.wrong.p3.mp3",
+      "working_file": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "type": "response",
+      "text": "確認いたします。",
+      "voice": null,
+      "sha256": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.response.mp3",
+      "working_file": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.bill",
+      "text": "お会計をお願いします。",
+      "voice": null,
+      "sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.p1.mp3",
+      "working_file": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.bill",
+      "text": "お勘定をお願いします。",
+      "voice": null,
+      "sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.p2.mp3",
+      "working_file": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.bill",
+      "text": "すみません、お会計をお願いします。",
+      "voice": null,
+      "sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.bill.p3.mp3",
+      "working_file": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "type": "response",
+      "text": "かしこまりました。",
+      "voice": null,
+      "sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.response.mp3",
+      "working_file": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "izakaya-floor-shift.deliver",
+      "text": "この料理を三番テーブルに運んでください。",
+      "voice": null,
+      "sha256": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.p1.mp3",
+      "working_file": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "izakaya-floor-shift.deliver",
+      "text": "これ、三番テーブルにお願いします。",
+      "voice": null,
+      "sha256": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.p2.mp3",
+      "working_file": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "izakaya-floor-shift.deliver",
+      "text": "この料理、三番へ持っていってください。",
+      "voice": null,
+      "sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+      "source": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.deliver.p3.mp3",
+      "working_file": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad.mp3"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "type": "response",
+      "text": "三番テーブルですね。",
+      "voice": null,
+      "sha256": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+      "source": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.response.mp3",
+      "working_file": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584.mp3"
+    }
+  ]
+}

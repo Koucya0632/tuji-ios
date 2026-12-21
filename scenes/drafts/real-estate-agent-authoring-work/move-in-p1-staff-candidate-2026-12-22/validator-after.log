@@ -1,0 +1,51 @@
+exit 1
+real-estate-agent.move-in.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.move-in.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.move-in: wordIds must be an array
+real-estate-agent.budget.p1: role must be one of first | review, got undefined
+real-estate-agent.budget.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.budget.p2: role must be one of first | review, got undefined
+real-estate-agent.budget.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.budget.p3: role must be one of first | review, got undefined
+real-estate-agent.budget.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.budget: needs exactly 1 first phrasing, has 0
+real-estate-agent.budget: needs at least 2 review phrasings, has 0
+real-estate-agent.budget: needs a review phrasing with speed fast and ambience true
+real-estate-agent.budget: wordIds must be an array
+real-estate-agent.station.p1: role must be one of first | review, got undefined
+real-estate-agent.station.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.station.p2: role must be one of first | review, got undefined
+real-estate-agent.station.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.station.p3: role must be one of first | review, got undefined
+real-estate-agent.station.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.station: needs exactly 1 first phrasing, has 0
+real-estate-agent.station: needs at least 2 review phrasings, has 0
+real-estate-agent.station: needs a review phrasing with speed fast and ambience true
+real-estate-agent.layout.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.layout.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.layout.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.layout: wordIds must be an array
+real-estate-agent.guarantor.p1: role must be one of first | review, got undefined
+real-estate-agent.guarantor.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.guarantor.p2: role must be one of first | review, got undefined
+real-estate-agent.guarantor.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.guarantor.p3: role must be one of first | review, got undefined
+real-estate-agent.guarantor.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.guarantor: needs exactly 1 first phrasing, has 0
+real-estate-agent.guarantor: needs at least 2 review phrasings, has 0
+real-estate-agent.guarantor: needs a review phrasing with speed fast and ambience true
+real-estate-agent.guarantor: wordIds must be an array
+real-estate-agent.viewing.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.viewing.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.viewing.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.viewing: wordIds must be an array
+real-estate-agent.initial-cost-names.p1: role must be one of first | review, got undefined
+real-estate-agent.initial-cost-names.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.initial-cost-names.p2: role must be one of first | review, got undefined
+real-estate-agent.initial-cost-names.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.initial-cost-names.p3: role must be one of first | review, got undefined
+real-estate-agent.initial-cost-names.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.initial-cost-names: needs exactly 1 first phrasing, has 0
+real-estate-agent.initial-cost-names: needs at least 2 review phrasings, has 0
+real-estate-agent.initial-cost-names: needs a review phrasing with speed fast and ambience true
+real-estate-agent.initial-cost-names: wordIds must be an array

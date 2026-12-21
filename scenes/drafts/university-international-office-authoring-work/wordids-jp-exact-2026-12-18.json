@@ -1,0 +1,28 @@
+{
+  "prior_scene_sha256": "62eaa652a0140bddcffa4de6f9c7bfc8f099558400cd04c0f0dcc0bf392c4831",
+  "scene_sha256": "ac960feae5fea12a7ab015d435a52d3242481ef54fb3b3e64dd3ed4b16be234c",
+  "records": [
+    {
+      "question_id": "university-international-office.photo",
+      "word_id": "student-id-card",
+      "headword": "学生証",
+      "source": "jp-five-atlas-evidence-2026-12-17.json",
+      "source_sha256": "4799746a96500541b337119b7d2849e07d4825813613f11aeb3b6a441a77a330",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "limitation": "只指照片用途所涉學生證，不等於照片或已提交。",
+      "timing": "僅答後候選，題前防洩答、盲測及 App 時序未驗。"
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "word_id": "residence-card",
+      "headword": "在留カード",
+      "source": "jp-five-atlas-evidence-2026-12-17.json",
+      "source_sha256": "4799746a96500541b337119b7d2849e07d4825813613f11aeb3b6a441a77a330",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "limitation": "只指影本所涉在留卡，不等於影本或已提交原件。",
+      "timing": "僅答後候選，題前防洩答、盲測及 App 時序未驗。"
+    }
+  ],
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

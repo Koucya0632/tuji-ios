@@ -1,0 +1,186 @@
+{
+  "before_sha256": "0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa",
+  "after_sha256": "b7c811c9beab35eea0728a84baf0fe9b342ca749710d7efd148c7376ff85b4af",
+  "sidecar_sha256": "b636ab048b6c838a98c0587db8bfc878e78f0ad69ca911e51f4944b4010ad0ef",
+  "snapshot": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-en-2026-12-18.json",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "words": [
+    {
+      "id": "mobile-data",
+      "word": "mobile data",
+      "chinese": "行動數據",
+      "imageUrl": "https://img.nexflow.team/word-images/phone-internet-2026-10/mobile-data-v1-be6abac5f258.webp",
+      "category": "phone-internet",
+      "pronunciation": "/ˈmoʊ.bəl ˈdeɪ.t̬ə/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/mobile-data/en-US/97a912f63abf6e37fa1b.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/mobile-data/en-GB/c8149b6c878ea1e1c705.mp3"
+      }
+    },
+    {
+      "id": "sim-card",
+      "word": "SIM card",
+      "chinese": "SIM卡",
+      "imageUrl": "https://img.nexflow.team/word-images/phone-internet-2026-10/sim-card-v1-10c0e1c0da70.webp",
+      "category": "phone-internet",
+      "pronunciation": "/ˈsɪm kɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/sim-card/en-US/d32b693068d5e8a82e50.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/sim-card/en-GB/e470466aef622e1fb1f9.mp3"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "au-phone-sim.data",
+      "goal": {
+        "zh-Hant": "你在虛構電信門市與店員對話。",
+        "zh-Hans": "你在虚构电信门店与店员对话。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问需要多少流量",
+            "zh-Hant": "詢問需要多少數據"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问通话对象",
+            "zh-Hant": "詢問通話對象"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问手机品牌",
+            "zh-Hant": "詢問手機品牌"
+          }
+        }
+      ],
+      "phrasings": [
+        "How much data do you need?",
+        "How much mobile data would you like?",
+        "What amount of data are you after?"
+      ]
+    },
+    {
+      "id": "au-phone-sim.activation",
+      "goal": {
+        "zh-Hant": "本例已完成必要核身；店員接著說明。",
+        "zh-Hans": "本例已完成必要身份核验；店员接着说明。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "店员现在协助开通 SIM",
+            "zh-Hant": "店員現在協助開通 SIM"
+          }
+        },
+        {
+          "correct": false,
+          "id": "tomorrow",
+          "text": {
+            "zh-Hans": "店员明天才协助开通 SIM",
+            "zh-Hant": "店員明天才協助開通 SIM"
+          }
+        },
+        {
+          "correct": false,
+          "id": "self-activate",
+          "text": {
+            "zh-Hans": "需要自己开通 SIM",
+            "zh-Hant": "需要自己開通 SIM"
+          }
+        }
+      ],
+      "phrasings": [
+        "I’ll activate the SIM for you now.",
+        "I’ll activate your SIM now.",
+        "I’m going to activate your SIM now."
+      ]
+    }
+  ],
+  "receipt": "scenes/drafts/portable-review-receipts-2026-12-17/8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981.json",
+  "receipt_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+  "receipt_entries": [
+    {
+      "question_id": "au-phone-sim.data",
+      "version_sha256": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776",
+      "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:37:59.926Z"
+    },
+    {
+      "question_id": "au-phone-sim.activation",
+      "version_sha256": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f",
+      "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:38:40.208Z"
+    }
+  ],
+  "audio_sha256": {
+    "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053.mp3": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+    "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd.mp3": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+    "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085.mp3": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+    "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac.mp3": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+    "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b.mp3": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+    "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab.mp3": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+    "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6.mp3": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+    "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867.mp3": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+    "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396.mp3": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+    "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214.mp3": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+    "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570.mp3": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+    "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788.mp3": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+    "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af.mp3": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+    "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16.mp3": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+    "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514.mp3": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+    "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b.mp3": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+    "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee.mp3": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+    "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a.mp3": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+    "au-phone-sim.activation.p1.mp3": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+    "au-phone-sim.activation.p2.mp3": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+    "au-phone-sim.activation.p3.mp3": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+    "au-phone-sim.activation.response.mp3": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+    "au-phone-sim.data.p1.mp3": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+    "au-phone-sim.data.p2.mp3": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+    "au-phone-sim.data.p3.mp3": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+    "au-phone-sim.data.response.mp3": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+    "au-phone-sim.identity.p1.mp3": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+    "au-phone-sim.identity.p2.mp3": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+    "au-phone-sim.identity.p3.mp3": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+    "au-phone-sim.identity.response.mp3": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+    "au-phone-sim.number.p1.mp3": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+    "au-phone-sim.number.p2.mp3": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+    "au-phone-sim.number.p3.mp3": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+    "au-phone-sim.number.response.mp3": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+    "au-phone-sim.plan.p1.mp3": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+    "au-phone-sim.plan.p2.mp3": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+    "au-phone-sim.plan.p3.mp3": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+    "au-phone-sim.plan.response.mp3": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+    "au-phone-sim.recharge.p1.mp3": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+    "au-phone-sim.recharge.p2.mp3": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+    "au-phone-sim.recharge.p3.mp3": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+    "au-phone-sim.recharge.response.mp3": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+    "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b.mp3": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+    "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac.mp3": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+    "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e.mp3": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+    "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46.mp3": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+    "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581.mp3": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+    "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062.mp3": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062"
+  },
+  "validator_commit": "9179c809a609368cd9035633959f10d8d2f013a6",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "limits": "SIM card is the object, not the activation action; the source scene describes this card, and does not establish an eSIM or general rule. Mobile data does not specify a quantity. Intended for display after resolution; UI timing unverified. Images, Australian suitability and rights remain unverified. User acceptance of the original question does not extend to these word assets. Schema 4 shelf is closed, validator still fails, not publishable."
+}

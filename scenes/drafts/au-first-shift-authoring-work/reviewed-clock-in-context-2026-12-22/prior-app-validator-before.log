@@ -1,0 +1,8 @@
+au-first-shift.clock-in.p1: read-only screen requires a screen question
+au-first-shift.clock-in.p1: read-only screen buttons must be empty
+au-first-shift.clock-in.p1: read-only screen choiceOrder must cover choices exactly once
+au-first-shift.clock-in.p1: a listening phrasing has no screen
+au-first-shift.clock-in: wordIds must be an array
+au-first-shift.break: wordIds must be an array
+au-first-shift.closing: wordIds must be an array
+au-first-shift.help: wordIds must be an array

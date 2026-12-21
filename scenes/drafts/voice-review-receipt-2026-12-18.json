@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "page_version": "voice-controls-2026-12-18",
+  "source_page_version": "2026-12-18-v9",
+  "manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "items": [
+    {
+      "id": "airport-bus.destination.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "ee1987dd16dde8dda31446626769879671bee92db84075753ed85a39213a7963",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.destination",
+      "phrasing": "p2"
+    },
+    {
+      "id": "airport-bus.destination.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "3e68f9d6375cd09e68f3987326acdacfc0520748f4ecff7978e130ab2ee31f1b",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.destination",
+      "phrasing": "p3"
+    },
+    {
+      "id": "airport-bus.departure-time.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "23f6510b5f428967ba9d14113aed26dd17f1eeef3fd10bba0b196c1f6a93833a",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.departure-time",
+      "phrasing": "p2"
+    },
+    {
+      "id": "airport-bus.departure-time.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "006f1cdd89a8e62d9fd16d6526d81e977b7e897bdce5cfa8a6eec7aa2a07c3d5",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.departure-time",
+      "phrasing": "p3"
+    },
+    {
+      "id": "airport-bus.party-size.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "08ccc730dbbd80f3b427fa445b14b59a06130f68c8c0eef2d7cfa85ed4c0af4f",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.party-size",
+      "phrasing": "p2"
+    },
+    {
+      "id": "airport-bus.party-size.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "25b0a1794fee4738fb4ba23d8830d6b641ee1287d951d6b3e30c9b08f5b5da27",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.party-size",
+      "phrasing": "p3"
+    },
+    {
+      "id": "airport-bus.one-way.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "c5c5e7a7cfd2354e554def2a7507f8e0674c2f613a886467d1f6b37db1396ac0",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.one-way",
+      "phrasing": "p2"
+    },
+    {
+      "id": "airport-bus.one-way.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "1a4f41288a3d18bc422f4cf6498441d3fa521c6865bda78343ab89240bac1e83",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.one-way",
+      "phrasing": "p3"
+    },
+    {
+      "id": "airport-bus.boarding-point.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "8a1a7a1a0af5dace6ff1f21b5a8c5eef15a9903dd9c1c608782d76d397c9f5fb",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.boarding-point",
+      "phrasing": "p2"
+    },
+    {
+      "id": "airport-bus.boarding-point.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "526d9672ebcb26fe0f85c787745f1a2de8e2794d21a8f3e3d8bf907ec3314b6f",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.boarding-point",
+      "phrasing": "p3"
+    },
+    {
+      "id": "airport-bus.luggage.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "5d3eb5d683b16f25b33d4306067ed5e8c717ac7116b94863617111033ce7d669",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.luggage",
+      "phrasing": "p2"
+    },
+    {
+      "id": "airport-bus.luggage.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+      "audio_sha256": "5532c64dff368ea5868081350835bf2905fa490e3c6c694324aea0b9012ac37b",
+      "scene_id": "airport-bus",
+      "question_id": "airport-bus.luggage",
+      "phrasing": "p3"
+    },
+    {
+      "id": "bank-account-opening.service.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+      "scene_id": "bank-account-opening",
+      "question_id": "bank-account-opening.service",
+      "phrasing": "p2"
+    },
+    {
+      "id": "bank-account-opening.service.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "audio_sha256": "c2325756cca23e3017ee8e645ca828daf0e7277a0f40f53d8a7bb44aa98d003e",
+      "scene_id": "bank-account-opening",
+      "question_id": "bank-account-opening.service",
+      "phrasing": "p3"
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+      "scene_id": "bank-account-opening",
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing": "p2"
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "audio_sha256": "d2c1c0ac0c7f8774cb20620031202b3b9322509270573d9dbe3c2515fa5b10b5",
+      "scene_id": "bank-account-opening",
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing": "p3"
+    },
+    {
+      "id": "clinic-reception.first-visit.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+      "scene_id": "clinic-reception",
+      "question_id": "clinic-reception.first-visit",
+      "phrasing": "p2"
+    },
+    {
+      "id": "clinic-reception.first-visit.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "audio_sha256": "0bddcb2b6d9e3ad3a399aa45d9c21429f51061bee4b5f3711fb6e6a963ef903e",
+      "scene_id": "clinic-reception",
+      "question_id": "clinic-reception.first-visit",
+      "phrasing": "p3"
+    },
+    {
+      "id": "clinic-reception.form.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+      "scene_id": "clinic-reception",
+      "question_id": "clinic-reception.form",
+      "phrasing": "p2"
+    },
+    {
+      "id": "clinic-reception.form.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "audio_sha256": "3b9f848aa05fc3b11c6a051103cd40611833d7219c3c42a655c5f1100e6e2a54",
+      "scene_id": "clinic-reception",
+      "question_id": "clinic-reception.form",
+      "phrasing": "p3"
+    },
+    {
+      "id": "restaurant-waitlist.party-size.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "audio_sha256": "7c3e77592c74ffef01f418f113080b3d1a2152384fec67f4a0b09ff61f59bf12",
+      "scene_id": "restaurant-waitlist",
+      "question_id": "restaurant-waitlist.party-size",
+      "phrasing": "p2"
+    },
+    {
+      "id": "restaurant-waitlist.party-size.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "audio_sha256": "8c3dafc9c516aedfa1b10e2b53b081cdefa6d9aa12883527da64507a15b438a1",
+      "scene_id": "restaurant-waitlist",
+      "question_id": "restaurant-waitlist.party-size",
+      "phrasing": "p3"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "audio_sha256": "b1e84beab76b84b967fb665107db8bdc3db64b75c8d3268456dd82362c445044",
+      "scene_id": "restaurant-waitlist",
+      "question_id": "restaurant-waitlist.reservation",
+      "phrasing": "p2"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "audio_sha256": "d8c92c4bbfd8fbb44ead9e03fe029059ed6489d790777be42e4b4ea5ce8964cf",
+      "scene_id": "restaurant-waitlist",
+      "question_id": "restaurant-waitlist.reservation",
+      "phrasing": "p3"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "audio_sha256": "b0b0effcdba4b5b09276a6fa159af091f791d97b78dc22b9267745faa28223b4",
+      "scene_id": "restaurant-waitlist",
+      "question_id": "restaurant-waitlist.write-name",
+      "phrasing": "p2"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+      "audio_sha256": "a5c96cf973f269744f4eb8bccecca0d3ce4712227f5e79fbd1538ce30b0dd603",
+      "scene_id": "restaurant-waitlist",
+      "question_id": "restaurant-waitlist.write-name",
+      "phrasing": "p3"
+    },
+    {
+      "id": "station-transfer.platform.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "audio_sha256": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.platform",
+      "phrasing": "p2"
+    },
+    {
+      "id": "station-transfer.platform.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "audio_sha256": "27c9ca4c1a2a9d71f5dfc69c2e753b090694ef830c9eb6edf42ce9bf0382e272",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.platform",
+      "phrasing": "p3"
+    },
+    {
+      "id": "station-transfer.stops-here.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "audio_sha256": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.stops-here",
+      "phrasing": "p2"
+    },
+    {
+      "id": "station-transfer.stops-here.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "audio_sha256": "443b061a6b0d73fbab31f1345139a008e0c7b4f3b26a0aa8e9f471de4df7ed9e",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.stops-here",
+      "phrasing": "p3"
+    },
+    {
+      "id": "station-transfer.transfer-station.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "audio_sha256": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.transfer-station",
+      "phrasing": "p2"
+    },
+    {
+      "id": "station-transfer.transfer-station.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "audio_sha256": "cc8f68c870355e33a57b8462defaa2cffad3df2bda3e96c192f8cdb6e4de2535",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.transfer-station",
+      "phrasing": "p3"
+    },
+    {
+      "id": "station-transfer.destination.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "audio_sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.destination",
+      "phrasing": "p2"
+    },
+    {
+      "id": "station-transfer.destination.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "audio_sha256": "d309dcda26b080b672966aea9317bbe05dcda0c2b4db0cc3113e22056f21071e",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.destination",
+      "phrasing": "p3"
+    },
+    {
+      "id": "station-transfer.gate.p2",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "audio_sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.gate",
+      "phrasing": "p2"
+    },
+    {
+      "id": "station-transfer.gate.p3",
+      "choice": "accept",
+      "note": "",
+      "source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "audio_sha256": "90405f4a393c8aa1f94f798236f0efe00d7e0e833dcc92f0e8a306b7ed29f068",
+      "scene_id": "station-transfer",
+      "question_id": "station-transfer.gate",
+      "phrasing": "p3"
+    }
+  ]
+}

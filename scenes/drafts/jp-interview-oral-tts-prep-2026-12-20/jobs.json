@@ -1,0 +1,67 @@
+{
+  "version": "interview-oral-dry-v1",
+  "status": "isolated candidate; source unchanged; no new sound accepted",
+  "collision_scope": {
+    "main_scenes": 36,
+    "existing_phrasing_ids": 630,
+    "limits": "excludes historical, server, other branches and user progress"
+  },
+  "jobs": [
+    {
+      "source_path": "scenes/drafts/part-time-job-interview-authoring-work/residence-oral-scene-isolated-2026-12-20/scene-candidate.json",
+      "source_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "field": "phrasing",
+      "phrasing_index": 0,
+      "draft_id": "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d",
+      "text": "在留資格と、必要な就労の許可について口頭で確認してもよろしいですか。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Aoede",
+      "requested_rate": 1,
+      "requires_mix": false
+    },
+    {
+      "source_path": "scenes/drafts/part-time-job-interview-authoring-work/residence-oral-scene-isolated-2026-12-20/scene-candidate.json",
+      "source_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "field": "phrasing",
+      "phrasing_index": 1,
+      "draft_id": "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188",
+      "text": "在留資格や就労に必要な許可について、口頭でお伺いできますか。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "requires_mix": false
+    },
+    {
+      "source_path": "scenes/drafts/part-time-job-interview-authoring-work/residence-oral-scene-isolated-2026-12-20/scene-candidate.json",
+      "source_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "field": "phrasing",
+      "phrasing_index": 2,
+      "draft_id": "part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95",
+      "text": "お仕事に必要な在留資格や許可について、口頭で確認できますか。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "requires_mix": true
+    },
+    {
+      "source_path": "scenes/drafts/part-time-job-interview-authoring-work/residence-oral-scene-isolated-2026-12-20/scene-candidate.json",
+      "source_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+      "scene_id": "part-time-job-interview",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "field": "response",
+      "phrasing_index": null,
+      "draft_id": "part-time-job-interview.residence-oral-confirmation.response",
+      "text": "はい、必要な情報をお伝えします。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Orus",
+      "requested_rate": 1,
+      "requires_mix": false
+    }
+  ]
+}

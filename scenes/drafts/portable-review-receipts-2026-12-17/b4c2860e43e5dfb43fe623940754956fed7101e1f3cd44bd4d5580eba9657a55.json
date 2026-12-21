@@ -1,0 +1,114 @@
+{
+  "schema": "tuji-au-hostel-realistic-review-v3",
+  "exported_at": "2026-12-07T12:57:19.002Z",
+  "entries": [
+    {
+      "question_id": "au-hostel-check-in.passport",
+      "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+      "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:21.621Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.key-deposit",
+      "version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+      "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:30.287Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.checkout",
+      "version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+      "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:34.236Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.bed",
+      "version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+      "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:39.120Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.wifi",
+      "version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+      "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:43.286Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.kitchen",
+      "version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+      "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:47.337Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.kitchen",
+      "version_sha256": "903b0306714fc363c7c6442baece491da4370750d32485c79be4c91a0f2cd08c",
+      "source_version": "f0d348565dd1843cb17731431a3ccd1cf2579d98b7ba70b31a8123cf3733edc9",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:52.553Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.wifi",
+      "version_sha256": "55d22cb0754f24a957f08261bb1fd929ce182de78271487db955022f85f62e3b",
+      "source_version": "e09b775d508f2c71030d4c7d712f1583017ad1615bd95e0c76d32ee945da80dc",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:56:58.586Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.bed",
+      "version_sha256": "fce21319408052612dbd88152e5b0e099aa78786bfed796d6f6e24817df2c605",
+      "source_version": "3c31c45e0dcda9ca12d961a5f8e2a9e430413455896d4215bd9e04f7d5d14889",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:57:03.486Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.checkout",
+      "version_sha256": "8e2a10df7f147e575a3b170e12130e3b060fe6bc2ca6b4c550a605d8c92eb835",
+      "source_version": "220835f8475b78f4646d1a9886a31e393b9e85f6dd50887d94cc602c53094892",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:57:09.069Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.key-deposit",
+      "version_sha256": "18beebe1e176dd22c44a20ec3c032ca2f722b45e8e009a952088d8f0df36dd85",
+      "source_version": "df8f821a9720127a6f6ce1ba904d02182498b6dc26df3fbdd308b0493b020bc7",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:57:12.985Z"
+    },
+    {
+      "question_id": "au-hostel-check-in.passport",
+      "version_sha256": "250c764f0d322d50c8e5a7a5dd56225973577568371af93ed1a5ceb1381438f2",
+      "source_version": "7ce369bb12f4a82282124baf836e66a4d6eecf5d2547d17c080cf46d742f2078",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:57:17.069Z"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+exit 1
+au-hotel-housekeeping-shift.json: schemaVersion must be 3, got 4
+au-hotel-housekeeping-shift.checkout-first.p1: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.checkout-first.p2: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.checkout-first.p3: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.checkout-first: wordIds must be an array
+au-hotel-housekeeping-shift.stayover.p1: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.stayover.p2: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.stayover.p3: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.stayover: wordIds must be an array
+au-hotel-housekeeping-shift.dnd.p1: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.dnd.p2: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.dnd.p3: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.dnd: wordIds must be an array
+au-hotel-housekeeping-shift.broken.p1: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.broken.p2: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.broken.p3: speaker must be one of clerk | staff | register | screen, got "supervisor"
+au-hotel-housekeeping-shift.broken: wordIds must be an array
+au-hotel-housekeeping-shift.towel.p1: speaker must be one of clerk | staff | register | screen, got "guest"
+au-hotel-housekeeping-shift.towel.p2: speaker must be one of clerk | staff | register | screen, got "guest"
+au-hotel-housekeeping-shift.towel.p3: speaker must be one of clerk | staff | register | screen, got "guest"
+au-hotel-housekeeping-shift.later.p1: speaker must be one of clerk | staff | register | screen, got "guest"
+au-hotel-housekeeping-shift.later.p2: speaker must be one of clerk | staff | register | screen, got "guest"
+au-hotel-housekeeping-shift.later.p3: speaker must be one of clerk | staff | register | screen, got "guest"
+au-hotel-housekeeping-shift.later: wordIds must be an array

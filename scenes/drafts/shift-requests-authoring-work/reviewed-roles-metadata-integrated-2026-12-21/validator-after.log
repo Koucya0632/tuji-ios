@@ -1,0 +1,13 @@
+exit 1
+shift-requests.submit: wordIds must be an array
+shift-requests.day: wordIds must be an array
+shift-requests.cover: wordIds must be an array
+shift-requests.advance: wordIds must be an array
+shift-requests.phone: wordIds must be an array
+shift-requests.roster: wordIds must be an array
+shift-requests.read-roster: needs at least 3 phrasings, has 0
+shift-requests.read-roster: needs exactly 1 first phrasing, has 0
+shift-requests.read-roster: needs at least 2 review phrasings, has 0
+shift-requests.read-roster: needs a review phrasing with speed fast and ambience true
+shift-requests.read-roster: response.text is empty
+shift-requests.read-roster: wordIds must be an array

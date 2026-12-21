@@ -1,0 +1,80 @@
+{
+  "scope": "僅草稿內容候選；不可發布",
+  "source": {
+    "atlas_evidence": "../jp-five-atlas-evidence-2026-12-17.json",
+    "atlas_sha256": "4799746a96500541b337119b7d2849e07d4825813613f11aeb3b6a441a77a330",
+    "atlas_handoff": "../jp-five-atlas-handoff-2026-12-17.md",
+    "handoff_sha256": "12931ea721d8343cb833cebcc514ca81baeda2f0c533e1534dd8f32401f188fd",
+    "scene_before_sha256": "62fb919cb5b5613f6c854993773cd6e0df7fdab7ad021824c50194b6b1f3b4e6",
+    "scene_after_sha256": "9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9",
+    "atlas_checked_at": "2026-12-17 Asia/Tokyo"
+  },
+  "entries": [
+    {
+      "question_id": "bank-account-opening.documents",
+      "word_id": "residence-card",
+      "confidence": "高：詞頭與同題日文問法直接對應；僅限文字語義",
+      "word": "在留カード",
+      "chinese": "在留卡",
+      "question_phrasings": [
+        "在留カードと学生証を見せてください。",
+        "在留カードと学生証をお願いします。",
+        "在留カードと学生証をご提示ください。"
+      ],
+      "reason": "問句明示在留カード、学生証；對應證件本身，不代表已出示。",
+      "timing": "僅供答後候選；現行工作包未能表達此時序，正式顯示與洩答待驗",
+      "atlas_pointer": "/rows/7"
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "word_id": "student-id-card",
+      "confidence": "高：詞頭與同題日文問法直接對應；僅限文字語義",
+      "word": "学生証",
+      "chinese": "學生證",
+      "question_phrasings": [
+        "在留カードと学生証を見せてください。",
+        "在留カードと学生証をお願いします。",
+        "在留カードと学生証をご提示ください。"
+      ],
+      "reason": "問句明示在留カード、学生証；對應證件本身，不代表已出示。",
+      "timing": "僅供答後候選；現行工作包未能表達此時序，正式顯示與洩答待驗",
+      "atlas_pointer": "/rows/8"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "word_id": "personal-seal",
+      "confidence": "高：詞頭與同題日文問法直接對應；僅限文字語義",
+      "word": "印鑑",
+      "chinese": "個人印章",
+      "question_phrasings": [
+        "印鑑をお持ちください。サインについては確認いたします。",
+        "印鑑をご用意ください。サインが使えるかは確認します。",
+        "印鑑をお願いします。署名を使えるかどうかは確認いたします。"
+      ],
+      "reason": "問句明示印鑑；不推定簽名一定可用或印章為通則。",
+      "timing": "僅供答後候選；現行工作包未能表達此時序，正式顯示與洩答待驗",
+      "atlas_pointer": "/rows/2"
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "word_id": "cash-card",
+      "confidence": "高：詞頭與同題日文問法直接對應；僅限文字語義",
+      "word": "キャッシュカード",
+      "chinese": "提款卡",
+      "question_phrasings": [
+        "キャッシュカードはご住所に郵送します。",
+        "カードはご登録の住所へお送りします。",
+        "キャッシュカードはご自宅にお届けします。"
+      ],
+      "reason": "問句明示キャッシュカード；卡片不等於寄送動作或已收到。",
+      "timing": "僅供答後候選；現行工作包未能表達此時序，正式顯示與洩答待驗",
+      "atlas_pointer": "/rows/1"
+    }
+  ],
+  "remaining": [
+    "service：bank-counter 僅為背景物件，非題目問答概念，不為湊數綁定。",
+    "address：電話裝置不等於電話號碼；地址合適詞未確認。",
+    "purpose：未找到可證相符的用途詞。"
+  ],
+  "limitations": "公開 API 可見不等於圖片、權利、母語、UI、時序已驗。原受審題目與選用音軌未改；新綁定非使用者已採用。"
+}

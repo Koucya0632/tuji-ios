@@ -1,0 +1,38 @@
+{
+  "status": "isolated rebind; independent review pending",
+  "sidecar": "review-sidecar.json",
+  "sidecar_sha256": "80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020",
+  "historical_sidecar_scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
+  "prior_scene_sha256": "b65e4991fdaf4f80382e8dedf159af9c379bb568a3a857eea5a08485b4b10d3d",
+  "current_scene_sha256": "8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985",
+  "prior_scene_backup": "scene-working-before-response-link-2026-12-18.json",
+  "response_change_reverse_check": "remove topup-06 response.audio and response.voice: exact JSON structure equals preserved prior scene",
+  "sidecar_records": [
+    {
+      "question_id": "ic-card-top-up.topup-01",
+      "old_sidecar_scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
+      "title_summary_choice_match": true,
+      "restriction": "標題用詞與此題唯一正選文字重疊，可能提供作答線索；建議該題答前不顯示此標題，受控顯示時序和盲測待審。這不代表使用者已決定 App 時序，亦不刪除或隱藏學習者必須讀取的機台文字。"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "old_sidecar_scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
+      "title_summary_choice_match": true,
+      "restriction": "標題用詞與此題唯一正選文字重疊，可能提供作答線索；建議該題答前不顯示此標題，受控顯示時序和盲測待審。這不代表使用者已決定 App 時序，亦不刪除或隱藏學習者必須讀取的機台文字。"
+    }
+  ],
+  "accepted_copy_source": "scenes/drafts/calibration-titles-response-2026-12-18/working-copy.json",
+  "accepted_copy_source_sha256": "8585826131cf6ce92bf2db0cecf2a68e2d8d5cd84b17feab5065a9c14d89e4f7",
+  "accepted_copy_scope": "User had no comments on candidate title/summary copy; no approval of display timing, image, audio, rights or App.",
+  "wordids_evidence": "wordids-ic-evidence-v4-2026-12-18.json",
+  "wordids_evidence_sha256": "eb361f44925b50af5252cc69ad3e5b5a3b8d7678bdc4ff811d265565911cd48e",
+  "wordids_check": "topup-01 and topup-04 transit-ic-card unchanged; after-answer candidate only, no App timing approval",
+  "intervening_version_chain": [
+    "316f0732 → 0dd92f7d: wordids-ic-evidence-2026-12-18.json",
+    "0dd92f7d → 4780c61a: fast-calibration-evidence.json",
+    "4780c61a → 3c7994be: cal-p3-audio-link-evidence.json",
+    "3c7994be → b65e4991: p12-audio-selection-evidence.json",
+    "b65e4991 → 80575917: response-link-evidence-2026-12-18.json"
+  ],
+  "limits": "Sidecar historical staging_scene_sha256 refers to staging source, not current working scene. Existing history is not rewritten. Directly rechecked sidecar title/summary/choices only, not every earlier staging artifact. Timing, blind test, rights, listening and App remain unverified."
+}

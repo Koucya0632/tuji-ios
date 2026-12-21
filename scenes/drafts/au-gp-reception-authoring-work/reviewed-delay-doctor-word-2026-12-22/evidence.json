@@ -1,0 +1,221 @@
+{
+  "before_sha256": "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc",
+  "after_sha256": "10964dea73dbcb27c143dd8160e1c9ff76620ee97e3621549694a7d627e3852b",
+  "sidecar_before_sha256": "ca9e0794533a9e369516519c9ef61fad888524b1d942b86517678ea22163f8f8",
+  "sidecar_after_sha256": "44deba77583799876ea4ffc8e381abd7e56de361e3ae07bf720b6126118c2dc1",
+  "snapshot": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-en-2026-12-18.json",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "word": {
+    "id": "doctor",
+    "word": "doctor",
+    "chinese": "醫師",
+    "imageUrl": "https://img.nexflow.team/word-images/doctor-ai-cf291c23831e.webp",
+    "category": "professions",
+    "pronunciation": "/ˈdɑːk.tɚ/",
+    "targetLanguage": "en",
+    "audioUrls": {
+      "en-US": "https://img.nexflow.team/word-audio/doctor/en-US/18bf7880d7225ef7d373.mp3",
+      "en-GB": "https://img.nexflow.team/word-audio/doctor/en-GB/fd9d4b682cfad585227f.mp3"
+    }
+  },
+  "question_id": "au-gp-reception.delay",
+  "receipt": "scenes/drafts/portable-review-receipts-2026-12-17/1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed.json",
+  "receipt_sha256": "1fa5ffb06c05def2ea2bba6dd800b40373e42277e9cb0e9ae207278ec242d7ed",
+  "receipt_entry": {
+    "question_id": "au-gp-reception.delay",
+    "version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd",
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T04:51:35.148Z"
+  },
+  "source_question": {
+    "id": "au-gp-reception.delay",
+    "batch": "scenes-au-student-01",
+    "context": {
+      "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。",
+      "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。"
+    },
+    "audio": [
+      {
+        "label": "p1",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p1.mp3",
+        "sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+        "transcript_verified": "The doctor is running about twenty minutes late.",
+        "url": "/media/39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57"
+      },
+      {
+        "label": "p2",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p2.mp3",
+        "sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+        "transcript_verified": "The doctor is about twenty minutes behind schedule.",
+        "url": "/media/3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d"
+      },
+      {
+        "label": "fast_mix",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p3-fast-mix.mp3",
+        "sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+        "transcript_verified": "There’s about a twenty-minute delay for the doctor.",
+        "url": "/media/3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa"
+      },
+      {
+        "label": "response",
+        "path": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.response.mp3",
+        "sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+        "transcript_verified": "Twenty minutes, thanks.",
+        "url": "/media/4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274"
+      }
+    ],
+    "review_text": {
+      "after_correct_case": {
+        "zh-Hans": "你已预约，并询问医生目前的延迟情况。",
+        "zh-Hant": "你已預約，並詢問醫師目前的延遲情況。"
+      },
+      "after_feedback": {
+        "zh-Hans": "医生约晚二十分钟。",
+        "zh-Hant": "醫師約晚二十分鐘。"
+      },
+      "atlas": {
+        "learning": "zh-en",
+        "presentation_policy": {
+          "after_answer_only": true,
+          "before_answer": false,
+          "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+        },
+        "recommended_candidates": [],
+        "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+        "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+      },
+      "before": {
+        "zh-Hans": "你已预约，向虚构诊所柜台询问目前看诊安排。",
+        "zh-Hant": "你已預約，向虛構診所櫃台詢問目前看診安排。"
+      },
+      "before_source": "v2 display text; original is internal and may include answer",
+      "choices": [
+        {
+          "id": "a",
+          "zh-Hans": "医生约晚二十分钟",
+          "zh-Hant": "醫師約晚二十分鐘"
+        },
+        {
+          "id": "b",
+          "zh-Hans": "医生提前二十分钟",
+          "zh-Hant": "醫師提早二十分鐘"
+        },
+        {
+          "id": "c",
+          "zh-Hans": "预约改到明天",
+          "zh-Hant": "預約改到明天"
+        }
+      ],
+      "correct_choice_id_internal": "a",
+      "id": "au-gp-reception.delay",
+      "internal_situation": {
+        "zh-Hans": "你已预约且询问医生延迟情况；本例延迟约 20 分钟。",
+        "zh-Hant": "你已預約且詢問醫師延遲情況；本例延遲約 20 分鐘。"
+      },
+      "localized_action_candidate": null,
+      "meaning_zh-Hans": "医生约晚二十分钟",
+      "meaning_zh-Hant": "醫師約晚二十分鐘",
+      "media": {
+        "actual_files": "未生成，hash 未有",
+        "ambience": "依場景製作、授權與實聽待完成",
+        "p1": "au-gp-reception.delay.p1.mp3",
+        "p2": "au-gp-reception.delay.p2.mp3",
+        "p3": "au-gp-reception.delay.p3.mp3",
+        "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+        "response": "au-gp-reception.delay.response.mp3",
+        "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+        "voice_locale": "en-AU"
+      },
+      "note": "",
+      "original_visuals_for_reference": [
+        {
+          "label": "before",
+          "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.delay.before.svg",
+          "sha256": "2cf01a6b8fdeb415c033d129d7fc469581f34fb9ace96efddc28c7ffb9a31665",
+          "url": "/media/2cf01a6b8fdeb415c033d129d7fc469581f34fb9ace96efddc28c7ffb9a31665"
+        },
+        {
+          "label": "after",
+          "path": "scenes-au-student-01/visual-candidate-v3/au-gp-reception.delay.after.svg",
+          "sha256": "87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1",
+          "url": "/media/87625e1252c785cd0062ef3342a46032acae60d9dd88bd0965fb44d230c98cc1"
+        }
+      ],
+      "phrasings": [
+        "The doctor is running about twenty minutes late.",
+        "The doctor is about twenty minutes behind schedule.",
+        "There’s about a twenty-minute delay for the doctor."
+      ],
+      "response": {
+        "action": null,
+        "spoken_en_AU": "Twenty minutes, thanks.",
+        "zh-Hans": "二十分钟，谢谢。",
+        "zh-Hant": "二十分鐘，謝謝。"
+      },
+      "speaker": "receptionist",
+      "work_time": {
+        "draft": "未逐題計時",
+        "review": "未進行",
+        "rework": "未進行"
+      }
+    },
+    "warning": null,
+    "source_version": "146c9696fb500f7ac258c4e594b464b67bf99c9ef7ecba214b205fa746982074",
+    "version_sha256": "f14df9cc05b9b0a9529ed285c713d35bb86cb6a377b8d9d47995723e1bff5acd"
+  },
+  "audio_sha256": {
+    "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c.mp3": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+    "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be.mp3": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+    "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a.mp3": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+    "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b.mp3": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+    "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2.mp3": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+    "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6.mp3": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+    "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa.mp3": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+    "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57.mp3": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+    "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d.mp3": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+    "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc.mp3": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+    "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274.mp3": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+    "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9.mp3": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+    "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1.mp3": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+    "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe.mp3": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+    "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293.mp3": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+    "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723.mp3": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+    "au-gp-reception.delay.p1.mp3": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+    "au-gp-reception.delay.p2.mp3": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+    "au-gp-reception.delay.p3.mp3": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+    "au-gp-reception.delay.response.mp3": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+    "au-gp-reception.fees.p1.mp3": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+    "au-gp-reception.fees.p2.mp3": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+    "au-gp-reception.fees.p3.mp3": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+    "au-gp-reception.fees.response.mp3": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+    "au-gp-reception.first-visit.p1.mp3": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+    "au-gp-reception.first-visit.p2.mp3": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+    "au-gp-reception.first-visit.p3.mp3": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+    "au-gp-reception.first-visit.response.mp3": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+    "au-gp-reception.insurance.p1.mp3": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+    "au-gp-reception.insurance.p2.mp3": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+    "au-gp-reception.insurance.p3.mp3": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+    "au-gp-reception.insurance.response.mp3": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+    "au-gp-reception.new-patient-form.p1.mp3": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+    "au-gp-reception.new-patient-form.p2.mp3": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+    "au-gp-reception.new-patient-form.p3.mp3": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+    "au-gp-reception.new-patient-form.response.mp3": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+    "au-gp-reception.wait.p1.mp3": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+    "au-gp-reception.wait.p2.mp3": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+    "au-gp-reception.wait.p3.mp3": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+    "au-gp-reception.wait.response.mp3": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+    "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4.mp3": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+    "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7.mp3": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+    "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c.mp3": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+    "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538.mp3": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+    "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99.mp3": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+    "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d.mp3": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+    "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc.mp3": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+    "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a.mp3": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

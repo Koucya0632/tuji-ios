@@ -1,0 +1,59 @@
+{
+  "scene": "part-time-job-interview",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "ee49f89503204ab923434b8ff491db9d2e19c0f46190a3c303af8796e2317829",
+  "scene_sha256_after": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-wh-01/audio-draft-v4-manifest.json",
+  "manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "selected_evidence_sha256": "a9ae6bb3c8eafd65d14e89ef2a332d2bb0ab4cf01033ba9bc8c170a4972d1385",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "text": "来週の月曜日からです。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/3",
+      "audio": "part-time-job-interview.start.response.mp3"
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "text": "週二日、火曜日と金曜日です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/7",
+      "audio": "part-time-job-interview.availability.response.mp3"
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "text": "日常会話ができます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/11",
+      "audio": "part-time-job-interview.japanese.response.mp3"
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "text": "飲食店での経験はありません。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+      "selection_pointer": "/clips/15",
+      "manifest_pointer": "/jobs/15",
+      "audio": "part-time-job-interview.experience.response.mp3"
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "text": "電車で来ます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+      "selection_pointer": "/clips/23",
+      "manifest_pointer": "/jobs/23",
+      "audio": "part-time-job-interview.commute.response.mp3"
+    }
+  ]
+}

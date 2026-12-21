@@ -1,0 +1,8 @@
+exit 1
+au-airport-train.airport-01: wordIds must be an array
+au-airport-train.airport-02: wordIds must be an array
+au-airport-train.airport-03: wordIds must be an array
+au-airport-train.airport-04: wordIds must be an array
+au-airport-train.airport-05: wordIds must be an array
+au-airport-train.airport-06: response.text is empty
+au-airport-train.airport-06: wordIds must be an array

@@ -1,0 +1,26 @@
+{
+  "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "3cf0fbb8f2a601a709db28a0214c6501164762970e7c257274f7180816bdcfa4",
+      "after_sha256": "2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "ward-office-move-in.move-01",
+          "phrases": [
+            "転入のお手続きですか。",
+            "新宿区への転入届ですか。",
+            "転入の届け出でよろしいですか。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    }
+  ],
+  "excluded": "本次僅評估已採新版此題",
+  "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
+}

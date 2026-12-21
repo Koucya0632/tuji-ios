@@ -1,0 +1,220 @@
+{
+  "clips": [
+    {
+      "id": "timed-entry-tickets.time-slot.p1",
+      "text": "何時の入場をご希望ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.time-slot.p1.mp3",
+      "candidate_file": "8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31.mp3",
+      "working_file": "timed-entry-tickets.time-slot.p1.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.time-slot.p2",
+      "text": "ご希望の入場時間は何時ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.time-slot.p2.mp3",
+      "candidate_file": "21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab.mp3",
+      "working_file": "timed-entry-tickets.time-slot.p2.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.time-slot.p3",
+      "text": "何時の回になさいますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/timed-entry-tickets.time-slot.p3.mix.mp3",
+      "candidate_file": "c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8.mp3",
+      "working_file": "timed-entry-tickets.time-slot.p3.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.time-slot.response",
+      "text": "10時の回をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.time-slot.response.mp3",
+      "candidate_file": "0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072.mp3",
+      "working_file": "timed-entry-tickets.time-slot.response.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-count.p1",
+      "text": "チケットは何枚ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.ticket-count.p1.mp3",
+      "candidate_file": "2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9.mp3",
+      "working_file": "timed-entry-tickets.ticket-count.p1.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-count.p2",
+      "text": "何枚お求めですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.ticket-count.p2.mp3",
+      "candidate_file": "a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00.mp3",
+      "working_file": "timed-entry-tickets.ticket-count.p2.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-count.p3",
+      "text": "チケットは何枚ご入用ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/timed-entry-tickets.ticket-count.p3.mix.mp3",
+      "candidate_file": "59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3.mp3",
+      "working_file": "timed-entry-tickets.ticket-count.p3.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-count.response",
+      "text": "二枚お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.ticket-count.response.mp3",
+      "candidate_file": "94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7.mp3",
+      "working_file": "timed-entry-tickets.ticket-count.response.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-type.p1",
+      "text": "大人と学生、それぞれ何枚ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.ticket-type.p1.mp3",
+      "candidate_file": "f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192.mp3",
+      "working_file": "timed-entry-tickets.ticket-type.p1.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-type.p2",
+      "text": "大人券と学生券は何枚ずつですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.ticket-type.p2.mp3",
+      "candidate_file": "86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270.mp3",
+      "working_file": "timed-entry-tickets.ticket-type.p2.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-type.p3",
+      "text": "大人と学生の内訳を教えてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/timed-entry-tickets.ticket-type.p3.mix.mp3",
+      "candidate_file": "58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90.mp3",
+      "working_file": "timed-entry-tickets.ticket-type.p3.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.ticket-type.response",
+      "text": "大人一枚、学生一枚です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.ticket-type.response.mp3",
+      "candidate_file": "f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9.mp3",
+      "working_file": "timed-entry-tickets.ticket-type.response.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.show-qr.p1",
+      "text": "QRコードをご提示ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.show-qr.p1.mp3",
+      "candidate_file": "6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad.mp3",
+      "working_file": "timed-entry-tickets.show-qr.p1.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.show-qr.p2",
+      "text": "QRコードを見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.show-qr.p2.mp3",
+      "candidate_file": "e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36.mp3",
+      "working_file": "timed-entry-tickets.show-qr.p2.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.show-qr.p3",
+      "text": "チケットのQRコードをお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/timed-entry-tickets.show-qr.p3.mix.mp3",
+      "candidate_file": "53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42.mp3",
+      "working_file": "timed-entry-tickets.show-qr.p3.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.show-qr.response",
+      "text": "こちらです。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.show-qr.response.mp3",
+      "candidate_file": "1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c.mp3",
+      "working_file": "timed-entry-tickets.show-qr.response.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.no-reentry.p1",
+      "text": "一度出ると再入場できません。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.no-reentry.p1.mp3",
+      "candidate_file": "14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9.mp3",
+      "working_file": "timed-entry-tickets.no-reentry.p1.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.no-reentry.p2",
+      "text": "退場後の再入場はできません。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.no-reentry.p2.mp3",
+      "candidate_file": "25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2.mp3",
+      "working_file": "timed-entry-tickets.no-reentry.p2.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.no-reentry.p3",
+      "text": "出られた後は再入場できませんのでご注意ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/timed-entry-tickets.no-reentry.p3.mix.mp3",
+      "candidate_file": "6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9.mp3",
+      "working_file": "timed-entry-tickets.no-reentry.p3.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.no-reentry.response",
+      "text": "再入場できないんですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.no-reentry.response.mp3",
+      "candidate_file": "2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488.mp3",
+      "working_file": "timed-entry-tickets.no-reentry.response.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.large-luggage.p1",
+      "text": "大きなお荷物はロッカーにお預けください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.large-luggage.p1.mp3",
+      "candidate_file": "f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c.mp3",
+      "working_file": "timed-entry-tickets.large-luggage.p1.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.large-luggage.p2",
+      "text": "大きい荷物はロッカーに入れてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.large-luggage.p2.mp3",
+      "candidate_file": "29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9.mp3",
+      "working_file": "timed-entry-tickets.large-luggage.p2.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.large-luggage.p3",
+      "text": "大型のお荷物はロッカーをご利用ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/timed-entry-tickets.large-luggage.p3.mix.mp3",
+      "candidate_file": "5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03.mp3",
+      "working_file": "timed-entry-tickets.large-luggage.p3.mp3"
+    },
+    {
+      "id": "timed-entry-tickets.large-luggage.response",
+      "text": "ロッカーですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/timed-entry-tickets.large-luggage.response.mp3",
+      "candidate_file": "6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163.mp3",
+      "working_file": "timed-entry-tickets.large-luggage.response.mp3"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scene": "bank-account-opening",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7",
+  "scene_sha256_after": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/source-followup-audio-v1/manifest.json",
+  "manifest_sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb",
+  "selected_evidence_sha256": "6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "text": "わかりました。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+      "selection_pointer": "/clips/22",
+      "manifest_pointer": "/entries/0/files/4",
+      "audio": "bank-account-opening.card-delivery.response.mp3"
+    }
+  ]
+}

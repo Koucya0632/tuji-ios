@@ -1,0 +1,51 @@
+bank-account-opening.service.draft-p1: speed must be one of normal | fast, got undefined
+bank-account-opening.service.draft-p1: ambience must be true or false
+bank-account-opening.service.accepted-kore-p2: speed must be one of normal | fast, got undefined
+bank-account-opening.service.accepted-kore-p2: ambience must be true or false
+bank-account-opening.service.draft-p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+bank-account-opening.service: wordIds must be an array
+bank-account-opening.documents.draft-p1: speed must be one of normal | fast, got undefined
+bank-account-opening.documents.draft-p1: ambience must be true or false
+bank-account-opening.documents.draft-p2: speed must be one of normal | fast, got undefined
+bank-account-opening.documents.draft-p2: ambience must be true or false
+bank-account-opening.documents.draft-p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+bank-account-opening.documents.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+bank-account-opening.seal-signature-guidance.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.seal-signature-guidance.draft-p1: speed must be one of normal | fast, got undefined
+bank-account-opening.seal-signature-guidance.draft-p1: ambience must be true or false
+bank-account-opening.seal-signature-guidance.accepted-kore-p2: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.seal-signature-guidance.accepted-kore-p2: speed must be one of normal | fast, got undefined
+bank-account-opening.seal-signature-guidance.accepted-kore-p2: ambience must be true or false
+bank-account-opening.seal-signature-guidance.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.address.p1: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.address.p1: speed must be one of normal | fast, got undefined
+bank-account-opening.address.p1: ambience must be true or false
+bank-account-opening.address.p2: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.address.p2: speed must be one of normal | fast, got undefined
+bank-account-opening.address.p2: ambience must be true or false
+bank-account-opening.address.p3: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.address: response.text is empty
+bank-account-opening.address: wordIds must be an array
+bank-account-opening.purpose.p1: role must be one of first | review, got undefined
+bank-account-opening.purpose.p1: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.purpose.p1: speed must be one of normal | fast, got undefined
+bank-account-opening.purpose.p1: ambience must be true or false
+bank-account-opening.purpose.draft-new-0d07b7517296: role must be one of first | review, got undefined
+bank-account-opening.purpose.draft-new-0d07b7517296: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.purpose.draft-new-0d07b7517296: speed must be one of normal | fast, got undefined
+bank-account-opening.purpose.draft-new-0d07b7517296: ambience must be true or false
+bank-account-opening.purpose.draft-new-0d07b7517296: text, voice and audio must be all set or all null
+bank-account-opening.purpose.draft-new-0d07b7517296: a listening phrasing needs text, voice and audio
+bank-account-opening.purpose.p3: role must be one of first | review, got undefined
+bank-account-opening.purpose.p3: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.purpose: needs exactly 1 first phrasing, has 0
+bank-account-opening.purpose: needs at least 2 review phrasings, has 0
+bank-account-opening.purpose: needs a review phrasing with speed fast and ambience true
+bank-account-opening.purpose: wordIds must be an array
+bank-account-opening.card-delivery.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.card-delivery.draft-p1: speed must be one of normal | fast, got undefined
+bank-account-opening.card-delivery.draft-p1: ambience must be true or false
+bank-account-opening.card-delivery.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+bank-account-opening.card-delivery.draft-p2: speed must be one of normal | fast, got undefined
+bank-account-opening.card-delivery.draft-p2: ambience must be true or false
+bank-account-opening.card-delivery.p3: speaker must be one of clerk | staff | register | screen, got undefined

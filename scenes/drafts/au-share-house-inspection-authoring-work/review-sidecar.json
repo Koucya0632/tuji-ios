@@ -1,0 +1,1583 @@
+{
+  "source_data_sha256": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "d4588a33cd65064e994cd212e5bfb96b3a42574e61cb95156e04f094f717b5fb",
+      "index.html": "f5ca150f426ba9c45d94ce9bde368696abfdc3764abd2d197532fdd27bf720b3",
+      "app.js": "c186025b1b7ec4e997f86995b0ab3ff4ef1b372f57e581e52dae34dcaa6df985",
+      "data.json": "b3eb5d5574825c402a5f2a175cf4ab95054a4e46c96c822ddcbd1d81f1910934"
+    },
+    "versions": {
+      "au-share-house-inspection.move-in": "1389c3bb8cbcc8a21d6c31c292b9594fc8019432128777cb5ea78ed1f0e3895d",
+      "au-share-house-inspection.stay-length": "7d06bdff787e244b5c6fa32cbef2d632132ffa1ccb90f2bd560fa7237138ee40",
+      "au-share-house-inspection.weekly-rent": "87a093d7274425009ec232678a08c73161310492fd361be4bb489c1febe4b99d",
+      "au-share-house-inspection.included": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327",
+      "au-share-house-inspection.bond": "cfe8236d763b5e3766ef873706a35d95dff8966b386d11c417ad5d971e852bb4",
+      "au-share-house-inspection.residents": "cfc4253a8be8b92aba9388ccf212b5b2e92e5f4d324eacc53862d9ac437b1786"
+    }
+  },
+  "source_readme": "# au-share-house｜獨立音訊互斥 v2\n\n保留 [v1](../au-share-house-realistic-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式變更後逐題候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-share-house-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-share-house-realistic-2026-12-04-v2`，正式匯出 `tuji-au-share-house-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py` 核 v1 清冊、圖像、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核原欄位及全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-2-2026-12-04/test-fixed.py`，以暫存 Chrome 驗四個新版的逐題播放器來源及前進、同題播放器兩兩互斥、切題停止和合成意見正式 JSON 下載與版本。測試使用靜音與自動播放允許旗標，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-share-house-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構澳洲合租屋共用空間。';pic.append(img);\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const rt=q.review_text||{};function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',rt.phrasings||[]);lines('選項',(rt.choices||[]).map(c=>c.id+'：'+c['zh-Hant']+' / '+c['zh-Hans']));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.after_feedback?.['zh-Hant'],rt.after_feedback?.['zh-Hans']]);lines('答後個案',[rt.after_correct_case?.['zh-Hant'],rt.after_correct_case?.['zh-Hans']]);lines('回應',[rt.response?.spoken_en_AU,rt.response?.['zh-Hant'],rt.response?.['zh-Hans']]);lines('註記',[rt.note]);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-share-house-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-share-house-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-share-house-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲合租看房｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲合租看房｜實景風格候選</h1><p>虛構澳洲合租屋；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">房租與押金為本題虛構例子，實際安排各異。帳單題為組合辨識：聽懂任意兩項即可判斷，不能宣稱獨立檢驗三個詞。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+  "candidate_sha256": "827fab6ce70b89309173b133a9185758a6e4d9fc0b22cd39aeafa3a45cf4bc10",
+  "normalized_working_sha256": "3c0ba67c06f7f1e3fd9c5652ea5f20d0adf5f50b6c1d994d85194516dbbede06",
+  "normalized_working_text": "# au-share-house-inspection：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `827fab6ce70b89309173b133a9185758a6e4d9fc0b22cd39aeafa3a45cf4bc10`；題級證據 SHA `77f1211b6ab2442b062dbf7df7e303676f1500b8769f994504bf8916ea804f54`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n## 已採用四語開場\n\n- 整項已採用（2026-12-16 交接），意圖題前但尚未接線：{\"en\": \"In this fictional Sydney share-house viewing, you discuss moving in and costs with the head tenant. In New South Wales (NSW), the applicable rules may differ depending on the sharing arrangement. This example does not determine your tenancy status.\", \"ja\": \"この架空のシドニーのシェアハウス内見場面では、入居や費用についてヘッドテナント（主たる借主）と話します。ニューサウスウェールズ州（NSW）では、シェアの形態によって適用されるルールが異なる場合があります。この例では、あなたの賃貸上の立場を判断しません。\", \"zh-Hans\": \"在这个虚构的悉尼合租看房场景中，你会和主租客讨论入住与费用。在新南威尔士州（NSW），不同合租安排的适用规则可能不同；本例不判定你的租赁身份。\", \"zh-Hant\": \"在這個虛構的雪梨合租看房場面，你會和主租客討論入住與費用。在新南威爾斯州（NSW），不同合租安排的適用規則可能不同；本例不判定你的租賃身分。\"}\n - 交接 SHA `2ea5f4b0b1ce18da68fb8558f171712d1e29b5038bb37fb917d5bccdb136adde`。住戶人數與 who counts 指涉仍待決，不能自行假定。\n\n## au-share-house-inspection.move-in\n\n- 說話者／角色：[\"head-tenant\", \"head-tenant\", \"head-tenant\"]\n- 題前（候選）：{\"ja\": \"架空のシェアハウスを主たる借り手と見学しています。\", \"zh-Hans\": \"你正在与主租客看虚构合租屋。\", \"zh-Hant\": \"你正在與主租客看虛構合租屋。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"いつ入居したいか聞く\", \"zh-Hans\": \"询问想何时搬入\", \"zh-Hant\": \"詢問想何時搬入\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"前のオフィスをいつ退去するか聞く\", \"zh-Hans\": \"询问何时搬离旧办公室\", \"zh-Hant\": \"詢問何時搬離舊辦公室\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"いつ授業を始めるか聞く\", \"zh-Hans\": \"询问何时开始上课\", \"zh-Hant\": \"詢問何時開始上課\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c.mp3\", \"text\": \"On 10 January.\", \"translation\": {\"ja\": \"1月10日です。\", \"zh-Hans\": \"一月十日。\", \"zh-Hant\": \"一月十日。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"いつ入居したいか聞いています。\", \"zh-Hans\": \"询问想何时搬入。\", \"zh-Hant\": \"詢問想何時搬入。\"}\n- 問法／畫面 tuji-track-sha256:75b448c6c1bcb4cf96799f3fbe268b960f16937ac62c7577425e38a6678929b7：{\"audio_sha_if_named\": \"dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c\", \"screen\": null, \"text\": \"When are you looking to move in?\"}\n- 問法／畫面 tuji-track-sha256:fbf763ec2dc20ace8ece2182ed64bb5e2b4029c38e13aaa2cac374ccff19b442：{\"audio_sha_if_named\": \"bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67\", \"screen\": null, \"text\": \"When would you like to move in?\"}\n- 問法／畫面 tuji-track-sha256:f8344744bd1b714251fddf9072e8277cefd8b81329adcf8afbec6a2378f709a3：{\"audio_sha_if_named\": \"d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753\", \"screen\": null, \"text\": \"What date are you hoping to move in?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\"}, \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"after_correct_source\": {\"approved\": true, \"display_timing\": \"after_correct_only\", \"field\": \"after_correct_case\", \"ja\": \"架空のシェアハウスを見学し、1月10日に入居する予定です。\", \"source_file\": \"docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json\", \"source_pointer\": \"/3/scenes/3/questions/0/review_text/after_correct_case/zh-Hant\", \"source_timing\": null, \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\", \"source_zh_hant\": \"你在看虛構合租屋，計畫 1 月 10 日搬入。\"}, \"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"いつ頃入居を考えていますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"いつ入居したいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"何日に入居を希望していますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"1月10日です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-share-house-inspection.stay-length\n\n- 說話者／角色：[\"head-tenant\", \"head-tenant\", \"head-tenant\"]\n- 題前（候選）：{\"ja\": \"架空のシェアハウスを主たる借り手と見学しています。\", \"zh-Hans\": \"你正在与主租客看虚构合租屋。\", \"zh-Hant\": \"你正在與主租客看虛構合租屋。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"どのくらい住む予定か聞く\", \"zh-Hans\": \"询问预计住多久\", \"zh-Hant\": \"詢問預計住多久\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"週に何日働くか聞く\", \"zh-Hans\": \"询问每周上班几天\", \"zh-Hant\": \"詢問每週上班幾天\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"見学にどのくらい時間がかかるか聞く\", \"zh-Hans\": \"询问参观要多久\", \"zh-Hant\": \"詢問參觀要多久\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b.mp3\", \"text\": \"About six months.\", \"translation\": {\"ja\": \"約6か月です。\", \"zh-Hans\": \"大约六个月。\", \"zh-Hant\": \"大約六個月。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"どのくらい住む予定か聞いています。\", \"zh-Hans\": \"询问预计住多久。\", \"zh-Hant\": \"詢問預計住多久。\"}\n- 問法／畫面 tuji-track-sha256:fc36e179215ab8a41bf08929e617fedbb90241f346641a34da466c3933cd88be：{\"audio_sha_if_named\": \"b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e\", \"screen\": null, \"text\": \"How long are you planning to stay?\"}\n- 問法／畫面 tuji-track-sha256:0c6bef38c7149eabd04e5a8bc9bfa140b8525f3211024b29ab661b653f4dee6a：{\"audio_sha_if_named\": \"bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5\", \"screen\": null, \"text\": \"How long do you plan to live here?\"}\n- 問法／畫面 tuji-track-sha256:194b2a3921e5a9e34923560b9418522e4267ad7fe47b0c9913706e6f1ae0a43f：{\"audio_sha_if_named\": \"19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0\", \"screen\": null, \"text\": \"How long are you looking to stay for?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\"}, \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"after_correct_source\": {\"approved\": true, \"display_timing\": \"after_correct_only\", \"field\": \"after_correct_case\", \"ja\": \"主たる借り手と物件を見学し、6か月住むつもりです。\", \"source_file\": \"docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json\", \"source_pointer\": \"/3/scenes/3/questions/1/review_text/after_correct_case/zh-Hant\", \"source_timing\": null, \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\", \"source_zh_hant\": \"你正在與主租客看房，打算住六個月。\"}, \"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"どのくらい滞在する予定ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ここにどのくらい住む予定ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"どのくらい滞在する予定ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"約6か月です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-share-house-inspection.weekly-rent\n\n- 說話者／角色：[\"head-tenant\", \"head-tenant\", \"head-tenant\"]\n- 題前（候選）：{\"ja\": \"この架空の部屋の週ごとの家賃を聞きました。\", \"zh-Hans\": \"你已询问这间虚构房源的每周租金。\", \"zh-Hant\": \"你已詢問這間虛構房源的每週租金。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"週の家賃は300豪ドル\", \"zh-Hans\": \"每周租金 300 澳元\", \"zh-Hant\": \"每週租金 300 澳元\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"250豪ドル\", \"zh-Hans\": \"每周租金 250 澳元\", \"zh-Hant\": \"每週租金 250 澳元\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"350豪ドル\", \"zh-Hans\": \"每周租金 350 澳元\", \"zh-Hant\": \"每週租金 350 澳元\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728.mp3\", \"text\": \"Three hundred a week.\", \"translation\": {\"ja\": \"週300ドルですね。\", \"zh-Hans\": \"每周三百元。\", \"zh-Hant\": \"每週三百元。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"週ごとの家賃は300豪ドルです。\", \"zh-Hans\": \"每周租金 300 澳元。\", \"zh-Hant\": \"每週租金 300 澳元。\"}\n- 問法／畫面 tuji-track-sha256:5f44f029999e850cb9a6794de1300981102244348ff3184335cc0234f7f234b9：{\"audio_sha_if_named\": \"64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba\", \"screen\": null, \"text\": \"The rent is three hundred dollars a week.\"}\n- 問法／畫面 tuji-track-sha256:373100ac260e78610c7bd14c6c45170a2319ac222462739c7de49d8868f3fa3d：{\"audio_sha_if_named\": \"c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec\", \"screen\": null, \"text\": \"It’s three hundred dollars per week in rent.\"}\n- 問法／畫面 tuji-track-sha256:218768615d5ab8c591580247e314dc729662eded7f2aa9c48de8cead067caa7c：{\"audio_sha_if_named\": \"d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa\", \"screen\": null, \"text\": \"The weekly rent is three hundred dollars.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8\"}, \"source_version\": \"be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"after_correct_source\": null, \"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"家賃は週300ドルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"家賃は週300ドルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週の家賃は300ドルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週300ドルですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-share-house-inspection.included\n\n- 說話者／角色：[\"head-tenant\", \"head-tenant\", \"head-tenant\"]\n- 題前（候選）：{\"ja\": \"この架空の部屋の家賃に含まれる料金を聞きました。\", \"zh-Hans\": \"你已询问这间虚构房源的租金包含哪些账单。\", \"zh-Hant\": \"你已詢問這間虛構房源的租金包含哪些帳單。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"水道：含む、電気：含む、インターネット：含む\", \"zh-Hans\": \"水：有；电：有；网络：有\", \"zh-Hant\": \"水：有；電：有；網路：有\"}}, {\"correct\": false, \"id\": \"water-only\", \"text\": {\"ja\": \"水道：含む、電気：含まない、インターネット：含まない\", \"zh-Hans\": \"水：有；电：无；网络：无\", \"zh-Hant\": \"水：有；電：無；網路：無\"}}, {\"correct\": false, \"id\": \"electricity-only\", \"text\": {\"ja\": \"水道：含まない、電気：含む、インターネット：含まない\", \"zh-Hans\": \"水：无；电：有；网络：无\", \"zh-Hant\": \"水：無；電：有；網路：無\"}}, {\"correct\": false, \"id\": \"internet-only\", \"text\": {\"ja\": \"水道：含まない、電気：含まない、インターネット：含む\", \"zh-Hans\": \"水：无；电：无；网络：有\", \"zh-Hant\": \"水：無；電：無；網路：有\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761.mp3\", \"text\": \"Water, electricity and internet.\", \"translation\": {\"ja\": \"水道、電気、インターネットですね。\", \"zh-Hans\": \"水、电和网络。\", \"zh-Hant\": \"水、電和網路。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"家賃には水道、電気、インターネットが含まれます。\", \"zh-Hans\": \"租金包含水、电及网络。\", \"zh-Hant\": \"租金包含水、電及網路。\"}\n- 問法／畫面 tuji-track-sha256:ecbfb71ee1c378bc5a3144e52d0bf8caed42995fccfa37e068e526a61dce46a7：{\"audio_sha_if_named\": \"6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a\", \"screen\": null, \"text\": \"The rent includes electricity, water and internet.\"}\n- 問法／畫面 tuji-track-sha256:073e9205c6f1028a5bf00c888051ce5048911d359cc9edbebce432260fa0d1b9：{\"audio_sha_if_named\": \"82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437\", \"screen\": null, \"text\": \"Electricity, water and internet are included in the rent.\"}\n- 問法／畫面 tuji-track-sha256:258f9d5b8a47b91862d920e59505fd5352b936414732acd07e228662f488a60b：{\"audio_sha_if_named\": \"5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60\", \"screen\": null, \"text\": \"The rent covers water, electricity and internet.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c\"}, \"source_version\": \"b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"after_correct_source\": null, \"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"家賃には電気、水道、インターネットが含まれています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"電気、水道、インターネットは家賃に含まれています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"家賃には水道、電気、インターネットが含まれています。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"水道、電気、インターネットですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-share-house-inspection.bond\n\n- 說話者／角色：[\"head-tenant\", \"head-tenant\", \"head-tenant\"]\n- 題前（候選）：{\"ja\": \"この架空の部屋の保証金について聞きました。\", \"zh-Hans\": \"你已询问这间虚构房源的押金。\", \"zh-Hant\": \"你已詢問這間虛構房源的押金。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"保証金は600豪ドル\", \"zh-Hans\": \"押金是 600 澳元\", \"zh-Hant\": \"押金是 600 澳元\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"300豪ドル\", \"zh-Hans\": \"押金是 300 澳元\", \"zh-Hant\": \"押金是 300 澳元\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"1,200豪ドル\", \"zh-Hans\": \"押金是 1,200 澳元\", \"zh-Hant\": \"押金是 1,200 澳元\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3.mp3\", \"text\": \"Six hundred dollars.\", \"translation\": {\"ja\": \"600ドルですね。\", \"zh-Hans\": \"六百元。\", \"zh-Hant\": \"六百元。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"この例の保証金は600豪ドルです。シェアハウスの法的関係や適用される保証金の規則は実際の契約形態により確認が必要で、この問題では判断しません。\", \"zh-Hans\": \"此例报价的押金是 600 澳元；合租的法律关系及适用押金规定应依实际安排确认，本题不作判定。\", \"zh-Hant\": \"此例報價的押金是 600 澳元；合租的法律關係及適用押金規定應依實際安排確認，本題不判定。\"}\n- 問法／畫面 tuji-track-sha256:c2ff95e7d4c01d2e1854c1ccb0a18c9ecb7ab5025aedc00df3937b87c9fa061b：{\"audio_sha_if_named\": \"c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3\", \"screen\": null, \"text\": \"The bond is six hundred dollars.\"}\n- 問法／畫面 tuji-track-sha256:8da52d3e79529e94448e8bb1240582282a9ad1465c259af81f850b3868f8f3c3：{\"audio_sha_if_named\": \"4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb\", \"screen\": null, \"text\": \"The rental bond is six hundred dollars.\"}\n- 問法／畫面 tuji-track-sha256:26775c39cd8cfc36dcb25d251f36c6e895bca664661f02dd0606a5c9f2f2c7ea：{\"audio_sha_if_named\": \"4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf\", \"screen\": null, \"text\": \"It’s a six-hundred-dollar bond.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c\"}, \"source_version\": \"73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"after_correct_source\": null, \"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"保証金は600ドルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"賃貸の保証金は600ドルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"保証金は600ドルです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"600ドルですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-share-house-inspection.residents\n\n- 說話者／角色：[\"head-tenant\", \"head-tenant\", \"head-tenant\"]\n- 題前（候選）：{\"ja\": \"このシェアハウスに他に誰が住んでいるか聞きました。\", \"zh-Hans\": \"你已询问还有谁住在这间合租屋。\", \"zh-Hant\": \"你已詢問還有誰住在這間合租屋。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"他に2人住んでいる\", \"zh-Hans\": \"另外有两人住这里\", \"zh-Hant\": \"另外有兩人住這裡\"}}, {\"correct\": false, \"id\": \"other-one\", \"text\": {\"ja\": \"他に1人住んでいる\", \"zh-Hans\": \"另外有一人住这里\", \"zh-Hant\": \"另外有一人住這裡\"}}, {\"correct\": false, \"id\": \"other-three\", \"text\": {\"ja\": \"他に3人住んでいる\", \"zh-Hans\": \"另外有三人住这里\", \"zh-Hant\": \"另外有三人住這裡\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443.mp3\", \"text\": \"Two other people.\", \"translation\": {\"ja\": \"他に2人ですね。\", \"zh-Hans\": \"另外有两个人。\", \"zh-Hant\": \"另外有兩個人。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"他に2人が住んでいます。\", \"zh-Hans\": \"另外有两人住这里。\", \"zh-Hant\": \"另外有兩人住這裡。\"}\n- 問法／畫面 tuji-track-sha256:67f4066eb1dcce25b4fdd2f3f8fc73a94553a51150b14c8858a5bc09ad2fc93e：{\"audio_sha_if_named\": \"bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c\", \"screen\": null, \"text\": \"Two other people live here.\"}\n- 問法／畫面 tuji-track-sha256:d6d418a51240cca337f6bae1749592e9470898f94f1594f76ae32c40d31161ab：{\"audio_sha_if_named\": \"76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8\", \"screen\": null, \"text\": \"There are two other people living here.\"}\n- 問法／畫面 tuji-track-sha256:938d1c6b6b3e6bf2393ba6e83ec1c40ff1e0065d9ad56273716e6be271297c3d：{\"audio_sha_if_named\": \"6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7\", \"screen\": null, \"text\": \"Two other housemates live here.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521\"}, \"source_version\": \"a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"after_correct_source\": null, \"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"ここには他に2人住んでいます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ここには他に2人住んでいます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ここには他に2人の同居人が住んでいます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"他に2人ですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443\", \"source_sha256\": \"5c61bb68d14e3150cd37ef558f2ef6941a9d0326fd7122d8c67a4dc5bb830905\", \"source_version\": \"a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- **待決：** 三問法人數參照不明，不猜主租客是否同住；不把未採方案當決定。\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-share-house-inspection.move-in",
+      "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+      "version_sha256": "1389c3bb8cbcc8a21d6c31c292b9594fc8019432128777cb5ea78ed1f0e3895d",
+      "receipt": {
+        "question_id": "au-share-house-inspection.move-in",
+        "version_sha256": "1389c3bb8cbcc8a21d6c31c292b9594fc8019432128777cb5ea78ed1f0e3895d",
+        "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:38:58.525Z"
+      },
+      "source_question": {
+        "id": "au-share-house-inspection.move-in",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你正在与主租客看虚构合租屋。",
+          "zh-Hant": "你正在與主租客看虛構合租屋。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p1.mp3",
+            "sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+            "transcript_verified": "When are you looking to move in?",
+            "url": "/media/dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p2.mp3",
+            "sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+            "transcript_verified": "When would you like to move in?",
+            "url": "/media/bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.p3-fast-mix.mp3",
+            "sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+            "transcript_verified": "What date are you hoping to move in?",
+            "url": "/media/d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.move-in.response.mp3",
+            "sha256": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+            "transcript_verified": "On 10 January.",
+            "url": "/media/31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你在看虚构合租屋，计划 1 月 10 日搬入。",
+            "zh-Hant": "你在看虛構合租屋，計畫 1 月 10 日搬入。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问想何时搬入。",
+            "zh-Hant": "詢問想何時搬入。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "view-a-room",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/view-a-room/f263ccb96f249e444f9174e6be1ce19f8aa8a7ab1810099deaa18760742b3793.webp",
+                "word": "view a room"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你正在与主租客看虚构合租屋。",
+            "zh-Hant": "你正在與主租客看虛構合租屋。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问想何时搬入",
+              "zh-Hant": "詢問想何時搬入"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问何时搬离旧办公室",
+              "zh-Hant": "詢問何時搬離舊辦公室"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问何时开始上课",
+              "zh-Hant": "詢問何時開始上課"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-share-house-inspection.move-in",
+          "internal_situation": {
+            "zh-Hans": "你正在和主租客看房，预计 1 月 10 日搬入。",
+            "zh-Hant": "你正在和主租客看房，預計 1 月 10 日搬入。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问想何时搬入",
+          "meaning_zh-Hant": "詢問想何時搬入",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-share-house-inspection.move-in.p1.mp3",
+            "p2": "au-share-house-inspection.move-in.p2.mp3",
+            "p3": "au-share-house-inspection.move-in.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-share-house-inspection.move-in.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.move-in.before.svg",
+              "sha256": "e064588c188dd9b70178d563f5ce6af125c0ed481a3b9e6ef7a6c4f1cc06fc4f",
+              "url": "/media/e064588c188dd9b70178d563f5ce6af125c0ed481a3b9e6ef7a6c4f1cc06fc4f"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.move-in.after.svg",
+              "sha256": "414f57b8604d989469d96b7a4fc18dd9f58bc494805219b79660552d2a48e2f3",
+              "url": "/media/414f57b8604d989469d96b7a4fc18dd9f58bc494805219b79660552d2a48e2f3"
+            }
+          ],
+          "phrasings": [
+            "When are you looking to move in?",
+            "When would you like to move in?",
+            "What date are you hoping to move in?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "On 10 January.",
+            "zh-Hans": "一月十日。",
+            "zh-Hant": "一月十日。"
+          },
+          "speaker": "head tenant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+        "version_sha256": "1389c3bb8cbcc8a21d6c31c292b9594fc8019432128777cb5ea78ed1f0e3895d"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "いつ入居したいか聞く",
+              "zh-Hans": "询问想何时搬入",
+              "zh-Hant": "詢問想何時搬入"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "前のオフィスをいつ退去するか聞く",
+              "zh-Hans": "询问何时搬离旧办公室",
+              "zh-Hant": "詢問何時搬離舊辦公室"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "いつ授業を始めるか聞く",
+              "zh-Hans": "询问何时开始上课",
+              "zh-Hant": "詢問何時開始上課"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "いつ入居したいか聞いています。",
+          "zh-Hans": "询问想何时搬入。",
+          "zh-Hant": "詢問想何時搬入。"
+        },
+        "goal": {
+          "ja": "架空のシェアハウスを主たる借り手と見学しています。",
+          "zh-Hans": "你正在与主租客看虚构合租屋。",
+          "zh-Hant": "你正在與主租客看虛構合租屋。"
+        },
+        "id": "au-share-house-inspection.move-in",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c.mp3",
+            "id": "tuji-track-sha256:75b448c6c1bcb4cf96799f3fbe268b960f16937ac62c7577425e38a6678929b7",
+            "role": "first",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "When are you looking to move in?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67.mp3",
+            "id": "tuji-track-sha256:fbf763ec2dc20ace8ece2182ed64bb5e2b4029c38e13aaa2cac374ccff19b442",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "When would you like to move in?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753.mp3",
+            "id": "tuji-track-sha256:f8344744bd1b714251fddf9072e8277cefd8b81329adcf8afbec6a2378f709a3",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "fast",
+            "text": "What date are you hoping to move in?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c.mp3",
+          "text": "On 10 January.",
+          "translation": {
+            "ja": "1月10日です。",
+            "zh-Hans": "一月十日。",
+            "zh-Hant": "一月十日。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空のシェアハウスを見学し、1月10日に入居する予定です。",
+            "zh-Hans": "你在看虚构合租屋，计划 1 月 10 日搬入。",
+            "zh-Hant": "你在看虛構合租屋，計畫 1 月 10 日搬入。"
+          },
+          "before": {
+            "ja": "架空のシェアハウスを主たる借り手と見学しています。",
+            "zh-Hans": "你正在与主租客看虚构合租屋。",
+            "zh-Hant": "你正在與主租客看虛構合租屋。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-share-house-inspection.stay-length",
+      "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+      "version_sha256": "7d06bdff787e244b5c6fa32cbef2d632132ffa1ccb90f2bd560fa7237138ee40",
+      "receipt": {
+        "question_id": "au-share-house-inspection.stay-length",
+        "version_sha256": "7d06bdff787e244b5c6fa32cbef2d632132ffa1ccb90f2bd560fa7237138ee40",
+        "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:39:14.774Z"
+      },
+      "source_question": {
+        "id": "au-share-house-inspection.stay-length",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你正在与主租客看虚构合租屋。",
+          "zh-Hant": "你正在與主租客看虛構合租屋。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p1.mp3",
+            "sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+            "transcript_verified": "How long are you planning to stay?",
+            "url": "/media/b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p2.mp3",
+            "sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+            "transcript_verified": "How long do you plan to live here?",
+            "url": "/media/bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.p3-fast-mix.mp3",
+            "sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+            "transcript_verified": "How long are you looking to stay for?",
+            "url": "/media/19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.stay-length.response.mp3",
+            "sha256": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+            "transcript_verified": "About six months.",
+            "url": "/media/380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你正在与主租客看房，打算住六个月。",
+            "zh-Hant": "你正在與主租客看房，打算住六個月。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问预计住多久。",
+            "zh-Hant": "詢問預計住多久。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "share-house",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/share-house/6408e84a6fd9d6c9bcb8e182de3b9d86f0c39cc8842fb8826947d85fc706abde.webp",
+                "word": "share house"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你正在与主租客看虚构合租屋。",
+            "zh-Hant": "你正在與主租客看虛構合租屋。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问预计住多久",
+              "zh-Hant": "詢問預計住多久"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问每周上班几天",
+              "zh-Hant": "詢問每週上班幾天"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问参观要多久",
+              "zh-Hant": "詢問參觀要多久"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-share-house-inspection.stay-length",
+          "internal_situation": {
+            "zh-Hans": "你计划住六个月。",
+            "zh-Hant": "你計畫住六個月。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问预计住多久",
+          "meaning_zh-Hant": "詢問預計住多久",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-share-house-inspection.stay-length.p1.mp3",
+            "p2": "au-share-house-inspection.stay-length.p2.mp3",
+            "p3": "au-share-house-inspection.stay-length.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-share-house-inspection.stay-length.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.stay-length.before.svg",
+              "sha256": "e064588c188dd9b70178d563f5ce6af125c0ed481a3b9e6ef7a6c4f1cc06fc4f",
+              "url": "/media/e064588c188dd9b70178d563f5ce6af125c0ed481a3b9e6ef7a6c4f1cc06fc4f"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-share-house-inspection.stay-length.after.svg",
+              "sha256": "414f57b8604d989469d96b7a4fc18dd9f58bc494805219b79660552d2a48e2f3",
+              "url": "/media/414f57b8604d989469d96b7a4fc18dd9f58bc494805219b79660552d2a48e2f3"
+            }
+          ],
+          "phrasings": [
+            "How long are you planning to stay?",
+            "How long do you plan to live here?",
+            "How long are you looking to stay for?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "About six months.",
+            "zh-Hans": "大约六个月。",
+            "zh-Hant": "大約六個月。"
+          },
+          "speaker": "head tenant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+        "version_sha256": "7d06bdff787e244b5c6fa32cbef2d632132ffa1ccb90f2bd560fa7237138ee40"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "どのくらい住む予定か聞く",
+              "zh-Hans": "询问预计住多久",
+              "zh-Hant": "詢問預計住多久"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "週に何日働くか聞く",
+              "zh-Hans": "询问每周上班几天",
+              "zh-Hant": "詢問每週上班幾天"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "見学にどのくらい時間がかかるか聞く",
+              "zh-Hans": "询问参观要多久",
+              "zh-Hant": "詢問參觀要多久"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "どのくらい住む予定か聞いています。",
+          "zh-Hans": "询问预计住多久。",
+          "zh-Hant": "詢問預計住多久。"
+        },
+        "goal": {
+          "ja": "架空のシェアハウスを主たる借り手と見学しています。",
+          "zh-Hans": "你正在与主租客看虚构合租屋。",
+          "zh-Hant": "你正在與主租客看虛構合租屋。"
+        },
+        "id": "au-share-house-inspection.stay-length",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e.mp3",
+            "id": "tuji-track-sha256:fc36e179215ab8a41bf08929e617fedbb90241f346641a34da466c3933cd88be",
+            "role": "first",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "How long are you planning to stay?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5.mp3",
+            "id": "tuji-track-sha256:0c6bef38c7149eabd04e5a8bc9bfa140b8525f3211024b29ab661b653f4dee6a",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "How long do you plan to live here?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0.mp3",
+            "id": "tuji-track-sha256:194b2a3921e5a9e34923560b9418522e4267ad7fe47b0c9913706e6f1ae0a43f",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "fast",
+            "text": "How long are you looking to stay for?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b.mp3",
+          "text": "About six months.",
+          "translation": {
+            "ja": "約6か月です。",
+            "zh-Hans": "大约六个月。",
+            "zh-Hant": "大約六個月。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "主たる借り手と物件を見学し、6か月住むつもりです。",
+            "zh-Hans": "你正在与主租客看房，打算住六个月。",
+            "zh-Hant": "你正在與主租客看房，打算住六個月。"
+          },
+          "before": {
+            "ja": "架空のシェアハウスを主たる借り手と見学しています。",
+            "zh-Hans": "你正在与主租客看虚构合租屋。",
+            "zh-Hant": "你正在與主租客看虛構合租屋。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-share-house-inspection.weekly-rent",
+      "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+      "version_sha256": "87a093d7274425009ec232678a08c73161310492fd361be4bb489c1febe4b99d",
+      "receipt": {
+        "question_id": "au-share-house-inspection.weekly-rent",
+        "version_sha256": "87a093d7274425009ec232678a08c73161310492fd361be4bb489c1febe4b99d",
+        "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:46:33.965Z"
+      },
+      "source_question": {
+        "id": "au-share-house-inspection.weekly-rent",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你已询问这间虚构房源的每周租金。",
+          "zh-Hant": "你已詢問這間虛構房源的每週租金。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p1.mp3",
+            "sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+            "transcript_verified": "The rent is three hundred dollars a week.",
+            "url": "/media/64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p2.mp3",
+            "sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+            "transcript_verified": "It’s three hundred dollars per week in rent.",
+            "url": "/media/c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.p3-fast-mix.mp3",
+            "sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+            "transcript_verified": "The weekly rent is three hundred dollars.",
+            "url": "/media/d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.weekly-rent.response.mp3",
+            "sha256": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+            "transcript_verified": "Three hundred a week.",
+            "url": "/media/6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "每周租金 300 澳元。",
+            "zh-Hant": "每週租金 300 澳元。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "share-house",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/share-house/6408e84a6fd9d6c9bcb8e182de3b9d86f0c39cc8842fb8826947d85fc706abde.webp",
+                "word": "share house"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你已询问这间虚构房源的每周租金。",
+            "zh-Hant": "你已詢問這間虛構房源的每週租金。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "每周租金 300 澳元",
+              "zh-Hant": "每週租金 300 澳元"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "每周租金 250 澳元",
+              "zh-Hant": "每週租金 250 澳元"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "每周租金 350 澳元",
+              "zh-Hant": "每週租金 350 澳元"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-share-house-inspection.weekly-rent",
+          "internal_situation": {
+            "zh-Hans": "你问了每周租金；这间虚构房间是每周 300 澳元。",
+            "zh-Hant": "你問了每週租金；這間虛構房間是每週 300 澳元。"
+          },
+          "meaning_zh-Hans": "每周租金 300 澳元",
+          "meaning_zh-Hant": "每週租金 300 澳元",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-share-house-inspection.weekly-rent.p1.mp3",
+            "p2": "au-share-house-inspection.weekly-rent.p2.mp3",
+            "p3": "au-share-house-inspection.weekly-rent.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-share-house-inspection.weekly-rent.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "僅虛構例子，非行情或費用承諾。",
+          "phrasings": [
+            "The rent is three hundred dollars a week.",
+            "It’s three hundred dollars per week in rent.",
+            "The weekly rent is three hundred dollars."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Three hundred a week.",
+            "zh-Hans": "每周三百元。",
+            "zh-Hant": "每週三百元。"
+          },
+          "speaker": "head tenant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+        "version_sha256": "87a093d7274425009ec232678a08c73161310492fd361be4bb489c1febe4b99d"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "週の家賃は300豪ドル",
+              "zh-Hans": "每周租金 300 澳元",
+              "zh-Hant": "每週租金 300 澳元"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "250豪ドル",
+              "zh-Hans": "每周租金 250 澳元",
+              "zh-Hant": "每週租金 250 澳元"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "350豪ドル",
+              "zh-Hans": "每周租金 350 澳元",
+              "zh-Hant": "每週租金 350 澳元"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "週ごとの家賃は300豪ドルです。",
+          "zh-Hans": "每周租金 300 澳元。",
+          "zh-Hant": "每週租金 300 澳元。"
+        },
+        "goal": {
+          "ja": "この架空の部屋の週ごとの家賃を聞きました。",
+          "zh-Hans": "你已询问这间虚构房源的每周租金。",
+          "zh-Hant": "你已詢問這間虛構房源的每週租金。"
+        },
+        "id": "au-share-house-inspection.weekly-rent",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba.mp3",
+            "id": "tuji-track-sha256:5f44f029999e850cb9a6794de1300981102244348ff3184335cc0234f7f234b9",
+            "role": "first",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "The rent is three hundred dollars a week.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec.mp3",
+            "id": "tuji-track-sha256:373100ac260e78610c7bd14c6c45170a2319ac222462739c7de49d8868f3fa3d",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "It’s three hundred dollars per week in rent.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa.mp3",
+            "id": "tuji-track-sha256:218768615d5ab8c591580247e314dc729662eded7f2aa9c48de8cead067caa7c",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "fast",
+            "text": "The weekly rent is three hundred dollars.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728.mp3",
+          "text": "Three hundred a week.",
+          "translation": {
+            "ja": "週300ドルですね。",
+            "zh-Hans": "每周三百元。",
+            "zh-Hant": "每週三百元。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "この架空の部屋の週ごとの家賃を聞きました。",
+            "zh-Hans": "你已询问这间虚构房源的每周租金。",
+            "zh-Hant": "你已詢問這間虛構房源的每週租金。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-share-house-inspection.included",
+      "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+      "version_sha256": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327",
+      "receipt": {
+        "question_id": "au-share-house-inspection.included",
+        "version_sha256": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327",
+        "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:46:39.547Z"
+      },
+      "source_question": {
+        "id": "au-share-house-inspection.included",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你已询问这间虚构房源的租金包含哪些账单。",
+          "zh-Hant": "你已詢問這間虛構房源的租金包含哪些帳單。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p1.mp3",
+            "sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+            "transcript_verified": "The rent includes electricity, water and internet.",
+            "url": "/media/6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p2.mp3",
+            "sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+            "transcript_verified": "Electricity, water and internet are included in the rent.",
+            "url": "/media/82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.p3-fast-mix.mp3",
+            "sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+            "transcript_verified": "The rent covers water, electricity and internet.",
+            "url": "/media/5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.included.response.mp3",
+            "sha256": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+            "transcript_verified": "Water, electricity and internet.",
+            "url": "/media/a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "租金包含水、电及网络。",
+            "zh-Hant": "租金包含水、電及網路。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "after_answer_only": true,
+                "before_answer": false,
+                "display_condition": "不可於作答前顯示：圖片直接顯示 bills included 與租金。",
+                "id": "bills-included",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/bills-included/dd81367f4a29c9d54aba7d6b0a1df16502bdb2b9613790d1c2ca6717f0f92bf5.webp",
+                "word": "bills included"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你已询问这间虚构房源的租金包含哪些账单。",
+            "zh-Hant": "你已詢問這間虛構房源的租金包含哪些帳單。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "candidate_limits": [
+            "依音句不得臆造店家政策或保證權益；保留此題虛構個案、健康與安全前提。",
+            "錯選合理性與三問法對應須逐題獨立審查；尚非真人無音盲測或使用者採用。",
+            "舊版審稿依原版本保留；新錯選使用新 stable ID，不得承接 b/c 分析。",
+            "四選為平衡組合辨識；任意聽懂其中兩項即可鎖定正答，不能宣稱獨立檢驗三個詞。"
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "水：有；电：有；网络：有",
+              "zh-Hant": "水：有；電：有；網路：有"
+            },
+            {
+              "id": "water-only",
+              "zh-Hans": "水：有；电：无；网络：无",
+              "zh-Hant": "水：有；電：無；網路：無"
+            },
+            {
+              "id": "electricity-only",
+              "zh-Hans": "水：无；电：有；网络：无",
+              "zh-Hant": "水：無；電：有；網路：無"
+            },
+            {
+              "id": "internet-only",
+              "zh-Hans": "水：无；电：无；网络：有",
+              "zh-Hant": "水：無；電：無；網路：有"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-share-house-inspection.included",
+          "internal_situation": {
+            "zh-Hans": "你问了账单包含哪些项目；此例主租客说包含水电和网络。",
+            "zh-Hant": "你問了帳單包含哪些項目；此例主租客說包含水電和網路。"
+          },
+          "meaning_zh-Hans": "租金包含水、电及网络",
+          "meaning_zh-Hant": "租金包含水、電及網路",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-share-house-inspection.included.p1.mp3",
+            "p2": "au-share-house-inspection.included.p2.mp3",
+            "p3": "au-share-house-inspection.included.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-share-house-inspection.included.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "逐間房屋約定不同。",
+          "phrasings": [
+            "The rent includes electricity, water and internet.",
+            "Electricity, water and internet are included in the rent.",
+            "The rent covers water, electricity and internet."
+          ],
+          "question_prompt": null,
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Water, electricity and internet.",
+            "zh-Hans": "水、电和网络。",
+            "zh-Hant": "水、電和網路。"
+          },
+          "speaker": "head tenant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+        "version_sha256": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "水道：含む、電気：含む、インターネット：含む",
+              "zh-Hans": "水：有；电：有；网络：有",
+              "zh-Hant": "水：有；電：有；網路：有"
+            }
+          },
+          {
+            "correct": false,
+            "id": "water-only",
+            "text": {
+              "ja": "水道：含む、電気：含まない、インターネット：含まない",
+              "zh-Hans": "水：有；电：无；网络：无",
+              "zh-Hant": "水：有；電：無；網路：無"
+            }
+          },
+          {
+            "correct": false,
+            "id": "electricity-only",
+            "text": {
+              "ja": "水道：含まない、電気：含む、インターネット：含まない",
+              "zh-Hans": "水：无；电：有；网络：无",
+              "zh-Hant": "水：無；電：有；網路：無"
+            }
+          },
+          {
+            "correct": false,
+            "id": "internet-only",
+            "text": {
+              "ja": "水道：含まない、電気：含まない、インターネット：含む",
+              "zh-Hans": "水：无；电：无；网络：有",
+              "zh-Hant": "水：無；電：無；網路：有"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "家賃には水道、電気、インターネットが含まれます。",
+          "zh-Hans": "租金包含水、电及网络。",
+          "zh-Hant": "租金包含水、電及網路。"
+        },
+        "goal": {
+          "ja": "この架空の部屋の家賃に含まれる料金を聞きました。",
+          "zh-Hans": "你已询问这间虚构房源的租金包含哪些账单。",
+          "zh-Hant": "你已詢問這間虛構房源的租金包含哪些帳單。"
+        },
+        "id": "au-share-house-inspection.included",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a.mp3",
+            "id": "tuji-track-sha256:ecbfb71ee1c378bc5a3144e52d0bf8caed42995fccfa37e068e526a61dce46a7",
+            "role": "first",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "The rent includes electricity, water and internet.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437.mp3",
+            "id": "tuji-track-sha256:073e9205c6f1028a5bf00c888051ce5048911d359cc9edbebce432260fa0d1b9",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "Electricity, water and internet are included in the rent.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60.mp3",
+            "id": "tuji-track-sha256:258f9d5b8a47b91862d920e59505fd5352b936414732acd07e228662f488a60b",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "fast",
+            "text": "The rent covers water, electricity and internet.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761.mp3",
+          "text": "Water, electricity and internet.",
+          "translation": {
+            "ja": "水道、電気、インターネットですね。",
+            "zh-Hans": "水、电和网络。",
+            "zh-Hant": "水、電和網路。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "この架空の部屋の家賃に含まれる料金を聞きました。",
+            "zh-Hans": "你已询问这间虚构房源的租金包含哪些账单。",
+            "zh-Hant": "你已詢問這間虛構房源的租金包含哪些帳單。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-share-house-inspection.bond",
+      "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+      "version_sha256": "cfe8236d763b5e3766ef873706a35d95dff8966b386d11c417ad5d971e852bb4",
+      "receipt": {
+        "question_id": "au-share-house-inspection.bond",
+        "version_sha256": "cfe8236d763b5e3766ef873706a35d95dff8966b386d11c417ad5d971e852bb4",
+        "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:46:49.182Z"
+      },
+      "source_question": {
+        "id": "au-share-house-inspection.bond",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你已询问这间虚构房源的押金。",
+          "zh-Hant": "你已詢問這間虛構房源的押金。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p1.mp3",
+            "sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+            "transcript_verified": "The bond is six hundred dollars.",
+            "url": "/media/c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p2.mp3",
+            "sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+            "transcript_verified": "The rental bond is six hundred dollars.",
+            "url": "/media/4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.p3-fast-mix.mp3",
+            "sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+            "transcript_verified": "It’s a six-hundred-dollar bond.",
+            "url": "/media/4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.bond.response.mp3",
+            "sha256": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+            "transcript_verified": "Six hundred dollars.",
+            "url": "/media/94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "此例报价的押金是 600 澳元；合租的法律关系及适用押金规定应依实际安排确认，本题不作判定。",
+            "zh-Hant": "此例報價的押金是 600 澳元；合租的法律關係及適用押金規定應依實際安排確認，本題不判定。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "after_answer_only": true,
+                "before_answer": false,
+                "display_condition": "不可於作答前顯示；答後須標示圖片為不同示例，圖示金額非本題報價。",
+                "id": "rental-bond",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/rental-bond/6ea630102a82cbcb5611afb78170a311ab574d7f2df8d13037d5b4e7b9dbedc9.webp",
+                "required_after_caption": {
+                  "zh-Hans": "图为另一个示例，A$1,200 并非本题押金；本题为 A$600。",
+                  "zh-Hant": "圖為另一個示例，A$1,200 並非本題押金；本題為 A$600。"
+                },
+                "word": "rental bond"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你已询问这间虚构房源的押金。",
+            "zh-Hant": "你已詢問這間虛構房源的押金。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "押金是 600 澳元",
+              "zh-Hant": "押金是 600 澳元"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "押金是 300 澳元",
+              "zh-Hant": "押金是 300 澳元"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "押金是 1,200 澳元",
+              "zh-Hant": "押金是 1,200 澳元"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-share-house-inspection.bond",
+          "internal_situation": {
+            "zh-Hans": "你问了押金；虚构房源报价 600 澳元。",
+            "zh-Hant": "你問了押金；虛構房源報價 600 澳元。"
+          },
+          "meaning_zh-Hans": "押金是 600 澳元",
+          "meaning_zh-Hant": "押金是 600 澳元",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-share-house-inspection.bond.p1.mp3",
+            "p2": "au-share-house-inspection.bond.p2.mp3",
+            "p3": "au-share-house-inspection.bond.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-share-house-inspection.bond.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "只聽數額，不判定法律身分、押金上限或繳納方式。",
+          "phrasings": [
+            "The bond is six hundred dollars.",
+            "The rental bond is six hundred dollars.",
+            "It’s a six-hundred-dollar bond."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Six hundred dollars.",
+            "zh-Hans": "六百元。",
+            "zh-Hant": "六百元。"
+          },
+          "speaker": "head tenant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+        "version_sha256": "cfe8236d763b5e3766ef873706a35d95dff8966b386d11c417ad5d971e852bb4"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "保証金は600豪ドル",
+              "zh-Hans": "押金是 600 澳元",
+              "zh-Hant": "押金是 600 澳元"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "300豪ドル",
+              "zh-Hans": "押金是 300 澳元",
+              "zh-Hant": "押金是 300 澳元"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "1,200豪ドル",
+              "zh-Hans": "押金是 1,200 澳元",
+              "zh-Hant": "押金是 1,200 澳元"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この例の保証金は600豪ドルです。シェアハウスの法的関係や適用される保証金の規則は実際の契約形態により確認が必要で、この問題では判断しません。",
+          "zh-Hans": "此例报价的押金是 600 澳元；合租的法律关系及适用押金规定应依实际安排确认，本题不作判定。",
+          "zh-Hant": "此例報價的押金是 600 澳元；合租的法律關係及適用押金規定應依實際安排確認，本題不判定。"
+        },
+        "goal": {
+          "ja": "この架空の部屋の保証金について聞きました。",
+          "zh-Hans": "你已询问这间虚构房源的押金。",
+          "zh-Hant": "你已詢問這間虛構房源的押金。"
+        },
+        "id": "au-share-house-inspection.bond",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3.mp3",
+            "id": "tuji-track-sha256:c2ff95e7d4c01d2e1854c1ccb0a18c9ecb7ab5025aedc00df3937b87c9fa061b",
+            "role": "first",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "The bond is six hundred dollars.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb.mp3",
+            "id": "tuji-track-sha256:8da52d3e79529e94448e8bb1240582282a9ad1465c259af81f850b3868f8f3c3",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "The rental bond is six hundred dollars.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf.mp3",
+            "id": "tuji-track-sha256:26775c39cd8cfc36dcb25d251f36c6e895bca664661f02dd0606a5c9f2f2c7ea",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "fast",
+            "text": "It’s a six-hundred-dollar bond.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3.mp3",
+          "text": "Six hundred dollars.",
+          "translation": {
+            "ja": "600ドルですね。",
+            "zh-Hans": "六百元。",
+            "zh-Hant": "六百元。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "この架空の部屋の保証金について聞きました。",
+            "zh-Hans": "你已询问这间虚构房源的押金。",
+            "zh-Hant": "你已詢問這間虛構房源的押金。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-share-house-inspection.residents",
+      "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+      "version_sha256": "cfc4253a8be8b92aba9388ccf212b5b2e92e5f4d324eacc53862d9ac437b1786",
+      "receipt": {
+        "question_id": "au-share-house-inspection.residents",
+        "version_sha256": "cfc4253a8be8b92aba9388ccf212b5b2e92e5f4d324eacc53862d9ac437b1786",
+        "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:46:55.398Z"
+      },
+      "source_question": {
+        "id": "au-share-house-inspection.residents",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你已询问还有谁住在这间合租屋。",
+          "zh-Hant": "你已詢問還有誰住在這間合租屋。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p1.mp3",
+            "sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+            "transcript_verified": "Two other people live here.",
+            "url": "/media/bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p2.mp3",
+            "sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+            "transcript_verified": "There are two other people living here.",
+            "url": "/media/76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.p3-fast-mix.mp3",
+            "sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+            "transcript_verified": "Two other housemates live here.",
+            "url": "/media/6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-share-house-inspection.residents.response.mp3",
+            "sha256": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+            "transcript_verified": "Two other people.",
+            "url": "/media/a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "另外有两人住这里。",
+            "zh-Hant": "另外有兩人住這裡。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "share-house",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/share-house/6408e84a6fd9d6c9bcb8e182de3b9d86f0c39cc8842fb8826947d85fc706abde.webp",
+                "word": "share house"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你已询问还有谁住在这间合租屋。",
+            "zh-Hant": "你已詢問還有誰住在這間合租屋。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "另外有两人住这里",
+              "zh-Hant": "另外有兩人住這裡"
+            },
+            {
+              "id": "other-one",
+              "zh-Hans": "另外有一人住这里",
+              "zh-Hant": "另外有一人住這裡"
+            },
+            {
+              "id": "other-three",
+              "zh-Hans": "另外有三人住这里",
+              "zh-Hant": "另外有三人住這裡"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-share-house-inspection.residents",
+          "internal_situation": {
+            "zh-Hans": "你询问现在还有谁住在这里。",
+            "zh-Hant": "你詢問現在還有誰住在這裡。"
+          },
+          "meaning_zh-Hans": "另外有两人住这里",
+          "meaning_zh-Hant": "另外有兩人住這裡",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-share-house-inspection.residents.p1.mp3",
+            "p2": "au-share-house-inspection.residents.p2.mp3",
+            "p3": "au-share-house-inspection.residents.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-share-house-inspection.residents.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "phrasings": [
+            "Two other people live here.",
+            "There are two other people living here.",
+            "Two other housemates live here."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Two other people.",
+            "zh-Hans": "另外有两个人。",
+            "zh-Hant": "另外有兩個人。"
+          },
+          "speaker": "head tenant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+        "version_sha256": "cfc4253a8be8b92aba9388ccf212b5b2e92e5f4d324eacc53862d9ac437b1786"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "他に2人住んでいる",
+              "zh-Hans": "另外有两人住这里",
+              "zh-Hant": "另外有兩人住這裡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "other-one",
+            "text": {
+              "ja": "他に1人住んでいる",
+              "zh-Hans": "另外有一人住这里",
+              "zh-Hant": "另外有一人住這裡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "other-three",
+            "text": {
+              "ja": "他に3人住んでいる",
+              "zh-Hans": "另外有三人住这里",
+              "zh-Hant": "另外有三人住這裡"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "他に2人が住んでいます。",
+          "zh-Hans": "另外有两人住这里。",
+          "zh-Hant": "另外有兩人住這裡。"
+        },
+        "goal": {
+          "ja": "このシェアハウスに他に誰が住んでいるか聞きました。",
+          "zh-Hans": "你已询问还有谁住在这间合租屋。",
+          "zh-Hant": "你已詢問還有誰住在這間合租屋。"
+        },
+        "id": "au-share-house-inspection.residents",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c.mp3",
+            "id": "tuji-track-sha256:67f4066eb1dcce25b4fdd2f3f8fc73a94553a51150b14c8858a5bc09ad2fc93e",
+            "role": "first",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "Two other people live here.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8.mp3",
+            "id": "tuji-track-sha256:d6d418a51240cca337f6bae1749592e9470898f94f1594f76ae32c40d31161ab",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "normal",
+            "text": "There are two other people living here.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7.mp3",
+            "id": "tuji-track-sha256:938d1c6b6b3e6bf2393ba6e83ec1c40ff1e0065d9ad56273716e6be271297c3d",
+            "role": "review",
+            "screen": null,
+            "speaker": "head-tenant",
+            "speed": "fast",
+            "text": "Two other housemates live here.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443.mp3",
+          "text": "Two other people.",
+          "translation": {
+            "ja": "他に2人ですね。",
+            "zh-Hans": "另外有两个人。",
+            "zh-Hant": "另外有兩個人。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "このシェアハウスに他に誰が住んでいるか聞きました。",
+            "zh-Hans": "你已询问还有谁住在这间合租屋。",
+            "zh-Hant": "你已詢問還有誰住在這間合租屋。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "accepted_intro_handoff": {
+    "accepted_intro": {
+      "decision": "採用",
+      "decision_scope": "whole item for exact source, not separate language-level review",
+      "placement_intent": "scene_intro_before_questions_not_yet_wired",
+      "review_data_sha256": "bb9145be9139e76f796ee4df6fa710ea5aa44cf92373e58d3c941c5acf24d7cf",
+      "source_text_sha256": "e59317fda1eda5affc854551ac3d9e98442cd33b65857714de728b6e0ca85fe3",
+      "text_by_locale": {
+        "en": "In this fictional Sydney share-house viewing, you discuss moving in and costs with the head tenant. In New South Wales (NSW), the applicable rules may differ depending on the sharing arrangement. This example does not determine your tenancy status.",
+        "ja": "この架空のシドニーのシェアハウス内見場面では、入居や費用についてヘッドテナント（主たる借主）と話します。ニューサウスウェールズ州（NSW）では、シェアの形態によって適用されるルールが異なる場合があります。この例では、あなたの賃貸上の立場を判断しません。",
+        "zh-Hans": "在这个虚构的悉尼合租看房场景中，你会和主租客讨论入住与费用。在新南威尔士州（NSW），不同合租安排的适用规则可能不同；本例不判定你的租赁身份。",
+        "zh-Hant": "在這個虛構的雪梨合租看房場面，你會和主租客討論入住與費用。在新南威爾斯州（NSW），不同合租安排的適用規則可能不同；本例不判定你的租賃身分。"
+      }
+    },
+    "may_render": false,
+    "native_contract_limitations": [
+      "iOS and Android sceneNotice are optional String, not locale-keyed object",
+      "both presentation guards reject presence of sceneNotice; schema 5 remains unsupported",
+      "this document is not a scene payload, UI wiring, fallback rule or release approval",
+      "placement timing, locale switching, UI/accessibility and no-answer-leak require independent design and validation"
+    ],
+    "question_ids": [
+      "au-share-house-inspection.move-in",
+      "au-share-house-inspection.stay-length",
+      "au-share-house-inspection.weekly-rent",
+      "au-share-house-inspection.included",
+      "au-share-house-inspection.bond",
+      "au-share-house-inspection.residents"
+    ],
+    "releaseable": false,
+    "scene_candidate_sha256": "827fab6ce70b89309173b133a9185758a6e4d9fc0b22cd39aeafa3a45cf4bc10",
+    "scene_id": "au-share-house-inspection",
+    "scene_revision": 1,
+    "scene_schemaVersion": 5,
+    "schema": "isolated-content-handoff-not-native-v1",
+    "source_pins": {
+      "docs/content/scenes-three-audiences/native-au-share-house-intro-draft-2026-12-11/DO-NOT-SHIP-intro-draft.json": "e59317fda1eda5affc854551ac3d9e98442cd33b65857714de728b6e0ca85fe3",
+      "docs/content/scenes-three-audiences/native-au-share-house-real-candidate-2026-12-11/DO-NOT-SHIP-candidate/scene.json": "827fab6ce70b89309173b133a9185758a6e4d9fc0b22cd39aeafa3a45cf4bc10",
+      "docs/content/scenes-three-audiences/native-au-share-house-real-candidate-2026-12-11/build.py": "5da6f7330aa3cedaa75ad58153f40d5dad4507876b050689568ea9c4a9a80e1f",
+      "docs/content/scenes-three-audiences/native-role-copy-user-review-2026-12-15/data.json": "bb9145be9139e76f796ee4df6fa710ea5aa44cf92373e58d3c941c5acf24d7cf",
+      "docs/content/scenes-three-audiences/user-beach-role-intake-2026-12-15/DO-NOT-SHIP-intake.json": "49e33965a4dcbd003e08ce8beefec59f68ab42d7d0a4cc91ca6d82c0f38e6fbb",
+      "docs/content/scenes-three-audiences/user-beach-role-intake-2026-12-15/original-role.json": "f680ccd7b839d507018990a7e1097682373a6b12b6c647c2e9f6813d00714b00",
+      "tuji-android/app/src/main/kotlin/app/tuji/android/scenes/ScenePracticeScreen.kt": "a4a3a362469d6a225a7fcfcc7b6c76e2a53f8daf2273806fdbcdac7227c65f92",
+      "tuji-android/core/scenes/src/main/kotlin/app/tuji/android/core/scenes/SceneContent.kt": "9a735e05b7df3e188cfe2988f1b93c77b3de991b076cc0f621bca401016b332e",
+      "tuji-android/core/scenes/src/main/kotlin/app/tuji/android/core/scenes/SceneSerializers.kt": "f113fe9efe343ef6e26b3c43008ea8cf3b0529e6c9798170674898f0001e8d4e",
+      "tuji-ios/Tuji/Core/Scenes/SceneContent.swift": "ad3fe27356f8081c4700de12f6a3b32aefbd8cd943cfb4c9e50e7d5c71e25baf",
+      "tuji-ios/Tuji/Features/Scenes/ScenePracticeView.swift": "d97d43ec20487e75165d181e9c430382b8c1b3a28e8fb5bc50c10aea7de3d0f7"
+    }
+  },
+  "accepted_intro_handoff_sha256": "2ea5f4b0b1ce18da68fb8558f171712d1e29b5038bb37fb917d5bccdb136adde",
+  "reviewed_speaker_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_publishable",
+    "evidence": "reviewed-speaker-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "b229c0ffeea41b194ebff8eb6dcbbca99335956217eb9c2345c8fb46e13e9106",
+    "historical_scene_sha256": "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a",
+    "current_scene_sha256": "d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f",
+    "scope": "fixed role and existing safety only; no expanded user/audio/UI approval"
+  },
+  "residents_before_question_2026_12_22": {
+    "scene_before_sha256": "c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f",
+    "scene_after_sha256": "4ba5d2d3b9a345cae0e38bc4e794c572e5529432dd96294a58517273c63f87a4",
+    "question_id": "au-share-house-inspection.residents",
+    "source_scene_sha256": "c43d815f31c059814441984aa853e4a45e28442986df01067843c237fbfeea9e",
+    "source_evidence_sha256": "556e9e51871881befe6e2a78b3922990360931a579782df1aa483961767d90ea",
+    "scope": "逐字呈現已選 A 的中性情境；非額外核准 App 確認步驟或新音、實機驗收。"
+  }
+}

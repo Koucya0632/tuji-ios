@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "before_sha256": "a455c689592437ac8e1c3d204008a8b12173cb4b7351d4d61d9a8d83a0da00f2",
+  "after_sha256": "b93be1690891f644c3276a47fcf92cdddd47e02a3bd75a21d5060e6ccbeedbde",
+  "prior_rebinding_sha256": "2a104d57059ecbe22bcecb11d7b4522ebe6313f4cf0fdc6f3c19088570b2dd55",
+  "new_evidence_sha256": "e01698fb4e0d3c612b07cebb5e81f0997103538095f2cc680c21a80b499386b2",
+  "scope": "only specified p3 id/audio/speed/ambience; previous decisions and bytes retained; no hearing, rights or app approval"
+}

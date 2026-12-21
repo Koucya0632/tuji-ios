@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 3,
+  "id": "au-restaurant-floor-shift",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-restaurant-floor-shift.party-size",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你先詢問客人用餐人數，客人回答。",
+        "zh-Hans": "你先询问客人用餐人数，客人回答。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "客人有兩位",
+            "zh-Hans": "客人有两位"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人有三位",
+            "zh-Hans": "客人有三位"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要兩份菜單",
+            "zh-Hans": "客人要两份菜单"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人有兩位。",
+        "zh-Hans": "客人有两位。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Two people, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.party-size.p1",
+          "audio": "au-restaurant-floor-shift.party-size.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "There are two of us.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.party-size.p2",
+          "audio": "au-restaurant-floor-shift.party-size.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "A table for two, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.party-size.p3",
+          "audio": "au-restaurant-floor-shift.party-size.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Two people, sure.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.party-size.response.mp3"
+      }
+    },
+    {
+      "id": "au-restaurant-floor-shift.menu",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構餐廳外場工作。",
+        "zh-Hans": "你在虚构餐厅外场工作。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "客人要菜單",
+            "zh-Hans": "客人要菜单"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要帳單",
+            "zh-Hans": "客人要账单"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要水",
+            "zh-Hans": "客人要水"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人要菜單。",
+        "zh-Hans": "客人要菜单。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could we have the menu, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.menu.p1",
+          "audio": "au-restaurant-floor-shift.menu.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can we get a menu?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.menu.p2",
+          "audio": "au-restaurant-floor-shift.menu.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "May we have a menu, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.menu.p3",
+          "audio": "au-restaurant-floor-shift.menu.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sure, here you are.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.menu.response.mp3"
+      },
+      "wordIds": [
+        "menu"
+      ]
+    },
+    {
+      "id": "au-restaurant-floor-shift.ready",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "客人坐在餐桌旁看菜單。",
+        "zh-Hans": "客人坐在餐桌旁看菜单。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "客人準備點餐",
+            "zh-Hans": "客人准备点餐"
+          }
+        },
+        {
+          "id": "not-ready",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人還在看菜單，尚未準備點餐",
+            "zh-Hans": "客人还在看菜单，尚未准备点餐"
+          }
+        },
+        {
+          "id": "finished",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人已完成點餐，現在不再點餐",
+            "zh-Hans": "客人已完成点餐，现在不再点餐"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人準備點餐。",
+        "zh-Hans": "客人准备点餐。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "We’re ready to order.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.ready.p1",
+          "audio": "au-restaurant-floor-shift.ready.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We’re ready to order now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.ready.p2",
+          "audio": "au-restaurant-floor-shift.ready.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We’d like to order now, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.ready.p3",
+          "audio": "au-restaurant-floor-shift.ready.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sure, what would you like?",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.ready.response.mp3"
+      }
+    },
+    {
+      "id": "au-restaurant-floor-shift.tap-water",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構餐廳外場工作。",
+        "zh-Hans": "你在虚构餐厅外场工作。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "客人要自來水",
+            "zh-Hans": "客人要自来水"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要氣泡水",
+            "zh-Hans": "客人要气泡水"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要熱茶",
+            "zh-Hans": "客人要热茶"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人要自來水。",
+        "zh-Hans": "客人要自来水。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could we have some tap water, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.tap-water.p1",
+          "audio": "au-restaurant-floor-shift.tap-water.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can we get tap water, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.tap-water.p2",
+          "audio": "au-restaurant-floor-shift.tap-water.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Some tap water, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.tap-water.p3",
+          "audio": "au-restaurant-floor-shift.tap-water.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Certainly.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.tap-water.response.mp3"
+      }
+    },
+    {
+      "id": "au-restaurant-floor-shift.split-bill",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構餐廳外場工作。",
+        "zh-Hans": "你在虚构餐厅外场工作。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "客人要分開付款",
+            "zh-Hans": "客人要分开付款"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要合併帳單",
+            "zh-Hans": "客人要合并账单"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "客人要再點餐",
+            "zh-Hans": "客人要再点餐"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "客人要分開付款。",
+        "zh-Hans": "客人要分开付款。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Can we pay separately?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.split-bill.p1",
+          "audio": "au-restaurant-floor-shift.split-bill.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could we split the bill, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.split-bill.p2",
+          "audio": "au-restaurant-floor-shift.split-bill.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can we each pay separately?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.split-bill.p3",
+          "audio": "au-restaurant-floor-shift.split-bill.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Sure, I’ll help you with that.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.split-bill.response.mp3"
+      }
+    },
+    {
+      "id": "au-restaurant-floor-shift.gluten",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "客人指著菜單中的一道菜。",
+        "zh-Hans": "客人指着菜单中的一道菜。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "這道菜是否含麩質",
+            "zh-Hans": "这道菜是否含麸质"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "這道菜是否有辣",
+            "zh-Hans": "这道菜是否有辣"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "這道菜多少錢",
+            "zh-Hans": "这道菜多少钱"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "這道菜是否含麩質。",
+        "zh-Hans": "这道菜是否含麸质。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Does this dish contain gluten?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.gluten.p1",
+          "audio": "au-restaurant-floor-shift.gluten.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Is there gluten in this dish?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.gluten.p2",
+          "audio": "au-restaurant-floor-shift.gluten.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Does this have any gluten in it?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.gluten.p3",
+          "audio": "au-restaurant-floor-shift.gluten.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I’ll check with the kitchen.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.gluten.response.mp3"
+      }
+    },
+    {
+      "id": "au-restaurant-floor-shift.table-ready",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在外場；四張桌子的桌號牌清楚可見。",
+        "zh-Hans": "你在外场；四张桌子的桌号牌清楚可见。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "四號桌準備點餐",
+            "zh-Hans": "四号桌准备点餐"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "四號桌準備離開",
+            "zh-Hans": "四号桌准备离开"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "五號桌準備點餐",
+            "zh-Hans": "五号桌准备点餐"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "四號桌準備點餐。",
+        "zh-Hans": "四号桌准备点餐。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Table four is ready to order.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.table-ready.p1",
+          "audio": "au-restaurant-floor-shift.table-ready.p1.mp3",
+          "speaker": "manager"
+        },
+        {
+          "role": "review",
+          "text": "Table four is ready to place their order.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.table-ready.p2",
+          "audio": "au-restaurant-floor-shift.table-ready.p2.mp3",
+          "speaker": "manager"
+        },
+        {
+          "role": "review",
+          "text": "The guests at table four are ready to order.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-restaurant-floor-shift.table-ready.p3",
+          "audio": "au-restaurant-floor-shift.table-ready.p3.mp3",
+          "speaker": "manager"
+        }
+      ],
+      "response": {
+        "text": "I’ll go to table four.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-restaurant-floor-shift.table-ready.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "餐廳外場",
+    "zh-Hans": "餐厅前厅"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以外場店員身分，練習理解有關帶位、點餐與客人需求的對話與提示。",
+    "zh-Hans": "在悉尼以前厅店员身份，练习理解有关带位、点餐与顾客需求的对话和提示。"
+  }
+}

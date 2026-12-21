@@ -1,0 +1,64 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "before_scene_sha256": "61519c2229ad5e487e13b861eba7c353f7a6c7475809c51d1094dd83a87ba3c6",
+  "after_scene_sha256": "e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb",
+  "records": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "text": "当院の受診は初めてでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+      "dry_sha256": "7528d9b2e3c968b2a1d2061be0317a2db4db12d5ed71c6000f1b9d016c6a5db7",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "text": "資格確認書をご提示ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+      "dry_sha256": "f73e868014ba4bc06bdfe85e23d341e78d04912a99b70ee58f0f1db0dfd03051",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "text": "この問診票をお書きください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+      "dry_sha256": "f13cc7d0c38dc0390b692c338b23320707c75486d3b86431a00d1a6caf37637a",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "clinic-reception.temperature",
+      "text": "体温測定をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+      "dry_sha256": "24210106516ec82b6ad3fcc9680b3a6bb7bae967868f845c4b9c8ccb24d2be82",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "text": "お名前をお呼びしますので、お待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+      "dry_sha256": "b0fa6f5524b2eb200f739bca7625505342c2d844fe24cce516f1abb5543024ad",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "text": "お会計、千円をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+      "dry_sha256": "20eac8e2b56a480345216dee5e619150bf624e075b1deded57668be9f2130eb5",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "text": "次回のご予約をなさいますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+      "dry_sha256": "a92344b32cd2b6fd666e9be4967d8758643af1598b7b4c6109ee5a24be2ed220",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    }
+  ],
+  "scope": "僅證來源紀錄與 bytes，不證音訊聽審、真實語速、權利、母語或 App。"
+}

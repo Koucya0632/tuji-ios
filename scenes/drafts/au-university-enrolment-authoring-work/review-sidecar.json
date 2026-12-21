@@ -1,0 +1,1589 @@
+{
+  "source_data_sha256": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "59e2aa008ef4a347597674a7897157941508760cf8fabe1f8f54d00db5f202b6",
+      "index.html": "7f0b087b79596d60b5d6d3c12985bcc3f960f1c58bf0cc51696ba4704e762dd9",
+      "app.js": "b5323c9f7e0779d0a22b2d8131596a9beca411302816c4ea96f97ce236d15121",
+      "data.json": "1b1c2221ec161ea114045cb577174628353655132172066c74cabb60ec2b63b7"
+    },
+    "versions": {
+      "au-university-enrolment.student-number": "0355ab18f5b1506a7e8e212947185be98e49944d8b5dfe74bcce501c7f8070e9",
+      "au-university-enrolment.enrolment-proof": "1dba1b61a028451c06dbed5d18c04145d6ae0a6b81600f5229d9b494668d7a8b",
+      "au-university-enrolment.photo": "aacf460ff7bb6480972fa4f1882245d8179c258e0e767104a650ffdebb985efc",
+      "au-university-enrolment.oshc": "5f41a407c05376526bf4001f902167ae6fe783e6d08d31d7eea0e5aa7615c010",
+      "au-university-enrolment.address": "32b4c5ef8ef4ec1bb0e34a371be802579ed0c0ed178bfe96f4c324d47b0bafea",
+      "au-university-enrolment.orientation": "59e92963427ad2ef817e762fae1078e4a5d5aff8605d23a1fb9cb012c4c4f227"
+    }
+  },
+  "source_readme": "# au-university-enrolment-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../au-university-enrolment-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-university-enrolment-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-university-enrolment-realistic-2026-12-04-v3`，正式匯出 `tuji-au-university-enrolment-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊，`node test-review.js` 執行隔離模擬審稿檢查。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-4-2026-12-04/verify-change.py` 及 `test-fixed.py`，核四頁精確變更，並在暫存 Chrome 逐題驗音訊來源、播放前進、播放器兩兩互斥及多題頁切題，逐題輸入合成意見後核實際 JSON 匯出及版本。靜音與自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-university-enrolment-realistic-2026-12-04-v3';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構澳洲大學開學報到服務櫃台。';pic.append(img);if(q.id==='au-university-enrolment.enrolment-proof'){let state=make('div');state.className='login-state';state.setAttribute('aria-label','虛構學生系統已登入；虚构学生系统已登录');state.append(make('div','虛構學生系統 · 已登入'),make('div','虚构学生系统 · 已登录'));pic.append(state)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const rt=q.review_text||{};function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',rt.phrasings||[]);lines('選項',(rt.choices||[]).map(c=>c.id+'：'+c['zh-Hant']+' / '+c['zh-Hans']));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.after_feedback?.['zh-Hant'],rt.after_feedback?.['zh-Hans']]);lines('答後個案',[rt.after_correct_case?.['zh-Hant'],rt.after_correct_case?.['zh-Hans']]);lines('回應',[rt.response?.spoken_en_AU,rt.response?.['zh-Hant'],rt.response?.['zh-Hans'],rt.response?.action]);lines('註記',[rt.note]);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-university-enrolment-realistic-review-v3',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-university-enrolment-realistic-v3-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-university-enrolment-realistic-v3-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲大學開學報到｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.login-state{position:absolute;left:4%;bottom:5%;background:#fff;color:#152d31;border:2px solid #245c54;border-radius:8px;padding:.4rem .6rem;font-size:clamp(14px,2vw,18px);font-weight:700;line-height:1.45;box-shadow:0 2px 8px #0005}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲大學開學報到｜實景風格候選 v2</h1><p>虛構澳洲大學開學報到；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">本例為虛構大學；選項與答後內容僅供審稿，圖像及答案不代表交易或手續已完成。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "6c9b8726c69728044c8aa421c94c4d3f6d5ac1e7230a9dd6fc1dc2f37fa3efc9",
+  "candidate_sha256": "788434fb334b9ad01e44825f8626552f737ccb1924582b558dabf5d580decd19",
+  "normalized_working_sha256": "6de039e9f05dc2de84de7fc1b6b43ddddbcd4f09caa3d84a72e584a202f91b3d",
+  "normalized_working_text": "# au-university-enrolment：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `788434fb334b9ad01e44825f8626552f737ccb1924582b558dabf5d580decd19`；題級證據 SHA `b6ec76763b18936371e6e8259e6679705e0548e89a88badd24231d1f669879d5`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- 8533 目前正式完整編纂與適用範圍仍待核；虛構學校例子不代替法規，勿推個人簽證條件。[2026-12-17 限定來源重核](au-8533-recheck-2026-12-17.md) 保留現行條文未核與個別適用限制。\n\n## au-university-enrolment.student-number\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の大学の窓口で手続きしています。\", \"zh-Hans\": \"你在虚构大学柜台报到。\", \"zh-Hant\": \"你在虛構大學櫃台報到。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"学生番号を聞く\", \"zh-Hans\": \"询问学号\", \"zh-Hant\": \"詢問學號\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"電話番号を聞く\", \"zh-Hans\": \"询问电话号码\", \"zh-Hant\": \"詢問電話號碼\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"クラスの人数を聞く\", \"zh-Hans\": \"询问班级人数\", \"zh-Hant\": \"詢問班級人數\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f.mp3\", \"text\": \"It’s 482731.\", \"translation\": {\"ja\": \"482731です。\", \"zh-Hans\": \"是 482731。\", \"zh-Hant\": \"是 482731。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"学生番号を聞いています。\", \"zh-Hans\": \"询问学号。\", \"zh-Hant\": \"詢問學號。\"}\n- 問法／畫面 tuji-track-sha256:543da815006a39b62f2dcb7bdcc468edc22b817d86f7d467c5cc2d2df0d03987：{\"audio_sha_if_named\": \"08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb\", \"screen\": null, \"text\": \"What’s your student number?\"}\n- 問法／畫面 tuji-track-sha256:1be13a80b05c0f8ebf9ee7cf3bdb91dad60af77f4b30cd9ba909230715210e0e：{\"audio_sha_if_named\": \"b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d\", \"screen\": null, \"text\": \"Could I have your student ID number?\"}\n- 問法／畫面 tuji-track-sha256:dd8e504616f6c5a6ecc6f4980acba3fb3b53858c2c0c784843ce424de76250c5：{\"audio_sha_if_named\": \"5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76\", \"screen\": null, \"text\": \"Can you tell me your student number, please?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d\"}, \"source_version\": \"cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"学生番号は何ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"学生番号を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"学生番号を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"482731です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-university-enrolment.enrolment-proof\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の大学のシステムにログイン済みで、窓口が確認しようとしています。\", \"zh-Hans\": \"你已登录虚构大学系统，柜台有事要确认。\", \"zh-Hant\": \"你已登入虛構大學系統，櫃台有事要確認。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"在学証明を提示する\", \"zh-Hans\": \"出示在学证明\", \"zh-Hant\": \"出示在學證明\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"支払領収書を印刷する\", \"zh-Hans\": \"打印缴费收据\", \"zh-Hant\": \"列印繳費收據\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"パスポート写真をアップロードする\", \"zh-Hans\": \"上传护照照片\", \"zh-Hant\": \"上傳護照照片\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af.mp3\", \"text\": \"Here it is.\", \"translation\": {\"ja\": \"こちらです。\", \"zh-Hans\": \"在这里。\", \"zh-Hant\": \"在這裡。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"在学証明を提示します。\", \"zh-Hans\": \"出示在学证明。\", \"zh-Hant\": \"出示在學證明。\"}\n- 問法／畫面 tuji-track-sha256:130051d66bc1f15b3ca76dff476faad06af9a720cb6a32d72a9183db3030ed90：{\"audio_sha_if_named\": \"eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6\", \"screen\": null, \"text\": \"Can I see your proof of enrolment?\"}\n- 問法／畫面 tuji-track-sha256:74334d531f50e57adc691238cb1e53fd75e6cd968111e819f880a0e3f8f013ff：{\"audio_sha_if_named\": \"8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c\", \"screen\": null, \"text\": \"Could you show me your proof of enrolment?\"}\n- 問法／畫面 tuji-track-sha256:6a7d74d0259732c6c758ed7fc53d39a4396a4437fd94f1c0f9188d12c234c851：{\"audio_sha_if_named\": \"41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db\", \"screen\": null, \"text\": \"May I have a look at your proof of enrolment?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832\"}, \"source_version\": \"3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"在籍証明書を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"在籍証明書を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"在籍証明書を拝見してもよろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"こちらです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-university-enrolment.photo\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の大学の窓口で手続きしています。\", \"zh-Hans\": \"你在虚构大学柜台报到。\", \"zh-Hant\": \"你在虛構大學櫃台報到。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"今、学生証用の写真を撮る\", \"zh-Hans\": \"现在拍学生证照片\", \"zh-Hant\": \"現在拍學生證照片\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"今、卒業証書を受け取る\", \"zh-Hans\": \"现在领取毕业证书\", \"zh-Hant\": \"現在領取畢業證書\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"今、課題をアップロードする\", \"zh-Hans\": \"现在上传作业\", \"zh-Hant\": \"現在上傳作業\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a.mp3\", \"text\": \"Sure.\", \"translation\": {\"ja\": \"はい、お願いします。\", \"zh-Hans\": \"好的。\", \"zh-Hant\": \"好的。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"今、学生証用の写真を撮ります。\", \"zh-Hans\": \"现在拍学生证照片。\", \"zh-Hant\": \"現在拍學生證照片。\"}\n- 問法／畫面 tuji-track-sha256:74364b1b1ee1219d0fe9d509f945a61528df5956f0cd3eccdbd082379459a287：{\"audio_sha_if_named\": \"63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff\", \"screen\": null, \"text\": \"We’ll take your photo for your student card now.\"}\n- 問法／畫面 tuji-track-sha256:0d27fc6c7cd1460427c2f16ae3c459772585f4cd5167a98e2f7a0a244ba91e24：{\"audio_sha_if_named\": \"d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd\", \"screen\": null, \"text\": \"We’re going to take your student card photo now.\"}\n- 問法／畫面 tuji-track-sha256:bd0de118e4b6d4ce6a5cc9a376301775427ae1abb16a82cade2ced1624590b6f：{\"audio_sha_if_named\": \"e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba\", \"screen\": null, \"text\": \"Let’s take the photo for your student card now.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc\"}, \"source_version\": \"60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"カメラの方を向く\", \"zh-Hans\": \"面向镜头\", \"zh-Hant\": \"面向鏡頭\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"これから学生証用の写真を撮ります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"これから学生証用の写真を撮ります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"これから学生証用の写真を撮りましょう。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、お願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-university-enrolment.oshc\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の大学の窓口で手続きしています。\", \"zh-Hans\": \"你在虚构大学柜台报到。\", \"zh-Hant\": \"你在虛構大學櫃台報到。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"留学生向け健康保険の情報を提示する\", \"zh-Hans\": \"出示海外学生健康保险资料\", \"zh-Hant\": \"出示海外學生健康保險資料\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"賃貸契約書を提示する\", \"zh-Hans\": \"出示租房合同\", \"zh-Hant\": \"出示租屋合約\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"携帯電話のチャージ証明を提示する\", \"zh-Hans\": \"出示手机充值凭证\", \"zh-Hant\": \"出示手機儲值憑證\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4.mp3\", \"text\": \"Here are my OSHC details.\", \"translation\": {\"ja\": \"OSHC の情報はこちらです。\", \"zh-Hans\": \"这是我的 OSHC 资料。\", \"zh-Hant\": \"這是我的 OSHC 資料。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"OSHC の情報を確認しています。OSHC が必要かには例外があるため、ビザ条件と保険契約を確認してください。\", \"zh-Hans\": \"对方要确认 OSHC 资料。是否需要 OSHC 有例外，请依签证条件及保单确认。\", \"zh-Hant\": \"對方要確認 OSHC 資料。是否需要 OSHC 有例外，請依簽證條件及保單確認。\"}\n- 問法／畫面 tuji-track-sha256:06a3dbd6b3883c3ed46826841440643722611bfce060a5f3707f0d80324f525d：{\"audio_sha_if_named\": \"0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7\", \"screen\": null, \"text\": \"Could you show me your OSHC details?\"}\n- 問法／畫面 tuji-track-sha256:4f6d4428a4d287a78c438c5ee180ddba9d5cd56d8ea55a06335847d15675b726：{\"audio_sha_if_named\": \"bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002\", \"screen\": null, \"text\": \"Can I see your overseas student health cover details?\"}\n- 問法／畫面 tuji-track-sha256:fbb66a58796c6b5aefabfecf3f6c61760f6b6e89d0e6a09c2b09dcb6916d6959：{\"audio_sha_if_named\": \"1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e\", \"screen\": null, \"text\": \"May I check your OSHC information?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443\"}, \"source_version\": \"d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"架空の保険証券の情報を見せる\", \"zh-Hans\": \"展示虚构保单资料\", \"zh-Hant\": \"展示虛構保單資料\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"OSHC の情報を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"留学生健康保険の情報を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"OSHC の情報を確認してもよろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"OSHC の情報はこちらです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-university-enrolment.address\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"架空の大学の窓口で手続きしています。\", \"zh-Hans\": \"你在虚构大学柜台报到。\", \"zh-Hant\": \"你在虛構大學櫃台報到。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"オーストラリアでの住所を伝える\", \"zh-Hans\": \"提供在澳住址\", \"zh-Hant\": \"提供在澳住址\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"海外の銀行口座を伝える\", \"zh-Hans\": \"提供海外银行账号\", \"zh-Hant\": \"提供海外銀行帳號\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"専攻のコードを伝える\", \"zh-Hans\": \"提供专业代码\", \"zh-Hant\": \"提供科系代碼\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0.mp3\", \"text\": \"It’s on this form.\", \"translation\": {\"ja\": \"この用紙に書いてあります。\", \"zh-Hans\": \"在这张表上。\", \"zh-Hant\": \"在這張表上。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"現在オーストラリアで住んでいる住所を聞いています。ビザに条件 8533 が付いている場合は規定に従って教育機関に通知し、個別のビザ条件を確認してください。\", \"zh-Hans\": \"对方在询问你目前在澳洲的住址。若你的签证附有 8533 条件，请依规定通知教育机构并核查个人签证条件。\", \"zh-Hant\": \"對方在詢問你目前在澳洲的住址。若你的簽證附有 8533 條件，請依規定通知教育機構並查核個人簽證條件。\"}\n- 問法／畫面 tuji-track-sha256:04f00475a9367644cc363ce3801d2b52921f97f6c0d75989fd70658e03674400：{\"audio_sha_if_named\": \"3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5\", \"screen\": null, \"text\": \"What’s your address in Australia?\"}\n- 問法／畫面 tuji-track-sha256:e127edb342b7809c0c1477250df8e73911716540d23888bfb032b84d94654a83：{\"audio_sha_if_named\": \"698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c\", \"screen\": null, \"text\": \"Could you tell me your Australian address?\"}\n- 問法／畫面 tuji-track-sha256:aba4928ed1c77c77002888447b1f4e5dccc204c15b09a2ad95b248c5ac284cb2：{\"audio_sha_if_named\": \"e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947\", \"screen\": null, \"text\": \"Can I have your current address in Australia?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e\"}, \"source_version\": \"8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"架空の住所用紙を提出する\", \"zh-Hans\": \"递交虚构住址表\", \"zh-Hant\": \"遞交虛構住址表\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"オーストラリアの住所はどちらですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オーストラリアの住所を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"現在のオーストラリアの住所を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"この用紙に書いてあります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-university-enrolment.orientation\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"窓口が架空の大学の新入生向け日程を説明しています。\", \"zh-Hans\": \"柜台说明虚构大学的新生活动安排。\", \"zh-Hant\": \"櫃台說明虛構大學的新生行程。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"説明会は月曜午前10時開始\", \"zh-Hans\": \"周一上午十点开始说明会\", \"zh-Hant\": \"週一上午十點開始說明會\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"火曜午前10時開始\", \"zh-Hans\": \"周二上午十点开始说明会\", \"zh-Hant\": \"週二上午十點開始說明會\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"月曜午後3時開始\", \"zh-Hans\": \"周一下午三点开始说明会\", \"zh-Hant\": \"週一下午三點開始說明會\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422.mp3\", \"text\": \"Monday at ten.\", \"translation\": {\"ja\": \"月曜日の10時ですね。\", \"zh-Hans\": \"周一十点。\", \"zh-Hant\": \"週一十點。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"説明会は月曜午前10時に始まります。\", \"zh-Hans\": \"周一上午十点开始说明会。\", \"zh-Hant\": \"週一上午十點開始說明會。\"}\n- 問法／畫面 tuji-track-sha256:6f285913c299ea5422c535228ac5ab2209c5dd20971e36840bdd84729d6f8055：{\"audio_sha_if_named\": \"a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee\", \"screen\": null, \"text\": \"Orientation starts at ten on Monday morning.\"}\n- 問法／畫面 tuji-track-sha256:92dc08ace29006a67d732ae610d8c0987ba23ed762a8fd04eecf9d6ae3aa90fd：{\"audio_sha_if_named\": \"0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4\", \"screen\": null, \"text\": \"Your orientation begins at 10 a.m. on Monday.\"}\n- 問法／畫面 tuji-track-sha256:fc5843993bf93c2af438e126e2d7e3aec8caaa01dbd265077869892a742a8b36：{\"audio_sha_if_named\": \"049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5\", \"screen\": null, \"text\": \"The orientation starts Monday at ten in the morning.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404\"}, \"source_version\": \"db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"オリエンテーションは月曜日の午前10時に始まります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オリエンテーションは月曜日の午前10時に始まります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オリエンテーションは月曜日の午前10時に始まります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"月曜日の10時ですね。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422\", \"source_sha256\": \"409fda231ba38087e785e004309f951d054dbd725c6932bf10c539815c89a5c1\", \"source_version\": \"db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-university-enrolment.student-number",
+      "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+      "version_sha256": "0355ab18f5b1506a7e8e212947185be98e49944d8b5dfe74bcce501c7f8070e9",
+      "receipt": {
+        "question_id": "au-university-enrolment.student-number",
+        "version_sha256": "0355ab18f5b1506a7e8e212947185be98e49944d8b5dfe74bcce501c7f8070e9",
+        "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:55:05.452Z"
+      },
+      "source_question": {
+        "id": "au-university-enrolment.student-number",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p1.mp3",
+            "sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+            "transcript_verified": "What’s your student number?",
+            "url": "/media/08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p2.mp3",
+            "sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+            "transcript_verified": "Could I have your student ID number?",
+            "url": "/media/b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p3-fast-mix.mp3",
+            "sha256": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76",
+            "transcript_verified": "Can you tell me your student number, please?",
+            "url": "/media/5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.response.mp3",
+            "sha256": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f",
+            "transcript_verified": "It’s 482731.",
+            "url": "/media/55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你是新生 Lin，正在虚构大学柜台报到。个人资料卡：Lin；学号 482731。",
+            "zh-Hant": "你是新生 Lin，正在虛構大學櫃台報到。個人資料卡：Lin；學號 482731。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问学号。",
+            "zh-Hant": "詢問學號。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "student-services-desk",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/student-services-desk/cfb790d024fd1e4e6b9810d250455b674e96b229e6b15829da0ae261f6f294bc.webp",
+                "word": "student services desk"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          },
+          "before_source": "v8：虛構個人資料卡可見，不顯示對方將詢問的內容",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问学号",
+              "zh-Hant": "詢問學號"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问电话号码",
+              "zh-Hant": "詢問電話號碼"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问班级人数",
+              "zh-Hant": "詢問班級人數"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-university-enrolment.student-number",
+          "internal_situation": {
+            "zh-Hans": "你是新生 Lin，柜台正在确认身份；你的学号是 482731。",
+            "zh-Hant": "你是新生 Lin，櫃台正在確認身分；你的學號是 482731。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问学号",
+          "meaning_zh-Hant": "詢問學號",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-university-enrolment.student-number.p1.mp3",
+            "p2": "au-university-enrolment.student-number.p2.mp3",
+            "p3": "au-university-enrolment.student-number.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-university-enrolment.student-number.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.student-number.before.svg",
+              "sha256": "1449ba8cf78db1fbe00e933cf38309a398f377900d656d379a1a21d6251f8460",
+              "url": "/media/1449ba8cf78db1fbe00e933cf38309a398f377900d656d379a1a21d6251f8460"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.student-number.after.svg",
+              "sha256": "3f33acde8f2cc018a9be7c15e6ff832415c56b288665b4148a8393d9c805b22a",
+              "url": "/media/3f33acde8f2cc018a9be7c15e6ff832415c56b288665b4148a8393d9c805b22a"
+            }
+          ],
+          "phrasings": [
+            "What’s your student number?",
+            "Could I have your student ID number?",
+            "Can you tell me your student number, please?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "It’s 482731.",
+            "zh-Hans": "是 482731。",
+            "zh-Hant": "是 482731。"
+          },
+          "speaker": "student services officer",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "cfe0e80143f32cdab0151e737205af3ab923891853dd35ac6e155dbc79d60c5d",
+        "version_sha256": "0355ab18f5b1506a7e8e212947185be98e49944d8b5dfe74bcce501c7f8070e9"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "学生番号を聞く",
+              "zh-Hans": "询问学号",
+              "zh-Hant": "詢問學號"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "電話番号を聞く",
+              "zh-Hans": "询问电话号码",
+              "zh-Hant": "詢問電話號碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "クラスの人数を聞く",
+              "zh-Hans": "询问班级人数",
+              "zh-Hant": "詢問班級人數"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "学生番号を聞いています。",
+          "zh-Hans": "询问学号。",
+          "zh-Hant": "詢問學號。"
+        },
+        "goal": {
+          "ja": "架空の大学の窓口で手続きしています。",
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "id": "au-university-enrolment.student-number",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb.mp3",
+            "id": "tuji-track-sha256:543da815006a39b62f2dcb7bdcc468edc22b817d86f7d467c5cc2d2df0d03987",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What’s your student number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d.mp3",
+            "id": "tuji-track-sha256:1be13a80b05c0f8ebf9ee7cf3bdb91dad60af77f4b30cd9ba909230715210e0e",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could I have your student ID number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76.mp3",
+            "id": "tuji-track-sha256:dd8e504616f6c5a6ecc6f4980acba3fb3b53858c2c0c784843ce424de76250c5",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Can you tell me your student number, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f.mp3",
+          "text": "It’s 482731.",
+          "translation": {
+            "ja": "482731です。",
+            "zh-Hans": "是 482731。",
+            "zh-Hant": "是 482731。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空の大学の窓口で手続きする新入生 Lin です。個人情報カード：Lin、学生番号 482731。",
+            "zh-Hans": "你是新生 Lin，正在虚构大学柜台报到。个人资料卡：Lin；学号 482731。",
+            "zh-Hant": "你是新生 Lin，正在虛構大學櫃台報到。個人資料卡：Lin；學號 482731。"
+          },
+          "before": {
+            "ja": "架空の大学の窓口で手続きしています。",
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-university-enrolment.enrolment-proof",
+      "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+      "version_sha256": "1dba1b61a028451c06dbed5d18c04145d6ae0a6b81600f5229d9b494668d7a8b",
+      "receipt": {
+        "question_id": "au-university-enrolment.enrolment-proof",
+        "version_sha256": "1dba1b61a028451c06dbed5d18c04145d6ae0a6b81600f5229d9b494668d7a8b",
+        "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:55:11.268Z"
+      },
+      "source_question": {
+        "id": "au-university-enrolment.enrolment-proof",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你已登录虚构大学系统，柜台有事要确认。",
+          "zh-Hant": "你已登入虛構大學系統，櫃台有事要確認。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p1.mp3",
+            "sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+            "transcript_verified": "Can I see your proof of enrolment?",
+            "url": "/media/eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p2.mp3",
+            "sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+            "transcript_verified": "Could you show me your proof of enrolment?",
+            "url": "/media/8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p3-fast-mix.mp3",
+            "sha256": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db",
+            "transcript_verified": "May I have a look at your proof of enrolment?",
+            "url": "/media/41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.response.mp3",
+            "sha256": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af",
+            "transcript_verified": "Here it is.",
+            "url": "/media/2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "出示在学证明。",
+            "zh-Hant": "出示在學證明。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "proof-of-enrolment",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/proof-of-enrolment/66b5bd9e58f27d2faea65fbcc2cc7c74a51e7ea7588f17d46bb18462047c248b.webp",
+                "word": "proof of enrolment"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你已登录虚构大学系统，柜台有事要确认。",
+            "zh-Hant": "你已登入虛構大學系統，櫃台有事要確認。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "出示在学证明",
+              "zh-Hant": "出示在學證明"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "打印缴费收据",
+              "zh-Hant": "列印繳費收據"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "上传护照照片",
+              "zh-Hant": "上傳護照照片"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-university-enrolment.enrolment-proof",
+          "internal_situation": {
+            "zh-Hans": "已登录虚构系统并准备好在学证明。",
+            "zh-Hant": "已登入虛構系統並準備好在學證明。"
+          },
+          "meaning_zh-Hans": "出示在学证明",
+          "meaning_zh-Hant": "出示在學證明",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-university-enrolment.enrolment-proof.p1.mp3",
+            "p2": "au-university-enrolment.enrolment-proof.p2.mp3",
+            "p3": "au-university-enrolment.enrolment-proof.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-university-enrolment.enrolment-proof.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "phrasings": [
+            "Can I see your proof of enrolment?",
+            "Could you show me your proof of enrolment?",
+            "May I have a look at your proof of enrolment?"
+          ],
+          "response": {
+            "action": "展示虛構在學證明",
+            "spoken_en_AU": "Here it is.",
+            "zh-Hans": "在这里。",
+            "zh-Hant": "在這裡。"
+          },
+          "speaker": "student services officer",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "3358a35bd3e192cfc69dce7d9275d1cbde4fa8eee4a3764a9d0e54e1cc24b832",
+        "version_sha256": "1dba1b61a028451c06dbed5d18c04145d6ae0a6b81600f5229d9b494668d7a8b"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "在学証明を提示する",
+              "zh-Hans": "出示在学证明",
+              "zh-Hant": "出示在學證明"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "支払領収書を印刷する",
+              "zh-Hans": "打印缴费收据",
+              "zh-Hant": "列印繳費收據"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "パスポート写真をアップロードする",
+              "zh-Hans": "上传护照照片",
+              "zh-Hant": "上傳護照照片"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "在学証明を提示します。",
+          "zh-Hans": "出示在学证明。",
+          "zh-Hant": "出示在學證明。"
+        },
+        "goal": {
+          "ja": "架空の大学のシステムにログイン済みで、窓口が確認しようとしています。",
+          "zh-Hans": "你已登录虚构大学系统，柜台有事要确认。",
+          "zh-Hant": "你已登入虛構大學系統，櫃台有事要確認。"
+        },
+        "id": "au-university-enrolment.enrolment-proof",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6.mp3",
+            "id": "tuji-track-sha256:130051d66bc1f15b3ca76dff476faad06af9a720cb6a32d72a9183db3030ed90",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Can I see your proof of enrolment?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c.mp3",
+            "id": "tuji-track-sha256:74334d531f50e57adc691238cb1e53fd75e6cd968111e819f880a0e3f8f013ff",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could you show me your proof of enrolment?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db.mp3",
+            "id": "tuji-track-sha256:6a7d74d0259732c6c758ed7fc53d39a4396a4437fd94f1c0f9188d12c234c851",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "May I have a look at your proof of enrolment?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af.mp3",
+          "text": "Here it is.",
+          "translation": {
+            "ja": "こちらです。",
+            "zh-Hans": "在这里。",
+            "zh-Hant": "在這裡。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空の大学のシステムにログイン済みで、窓口が確認しようとしています。",
+            "zh-Hans": "你已登录虚构大学系统，柜台有事要确认。",
+            "zh-Hant": "你已登入虛構大學系統，櫃台有事要確認。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-university-enrolment.photo",
+      "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+      "version_sha256": "aacf460ff7bb6480972fa4f1882245d8179c258e0e767104a650ffdebb985efc",
+      "receipt": {
+        "question_id": "au-university-enrolment.photo",
+        "version_sha256": "aacf460ff7bb6480972fa4f1882245d8179c258e0e767104a650ffdebb985efc",
+        "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:55:15.885Z"
+      },
+      "source_question": {
+        "id": "au-university-enrolment.photo",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p1.mp3",
+            "sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+            "transcript_verified": "We’ll take your photo for your student card now.",
+            "url": "/media/63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p2.mp3",
+            "sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+            "transcript_verified": "We’re going to take your student card photo now.",
+            "url": "/media/d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p3-fast-mix.mp3",
+            "sha256": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba",
+            "transcript_verified": "Let’s take the photo for your student card now.",
+            "url": "/media/e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.response.mp3",
+            "sha256": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a",
+            "transcript_verified": "Sure.",
+            "url": "/media/c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你在虚构大学柜台，相机已准备好。",
+            "zh-Hant": "你在虛構大學櫃台，鏡頭已準備好。"
+          },
+          "after_feedback": {
+            "zh-Hans": "现在拍学生证照片。",
+            "zh-Hant": "現在拍學生證照片。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "现在拍学生证照片",
+              "zh-Hant": "現在拍學生證照片"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "现在领取毕业证书",
+              "zh-Hant": "現在領取畢業證書"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "现在上传作业",
+              "zh-Hant": "現在上傳作業"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-university-enrolment.photo",
+          "internal_situation": {
+            "zh-Hans": "柜台准备制作学生证，相机已准备好。",
+            "zh-Hant": "櫃台準備製作學生證，鏡頭已備妥。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": "面向镜头",
+            "zh-Hant": "面向鏡頭"
+          },
+          "meaning_zh-Hans": "现在拍学生证照片",
+          "meaning_zh-Hant": "現在拍學生證照片",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-university-enrolment.photo.p1.mp3",
+            "p2": "au-university-enrolment.photo.p2.mp3",
+            "p3": "au-university-enrolment.photo.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-university-enrolment.photo.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.photo.before.svg",
+              "sha256": "c58000105bfc90911cfe2f468304993814170b894313a5dbd2c2c20eb0a71c94",
+              "url": "/media/c58000105bfc90911cfe2f468304993814170b894313a5dbd2c2c20eb0a71c94"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.photo.after.svg",
+              "sha256": "ee723489ec5515bc91931024747a02884f2bdca808cff5dafb439ddb336dddf9",
+              "url": "/media/ee723489ec5515bc91931024747a02884f2bdca808cff5dafb439ddb336dddf9"
+            }
+          ],
+          "phrasings": [
+            "We’ll take your photo for your student card now.",
+            "We’re going to take your student card photo now.",
+            "Let’s take the photo for your student card now."
+          ],
+          "response": {
+            "action": "面向鏡頭",
+            "spoken_en_AU": "Sure.",
+            "zh-Hans": "好的。",
+            "zh-Hant": "好的。"
+          },
+          "speaker": "student services officer",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "60531f385b3f3a247c55588c2ce9341f7ba741c3f34a5d5da96587eef920a6cc",
+        "version_sha256": "aacf460ff7bb6480972fa4f1882245d8179c258e0e767104a650ffdebb985efc"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "今、学生証用の写真を撮る",
+              "zh-Hans": "现在拍学生证照片",
+              "zh-Hant": "現在拍學生證照片"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "今、卒業証書を受け取る",
+              "zh-Hans": "现在领取毕业证书",
+              "zh-Hant": "現在領取畢業證書"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "今、課題をアップロードする",
+              "zh-Hans": "现在上传作业",
+              "zh-Hant": "現在上傳作業"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "今、学生証用の写真を撮ります。",
+          "zh-Hans": "现在拍学生证照片。",
+          "zh-Hant": "現在拍學生證照片。"
+        },
+        "goal": {
+          "ja": "架空の大学の窓口で手続きしています。",
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "id": "au-university-enrolment.photo",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff.mp3",
+            "id": "tuji-track-sha256:74364b1b1ee1219d0fe9d509f945a61528df5956f0cd3eccdbd082379459a287",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "We’ll take your photo for your student card now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd.mp3",
+            "id": "tuji-track-sha256:0d27fc6c7cd1460427c2f16ae3c459772585f4cd5167a98e2f7a0a244ba91e24",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "We’re going to take your student card photo now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba.mp3",
+            "id": "tuji-track-sha256:bd0de118e4b6d4ce6a5cc9a376301775427ae1abb16a82cade2ced1624590b6f",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Let’s take the photo for your student card now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a.mp3",
+          "text": "Sure.",
+          "translation": {
+            "ja": "はい、お願いします。",
+            "zh-Hans": "好的。",
+            "zh-Hant": "好的。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空の大学窓口にいて、カメラの準備ができています。",
+            "zh-Hans": "你在虚构大学柜台，相机已准备好。",
+            "zh-Hant": "你在虛構大學櫃台，鏡頭已準備好。"
+          },
+          "before": {
+            "ja": "架空の大学の窓口で手続きしています。",
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-university-enrolment.oshc",
+      "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+      "version_sha256": "5f41a407c05376526bf4001f902167ae6fe783e6d08d31d7eea0e5aa7615c010",
+      "receipt": {
+        "question_id": "au-university-enrolment.oshc",
+        "version_sha256": "5f41a407c05376526bf4001f902167ae6fe783e6d08d31d7eea0e5aa7615c010",
+        "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:55:22.801Z"
+      },
+      "source_question": {
+        "id": "au-university-enrolment.oshc",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p1.mp3",
+            "sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+            "transcript_verified": "Could you show me your OSHC details?",
+            "url": "/media/0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p2.mp3",
+            "sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+            "transcript_verified": "Can I see your overseas student health cover details?",
+            "url": "/media/bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p3-fast-mix.mp3",
+            "sha256": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e",
+            "transcript_verified": "May I check your OSHC information?",
+            "url": "/media/1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.response.mp3",
+            "sha256": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4",
+            "transcript_verified": "Here are my OSHC details.",
+            "url": "/media/b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你是本例需要 OSHC 的学生，带着相关资料。",
+            "zh-Hant": "你是本例需要 OSHC 的學生，帶著相關資料。"
+          },
+          "after_feedback": {
+            "zh-Hans": "对方要确认 OSHC 资料。是否需要 OSHC 有例外，请依签证条件及保单确认。",
+            "zh-Hant": "對方要確認 OSHC 資料。是否需要 OSHC 有例外，請依簽證條件及保單確認。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "出示海外学生健康保险资料",
+              "zh-Hant": "出示海外學生健康保險資料"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "出示租房合同",
+              "zh-Hant": "出示租屋合約"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "出示手机充值凭证",
+              "zh-Hant": "出示手機儲值憑證"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-university-enrolment.oshc",
+          "internal_situation": {
+            "zh-Hans": "依本例学生签证条件，Lin 持有效 OSHC 证明。",
+            "zh-Hant": "依本例學生簽證條件，Lin 持有效 OSHC 證明。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": "展示虚构保单资料",
+            "zh-Hant": "展示虛構保單資料"
+          },
+          "meaning_zh-Hans": "出示海外学生健康保险资料",
+          "meaning_zh-Hant": "出示海外學生健康保險資料",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-university-enrolment.oshc.p1.mp3",
+            "p2": "au-university-enrolment.oshc.p2.mp3",
+            "p3": "au-university-enrolment.oshc.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-university-enrolment.oshc.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "OSHC是否必要及例外依個人條件；不以保單假資料暗示真卡規格。",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.oshc.before.svg",
+              "sha256": "d5fffe5ea58a0bb7db21700a961735ab1febc138d563d1f6987d277833f0eaeb",
+              "url": "/media/d5fffe5ea58a0bb7db21700a961735ab1febc138d563d1f6987d277833f0eaeb"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.oshc.after.svg",
+              "sha256": "75354b331207379fad009e2d7ef21159ae46ec053fff04a6dfe40f787f40b712",
+              "url": "/media/75354b331207379fad009e2d7ef21159ae46ec053fff04a6dfe40f787f40b712"
+            }
+          ],
+          "phrasings": [
+            "Could you show me your OSHC details?",
+            "Can I see your overseas student health cover details?",
+            "May I check your OSHC information?"
+          ],
+          "response": {
+            "action": "展示虛構保單資料",
+            "spoken_en_AU": "Here are my OSHC details.",
+            "zh-Hans": "这是我的 OSHC 资料。",
+            "zh-Hant": "這是我的 OSHC 資料。"
+          },
+          "speaker": "student services officer",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "d16f3850bc23ff94d7f95e0694d91dc4ed115f80677d29fd5338e3daeebdc443",
+        "version_sha256": "5f41a407c05376526bf4001f902167ae6fe783e6d08d31d7eea0e5aa7615c010"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "留学生向け健康保険の情報を提示する",
+              "zh-Hans": "出示海外学生健康保险资料",
+              "zh-Hant": "出示海外學生健康保險資料"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "賃貸契約書を提示する",
+              "zh-Hans": "出示租房合同",
+              "zh-Hant": "出示租屋合約"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "携帯電話のチャージ証明を提示する",
+              "zh-Hans": "出示手机充值凭证",
+              "zh-Hant": "出示手機儲值憑證"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "OSHC の情報を確認しています。OSHC が必要かには例外があるため、ビザ条件と保険契約を確認してください。",
+          "zh-Hans": "对方要确认 OSHC 资料。是否需要 OSHC 有例外，请依签证条件及保单确认。",
+          "zh-Hant": "對方要確認 OSHC 資料。是否需要 OSHC 有例外，請依簽證條件及保單確認。"
+        },
+        "goal": {
+          "ja": "架空の大学の窓口で手続きしています。",
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "id": "au-university-enrolment.oshc",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7.mp3",
+            "id": "tuji-track-sha256:06a3dbd6b3883c3ed46826841440643722611bfce060a5f3707f0d80324f525d",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could you show me your OSHC details?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002.mp3",
+            "id": "tuji-track-sha256:4f6d4428a4d287a78c438c5ee180ddba9d5cd56d8ea55a06335847d15675b726",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Can I see your overseas student health cover details?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e.mp3",
+            "id": "tuji-track-sha256:fbb66a58796c6b5aefabfecf3f6c61760f6b6e89d0e6a09c2b09dcb6916d6959",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "May I check your OSHC information?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4.mp3",
+          "text": "Here are my OSHC details.",
+          "translation": {
+            "ja": "OSHC の情報はこちらです。",
+            "zh-Hans": "这是我的 OSHC 资料。",
+            "zh-Hant": "這是我的 OSHC 資料。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "この例では OSHC が必要な学生で、関連書類を持っています。",
+            "zh-Hans": "你是本例需要 OSHC 的学生，带着相关资料。",
+            "zh-Hant": "你是本例需要 OSHC 的學生，帶著相關資料。"
+          },
+          "before": {
+            "ja": "架空の大学の窓口で手続きしています。",
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-university-enrolment.address",
+      "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+      "version_sha256": "32b4c5ef8ef4ec1bb0e34a371be802579ed0c0ed178bfe96f4c324d47b0bafea",
+      "receipt": {
+        "question_id": "au-university-enrolment.address",
+        "version_sha256": "32b4c5ef8ef4ec1bb0e34a371be802579ed0c0ed178bfe96f4c324d47b0bafea",
+        "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:55:28.468Z"
+      },
+      "source_question": {
+        "id": "au-university-enrolment.address",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p1.mp3",
+            "sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+            "transcript_verified": "What’s your address in Australia?",
+            "url": "/media/3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p2.mp3",
+            "sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+            "transcript_verified": "Could you tell me your Australian address?",
+            "url": "/media/698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p3-fast-mix.mp3",
+            "sha256": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947",
+            "transcript_verified": "Can I have your current address in Australia?",
+            "url": "/media/e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.response.mp3",
+            "sha256": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0",
+            "transcript_verified": "It’s on this form.",
+            "url": "/media/4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你已抵澳，手边有虚构的澳洲住址资料。",
+            "zh-Hant": "你已抵澳，手邊有虛構的澳洲住址資料。"
+          },
+          "after_feedback": {
+            "zh-Hans": "对方在询问你目前在澳洲的住址。若你的签证附有 8533 条件，请依规定通知教育机构并核查个人签证条件。",
+            "zh-Hant": "對方在詢問你目前在澳洲的住址。若你的簽證附有 8533 條件，請依規定通知教育機構並查核個人簽證條件。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "提供在澳住址",
+              "zh-Hant": "提供在澳住址"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "提供海外银行账号",
+              "zh-Hant": "提供海外銀行帳號"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "提供专业代码",
+              "zh-Hant": "提供科系代碼"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-university-enrolment.address",
+          "internal_situation": {
+            "zh-Hans": "你已抵澳，手边有澳洲住址资料，柜台正在登记。",
+            "zh-Hant": "你已抵澳，手邊有澳洲住址資料，櫃台正在登記。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": "递交虚构住址表",
+            "zh-Hant": "遞交虛構住址表"
+          },
+          "meaning_zh-Hans": "提供在澳住址",
+          "meaning_zh-Hant": "提供在澳住址",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-university-enrolment.address.p1.mp3",
+            "p2": "au-university-enrolment.address.p2.mp3",
+            "p3": "au-university-enrolment.address.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-university-enrolment.address.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.address.before.svg",
+              "sha256": "5a97f4b48163ccead8ab35a89f14f681456d2519b1b750049ba83d56015fb8ac",
+              "url": "/media/5a97f4b48163ccead8ab35a89f14f681456d2519b1b750049ba83d56015fb8ac"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-university-enrolment.address.after.svg",
+              "sha256": "95a1c9f2cd38d01a889e3f98979d728317628ec6bc3e2a57650260ff5073b7c6",
+              "url": "/media/95a1c9f2cd38d01a889e3f98979d728317628ec6bc3e2a57650260ff5073b7c6"
+            }
+          ],
+          "phrasings": [
+            "What’s your address in Australia?",
+            "Could you tell me your Australian address?",
+            "Can I have your current address in Australia?"
+          ],
+          "response": {
+            "action": "遞交虛構住址表",
+            "spoken_en_AU": "It’s on this form.",
+            "zh-Hans": "在这张表上。",
+            "zh-Hant": "在這張表上。"
+          },
+          "speaker": "student services officer",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "8bf47b4efef23a68505116ffb43b9bb7374a279960424f6c08a9abf73db6a33e",
+        "version_sha256": "32b4c5ef8ef4ec1bb0e34a371be802579ed0c0ed178bfe96f4c324d47b0bafea"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "オーストラリアでの住所を伝える",
+              "zh-Hans": "提供在澳住址",
+              "zh-Hant": "提供在澳住址"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "海外の銀行口座を伝える",
+              "zh-Hans": "提供海外银行账号",
+              "zh-Hant": "提供海外銀行帳號"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "専攻のコードを伝える",
+              "zh-Hans": "提供专业代码",
+              "zh-Hant": "提供科系代碼"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "現在オーストラリアで住んでいる住所を聞いています。ビザに条件 8533 が付いている場合は規定に従って教育機関に通知し、個別のビザ条件を確認してください。",
+          "zh-Hans": "对方在询问你目前在澳洲的住址。若你的签证附有 8533 条件，请依规定通知教育机构并核查个人签证条件。",
+          "zh-Hant": "對方在詢問你目前在澳洲的住址。若你的簽證附有 8533 條件，請依規定通知教育機構並查核個人簽證條件。"
+        },
+        "goal": {
+          "ja": "架空の大学の窓口で手続きしています。",
+          "zh-Hans": "你在虚构大学柜台报到。",
+          "zh-Hant": "你在虛構大學櫃台報到。"
+        },
+        "id": "au-university-enrolment.address",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5.mp3",
+            "id": "tuji-track-sha256:04f00475a9367644cc363ce3801d2b52921f97f6c0d75989fd70658e03674400",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What’s your address in Australia?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c.mp3",
+            "id": "tuji-track-sha256:e127edb342b7809c0c1477250df8e73911716540d23888bfb032b84d94654a83",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Could you tell me your Australian address?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947.mp3",
+            "id": "tuji-track-sha256:aba4928ed1c77c77002888447b1f4e5dccc204c15b09a2ad95b248c5ac284cb2",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Can I have your current address in Australia?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0.mp3",
+          "text": "It’s on this form.",
+          "translation": {
+            "ja": "この用紙に書いてあります。",
+            "zh-Hans": "在这张表上。",
+            "zh-Hant": "在這張表上。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "オーストラリア到着済みで、手元に架空のオーストラリア住所情報があります。",
+            "zh-Hans": "你已抵澳，手边有虚构的澳洲住址资料。",
+            "zh-Hant": "你已抵澳，手邊有虛構的澳洲住址資料。"
+          },
+          "before": {
+            "ja": "架空の大学の窓口で手続きしています。",
+            "zh-Hans": "你在虚构大学柜台报到。",
+            "zh-Hant": "你在虛構大學櫃台報到。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-university-enrolment.orientation",
+      "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+      "version_sha256": "59e92963427ad2ef817e762fae1078e4a5d5aff8605d23a1fb9cb012c4c4f227",
+      "receipt": {
+        "question_id": "au-university-enrolment.orientation",
+        "version_sha256": "59e92963427ad2ef817e762fae1078e4a5d5aff8605d23a1fb9cb012c4c4f227",
+        "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:55:35.734Z"
+      },
+      "source_question": {
+        "id": "au-university-enrolment.orientation",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "柜台说明虚构大学的新生活动安排。",
+          "zh-Hant": "櫃台說明虛構大學的新生行程。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p1.mp3",
+            "sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+            "transcript_verified": "Orientation starts at ten on Monday morning.",
+            "url": "/media/a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p2.mp3",
+            "sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+            "transcript_verified": "Your orientation begins at 10 a.m. on Monday.",
+            "url": "/media/0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p3-fast-mix.mp3",
+            "sha256": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5",
+            "transcript_verified": "The orientation starts Monday at ten in the morning.",
+            "url": "/media/049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.response.mp3",
+            "sha256": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422",
+            "transcript_verified": "Monday at ten.",
+            "url": "/media/e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "周一上午十点开始说明会。",
+            "zh-Hant": "週一上午十點開始說明會。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "orientation",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/australia/words/orientation/647b2e1481a462e324105bf6b126bd1b0836ca09c561e50c0090650063eb14a1.webp",
+                "word": "orientation"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "柜台说明虚构大学的新生活动安排。",
+            "zh-Hant": "櫃台說明虛構大學的新生行程。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "周一上午十点开始说明会",
+              "zh-Hant": "週一上午十點開始說明會"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "周二上午十点开始说明会",
+              "zh-Hant": "週二上午十點開始說明會"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "周一下午三点开始说明会",
+              "zh-Hant": "週一下午三點開始說明會"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-university-enrolment.orientation",
+          "internal_situation": {
+            "zh-Hans": "校方虚构行程显示说明会周一上午十点。",
+            "zh-Hant": "校方虛構行程顯示說明會週一上午十點。"
+          },
+          "meaning_zh-Hans": "周一上午十点开始说明会",
+          "meaning_zh-Hant": "週一上午十點開始說明會",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-university-enrolment.orientation.p1.mp3",
+            "p2": "au-university-enrolment.orientation.p2.mp3",
+            "p3": "au-university-enrolment.orientation.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-university-enrolment.orientation.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "phrasings": [
+            "Orientation starts at ten on Monday morning.",
+            "Your orientation begins at 10 a.m. on Monday.",
+            "The orientation starts Monday at ten in the morning."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Monday at ten.",
+            "zh-Hans": "周一十点。",
+            "zh-Hant": "週一十點。"
+          },
+          "speaker": "student services officer",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "db71482bbb28e685bafa75b628c80106c11a22a42519bd0c6b9e8c22ac125404",
+        "version_sha256": "59e92963427ad2ef817e762fae1078e4a5d5aff8605d23a1fb9cb012c4c4f227"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "説明会は月曜午前10時開始",
+              "zh-Hans": "周一上午十点开始说明会",
+              "zh-Hant": "週一上午十點開始說明會"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "火曜午前10時開始",
+              "zh-Hans": "周二上午十点开始说明会",
+              "zh-Hant": "週二上午十點開始說明會"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "月曜午後3時開始",
+              "zh-Hans": "周一下午三点开始说明会",
+              "zh-Hant": "週一下午三點開始說明會"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "説明会は月曜午前10時に始まります。",
+          "zh-Hans": "周一上午十点开始说明会。",
+          "zh-Hant": "週一上午十點開始說明會。"
+        },
+        "goal": {
+          "ja": "窓口が架空の大学の新入生向け日程を説明しています。",
+          "zh-Hans": "柜台说明虚构大学的新生活动安排。",
+          "zh-Hant": "櫃台說明虛構大學的新生行程。"
+        },
+        "id": "au-university-enrolment.orientation",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee.mp3",
+            "id": "tuji-track-sha256:6f285913c299ea5422c535228ac5ab2209c5dd20971e36840bdd84729d6f8055",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Orientation starts at ten on Monday morning.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4.mp3",
+            "id": "tuji-track-sha256:92dc08ace29006a67d732ae610d8c0987ba23ed762a8fd04eecf9d6ae3aa90fd",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Your orientation begins at 10 a.m. on Monday.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5.mp3",
+            "id": "tuji-track-sha256:fc5843993bf93c2af438e126e2d7e3aec8caaa01dbd265077869892a742a8b36",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "The orientation starts Monday at ten in the morning.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422.mp3",
+          "text": "Monday at ten.",
+          "translation": {
+            "ja": "月曜日の10時ですね。",
+            "zh-Hans": "周一十点。",
+            "zh-Hant": "週一十點。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "窓口が架空の大学の新入生向け日程を説明しています。",
+            "zh-Hans": "柜台说明虚构大学的新生活动安排。",
+            "zh-Hant": "櫃台說明虛構大學的新生行程。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-university-enrolment.student-number",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "大學報到窗口",
+          "summary": "在雪梨以學生身分，練習理解有關學號、文件與迎新的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "大学报到柜台",
+          "summary": "在悉尼以学生身份，练习理解有关学号、文件与迎新的对话和提示。"
+        },
+        "en": {
+          "title": "At university enrolment",
+          "summary": "As a student in Sydney, practise understanding dialogue and prompts about student numbers, documents and orientation."
+        }
+      },
+      "matching_term_zh_hant": "學號",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "zh-Hans": "询问学号",
+          "zh-Hant": "詢問學號"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问电话号码",
+            "zh-Hant": "詢問電話號碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问班级人数",
+            "zh-Hant": "詢問班級人數"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "99e3cf4228ec9722ab163a66eacc14055b57d73498eb922e1493dc05a80e137f"
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "99e3cf4228ec9722ab163a66eacc14055b57d73498eb922e1493dc05a80e137f",
+    "prior_sidecar_sha256": "f64a5b0bce9be5c433611f3022c55431204a40990eb607d177eb759a9257c642",
+    "records": [
+      {
+        "question_id": "au-university-enrolment.student-number",
+        "language": "zh-Hans",
+        "matched_text": "学号",
+        "accepted_title": "大学报到柜台",
+        "accepted_summary": "在悉尼以学生身份，练习理解有关学号、文件与迎新的对话和提示。",
+        "correct_choice": "询问学号",
+        "distractors": [
+          "询问电话号码",
+          "询问班级人数"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
+}

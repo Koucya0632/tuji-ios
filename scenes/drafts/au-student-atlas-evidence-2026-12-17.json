@@ -1,0 +1,175 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-en",
+  "response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "total": 1469,
+  "scope": "公開英語學習方向，不因 zh-en 自動證明所有詞為澳洲變體；限定列出相關詞頭",
+  "rows": [
+    {
+      "id": "rental-bond",
+      "word": "rental bond",
+      "chinese": "租屋押金",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/rental-bond/6ea630102a82cbcb5611afb78170a311ab574d7f2df8d13037d5b4e7b9dbedc9.webp",
+      "category": "australia-housing",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/rental-bond/en-US/0d6cc1f8f69014d4887ff38ff0e19929b10f0c2825e4ca94fd4e4a736e19d2d2.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/rental-bond/en-GB/e07108ef12e930d2acec6ebae23b0a7cd5331404d3f08a3e2d2ef805b9e93825.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/rental-bond/en-AU/88e00fbb83f4172d482788012bf0dccc9aa36ceb6cccde8f490397912d3e9b1e.mp3"
+      }
+    },
+    {
+      "id": "share-house",
+      "word": "share house",
+      "chinese": "合租房",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/share-house/6408e84a6fd9d6c9bcb8e182de3b9d86f0c39cc8842fb8826947d85fc706abde.webp",
+      "category": "australia-housing",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/share-house/en-US/c47e57ff79467c132f0b025d0ea300d2b9fc835ba759633c0824f4e3eb84829d.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/share-house/en-GB/6e1e2c9b94d7874b2cf71f28735747eb67d23b83652c972767ab1512b0020d2e.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/share-house/en-AU/b11410ca817803bce43252503f07a73b140e9cc97eb1b9ed0c5fa87d4cbcc3f6.mp3"
+      }
+    },
+    {
+      "id": "bank-counter",
+      "word": "bank counter",
+      "chinese": "銀行櫃台",
+      "imageUrl": "https://img.nexflow.team/word-images/bank-2026-10/bank-counter-v1-5fd2cc372891.webp",
+      "category": "bank",
+      "pronunciation": "/ˈbæŋk ˌkaʊn.t̬ɚ/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/bank-counter/en-US/4f53c86d7725cc88cadc.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/bank-counter/en-GB/eed40f89d4553d6261c4.mp3"
+      }
+    },
+    {
+      "id": "cash-card",
+      "word": "cash card",
+      "chinese": "提款卡",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/cash-card.png",
+      "textPromptOnly": true,
+      "category": "bank",
+      "pronunciation": "/ˈkæʃ kɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/cash-card/en-US/cd754389d39e3f2d2e44.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/cash-card/en-GB/a21dd671813be067f28a.mp3"
+      }
+    },
+    {
+      "id": "proof-of-enrolment",
+      "word": "proof of enrolment",
+      "chinese": "在學證明",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/proof-of-enrolment.png",
+      "textPromptOnly": true,
+      "category": "campus",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/proof-of-enrolment/en-US/51d0104dbb1ebcaa56f78bf8fcbb37976e3a740e5c487ad4116e812682de6d11.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/proof-of-enrolment/en-GB/8a9e772fdffa8654f48a614495d20f8633b2df6adb16fa909d59b7a67e449302.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/proof-of-enrolment/en-AU/019a480eab92458b6a00ef3434fb1a9f52e8a4a6f55cb3e77c84f9a4bf0b5ddf.mp3"
+      }
+    },
+    {
+      "id": "student-portal",
+      "word": "student portal",
+      "chinese": "學生入口網站",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/student-portal.png",
+      "textPromptOnly": true,
+      "category": "campus",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/student-portal/en-US/2fdbb74e0f85ff7d276dacbfab49507e81678624c35ec2f848973dc5ff33266b.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/student-portal/en-GB/238d4433d9309d3251815fe348a3a1ebfe68c42f8d0f273f644775d4a650fa69.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/student-portal/en-AU/0d3f4eb653f7cc8fb549c896d8b7c60187926f2f27f00ae961535dd0560eda33.mp3"
+      }
+    },
+    {
+      "id": "health-insurance-eligibility-certificate",
+      "word": "health insurance eligibility certificate",
+      "chinese": "健保資格確認書",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/health-insurance-eligibility-certificate-v1-dffdf161b8bc.webp",
+      "mainlineExcluded": true,
+      "category": "",
+      "pronunciation": "/ˈhelθ ɪnˌʃʊr.əns ˌel.ɪ.dʒəˈbɪl.ə.t̬i sɚˈtɪf.ə.kət/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/health-insurance-eligibility-certificate/en-US/5f446cde9b61c9826430.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/health-insurance-eligibility-certificate/en-GB/189c3fcf36d7c452a398.mp3"
+      }
+    },
+    {
+      "id": "passport",
+      "word": "passport",
+      "chinese": "護照",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+      "category": "identity-documents",
+      "pronunciation": "/ˈpæs.pɔːrt/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/passport/en-US/d0ee4b36412569eb524b.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/passport/en-GB/23959e333fabefa9e881.mp3"
+      }
+    },
+    {
+      "id": "student-id-card",
+      "word": "student ID card",
+      "chinese": "學生證",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/student-id-card.png",
+      "textPromptOnly": true,
+      "category": "identity-documents",
+      "pronunciation": "/ˈstuː.dənt aɪˈdiː kɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/student-id-card/en-US/7022948db6b0634f3759.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/student-id-card/en-GB/5a4941d794a5b11cc43a.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/student-id-card/en-AU/800a53d20d56c48ff85cccba2abb9f3de63afe286393fcb53521a5513242d412.mp3"
+      }
+    },
+    {
+      "id": "reception-desk",
+      "word": "reception desk",
+      "chinese": "接待櫃檯",
+      "imageUrl": "https://img.nexflow.team/word-images/reception-desk.webp",
+      "category": "office",
+      "pronunciation": "/rɪˈsep.ʃən desk/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/reception-desk/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/reception-desk/en-GB.mp3"
+      }
+    },
+    {
+      "id": "mobile-phone",
+      "word": "smartphone",
+      "chinese": "手機",
+      "imageUrl": "https://img.nexflow.team/word-images/mobile-phone.webp",
+      "category": "office",
+      "pronunciation": "/ˈsmɑːrt.foʊn/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/mobile-phone/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/mobile-phone/en-GB.mp3"
+      }
+    },
+    {
+      "id": "sim-card",
+      "word": "SIM card",
+      "chinese": "SIM卡",
+      "imageUrl": "https://img.nexflow.team/word-images/phone-internet-2026-10/sim-card-v1-10c0e1c0da70.webp",
+      "category": "phone-internet",
+      "pronunciation": "/ˈsɪm kɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/sim-card/en-US/d32b693068d5e8a82e50.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/sim-card/en-GB/e470466aef622e1fb1f9.mp3"
+      }
+    }
+  ]
+}

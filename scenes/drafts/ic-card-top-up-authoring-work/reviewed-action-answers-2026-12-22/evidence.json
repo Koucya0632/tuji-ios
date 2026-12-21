@@ -1,0 +1,242 @@
+{
+  "status": "draft_pending_independent_review_not_publishable",
+  "before_sha256": "8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985",
+  "after_sha256": "9220c7f54bf357d2a5fa6f90fe1a66942ef87620db6fe2ddc86451d9c9ad6ea5",
+  "sidecar_before_sha256": "80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020",
+  "validator_sha256": "7e6ca4fabc3755f9fea4e2da6260b2204a419981107de09a2b1079681050e805",
+  "receipt_path": "scenes/drafts/portable-review-receipts-2026-12-17/0b58a6be95f7c6403f2352f4dcda1a78db0dac11cc248730f1d4aae288fe1522.json",
+  "receipt_sha256": "0b58a6be95f7c6403f2352f4dcda1a78db0dac11cc248730f1d4aae288fe1522",
+  "bindings": [
+    {
+      "id": "ic-card-top-up.topup-01",
+      "receipt": {
+        "question_id": "ic-card-top-up.topup-01",
+        "version_sha256": "3de501b2a8d58de01a23cd0b257d70e09b93354b0a8ec0d831ab1edecfa51b00",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:11:13.633Z"
+      },
+      "choice_id": "a",
+      "action": {
+        "en": "Select top-up",
+        "zh-Hans": "选择画面中的充值键",
+        "zh-Hant": "選畫面中的加值鍵"
+      },
+      "source_screens": [
+        {
+          "path": "topup-01-p1.svg",
+          "source_sha256": "a0ecc93f56505afaa921a15cc4b4b82dd62bb0edb90af71cdd26a6b9be02993f",
+          "sha256": "3b8f1ac186003fa2cd404f537a220c6a92460629a46ab716b5560c502b4c6ae2",
+          "map": {
+            "A": "b",
+            "B": "a",
+            "C": "c"
+          },
+          "prompt": "チャージ"
+        },
+        {
+          "path": "topup-01-p2.svg",
+          "source_sha256": "8a46857492ae0bab94023e85d4e2f73aa8284e879ceb53d34593dda13f49c4fd",
+          "sha256": "ced6750466f5e43ed4103ef12c1a65b196a282275a20271c427110459a017717",
+          "map": {
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          },
+          "prompt": "入金（チャージ）"
+        },
+        {
+          "path": "topup-01-p3.svg",
+          "source_sha256": "6b02ba3e91a013812bb12bd6d9df1c470b0bdd515490105dd9fb55da47ce8bb5",
+          "sha256": "1e4a58acbacfd489841476c5282bb528d81d1ed0b420c62549ab3f1a9080a7c0",
+          "map": {
+            "A": "a",
+            "B": "b",
+            "C": "c"
+          },
+          "prompt": "チャージする"
+        }
+      ]
+    },
+    {
+      "id": "ic-card-top-up.topup-02",
+      "receipt": {
+        "question_id": "ic-card-top-up.topup-02",
+        "version_sha256": "831098604c832eec2658844794b28cacc5b20cddd9b51d502edc34e518f10d31",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:11:47.482Z"
+      },
+      "choice_id": "a",
+      "action": {
+        "en": "Select ¥1,000",
+        "zh-Hans": "选择 1,000 日元",
+        "zh-Hant": "選 1,000 円"
+      },
+      "source_screens": [
+        {
+          "path": "topup-02-p1.svg",
+          "source_sha256": "37be2b2f9ed7c85ce3ba2fc0a52ebbb26743163f49dfb9b4c7f497e86fe9b190",
+          "sha256": "702c3ad6187a24e6fd2bc42b8374e9c295cd42703f672812a73e446723c044f1",
+          "map": {
+            "A": "c",
+            "B": "b",
+            "C": "a"
+          },
+          "prompt": "1,000円"
+        },
+        {
+          "path": "topup-02-p2.svg",
+          "source_sha256": "2c926b3052e5a2753d26dd7114974aeb3db5505d6f2901f5d99770281f1a626f",
+          "sha256": "62e6d2881a4d276bc8fbe7333986a394e090f037f6629cce8728447a72aeb452",
+          "map": {
+            "A": "a",
+            "B": "b",
+            "C": "c"
+          },
+          "prompt": "￥1,000"
+        },
+        {
+          "path": "topup-02-p3.svg",
+          "source_sha256": "dc842a5ca9ea352e47df3e2182669a60fd7706203e2a82c7f85956c2f13f13c3",
+          "sha256": "55caad9d89bfc3ff42f42d03071aabe2b733a8ac731ce1c4afff7aa46adc880f",
+          "map": {
+            "A": "c",
+            "B": "a",
+            "C": "b"
+          },
+          "prompt": "1,000 円をチャージ"
+        }
+      ]
+    },
+    {
+      "id": "ic-card-top-up.topup-03",
+      "receipt": {
+        "question_id": "ic-card-top-up.topup-03",
+        "version_sha256": "00240ab8fe35084665a46d87a3041fcfa414099c06dacc6fe79c422e81c35cac",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:12:02.265Z"
+      },
+      "choice_id": "a",
+      "action": {
+        "en": "Insert a ¥1,000 note",
+        "zh-Hans": "放入 1,000 日元纸币",
+        "zh-Hant": "放入 1,000 円紙鈔"
+      },
+      "source_screens": [
+        {
+          "path": "topup-03-p1.svg",
+          "source_sha256": "92dcf1f56e0954060ea93050dde88cc3621581eef47bd3cec7a8431cd072d84b",
+          "sha256": "57331d18ffea4bacb911d9bd6cce125cc4179b176f454dd9b15aadcd82a1c564",
+          "map": {
+            "A": "a",
+            "B": "b",
+            "C": "c"
+          },
+          "prompt": "紙幣を入れてください"
+        },
+        {
+          "path": "topup-03-p2.svg",
+          "source_sha256": "e70c2f2220fe595a603d2bb04e86bfeefca8637de1bc60ad4296edaab9497e62",
+          "sha256": "2c32f5282bf7d4648d8e7a40b85f17d4079d9fc810a2be2e1195a8dbedf9ebf1",
+          "map": {
+            "A": "c",
+            "B": "a",
+            "C": "b"
+          },
+          "prompt": "お札を入れてください"
+        },
+        {
+          "path": "topup-03-p3.svg",
+          "source_sha256": "262d165f2e0cd941defd36ecd715b16cbc7c36f8ae78718a5056d5609b681691",
+          "sha256": "50a7e151a816595de173aafa4dd9539847e7f0f82c56dda5343d37fe59582dac",
+          "map": {
+            "A": "b",
+            "B": "c",
+            "C": "a"
+          },
+          "prompt": "紙幣を投入してください"
+        }
+      ]
+    },
+    {
+      "id": "ic-card-top-up.topup-04",
+      "receipt": {
+        "question_id": "ic-card-top-up.topup-04",
+        "version_sha256": "41954bf40e816a34641fbcee4ee713d8dd85f07379eba4175d4b8f614308daf9",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:12:15.299Z"
+      },
+      "choice_id": "a",
+      "action": {
+        "en": "Take the card",
+        "zh-Hans": "取卡",
+        "zh-Hant": "取卡"
+      },
+      "source_screens": [
+        {
+          "path": "topup-04-p1.svg",
+          "source_sha256": "215a3035d11776885825a6fdf3a24ff05b4a94ecb8053444c507a2e3b76eed79",
+          "sha256": "16ea131fb49128ae82937eefb61b08b440e5574ce2f25d4e8dea7a7db9b64cb9",
+          "map": {
+            "A": "c",
+            "B": "a",
+            "C": "b"
+          },
+          "prompt": "カードをお取りください"
+        },
+        {
+          "path": "topup-04-p2.svg",
+          "source_sha256": "505af5c6484fc0448aee2a46a0f19a07347d4ae0233aca93316aa65074371cf4",
+          "sha256": "c4233f0333b081a1f412689f65f441eb9419df4cdce71b590c5766b59634b4ff",
+          "map": {
+            "A": "b",
+            "B": "c",
+            "C": "a"
+          },
+          "prompt": "カードをお受け取りください"
+        },
+        {
+          "path": "topup-04-p3.svg",
+          "source_sha256": "060b333716ba1ca3591517c5b94ea206b350ad2c1cde0ff5d197ff9d006959fe",
+          "sha256": "48db827989b785f7dfe2939ac52e0ed099c7eb13b6b07ddfb6371a1dee4ecd40",
+          "map": {
+            "A": "a",
+            "B": "c",
+            "C": "b"
+          },
+          "prompt": "カードを取ってください"
+        }
+      ]
+    }
+  ],
+  "audio_sha256": {
+    "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42.mp3": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42",
+    "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c.mp3": "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c",
+    "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6.mp3": "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6",
+    "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173.mp3": "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173",
+    "ic-card-top-up.topup-06.draft-p1.mp3": "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173",
+    "ic-card-top-up.topup-06.draft-p2.mp3": "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6",
+    "ic-card-top-up.topup-06.draft-p3.mp3": "0c69afe522eadec90b7e4de60d90bbca0d4a784ad211c3ebcb045910f5066c42",
+    "ic-card-top-up.topup-06.response.mp3": "2db6c297366499c136da9a7424921565750a104e25cb9b33cfbba336215c6b7c"
+  },
+  "validator": {
+    "before": {
+      "exit": 1,
+      "sha256": "43c0f81f68134f2914795456e0afd7bba6ad3f5733e084b08443ea15821969c3",
+      "lines": 43
+    },
+    "after": {
+      "exit": 1,
+      "sha256": "8a96f1d6af8afe6864937f68949a13780698dbb842c909ec5eb67d78d61113fd",
+      "lines": 39
+    }
+  },
+  "limitations": "四項僅正選示意動作；非真實操作或成功。原題仍為 screen，三版實際畫面與題目按鍵順序未完成。05 為讀數未造動作。UI、讀屏、跳題、進度與音權待驗。"
+}

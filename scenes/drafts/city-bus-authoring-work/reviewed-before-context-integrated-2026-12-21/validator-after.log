@@ -1,0 +1,5 @@
+exit 1
+city-bus.front-door: wordIds must be an array
+city-bus.numbered-ticket: wordIds must be an array
+city-bus.next-stop: wordIds must be an array
+city-bus.change-when-stopped: wordIds must be an array

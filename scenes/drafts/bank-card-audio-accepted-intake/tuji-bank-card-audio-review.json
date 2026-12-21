@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "page": "bank-card-audio-review-2026-12-18",
+  "scene_id": "bank-account-opening",
+  "question_id": "bank-account-opening.card-delivery",
+  "phrasing": "p3",
+  "text": "キャッシュカードはご自宅にお届けします。",
+  "audio_sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+  "choice": "accept",
+  "note": ""
+}

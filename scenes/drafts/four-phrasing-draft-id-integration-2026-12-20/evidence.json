@@ -1,0 +1,74 @@
+{
+  "status": "isolated authoring drafts only; not releaseable; independent review pending",
+  "proposal_sha256": "dd5f0dedf14e01c4014e1d520d74d12c93aa84a7c6a99583ba5ace60fd9652d1",
+  "collision_scope": "36 main scene-working files and four new IDs; not server, all historical versions, private user data or all branches. Same proposal ID intentionally synchronized within same-scene alternate p2 copy.",
+  "limitations": "No old IDs reused. usedPhrasingIds, existing user and cross-device progress compatibility require engineering; four new audio files and listening/rights/native review remain pending. No audio was played or generated. No runtime changes.",
+  "records": [
+    {
+      "path": "scenes/drafts/bank-account-opening-authoring-work/scene-working.json",
+      "question_id": "bank-account-opening.purpose",
+      "proposed_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "before_sha256": "e833fc99a0916fdc9ba681022d90f6c2c852578c3792083a7dd54755051f5187",
+      "after_sha256": "475c89ab879fb4dac116f017a2cf06d8345ed0f237e45d53977e61377e58417f",
+      "before_backup": "0.before.json",
+      "before_validator_exit": 1,
+      "after_validator_exit": 1,
+      "reverse": "remove only added id from targeted phrasing to recover before JSON"
+    },
+    {
+      "path": "scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "question_id": "bank-account-opening.purpose",
+      "proposed_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "before_sha256": "1534df6bcf0c8e5021dbd4001f3252a9ef21dcbeca31444a7c0326675856644d",
+      "after_sha256": "91b7c8af9d9391ae726d06ff3d787d408d25d4f5045bafe188e7a9d4f966474b",
+      "before_backup": "1.before.json",
+      "before_validator_exit": 1,
+      "after_validator_exit": 1,
+      "reverse": "remove only added id from targeted phrasing to recover before JSON"
+    },
+    {
+      "path": "scenes/drafts/clinic-reception-authoring-work/scene-working.json",
+      "question_id": "clinic-reception.wait",
+      "proposed_id": "clinic-reception.wait.draft-new-1d1fd0bca17a",
+      "before_sha256": "482f1fdef1f87c409c5ae4b60b6a6ac8aefb8aa23befc044aa608a31cdccdd88",
+      "after_sha256": "eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42",
+      "before_backup": "2.before.json",
+      "before_validator_exit": 1,
+      "after_validator_exit": 1,
+      "reverse": "remove only added id from targeted phrasing to recover before JSON"
+    },
+    {
+      "path": "scenes/drafts/clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "question_id": "clinic-reception.wait",
+      "proposed_id": "clinic-reception.wait.draft-new-1d1fd0bca17a",
+      "before_sha256": "d8022d994e8a0f9b81255c4fa447017f339510afea9178e056a2bb5bb336caca",
+      "after_sha256": "fba5210550cc0db35b056c64f6ae28924dce91bcd0e00c59f33c1b274f4988e9",
+      "before_backup": "3.before.json",
+      "before_validator_exit": 1,
+      "after_validator_exit": 1,
+      "reverse": "remove only added id from targeted phrasing to recover before JSON"
+    },
+    {
+      "path": "scenes/drafts/au-onboarding-paperwork-authoring-work/scene-working.json",
+      "question_id": "au-onboarding-paperwork.super",
+      "proposed_id": "au-onboarding-paperwork.super.draft-new-228e92cf37b1",
+      "before_sha256": "078479d545eb25fa5ee74332ab8e6f197e4e3e6d8fb5a2136360a760da83e239",
+      "after_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+      "before_backup": "4.before.json",
+      "before_validator_exit": 1,
+      "after_validator_exit": 1,
+      "reverse": "remove only added id from targeted phrasing to recover before JSON"
+    },
+    {
+      "path": "scenes/drafts/au-gp-reception-authoring-work/scene-working.json",
+      "question_id": "au-gp-reception.fees",
+      "proposed_id": "au-gp-reception.fees.draft-new-91f25bbc468f",
+      "before_sha256": "caf7571b476a49af8363dd0354e00c0720fde70fe066deb88dfb8705899b940e",
+      "after_sha256": "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc",
+      "before_backup": "5.before.json",
+      "before_validator_exit": 1,
+      "after_validator_exit": 1,
+      "reverse": "remove only added id from targeted phrasing to recover before JSON"
+    }
+  ]
+}

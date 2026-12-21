@@ -1,0 +1,35 @@
+{
+  "versions": [
+    {
+      "version": "bank-account-opening-authoring-work",
+      "scene_sha256": "713aa5a41ab2d1649309ea6a4f32019f5b323778aecbe7f7f184f99b4e4ca65c",
+      "before_sha256": "9decdc4ab094567439bcc178351451348cd6d709d886cc5155e6c72061f4006b",
+      "audio_link_evidence_sha256": "d266ecf51cb2b3495278866d78bb9cd8834605208f8fcaa5960b133c1661c670",
+      "reversible": "移除該證據列出的 id/audio 後，逐 bytes 還原前版。"
+    },
+    {
+      "version": "accepted-p2-isolated-2026-12-18",
+      "scene_sha256": "af7ea463cddf48521ce0e926d40cde5b15156aac39d0cf3a4be58aa0a8477bd4",
+      "before_sha256": "850744b72ba7bf3eee4c951f924a5b200e694c1edfe5e75c252cf4ccdf3870e9",
+      "audio_link_evidence_sha256": "78819050111b7376c0eafe7f36a8fc5c64e90b043369179afc73d8d1e292413f",
+      "reversible": "移除該證據列出的 id/audio 後，逐 bytes 還原前版。"
+    }
+  ],
+  "p2_differences": [
+    {
+      "question_id": "bank-account-opening.service",
+      "main_voice": "ja-JP-Chirp3-HD-Aoede",
+      "isolated_voice": "ja-JP-Chirp3-HD-Kore",
+      "main_audio_sha256": "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561",
+      "isolated_audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "main_voice": "ja-JP-Chirp3-HD-Aoede",
+      "isolated_voice": "ja-JP-Chirp3-HD-Kore",
+      "main_audio_sha256": "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf",
+      "isolated_audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01"
+    }
+  ],
+  "scope": "隔離版僅已接受兩段 p2；來源差異和用戶決議不延伸 p3、權利、母語或 App。場面其他欄位一致。"
+}

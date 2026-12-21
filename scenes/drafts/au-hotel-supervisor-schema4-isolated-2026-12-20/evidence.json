@@ -1,0 +1,207 @@
+{
+  "status": "isolated draft; pending independent review; not releaseable",
+  "destination": "australia",
+  "learning_language": "en-AU",
+  "source_scene": "../au-hotel-housekeeping-shift-authoring-work/scene-working.json",
+  "source_sha256": "7da5e9c4d0f4f3788cad5edae1a9e5143e74e795ef88ad650346e5982f48e888",
+  "source_copy_sha256": "7da5e9c4d0f4f3788cad5edae1a9e5143e74e795ef88ad650346e5982f48e888",
+  "audio_evidence": "../au-hotel-housekeeping-shift-authoring-work/audio-evidence.json",
+  "audio_evidence_sha256": "93d77f588aadcbb4733525d11583745eea8974b785f6c15e0293d460dbdb0157",
+  "review_sidecar": "../au-hotel-housekeeping-shift-authoring-work/review-sidecar.json",
+  "review_sidecar_sha256": "6c3fc580212058dc15ab6e3f73e154564dec4b4a5069d43597fbc7fec74e7984",
+  "candidate_sha256": "bfb3b28776ec362cde86f476707ae440417a1029ee4e6fbfd02cd0394ef51670",
+  "validator_sha256": "4839d6f8a01676ebf9cc16e64a0219202224ac91803ab029c70df999c02673e9",
+  "validator_results": {
+    "before": {
+      "exit": 1,
+      "problem_lines": 23
+    },
+    "after": {
+      "exit": 1,
+      "problem_lines": 24
+    }
+  },
+  "changes": [
+    "schemaVersion 3 -> 4",
+    "speaker supervisor on exactly 12 listed phrasings"
+  ],
+  "reverse_json_equal": true,
+  "entries": [
+    {
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "phrasing_id": "au-hotel-housekeeping-shift.checkout-first.p1",
+      "text": "Please clean the check-out rooms on level three first.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.checkout-first.p1.mp3",
+      "audio_sha256": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137",
+      "source_track_id": "tuji-track-sha256:1cb4663567f8ffa17cbd33ccdc87f81c002b19249cbd6e48542f5bd8ed3b499d",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p1.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "phrasing_id": "au-hotel-housekeeping-shift.checkout-first.p2",
+      "text": "Start with the check-out rooms on level three.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.checkout-first.p2.mp3",
+      "audio_sha256": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54",
+      "source_track_id": "tuji-track-sha256:1210edff58dfec4e187178643d8328501011345c7d4ccfc311e6c42b64c86ae0",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p2.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "phrasing_id": "au-hotel-housekeeping-shift.checkout-first.p3",
+      "text": "Do the level-three check-out rooms first, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.checkout-first.p3.mp3",
+      "audio_sha256": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50",
+      "source_track_id": "tuji-track-sha256:29f92592537c0d6ded8830020796cf500402642ae4902aa5a6c93b8c7ff37cb8",
+      "source_audio": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.checkout-first.p3.mix.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "phrasing_id": "au-hotel-housekeeping-shift.stayover.p1",
+      "text": "Give the stayover rooms a light clean.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.stayover.p1.mp3",
+      "audio_sha256": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c",
+      "source_track_id": "tuji-track-sha256:40d24a342d94c85d4a7c0f9cf7f2874cb9ba1b157101280b4e92b7151ded443b",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p1.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "phrasing_id": "au-hotel-housekeeping-shift.stayover.p2",
+      "text": "Please give the stayover rooms a light clean.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.stayover.p2.mp3",
+      "audio_sha256": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781",
+      "source_track_id": "tuji-track-sha256:7a4963293fa934eeb859aac718ccbb4d1c1aea1d284b057119371616fc76a86e",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p2.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "phrasing_id": "au-hotel-housekeeping-shift.stayover.p3",
+      "text": "For the stayover rooms, just do a light clean.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.stayover.p3.mp3",
+      "audio_sha256": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad",
+      "source_track_id": "tuji-track-sha256:702fde5b2737e6d60852f8dac5c109e6ae613ce0391f5a65e753319a36fc0b0b",
+      "source_audio": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.stayover.p3.mix.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "phrasing_id": "au-hotel-housekeeping-shift.dnd.p1",
+      "text": "Skip any room with a Do not disturb sign.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.dnd.p1.mp3",
+      "audio_sha256": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd",
+      "source_track_id": "tuji-track-sha256:6989248e92cfea1b511551101fbf89cf4cd18df1b7b33d39de05f3f55ae5dff9",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p1.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "phrasing_id": "au-hotel-housekeeping-shift.dnd.p2",
+      "text": "Leave rooms with a Do not disturb sign for now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.dnd.p2.mp3",
+      "audio_sha256": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105",
+      "source_track_id": "tuji-track-sha256:cc1d96508960bccb41965e0a2b6ef435e03a55985eab0e6e7c9a7e343b129397",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p2.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "phrasing_id": "au-hotel-housekeeping-shift.dnd.p3",
+      "text": "If the Do not disturb sign is up, skip that room.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.dnd.p3.mp3",
+      "audio_sha256": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652",
+      "source_track_id": "tuji-track-sha256:efb2ee806d56e8bbd6150554c88325f5856e0cee8531d06da553b5573b4e2a2d",
+      "source_audio": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.dnd.p3.mix.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "phrasing_id": "au-hotel-housekeeping-shift.broken.p1",
+      "text": "Please report anything that’s broken.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.broken.p1.mp3",
+      "audio_sha256": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5",
+      "source_track_id": "tuji-track-sha256:59d9f2cc16ac52169f879c5e6f24d2d7df1aa37cf8e7ce8aa0a8885bfcaa3617",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p1.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "phrasing_id": "au-hotel-housekeeping-shift.broken.p2",
+      "text": "Let me know if you find anything broken.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.broken.p2.mp3",
+      "audio_sha256": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007",
+      "source_track_id": "tuji-track-sha256:bf73ee6d6bb929e2d91640304c42dae989deb37d0d1b60c50f6267fd74b73f27",
+      "source_audio": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p2.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "phrasing_id": "au-hotel-housekeeping-shift.broken.p3",
+      "text": "Report any broken items you find.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "audio_file": "scenes/drafts/au-hotel-housekeeping-shift-authoring-work/audio/au-hotel-housekeeping-shift.broken.p3.mp3",
+      "audio_sha256": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457",
+      "source_track_id": "tuji-track-sha256:ca1cfe458b131a06e49e0221e70eeff0a3dc8f4c425680b87449543a4dd628bb",
+      "source_audio": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.broken.p3.mix.mp3",
+      "source_speaker": "supervisor",
+      "sidecar_question_version": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713"
+    }
+  ],
+  "excluded_unmodified": [
+    {
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "phrasing_id": "au-hotel-housekeeping-shift.towel.p1",
+      "source_speaker": "guest"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "phrasing_id": "au-hotel-housekeeping-shift.towel.p2",
+      "source_speaker": "guest"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "phrasing_id": "au-hotel-housekeeping-shift.towel.p3",
+      "source_speaker": "guest"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "phrasing_id": "au-hotel-housekeeping-shift.later.p1",
+      "source_speaker": "guest"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "phrasing_id": "au-hotel-housekeeping-shift.later.p2",
+      "source_speaker": "guest"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "phrasing_id": "au-hotel-housekeeping-shift.later.p3",
+      "source_speaker": "guest"
+    }
+  ]
+}

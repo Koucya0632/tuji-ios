@@ -1,0 +1,22 @@
+{
+  "old_sources": {
+    "prior/jp-three-atlas-text-candidates-2026-12-18.json": "e6788f000a207e0a1e794ffdfc364c589ed34a378034809f7a68966840bb74cc",
+    "prior/jp-fourth-three-atlas-text-candidates-2026-12-18.json": "ac00d623aed3f21d57073af3770ee660352c9e78e7514e278970ce3844c3f198"
+  },
+  "comparisons": [
+    {
+      "old_key": "bus-numbered-ticket",
+      "new_key": "bus-numbered-ticket",
+      "same_concept": true,
+      "selection": "沿用舊 key；新例句作同一詞條修訂，舊檔保留。",
+      "source_question": "city-bus.numbered-ticket"
+    },
+    {
+      "old_key": "change-trains",
+      "new_key": "change-trains",
+      "same_concept": true,
+      "selection": "沿用舊動詞乗り換える與 key；新名詞方案不另立；名詞與動詞關係仍需審。",
+      "source_question": "station-transfer.transfer-station"
+    }
+  ]
+}

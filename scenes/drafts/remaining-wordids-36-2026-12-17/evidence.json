@@ -1,0 +1,196 @@
+{
+  "scope": "36 場既有逐題詞鑑交接有界核對；本次僅四筆可確定候選，未列不代表不存在",
+  "sources": {
+    "jp-five": {
+      "evidence": "jp-five-atlas-evidence-2026-12-17.json",
+      "sha256": "4799746a96500541b337119b7d2849e07d4825813613f11aeb3b6a441a77a330",
+      "handoff": "jp-five-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "12931ea721d8343cb833cebcc514ca81baeda2f0c533e1534dd8f32401f188fd",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    },
+    "au-work": {
+      "evidence": "au-work-atlas-evidence-2026-12-17.json",
+      "sha256": "122aad66958c598e7acd33b49fb6e4576d5065e67448592882233d06ad98e1e7",
+      "handoff": "au-work-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "0493f741f3b9de7a0298a38cf0f63d149114afffac073a8a4cfdde6e3c956ac7",
+      "api_response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    },
+    "au-travel": {
+      "evidence": "au-travel-atlas-evidence-2026-12-17.json",
+      "sha256": "3aa031c22ad17dc9fc68c386a547ae40b98c971784e03bb7918f6d41c3c81d93",
+      "handoff": "au-travel-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "172f5dc3c674d26be31047b409c4c8d88c7ff53d541aa43c386b68bab818b04f",
+      "api_response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    }
+  },
+  "entries": [
+    {
+      "question_id": "clinic-reception.temperature",
+      "word_id": "thermometer",
+      "published_headword": "体温計",
+      "field": "goal",
+      "source_field_value": {
+        "en": "You are at a clinic reception, where a thermometer is available.",
+        "zh-Hans": "你在诊所前台旁，现场有体温计。",
+        "zh-Hant": "你在診所櫃台旁，現場有體溫計。"
+      },
+      "source": "jp-five",
+      "source_pointer": "/rows/5",
+      "semantic_confidence": "題目既有前提、問法或選項直接涉及此物件；僅限詞義",
+      "limitation": "前提為有體溫計；不代表已測量。",
+      "timing": "僅答後候選，實際 UI 防洩答時序未驗；公開詞不證圖像權利、英文澳洲變體或口音"
+    },
+    {
+      "question_id": "au-first-shift.register",
+      "word_id": "cash-register",
+      "published_headword": "cash register",
+      "field": "phrasings",
+      "source_field_value": [
+        {
+          "role": "first",
+          "text": "Can you take over the register?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.register.p1",
+          "audio": "au-first-shift.register.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you take over at the till?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-first-shift.register.p2",
+          "audio": "au-first-shift.register.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you take the register from here?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-first-shift.register.p3",
+          "audio": "au-first-shift.register.p3.mp3"
+        }
+      ],
+      "source": "au-work",
+      "source_pointer": "/rows/2",
+      "semantic_confidence": "題目既有前提、問法或選項直接涉及此物件；僅限詞義",
+      "limitation": "register/till 指收銀機；不代表已交接。",
+      "timing": "僅答後候選，實際 UI 防洩答時序未驗；公開詞不證圖像權利、英文澳洲變體或口音"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "word_id": "point-card",
+      "published_headword": "loyalty card",
+      "field": "choices",
+      "source_field_value": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "掃描會員卡或略過",
+            "zh-Hans": "扫描会员卡或跳过"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "付款後掃描會員卡",
+            "zh-Hans": "付款后扫描会员卡"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "列印會員卡或略過",
+            "zh-Hans": "打印会员卡或跳过"
+          }
+        }
+      ],
+      "source": "au-travel",
+      "source_pointer": "/rows/1",
+      "semantic_confidence": "題目既有前提、問法或選項直接涉及此物件；僅限詞義",
+      "limitation": "英語詞頭為 loyalty card；可掃描或略過，不代表已付款。",
+      "timing": "僅答後候選，實際 UI 防洩答時序未驗；公開詞不證圖像權利、英文澳洲變體或口音"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "word_id": "bag",
+      "published_headword": "bag",
+      "field": "choices",
+      "source_field_value": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "選擇已使用的袋子數量",
+            "zh-Hans": "选择已使用的袋子数量"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "選擇要購買的商品數量",
+            "zh-Hans": "选择要购买的商品数量"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "選擇每個袋子的價格",
+            "zh-Hans": "选择每个袋子的价格"
+          }
+        }
+      ],
+      "source": "au-travel",
+      "source_pointer": "/rows/9",
+      "semantic_confidence": "題目既有前提、問法或選項直接涉及此物件；僅限詞義",
+      "limitation": "本題選擇已使用袋數，不表示已付款。",
+      "timing": "僅答後候選，實際 UI 防洩答時序未驗；公開詞不證圖像權利、英文澳洲變體或口音"
+    }
+  ],
+  "scenes": {
+    "clinic-reception": {
+      "before": "097aac07fe93d29e698991ab01ecea95e9f82113e673ba12e1ca2024dcec1290",
+      "previous_validator_sha": "a6487ed44c5168b8cf7f6bb702702663e81999e83d82011565c6f542559fdac6",
+      "after": "fdce9b4bd9d73401710dad443ac30fc55367abc9db88957f860c3a818637a87d",
+      "exit": 1,
+      "lines": 96,
+      "log_sha": "bbed8c84d9a2ffbc9561113b0adfeb55eae9505afe8fdf0beaef3a044f7d8b46"
+    },
+    "au-first-shift": {
+      "before": "407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913",
+      "previous_validator_sha": "4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd",
+      "after": "7d93a0091bd24306ae48dd0fa4994901e67033f2e58d88effd403193b4d1cef8",
+      "exit": 1,
+      "lines": 26,
+      "log_sha": "d915d2a541def0ad9f11e7e3fb8c3a03b2099d67a6e691351e13c0173c17f276",
+      "previous_validator_file": "validator-wordids-2026-12-17.log",
+      "previous_validator_lines": 27,
+      "earlier_validator_file": "validator.log",
+      "earlier_validator_sha": "f19b2ba001d5bb952fdcb6318ba22caec315ea77facdd138187c48bce7d77ad7",
+      "earlier_validator_lines": 28
+    },
+    "au-supermarket-self-checkout": {
+      "before": "e2df0f144857f19e22bf9e004f2471b2e9406c66531929bc2d74861fcddf6f8f",
+      "previous_validator_sha": "2a88e6b8ac1aa176dd1373162cae414b580847bc3a22509e3f5d53d43348cd1a",
+      "after": "b934711d086016f3b6a8fd4de881d9c93a823f18bfe545453db9ec97e87a254d",
+      "exit": 1,
+      "lines": 36,
+      "log_sha": "1c87ca94aa19004735c6e837f944876d8332267606cbfa49ecf5c639767ae8be"
+    }
+  },
+  "remaining": "其餘待證對象、詞義、語言變體、畫面或使用者裁決，不強配；圖卡時序、圖片／音訊權利及 UI 未驗；未發布。"
+}

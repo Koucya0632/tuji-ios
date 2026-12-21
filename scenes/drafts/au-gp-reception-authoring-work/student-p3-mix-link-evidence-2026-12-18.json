@@ -1,0 +1,55 @@
+{
+  "releaseable": false,
+  "before_sha256": "6214ed6d3942604d3dd9a4cf78d30288933baafe1e4bd3cdfd08ab809de1271b",
+  "after_sha256": "934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19",
+  "normalized_sha256": "b5806ca28717fe6c3d6b10c523e5a88c1de7bc9690a8190ce3dd38d5bba3fcf5",
+  "audio_evidence_sha256": "51523d614858460d7e4051070eab8ea466055262211677105e3219f3e7cef4a3",
+  "manifest_sha256": "f817dfad94f0253b2fe9c6766111c5641c45a37fa44f37c6abd455dee1bdc0e4",
+  "verification_sha256": "386a92692ec4d504b9f108686cf58907776c7c09f3de52cdb80945fcca261aa3",
+  "build_script_sha256": "b06739276ade0b9294fb9d355ff950b8ea7c22f20754c4109e081a40607aa7f4",
+  "entries": [
+    {
+      "id": "au-gp-reception.first-visit.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "27d8dc552d1df743a30abd95cca7816c48b5beb8850ce32798366cffa6624264",
+      "mix_sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-gp-reception.insurance.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "20e4932a2b57d96055183cdfa73bb395d8e5c9ac439d3603ce10d36dc26a1079",
+      "mix_sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-gp-reception.new-patient-form.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "e601173ef7f5458ba1a03f3f8f39b003882709fbbed740acb66103d8d9eff058",
+      "mix_sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-gp-reception.delay.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "ce49eab5b1fb400e449a46460e7d1a5542df2b42e473e4f883253d471d0efd17",
+      "mix_sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-gp-reception.fees.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "ac9fc980c77c7db41b0a1746ca4e44f93b78abc6901c06a7b77556ca1e40995a",
+      "mix_sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-gp-reception.wait.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "db8657acb0994f311e91202502f40dfb299b0b0d8482936dc8ed952c5941298c",
+      "mix_sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    }
+  ],
+  "scope": "candidate manifest binds same job text voice dry and final mix; verification pins manifest; build script describes one-pass filtergraph but is not pinned as executed by manifest. No separately saved fast/bed hashes, no new generation, listening, decoding, rights, historical ID, or runtime validation."
+}

@@ -1,0 +1,683 @@
+{
+  "status": "authoring_only_pending_independent_review_not_publishable",
+  "before_scene_sha256": "eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42",
+  "after_scene_sha256": "7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27",
+  "before_sidecar_sha256": "53abfb17144530d1a453b311bdd3cbf5e762d7b16d3fcaad2d280d907a5639cf",
+  "before_readme_sha256": "e1bd3c870092e594b633d5331dfe57fb2f83555af98f35349f9c4571d77f715f",
+  "source_files_sha256": {
+    "manifest.json": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+    "build.py": "62bca25d35060da9d01ee7b0d750b299b8b38f497ac4ce1329ef88a502082396",
+    "kore-manifest.json": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+    "validator-e2272e6.mjs": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6"
+  },
+  "receipt_path": "scenes/drafts/portable-review-receipts-2026-12-17/9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88.json",
+  "receipt_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+  "voice_receipt_path": "scenes/drafts/voice-review-receipt-2026-12-18.json",
+  "voice_receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "audio_evidence_sha256": "afe4f5b5c6ceafc454df7d3e70a8cc92e4755538b1d689a868f5f71a6002633f",
+  "all_prior_audio_sha256": {
+    "clinic-reception.payment.response.mp3": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+    "clinic-reception.temperature.p1.mp3": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+    "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb.mp3": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+    "clinic-reception.form.response.mp3": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+    "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6.mp3": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+    "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d.mp3": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+    "clinic-reception.next.response.mp3": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+    "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76.mp3": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+    "clinic-reception.temperature.p2.mp3": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+    "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574.mp3": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+    "clinic-reception.first-visit.accepted-kore-p2.mp3": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+    "clinic-reception.temperature.p3.mp3": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+    "clinic-reception.insurance.draft-p2.mp3": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+    "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a.mp3": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+    "clinic-reception.insurance.draft-p3.mp3": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+    "clinic-reception.insurance.draft-p1.mp3": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+    "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd.mp3": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+    "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87.mp3": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+    "clinic-reception.first-visit.response.mp3": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+    "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2.mp3": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+    "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71.mp3": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+    "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc.mp3": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+    "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd.mp3": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+    "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a.mp3": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+    "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b.mp3": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+    "clinic-reception.next.p1.mp3": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+    "clinic-reception.payment.draft-p1.mp3": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+    "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b.mp3": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+    "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384.mp3": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+    "clinic-reception.payment.draft-p3.mp3": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+    "clinic-reception.next.p2.mp3": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+    "clinic-reception.next.p3.mp3": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+    "clinic-reception.payment.draft-p2.mp3": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+    "clinic-reception.form.p2.mp3": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+    "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca.mp3": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+    "clinic-reception.first-visit.p1.mp3": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+    "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa.mp3": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+    "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e.mp3": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+    "clinic-reception.form.p3.mp3": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+    "clinic-reception.form.p1.mp3": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+    "clinic-reception.first-visit.p3.mp3": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+    "clinic-reception.first-visit.p2.mp3": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+    "clinic-reception.insurance.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2.mp3": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+    "clinic-reception.wait.p1.mp3": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+    "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8.mp3": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+    "clinic-reception.wait.p2.mp3": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+    "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369.mp3": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+    "clinic-reception.wait.p3.mp3": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+    "clinic-reception.wait.response.mp3": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+    "clinic-reception.form.accepted-kore-p2.mp3": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+    "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce.mp3": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+    "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21.mp3": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+    "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd.mp3": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+    "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac.mp3": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac"
+  },
+  "changes": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_id": "clinic-reception.first-visit.p1",
+      "text": "当院は初めてですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.first-visit.p1",
+        "text": "当院は初めてですか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.first-visit.p1.mp3",
+        "raw_sha256": "68f5439878c5e09556fdd778bff8de0ac8987a85c6beadca2e7a991173197471",
+        "file": "audio/clinic-reception.first-visit.p1.mp3",
+        "sha256": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+        "samples": 81792,
+        "true_peak_dbtp": -9.1,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience",
+        "speaker"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.first-visit",
+        "version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+        "source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:21.434Z"
+      },
+      "speaker_context": {
+        "en": "You are at the clinic reception. A staff member speaks.",
+        "zh-Hans": "你在诊所前台，工作人员开始说话。",
+        "zh-Hant": "你在診所櫃台，職員開始說話。"
+      }
+    },
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_id": "clinic-reception.first-visit.accepted-kore-p2",
+      "text": "こちらのクリニックは初めてですか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+      "source": "accepted_kore",
+      "source_job": {
+        "question_id": "clinic-reception.first-visit",
+        "phrasing_index": 1,
+        "source_label": "p2",
+        "text": "こちらのクリニックは初めてですか。",
+        "voice": "ja-JP-Chirp3-HD-Kore",
+        "requested_rate": 1,
+        "first_voice": "ja-JP-Chirp3-HD-Aoede",
+        "file": "audio/clinic-reception.first-visit.p2.new-kore.mp3",
+        "bytes": 9984,
+        "sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+        "ambience": "none",
+        "acceptance": "unreviewed"
+      },
+      "added_fields": [
+        "speed",
+        "ambience",
+        "speaker"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.first-visit",
+        "version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+        "source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:21.434Z"
+      },
+      "speaker_context": {
+        "en": "You are at the clinic reception. A staff member speaks.",
+        "zh-Hans": "你在诊所前台，工作人员开始说话。",
+        "zh-Hant": "你在診所櫃台，職員開始說話。"
+      }
+    },
+    {
+      "question_id": "clinic-reception.first-visit",
+      "phrasing_id": "clinic-reception.first-visit.p3",
+      "text": "当院の受診は初めてでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.first-visit.p3",
+        "text": "当院の受診は初めてでしょうか。",
+        "role": "p3",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.first-visit.p3.mp3",
+        "raw_sha256": "7528d9b2e3c968b2a1d2061be0317a2db4db12d5ed71c6000f1b9d016c6a5db7",
+        "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "speed": "atempo=1.25",
+        "bed_rms_below_voice_db": 22,
+        "source_samples": 116352,
+        "accelerated_samples": 93844,
+        "padding_each_samples": 14400,
+        "file": "audio/clinic-reception.first-visit.p3.mp3",
+        "sha256": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+        "samples": 122644,
+        "true_peak_dbtp": -4.8,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.first-visit",
+        "version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+        "source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:21.434Z"
+      },
+      "speaker_context": {
+        "en": "You are at the clinic reception. A staff member speaks.",
+        "zh-Hans": "你在诊所前台，工作人员开始说话。",
+        "zh-Hant": "你在診所櫃台，職員開始說話。"
+      }
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "phrasing_id": "clinic-reception.insurance.draft-p1",
+      "text": "資格確認書を見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.insurance.p1",
+        "text": "資格確認書を見せてください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.insurance.p1.mp3",
+        "raw_sha256": "42959d9bca90c82af6d70336da3df4e8ce1be22cb14d9b1113fb0faeb9933380",
+        "file": "audio/clinic-reception.insurance.p1.mp3",
+        "sha256": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+        "samples": 119808,
+        "true_peak_dbtp": -5.7,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.insurance",
+        "version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+        "source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:58.983Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "phrasing_id": "clinic-reception.insurance.draft-p2",
+      "text": "資格確認書をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.insurance.p2",
+        "text": "資格確認書をお願いします。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.insurance.p2.mp3",
+        "raw_sha256": "a6fae2883f46b2fb0e96ecc2a9b052888f2fc6cbb5c42a6dd69876e55c30afa8",
+        "file": "audio/clinic-reception.insurance.p2.mp3",
+        "sha256": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+        "samples": 105984,
+        "true_peak_dbtp": -7.5,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.insurance",
+        "version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+        "source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:58.983Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "phrasing_id": "clinic-reception.form.p1",
+      "text": "こちらの問診票をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.form.p1",
+        "text": "こちらの問診票をご記入ください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.form.p1.mp3",
+        "raw_sha256": "f82c1e4e080649d5c917006fa865b97c75475874e721e1d93b2d1fcb2e80b6cf",
+        "file": "audio/clinic-reception.form.p1.mp3",
+        "sha256": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+        "samples": 145152,
+        "true_peak_dbtp": -8.1,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.form",
+        "version_sha256": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+        "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:08.999Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "phrasing_id": "clinic-reception.form.accepted-kore-p2",
+      "text": "問診票に記入をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+      "source": "accepted_kore",
+      "source_job": {
+        "question_id": "clinic-reception.form",
+        "phrasing_index": 1,
+        "source_label": "p2",
+        "text": "問診票に記入をお願いします。",
+        "voice": "ja-JP-Chirp3-HD-Kore",
+        "requested_rate": 1,
+        "first_voice": "ja-JP-Chirp3-HD-Aoede",
+        "file": "audio/clinic-reception.form.p2.new-kore.mp3",
+        "bytes": 9504,
+        "sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+        "ambience": "none",
+        "acceptance": "unreviewed"
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.form",
+        "version_sha256": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+        "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:08.999Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.temperature",
+      "phrasing_id": "clinic-reception.temperature.p1",
+      "text": "体温を測ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.temperature.p1",
+        "text": "体温を測ってください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.temperature.p1.mp3",
+        "raw_sha256": "b9336c3b1cfc6946e71eea674d49494b2560751b5c1388e1e08919ee71c774cb",
+        "file": "audio/clinic-reception.temperature.p1.mp3",
+        "sha256": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+        "samples": 99072,
+        "true_peak_dbtp": -4.1,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.temperature",
+        "version_sha256": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+        "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:16.916Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.temperature",
+      "phrasing_id": "clinic-reception.temperature.p2",
+      "text": "こちらで熱を測ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.temperature.p2",
+        "text": "こちらで熱を測ってください。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.temperature.p2.mp3",
+        "raw_sha256": "9081030ce18daba6bc0d9524e9c42dea41b096e909f2cc11030a165929526ea0",
+        "file": "audio/clinic-reception.temperature.p2.mp3",
+        "sha256": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+        "samples": 133632,
+        "true_peak_dbtp": -6.5,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.temperature",
+        "version_sha256": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+        "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:16.916Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "phrasing_id": "clinic-reception.wait.p1",
+      "text": "お名前をお呼びするまでお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.wait.p1",
+        "text": "お名前をお呼びするまでお待ちください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.wait.p1.mp3",
+        "raw_sha256": "3bc3dc7ff54b9bb3165f7c4922b2faf4b404440acf692af23fb4dd687d1f1082",
+        "file": "audio/clinic-reception.wait.p1.mp3",
+        "sha256": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+        "samples": 119808,
+        "true_peak_dbtp": -10.1,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.wait",
+        "version_sha256": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+        "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:27.099Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "phrasing_id": "clinic-reception.wait.p2",
+      "text": "名前を呼ばれるまでお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.wait.p2",
+        "text": "名前を呼ばれるまでお待ちください。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.wait.p2.mp3",
+        "raw_sha256": "83836e2441360e5d3c93faf8a6e78a1ce062f0c028cd63f6e0e469bd128b9c03",
+        "file": "audio/clinic-reception.wait.p2.mp3",
+        "sha256": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+        "samples": 108288,
+        "true_peak_dbtp": -4.7,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.wait",
+        "version_sha256": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+        "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:27.099Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "phrasing_id": "clinic-reception.payment.draft-p1",
+      "text": "お会計は千円です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.payment.p1",
+        "text": "お会計は千円です。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.payment.p1.mp3",
+        "raw_sha256": "9f0a229153bca849d0fcaf15cda43252963f36a211ca9f95492de3e1e9110669",
+        "file": "audio/clinic-reception.payment.p1.mp3",
+        "sha256": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+        "samples": 99072,
+        "true_peak_dbtp": -8.9,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.payment",
+        "version_sha256": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+        "source_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:37.349Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "phrasing_id": "clinic-reception.payment.draft-p2",
+      "text": "お支払いは千円になります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.payment.p2",
+        "text": "お支払いは千円になります。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.payment.p2.mp3",
+        "raw_sha256": "6294a769af267ea7f5a084462825658bc443d19c7fc02dce77641a9a0156fc3d",
+        "file": "audio/clinic-reception.payment.p2.mp3",
+        "sha256": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+        "samples": 139392,
+        "true_peak_dbtp": -9.8,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.payment",
+        "version_sha256": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+        "source_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:37.349Z"
+      },
+      "speaker_context": null
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "phrasing_id": "clinic-reception.next.p1",
+      "text": "次回の予約は取りますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.next.p1",
+        "text": "次回の予約は取りますか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.next.p1.mp3",
+        "raw_sha256": "c48ba448c1023e706e07204a4b45b7050ca51983494c889153b0523339d7e305",
+        "file": "audio/clinic-reception.next.p1.mp3",
+        "sha256": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+        "samples": 96768,
+        "true_peak_dbtp": -10.5,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience",
+        "speaker"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.next",
+        "version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+        "source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:43.633Z"
+      },
+      "speaker_context": {
+        "en": "At the administrative desk after the consultation, a staff member speaks.",
+        "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+        "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+      }
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "phrasing_id": "clinic-reception.next.p2",
+      "text": "次のご予約をお取りしますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.next.p2",
+        "text": "次のご予約をお取りしますか。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.next.p2.mp3",
+        "raw_sha256": "d658fc1aa44fb464bd7e474c34550af688bafb2dd97232886cbc966c6ddf2147",
+        "file": "audio/clinic-reception.next.p2.mp3",
+        "sha256": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+        "samples": 108288,
+        "true_peak_dbtp": -11.1,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speed",
+        "ambience",
+        "speaker"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.next",
+        "version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+        "source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:43.633Z"
+      },
+      "speaker_context": {
+        "en": "At the administrative desk after the consultation, a staff member speaks.",
+        "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+        "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+      }
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "phrasing_id": "clinic-reception.next.p3",
+      "text": "次回のご予約をなさいますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+      "source": "student_media",
+      "source_job": {
+        "id": "clinic-reception.next.p3",
+        "text": "次回のご予約をなさいますか。",
+        "role": "p3",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/clinic-reception.next.p3.mp3",
+        "raw_sha256": "a92344b32cd2b6fd666e9be4967d8758643af1598b7b4c6109ee5a24be2ed220",
+        "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "speed": "atempo=1.25",
+        "bed_rms_below_voice_db": 22,
+        "source_samples": 111744,
+        "accelerated_samples": 89672,
+        "padding_each_samples": 14400,
+        "file": "audio/clinic-reception.next.p3.mp3",
+        "sha256": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+        "samples": 118472,
+        "true_peak_dbtp": -10.5,
+        "fully_decoded": true
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "question_receipt": {
+        "question_id": "clinic-reception.next",
+        "version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+        "source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:43.633Z"
+      },
+      "speaker_context": {
+        "en": "At the administrative desk after the consultation, a staff member speaks.",
+        "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+        "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+      }
+    }
+  ],
+  "validator": {
+    "before": {
+      "exit": 1,
+      "sha256": "f79549a7007d8ba61ddaf7dab0fbe23d7a85ad576b00c44e156691284e1fc0d0",
+      "errors": 65
+    },
+    "after": {
+      "exit": 1,
+      "sha256": "3f1ee4dba64fd695d0705d731cb20b214d15b757613c5244567c115168d45810",
+      "errors": 34
+    }
+  },
+  "limits": [
+    "historical user decisions remain scoped to their actual reviewed versions",
+    "Kore normal is requested rate and dry production, not measured speed",
+    "staff only for explicit first-visit and next reception contexts; role display and answer leakage untested",
+    "wait new p3 has no final mixed audio and remains untouched",
+    "insurance latest text and new choice IDs preserved, no legal or release claim"
+  ]
+}

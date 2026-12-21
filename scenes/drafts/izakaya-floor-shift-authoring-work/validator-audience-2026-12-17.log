@@ -1,0 +1,50 @@
+izakaya-floor-shift.json: title must be { zh-Hant, zh-Hans, en }
+izakaya-floor-shift.json: summary must be { zh-Hant, zh-Hans, en }
+izakaya-floor-shift.drink.phrasings[?]: phrasing id missing
+izakaya-floor-shift.drink.phrasings[?]: phrasing id missing
+izakaya-floor-shift.drink.phrasings[?]: phrasing id missing
+izakaya-floor-shift.drink: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.drink: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.drink: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.extra.phrasings[?]: phrasing id missing
+izakaya-floor-shift.extra.phrasings[?]: phrasing id missing
+izakaya-floor-shift.extra.phrasings[?]: phrasing id missing
+izakaya-floor-shift.extra: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.extra: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.extra: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.extra: wordIds must be an array
+izakaya-floor-shift.plates.phrasings[?]: phrasing id missing
+izakaya-floor-shift.plates.phrasings[?]: phrasing id missing
+izakaya-floor-shift.plates.phrasings[?]: phrasing id missing
+izakaya-floor-shift.plates: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.plates: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.plates: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.plates: wordIds must be an array
+izakaya-floor-shift.water.phrasings[?]: phrasing id missing
+izakaya-floor-shift.water.phrasings[?]: phrasing id missing
+izakaya-floor-shift.water.phrasings[?]: phrasing id missing
+izakaya-floor-shift.water: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.water: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.water: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.water: wordIds must be an array
+izakaya-floor-shift.wrong.phrasings[?]: phrasing id missing
+izakaya-floor-shift.wrong.phrasings[?]: phrasing id missing
+izakaya-floor-shift.wrong.phrasings[?]: phrasing id missing
+izakaya-floor-shift.wrong: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.wrong: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.wrong: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.wrong: wordIds must be an array
+izakaya-floor-shift.bill.phrasings[?]: phrasing id missing
+izakaya-floor-shift.bill.phrasings[?]: phrasing id missing
+izakaya-floor-shift.bill.phrasings[?]: phrasing id missing
+izakaya-floor-shift.bill: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.bill: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.bill: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.bill: wordIds must be an array
+izakaya-floor-shift.deliver.phrasings[?]: phrasing id missing
+izakaya-floor-shift.deliver.phrasings[?]: phrasing id missing
+izakaya-floor-shift.deliver.phrasings[?]: phrasing id missing
+izakaya-floor-shift.deliver: needs exactly 1 first phrasing, has 0
+izakaya-floor-shift.deliver: needs at least 2 review phrasings, has 0
+izakaya-floor-shift.deliver: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.deliver: wordIds must be an array

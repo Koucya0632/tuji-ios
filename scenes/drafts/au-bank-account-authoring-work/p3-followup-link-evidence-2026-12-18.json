@@ -1,0 +1,20 @@
+{
+  "releaseable": false,
+  "before_sha256": "77abaa8f9326ea35d230ff7ffeb41b66acb33e4ed8fdfefe19c68a3a26aa77c9",
+  "after_sha256": "17b942a4407ec5aac7c441f341b171c1dc46febe6a58d6fdf6ca524c8b638cfa",
+  "manifest_sha256": "568a06867b11d181d48fe137f826792aab695552369831ce455e76aaf25edcfd",
+  "normalized_sha256": "26d08ba35b69c146ff6cf1ac4a6520378909ff6daf6a17e4286df3b04ed873b2",
+  "audio_evidence_sha256": "814cdf7421122276b6435e23079be2101c075134e25bd65c1f7f60661bd3fb2a",
+  "entries": [
+    {
+      "id": "au-bank-account.tfn.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "text": "Do you have a TFN yet?",
+      "dry_sha256": "2cd90cfcf55b8ab492506a3c24870e72784eb4a0c397aa874a05c133e8771f66",
+      "mix_sha256": "2d129324ae661fa017dc1b29d312765bf8fcb29d518f1641aadac26bf2bb1640",
+      "manifest_source_draft_sha256": "232c9dae208e3a111f14105d71563174ea48a398f45e91dd56bece8cc58bde31",
+      "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening"
+    }
+  ],
+  "limitations": "Single manifest directly binds dry and final mix source SHA; processing description includes fast/bed but no independent intermediate SHA or separate verification pin; no new audio, decoding, listening, rights, historical ID or App validation."
+}

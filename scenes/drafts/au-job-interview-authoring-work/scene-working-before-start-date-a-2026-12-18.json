@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 3,
+  "id": "au-job-interview",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-job-interview.availability",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "哪些日子可上班",
+            "zh-Hans": "哪些日子可上班"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "何時領薪水",
+            "zh-Hans": "何时领工资"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "有多少工作經驗",
+            "zh-Hans": "有多少工作经验"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "哪些日子可上班。",
+        "zh-Hans": "哪些日子可上班。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What days are you available to work?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.availability.p1",
+          "audio": "au-job-interview.availability.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Which days can you work?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.availability.p2",
+          "audio": "au-job-interview.availability.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What days are you free to work?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Monday to Wednesday.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-job-interview.availability.response.mp3"
+      }
+    },
+    {
+      "id": "au-job-interview.weekend",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "週末能否上班",
+            "zh-Hans": "周末能否上班"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "平日能否加班",
+            "zh-Hans": "工作日能否加班"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "週末想去哪裡",
+            "zh-Hans": "周末想去哪里"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "週末能否上班。",
+        "zh-Hans": "周末能否上班。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Can you work on weekends?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.weekend.p1",
+          "audio": "au-job-interview.weekend.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Are you available on weekends?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.weekend.p2",
+          "audio": "au-job-interview.weekend.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Would you be able to work weekends?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "I can work weekends.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-job-interview.weekend.response.mp3"
+      }
+    },
+    {
+      "id": "au-job-interview.experience",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "是否有餐廳工作經驗",
+            "zh-Hans": "是否有餐厅工作经验"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否要預約餐廳",
+            "zh-Hans": "是否要预订餐厅"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否喜歡餐廳食物",
+            "zh-Hans": "是否喜欢餐厅食物"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "是否有餐廳工作經驗。",
+        "zh-Hans": "是否有餐厅工作经验。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Have you worked in a restaurant before?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.experience.p1",
+          "audio": "au-job-interview.experience.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Do you have any restaurant experience?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.experience.p2",
+          "audio": "au-job-interview.experience.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Have you got experience working in a restaurant?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Yes, six months.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-job-interview.experience.response.mp3"
+      }
+    },
+    {
+      "id": "au-job-interview.work-rights",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "持哪種簽證及是否有工作權",
+            "zh-Hans": "持哪种签证及是否有工作权"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "護照何時到期",
+            "zh-Hans": "护照何时到期"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "住哪個城市",
+            "zh-Hans": "住哪个城市"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "持哪種簽證及是否有工作權。",
+        "zh-Hans": "持哪种签证及是否有工作权。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What visa do you hold, and does it allow you to work?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.work-rights.p1",
+          "audio": "au-job-interview.work-rights.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Which visa are you on, and do you have work rights?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.work-rights.p2",
+          "audio": "au-job-interview.work-rights.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What kind of visa have you got, and can you work on it?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "A Working Holiday visa. I have work rights.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-job-interview.work-rights.response.mp3"
+      }
+    },
+    {
+      "id": "au-job-interview.start-date",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "最早何時開始上班",
+            "zh-Hans": "最早何时开始上班"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "今天幾點下班",
+            "zh-Hans": "今天几点下班"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "何時開始面試",
+            "zh-Hans": "何时开始面试"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "最早何時開始上班。",
+        "zh-Hans": "最早何时开始上班。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "When can you start?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.start-date.p1",
+          "audio": "au-job-interview.start-date.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What is the earliest you can start?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.start-date.p2",
+          "audio": "au-job-interview.start-date.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "How soon can you start work?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Next Monday.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-job-interview.start-date.response.mp3"
+      }
+    },
+    {
+      "id": "au-job-interview.trial",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "能否來參加一次試工",
+            "zh-Hans": "能否来参加一次试工"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "能否現在正式上班",
+            "zh-Hans": "能否现在正式上班"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否已完成試工",
+            "zh-Hans": "是否已完成试工"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "能否來參加一次試工。",
+        "zh-Hans": "能否来参加一次试工。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Would you be able to do a trial shift?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.trial.p1",
+          "audio": "au-job-interview.trial.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you come in for a trial shift?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-job-interview.trial.p2",
+          "audio": "au-job-interview.trial.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Are you available for a trial shift?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null
+        }
+      ],
+      "response": {
+        "text": "Could you tell me the details?",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-job-interview.trial.response.mp3"
+      },
+      "wordIds": [
+        "trial-shift"
+      ]
+    }
+  ],
+  "title": {
+    "zh-Hant": "打工面試",
+    "zh-Hans": "打工面试"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以應徵者身分，練習理解有關可上班時間、經驗與到職的對話與提示。",
+    "zh-Hans": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。"
+  }
+}

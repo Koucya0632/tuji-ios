@@ -1,0 +1,244 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:543da815006a39b62f2dcb7bdcc468edc22b817d86f7d467c5cc2d2df0d03987",
+      "question_id": "au-university-enrolment.student-number",
+      "text": "What’s your student number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p1.mp3",
+      "working_file": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1be13a80b05c0f8ebf9ee7cf3bdb91dad60af77f4b30cd9ba909230715210e0e",
+      "question_id": "au-university-enrolment.student-number",
+      "text": "Could I have your student ID number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p2.mp3",
+      "working_file": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:dd8e504616f6c5a6ecc6f4980acba3fb3b53858c2c0c784843ce424de76250c5",
+      "question_id": "au-university-enrolment.student-number",
+      "text": "Can you tell me your student number, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.p3-fast-mix.mp3",
+      "working_file": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-university-enrolment.student-number",
+      "text": "It’s 482731.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.student-number.response.mp3",
+      "working_file": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f.mp3",
+      "schema_alias": "au-university-enrolment.student-number.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:130051d66bc1f15b3ca76dff476faad06af9a720cb6a32d72a9183db3030ed90",
+      "question_id": "au-university-enrolment.enrolment-proof",
+      "text": "Can I see your proof of enrolment?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p1.mp3",
+      "working_file": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:74334d531f50e57adc691238cb1e53fd75e6cd968111e819f880a0e3f8f013ff",
+      "question_id": "au-university-enrolment.enrolment-proof",
+      "text": "Could you show me your proof of enrolment?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p2.mp3",
+      "working_file": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:6a7d74d0259732c6c758ed7fc53d39a4396a4437fd94f1c0f9188d12c234c851",
+      "question_id": "au-university-enrolment.enrolment-proof",
+      "text": "May I have a look at your proof of enrolment?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.p3-fast-mix.mp3",
+      "working_file": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-university-enrolment.enrolment-proof",
+      "text": "Here it is.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.enrolment-proof.response.mp3",
+      "working_file": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af.mp3",
+      "schema_alias": "au-university-enrolment.enrolment-proof.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:74364b1b1ee1219d0fe9d509f945a61528df5956f0cd3eccdbd082379459a287",
+      "question_id": "au-university-enrolment.photo",
+      "text": "We’ll take your photo for your student card now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p1.mp3",
+      "working_file": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:0d27fc6c7cd1460427c2f16ae3c459772585f4cd5167a98e2f7a0a244ba91e24",
+      "question_id": "au-university-enrolment.photo",
+      "text": "We’re going to take your student card photo now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p2.mp3",
+      "working_file": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:bd0de118e4b6d4ce6a5cc9a376301775427ae1abb16a82cade2ced1624590b6f",
+      "question_id": "au-university-enrolment.photo",
+      "text": "Let’s take the photo for your student card now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.p3-fast-mix.mp3",
+      "working_file": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-university-enrolment.photo",
+      "text": "Sure.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.photo.response.mp3",
+      "working_file": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a.mp3",
+      "schema_alias": "au-university-enrolment.photo.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:06a3dbd6b3883c3ed46826841440643722611bfce060a5f3707f0d80324f525d",
+      "question_id": "au-university-enrolment.oshc",
+      "text": "Could you show me your OSHC details?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p1.mp3",
+      "working_file": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:4f6d4428a4d287a78c438c5ee180ddba9d5cd56d8ea55a06335847d15675b726",
+      "question_id": "au-university-enrolment.oshc",
+      "text": "Can I see your overseas student health cover details?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p2.mp3",
+      "working_file": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fbb66a58796c6b5aefabfecf3f6c61760f6b6e89d0e6a09c2b09dcb6916d6959",
+      "question_id": "au-university-enrolment.oshc",
+      "text": "May I check your OSHC information?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.p3-fast-mix.mp3",
+      "working_file": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-university-enrolment.oshc",
+      "text": "Here are my OSHC details.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.oshc.response.mp3",
+      "working_file": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4.mp3",
+      "schema_alias": "au-university-enrolment.oshc.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:04f00475a9367644cc363ce3801d2b52921f97f6c0d75989fd70658e03674400",
+      "question_id": "au-university-enrolment.address",
+      "text": "What’s your address in Australia?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p1.mp3",
+      "working_file": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e127edb342b7809c0c1477250df8e73911716540d23888bfb032b84d94654a83",
+      "question_id": "au-university-enrolment.address",
+      "text": "Could you tell me your Australian address?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p2.mp3",
+      "working_file": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:aba4928ed1c77c77002888447b1f4e5dccc204c15b09a2ad95b248c5ac284cb2",
+      "question_id": "au-university-enrolment.address",
+      "text": "Can I have your current address in Australia?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.p3-fast-mix.mp3",
+      "working_file": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-university-enrolment.address",
+      "text": "It’s on this form.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.address.response.mp3",
+      "working_file": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0.mp3",
+      "schema_alias": "au-university-enrolment.address.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:6f285913c299ea5422c535228ac5ab2209c5dd20971e36840bdd84729d6f8055",
+      "question_id": "au-university-enrolment.orientation",
+      "text": "Orientation starts at ten on Monday morning.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p1.mp3",
+      "working_file": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:92dc08ace29006a67d732ae610d8c0987ba23ed762a8fd04eecf9d6ae3aa90fd",
+      "question_id": "au-university-enrolment.orientation",
+      "text": "Your orientation begins at 10 a.m. on Monday.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p2.mp3",
+      "working_file": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fc5843993bf93c2af438e126e2d7e3aec8caaa01dbd265077869892a742a8b36",
+      "question_id": "au-university-enrolment.orientation",
+      "text": "The orientation starts Monday at ten in the morning.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.p3-fast-mix.mp3",
+      "working_file": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-university-enrolment.orientation",
+      "text": "Monday at ten.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-university-enrolment.orientation.response.mp3",
+      "working_file": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422.mp3",
+      "schema_alias": "au-university-enrolment.orientation.response.mp3"
+    }
+  ]
+}

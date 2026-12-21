@@ -1,0 +1,14 @@
+restaurant-waitlist.party-size.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.party-size: wordIds must be an array
+restaurant-waitlist.reservation.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.reservation: wordIds must be an array
+restaurant-waitlist.write-name.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.write-name: wordIds must be an array
+restaurant-waitlist.estimated-wait.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.estimated-wait.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.estimated-wait: wordIds must be an array
+restaurant-waitlist.stay-nearby.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.stay-nearby.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.stay-nearby: wordIds must be an array
+restaurant-waitlist.counter-seat.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+restaurant-waitlist.counter-seat.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede

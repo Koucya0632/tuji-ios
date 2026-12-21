@@ -1,0 +1,13 @@
+{
+  "status": "unreviewed_proposal",
+  "releaseable": false,
+  "before_sha256": "9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81",
+  "candidate_sha256": "a7b24fc8d65d2338709b4918c71417cea7e7caf4afca7002176d63f19f432fd9",
+  "question_id": "au-job-interview.trial",
+  "source": "https://www.fairwork.gov.au/starting-employment/unpaid-work",
+  "checked_at": "2026-12-18",
+  "rationale": "Official guidance says some unpaid trials can be unlawful and distinguishes circumstances; question does not state whether paid. Candidate prompts checking details, without assuming paid, unpaid or legal status.",
+  "ja_review_candidate": "トライアル勤務に賃金が支払われるかは状況によって異なります。仕事内容と賃金を事前に確認し、Fair Work の案内を参照してください。",
+  "timing": "after answering or skipping to be designed and verified; not an assertion of App support",
+  "scope": "only two explanation strings changed; Japanese separately supplied because current schema cannot carry it; original choices, user decisions, audio unchanged; independent, user and native review pending"
+}

@@ -1,0 +1,28 @@
+import base64,hashlib,json,os,re,subprocess,time,urllib.request,pathlib
+P=pathlib.Path(__file__).resolve().parent;ROOT=P.parents[2];d=json.loads((P/'draft-v3.json').read_text()); old=json.loads((P/'audio-draft-v1-manifest.json').read_text());od=P/'audio-draft-v3-overrides';mf=P/'audio-draft-v3-manifest.json'
+if od.exists() or mf.exists():raise SystemExit('exists, refusing overwrite')
+od.mkdir();key=os.getenv('GOOGLE_TTS_API_KEY','').strip()
+if not key:
+ for line in (ROOT/'tuji-web/.env.local').read_text().splitlines():
+  m=re.match(r'\s*(?:export\s+)?GOOGLE_TTS_API_KEY\s*=\s*(.*)',line)
+  if m:key=m.group(1).strip().strip('"\'');break
+if not key:raise RuntimeError('TTS credential unavailable')
+ids={'first-shift.ask.p2','shift-requests.roster.p3','izakaya-floor-shift.drink.p3','resort-housekeeping-shift.bath.p3'}; by={j['id']:j for j in old['jobs']};
+for s in d['scenes']:
+ for q in s['questions']:
+  for v in q['prompts']:
+   if v['id'] not in ids:continue
+   body={'input':{'text':v['text']},'voice':{'languageCode':'ja-JP','name':'ja-JP-Chirp3-HD-Aoede'},'audioConfig':{'audioEncoding':'MP3'}};req=urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize',data=json.dumps(body).encode(),headers={'Content-Type':'application/json','X-Goog-Api-Key':key})
+   for n in range(3):
+    try:
+     with urllib.request.urlopen(req,timeout=50) as r:raw=base64.b64decode(json.load(r)['audioContent']);break
+    except Exception:
+     if n==2:raise
+     time.sleep(n+2)
+   j=dict(by[v['id']]);j['text']=v['text'];src=od/(v['id']+'.source.mp3');src.write_bytes(raw);dst=od/(v['id']+'.mp3')
+   if v['role']=='review-fast':
+    bed=ROOT/j['ambient_bed'];subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-stream_loop','-1','-i',str(bed),'-filter_complex','[0:a]atempo=1.25,adelay=300|300[voice];[1:a]volume=0.02[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0','-ac','1','-ar','48000','-b:a','192k',str(dst)],check=True);j.update(source_file=str(src.relative_to(P)),source_sha256=hashlib.sha256(raw).hexdigest())
+   else:src.rename(dst)
+   subprocess.run(['ffmpeg','-v','error','-i',str(dst),'-f','null','-'],check=True);j.update(file=str(dst.relative_to(P)),sha256=hashlib.sha256(dst.read_bytes()).hexdigest(),duration_seconds=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(dst)])));by[v['id']]=j
+assert len(ids)==4 and len(by)==128
+mf.write_text(json.dumps({'draft_sha256':hashlib.sha256((P/'draft-v3.json').read_bytes()).hexdigest(),'parent_manifest_sha256':hashlib.sha256((P/'audio-draft-v1-manifest.json').read_bytes()).hexdigest(),'status':'128 個素材仍為候選，未實聽或獨審；除四段替換外沿用 v1。','jobs':list(by.values())},ensure_ascii=False,indent=2)+'\n');print('4 replacements, 128 entries')

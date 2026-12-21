@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 3,
+  "id": "part-time-job-interview",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "part-time-job-interview.start",
+      "goal": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask when you can start work",
+            "zh-Hans": "询问何时可开始工作",
+            "zh-Hant": "詢問何時可開始工作"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask when you finish work",
+            "zh-Hans": "询问何时下班",
+            "zh-Hant": "詢問何時下班"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask when the interview is",
+            "zh-Hans": "询问何时面试",
+            "zh-Hant": "詢問何時面試"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "いつから働けますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "お仕事はいつから始められますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "勤務開始はいつから可能ですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask when you can start work",
+        "zh-Hans": "询问何时可开始工作",
+        "zh-Hant": "詢問何時可開始工作"
+      },
+      "response": {
+        "text": "来週の月曜日からです。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "part-time-job-interview.availability",
+      "goal": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask how many days per week and which days",
+            "zh-Hans": "询问每周可上几天及星期几",
+            "zh-Hant": "詢問每週可上幾天及星期幾"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask which station you live near",
+            "zh-Hans": "询问住在哪一站",
+            "zh-Hant": "詢問住在哪一站"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask about work experience",
+            "zh-Hans": "询问工作经验",
+            "zh-Hant": "詢問工作經驗"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "週に何日、何曜日に働けますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "一週間で何日、何曜日に入れますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "週何日で、入れる曜日はいつですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask how many days per week and which days",
+        "zh-Hans": "询问每周可上几天及星期几",
+        "zh-Hant": "詢問每週可上幾天及星期幾"
+      },
+      "response": {
+        "text": "週二日、火曜日と金曜日です。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "part-time-job-interview.japanese",
+      "goal": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask about Japanese ability",
+            "zh-Hans": "询问日文能力",
+            "zh-Hant": "詢問日文能力"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask about English ability",
+            "zh-Hans": "询问英文程度",
+            "zh-Hant": "詢問英文程度"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask about available workdays",
+            "zh-Hans": "询问可上班日期",
+            "zh-Hant": "詢問可上班日期"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "日本語はどのくらい話せますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "日本語での会話はどの程度できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "日本語での会話はどのくらいできますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask about Japanese ability",
+        "zh-Hans": "询问日文能力",
+        "zh-Hant": "詢問日文能力"
+      },
+      "response": {
+        "text": "日常会話ができます。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "part-time-job-interview.experience",
+      "goal": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask about food-service work experience",
+            "zh-Hans": "询问是否有餐饮店工作经验",
+            "zh-Hant": "詢問是否有餐飲店工作經驗"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you have a uniform",
+            "zh-Hans": "询问有没有制服",
+            "zh-Hant": "詢問有沒有制服"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether you work today",
+            "zh-Hans": "询问今天是否上班",
+            "zh-Hant": "詢問今天是否上班"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "飲食店で働いた経験はありますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "飲食店での勤務経験はありますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "飲食店のお仕事は経験がありますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask about food-service work experience",
+        "zh-Hans": "询问是否有餐饮店工作经验",
+        "zh-Hant": "詢問是否有餐飲店工作經驗"
+      },
+      "response": {
+        "text": "飲食店での経験はありません。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "part-time-job-interview.residence",
+      "goal": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask to see your residence card",
+            "zh-Hans": "请你出示在留卡供确认",
+            "zh-Hant": "請你出示在留卡供確認"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask you to complete a roster",
+            "zh-Hans": "请你填班表",
+            "zh-Hant": "請你填班表"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask for your student ID",
+            "zh-Hans": "请你交学生证",
+            "zh-Hant": "請你交學生證"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "在留カードを見せていただけますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "在留カードを確認してもよろしいですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "在留カードを拝見できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask to see your residence card",
+        "zh-Hans": "请你出示在留卡供确认",
+        "zh-Hant": "請你出示在留卡供確認"
+      },
+      "response": {
+        "text": "はい、こちらです。"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "part-time-job-interview.commute",
+      "goal": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask how you will commute",
+            "zh-Hans": "询问如何通勤",
+            "zh-Hant": "詢問如何通勤"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask your shift time",
+            "zh-Hans": "询问上班时间",
+            "zh-Hant": "詢問上班時間"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask about Japanese ability",
+            "zh-Hans": "询问日文程度",
+            "zh-Hant": "詢問日文程度"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "ここまでは何で来ますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "通勤には何を使いますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "text": "お店まではどうやって通いますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "explanation": {
+        "en": "Ask how you will commute",
+        "zh-Hans": "询问如何通勤",
+        "zh-Hant": "詢問如何通勤"
+      },
+      "response": {
+        "text": "電車で来ます。"
+      },
+      "kind": "listening"
+    }
+  ],
+  "title": {
+    "zh-Hant": "打工面試",
+    "zh-Hans": "打工面试",
+    "en": "A part-time job interview"
+  },
+  "summary": {
+    "zh-Hant": "在日本以應徵者身分，練習理解有關到職時間、班次與經驗的對話與提示。",
+    "zh-Hans": "在日本以应聘者身份，练习理解有关入职时间、班次与经验的对话和提示。",
+    "en": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience."
+  }
+}

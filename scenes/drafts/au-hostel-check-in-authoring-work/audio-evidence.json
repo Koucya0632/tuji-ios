@@ -1,0 +1,244 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:181e499059a515ac88584f8096fe22b7e378f12efa8ff78f9d045f4a0a1c5d42",
+      "question_id": "au-hostel-check-in.passport",
+      "text": "Could I see your passport, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p1.mp3",
+      "working_file": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:44c094cac77e9376476f302a06e558cce69b095f42eaea084906e228e3eb27e7",
+      "question_id": "au-hostel-check-in.passport",
+      "text": "May I see your passport?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p2.mp3",
+      "working_file": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:b2ed80bf19e8a358b55192aefce42a1f7a2a3e8260c9d8842d19280cd3ef1470",
+      "question_id": "au-hostel-check-in.passport",
+      "text": "Can you show me your passport, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.passport-p3.mp3",
+      "working_file": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hostel-check-in.passport",
+      "text": "Here it is.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-response.mp3",
+      "working_file": "8fc25a7fd78f912bfc24a9245ce815650e1e2cc3478d147b1f597e4f5bc2f9a4.mp3",
+      "schema_alias": "au-hostel-check-in.passport.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:99fc600762e629d385736482a20039702b19bfc4973eb1aedd7bc534833f34b4",
+      "question_id": "au-hostel-check-in.key-deposit",
+      "text": "There’s a twenty-dollar deposit for the key card.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p1.mp3",
+      "working_file": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:49e81692496492da037e7168540c2c0a390bf9d036fff421e18d1508dc6dbbca",
+      "question_id": "au-hostel-check-in.key-deposit",
+      "text": "The key card has a twenty-dollar deposit.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p2.mp3",
+      "working_file": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f5eac67519d929de164684de433da5e86b8f94ed6e8e851d77cc8feb93b38a2b",
+      "question_id": "au-hostel-check-in.key-deposit",
+      "text": "We take a twenty-dollar key-card deposit.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.key-deposit-p3.mp3",
+      "working_file": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hostel-check-in.key-deposit",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-response.mp3",
+      "working_file": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611.mp3",
+      "schema_alias": "au-hostel-check-in.key-deposit.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:865de2f38dd9ec35b2d8d09d07582609cff29e8d314eb54b585b122e54b75432",
+      "question_id": "au-hostel-check-in.checkout",
+      "text": "Check-out is at ten a.m.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p1.mp3",
+      "working_file": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1bb6923154e408d4d7ce3becb509ee0b6fecd72dece1a594d2e5dddd1d38675f",
+      "question_id": "au-hostel-check-in.checkout",
+      "text": "You need to check out by ten in the morning.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p2.mp3",
+      "working_file": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:3b72eada3e7c17cd61d596ac2e9904489a6a7f1c25df6b3c3bc618c004474508",
+      "question_id": "au-hostel-check-in.checkout",
+      "text": "Check-out time is ten a.m.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.checkout-p3.mp3",
+      "working_file": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hostel-check-in.checkout",
+      "text": "Ten a.m., thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-response.mp3",
+      "working_file": "85c7bc8558ddcccba2cc85dc8212136b767a8ab59b7c44a4f9d9f9199ad0faef.mp3",
+      "schema_alias": "au-hostel-check-in.checkout.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:07c262c2b2df076ee51f7e73030836855b7bfb1eec04157ee8657dcc625161d5",
+      "question_id": "au-hostel-check-in.bed",
+      "text": "You’re in room four, bottom bunk.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p1.mp3",
+      "working_file": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:952562ed155d32ffc73d886ceb49ff3fd6cdf09c195678515444f31e34e218f9",
+      "question_id": "au-hostel-check-in.bed",
+      "text": "Your bed is the bottom bunk in room four.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p2.mp3",
+      "working_file": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:2eb531645269e6ffbe3e6bba220e8d61ddd625cad5e10ec4b1bec2c1aa5a3a90",
+      "question_id": "au-hostel-check-in.bed",
+      "text": "Room four, bottom bunk is yours.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.bed-p3.mp3",
+      "working_file": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hostel-check-in.bed",
+      "text": "Room four, bottom bunk.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-response.mp3",
+      "working_file": "371a62e8a3b54ed659e5298f527accb35245b7a92f12bbe0baaf776bf64b3c22.mp3",
+      "schema_alias": "au-hostel-check-in.bed.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:16ac006f61757f663b821eb53424dbb942cd360e96ab55e0e3f77088da3287cf",
+      "question_id": "au-hostel-check-in.wifi",
+      "text": "The Wi-Fi password is on the card.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p1.mp3",
+      "working_file": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:69b40862d0bc2564a367977cb8aa186573fcad73e88a8646750c5cb4150f3885",
+      "question_id": "au-hostel-check-in.wifi",
+      "text": "You’ll find the Wi-Fi password on the card.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p2.mp3",
+      "working_file": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f68e83bc5ddc8a236341639128c52c3433f0a0c4cc12bc9440f1175fcb383107",
+      "question_id": "au-hostel-check-in.wifi",
+      "text": "The password for Wi-Fi is on your card.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.wifi-p3.mp3",
+      "working_file": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hostel-check-in.wifi",
+      "text": "Thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-response.mp3",
+      "working_file": "1e0e84d6fad24d642175361f8bdd4abada544578294aff1c0db35bd0797598a1.mp3",
+      "schema_alias": "au-hostel-check-in.wifi.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:45621dc5b556829031eaf8f7e3f3e57a8dc4f19758cc505a06c8bb885beddbc9",
+      "question_id": "au-hostel-check-in.kitchen",
+      "text": "The kitchen closes at ten p.m.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p1.mp3",
+      "working_file": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5389036584c6913c5a6f39235692a3330f9ebc00c05554c614c823401f7b7928",
+      "question_id": "au-hostel-check-in.kitchen",
+      "text": "The kitchen shuts at ten p.m.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p2.mp3",
+      "working_file": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ef8492bf6b630f0d8092213bc0bc0641aecc0b5c86e64fa98c4afad57d2d9891",
+      "question_id": "au-hostel-check-in.kitchen",
+      "text": "The kitchen closes at ten in the evening.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-hostel-check-in.kitchen-p3.mp3",
+      "working_file": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hostel-check-in.kitchen",
+      "text": "Ten p.m., thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-response.mp3",
+      "working_file": "032adcf90f6744aff1366160963e7b95db1d7c90a5bea3dc4763878d63228f49.mp3",
+      "schema_alias": "au-hostel-check-in.kitchen.response.mp3"
+    }
+  ]
+}

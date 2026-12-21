@@ -1,0 +1,4148 @@
+{
+  "source_directory": "jp-izakaya-floor-realistic-2026-12-04",
+  "source_data_sha256": "cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "26e30da74db6c8d1fecd932ac26181e88c5e5ceaca5db913699266af4294dea4",
+      "dish.png": "7f02caa4d5a76ce5bf339799f0dbfb47dd4b5f4bc9382971a1a591d9eb7c06e1",
+      "handoff.png": "bd72c97b63105bd4c6f0e7275db55a029c80045610c7cd55e9c5437bbd329a2e",
+      "index.html": "088110fa40dcfd3dbba489e242c69807eba59b044eda76b48719a8f92507c407",
+      "app.js": "f47e0e2cb1ca076dc3ec0c3847e4efac2260bf722c66cf43de7eaf2d1d73a7ca",
+      "data.json": "cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073"
+    },
+    "versions": {
+      "izakaya-floor-shift.drink": "d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2",
+      "izakaya-floor-shift.extra": "7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1",
+      "izakaya-floor-shift.plates": "b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2",
+      "izakaya-floor-shift.water": "d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51",
+      "izakaya-floor-shift.wrong": "093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890",
+      "izakaya-floor-shift.bill": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+      "izakaya-floor-shift.deliver": "bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5"
+    }
+  },
+  "manifest_sha256": "21e97b38b20240634e2187ec367ae9990a3a7eb5613913bc0f49b928ad312e89",
+  "source_readme": "# 日本居酒屋外場：隔離實景審稿候選 v1\n\n七題均在 `../review-intake-2026-12-04-0025/` 固定快照及原始匯出找到唯一同版可採用，沿用 28 段音檔。新視覺尚待獨立審查及使用者確認；本頁並列題前及答後僅供審稿，並非正式練習的防洩答時序。使用獨立 localStorage 鍵 `tuji-jp-izakaya-floor-realistic-2026-12-04-v1`，舊頁、既有意見及 App 均未修改。\n\n逐題核對：\n\n- drink：客人說話、桌面空白，未顯示生啤或數量。\n- extra：同一中性畫面，不顯示毛豆、份數或追加／取消動作。\n- plates：不顯示小盤、菜單或結帳提示。\n- water：不顯示水、冰、茶或啤酒。\n- wrong：桌上唯一已送上的料理可對應「これ」；客人無指責、拒絕或品嚐動作，不預先判定是否點過。\n- bill：顧客中性發話，不顯示帳單或付款動作。\n- deliver：主管把一盤料理交給學習者，目的地桌號或返回廚房均未顯示；已確認菜品的前提由題前文字交代。\n\n圖像均為虛構，transparent_background=false：\n\n- 共用圖 `background.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-78d288ea-0018-4941-a3e8-bb458c4a9960.png`，SHA-256 `26e30da74db6c8d1fecd932ac26181e88c5e5ceaca5db913699266af4294dea4`。\n- 已上菜 `dish.png`：參照共用圖編輯，來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-4dc46b4c-da84-4f2d-a73c-53dafebc4929.png`，SHA-256 `7f02caa4d5a76ce5bf339799f0dbfb47dd4b5f4bc9382971a1a591d9eb7c06e1`。\n- 店長交菜 `handoff.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-3e437e05-4ff0-42f1-a6f6-8779d30ec0ee.png`，SHA-256 `bd72c97b63105bd4c6f0e7275db55a029c80045610c7cd55e9c5437bbd329a2e`。\n\n`python3 test.py` 核對七題原欄位、28 音 HTTP SHA 與 manifest；隔離 Chrome 驗證七題圖像與播放器載入、播放器互斥及切題停播。未在正式 App 或實機測試。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-izakaya-floor-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0';\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){let q=data.questions[Number($('question').value)],v=$('view');v.querySelectorAll('audio').forEach(x=>{x.pause();try{x.currentTime=0}catch(_){}});v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=type==='wrong'?'dish.png':type==='deliver'?'handoff.png':'background.png';img.alt=type==='wrong'?'虛構居酒屋顧客與一盤已送上的料理。':type==='deliver'?'虛構居酒屋店長交付一盤料理。':'虛構居酒屋顧客。';pic.append(img);let arrow=null;\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let src=rt['原題資料']||rt;let displayed={'三種問法':rt['三種問法']||(src.prompts||[]).map(x=>x.text),'選項':rt['選項']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,(src.learner_facing?.[l]?.choices||[]).map(c=>c.text)])),'答後個案與回應':rt['答後個案與回應']||Object.fromEntries(['zh-Hant','zh-Hans','en'].map(l=>[l,src.learner_facing?.[l]?.after_feedback||''])),'回應':src.short_response};show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));let active=null;q.audio.forEach((x,i)=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.addEventListener('play',()=>{active=el;v.querySelectorAll('audio').forEach(other=>{if(other!==el){other.pause();try{other.currentTime=0}catch(_){}}});if(arrow)arrow.hidden=i>=3});for(const event of ['pause','ended','error'])el.addEventListener(event,()=>{if(arrow&&active===el){arrow.hidden=true;active=null}});el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p',q.audio.length?'已確認的音檔不因新畫面要求重聽。':'本題為讀畫面題，不含音檔。')); v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-izakaya-floor-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-izakaya-floor-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-izakaya-floor-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==7)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本居酒屋外場｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.bus-label{position:absolute;background:#fff;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;color:#142b2b;font-size:clamp(11px,1.5vw,15px);font-weight:700}.front-door{left:17%;top:25%;transform:translateX(-50%)}.middle-door{left:59%;top:25%;transform:translateX(-50%)}.pointer{position:absolute;left:70%;top:45%;background:#fff;border:2px solid #a71919;color:#a71919;border-radius:5px;padding:.2rem .4rem;font-weight:700;font-size:clamp(15px,2vw,22px)}.train-pointer{left:48%;top:15%}.stairs-pointer{left:80%;top:29%}.moving{position:absolute;left:3%;bottom:4%;background:white;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;font-weight:700}.screens{overflow-x:auto}.screens img{min-width:650px;max-width:none}.after-scene{padding:1rem;border:1px solid #78948a;border-radius:8px}.mock-object{display:inline-block;padding:.6rem;border:2px solid #245c54;border-radius:6px;background:#fff;color:#122b2b;font-weight:bold}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本居酒屋外場｜實景風格候選</h1><p>虛構日本居酒屋；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "8c8234a75f91acb0b8417955b2f5e07a32dee5b85ce4353cfd132a0064378ee5",
+  "normalized_working_text": "# izakaya-floor-shift：逐題內容工作稿\n\n**非正式格式、不可發布；含答案、非盲測。** 固定實景題級收件，不能推每一語言、音軌、素材權利或實機已驗。題前與答後必須分開，歷史版本不可覆蓋較新決定。\n\n來源 `jp-izakaya-floor-realistic-2026-12-04/data.json` SHA `cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073`；使用者原始匯出 SHA `d810ee63f0e7d6e0c75296365962a1718c3a208733449e76d8a150409bd8827d`；收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`；圖片與頁面 manifest SHA `21e97b38b20240634e2187ec367ae9990a3a7eb5613913bc0f49b928ad312e89`。圖片未複製，權利與 UI 尚未完成。\n\n## izakaya-floor-shift.drink\n\n- 收件題版 `d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2`；來源版本 `cc2dbe2a085e5a377f713682550b204bf24856c65caf4e5c8d83d3de61ad11f5`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are serving tables; a customer is ordering a drink.\", \"zh-Hans\": \"你是外场店员，客人准备点饮料。\", \"zh-Hant\": \"你是外場店員，客人準備點飲料。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"A customer orders one draft beer\"}, {\"id\": \"b\", \"text\": \"A customer asks for water\"}, {\"id\": \"c\", \"text\": \"A customer asks to pay\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"客人点一杯生啤酒\"}, {\"id\": \"b\", \"text\": \"客人要一杯冰水\"}, {\"id\": \"c\", \"text\": \"客人要结帐\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"客人點一杯生啤酒\"}, {\"id\": \"b\", \"text\": \"客人要一杯冰水\"}, {\"id\": \"c\", \"text\": \"客人要結帳\"}]}\n- 答後三語解說：{\"en\": \"A customer orders one draft beer\", \"zh-Hans\": \"客人点一杯生啤酒\", \"zh-Hant\": \"客人點一杯生啤酒\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"生ビールを一つですね。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 生ビールを一つください。\", \"sha256\": \"1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94\", \"text\": \"生ビールを一つください。\"}, {\"label\": \"review 生ビール、一つお願いします。\", \"sha256\": \"314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c\", \"text\": \"生ビール、一つお願いします。\"}, {\"label\": \"review-fast 生ビールを一つお願いします。\", \"sha256\": \"1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d\", \"text\": \"生ビールを一つお願いします。\"}, {\"label\": \"回應\", \"sha256\": \"f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b\", \"text\": \"生ビールを一つですね。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## izakaya-floor-shift.extra\n\n- 收件題版 `7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1`；來源版本 `9246285af2f90f9b9952c3117ebc1d1f9cb1c17d08aad7d345b83fd55780d21d`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are serving tables; a customer places an order.\", \"zh-Hans\": \"你是外场店员，客人向你点餐。\", \"zh-Hant\": \"你是外場店員，客人向你點餐。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Add one serving of edamame\"}, {\"id\": \"b\", \"text\": \"Cancel edamame\"}, {\"id\": \"c\", \"text\": \"Add two servings of edamame\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"追加一份毛豆\"}, {\"id\": \"b\", \"text\": \"取消毛豆\"}, {\"id\": \"c\", \"text\": \"追加两份毛豆\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"追加一份毛豆\"}, {\"id\": \"b\", \"text\": \"取消毛豆\"}, {\"id\": \"c\", \"text\": \"追加兩份毛豆\"}]}\n- 答後三語解說：{\"en\": \"Add one serving of edamame\", \"zh-Hans\": \"追加一份毛豆\", \"zh-Hant\": \"追加一份毛豆\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"枝豆をもう一つですね。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 枝豆をもう一つください。\", \"sha256\": \"460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803\", \"text\": \"枝豆をもう一つください。\"}, {\"label\": \"review 枝豆を一つ追加でお願いします。\", \"sha256\": \"03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9\", \"text\": \"枝豆を一つ追加でお願いします。\"}, {\"label\": \"review-fast 枝豆、もう一皿お願いします。\", \"sha256\": \"f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391\", \"text\": \"枝豆、もう一皿お願いします。\"}, {\"label\": \"回應\", \"sha256\": \"524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc\", \"text\": \"枝豆をもう一つですね。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## izakaya-floor-shift.plates\n\n- 收件題版 `b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2`；來源版本 `657dc0bd0e92cf75245c482215ab75befb44ee148bd4e529b7318afcd26bb4b3`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are serving tables; a customer asks for an item.\", \"zh-Hans\": \"你是外场店员，客人向你提出用品需求。\", \"zh-Hant\": \"你是外場店員，客人向你提出用品需求。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"The customer asks for small sharing plates\"}, {\"id\": \"b\", \"text\": \"The customer asks for a menu\"}, {\"id\": \"c\", \"text\": \"The customer asks to pay\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"客人要分食用小盘\"}, {\"id\": \"b\", \"text\": \"客人要菜单\"}, {\"id\": \"c\", \"text\": \"客人要结帐\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"客人要分食用小盤\"}, {\"id\": \"b\", \"text\": \"客人要菜單\"}, {\"id\": \"c\", \"text\": \"客人要結帳\"}]}\n- 答後三語解說：{\"en\": \"The customer asks for small sharing plates\", \"zh-Hans\": \"客人要分食用小盘\", \"zh-Hant\": \"客人要分食用小盤\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"かしこまりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 取り皿をください。\", \"sha256\": \"8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d\", \"text\": \"取り皿をください。\"}, {\"label\": \"review 取り皿をお願いします。\", \"sha256\": \"ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d\", \"text\": \"取り皿をお願いします。\"}, {\"label\": \"review-fast 取り皿をもらえますか。\", \"sha256\": \"f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983\", \"text\": \"取り皿をもらえますか。\"}, {\"label\": \"回應\", \"sha256\": \"73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc\", \"text\": \"かしこまりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## izakaya-floor-shift.water\n\n- 收件題版 `d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51`；來源版本 `cca8daf54cbf4413cf4e7e075eaeaebd9569cb607d44d0dcce18d6286e284c5b`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are serving tables; a customer requests a drink.\", \"zh-Hans\": \"你是外场店员，客人向你提出饮料需求。\", \"zh-Hant\": \"你是外場店員，客人向你提出飲料需求。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"The customer asks for water with ice\"}, {\"id\": \"b\", \"text\": \"The customer asks for hot tea\"}, {\"id\": \"c\", \"text\": \"The customer asks for beer\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"客人要加冰块的水\"}, {\"id\": \"b\", \"text\": \"客人要热茶\"}, {\"id\": \"c\", \"text\": \"客人要啤酒\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"客人要加冰塊的水\"}, {\"id\": \"b\", \"text\": \"客人要熱茶\"}, {\"id\": \"c\", \"text\": \"客人要啤酒\"}]}\n- 答後三語解說：{\"en\": \"The customer asks for water with ice\", \"zh-Hans\": \"客人要加冰块的水\", \"zh-Hant\": \"客人要加冰塊的水\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"かしこまりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first 氷入りのお水をください。\", \"sha256\": \"b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d\", \"text\": \"氷入りのお水をください。\"}, {\"label\": \"review お水に氷を入れてください。\", \"sha256\": \"422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959\", \"text\": \"お水に氷を入れてください。\"}, {\"label\": \"review-fast 氷を入れたお水をお願いします。\", \"sha256\": \"03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94\", \"text\": \"氷を入れたお水をお願いします。\"}, {\"label\": \"回應\", \"sha256\": \"73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc\", \"text\": \"かしこまりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## izakaya-floor-shift.wrong\n\n- 收件題版 `093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890`；來源版本 `f4f7e553395e28486348ee81ad4e33d998279abc376b25731c2b469120bef58c`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You deliver a dish and the customer responds.\", \"zh-Hans\": \"你送上一道菜，客人向你反映。\", \"zh-Hant\": \"你送上一道菜，客人向你反映。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"The customer says they did not order this dish\"}, {\"id\": \"b\", \"text\": \"The customer says the dish is delicious\"}, {\"id\": \"c\", \"text\": \"The customer asks for another serving\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"客人说这道菜没有点\"}, {\"id\": \"b\", \"text\": \"客人说菜很好吃\"}, {\"id\": \"c\", \"text\": \"客人要再加一份\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"客人說這道菜沒有點\"}, {\"id\": \"b\", \"text\": \"客人說菜很好吃\"}, {\"id\": \"c\", \"text\": \"客人要再加一份\"}]}\n- 答後三語解說：{\"en\": \"The customer says they did not order this dish\", \"zh-Hans\": \"客人说这道菜没有点\", \"zh-Hant\": \"客人說這道菜沒有點\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"確認いたします。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first これ、頼んでいません。\", \"sha256\": \"4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f\", \"text\": \"これ、頼んでいません。\"}, {\"label\": \"review この料理は注文していないです。\", \"sha256\": \"4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b\", \"text\": \"この料理は注文していないです。\"}, {\"label\": \"review-fast こちらは頼んでいないんですが。\", \"sha256\": \"a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0\", \"text\": \"こちらは頼んでいないんですが。\"}, {\"label\": \"回應\", \"sha256\": \"29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8\", \"text\": \"確認いたします。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## izakaya-floor-shift.bill\n\n- 收件題版 `f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57`；來源版本 `70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"You are serving tables; a customer speaks to you.\", \"zh-Hans\": \"你是外场店员，客人向你说话。\", \"zh-Hant\": \"你是外場店員，客人向你說話。\"}\n- 三語選項（受審外層優先）：[\"客人要求結帳 / 客人要求換座位 / 客人要求菜單\", \"客人要求结帐 / 客人要求换座位 / 客人要求菜单\", \"The customer asks for the bill / The customer asks to change seats / The customer asks for the menu\"]\n- 答後三語解說：{\"en\": \"The customer asks for the bill\", \"zh-Hans\": \"客人要求结帐\", \"zh-Hant\": \"客人要求結帳\"}\n- **可證歷史正選 ID（僅內部）：`a`。** 受審外層選項與內層三語 stable ID 清單逐字一致；同版收件及來源 ID 證據見 `jp-bill-bath-choice-ids-2026-12-17.json`。不得題前顯示。\n- 回應：\"かしこまりました。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first お会計をお願いします。\", \"sha256\": \"c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd\", \"text\": \"お会計をお願いします。\"}, {\"label\": \"review お勘定をお願いします。\", \"sha256\": \"14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd\", \"text\": \"お勘定をお願いします。\"}, {\"label\": \"review-fast すみません、お会計をお願いします。\", \"sha256\": \"a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed\", \"text\": \"すみません、お会計をお願いします。\"}, {\"label\": \"回應\", \"sha256\": \"24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b\", \"text\": \"かしこまりました。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## izakaya-floor-shift.deliver\n\n- 收件題版 `bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5`；來源版本 `aa17c3a51c914dc700da5c9d107bbf8994eae32fb009f98a5e7724254f19f40c`，題級可採用，不推逐語審查。\n- 題前：{\"en\": \"The manager hands you a checked dish.\", \"zh-Hans\": \"店长把一盘已确认的菜交给你。\", \"zh-Hant\": \"店長把一盤已確認的菜交給你。\"}\n- 三語選項（受審外層優先）：{\"en\": [{\"id\": \"a\", \"text\": \"Take the dish to table three\"}, {\"id\": \"b\", \"text\": \"Take the dish to table two\"}, {\"id\": \"c\", \"text\": \"Return the dish to the kitchen\"}], \"zh-Hans\": [{\"id\": \"a\", \"text\": \"把菜送到三号桌\"}, {\"id\": \"b\", \"text\": \"把菜送到二号桌\"}, {\"id\": \"c\", \"text\": \"把菜放回厨房\"}], \"zh-Hant\": [{\"id\": \"a\", \"text\": \"把菜送到三號桌\"}, {\"id\": \"b\", \"text\": \"把菜送到二號桌\"}, {\"id\": \"c\", \"text\": \"把菜放回廚房\"}]}\n- 答後三語解說：{\"en\": \"Take the dish to table three\", \"zh-Hans\": \"把菜送到三号桌\", \"zh-Hant\": \"把菜送到三號桌\"}\n- 來源內部正選 ID：`a`。\n- 回應：\"三番テーブルですね。\"\n- 答後內部狀態（非真實完成）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 三問法與音軌（文字及 SHA；不表示播放或權利驗收）：[{\"label\": \"first この料理を三番テーブルに運んでください。\", \"sha256\": \"e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17\", \"text\": \"この料理を三番テーブルに運んでください。\"}, {\"label\": \"review これ、三番テーブルにお願いします。\", \"sha256\": \"7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df\", \"text\": \"これ、三番テーブルにお願いします。\"}, {\"label\": \"review-fast この料理、三番へ持っていってください。\", \"sha256\": \"d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad\", \"text\": \"この料理、三番へ持っていってください。\"}, {\"label\": \"回應\", \"sha256\": \"3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584\", \"text\": \"三番テーブルですね。\"}]\n- 圖片來源及 SHA：見本稿附錄；不代表圖片已複製、獲授權或可提前顯示。\n\n## 圖片與來源檔案固定證據\n\n以下清冊僅提供版本及 SHA，未將媒體納入本工作樹：\n\n```json\n{\n  \"background.png\": \"26e30da74db6c8d1fecd932ac26181e88c5e5ceaca5db913699266af4294dea4\",\n  \"dish.png\": \"7f02caa4d5a76ce5bf339799f0dbfb47dd4b5f4bc9382971a1a591d9eb7c06e1\",\n  \"handoff.png\": \"bd72c97b63105bd4c6f0e7275db55a029c80045610c7cd55e9c5437bbd329a2e\",\n  \"index.html\": \"088110fa40dcfd3dbba489e242c69807eba59b044eda76b48719a8f92507c407\",\n  \"app.js\": \"f47e0e2cb1ca076dc3ec0c3847e4efac2260bf722c66cf43de7eaf2d1d73a7ca\",\n  \"data.json\": \"cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073\"\n}\n```\n\n未決的母語、時序、防洩答、無障礙、真 UI 與媒體權利須完成；同版題級採用不代替這些工作。\n",
+  "staging_scene_sha256": "f56a11c17b9b277435d3942ebfad820472efd6922b58152164225dd4415ca525",
+  "questions": [
+    {
+      "id": "izakaya-floor-shift.drink",
+      "version_sha256": "d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2",
+      "source_version": "cc2dbe2a085e5a377f713682550b204bf24856c65caf4e5c8d83d3de61ad11f5",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.drink",
+        "version_sha256": "d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2",
+        "source_version": "cc2dbe2a085e5a377f713682550b204bf24856c65caf4e5c8d83d3de61ad11f5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:20.177Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "A customer orders one draft beer",
+          "before": "You are serving tables; a customer is ordering a drink.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "A customer orders one draft beer"
+            },
+            {
+              "id": "b",
+              "text": "A customer asks for water"
+            },
+            {
+              "id": "c",
+              "text": "A customer asks to pay"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "客人点一杯生啤酒",
+          "before": "你是外场店员，客人准备点饮料。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人点一杯生啤酒"
+            },
+            {
+              "id": "b",
+              "text": "客人要一杯冰水"
+            },
+            {
+              "id": "c",
+              "text": "客人要结帐"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "客人點一杯生啤酒",
+          "before": "你是外場店員，客人準備點飲料。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人點一杯生啤酒"
+            },
+            {
+              "id": "b",
+              "text": "客人要一杯冰水"
+            },
+            {
+              "id": "c",
+              "text": "客人要結帳"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [
+            "draft-beer"
+          ],
+          "candidate_word": {
+            "draft-beer": "生ビール"
+          },
+          "learning": "zh-ja",
+          "status": "生ビール 主詞直接匹配；待獨立審核與圖片/權益確認"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "A customer orders one draft beer",
+            "before": "You are serving tables; a customer is ordering a drink.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "A customer orders one draft beer"
+              },
+              {
+                "id": "b",
+                "text": "A customer asks for water"
+              },
+              {
+                "id": "c",
+                "text": "A customer asks to pay"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人点一杯生啤酒",
+            "before": "你是外场店员，客人准备点饮料。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人点一杯生啤酒"
+              },
+              {
+                "id": "b",
+                "text": "客人要一杯冰水"
+              },
+              {
+                "id": "c",
+                "text": "客人要结帐"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人點一杯生啤酒",
+            "before": "你是外場店員，客人準備點飲料。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人點一杯生啤酒"
+              },
+              {
+                "id": "b",
+                "text": "客人要一杯冰水"
+              },
+              {
+                "id": "c",
+                "text": "客人要結帳"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "客人點一杯生啤酒",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.drink.p1.mp3",
+            "audio_sha256": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+            "id": "izakaya-floor-shift.drink.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "生ビールを一つください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.drink.p2.mp3",
+            "audio_sha256": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+            "id": "izakaya-floor-shift.drink.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "生ビール、一つお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+            "audio_path": "fast-mix-v5/izakaya-floor-shift.drink.p3.mp3",
+            "audio_sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+            "id": "izakaya-floor-shift.drink.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "生ビールを一つお願いします。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "izakaya-floor-shift.drink",
+        "response_audio_path": "audio-draft-v1/izakaya-floor-shift.drink.response.mp3",
+        "response_audio_sha256": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "生ビールを一つですね。",
+        "situation_internal": "你是外場店員；客人已準備點飲料。",
+        "speaker": "客人",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.drink",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "A customer orders one draft beer",
+            "before": "You are serving tables; a customer is ordering a drink.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "A customer orders one draft beer"
+              },
+              {
+                "id": "b",
+                "text": "A customer asks for water"
+              },
+              {
+                "id": "c",
+                "text": "A customer asks to pay"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人点一杯生啤酒",
+            "before": "你是外场店员，客人准备点饮料。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人点一杯生啤酒"
+              },
+              {
+                "id": "b",
+                "text": "客人要一杯冰水"
+              },
+              {
+                "id": "c",
+                "text": "客人要结帐"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人點一杯生啤酒",
+            "before": "你是外場店員，客人準備點飲料。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人點一杯生啤酒"
+              },
+              {
+                "id": "b",
+                "text": "客人要一杯冰水"
+              },
+              {
+                "id": "c",
+                "text": "客人要結帳"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 生ビールを一つください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.p1.mp3",
+            "sha256": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+            "transcript_verified": "生ビールを一つください。",
+            "url": "/media/1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94"
+          },
+          {
+            "label": "review 生ビール、一つお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.p2.mp3",
+            "sha256": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+            "transcript_verified": "生ビール、一つお願いします。",
+            "url": "/media/314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c"
+          },
+          {
+            "label": "review-fast 生ビールを一つお願いします。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.drink.p3.mp3",
+            "sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+            "transcript_verified": "生ビールを一つお願いします。",
+            "url": "/media/1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.response.mp3",
+            "sha256": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+            "transcript_verified": "生ビールを一つですね。",
+            "url": "/media/f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [
+              "draft-beer"
+            ],
+            "candidate_word": {
+              "draft-beer": "生ビール"
+            },
+            "learning": "zh-ja",
+            "status": "生ビール 主詞直接匹配；待獨立審核與圖片/權益確認"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "A customer orders one draft beer",
+              "before": "You are serving tables; a customer is ordering a drink.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "A customer orders one draft beer"
+                },
+                {
+                  "id": "b",
+                  "text": "A customer asks for water"
+                },
+                {
+                  "id": "c",
+                  "text": "A customer asks to pay"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "客人点一杯生啤酒",
+              "before": "你是外场店员，客人准备点饮料。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人点一杯生啤酒"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要一杯冰水"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要结帐"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "客人點一杯生啤酒",
+              "before": "你是外場店員，客人準備點飲料。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人點一杯生啤酒"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要一杯冰水"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要結帳"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "客人點一杯生啤酒",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.drink.p1.mp3",
+              "audio_sha256": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+              "id": "izakaya-floor-shift.drink.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "生ビールを一つください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.drink.p2.mp3",
+              "audio_sha256": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+              "id": "izakaya-floor-shift.drink.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "生ビール、一つお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.drink.p3.mp3",
+              "audio_sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+              "id": "izakaya-floor-shift.drink.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "生ビールを一つお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.drink",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.drink.response.mp3",
+          "response_audio_sha256": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "生ビールを一つですね。",
+          "situation_internal": "你是外場店員；客人已準備點飲料。",
+          "speaker": "客人",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "cc2dbe2a085e5a377f713682550b204bf24856c65caf4e5c8d83d3de61ad11f5",
+        "version_sha256": "d6fd91ce02d7db877a51219b8a275f265121b0294529f0c6300f2a9b559399d2"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "A customer orders one draft beer",
+              "zh-Hans": "客人点一杯生啤酒",
+              "zh-Hant": "客人點一杯生啤酒"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "A customer asks for water",
+              "zh-Hans": "客人要一杯冰水",
+              "zh-Hant": "客人要一杯冰水"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "A customer asks to pay",
+              "zh-Hans": "客人要结帐",
+              "zh-Hant": "客人要結帳"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are serving tables; a customer is ordering a drink.",
+          "zh-Hans": "你是外场店员，客人准备点饮料。",
+          "zh-Hant": "你是外場店員，客人準備點飲料。"
+        },
+        "id": "izakaya-floor-shift.drink",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "生ビールを一つください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "生ビール、一つお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "生ビールを一つお願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "生ビールを一つですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are serving tables; a customer is ordering a drink.",
+            "zh-Hans": "你是外场店员，客人准备点饮料。",
+            "zh-Hant": "你是外場店員，客人準備點飲料。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.drink",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.drink.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.drink.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/0/audio/3",
+              "audio_sha256": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/0/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "生ビールを一つですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "izakaya-floor-shift.extra",
+      "version_sha256": "7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1",
+      "source_version": "9246285af2f90f9b9952c3117ebc1d1f9cb1c17d08aad7d345b83fd55780d21d",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.extra",
+        "version_sha256": "7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1",
+        "source_version": "9246285af2f90f9b9952c3117ebc1d1f9cb1c17d08aad7d345b83fd55780d21d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:37.542Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Add one serving of edamame",
+          "before": "You are serving tables; a customer places an order.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Add one serving of edamame"
+            },
+            {
+              "id": "b",
+              "text": "Cancel edamame"
+            },
+            {
+              "id": "c",
+              "text": "Add two servings of edamame"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "追加一份毛豆",
+          "before": "你是外场店员，客人向你点餐。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "追加一份毛豆"
+            },
+            {
+              "id": "b",
+              "text": "取消毛豆"
+            },
+            {
+              "id": "c",
+              "text": "追加两份毛豆"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "追加一份毛豆",
+          "before": "你是外場店員，客人向你點餐。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "追加一份毛豆"
+            },
+            {
+              "id": "b",
+              "text": "取消毛豆"
+            },
+            {
+              "id": "c",
+              "text": "追加兩份毛豆"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Add one serving of edamame",
+            "before": "You are serving tables; a customer places an order.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Add one serving of edamame"
+              },
+              {
+                "id": "b",
+                "text": "Cancel edamame"
+              },
+              {
+                "id": "c",
+                "text": "Add two servings of edamame"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "追加一份毛豆",
+            "before": "你是外场店员，客人向你点餐。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "追加一份毛豆"
+              },
+              {
+                "id": "b",
+                "text": "取消毛豆"
+              },
+              {
+                "id": "c",
+                "text": "追加两份毛豆"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "追加一份毛豆",
+            "before": "你是外場店員，客人向你點餐。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "追加一份毛豆"
+              },
+              {
+                "id": "b",
+                "text": "取消毛豆"
+              },
+              {
+                "id": "c",
+                "text": "追加兩份毛豆"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "追加一份毛豆",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.extra.p1.mp3",
+            "audio_sha256": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+            "id": "izakaya-floor-shift.extra.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "枝豆をもう一つください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.extra.p2.mp3",
+            "audio_sha256": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+            "id": "izakaya-floor-shift.extra.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "枝豆を一つ追加でお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+            "audio_path": "fast-mix-v5/izakaya-floor-shift.extra.p3.mp3",
+            "audio_sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+            "id": "izakaya-floor-shift.extra.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "枝豆、もう一皿お願いします。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "izakaya-floor-shift.extra",
+        "response_audio_path": "audio-draft-v1/izakaya-floor-shift.extra.response.mp3",
+        "response_audio_sha256": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "枝豆をもう一つですね。",
+        "situation_internal": "你是外場店員；客人追加一份毛豆。",
+        "speaker": "客人",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.extra",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Add one serving of edamame",
+            "before": "You are serving tables; a customer places an order.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Add one serving of edamame"
+              },
+              {
+                "id": "b",
+                "text": "Cancel edamame"
+              },
+              {
+                "id": "c",
+                "text": "Add two servings of edamame"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "追加一份毛豆",
+            "before": "你是外场店员，客人向你点餐。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "追加一份毛豆"
+              },
+              {
+                "id": "b",
+                "text": "取消毛豆"
+              },
+              {
+                "id": "c",
+                "text": "追加两份毛豆"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "追加一份毛豆",
+            "before": "你是外場店員，客人向你點餐。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "追加一份毛豆"
+              },
+              {
+                "id": "b",
+                "text": "取消毛豆"
+              },
+              {
+                "id": "c",
+                "text": "追加兩份毛豆"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 枝豆をもう一つください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.p1.mp3",
+            "sha256": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+            "transcript_verified": "枝豆をもう一つください。",
+            "url": "/media/460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803"
+          },
+          {
+            "label": "review 枝豆を一つ追加でお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.p2.mp3",
+            "sha256": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+            "transcript_verified": "枝豆を一つ追加でお願いします。",
+            "url": "/media/03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9"
+          },
+          {
+            "label": "review-fast 枝豆、もう一皿お願いします。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.extra.p3.mp3",
+            "sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+            "transcript_verified": "枝豆、もう一皿お願いします。",
+            "url": "/media/f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.response.mp3",
+            "sha256": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+            "transcript_verified": "枝豆をもう一つですね。",
+            "url": "/media/524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Add one serving of edamame",
+              "before": "You are serving tables; a customer places an order.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Add one serving of edamame"
+                },
+                {
+                  "id": "b",
+                  "text": "Cancel edamame"
+                },
+                {
+                  "id": "c",
+                  "text": "Add two servings of edamame"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "追加一份毛豆",
+              "before": "你是外场店员，客人向你点餐。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "追加一份毛豆"
+                },
+                {
+                  "id": "b",
+                  "text": "取消毛豆"
+                },
+                {
+                  "id": "c",
+                  "text": "追加两份毛豆"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "追加一份毛豆",
+              "before": "你是外場店員，客人向你點餐。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "追加一份毛豆"
+                },
+                {
+                  "id": "b",
+                  "text": "取消毛豆"
+                },
+                {
+                  "id": "c",
+                  "text": "追加兩份毛豆"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "追加一份毛豆",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.extra.p1.mp3",
+              "audio_sha256": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+              "id": "izakaya-floor-shift.extra.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "枝豆をもう一つください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.extra.p2.mp3",
+              "audio_sha256": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+              "id": "izakaya-floor-shift.extra.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "枝豆を一つ追加でお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.extra.p3.mp3",
+              "audio_sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+              "id": "izakaya-floor-shift.extra.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "枝豆、もう一皿お願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.extra",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.extra.response.mp3",
+          "response_audio_sha256": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "枝豆をもう一つですね。",
+          "situation_internal": "你是外場店員；客人追加一份毛豆。",
+          "speaker": "客人",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "9246285af2f90f9b9952c3117ebc1d1f9cb1c17d08aad7d345b83fd55780d21d",
+        "version_sha256": "7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Add one serving of edamame",
+              "zh-Hans": "追加一份毛豆",
+              "zh-Hant": "追加一份毛豆"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Cancel edamame",
+              "zh-Hans": "取消毛豆",
+              "zh-Hant": "取消毛豆"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Add two servings of edamame",
+              "zh-Hans": "追加两份毛豆",
+              "zh-Hant": "追加兩份毛豆"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are serving tables; a customer places an order.",
+          "zh-Hans": "你是外场店员，客人向你点餐。",
+          "zh-Hant": "你是外場店員，客人向你點餐。"
+        },
+        "id": "izakaya-floor-shift.extra",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "枝豆をもう一つください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "枝豆を一つ追加でお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "枝豆、もう一皿お願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "枝豆をもう一つですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are serving tables; a customer places an order.",
+            "zh-Hans": "你是外场店员，客人向你点餐。",
+            "zh-Hant": "你是外場店員，客人向你點餐。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.extra",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.extra.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.extra.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/1/audio/3",
+              "audio_sha256": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/1/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "枝豆をもう一つですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "izakaya-floor-shift.plates",
+      "version_sha256": "b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2",
+      "source_version": "657dc0bd0e92cf75245c482215ab75befb44ee148bd4e529b7318afcd26bb4b3",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.plates",
+        "version_sha256": "b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2",
+        "source_version": "657dc0bd0e92cf75245c482215ab75befb44ee148bd4e529b7318afcd26bb4b3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:48.076Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "The customer asks for small sharing plates",
+          "before": "You are serving tables; a customer asks for an item.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The customer asks for small sharing plates"
+            },
+            {
+              "id": "b",
+              "text": "The customer asks for a menu"
+            },
+            {
+              "id": "c",
+              "text": "The customer asks to pay"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "客人要分食用小盘",
+          "before": "你是外场店员，客人向你提出用品需求。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人要分食用小盘"
+            },
+            {
+              "id": "b",
+              "text": "客人要菜单"
+            },
+            {
+              "id": "c",
+              "text": "客人要结帐"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "客人要分食用小盤",
+          "before": "你是外場店員，客人向你提出用品需求。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人要分食用小盤"
+            },
+            {
+              "id": "b",
+              "text": "客人要菜單"
+            },
+            {
+              "id": "c",
+              "text": "客人要結帳"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [
+            "plate"
+          ],
+          "candidate_word": {
+            "plate": "お皿"
+          },
+          "learning": "zh-ja",
+          "status": "お皿為一般盤子，取り皿為分食小盤；僅畫面確有盤子時作器具語境候選，不代表完整詞義；待獨審"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "The customer asks for small sharing plates",
+            "before": "You are serving tables; a customer asks for an item.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The customer asks for small sharing plates"
+              },
+              {
+                "id": "b",
+                "text": "The customer asks for a menu"
+              },
+              {
+                "id": "c",
+                "text": "The customer asks to pay"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人要分食用小盘",
+            "before": "你是外场店员，客人向你提出用品需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要分食用小盘"
+              },
+              {
+                "id": "b",
+                "text": "客人要菜单"
+              },
+              {
+                "id": "c",
+                "text": "客人要结帐"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人要分食用小盤",
+            "before": "你是外場店員，客人向你提出用品需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要分食用小盤"
+              },
+              {
+                "id": "b",
+                "text": "客人要菜單"
+              },
+              {
+                "id": "c",
+                "text": "客人要結帳"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "客人要分食用小盤",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.plates.p1.mp3",
+            "audio_sha256": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+            "id": "izakaya-floor-shift.plates.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "取り皿をください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.plates.p2.mp3",
+            "audio_sha256": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+            "id": "izakaya-floor-shift.plates.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "取り皿をお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+            "audio_path": "fast-mix-v5/izakaya-floor-shift.plates.p3.mp3",
+            "audio_sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+            "id": "izakaya-floor-shift.plates.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "取り皿をもらえますか。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "izakaya-floor-shift.plates",
+        "response_audio_path": "audio-draft-v1/izakaya-floor-shift.plates.response.mp3",
+        "response_audio_sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "かしこまりました。",
+        "situation_internal": "你是外場店員，客人向你索取小盤子。",
+        "speaker": "客人",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.plates",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "The customer asks for small sharing plates",
+            "before": "You are serving tables; a customer asks for an item.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The customer asks for small sharing plates"
+              },
+              {
+                "id": "b",
+                "text": "The customer asks for a menu"
+              },
+              {
+                "id": "c",
+                "text": "The customer asks to pay"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人要分食用小盘",
+            "before": "你是外场店员，客人向你提出用品需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要分食用小盘"
+              },
+              {
+                "id": "b",
+                "text": "客人要菜单"
+              },
+              {
+                "id": "c",
+                "text": "客人要结帐"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人要分食用小盤",
+            "before": "你是外場店員，客人向你提出用品需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要分食用小盤"
+              },
+              {
+                "id": "b",
+                "text": "客人要菜單"
+              },
+              {
+                "id": "c",
+                "text": "客人要結帳"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 取り皿をください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.p1.mp3",
+            "sha256": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+            "transcript_verified": "取り皿をください。",
+            "url": "/media/8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d"
+          },
+          {
+            "label": "review 取り皿をお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.p2.mp3",
+            "sha256": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+            "transcript_verified": "取り皿をお願いします。",
+            "url": "/media/ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d"
+          },
+          {
+            "label": "review-fast 取り皿をもらえますか。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.plates.p3.mp3",
+            "sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+            "transcript_verified": "取り皿をもらえますか。",
+            "url": "/media/f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.response.mp3",
+            "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+            "transcript_verified": "かしこまりました。",
+            "url": "/media/73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [
+              "plate"
+            ],
+            "candidate_word": {
+              "plate": "お皿"
+            },
+            "learning": "zh-ja",
+            "status": "お皿為一般盤子，取り皿為分食小盤；僅畫面確有盤子時作器具語境候選，不代表完整詞義；待獨審"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "The customer asks for small sharing plates",
+              "before": "You are serving tables; a customer asks for an item.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The customer asks for small sharing plates"
+                },
+                {
+                  "id": "b",
+                  "text": "The customer asks for a menu"
+                },
+                {
+                  "id": "c",
+                  "text": "The customer asks to pay"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "客人要分食用小盘",
+              "before": "你是外场店员，客人向你提出用品需求。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人要分食用小盘"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要菜单"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要结帐"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "客人要分食用小盤",
+              "before": "你是外場店員，客人向你提出用品需求。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人要分食用小盤"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要菜單"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要結帳"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "客人要分食用小盤",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.plates.p1.mp3",
+              "audio_sha256": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+              "id": "izakaya-floor-shift.plates.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "取り皿をください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.plates.p2.mp3",
+              "audio_sha256": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+              "id": "izakaya-floor-shift.plates.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "取り皿をお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.plates.p3.mp3",
+              "audio_sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+              "id": "izakaya-floor-shift.plates.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "取り皿をもらえますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.plates",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.plates.response.mp3",
+          "response_audio_sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "かしこまりました。",
+          "situation_internal": "你是外場店員，客人向你索取小盤子。",
+          "speaker": "客人",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "657dc0bd0e92cf75245c482215ab75befb44ee148bd4e529b7318afcd26bb4b3",
+        "version_sha256": "b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The customer asks for small sharing plates",
+              "zh-Hans": "客人要分食用小盘",
+              "zh-Hant": "客人要分食用小盤"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "The customer asks for a menu",
+              "zh-Hans": "客人要菜单",
+              "zh-Hant": "客人要菜單"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "The customer asks to pay",
+              "zh-Hans": "客人要结帐",
+              "zh-Hant": "客人要結帳"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are serving tables; a customer asks for an item.",
+          "zh-Hans": "你是外场店员，客人向你提出用品需求。",
+          "zh-Hant": "你是外場店員，客人向你提出用品需求。"
+        },
+        "id": "izakaya-floor-shift.plates",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "取り皿をください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "取り皿をお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "取り皿をもらえますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "かしこまりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are serving tables; a customer asks for an item.",
+            "zh-Hans": "你是外场店员，客人向你提出用品需求。",
+            "zh-Hant": "你是外場店員，客人向你提出用品需求。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.plates",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.plates.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.plates.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/2/audio/3",
+              "audio_sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/2/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "かしこまりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "izakaya-floor-shift.water",
+      "version_sha256": "d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51",
+      "source_version": "cca8daf54cbf4413cf4e7e075eaeaebd9569cb607d44d0dcce18d6286e284c5b",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.water",
+        "version_sha256": "d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51",
+        "source_version": "cca8daf54cbf4413cf4e7e075eaeaebd9569cb607d44d0dcce18d6286e284c5b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:53.109Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "The customer asks for water with ice",
+          "before": "You are serving tables; a customer requests a drink.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The customer asks for water with ice"
+            },
+            {
+              "id": "b",
+              "text": "The customer asks for hot tea"
+            },
+            {
+              "id": "c",
+              "text": "The customer asks for beer"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "客人要加冰块的水",
+          "before": "你是外场店员，客人向你提出饮料需求。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人要加冰块的水"
+            },
+            {
+              "id": "b",
+              "text": "客人要热茶"
+            },
+            {
+              "id": "c",
+              "text": "客人要啤酒"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "客人要加冰塊的水",
+          "before": "你是外場店員，客人向你提出飲料需求。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人要加冰塊的水"
+            },
+            {
+              "id": "b",
+              "text": "客人要熱茶"
+            },
+            {
+              "id": "c",
+              "text": "客人要啤酒"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "The customer asks for water with ice",
+            "before": "You are serving tables; a customer requests a drink.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The customer asks for water with ice"
+              },
+              {
+                "id": "b",
+                "text": "The customer asks for hot tea"
+              },
+              {
+                "id": "c",
+                "text": "The customer asks for beer"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人要加冰块的水",
+            "before": "你是外场店员，客人向你提出饮料需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要加冰块的水"
+              },
+              {
+                "id": "b",
+                "text": "客人要热茶"
+              },
+              {
+                "id": "c",
+                "text": "客人要啤酒"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人要加冰塊的水",
+            "before": "你是外場店員，客人向你提出飲料需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要加冰塊的水"
+              },
+              {
+                "id": "b",
+                "text": "客人要熱茶"
+              },
+              {
+                "id": "c",
+                "text": "客人要啤酒"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "客人要加冰塊的水",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/izakaya-floor-shift.water.p1.mp3",
+            "audio_sha256": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+            "id": "izakaya-floor-shift.water.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "氷入りのお水をください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v4/izakaya-floor-shift.water.p2.mp3",
+            "audio_sha256": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+            "id": "izakaya-floor-shift.water.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "お水に氷を入れてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+            "audio_path": "fast-mix-v5/izakaya-floor-shift.water.p3.mp3",
+            "audio_sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+            "id": "izakaya-floor-shift.water.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "氷を入れたお水をお願いします。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "izakaya-floor-shift.water",
+        "response_audio_path": "audio-draft-v1/izakaya-floor-shift.water.response.mp3",
+        "response_audio_sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "かしこまりました。",
+        "situation_internal": "你是外場店員，客人要冰水。",
+        "speaker": "客人",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.water",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "The customer asks for water with ice",
+            "before": "You are serving tables; a customer requests a drink.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The customer asks for water with ice"
+              },
+              {
+                "id": "b",
+                "text": "The customer asks for hot tea"
+              },
+              {
+                "id": "c",
+                "text": "The customer asks for beer"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人要加冰块的水",
+            "before": "你是外场店员，客人向你提出饮料需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要加冰块的水"
+              },
+              {
+                "id": "b",
+                "text": "客人要热茶"
+              },
+              {
+                "id": "c",
+                "text": "客人要啤酒"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人要加冰塊的水",
+            "before": "你是外場店員，客人向你提出飲料需求。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人要加冰塊的水"
+              },
+              {
+                "id": "b",
+                "text": "客人要熱茶"
+              },
+              {
+                "id": "c",
+                "text": "客人要啤酒"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first 氷入りのお水をください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/izakaya-floor-shift.water.p1.mp3",
+            "sha256": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+            "transcript_verified": "氷入りのお水をください。",
+            "url": "/media/b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d"
+          },
+          {
+            "label": "review お水に氷を入れてください。",
+            "path": "scenes-jp-wh-01/audio-draft-v4/izakaya-floor-shift.water.p2.mp3",
+            "sha256": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+            "transcript_verified": "お水に氷を入れてください。",
+            "url": "/media/422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959"
+          },
+          {
+            "label": "review-fast 氷を入れたお水をお願いします。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.water.p3.mp3",
+            "sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+            "transcript_verified": "氷を入れたお水をお願いします。",
+            "url": "/media/03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.water.response.mp3",
+            "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+            "transcript_verified": "かしこまりました。",
+            "url": "/media/73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "The customer asks for water with ice",
+              "before": "You are serving tables; a customer requests a drink.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The customer asks for water with ice"
+                },
+                {
+                  "id": "b",
+                  "text": "The customer asks for hot tea"
+                },
+                {
+                  "id": "c",
+                  "text": "The customer asks for beer"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "客人要加冰块的水",
+              "before": "你是外场店员，客人向你提出饮料需求。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人要加冰块的水"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要热茶"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要啤酒"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "客人要加冰塊的水",
+              "before": "你是外場店員，客人向你提出飲料需求。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人要加冰塊的水"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要熱茶"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要啤酒"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "客人要加冰塊的水",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/izakaya-floor-shift.water.p1.mp3",
+              "audio_sha256": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+              "id": "izakaya-floor-shift.water.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "氷入りのお水をください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/izakaya-floor-shift.water.p2.mp3",
+              "audio_sha256": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+              "id": "izakaya-floor-shift.water.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "お水に氷を入れてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.water.p3.mp3",
+              "audio_sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+              "id": "izakaya-floor-shift.water.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "氷を入れたお水をお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.water",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.water.response.mp3",
+          "response_audio_sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "かしこまりました。",
+          "situation_internal": "你是外場店員，客人要冰水。",
+          "speaker": "客人",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "cca8daf54cbf4413cf4e7e075eaeaebd9569cb607d44d0dcce18d6286e284c5b",
+        "version_sha256": "d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The customer asks for water with ice",
+              "zh-Hans": "客人要加冰块的水",
+              "zh-Hant": "客人要加冰塊的水"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "The customer asks for hot tea",
+              "zh-Hans": "客人要热茶",
+              "zh-Hant": "客人要熱茶"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "The customer asks for beer",
+              "zh-Hans": "客人要啤酒",
+              "zh-Hant": "客人要啤酒"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are serving tables; a customer requests a drink.",
+          "zh-Hans": "你是外场店员，客人向你提出饮料需求。",
+          "zh-Hant": "你是外場店員，客人向你提出飲料需求。"
+        },
+        "id": "izakaya-floor-shift.water",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "氷入りのお水をください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お水に氷を入れてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "氷を入れたお水をお願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "かしこまりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are serving tables; a customer requests a drink.",
+            "zh-Hans": "你是外场店员，客人向你提出饮料需求。",
+            "zh-Hant": "你是外場店員，客人向你提出飲料需求。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.water",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/izakaya-floor-shift.water.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/izakaya-floor-shift.water.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.water.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.water.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/3/audio/3",
+              "audio_sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/3/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "かしこまりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "izakaya-floor-shift.wrong",
+      "version_sha256": "093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890",
+      "source_version": "f4f7e553395e28486348ee81ad4e33d998279abc376b25731c2b469120bef58c",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.wrong",
+        "version_sha256": "093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890",
+        "source_version": "f4f7e553395e28486348ee81ad4e33d998279abc376b25731c2b469120bef58c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:19:04.192Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "The customer says they did not order this dish",
+          "before": "You deliver a dish and the customer responds.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "The customer says they did not order this dish"
+            },
+            {
+              "id": "b",
+              "text": "The customer says the dish is delicious"
+            },
+            {
+              "id": "c",
+              "text": "The customer asks for another serving"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "客人说这道菜没有点",
+          "before": "你送上一道菜，客人向你反映。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人说这道菜没有点"
+            },
+            {
+              "id": "b",
+              "text": "客人说菜很好吃"
+            },
+            {
+              "id": "c",
+              "text": "客人要再加一份"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "客人說這道菜沒有點",
+          "before": "你送上一道菜，客人向你反映。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "客人說這道菜沒有點"
+            },
+            {
+              "id": "b",
+              "text": "客人說菜很好吃"
+            },
+            {
+              "id": "c",
+              "text": "客人要再加一份"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "The customer says they did not order this dish",
+            "before": "You deliver a dish and the customer responds.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The customer says they did not order this dish"
+              },
+              {
+                "id": "b",
+                "text": "The customer says the dish is delicious"
+              },
+              {
+                "id": "c",
+                "text": "The customer asks for another serving"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人说这道菜没有点",
+            "before": "你送上一道菜，客人向你反映。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人说这道菜没有点"
+              },
+              {
+                "id": "b",
+                "text": "客人说菜很好吃"
+              },
+              {
+                "id": "c",
+                "text": "客人要再加一份"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人說這道菜沒有點",
+            "before": "你送上一道菜，客人向你反映。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人說這道菜沒有點"
+              },
+              {
+                "id": "b",
+                "text": "客人說菜很好吃"
+              },
+              {
+                "id": "c",
+                "text": "客人要再加一份"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "客人說這道菜沒有點",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.wrong.p1.mp3",
+            "audio_sha256": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+            "id": "izakaya-floor-shift.wrong.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "これ、頼んでいません。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.wrong.p2.mp3",
+            "audio_sha256": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+            "id": "izakaya-floor-shift.wrong.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "この料理は注文していないです。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+            "audio_path": "fast-mix-v5/izakaya-floor-shift.wrong.p3.mp3",
+            "audio_sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+            "id": "izakaya-floor-shift.wrong.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "こちらは頼んでいないんですが。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "izakaya-floor-shift.wrong",
+        "response_audio_path": "audio-draft-v1/izakaya-floor-shift.wrong.response.mp3",
+        "response_audio_sha256": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "確認いたします。",
+        "situation_internal": "你送上一道菜，客人表示沒有點該道菜；先確認，不判斷責任。",
+        "speaker": "客人",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.wrong",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "The customer says they did not order this dish",
+            "before": "You deliver a dish and the customer responds.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The customer says they did not order this dish"
+              },
+              {
+                "id": "b",
+                "text": "The customer says the dish is delicious"
+              },
+              {
+                "id": "c",
+                "text": "The customer asks for another serving"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "客人说这道菜没有点",
+            "before": "你送上一道菜，客人向你反映。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人说这道菜没有点"
+              },
+              {
+                "id": "b",
+                "text": "客人说菜很好吃"
+              },
+              {
+                "id": "c",
+                "text": "客人要再加一份"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "客人說這道菜沒有點",
+            "before": "你送上一道菜，客人向你反映。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "客人說這道菜沒有點"
+              },
+              {
+                "id": "b",
+                "text": "客人說菜很好吃"
+              },
+              {
+                "id": "c",
+                "text": "客人要再加一份"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first これ、頼んでいません。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.p1.mp3",
+            "sha256": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+            "transcript_verified": "これ、頼んでいません。",
+            "url": "/media/4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f"
+          },
+          {
+            "label": "review この料理は注文していないです。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.p2.mp3",
+            "sha256": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+            "transcript_verified": "この料理は注文していないです。",
+            "url": "/media/4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b"
+          },
+          {
+            "label": "review-fast こちらは頼んでいないんですが。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.wrong.p3.mp3",
+            "sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+            "transcript_verified": "こちらは頼んでいないんですが。",
+            "url": "/media/a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.response.mp3",
+            "sha256": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+            "transcript_verified": "確認いたします。",
+            "url": "/media/29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "The customer says they did not order this dish",
+              "before": "You deliver a dish and the customer responds.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The customer says they did not order this dish"
+                },
+                {
+                  "id": "b",
+                  "text": "The customer says the dish is delicious"
+                },
+                {
+                  "id": "c",
+                  "text": "The customer asks for another serving"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "客人说这道菜没有点",
+              "before": "你送上一道菜，客人向你反映。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人说这道菜没有点"
+                },
+                {
+                  "id": "b",
+                  "text": "客人说菜很好吃"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要再加一份"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "客人說這道菜沒有點",
+              "before": "你送上一道菜，客人向你反映。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人說這道菜沒有點"
+                },
+                {
+                  "id": "b",
+                  "text": "客人說菜很好吃"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要再加一份"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "客人說這道菜沒有點",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.wrong.p1.mp3",
+              "audio_sha256": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+              "id": "izakaya-floor-shift.wrong.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "これ、頼んでいません。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.wrong.p2.mp3",
+              "audio_sha256": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+              "id": "izakaya-floor-shift.wrong.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "この料理は注文していないです。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.wrong.p3.mp3",
+              "audio_sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+              "id": "izakaya-floor-shift.wrong.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "こちらは頼んでいないんですが。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.wrong",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.wrong.response.mp3",
+          "response_audio_sha256": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "確認いたします。",
+          "situation_internal": "你送上一道菜，客人表示沒有點該道菜；先確認，不判斷責任。",
+          "speaker": "客人",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "f4f7e553395e28486348ee81ad4e33d998279abc376b25731c2b469120bef58c",
+        "version_sha256": "093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The customer says they did not order this dish",
+              "zh-Hans": "客人说这道菜没有点",
+              "zh-Hant": "客人說這道菜沒有點"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "The customer says the dish is delicious",
+              "zh-Hans": "客人说菜很好吃",
+              "zh-Hant": "客人說菜很好吃"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "The customer asks for another serving",
+              "zh-Hans": "客人要再加一份",
+              "zh-Hant": "客人要再加一份"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You deliver a dish and the customer responds.",
+          "zh-Hans": "你送上一道菜，客人向你反映。",
+          "zh-Hant": "你送上一道菜，客人向你反映。"
+        },
+        "id": "izakaya-floor-shift.wrong",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "これ、頼んでいません。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "この料理は注文していないです。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "こちらは頼んでいないんですが。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "確認いたします。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You deliver a dish and the customer responds.",
+            "zh-Hans": "你送上一道菜，客人向你反映。",
+            "zh-Hant": "你送上一道菜，客人向你反映。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.wrong",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.wrong.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.wrong.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/4/audio/3",
+              "audio_sha256": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/4/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "確認いたします。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "izakaya-floor-shift.bill",
+      "version_sha256": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+      "source_version": "70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.bill",
+        "version_sha256": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+        "source_version": "70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:19:10.991Z"
+      },
+      "context": {
+        "en": "You are serving tables; a customer speaks to you.",
+        "zh-Hans": "你是外场店员，客人向你说话。",
+        "zh-Hant": "你是外場店員，客人向你說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "お会計をお願いします。",
+          "お勘定をお願いします。",
+          "すみません、お会計をお願いします。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "The customer asks for the bill",
+              "before": "You are serving tables; a customer speaks after finishing their meal.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The customer asks for the bill"
+                },
+                {
+                  "id": "b",
+                  "text": "The customer asks to change seats"
+                },
+                {
+                  "id": "c",
+                  "text": "The customer asks for the menu"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "客人要求结帐",
+              "before": "你是外场店员，客人吃完向你说话。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人要求结帐"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要求换座位"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要求菜单"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "客人要求結帳",
+              "before": "你是外場店員，客人吃完向你說話。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "客人要求結帳"
+                },
+                {
+                  "id": "b",
+                  "text": "客人要求換座位"
+                },
+                {
+                  "id": "c",
+                  "text": "客人要求菜單"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "客人要求結帳",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.bill.p1.mp3",
+              "audio_sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+              "id": "izakaya-floor-shift.bill.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "お会計をお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.bill.p2.mp3",
+              "audio_sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+              "id": "izakaya-floor-shift.bill.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "お勘定をお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.bill.p3.mp3",
+              "audio_sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+              "id": "izakaya-floor-shift.bill.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "すみません、お会計をお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.bill",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.bill.response.mp3",
+          "response_audio_sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "かしこまりました。",
+          "situation_internal": "你是外場店員，客人吃完要結帳。",
+          "speaker": "客人",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You are serving tables; a customer speaks after finishing their meal.",
+            "before": "You are serving tables; a customer speaks to you.",
+            "correct_feedback": "The customer asks for the bill",
+            "original_context": "You are serving tables; a customer speaks after finishing their meal.",
+            "response": "かしこまりました。",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "after_example": "你是外场店员，客人吃完向你说话。",
+            "before": "你是外场店员，客人向你说话。",
+            "correct_feedback": "客人要求结帐",
+            "original_context": "你是外场店员，客人吃完向你说话。",
+            "response": "かしこまりました。",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "after_example": "你是外場店員，客人吃完向你說話。",
+            "before": "你是外場店員，客人向你說話。",
+            "correct_feedback": "客人要求結帳",
+            "original_context": "你是外場店員，客人吃完向你說話。",
+            "response": "かしこまりました。",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "The customer asks for the bill",
+          "zh-Hans": "客人要求结帐",
+          "zh-Hant": "客人要求結帳"
+        },
+        "選項": [
+          "客人要求結帳 / 客人要求換座位 / 客人要求菜單",
+          "客人要求结帐 / 客人要求换座位 / 客人要求菜单",
+          "The customer asks for the bill / The customer asks to change seats / The customer asks for the menu"
+        ]
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.bill",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": "You are serving tables; a customer speaks to you.",
+          "zh-Hans": "你是外场店员，客人向你说话。",
+          "zh-Hant": "你是外場店員，客人向你說話。"
+        },
+        "audio": [
+          {
+            "label": "first お会計をお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.p1.mp3",
+            "sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+            "transcript_verified": "お会計をお願いします。",
+            "url": "/media/c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd"
+          },
+          {
+            "label": "review お勘定をお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.p2.mp3",
+            "sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+            "transcript_verified": "お勘定をお願いします。",
+            "url": "/media/14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd"
+          },
+          {
+            "label": "review-fast すみません、お会計をお願いします。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.bill.p3.mp3",
+            "sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+            "transcript_verified": "すみません、お会計をお願いします。",
+            "url": "/media/a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.response.mp3",
+            "sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+            "transcript_verified": "かしこまりました。",
+            "url": "/media/24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b"
+          }
+        ],
+        "review_text": {
+          "三種問法": [
+            "お会計をお願いします。",
+            "お勘定をお願いします。",
+            "すみません、お会計をお願いします。"
+          ],
+          "原題資料": {
+            "atlas": {
+              "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+              "candidate_ids": [],
+              "candidate_word": {},
+              "learning": "zh-ja",
+              "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+            },
+            "evaluation_internal": {
+              "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+              "correct_choice_id": "a"
+            },
+            "learner_facing": {
+              "en": {
+                "after_feedback": "The customer asks for the bill",
+                "before": "You are serving tables; a customer speaks after finishing their meal.",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "The customer asks for the bill"
+                  },
+                  {
+                    "id": "b",
+                    "text": "The customer asks to change seats"
+                  },
+                  {
+                    "id": "c",
+                    "text": "The customer asks for the menu"
+                  }
+                ]
+              },
+              "zh-Hans": {
+                "after_feedback": "客人要求结帐",
+                "before": "你是外场店员，客人吃完向你说话。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "客人要求结帐"
+                  },
+                  {
+                    "id": "b",
+                    "text": "客人要求换座位"
+                  },
+                  {
+                    "id": "c",
+                    "text": "客人要求菜单"
+                  }
+                ]
+              },
+              "zh-Hant": {
+                "after_feedback": "客人要求結帳",
+                "before": "你是外場店員，客人吃完向你說話。",
+                "choices": [
+                  {
+                    "id": "a",
+                    "text": "客人要求結帳"
+                  },
+                  {
+                    "id": "b",
+                    "text": "客人要求換座位"
+                  },
+                  {
+                    "id": "c",
+                    "text": "客人要求菜單"
+                  }
+                ]
+              }
+            },
+            "meaning_zh_hant": "客人要求結帳",
+            "prompts": [
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v1/izakaya-floor-shift.bill.p1.mp3",
+                "audio_sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+                "id": "izakaya-floor-shift.bill.p1",
+                "role": "first",
+                "speech_rate": "normal",
+                "text": "お会計をお願いします。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_path": null,
+                "ambience_required": false,
+                "audio_path": "audio-draft-v1/izakaya-floor-shift.bill.p2.mp3",
+                "audio_sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+                "id": "izakaya-floor-shift.bill.p2",
+                "role": "review",
+                "speech_rate": "normal",
+                "text": "お勘定をお願いします。",
+                "voice_locale": "ja-JP"
+              },
+              {
+                "ambience_already_mixed": true,
+                "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+                "ambience_path_base": "project_root",
+                "ambience_required": true,
+                "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+                "audio_path": "fast-mix-v5/izakaya-floor-shift.bill.p3.mp3",
+                "audio_sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+                "id": "izakaya-floor-shift.bill.p3",
+                "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+                "processing_manifest": "fast-mix-v5-manifest.json",
+                "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+                "role": "review-fast",
+                "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+                "subjective_listening": "未進行",
+                "text": "すみません、お会計をお願いします。",
+                "voice_locale": "ja-JP"
+              }
+            ],
+            "question_id": "izakaya-floor-shift.bill",
+            "response_audio_path": "audio-draft-v1/izakaya-floor-shift.bill.response.mp3",
+            "response_audio_sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+            "review": {
+              "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+              "independent": "待審查",
+              "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+            },
+            "short_response": "かしこまりました。",
+            "situation_internal": "你是外場店員，客人吃完要結帳。",
+            "speaker": "客人",
+            "work_time": {
+              "draft": "未逐題計時",
+              "review": "未進行",
+              "rework": "已返工，未逐題計時"
+            }
+          },
+          "答後個案與回應": {
+            "en": {
+              "after_example": "You are serving tables; a customer speaks after finishing their meal.",
+              "before": "You are serving tables; a customer speaks to you.",
+              "correct_feedback": "The customer asks for the bill",
+              "original_context": "You are serving tables; a customer speaks after finishing their meal.",
+              "response": "かしこまりました。",
+              "response_translation": ""
+            },
+            "zh-Hans": {
+              "after_example": "你是外场店员，客人吃完向你说话。",
+              "before": "你是外场店员，客人向你说话。",
+              "correct_feedback": "客人要求结帐",
+              "original_context": "你是外场店员，客人吃完向你说话。",
+              "response": "かしこまりました。",
+              "response_translation": ""
+            },
+            "zh-Hant": {
+              "after_example": "你是外場店員，客人吃完向你說話。",
+              "before": "你是外場店員，客人向你說話。",
+              "correct_feedback": "客人要求結帳",
+              "original_context": "你是外場店員，客人吃完向你說話。",
+              "response": "かしこまりました。",
+              "response_translation": ""
+            }
+          },
+          "解說": {
+            "en": "The customer asks for the bill",
+            "zh-Hans": "客人要求结帐",
+            "zh-Hant": "客人要求結帳"
+          },
+          "選項": [
+            "客人要求結帳 / 客人要求換座位 / 客人要求菜單",
+            "客人要求结帐 / 客人要求换座位 / 客人要求菜单",
+            "The customer asks for the bill / The customer asks to change seats / The customer asks for the menu"
+          ]
+        },
+        "warning": null,
+        "source_version": "70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91",
+        "version_sha256": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The customer asks for the bill",
+              "zh-Hans": "客人要求结帐",
+              "zh-Hant": "客人要求結帳"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "The customer asks to change seats",
+              "zh-Hans": "客人要求换座位",
+              "zh-Hant": "客人要求換座位"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "The customer asks for the menu",
+              "zh-Hans": "客人要求菜单",
+              "zh-Hant": "客人要求菜單"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "The customer asks for the bill",
+          "zh-Hans": "客人要求结帐",
+          "zh-Hant": "客人要求結帳"
+        },
+        "goal": {
+          "en": "You are serving tables; a customer speaks to you.",
+          "zh-Hans": "你是外场店员，客人向你说话。",
+          "zh-Hant": "你是外場店員，客人向你說話。"
+        },
+        "id": "izakaya-floor-shift.bill",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お会計をお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お勘定をお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "すみません、お会計をお願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "かしこまりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You are serving tables; a customer speaks after finishing their meal.",
+            "zh-Hans": "你是外场店员，客人吃完向你说话。",
+            "zh-Hant": "你是外場店員，客人吃完向你說話。"
+          },
+          "before": {
+            "en": "You are serving tables; a customer speaks to you.",
+            "zh-Hans": "你是外场店员，客人向你说话。",
+            "zh-Hant": "你是外場店員，客人向你說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "izakaya-floor-shift.bill",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+          "visual_source": "docs/content/scenes-three-audiences/jp-izakaya-floor-realistic-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.bill",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.bill.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.bill.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/5/audio/3",
+              "audio_sha256": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/5/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "かしこまりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-izakaya-floor-realistic-2026-12-04/data.json",
+          "data_sha256": "cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-izakaya-floor-realistic-2026-12-04/manifest.json",
+          "manifest_sha256": "21e97b38b20240634e2187ec367ae9990a3a7eb5613913bc0f49b928ad312e89",
+          "question_id": "izakaya-floor-shift.bill",
+          "question_version_sha256": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57"
+        }
+      },
+      "new_choice_id_evidence": null
+    },
+    {
+      "id": "izakaya-floor-shift.deliver",
+      "version_sha256": "bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5",
+      "source_version": "aa17c3a51c914dc700da5c9d107bbf8994eae32fb009f98a5e7724254f19f40c",
+      "receipt": {
+        "question_id": "izakaya-floor-shift.deliver",
+        "version_sha256": "bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5",
+        "source_version": "aa17c3a51c914dc700da5c9d107bbf8994eae32fb009f98a5e7724254f19f40c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:19:19.592Z"
+      },
+      "context": {
+        "en": {
+          "after_feedback": "Take the dish to table three",
+          "before": "The manager hands you a checked dish.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Take the dish to table three"
+            },
+            {
+              "id": "b",
+              "text": "Take the dish to table two"
+            },
+            {
+              "id": "c",
+              "text": "Return the dish to the kitchen"
+            }
+          ]
+        },
+        "zh-Hans": {
+          "after_feedback": "把菜送到三号桌",
+          "before": "店长把一盘已确认的菜交给你。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "把菜送到三号桌"
+            },
+            {
+              "id": "b",
+              "text": "把菜送到二号桌"
+            },
+            {
+              "id": "c",
+              "text": "把菜放回厨房"
+            }
+          ]
+        },
+        "zh-Hant": {
+          "after_feedback": "把菜送到三號桌",
+          "before": "店長把一盤已確認的菜交給你。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "把菜送到三號桌"
+            },
+            {
+              "id": "b",
+              "text": "把菜送到二號桌"
+            },
+            {
+              "id": "c",
+              "text": "把菜放回廚房"
+            }
+          ]
+        }
+      },
+      "review_text": {
+        "atlas": {
+          "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "candidate_ids": [],
+          "candidate_word": {},
+          "learning": "zh-ja",
+          "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+        },
+        "evaluation_internal": {
+          "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+          "correct_choice_id": "a"
+        },
+        "learner_facing": {
+          "en": {
+            "after_feedback": "Take the dish to table three",
+            "before": "The manager hands you a checked dish.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Take the dish to table three"
+              },
+              {
+                "id": "b",
+                "text": "Take the dish to table two"
+              },
+              {
+                "id": "c",
+                "text": "Return the dish to the kitchen"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "把菜送到三号桌",
+            "before": "店长把一盘已确认的菜交给你。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "把菜送到三号桌"
+              },
+              {
+                "id": "b",
+                "text": "把菜送到二号桌"
+              },
+              {
+                "id": "c",
+                "text": "把菜放回厨房"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "把菜送到三號桌",
+            "before": "店長把一盤已確認的菜交給你。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "把菜送到三號桌"
+              },
+              {
+                "id": "b",
+                "text": "把菜送到二號桌"
+              },
+              {
+                "id": "c",
+                "text": "把菜放回廚房"
+              }
+            ]
+          }
+        },
+        "meaning_zh_hant": "把菜送到三號桌",
+        "prompts": [
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.deliver.p1.mp3",
+            "audio_sha256": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+            "id": "izakaya-floor-shift.deliver.p1",
+            "role": "first",
+            "speech_rate": "normal",
+            "text": "この料理を三番テーブルに運んでください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_path": null,
+            "ambience_required": false,
+            "audio_path": "audio-draft-v1/izakaya-floor-shift.deliver.p2.mp3",
+            "audio_sha256": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+            "id": "izakaya-floor-shift.deliver.p2",
+            "role": "review",
+            "speech_rate": "normal",
+            "text": "これ、三番テーブルにお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "ambience_already_mixed": true,
+            "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+            "ambience_path_base": "project_root",
+            "ambience_required": true,
+            "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+            "audio_path": "fast-mix-v5/izakaya-floor-shift.deliver.p3.mp3",
+            "audio_sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+            "id": "izakaya-floor-shift.deliver.p3",
+            "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+            "processing_manifest": "fast-mix-v5-manifest.json",
+            "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+            "role": "review-fast",
+            "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+            "subjective_listening": "未進行",
+            "text": "この料理、三番へ持っていってください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "question_id": "izakaya-floor-shift.deliver",
+        "response_audio_path": "audio-draft-v1/izakaya-floor-shift.deliver.response.mp3",
+        "response_audio_sha256": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+        "review": {
+          "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+          "independent": "待審查",
+          "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+        },
+        "short_response": "三番テーブルですね。",
+        "situation_internal": "店長把已確認的菜交給你，請送至三號桌。",
+        "speaker": "店長",
+        "work_time": {
+          "draft": "未逐題計時",
+          "review": "未進行",
+          "rework": "已返工，未逐題計時"
+        }
+      },
+      "warning": null,
+      "source_complete_question": {
+        "id": "izakaya-floor-shift.deliver",
+        "batch": "scenes-jp-wh-01",
+        "context": {
+          "en": {
+            "after_feedback": "Take the dish to table three",
+            "before": "The manager hands you a checked dish.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Take the dish to table three"
+              },
+              {
+                "id": "b",
+                "text": "Take the dish to table two"
+              },
+              {
+                "id": "c",
+                "text": "Return the dish to the kitchen"
+              }
+            ]
+          },
+          "zh-Hans": {
+            "after_feedback": "把菜送到三号桌",
+            "before": "店长把一盘已确认的菜交给你。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "把菜送到三号桌"
+              },
+              {
+                "id": "b",
+                "text": "把菜送到二号桌"
+              },
+              {
+                "id": "c",
+                "text": "把菜放回厨房"
+              }
+            ]
+          },
+          "zh-Hant": {
+            "after_feedback": "把菜送到三號桌",
+            "before": "店長把一盤已確認的菜交給你。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "把菜送到三號桌"
+              },
+              {
+                "id": "b",
+                "text": "把菜送到二號桌"
+              },
+              {
+                "id": "c",
+                "text": "把菜放回廚房"
+              }
+            ]
+          }
+        },
+        "audio": [
+          {
+            "label": "first この料理を三番テーブルに運んでください。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.p1.mp3",
+            "sha256": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+            "transcript_verified": "この料理を三番テーブルに運んでください。",
+            "url": "/media/e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17"
+          },
+          {
+            "label": "review これ、三番テーブルにお願いします。",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.p2.mp3",
+            "sha256": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+            "transcript_verified": "これ、三番テーブルにお願いします。",
+            "url": "/media/7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df"
+          },
+          {
+            "label": "review-fast この料理、三番へ持っていってください。",
+            "path": "scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.deliver.p3.mp3",
+            "sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+            "transcript_verified": "この料理、三番へ持っていってください。",
+            "url": "/media/d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad"
+          },
+          {
+            "label": "回應",
+            "path": "scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.response.mp3",
+            "sha256": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+            "transcript_verified": "三番テーブルですね。",
+            "url": "/media/3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Take the dish to table three",
+              "before": "The manager hands you a checked dish.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Take the dish to table three"
+                },
+                {
+                  "id": "b",
+                  "text": "Take the dish to table two"
+                },
+                {
+                  "id": "c",
+                  "text": "Return the dish to the kitchen"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "把菜送到三号桌",
+              "before": "店长把一盘已确认的菜交给你。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "把菜送到三号桌"
+                },
+                {
+                  "id": "b",
+                  "text": "把菜送到二号桌"
+                },
+                {
+                  "id": "c",
+                  "text": "把菜放回厨房"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "把菜送到三號桌",
+              "before": "店長把一盤已確認的菜交給你。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "把菜送到三號桌"
+                },
+                {
+                  "id": "b",
+                  "text": "把菜送到二號桌"
+                },
+                {
+                  "id": "c",
+                  "text": "把菜放回廚房"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "把菜送到三號桌",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.deliver.p1.mp3",
+              "audio_sha256": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+              "id": "izakaya-floor-shift.deliver.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "この料理を三番テーブルに運んでください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/izakaya-floor-shift.deliver.p2.mp3",
+              "audio_sha256": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+              "id": "izakaya-floor-shift.deliver.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "これ、三番テーブルにお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/cafe.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+              "audio_path": "fast-mix-v5/izakaya-floor-shift.deliver.p3.mp3",
+              "audio_sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+              "id": "izakaya-floor-shift.deliver.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "この料理、三番へ持っていってください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "izakaya-floor-shift.deliver",
+          "response_audio_path": "audio-draft-v1/izakaya-floor-shift.deliver.response.mp3",
+          "response_audio_sha256": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "三番テーブルですね。",
+          "situation_internal": "店長把已確認的菜交給你，請送至三號桌。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "aa17c3a51c914dc700da5c9d107bbf8994eae32fb009f98a5e7724254f19f40c",
+        "version_sha256": "bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5"
+      },
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Take the dish to table three",
+              "zh-Hans": "把菜送到三号桌",
+              "zh-Hant": "把菜送到三號桌"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Take the dish to table two",
+              "zh-Hans": "把菜送到二号桌",
+              "zh-Hant": "把菜送到二號桌"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Return the dish to the kitchen",
+              "zh-Hans": "把菜放回厨房",
+              "zh-Hant": "把菜放回廚房"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "The manager hands you a checked dish.",
+          "zh-Hans": "店长把一盘已确认的菜交给你。",
+          "zh-Hant": "店長把一盤已確認的菜交給你。"
+        },
+        "id": "izakaya-floor-shift.deliver",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "この料理を三番テーブルに運んでください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "これ、三番テーブルにお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "この料理、三番へ持っていってください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "三番テーブルですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "The manager hands you a checked dish.",
+            "zh-Hans": "店长把一盘已确认的菜交给你。",
+            "zh-Hant": "店長把一盤已確認的菜交給你。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 6,
+          "field_evidence_scene": "izakaya-floor-shift",
+          "join_question_id": "izakaya-floor-shift.deliver",
+          "join_scene": "izakaya-floor-shift"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/izakaya-floor-shift.deliver.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/izakaya-floor-shift.deliver.response.mp3",
+              "audio_pointer": "/1/scenes/3/questions/6/audio/3",
+              "audio_sha256": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/3/questions/6/review_text/short_response",
+              "status": "evidence_linked",
+              "text": "三番テーブルですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "new_choice_id_evidence": null
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "releaseable": false,
+  "before_sha256": "bd7d5a0b56531483529ef618f9474b51e72ed3cb5245c0d3e50c9053faaee05f",
+  "after_sha256": "c77cf9a095239455ae8ce3b2a3a9bfcc9c5b0750a842154baeb3be2d492a6776",
+  "final_mix_manifest_sha256": "d6e235bc6f26af82043bd5495a5d8a9baacaf4e06b21f036bc2ab86cf5f9d8c0",
+  "fast_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+  "normalized_sha256": "af125252f3ed58ded274055553e3f18dbff60f91cb15f2d66bb8f4ac9bac95c7",
+  "audio_evidence_sha256": "f9b35ef414ab22076dc3eacb4dcfb80e33e5dad0ca53596fa28a65081ce541fc",
+  "entries": [
+    {
+      "id": "au-cafe-barista-shift.cafe-01.p3",
+      "dry_sha256": "881e74104cd20a5aaf4cd8c6775eb5bdfa66a0b6f548898b2b43e530b21bfde7",
+      "fast_sha256": "8756c40dad5620bfe12bccd9a62fa424131f4f8ed97d2b239a4036684ef9e624",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "mix_sha256": "b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454",
+      "voice": "en-AU-Chirp3-HD-Aoede"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-02.p3",
+      "dry_sha256": "cf122d1afd086e6f996c359c73512cac3e65e27302bebc4b3699adbbb16bc999",
+      "fast_sha256": "6c57c3fb1e81600cb7bca0ef9ff09383e9d8756fb4941cbf665fcd3223085dd6",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "mix_sha256": "ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed",
+      "voice": "en-AU-Chirp3-HD-Aoede"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-03.p3",
+      "dry_sha256": "9593319d88eba583bd637d3c0e0586b9dd3abbc6b2a8473f56c517720689f17a",
+      "fast_sha256": "50d7cbfadb0f5dcda9e63a81b9ad2b4fc4b941ee47349dddab1831e750503d6e",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "mix_sha256": "0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9",
+      "voice": "en-AU-Chirp3-HD-Aoede"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-04.p3",
+      "dry_sha256": "650f171f4f1597fe78904da935dbe092f011bcb8abce105111a63db6baca0127",
+      "fast_sha256": "70d75553e8cf98e19efc7ee0e61e4ba61cc4c4fe9dee70270abfaadb209f6a10",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "mix_sha256": "f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f",
+      "voice": "en-AU-Chirp3-HD-Aoede"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-05.p3",
+      "dry_sha256": "c6fe928ca56ce43bd4d63c007b7825d363925db78a173e110ae719dc18f13428",
+      "fast_sha256": "d5d5ce2c4f834e45b0f0a08e438089fe5ac94d7d0644df4b6df374b1f67275a4",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "mix_sha256": "b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4",
+      "voice": "en-AU-Chirp3-HD-Aoede"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-06.p3",
+      "dry_sha256": "1a5f60919a0df1c46e894323eaadbefb5d76b70217aff52f7f803dd856b8318e",
+      "fast_sha256": "a93dabf0a7fa413509c4f2bce88e5e3b8cfbabce42e05359913abe67d3028391",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "mix_sha256": "8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec",
+      "voice": "en-AU-Chirp3-HD-Aoede"
+    }
+  ],
+  "scope": "p3 final mix listening waived by user; do not request repeat listening; source/copyright rights, native review and device playback unverified; ID proposal not historic compatibility"
+}

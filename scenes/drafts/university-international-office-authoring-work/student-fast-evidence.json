@@ -1,0 +1,48 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "before_scene_sha256": "25db15382f0711f906a66ded26f7cfd96933895fce845ce711e6188a0dc9cabe",
+  "after_scene_sha256": "9e17649e2a530b1d054070c0030ad139edf756b8aece8ad5fcdb926ba4e60a7a",
+  "records": [
+    {
+      "question_id": "university-international-office.photo",
+      "text": "学生証に使う写真をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14",
+      "dry_sha256": "7b19bde4446c4c2759bd34dc8d6d64e0d8a3b9ac2628ffed8d1ec7912467e037",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "university-international-office.address",
+      "text": "日本で住んでいる住所を登録してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+      "dry_sha256": "a695d144dd6b5c87716ee17b60c6e2d27f53f92e22582b9805cfc745071f50b5",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "university-international-office.health-insurance",
+      "text": "国民健康保険への加入はお済みですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e",
+      "dry_sha256": "cbe26358faf5ad1e04a92ba0b253fe2ca80a7126271c6b2bf0f9de88f104d841",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "university-international-office.student-insurance",
+      "text": "学生保険の案内をお聞きになりますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+      "dry_sha256": "891fe35f012bb2e2dfcbedd5f97fd1a36c3a81734061eba3e212e3e04b8fcebb",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "text": "月曜日の午前十時から説明会があります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "mixed_sha256": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86",
+      "dry_sha256": "4585624c1cc5f7f001dd6c005e8acac3074a2a33729271fda35fb52a003316b6",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89"
+    }
+  ],
+  "scope": "僅證來源紀錄與 bytes，不證音訊聽審、真實語速、權利、母語或 App。"
+}

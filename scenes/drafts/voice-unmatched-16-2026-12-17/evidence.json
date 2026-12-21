@@ -1,0 +1,878 @@
+{
+  "scope": "只補本批清冊聲線紀錄，不證聽審、權利或正式生成；不改既有音軌；不可發布",
+  "previous_evidence_sha256": "87d80e9973bd8b7623fe54eb78a6404c240f37f7ae4fd5db5c9985641751b670",
+  "sources": {
+    "pronunciation": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/manifest.json",
+      "sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636",
+      "status": "candidate_not_listened"
+    },
+    "bank": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/source-followup-audio-v1/manifest.json",
+      "sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb",
+      "status": "candidate only; independent review and listening required"
+    },
+    "rent": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/rent-fees-candidate-2026-12-02/manifest.json",
+      "sha256": "7ae07720efffefb4c6aee07cc988b82e34374c5e84bf1caff7e960118fa959b0",
+      "status": "candidate_not_listened"
+    }
+  },
+  "changes": [
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 0,
+      "text": "在留カードと学生証を見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+      "audio_evidence": {
+        "index": 0,
+        "question_id": "bank-account-opening.documents",
+        "text": "在留カードと学生証を見せてください。",
+        "voice": null,
+        "sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p1.mp3",
+        "working_file": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f.mp3"
+      },
+      "receipt": {
+        "question_id": "bank-account-opening.documents",
+        "version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+        "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:09:47.255Z"
+      },
+      "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/0",
+          "records": [
+            {
+              "question_id": "bank-account-opening.documents",
+              "batch": "scenes-jp-student-01",
+              "review_version_sha256": "f1ffd4e7a4b4e1c217cc33d112313c92667859ad03ab65c73f3ce1176ad2a1fb",
+              "role": "p1",
+              "display_text": "在留カードと学生証を見せてください。",
+              "tts_input": "ざいりゅうカードと学生証を見せてください。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.p1.mp3",
+              "original_sha256": "96fee8907c4ce998e9d102c7bbb837f003f577610948c89f21a487c1d858c7ab",
+              "raw_path": "raw/bank-account-opening.documents.p1.mp3",
+              "raw_sha256": "2c179fddef72362d9578a0e85cce77cf0601883fa404d8116d4aab8ceba007d0",
+              "candidate_path": "audio/bank-account-opening.documents.p1.mp3",
+              "candidate_sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+              "samples": 145152,
+              "true_peak_dbtp": -4.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 1,
+      "text": "在留カードと学生証をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+      "audio_evidence": {
+        "index": 1,
+        "question_id": "bank-account-opening.documents",
+        "text": "在留カードと学生証をお願いします。",
+        "voice": null,
+        "sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p2.mp3",
+        "working_file": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7.mp3"
+      },
+      "receipt": {
+        "question_id": "bank-account-opening.documents",
+        "version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+        "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:09:47.255Z"
+      },
+      "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/1",
+          "records": [
+            {
+              "question_id": "bank-account-opening.documents",
+              "batch": "scenes-jp-student-01",
+              "review_version_sha256": "f1ffd4e7a4b4e1c217cc33d112313c92667859ad03ab65c73f3ce1176ad2a1fb",
+              "role": "p2",
+              "display_text": "在留カードと学生証をお願いします。",
+              "tts_input": "ざいりゅうカードと学生証をお願いします。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.p2.mp3",
+              "original_sha256": "d3c43aa2b7d2d63d4064a6b5f7e2ed6e80d1ea36eabae8607d77ae68651aa97f",
+              "raw_path": "raw/bank-account-opening.documents.p2.mp3",
+              "raw_sha256": "761a00670ff16738ab65dd47b998665bc61684e7e62d40045517368ac81a3b1c",
+              "candidate_path": "audio/bank-account-opening.documents.p2.mp3",
+              "candidate_sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+              "samples": 152064,
+              "true_peak_dbtp": -7.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 2,
+      "text": "在留カードと学生証をご提示ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+      "audio_evidence": {
+        "index": 2,
+        "question_id": "bank-account-opening.documents",
+        "text": "在留カードと学生証をご提示ください。",
+        "voice": null,
+        "sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/bank-account-opening.documents.p3.mp3",
+        "working_file": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7.mp3"
+      },
+      "receipt": {
+        "question_id": "bank-account-opening.documents",
+        "version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+        "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:09:47.255Z"
+      },
+      "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/2",
+          "records": [
+            {
+              "question_id": "bank-account-opening.documents",
+              "batch": "scenes-jp-student-01",
+              "review_version_sha256": "f1ffd4e7a4b4e1c217cc33d112313c92667859ad03ab65c73f3ce1176ad2a1fb",
+              "role": "p3",
+              "display_text": "在留カードと学生証をご提示ください。",
+              "tts_input": "ざいりゅうカードと学生証をご提示ください。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.p3.mp3",
+              "original_sha256": "d847166a0ddb15df0d3c5473dfd66917f0613af18f865f3f76977f09ef7233b6",
+              "raw_path": "raw/bank-account-opening.documents.p3.mp3",
+              "raw_sha256": "bd323b55abaaa2685a51e92fa81d87664de79e376775900d40b6cf0aae42b5a3",
+              "candidate_path": "audio/bank-account-opening.documents.p3.mp3",
+              "candidate_sha256": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+              "samples": 152419,
+              "true_peak_dbtp": -4.7,
+              "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "atempo": 1.25,
+              "padding_seconds": 0.3,
+              "bed_rms_relative_db": -22,
+              "voice_samples": 123619
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 0,
+      "text": "キャッシュカードはご住所に郵送します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+      "audio_evidence": {
+        "index": 0,
+        "question_id": "bank-account-opening.card-delivery",
+        "text": "キャッシュカードはご住所に郵送します。",
+        "voice": null,
+        "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+        "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p1.mp3",
+        "working_file": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6.mp3"
+      },
+      "receipt": {
+        "question_id": "bank-account-opening.card-delivery",
+        "version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+        "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:15.723Z"
+      },
+      "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+      "proof": [
+        {
+          "source": "bank",
+          "pointer": "/entries/0/files/0",
+          "records": [
+            {
+              "id": "bank-account-opening.card-delivery.p1",
+              "text": "キャッシュカードはご住所に郵送します。",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "file": "bank-account-opening.card-delivery.p1.mp3",
+              "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+              "true_peak_dbtp": -11.5,
+              "processing": "TTS then gain 0.35; synthetic voice; no listening"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 1,
+      "text": "カードはご登録の住所へお送りします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+      "audio_evidence": {
+        "index": 1,
+        "question_id": "bank-account-opening.card-delivery",
+        "text": "カードはご登録の住所へお送りします。",
+        "voice": null,
+        "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+        "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p2.mp3",
+        "working_file": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864.mp3"
+      },
+      "receipt": {
+        "question_id": "bank-account-opening.card-delivery",
+        "version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+        "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:15.723Z"
+      },
+      "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+      "proof": [
+        {
+          "source": "bank",
+          "pointer": "/entries/0/files/1",
+          "records": [
+            {
+              "id": "bank-account-opening.card-delivery.p2",
+              "text": "カードはご登録の住所へお送りします。",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "file": "bank-account-opening.card-delivery.p2.mp3",
+              "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+              "true_peak_dbtp": -14.2,
+              "processing": "TTS then gain 0.35; synthetic voice; no listening"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 2,
+      "text": "キャッシュカードはご自宅にお届けします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+      "audio_evidence": {
+        "index": 2,
+        "question_id": "bank-account-opening.card-delivery",
+        "text": "キャッシュカードはご自宅にお届けします。",
+        "voice": null,
+        "sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+        "source": "scenes-jp-student-01/source-followup-audio-v1/bank-account-opening.card-delivery.p3-fast-mix.mp3",
+        "working_file": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a.mp3"
+      },
+      "receipt": {
+        "question_id": "bank-account-opening.card-delivery",
+        "version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+        "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:15.723Z"
+      },
+      "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+      "proof": [
+        {
+          "source": "bank",
+          "pointer": "/entries/0/files/3 + /entries/0/files/2",
+          "records": [
+            {
+              "id": "bank-account-opening.card-delivery.p3-fast-mix",
+              "text": "キャッシュカードはご自宅にお届けします。",
+              "file": "bank-account-opening.card-delivery.p3-fast-mix.mp3",
+              "sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+              "true_peak_dbtp": -19.2,
+              "source_file": "bank-account-opening.card-delivery.p3.mp3",
+              "source_sha256": "fea3768a22b8ffb7c8791e2dc4599d43ac009e41bf2d33835949ed10079b7b0a",
+              "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening"
+            },
+            {
+              "id": "bank-account-opening.card-delivery.p3",
+              "text": "キャッシュカードはご自宅にお届けします。",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "file": "bank-account-opening.card-delivery.p3.mp3",
+              "sha256": "fea3768a22b8ffb7c8791e2dc4599d43ac009e41bf2d33835949ed10079b7b0a",
+              "true_peak_dbtp": -12.5,
+              "processing": "TTS then gain 0.35; synthetic voice; no listening"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "real-estate-agent.initial-cost-names",
+      "index": 0,
+      "text": "敷金、礼金、仲介手数料についてご説明します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e",
+      "audio_evidence": {
+        "index": 0,
+        "question_id": "real-estate-agent.initial-cost-names",
+        "text": "敷金、礼金、仲介手数料についてご説明します。",
+        "voice": null,
+        "sha256": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e",
+        "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/p1.mp3",
+        "working_file": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e.mp3"
+      },
+      "receipt": {
+        "question_id": "real-estate-agent.initial-cost-names",
+        "version_sha256": "454c0e7cb636637bfe8100c394dcc194084f22930dce720ca07947092dbc4a97",
+        "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:30:54.500Z"
+      },
+      "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+      "proof": [
+        {
+          "source": "rent",
+          "pointer": "/audio/0",
+          "records": [
+            {
+              "role": "p1",
+              "text": "敷金、礼金、仲介手数料についてご説明します。",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "raw": "raw/p1.mp3",
+              "raw_sha256": "8f8a18f579e8b2b401dfff81d8907e8324301f3c848ba8fe7f9ef075134904c6",
+              "file": "audio/p1.mp3",
+              "sha256": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e",
+              "samples": 217728,
+              "true_peak_dbtp": -7.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "real-estate-agent.initial-cost-names",
+      "index": 1,
+      "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c",
+      "audio_evidence": {
+        "index": 1,
+        "question_id": "real-estate-agent.initial-cost-names",
+        "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
+        "voice": null,
+        "sha256": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c",
+        "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/p2.mp3",
+        "working_file": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c.mp3"
+      },
+      "receipt": {
+        "question_id": "real-estate-agent.initial-cost-names",
+        "version_sha256": "454c0e7cb636637bfe8100c394dcc194084f22930dce720ca07947092dbc4a97",
+        "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:30:54.500Z"
+      },
+      "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+      "proof": [
+        {
+          "source": "rent",
+          "pointer": "/audio/1",
+          "records": [
+            {
+              "role": "p2",
+              "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "raw": "raw/p2.mp3",
+              "raw_sha256": "8123fcba9d80b8786902754c80c86cd1e44cac361cfad62f3d94d4e9042bbc26",
+              "file": "audio/p2.mp3",
+              "sha256": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c",
+              "samples": 273024,
+              "true_peak_dbtp": -8.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "real-estate-agent.initial-cost-names",
+      "index": 2,
+      "text": "敷金と礼金、それから仲介手数料についてご案内します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52",
+      "audio_evidence": {
+        "index": 2,
+        "question_id": "real-estate-agent.initial-cost-names",
+        "text": "敷金と礼金、それから仲介手数料についてご案内します。",
+        "voice": null,
+        "sha256": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52",
+        "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/p3.mp3",
+        "working_file": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52.mp3"
+      },
+      "receipt": {
+        "question_id": "real-estate-agent.initial-cost-names",
+        "version_sha256": "454c0e7cb636637bfe8100c394dcc194084f22930dce720ca07947092dbc4a97",
+        "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:30:54.500Z"
+      },
+      "source_version": "f1260c9bb9036edc53633e9ef6e3cdf2e0e7c2ebd0769c2ff1bb8c086f3e6bc8",
+      "proof": [
+        {
+          "source": "rent",
+          "pointer": "/audio/2",
+          "records": [
+            {
+              "role": "p3",
+              "text": "敷金と礼金、それから仲介手数料についてご案内します。",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "raw": "raw/p3.mp3",
+              "raw_sha256": "5d660c865972bb059342e570f3ff9a8ca8134d9ef933402d505c09537bdbe063",
+              "file": "audio/p3.mp3",
+              "sha256": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52",
+              "samples": 232416,
+              "true_peak_dbtp": -4.7,
+              "atempo": 1.25,
+              "bed": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "bed_below_voice_db": 22,
+              "padding_seconds_each": 0.3,
+              "bed_kind": "synthetic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "index": 0,
+      "text": "在留カードのコピーを提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+      "audio_evidence": {
+        "index": 0,
+        "question_id": "university-international-office.residence-copy",
+        "text": "在留カードのコピーを提出してください。",
+        "voice": null,
+        "sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/university-international-office.residence-copy.p1.mp3",
+        "working_file": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f.mp3"
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      },
+      "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/3",
+          "records": [
+            {
+              "question_id": "university-international-office.residence-copy",
+              "batch": "scenes-jp-student-01",
+              "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+              "role": "p1",
+              "display_text": "在留カードのコピーを提出してください。",
+              "tts_input": "ざいりゅうカードのコピーを提出してください。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p1.mp3",
+              "original_sha256": "86de15940bbd3da34a494989a0e9f32c0ed72081f846e3498644a22f69b73c67",
+              "raw_path": "raw/university-international-office.residence-copy.p1.mp3",
+              "raw_sha256": "05f250e0a87aee7b5b678edd7eb8575f658b218f6f3fe8433eba511e7eed6b6d",
+              "candidate_path": "audio/university-international-office.residence-copy.p1.mp3",
+              "candidate_sha256": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+              "samples": 171648,
+              "true_peak_dbtp": -5.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "index": 1,
+      "text": "在留カードの写しを出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+      "audio_evidence": {
+        "index": 1,
+        "question_id": "university-international-office.residence-copy",
+        "text": "在留カードの写しを出してください。",
+        "voice": null,
+        "sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/university-international-office.residence-copy.p2.mp3",
+        "working_file": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa.mp3"
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      },
+      "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/4",
+          "records": [
+            {
+              "question_id": "university-international-office.residence-copy",
+              "batch": "scenes-jp-student-01",
+              "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+              "role": "p2",
+              "display_text": "在留カードの写しを出してください。",
+              "tts_input": "ざいりゅうカードの写しを出してください。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p2.mp3",
+              "original_sha256": "49e4e280ff2b7710d6ec78b8e87ecdd8a4f8d07f4d9e3d420e88bd5acdb94080",
+              "raw_path": "raw/university-international-office.residence-copy.p2.mp3",
+              "raw_sha256": "cc45bc72e0b1924077f00955ffc5d321fa5a3aa1c6ed4063dd57dc986b24ea28",
+              "candidate_path": "audio/university-international-office.residence-copy.p2.mp3",
+              "candidate_sha256": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+              "samples": 146304,
+              "true_peak_dbtp": -6.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "university-international-office.residence-copy",
+      "index": 2,
+      "text": "在留カードのコピーをお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+      "audio_evidence": {
+        "index": 2,
+        "question_id": "university-international-office.residence-copy",
+        "text": "在留カードのコピーをお願いします。",
+        "voice": null,
+        "sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+        "source": "scenes-three-audiences/pronunciation-review-2026-12-02/audio/university-international-office.residence-copy.p3.mp3",
+        "working_file": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d.mp3"
+      },
+      "receipt": {
+        "question_id": "university-international-office.residence-copy",
+        "version_sha256": "e36423c41b7e920cb1811742b2bf98848ebb34a8cede5cfb4df0b497a516fafc",
+        "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:07:07.225Z"
+      },
+      "source_version": "3a70db8245cb4aa407e51da4f533b70da63396a28b61e2b9ec17143cf6284bd1",
+      "proof": [
+        {
+          "source": "pronunciation",
+          "pointer": "/jobs/5",
+          "records": [
+            {
+              "question_id": "university-international-office.residence-copy",
+              "batch": "scenes-jp-student-01",
+              "review_version_sha256": "89cba6321f29fa3483afc4faa3dfc0bc63e3a4cffcecdd2281cb4bd46c326b6b",
+              "role": "p3",
+              "display_text": "在留カードのコピーをお願いします。",
+              "tts_input": "ざいりゅうカードのコピーをお願いします。",
+              "requested_reading": "ざいりゅうカード",
+              "voice": "ja-JP-Chirp3-HD-Aoede",
+              "original_path": "scenes-jp-student-01/media-v1/audio/university-international-office.residence-copy.p3.mp3",
+              "original_sha256": "703b8e7cc17a54f7f9a338590dee2e84593c98ce1c2e16c0a8133fa27a9f697c",
+              "raw_path": "raw/university-international-office.residence-copy.p3.mp3",
+              "raw_sha256": "49ad109e9c978020d675749d06f29f389dbcbc3685e4f8e5183ed9bad76ddc21",
+              "candidate_path": "audio/university-international-office.residence-copy.p3.mp3",
+              "candidate_sha256": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+              "samples": 127215,
+              "true_peak_dbtp": -4.7,
+              "bed_file": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "atempo": 1.25,
+              "padding_seconds": 0.3,
+              "bed_rms_relative_db": -22,
+              "voice_samples": 98415
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "question_id": "first-shift.locker",
+      "index": 1,
+      "reason": "未找到完整同文、選用 SHA、聲線鏈或來源衝突"
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "index": 0,
+      "reason": "未找到完整同文、選用 SHA、聲線鏈或來源衝突"
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "index": 1,
+      "reason": "未找到完整同文、選用 SHA、聲線鏈或來源衝突"
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "index": 2,
+      "reason": "未找到完整同文、選用 SHA、聲線鏈或來源衝突"
+    }
+  ],
+  "states": {
+    "bank-account-opening": {
+      "before": "9c24e617adea1a9e22588e18f30fdecd51eae9c19788471b21f7f28c974409a9",
+      "old_log": "951a4f38e8c79c99494848bca2a36e6d32a73ecf4fc139bc28c494def6c3056c",
+      "sidecar": "18338ee843e5cb428dabf8c9069617e5de0ca5eb64318e7aaf84f3a2a7d65179",
+      "audio_evidence": "6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b",
+      "after": "bed0b2b8a3ca5bfe96b41aaabe9c45e6945b18e15ebe048bd77e6d9b1e8aa0d9",
+      "same_voice_reviews_conditional": [
+        {
+          "question_id": "bank-account-opening.service",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.service",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.documents",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.documents",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.seal-signature-guidance",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.seal-signature-guidance",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.address",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.address",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.purpose",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.purpose",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.card-delivery",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "bank-account-opening.card-delivery",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 60,
+      "validator_sha": "dd04ace8f320bf1b647c53004779ff5726ac691dd25a6a3921ba66a383fe065a"
+    },
+    "first-shift": {
+      "before": "a9f1218d797764840e0e7d5766429d94e55aae45237cc89c375fb76cefbbf841",
+      "old_log": "9bd65ad8d72f3c55ed52f82cc09ddce72986989658e8aa69a69f07b72ad327fe",
+      "sidecar": "054f2f7e72a4767e5db38863bf1e8a594297ccd52b617b7ccc17155b3ae0ce6e",
+      "audio_evidence": "b9ee1d0272b1ed15b021976d9150217597772498c542b9dd3ff49aed416ff7d0"
+    },
+    "part-time-job-interview": {
+      "before": "4198691c8cc5a837da390569a1046885797445f1e66f91787b67bde4598f59dd",
+      "old_log": "cf393033954992d0c7c3d69686d4206ad990c7f408f01a473c89580bdb15668c",
+      "sidecar": "fd28b9c116d8bf9d411e7660c9ea83c126b41f3e59cb89aef5c6874f73fe89be",
+      "audio_evidence": "a9ae6bb3c8eafd65d14e89ef2a332d2bb0ab4cf01033ba9bc8c170a4972d1385"
+    },
+    "real-estate-agent": {
+      "before": "2345b48f30b6adf5f013dcd934456907141b94a59d9f28f10df510029b1025ef",
+      "old_log": "b97d9167a6da19ef25011caa476e58bae8ae22b24a6c476e35e6c0e1a9e8d239",
+      "sidecar": "3e2fc93fc16060c773007b3b56e575a3a3ef566cde80eceeb3cdf8820648be3a",
+      "audio_evidence": "cd4d26a6355360eee954534f0110d0b0a970f53a13aaa5fcf5e4894e0800b4f5",
+      "after": "571a7c00ca4060998094d770b8ca8a87e2f778ad0f27edeab2ef21cf5a7f3dac",
+      "same_voice_reviews_conditional": [
+        {
+          "question_id": "real-estate-agent.move-in",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.move-in",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.budget",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.budget",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.station",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.station",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.layout",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.layout",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.guarantor",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.guarantor",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.viewing",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.viewing",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.initial-cost-names",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "real-estate-agent.initial-cost-names",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 105,
+      "validator_sha": "0c72f688111c77001daa963cf190f8aecae054f0d22790599c3b67a311151419"
+    },
+    "university-international-office": {
+      "before": "10e41f7d3dbe9a6c04a05935338b41481123b4aa33834ce6b88c5b3c9051f01b",
+      "old_log": "4ebca09036e19a9ee96a05fb83025a09461f02b2469c88ba202ec6b172cf3a55",
+      "sidecar": "f4caccd896fedbae105ae5ee1c38d36ea7ff38c50afc68cf2429fa75ca9e7d06",
+      "audio_evidence": "e7b023d5d1539183b950fe3f12cd85e74b55987b260c0b5b3e50915c7ee083ac",
+      "after": "7a5985caec58c548c30f233893eac326f68ac6d4f42cbe227ca9ffd57622b478",
+      "same_voice_reviews_conditional": [
+        {
+          "question_id": "university-international-office.residence-copy",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.residence-copy",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.photo",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.photo",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.address",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.address",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.health-insurance",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.health-insurance",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.student-insurance",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.student-insurance",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.orientation",
+          "index": 1,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        },
+        {
+          "question_id": "university-international-office.orientation",
+          "index": 2,
+          "voice": "ja-JP-Chirp3-HD-Aoede"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 72,
+      "validator_sha": "4ebca09036e19a9ee96a05fb83025a09461f02b2469c88ba202ec6b172cf3a55"
+    }
+  },
+  "sea18": "海灘 18 筆同版收件未證，未觸及。"
+}

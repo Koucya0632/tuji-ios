@@ -1,0 +1,169 @@
+{
+  "status": "draft_pending_independent_review_not_published",
+  "source_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+  "receipt_sha256": "d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083",
+  "original_export_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+  "source_manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+  "scope": "三題受審外層三語選項；正答判斷依同版三問法與答後三語，實際選項 ID 為本次人工提案，待獨審",
+  "questions": [
+    {
+      "question_id": "clinic-reception.form",
+      "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+      "review_version": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+      "original_receipt_status": "可採用（題級，未記逐語）",
+      "prompts": [
+        "こちらの問診票をご記入ください。",
+        "問診票に記入をお願いします。",
+        "この問診票をお書きください。"
+      ],
+      "after_explanations": {
+        "en": "Fill in the questionnaire; the exercise does not ask for medical information.",
+        "zh-Hans": "填写问诊表；不回答医疗问题。",
+        "zh-Hant": "填寫問診表；不回答醫療問題。"
+      },
+      "reviewed_options_raw": [
+        "請填問診表 / 請保管空白問診表 / 請交回已填妥的問診表",
+        "请填问诊表 / 请保管空白问诊表 / 请交回已填妥的问诊表",
+        "Ask you to fill out the questionnaire / Ask you to keep the blank questionnaire / Ask you to return the completed questionnaire"
+      ],
+      "new_id_proposals": [
+        {
+          "new_id": "fill-form",
+          "text": {
+            "zh-Hant": "請填問診表",
+            "zh-Hans": "请填问诊表",
+            "en": "Ask you to fill out the questionnaire"
+          },
+          "proposed_correct": true
+        },
+        {
+          "new_id": "keep-blank-form",
+          "text": {
+            "zh-Hant": "請保管空白問診表",
+            "zh-Hans": "请保管空白问诊表",
+            "en": "Ask you to keep the blank questionnaire"
+          },
+          "proposed_correct": false
+        },
+        {
+          "new_id": "return-completed-form",
+          "text": {
+            "zh-Hant": "請交回已填妥的問診表",
+            "zh-Hans": "请交回已填妥的问诊表",
+            "en": "Ask you to return the completed questionnaire"
+          },
+          "proposed_correct": false
+        }
+      ],
+      "reason": "三句均請填問診票；三語答後均說填寫，另外兩項為保管空白或交回已完成表單。",
+      "id_provenance": "人工新賦值，非歷史 ID、非用戶決定或正式判分",
+      "media_and_ui": "未驗；不得題前顯示正選"
+    },
+    {
+      "question_id": "clinic-reception.temperature",
+      "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+      "review_version": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+      "original_receipt_status": "可採用（題級，未記逐語）",
+      "prompts": [
+        "体温を測ってください。",
+        "こちらで熱を測ってください。",
+        "体温測定をお願いします。"
+      ],
+      "after_explanations": {
+        "en": "Take your temperature as directed.",
+        "zh-Hans": "按前台指示测体温。",
+        "zh-Hant": "照櫃台指示量溫。"
+      },
+      "reviewed_options_raw": [
+        "請量體溫 / 請把體溫計交給櫃台 / 請詢問體溫計是否有電",
+        "请测量体温 / 请把体温计交给前台 / 请询问体温计是否有电",
+        "Ask you to take your temperature / Ask you to hand the thermometer to reception / Ask whether the thermometer has power"
+      ],
+      "new_id_proposals": [
+        {
+          "new_id": "take-temperature",
+          "text": {
+            "zh-Hant": "請量體溫",
+            "zh-Hans": "请测量体温",
+            "en": "Ask you to take your temperature"
+          },
+          "proposed_correct": true
+        },
+        {
+          "new_id": "hand-thermometer-to-reception",
+          "text": {
+            "zh-Hant": "請把體溫計交給櫃台",
+            "zh-Hans": "请把体温计交给前台",
+            "en": "Ask you to hand the thermometer to reception"
+          },
+          "proposed_correct": false
+        },
+        {
+          "new_id": "ask-thermometer-power",
+          "text": {
+            "zh-Hant": "請詢問體溫計是否有電",
+            "zh-Hans": "请询问体温计是否有电",
+            "en": "Ask whether the thermometer has power"
+          },
+          "proposed_correct": false
+        }
+      ],
+      "reason": "三句均請測體溫；三語答後均說按指示測量，另外兩項為交還體溫計或詢問電力。",
+      "id_provenance": "人工新賦值，非歷史 ID、非用戶決定或正式判分",
+      "media_and_ui": "未驗；不得題前顯示正選"
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+      "review_version": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+      "original_receipt_status": "可採用（題級，未記逐語）",
+      "prompts": [
+        "お名前をお呼びするまでお待ちください。",
+        "名前を呼ばれるまでお待ちください。",
+        "お名前をお呼びしますので、お待ちください。"
+      ],
+      "after_explanations": {
+        "en": "Wait until your name is called; clinics differ.",
+        "zh-Hans": "等叫名字；各诊所方式不同。",
+        "zh-Hant": "等叫名字；每間診所方式不同。"
+      },
+      "reviewed_options_raw": [
+        "等工作人員叫名字 / 等工作人員叫號碼 / 等螢幕顯示號碼",
+        "等工作人员叫名字 / 等工作人员叫号码 / 等屏幕显示号码",
+        "Wait for staff to call your name / Wait for staff to call a number / Wait for a number to appear on a screen"
+      ],
+      "new_id_proposals": [
+        {
+          "new_id": "wait-for-name",
+          "text": {
+            "zh-Hant": "等工作人員叫名字",
+            "zh-Hans": "等工作人员叫名字",
+            "en": "Wait for staff to call your name"
+          },
+          "proposed_correct": true
+        },
+        {
+          "new_id": "wait-for-number-called",
+          "text": {
+            "zh-Hant": "等工作人員叫號碼",
+            "zh-Hans": "等工作人员叫号码",
+            "en": "Wait for staff to call a number"
+          },
+          "proposed_correct": false
+        },
+        {
+          "new_id": "wait-for-screen-number",
+          "text": {
+            "zh-Hant": "等螢幕顯示號碼",
+            "zh-Hans": "等屏幕显示号码",
+            "en": "Wait for a number to appear on a screen"
+          },
+          "proposed_correct": false
+        }
+      ],
+      "reason": "三句皆指等候叫名字；三語答後皆說等叫名字，另外兩項為叫號碼或看屏幕號碼。",
+      "id_provenance": "人工新賦值，非歷史 ID、非用戶決定或正式判分",
+      "media_and_ui": "未驗；不得題前顯示正選"
+    }
+  ]
+}

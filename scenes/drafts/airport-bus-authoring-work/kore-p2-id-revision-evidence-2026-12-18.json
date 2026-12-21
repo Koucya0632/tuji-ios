@@ -1,0 +1,40 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "before_sha256": "ff1aca7d1be8aba66043db75175d5b241cc07815eb5483e1843e510ac38f332d",
+  "after_sha256": "6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f",
+  "prior_merge_evidence_sha256": "e8a61a62d45e458d89fc64f057fbbdf289aa14eef022b0ad776e19c69926bed2",
+  "entries": [
+    {
+      "old_id": "airport-bus.destination.p2",
+      "proposed_id": "airport-bus.destination.p2.accepted-kore",
+      "accepted_sha256": "ee1987dd16dde8dda31446626769879671bee92db84075753ed85a39213a7963"
+    },
+    {
+      "old_id": "airport-bus.departure-time.p2",
+      "proposed_id": "airport-bus.departure-time.p2.accepted-kore",
+      "accepted_sha256": "23f6510b5f428967ba9d14113aed26dd17f1eeef3fd10bba0b196c1f6a93833a"
+    },
+    {
+      "old_id": "airport-bus.party-size.p2",
+      "proposed_id": "airport-bus.party-size.p2.accepted-kore",
+      "accepted_sha256": "08ccc730dbbd80f3b427fa445b14b59a06130f68c8c0eef2d7cfa85ed4c0af4f"
+    },
+    {
+      "old_id": "airport-bus.one-way.p2",
+      "proposed_id": "airport-bus.one-way.p2.accepted-kore",
+      "accepted_sha256": "c5c5e7a7cfd2354e554def2a7507f8e0674c2f613a886467d1f6b37db1396ac0"
+    },
+    {
+      "old_id": "airport-bus.boarding-point.p2",
+      "proposed_id": "airport-bus.boarding-point.p2.accepted-kore",
+      "accepted_sha256": "8a1a7a1a0af5dace6ff1f21b5a8c5eef15a9903dd9c1c608782d76d397c9f5fb"
+    },
+    {
+      "old_id": "airport-bus.luggage.p2",
+      "proposed_id": "airport-bus.luggage.p2.accepted-kore",
+      "accepted_sha256": "5d3eb5d683b16f25b33d4306067ed5e8c717ac7116b94863617111033ce7d669"
+    }
+  ],
+  "scope": "proposal IDs match distinct accepted file names; usedPhrasingIds / old progress compatibility requires engineering; no backwards compatibility claim; original Aoede and user decisions preserved"
+}
