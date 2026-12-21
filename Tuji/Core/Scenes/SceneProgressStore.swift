@@ -15,6 +15,8 @@ final class SceneProgressStore {
     static let shared = SceneProgressStore()
 
     private(set) var accountId: UUID?
+    /// True after a failed read: the on-disk book must not be overwritten.
+    private(set) var progressReadFailed = false
     /// Invalidates sessions whenever account ownership changes.
     private(set) var ownerEpoch = UUID()
     private(set) var practiceEpoch = UUID()
@@ -54,10 +56,33 @@ final class SceneProgressStore {
     /// account is a no-op, so an unsaved edit is never read back over.
     func use(account: UUID) {
         guard account != self.accountId else { return }
+        let previousEpoch = self.ownerEpoch
         self.invalidatePractice()
+        guard self.ownerEpoch == previousEpoch else { return }
         self.ownerEpoch = UUID()
         self.accountId = account
-        self.book = self.read(account) ?? SceneProgressBook()
+        self.load(account: account)
+    }
+
+    /// A retry belongs to the failed account and exact owner generation that requested it.
+    func retryRead(account: UUID, ownerEpoch: UUID) {
+        guard self.progressReadFailed, self.accountId == account, self.ownerEpoch == ownerEpoch else { return }
+        self.invalidatePractice()
+        guard self.progressReadFailed, self.accountId == account, self.ownerEpoch == ownerEpoch else { return }
+        self.ownerEpoch = UUID()
+        self.load(account: account)
+    }
+
+    private func load(account: UUID) {
+        do {
+            self.book = try self.read(account) ?? SceneProgressBook()
+            self.progressReadFailed = false
+        } catch {
+            self.progressReadFailed = true
+            self.book = SceneProgressBook()
+            self.log.error("scene progress unreadable: \(error.localizedDescription, privacy: .public)")
+            return
+        }
         if !self.book.legacyCursors.isEmpty {
             let scenes = self.bundled()
             self.book.adoptLegacyCursors { scene, index in
@@ -70,6 +95,10 @@ final class SceneProgressStore {
     }
 
     func update(_ change: (inout SceneProgressBook) -> Void) {
+        guard !self.progressReadFailed else {
+            self.log.error("scene progress change refused after read failure")
+            return
+        }
         guard let account = self.accountId else {
             self.log.error("scene progress changed with no account")
             return
@@ -80,9 +109,12 @@ final class SceneProgressStore {
 
     /// Sign-out. The book in memory is the signed-out account's; its file stays.
     func reset() {
+        let previousEpoch = self.ownerEpoch
         self.invalidatePractice()
+        guard self.ownerEpoch == previousEpoch else { return }
         self.ownerEpoch = UUID()
         self.accountId = nil
+        self.progressReadFailed = false
         self.book = SceneProgressBook()
     }
 
@@ -90,14 +122,16 @@ final class SceneProgressStore {
         self.directory.appendingPathComponent(account.uuidString.lowercased() + ".json")
     }
 
-    private func read(_ account: UUID) -> SceneProgressBook? {
-        guard let data = try? Data(contentsOf: self.fileURL(account)) else { return nil }
+    private func read(_ account: UUID) throws -> SceneProgressBook? {
+        let data: Data
         do {
-            return try JSONDecoder().decode(SceneProgressBook.self, from: data)
+            data = try Data(contentsOf: self.fileURL(account))
         } catch {
-            self.log.error("scene progress unreadable: \(error.localizedDescription, privacy: .public)")
-            return nil
+            let issue = error as NSError
+            if issue.domain == NSCocoaErrorDomain, issue.code == NSFileReadNoSuchFileError { return nil }
+            throw error
         }
+        return try JSONDecoder().decode(SceneProgressBook.self, from: data)
     }
 
     private func write(_ book: SceneProgressBook, for account: UUID) {

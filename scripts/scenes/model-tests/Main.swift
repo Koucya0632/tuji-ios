@@ -1214,13 +1214,80 @@ struct Main {
         check(ownershipStore.book == signedOutBook, "reset session mutated store")
 
         let blocked = dir.appendingPathComponent("blocked")
-        try Data("x".utf8).write(to: blocked)
+        try FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
         let failure = SceneProgressStore(directory: blocked)
         failure.use(account: UUID())
+        try FileManager.default.removeItem(at: blocked)
+        try Data("x".utf8).write(to: blocked)
         let failed = ScenePracticeSession(scene: scene, store: failure)
         check(failed.answer("a", presentation: failed.presentationID), "failed-store answer")
         check(failed.visibleSafetyAfterAttempt?.zhHant == safety, "failed-store safety hidden")
         check((try? FileManager.default.contentsOfDirectory(atPath: blocked.path)) == nil, "failure fixture invalid")
+        let corruptDirectory = dir.appendingPathComponent("corrupt")
+        try FileManager.default.createDirectory(at: corruptDirectory, withIntermediateDirectories: true)
+        let missingProgress = SceneProgressStore(directory: corruptDirectory)
+        missingProgress.use(account: UUID())
+        check(!missingProgress.progressReadFailed, "missing file must start a new book")
+        let unreadableAccount = UUID()
+        let unreadablePath = corruptDirectory
+            .appendingPathComponent(unreadableAccount.uuidString.lowercased() + ".json")
+        try FileManager.default.createDirectory(at: unreadablePath, withIntermediateDirectories: true)
+        let unreadable = SceneProgressStore(directory: corruptDirectory)
+        unreadable.use(account: unreadableAccount)
+        check(unreadable.progressReadFailed, "read I/O failure not rejected")
+        unreadable.update { $0.finishedScenes.insert(scene.id) }
+        var remainsDirectory: ObjCBool = false
+        check(
+            FileManager.default
+                .fileExists(atPath: unreadablePath.path, isDirectory: &remainsDirectory) && remainsDirectory.boolValue,
+            "unreadable file path was overwritten"
+        )
+        let corruptAccount = UUID()
+        let corruptFile = corruptDirectory.appendingPathComponent(corruptAccount.uuidString.lowercased() + ".json")
+        let corruptBytes = Data("{broken".utf8)
+        try corruptBytes.write(to: corruptFile)
+        let corrupt = SceneProgressStore(directory: corruptDirectory)
+        corrupt.use(account: corruptAccount)
+        check(corrupt.progressReadFailed, "corrupt book not rejected")
+        corrupt.update { $0.finishedScenes.insert(scene.id) }
+        let corruptSession = ScenePracticeSession(scene: scene, store: corrupt)
+        check(
+            !corruptSession.answer("a", presentation: corruptSession.presentationID),
+            "corrupt store accepted an answer"
+        )
+        let afterCorrupt = try Data(contentsOf: corruptFile)
+        check(afterCorrupt == corruptBytes, "corrupt bytes overwritten")
+        let failedEpoch = corrupt.ownerEpoch
+        corrupt.use(account: corruptAccount)
+        check(corrupt.ownerEpoch == failedEpoch, "same-account appearance invalidated the error page")
+        let restored = try JSONEncoder().encode(SceneProgressBook())
+        try restored.write(to: corruptFile)
+        corrupt.retryRead(account: corruptAccount, ownerEpoch: UUID())
+        check(corrupt.progressReadFailed, "stale retry unexpectedly recovered")
+        corrupt.retryRead(account: corruptAccount, ownerEpoch: failedEpoch)
+        check(!corrupt.progressReadFailed, "read retry did not recover")
+        check(!corruptSession.answer("a", presentation: corruptSession.presentationID), "retry revived old session")
+        let reentrantA = UUID()
+        let reentrantB = UUID()
+        let reentrantFile = corruptDirectory.appendingPathComponent(reentrantA.uuidString.lowercased() + ".json")
+        try corruptBytes.write(to: reentrantFile)
+        let reentrantStore = SceneProgressStore(directory: corruptDirectory)
+        reentrantStore.use(account: reentrantB)
+        reentrantStore.update { $0.finishedScenes.insert(scene.id) }
+        reentrantStore.use(account: reentrantA)
+        let reentrantEpoch = reentrantStore.ownerEpoch
+        try restored.write(to: reentrantFile)
+        _ = reentrantStore.claimPractice { reentrantStore.use(account: reentrantB) }
+        reentrantStore.retryRead(account: reentrantA, ownerEpoch: reentrantEpoch)
+        check(reentrantStore.accountId == reentrantB, "retry changed newer owner")
+        check(reentrantStore.book.finishedScenes.contains(scene.id), "retry replaced newer owner's book")
+        _ = reentrantStore.claimPractice { reentrantStore.use(account: reentrantA) }
+        reentrantStore.use(account: UUID())
+        check(reentrantStore.accountId == reentrantA, "older use replaced newer callback owner")
+        _ = reentrantStore.claimPractice { reentrantStore.use(account: reentrantB) }
+        reentrantStore.reset()
+        check(reentrantStore.accountId == reentrantB, "older reset signed out newer callback owner")
+        check(reentrantStore.book.finishedScenes.contains(scene.id), "reset lost newer callback owner's book")
         print(
             "ok real SceneContent/Session/ProgressStore: schema guard, safety, stale events, retry, A-B-A ownership, reset, write failure"
         )

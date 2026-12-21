@@ -12,8 +12,9 @@ nonisolated struct SceneMedia: Hashable { static let bundled = SceneMedia()
 }
 
 nonisolated struct SceneCatalog {
+    var testScene: PracticeScene?
     static let bundled = SceneCatalog()
     func scene(_ id: SceneID) -> PracticeScene? {
-        nil
+        self.testScene?.id == id ? self.testScene : nil
     }
 }

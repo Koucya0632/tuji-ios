@@ -46,6 +46,52 @@ final class ScenePracticeUITests: XCTestCase {
         XCTAssertFalse(second.exists)
     }
 
+    func testCorruptProgressShowsErrorAndCanRetryAfterRepair() {
+        let app = XCUIApplication()
+        app.launchArguments.append("readFailure")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["scene-progress-read-error"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        XCTAssertTrue(app.staticTexts["fake-response-calls"].label.contains("0"))
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        app.buttons["repeat-fixture-account"].tap()
+        app.buttons["repair-fixture"].tap()
+        app.buttons["scene-progress-read-retry"].tap()
+        XCTAssertTrue(app.buttons["scene-choice-a"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["scene-progress-read-error"].exists)
+    }
+
+    func testOldRetryCannotReopenAfterAccountABA() {
+        let app = XCUIApplication()
+        app.launchArguments.append("readFailure")
+        app.launch()
+        XCTAssertTrue(app.buttons["scene-progress-read-retry"].waitForExistence(timeout: 10))
+        app.buttons["switch-fixture-account"].tap()
+        app.buttons["repair-fixture"].tap()
+        app.buttons["scene-progress-read-retry"].tap()
+        XCTAssertFalse(app.buttons["scene-choice-a"].exists)
+        XCTAssertTrue(app.staticTexts["scene-progress-read-error"].exists)
+        XCTAssertTrue(app.staticTexts["fake-response-calls"].label.contains("0"))
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+        let exit = app.buttons["scene-progress-read-exit"]
+        XCTAssertTrue(exit.isHittable)
+        exit.tap()
+        XCTAssertTrue(app.staticTexts["host-parent"].waitForExistence(timeout: 5))
+    }
+
+    func testUnrecoverableReadFailureCanExit() {
+        let app = XCUIApplication()
+        app.launchArguments.append("readFailure")
+        app.launch()
+        let exit = app.buttons["scene-progress-read-exit"]
+        XCTAssertTrue(exit.waitForExistence(timeout: 10))
+        XCTAssertTrue(exit.isHittable)
+        XCTAssertFalse(exit.label.isEmpty)
+        exit.tap()
+        XCTAssertTrue(app.staticTexts["host-parent"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["fake-playback-requests"].label.contains("0"))
+    }
+
     func testFirstTraditional() {
         runFlow(review: false, hans: false)
     }
