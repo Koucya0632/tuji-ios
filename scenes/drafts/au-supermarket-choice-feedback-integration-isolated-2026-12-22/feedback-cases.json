@@ -1,0 +1,1776 @@
+{
+  "kind": "expected-observations-not-runtime-test",
+  "source_sha256": "c85256e0edb2df3ee6e51d4546a935cda83d291411f8a7dd9a85d06d39da70d7",
+  "entries": [
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "phrasing_id": "au-supermarket-self-checkout.bagging.screen1",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面指的是哪個區域。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "再看畫面要求如何處理商品。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "phrasing_id": "au-supermarket-self-checkout.bagging.screen1",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面指的是哪个区域。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "再看画面要求如何处理商品。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "phrasing_id": "au-supermarket-self-checkout.bagging.screen2",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面指的是哪個區域。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "再看畫面要求如何處理商品。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "phrasing_id": "au-supermarket-self-checkout.bagging.screen2",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面指的是哪个区域。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "再看画面要求如何处理商品。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "phrasing_id": "au-supermarket-self-checkout.bagging.screen3",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面指的是哪個區域。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "再看畫面要求如何處理商品。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "phrasing_id": "au-supermarket-self-checkout.bagging.screen3",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面指的是哪个区域。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "再看画面要求如何处理商品。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "phrasing_id": "au-supermarket-self-checkout.bags.screen1",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面詢問的是哪一種數量。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面是在問數量還是價格。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "phrasing_id": "au-supermarket-self-checkout.bags.screen1",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面询问的是哪一种数量。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面是在问数量还是价格。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "phrasing_id": "au-supermarket-self-checkout.bags.screen2",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面詢問的是哪一種數量。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面是在問數量還是價格。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "phrasing_id": "au-supermarket-self-checkout.bags.screen2",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面询问的是哪一种数量。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面是在问数量还是价格。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "phrasing_id": "au-supermarket-self-checkout.bags.screen3",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面詢問的是哪一種數量。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面是在問數量還是價格。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "phrasing_id": "au-supermarket-self-checkout.bags.screen3",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面询问的是哪一种数量。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面是在问数量还是价格。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "phrasing_id": "au-supermarket-self-checkout.loyalty.screen1",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面是否提到付款之後。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面要求對會員卡做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "phrasing_id": "au-supermarket-self-checkout.loyalty.screen1",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面是否提到付款之后。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面要求对会员卡做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "phrasing_id": "au-supermarket-self-checkout.loyalty.screen2",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面是否提到付款之後。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面要求對會員卡做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "phrasing_id": "au-supermarket-self-checkout.loyalty.screen2",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面是否提到付款之后。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面要求对会员卡做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "phrasing_id": "au-supermarket-self-checkout.loyalty.screen3",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面是否提到付款之後。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面要求對會員卡做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "phrasing_id": "au-supermarket-self-checkout.loyalty.screen3",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面是否提到付款之后。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面要求对会员卡做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "phrasing_id": "au-supermarket-self-checkout.payment.screen1",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面要求現在做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面是在選擇方式，還是輸入資料。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "phrasing_id": "au-supermarket-self-checkout.payment.screen1",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面要求现在做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面是在选择方式，还是输入资料。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "phrasing_id": "au-supermarket-self-checkout.payment.screen2",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面要求現在做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面是在選擇方式，還是輸入資料。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "phrasing_id": "au-supermarket-self-checkout.payment.screen2",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面要求现在做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面是在选择方式，还是输入资料。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "phrasing_id": "au-supermarket-self-checkout.payment.screen3",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面要求現在做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面是在選擇方式，還是輸入資料。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "phrasing_id": "au-supermarket-self-checkout.payment.screen3",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面要求现在做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面是在选择方式，还是输入资料。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "phrasing_id": "au-supermarket-self-checkout.unexpected.screen1",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面要求你先做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面要求你先做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "phrasing_id": "au-supermarket-self-checkout.unexpected.screen1",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面要求你先做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面要求你先做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "phrasing_id": "au-supermarket-self-checkout.unexpected.screen2",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面要求你先做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面要求你先做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "phrasing_id": "au-supermarket-self-checkout.unexpected.screen2",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面要求你先做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面要求你先做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "phrasing_id": "au-supermarket-self-checkout.unexpected.screen3",
+      "locale": "zh-Hant",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意畫面要求你先做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意畫面要求你先做什麼。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "phrasing_id": "au-supermarket-self-checkout.unexpected.screen3",
+      "locale": "zh-Hans",
+      "choice_order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "correct_choice_id": "a",
+      "cases": [
+        {
+          "event": "before",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "b",
+          "expected_feedback": "注意画面要求你先做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "wrong",
+          "choice_id": "c",
+          "expected_feedback": "注意画面要求你先做什么。",
+          "precondition": "current_attempt_valid_choice",
+          "expected_effect": "render_matching_wrong_feedback"
+        },
+        {
+          "event": "correct",
+          "choice_id": "a",
+          "expected_feedback": null,
+          "precondition": "current_attempt_after_wrong",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "skip",
+          "expected_feedback": null,
+          "precondition": "fresh_current_attempt",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "new_attempt",
+          "expected_feedback": null,
+          "precondition": "previous_attempt_ended",
+          "expected_effect": "transition_or_render_without_wrong_feedback"
+        },
+        {
+          "event": "stale_previous_attempt",
+          "choice_id": "b",
+          "expected_feedback": null,
+          "precondition": "new_attempt_visible",
+          "expected_effect": "reject_no_mutation"
+        }
+      ]
+    }
+  ]
+}
