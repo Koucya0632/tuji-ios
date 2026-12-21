@@ -1,0 +1,808 @@
+{
+  "schema": "evidence-only-screen-contract-v1",
+  "source_version": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+  "source_pins": {
+    "page": [
+      "au-supermarket-realistic-five-2026-12-04/data.js",
+      "7e438cf86e8050ef334e388ed6c77270b1a9e25cc12621fcc38d65b1e9a73cb6"
+    ],
+    "receipt": [
+      "au-supermarket-30-review-received-v2-2026-12-08/receipt.json",
+      "6e3026af05ccb92737a3e8a558c6490e31c99a64236c274070e3f34b5abcdc53"
+    ],
+    "evidence": [
+      "native-au-supermarket-six-prototype-2026-12-13/DO-NOT-SHIP-candidate/evidence.json",
+      "dcb64653ea6bf5c6415af51c1c95761b8a557cb507013cbe4114248d664e7b89"
+    ]
+  },
+  "runtime_authorized": false,
+  "production_guard_unchanged": true,
+  "states": {
+    "before": "no after_correct_case or after_correct_example",
+    "wrong": "no after_correct_case or after_correct_example; retry subject to native session proof",
+    "correct": "after_correct_case and after_correct_example may be presented only after verified correct event",
+    "skip": "blocked pending native session proof"
+  },
+  "entries": [
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.bagging.screen1",
+      "locale": "zh-Hans",
+      "prompt": "Place item in bagging area",
+      "choices": {
+        "a": "把商品放到装袋区",
+        "b": "把商品放回货架",
+        "c": "直接离开"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你已扫描一件商品，画面提示下一步。",
+      "after_correct_example": "放入装袋区",
+      "feedback": {
+        "b": "注意画面指的是哪个区域。",
+        "c": "再看画面要求如何处理商品。",
+        "correct": "把商品放到装袋区。"
+      },
+      "source_svg_sha256": "45bb37ceffde7818299f360ef126a124aa3c770b25eae75fe66fb1b2ccb5ea81"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.bagging.screen1",
+      "locale": "zh-Hant",
+      "prompt": "Place item in bagging area",
+      "choices": {
+        "a": "把商品放到裝袋區",
+        "b": "把商品放回貨架",
+        "c": "直接離開"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你已掃描一件商品，畫面提示下一步。",
+      "after_correct_example": "放入裝袋區",
+      "feedback": {
+        "b": "注意畫面指的是哪個區域。",
+        "c": "再看畫面要求如何處理商品。",
+        "correct": "把商品放到裝袋區。"
+      },
+      "source_svg_sha256": "48640bd5aca729408ebec267cd413ea4affd4fb58823f33841f3e9a96a99229c"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.bagging.screen2",
+      "locale": "zh-Hans",
+      "prompt": "Put the item in the bagging area",
+      "choices": {
+        "a": "把商品放到装袋区",
+        "b": "把商品放回货架",
+        "c": "直接离开"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你已扫描一件商品，画面提示下一步。",
+      "after_correct_example": "放入装袋区",
+      "feedback": {
+        "b": "注意画面指的是哪个区域。",
+        "c": "再看画面要求如何处理商品。",
+        "correct": "把商品放到装袋区。"
+      },
+      "source_svg_sha256": "05901058c35faafddc92090ec374da81d141e7ba235e9e18d08087e3f2414016"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.bagging.screen2",
+      "locale": "zh-Hant",
+      "prompt": "Put the item in the bagging area",
+      "choices": {
+        "a": "把商品放到裝袋區",
+        "b": "把商品放回貨架",
+        "c": "直接離開"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你已掃描一件商品，畫面提示下一步。",
+      "after_correct_example": "放入裝袋區",
+      "feedback": {
+        "b": "注意畫面指的是哪個區域。",
+        "c": "再看畫面要求如何處理商品。",
+        "correct": "把商品放到裝袋區。"
+      },
+      "source_svg_sha256": "776ad6eda6071e8e8d4181c72198938e673c656e229a9a5a0477c908c2e6a17f"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.bagging.screen3",
+      "locale": "zh-Hans",
+      "prompt": "Please place your item in the bagging area",
+      "choices": {
+        "a": "把商品放到装袋区",
+        "b": "把商品放回货架",
+        "c": "直接离开"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你已扫描一件商品，画面提示下一步。",
+      "after_correct_example": "放入装袋区",
+      "feedback": {
+        "b": "注意画面指的是哪个区域。",
+        "c": "再看画面要求如何处理商品。",
+        "correct": "把商品放到装袋区。"
+      },
+      "source_svg_sha256": "0aa98676e1734da7960090d8e99f109c4c56a1683b4f0ef18ad4c923079b7f35"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.bagging.screen3",
+      "locale": "zh-Hant",
+      "prompt": "Please place your item in the bagging area",
+      "choices": {
+        "a": "把商品放到裝袋區",
+        "b": "把商品放回貨架",
+        "c": "直接離開"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你已掃描一件商品，畫面提示下一步。",
+      "after_correct_example": "放入裝袋區",
+      "feedback": {
+        "b": "注意畫面指的是哪個區域。",
+        "c": "再看畫面要求如何處理商品。",
+        "correct": "把商品放到裝袋區。"
+      },
+      "source_svg_sha256": "3361879697c6b4408c21e504014376ccd506d1fee13d27fc5294fdb66648f084"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.bags.screen1",
+      "locale": "zh-Hans",
+      "prompt": "How many bags did you use?",
+      "choices": {
+        "a": "选择已使用的袋子数量",
+        "b": "选择要购买的商品数量",
+        "c": "选择每个袋子的价格"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你正在自助结账。",
+      "after_correct_example": "答后示例：若没有使用袋子，选择 0 个袋子",
+      "feedback": {
+        "b": "注意画面询问的是哪一种数量。",
+        "c": "注意画面是在问数量还是价格。",
+        "correct": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。"
+      },
+      "source_svg_sha256": "a1723477469a1308000543e445c99c47b3268a89333d05a3ca49211f48d0a08d"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.bags.screen1",
+      "locale": "zh-Hant",
+      "prompt": "How many bags did you use?",
+      "choices": {
+        "a": "選擇已使用的袋子數量",
+        "b": "選擇要購買的商品數量",
+        "c": "選擇每個袋子的價格"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你正在自助結帳。",
+      "after_correct_example": "答後示例：若沒有使用袋子，選擇 0 個袋子",
+      "feedback": {
+        "b": "注意畫面詢問的是哪一種數量。",
+        "c": "注意畫面是在問數量還是價格。",
+        "correct": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
+      },
+      "source_svg_sha256": "9cb0ff107b9dbb61758ea3d01c93a08939c1adf144971dae3d1a4c715c6a365b"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.bags.screen2",
+      "locale": "zh-Hans",
+      "prompt": "Select number of bags used",
+      "choices": {
+        "a": "选择已使用的袋子数量",
+        "b": "选择要购买的商品数量",
+        "c": "选择每个袋子的价格"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你正在自助结账。",
+      "after_correct_example": "答后示例：若没有使用袋子，选择 0 个袋子",
+      "feedback": {
+        "b": "注意画面询问的是哪一种数量。",
+        "c": "注意画面是在问数量还是价格。",
+        "correct": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。"
+      },
+      "source_svg_sha256": "764956e0c8c921f9a38d98509e288dd2031af4345d287873a729fdc220717b3b"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.bags.screen2",
+      "locale": "zh-Hant",
+      "prompt": "Select number of bags used",
+      "choices": {
+        "a": "選擇已使用的袋子數量",
+        "b": "選擇要購買的商品數量",
+        "c": "選擇每個袋子的價格"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你正在自助結帳。",
+      "after_correct_example": "答後示例：若沒有使用袋子，選擇 0 個袋子",
+      "feedback": {
+        "b": "注意畫面詢問的是哪一種數量。",
+        "c": "注意畫面是在問數量還是價格。",
+        "correct": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
+      },
+      "source_svg_sha256": "97ac6313e34eb6849c50a85973af59d40cba50c82c853b1f1836c83b795c531d"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.bags.screen3",
+      "locale": "zh-Hans",
+      "prompt": "Bags used: select quantity",
+      "choices": {
+        "a": "选择已使用的袋子数量",
+        "b": "选择要购买的商品数量",
+        "c": "选择每个袋子的价格"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你正在自助结账。",
+      "after_correct_example": "答后示例：若没有使用袋子，选择 0 个袋子",
+      "feedback": {
+        "b": "注意画面询问的是哪一种数量。",
+        "c": "注意画面是在问数量还是价格。",
+        "correct": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。"
+      },
+      "source_svg_sha256": "906ae438fd535dfb80f3982e2994f46e048cd246f5fef55a4162b448c03d547c"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.bags.screen3",
+      "locale": "zh-Hant",
+      "prompt": "Bags used: select quantity",
+      "choices": {
+        "a": "選擇已使用的袋子數量",
+        "b": "選擇要購買的商品數量",
+        "c": "選擇每個袋子的價格"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你正在自助結帳。",
+      "after_correct_example": "答後示例：若沒有使用袋子，選擇 0 個袋子",
+      "feedback": {
+        "b": "注意畫面詢問的是哪一種數量。",
+        "c": "注意畫面是在問數量還是價格。",
+        "correct": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
+      },
+      "source_svg_sha256": "b09e175fb1a6049917a7292945f5e2b8c1bc3f44a5731414dfeca40636f7926c"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.loyalty.screen1",
+      "locale": "zh-Hans",
+      "prompt": "Scan your loyalty card or select Skip",
+      "choices": {
+        "a": "扫描会员卡或跳过",
+        "b": "付款后扫描会员卡",
+        "c": "打印会员卡或跳过"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你有会员卡，想要使用。",
+      "after_correct_example": "扫描会员卡",
+      "feedback": {
+        "b": "注意画面是否提到付款之后。",
+        "c": "注意画面要求对会员卡做什么。",
+        "correct": "扫描会员卡或跳过；想使用会员卡时可扫描。"
+      },
+      "source_svg_sha256": "f16278bd7f2018c62fbf34334b206259c6d98ca126f448c6de4a86937193cdda"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.loyalty.screen1",
+      "locale": "zh-Hant",
+      "prompt": "Scan your loyalty card or select Skip",
+      "choices": {
+        "a": "掃描會員卡或略過",
+        "b": "付款後掃描會員卡",
+        "c": "列印會員卡或略過"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你有會員卡，想要使用。",
+      "after_correct_example": "掃描會員卡",
+      "feedback": {
+        "b": "注意畫面是否提到付款之後。",
+        "c": "注意畫面要求對會員卡做什麼。",
+        "correct": "掃描會員卡或略過；想使用會員卡時可掃描。"
+      },
+      "source_svg_sha256": "b90fdf5dec2bfbc7d37e5d0ffdd9dd507bb3bd2e0122b5ab38ace4fcaa79f92b"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.loyalty.screen2",
+      "locale": "zh-Hans",
+      "prompt": "Scan loyalty card / Skip",
+      "choices": {
+        "a": "扫描会员卡或跳过",
+        "b": "付款后扫描会员卡",
+        "c": "打印会员卡或跳过"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你有会员卡，想要使用。",
+      "after_correct_example": "扫描会员卡",
+      "feedback": {
+        "b": "注意画面是否提到付款之后。",
+        "c": "注意画面要求对会员卡做什么。",
+        "correct": "扫描会员卡或跳过；想使用会员卡时可扫描。"
+      },
+      "source_svg_sha256": "42e574533c0be1b8e4d9b36858692242e3253ede536da6dba03a484ee9fd3b80"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.loyalty.screen2",
+      "locale": "zh-Hant",
+      "prompt": "Scan loyalty card / Skip",
+      "choices": {
+        "a": "掃描會員卡或略過",
+        "b": "付款後掃描會員卡",
+        "c": "列印會員卡或略過"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你有會員卡，想要使用。",
+      "after_correct_example": "掃描會員卡",
+      "feedback": {
+        "b": "注意畫面是否提到付款之後。",
+        "c": "注意畫面要求對會員卡做什麼。",
+        "correct": "掃描會員卡或略過；想使用會員卡時可掃描。"
+      },
+      "source_svg_sha256": "785a46a146663803947cb64feacd0598303614ef59475684fc5e7bff7727d1fd"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.loyalty.screen3",
+      "locale": "zh-Hans",
+      "prompt": "Loyalty card: scan or skip",
+      "choices": {
+        "a": "扫描会员卡或跳过",
+        "b": "付款后扫描会员卡",
+        "c": "打印会员卡或跳过"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你有会员卡，想要使用。",
+      "after_correct_example": "扫描会员卡",
+      "feedback": {
+        "b": "注意画面是否提到付款之后。",
+        "c": "注意画面要求对会员卡做什么。",
+        "correct": "扫描会员卡或跳过；想使用会员卡时可扫描。"
+      },
+      "source_svg_sha256": "c5e77f7134c82df7d597991c4f8a14436844ec8f885aa09a163a7cb95170a32f"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.loyalty.screen3",
+      "locale": "zh-Hant",
+      "prompt": "Loyalty card: scan or skip",
+      "choices": {
+        "a": "掃描會員卡或略過",
+        "b": "付款後掃描會員卡",
+        "c": "列印會員卡或略過"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "你有會員卡，想要使用。",
+      "after_correct_example": "掃描會員卡",
+      "feedback": {
+        "b": "注意畫面是否提到付款之後。",
+        "c": "注意畫面要求對會員卡做什麼。",
+        "correct": "掃描會員卡或略過；想使用會員卡時可掃描。"
+      },
+      "source_svg_sha256": "138ae18b80d2b53733a303210af13defe493bd97e6b13286c6045504516f2db7"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.payment.screen1",
+      "locale": "zh-Hans",
+      "prompt": "Choose a payment method",
+      "choices": {
+        "a": "选择付款方式",
+        "b": "确认付款已完成",
+        "c": "输入银行卡密码"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "商品已扫描，你想用卡付款。",
+      "after_correct_example": "选择卡片付款",
+      "feedback": {
+        "b": "注意画面要求现在做什么。",
+        "c": "注意画面是在选择方式，还是输入资料。",
+        "correct": "画面要求选择付款方式；想用卡可选 Card。"
+      },
+      "source_svg_sha256": "2357fba40cf1097d724c4cf517b0d1a630c4c4b0c698e560dec1240764ef95e2"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.payment.screen1",
+      "locale": "zh-Hant",
+      "prompt": "Choose a payment method",
+      "choices": {
+        "a": "選擇付款方式",
+        "b": "確認付款已完成",
+        "c": "輸入卡片密碼"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "商品已掃描，你想用卡付款。",
+      "after_correct_example": "選擇卡片付款",
+      "feedback": {
+        "b": "注意畫面要求現在做什麼。",
+        "c": "注意畫面是在選擇方式，還是輸入資料。",
+        "correct": "畫面要求選擇付款方式；想用卡可選 Card。"
+      },
+      "source_svg_sha256": "7114ef2586ed81bb58e3ab7ac58cc43be90b8422ffbc8b4a24c609d013b4a4bd"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.payment.screen2",
+      "locale": "zh-Hans",
+      "prompt": "Select how you would like to pay",
+      "choices": {
+        "a": "选择付款方式",
+        "b": "确认付款已完成",
+        "c": "输入银行卡密码"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "商品已扫描，你想用卡付款。",
+      "after_correct_example": "选择卡片付款",
+      "feedback": {
+        "b": "注意画面要求现在做什么。",
+        "c": "注意画面是在选择方式，还是输入资料。",
+        "correct": "画面要求选择付款方式；想用卡可选 Card。"
+      },
+      "source_svg_sha256": "c5528771b82148f621a90d4588167047cf72dc23b866efc6aa0065874c737c39"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.payment.screen2",
+      "locale": "zh-Hant",
+      "prompt": "Select how you would like to pay",
+      "choices": {
+        "a": "選擇付款方式",
+        "b": "確認付款已完成",
+        "c": "輸入卡片密碼"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "商品已掃描，你想用卡付款。",
+      "after_correct_example": "選擇卡片付款",
+      "feedback": {
+        "b": "注意畫面要求現在做什麼。",
+        "c": "注意畫面是在選擇方式，還是輸入資料。",
+        "correct": "畫面要求選擇付款方式；想用卡可選 Card。"
+      },
+      "source_svg_sha256": "ff4b85ead3818c333d39f31bd2e04891397768b66fbee03b450c21176772f9c4"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.payment.screen3",
+      "locale": "zh-Hans",
+      "prompt": "Payment method: choose one",
+      "choices": {
+        "a": "选择付款方式",
+        "b": "确认付款已完成",
+        "c": "输入银行卡密码"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "商品已扫描，你想用卡付款。",
+      "after_correct_example": "选择卡片付款",
+      "feedback": {
+        "b": "注意画面要求现在做什么。",
+        "c": "注意画面是在选择方式，还是输入资料。",
+        "correct": "画面要求选择付款方式；想用卡可选 Card。"
+      },
+      "source_svg_sha256": "d7874becc47b8cac9403bdd8d2008fe6121e052f4c6f8da9ac6392645e984229"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.payment.screen3",
+      "locale": "zh-Hant",
+      "prompt": "Payment method: choose one",
+      "choices": {
+        "a": "選擇付款方式",
+        "b": "確認付款已完成",
+        "c": "輸入卡片密碼"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "商品已掃描，你想用卡付款。",
+      "after_correct_example": "選擇卡片付款",
+      "feedback": {
+        "b": "注意畫面要求現在做什麼。",
+        "c": "注意畫面是在選擇方式，還是輸入資料。",
+        "correct": "畫面要求選擇付款方式；想用卡可選 Card。"
+      },
+      "source_svg_sha256": "7c9f09419458cbdb64761c4d5e45d5b8fa57805eaaa8a3cc366f070a37cb2507"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.unexpected.screen1",
+      "locale": "zh-Hans",
+      "prompt": "Unexpected item in bagging area. Please wait for assistance.",
+      "choices": {
+        "a": "等待店员协助",
+        "b": "自行取消所有商品",
+        "c": "直接付款离开"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "机器暂停，店员就在旁边。",
+      "after_correct_example": "等待店员处理",
+      "feedback": {
+        "b": "注意画面要求你先做什么。",
+        "c": "注意画面要求你先做什么。",
+        "correct": "等待店员协助。"
+      },
+      "source_svg_sha256": "420f4b6c3ad88d5964bbe0976aba1b58aac48a1e89441450f126b1151647300d"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 1,
+      "screen_id": "au-supermarket-self-checkout.unexpected.screen1",
+      "locale": "zh-Hant",
+      "prompt": "Unexpected item in bagging area. Please wait for assistance.",
+      "choices": {
+        "a": "等待店員協助",
+        "b": "自行取消所有商品",
+        "c": "直接付款離開"
+      },
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "機器暫停，店員就在旁邊。",
+      "after_correct_example": "等待店員處理",
+      "feedback": {
+        "b": "注意畫面要求你先做什麼。",
+        "c": "注意畫面要求你先做什麼。",
+        "correct": "等待店員協助。"
+      },
+      "source_svg_sha256": "965281ce505f643aed4d00d350f09f5911f51fafe1d452c89a84fa6bb3756b42"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.unexpected.screen2",
+      "locale": "zh-Hans",
+      "prompt": "Unexpected item. Please wait for a team member.",
+      "choices": {
+        "a": "等待店员协助",
+        "b": "自行取消所有商品",
+        "c": "直接付款离开"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "机器暂停，店员就在旁边。",
+      "after_correct_example": "等待店员处理",
+      "feedback": {
+        "b": "注意画面要求你先做什么。",
+        "c": "注意画面要求你先做什么。",
+        "correct": "等待店员协助。"
+      },
+      "source_svg_sha256": "83f53a3fdb69f7d6cb75ba3acf400bea5eef40fa020fb46a9de5518aa62eaffb"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 2,
+      "screen_id": "au-supermarket-self-checkout.unexpected.screen2",
+      "locale": "zh-Hant",
+      "prompt": "Unexpected item. Please wait for a team member.",
+      "choices": {
+        "a": "等待店員協助",
+        "b": "自行取消所有商品",
+        "c": "直接付款離開"
+      },
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "機器暫停，店員就在旁邊。",
+      "after_correct_example": "等待店員處理",
+      "feedback": {
+        "b": "注意畫面要求你先做什麼。",
+        "c": "注意畫面要求你先做什麼。",
+        "correct": "等待店員協助。"
+      },
+      "source_svg_sha256": "491d03161ed681fc1e62f4612481b595bdbd404c4640055bbba97e59e0c6902d"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.unexpected.screen3",
+      "locale": "zh-Hans",
+      "prompt": "Please wait for staff: unexpected item in bagging area.",
+      "choices": {
+        "a": "等待店员协助",
+        "b": "自行取消所有商品",
+        "c": "直接付款离开"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "机器暂停，店员就在旁边。",
+      "after_correct_example": "等待店员处理",
+      "feedback": {
+        "b": "注意画面要求你先做什么。",
+        "c": "注意画面要求你先做什么。",
+        "correct": "等待店员协助。"
+      },
+      "source_svg_sha256": "e326297324e866a4c797497216249040580192da3990c8490d9b19a0910fbd45"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "variant": 3,
+      "screen_id": "au-supermarket-self-checkout.unexpected.screen3",
+      "locale": "zh-Hant",
+      "prompt": "Please wait for staff: unexpected item in bagging area.",
+      "choices": {
+        "a": "等待店員協助",
+        "b": "自行取消所有商品",
+        "c": "直接付款離開"
+      },
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "correct_internal": "a",
+      "after_correct_case": "機器暫停，店員就在旁邊。",
+      "after_correct_example": "等待店員處理",
+      "feedback": {
+        "b": "注意畫面要求你先做什麼。",
+        "c": "注意畫面要求你先做什麼。",
+        "correct": "等待店員協助。"
+      },
+      "source_svg_sha256": "ca85c6f9b5b53b5c7e059d8054b33cea8dc9d5c5a8b0fb7dfa24eee161667ae0"
+    }
+  ]
+}

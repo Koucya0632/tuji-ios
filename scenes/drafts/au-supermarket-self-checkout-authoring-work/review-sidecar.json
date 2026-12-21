@@ -1945,5 +1945,17 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "reviewed_mobile_screen_integration_2026_12_22": {
+    "scene_before_sha256": "c21855962086113fd759fb11c8c51b8ebdfd32c17388a15e0877028a5b66a721",
+    "scene_after_sha256": "262d43505945913f04b2875de9fc4e7a53adc732f43de9caa19836e779d50614",
+    "scope": "五題三版唯讀畫面、逐版選項順序、已採題前及答後文字；原手機版背景與逐錯選提示未接，兩端 UI、無障礙、進度及權利均未驗。",
+    "question_ids": [
+      "au-supermarket-self-checkout.loyalty",
+      "au-supermarket-self-checkout.bagging",
+      "au-supermarket-self-checkout.unexpected",
+      "au-supermarket-self-checkout.bags",
+      "au-supermarket-self-checkout.payment"
+    ]
   }
 }
