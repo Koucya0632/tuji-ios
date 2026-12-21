@@ -3574,5 +3574,13 @@
     "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
     "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
     "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  },
+  "reviewed_guest_normal_integrated_2026_12_21": {
+    "scene_sha256": "acdfd1ae2f1206f4ef08966a26ab4840b2965e6454547a6abfe26ed6be8515a4",
+    "evidence_sha256": "c90d9199f7c13665577fa8e666bb6894a266e0da9ae1ed9c911aa92144b88384"
+  },
+  "reviewed_supervisor_integrated_2026_12_21": {
+    "scene_sha256": "1ea69a629ddfaac7b94c57077e56654e8638f4590ac8e2c75394e77299835cab",
+    "evidence_sha256": "7b0bf857803f6a3aec9c79b2b2fab7d194eded3051ceda6cf2c647b6fe3bf382"
   }
 }

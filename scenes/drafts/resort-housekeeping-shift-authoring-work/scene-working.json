@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "resort-housekeeping-shift",
   "revision": 1,
   "destination": "japan",
@@ -51,14 +51,18 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.checkout.draft-p1",
           "role": "first",
-          "audio": "resort-housekeeping-shift.checkout.draft-p1.mp3"
+          "audio": "resort-housekeeping-shift.checkout.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "チェックアウト済みの部屋を先に清掃してください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.checkout.draft-p2",
           "role": "review",
-          "audio": "resort-housekeeping-shift.checkout.draft-p2.mp3"
+          "audio": "resort-housekeeping-shift.checkout.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false
         },
         {
           "text": "まずチェックアウト後の部屋を掃除してください。",
@@ -124,14 +128,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.stayover.draft-p1",
           "role": "first",
-          "audio": "resort-housekeeping-shift.stayover.draft-p1.mp3"
+          "audio": "resort-housekeeping-shift.stayover.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "supervisor"
         },
         {
           "text": "連泊中のお部屋は簡単な清掃をお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.stayover.draft-p2",
           "role": "review",
-          "audio": "resort-housekeeping-shift.stayover.draft-p2.mp3"
+          "audio": "resort-housekeeping-shift.stayover.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "supervisor"
         },
         {
           "text": "連泊のお部屋は簡単にお掃除してください。",
@@ -140,7 +150,8 @@
           "role": "review",
           "audio": "resort-housekeeping-shift.stayover.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "supervisor"
         }
       ],
       "response": {
@@ -197,14 +208,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.supplies.draft-p1",
           "role": "first",
-          "audio": "resort-housekeeping-shift.supplies.draft-p1.mp3"
+          "audio": "resort-housekeeping-shift.supplies.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "supervisor"
         },
         {
           "text": "備品を補充しておいてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.supplies.draft-p2",
           "role": "review",
-          "audio": "resort-housekeeping-shift.supplies.draft-p2.mp3"
+          "audio": "resort-housekeeping-shift.supplies.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "supervisor"
         },
         {
           "text": "お部屋のアメニティを補充してください。",
@@ -213,7 +230,8 @@
           "role": "review",
           "audio": "resort-housekeeping-shift.supplies.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "supervisor"
         }
       ],
       "response": {
@@ -270,14 +288,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.futon.draft-p1",
           "role": "first",
-          "audio": "resort-housekeeping-shift.futon.draft-p1.mp3"
+          "audio": "resort-housekeeping-shift.futon.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "supervisor"
         },
         {
           "text": "お布団を敷いておいてください。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.futon.draft-p2",
           "role": "review",
-          "audio": "resort-housekeeping-shift.futon.draft-p2.mp3"
+          "audio": "resort-housekeeping-shift.futon.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "supervisor"
         },
         {
           "text": "布団を用意して敷いてください。",
@@ -286,7 +310,8 @@
           "role": "review",
           "audio": "resort-housekeeping-shift.futon.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "supervisor"
         }
       ],
       "response": {
@@ -346,14 +371,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.towel.draft-p1",
           "role": "first",
-          "audio": "resort-housekeeping-shift.towel.draft-p1.mp3"
+          "audio": "resort-housekeeping-shift.towel.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "guest"
         },
         {
           "text": "タオルを一枚追加でお願いします。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.towel.draft-p2",
           "role": "review",
-          "audio": "resort-housekeeping-shift.towel.draft-p2.mp3"
+          "audio": "resort-housekeeping-shift.towel.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "guest"
         },
         {
           "text": "タオルをもう一枚いただけますか。",
@@ -362,7 +393,8 @@
           "role": "review",
           "audio": "resort-housekeeping-shift.towel.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "guest"
         }
       ],
       "response": {
@@ -422,14 +454,20 @@
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.bath.draft-p1",
           "role": "first",
-          "audio": "resort-housekeeping-shift.bath.draft-p1.mp3"
+          "audio": "resort-housekeeping-shift.bath.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "guest"
         },
         {
           "text": "大浴場は何時まで使えますか。",
           "voice": "ja-JP-Chirp3-HD-Aoede",
           "id": "resort-housekeeping-shift.bath.draft-p2",
           "role": "review",
-          "audio": "resort-housekeeping-shift.bath.draft-p2.mp3"
+          "audio": "resort-housekeeping-shift.bath.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "guest"
         },
         {
           "text": "大浴場は何時まで利用できますか。",
@@ -438,7 +476,8 @@
           "role": "review",
           "audio": "resort-housekeeping-shift.bath.draft-p3.mp3",
           "speed": "fast",
-          "ambience": true
+          "ambience": true,
+          "speaker": "guest"
         }
       ],
       "explanation": {
