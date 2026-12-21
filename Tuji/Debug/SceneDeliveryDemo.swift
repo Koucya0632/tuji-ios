@@ -9,6 +9,13 @@ struct SceneDeliveryDemo: View {
         ProcessInfo.processInfo.arguments.contains("--scene-delivery-ui-test")
     }
 
+    static func delayCacheForTest() async {
+        guard self.requested,
+              ProcessInfo.processInfo.arguments.contains("--scene-delay-cache-ui-test")
+        else { return }
+        try? await Task.sleep(for: .seconds(20))
+    }
+
     private let user = SessionUser(id: UUID(), email: nil, username: nil, nickname: nil, avatar: nil)
     @State private var library: SceneLibrary
 

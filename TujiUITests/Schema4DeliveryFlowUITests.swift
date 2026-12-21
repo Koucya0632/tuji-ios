@@ -2,6 +2,27 @@ import XCTest
 
 @MainActor
 final class Schema4DeliveryFlowUITests: XCTestCase {
+    func testSceneRouteWaitsForDelayedCacheAndCanExit() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--scene-delivery-ui-test", "--scene-delay-cache-ui-test"]
+        app.launch()
+        let list = app.buttons["Open scene list"]
+        XCTAssertTrue(list.waitForExistence(timeout: 10))
+        list.tap()
+        let loading = app.descendants(matching: .any)["scene-cache-loading"]
+        let scene = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Schema 4 route test")).firstMatch
+        XCTAssertTrue(loading.waitForExistence(timeout: 5))
+        XCTAssertFalse(scene.exists)
+        let exit = app.buttons["scene-cache-exit"]
+        XCTAssertTrue(exit.exists)
+        exit.tap()
+        XCTAssertTrue(list.waitForExistence(timeout: 5))
+        list.tap()
+        XCTAssertTrue(loading.waitForExistence(timeout: 3))
+        XCTAssertTrue(scene.waitForExistence(timeout: 40))
+        XCTAssertFalse(loading.exists)
+    }
+
     func testDownloadedSceneFromListToPractice() {
         let app = XCUIApplication()
         app.launchArguments = ["--scene-delivery-ui-test"]
