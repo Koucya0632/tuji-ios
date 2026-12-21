@@ -17,7 +17,12 @@ a=json.loads(selected.read_text()); b=json.loads((D/'scene-before.json').read_te
 old_side=json.loads((D/'sidecar-before.json').read_text());sq=next(x for x in old_side['questions'] if x['id']=='city-bus.next-stop');req(sq['receipt']==e['receipt'] and sq['source_version']==e['receipt']['source_version'] and sq['version_sha256']==e['receipt']['version_sha256'],'receipt version');req(sq['review_text']['三種問法']==[p['text'] for p in q['phrasings']] and sq['candidate_reviewed_context']['before']==q['goal'],'reviewed text/context')
 req({p.name for p in (P/'audio').iterdir() if p.is_file()}==set(e['audio_sha256']),'audio set')
 for name,digest in e['audio_sha256'].items():req(sha(P/'audio'/name)==digest,'audio '+name)
-side=json.loads((P/'review-sidecar.json').read_text());binding=side.pop('reviewed_next_stop_after_resolution_2026_12_21');req(side==json.loads((D/'sidecar-before.json').read_text()) and binding['evidence_sha256']==sha(D/'evidence.json') and binding['current_scene_sha256']==e['scene_after_sha256'] and binding['historical_scene_sha256']==e['scene_before_sha256'],'sidecar')
+side_path=P/'review-sidecar.json'
+if sha(side_path)!='60396e00a1799f4ca5aa907eed11188ccc9436634a0720b6b35326002aa9492d':
+ side_path=P/'reviewed-numbered-ticket-before-question-2026-12-22/sidecar-before.json'
+ req(sha(side_path)=='60396e00a1799f4ca5aa907eed11188ccc9436634a0720b6b35326002aa9492d','historical sidecar sha')
+ print('checking pinned historical sidecar only')
+side=json.loads(side_path.read_text());binding=side.pop('reviewed_next_stop_after_resolution_2026_12_21');req(side==json.loads((D/'sidecar-before.json').read_text()) and binding['evidence_sha256']==sha(D/'evidence.json') and binding['current_scene_sha256']==e['scene_after_sha256'] and binding['historical_scene_sha256']==e['scene_before_sha256'],'sidecar')
 for label in ('before','after'):
  with tempfile.TemporaryDirectory() as tmp:
   t=Path(tmp);shutil.copyfile(D/f'scene-{label}.json',t/'city-bus.json');shutil.copytree(P/'audio',t/'audio');r=subprocess.run(['node',str(D/'validator-806df39.mjs'),'--dir',tmp,'--allow-schema4'],capture_output=True,text=True);req(r.returncode==1 and (f'exit {r.returncode}\n'+r.stdout+r.stderr).encode()==(D/f'validator-{label}.log').read_bytes(),'validator '+label)

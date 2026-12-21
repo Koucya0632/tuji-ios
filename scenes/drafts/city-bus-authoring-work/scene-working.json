@@ -181,6 +181,11 @@
         "text": "整理券を取ります。",
         "voice": "ja-JP-Chirp3-HD-Orus",
         "audio": "city-bus.numbered-ticket.response.mp3"
+      },
+      "beforeQuestion": {
+        "en": "You are preparing to board this pay-on-exit bus after its first stop and will pay cash, without an IC card.",
+        "zh-Hans": "你准备乘坐这趟后付现金巴士，从非始发站上车，不使用 IC 卡。",
+        "zh-Hant": "你準備搭乘這趟後付現金巴士，從非起站上車，不使用 IC 卡。"
       }
     },
     {

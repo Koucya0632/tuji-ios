@@ -1285,5 +1285,12 @@
     "evidence_sha256": "ceb1f767218ae56e022ed6cb3a9065b90fae7f350615957abdbb80e7abb4ec68",
     "current_scene_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
     "historical_scene_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef"
+  },
+  "reviewed_numbered_ticket_before_question_2026_12_22": {
+    "question_id": "city-bus.numbered-ticket",
+    "before_scene_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+    "after_scene_sha256": "221d4efc9f546624968986e1e55891ffdbcc1b138924c9c5c6c6bcce0d839f67",
+    "receipt_version_sha256": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+    "scope": "逐字使用已採題前情境；額外確認、實機及防洩答待驗。"
   }
 }

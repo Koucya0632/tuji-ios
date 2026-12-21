@@ -70,3 +70,11 @@
 [來源與可逆證據](reviewed-next-stop-after-resolution-2026-12-21/evidence.json) SHA `ceb1f767218ae56e022ed6cb3a9065b90fae7f350615957abdbb80e7abb4ec68`；前 scene `43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef`、新 scene `4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e`，前側車 `2ff8583f1152e4ab66fb21b76f96e219901ea2282a97759789806c2df5985af2`、新側車 `60396e00a1799f4ca5aa907eed11188ccc9436634a0720b6b35326002aa9492d`。前段「scene SHA」與側車均為各自歷史版本；其驗證器只驗封存版，不驗新稿。固定 806df39 validator 與全部 23 個原音 bytes，前後 exit 1，4／3 項，仍未通過。
 
 詞圖 URL 未固定 bytes，尚未目視核對，圖像、權利、詞卡適切性及盲測仍待審；App 的 afterResolution 尚未合併及端到端驗證，讀屏與回顧其他入口均待核。shelf 未開，不可發布。未播放或解碼音訊。
+
+## 2026-12-22 整理券題前情境
+
+依 `city-bus.numbered-ticket` 同版題級收件，將既有繁簡英文情境逐字填入 `beforeQuestion`：此例為非起站上車、下車時付現金且不使用 IC 卡。三個受審選項均指現金乘客，前提沒有寫出整理券、路線圖或時刻表，不能單靠前提選出正答；題前呈現與盲測仍待驗。三種問法、選項、答後、角色和音均不變；該情境只限定這個示意，不推定所有路線規則。
+
+現行 scene SHA `221d4efc9f546624968986e1e55891ffdbcc1b138924c9c5c6c6bcce0d839f67`、sidecar SHA `87e3fab1d9c14f7d60c20b12560c191dbded94ac9fe71e0bb2ed9cc09cf870b8`；[可逆來源與固定驗證](reviewed-numbered-ticket-before-question-2026-12-22/evidence.json) SHA `cb1dd6e465d79ee76f7ecbc28f449c783bb1bee1bd7a2eafb18ab56af398e4f5`。前後以相同 23 個現有音檔及固定 validator 檢查均 exit 1／3 項，仍不可發布。上一節 scene、sidecar 與測試均為歷史；其驗證器遇現稿不同會明示改驗固定歷史副本。
+
+兩端現有程式先顯示題前情境，確認後才進問句與選項；iOS 確認後不持續顯示，Android 確認後仍顯示。這增加確認步驟，尚未以此版本驗證實機、無障礙或實際產品體驗；原題級採用不等同這些驗收。schema4 shelf 仍關，原音未播放或解碼。
