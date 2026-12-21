@@ -3295,5 +3295,13 @@
     },
     "summary": "new editorial, Japanese missing and pending review"
   },
-  "candidate_evidence_sha256": "c33875b71f83384b423e5da0482d5a6d8c0cf4d0e96ed4fa68119160257a43a2"
+  "candidate_evidence_sha256": "c33875b71f83384b423e5da0482d5a6d8c0cf4d0e96ed4fa68119160257a43a2",
+  "reviewed_roles_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_publishable",
+    "evidence": "reviewed-roles-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "8ecc753fa582249e753908367bd54a22652ca0a112d21a6c4bfa10346b380b6f",
+    "historical_scene_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+    "current_scene_sha256": "d279f50b352aeda7594e88b7f444f11018684673644907a068aa215cbae1830c",
+    "scope": "source roles only; no expanded user/audio/UI approval"
+  }
 }

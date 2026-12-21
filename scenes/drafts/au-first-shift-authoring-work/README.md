@@ -44,3 +44,14 @@
 2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `3702ca66ad3aeb9583656f9788b4514aeaa56fe56a4bff76f9fa74b0c54c727b`、本版 SHA `00c8fff5ad425ec95437f45117ab90563efbc02fbb86a983097b80a61ef0bb28`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
 
 獨審修正：au-first-shift.clock-in、au-first-shift.roster 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `00c8fff5ad425ec95437f45117ab90563efbc02fbb86a983097b80a61ef0bb28`、現行 SHA `7f042f061794544e0c476b20a480474cd05bfe380ca3ac02cec456a31884b388`，待原審複核。
+
+
+## 2026-12-21 已審說話者合入工作稿
+
+現行 [scene-working.json](scene-working.json) SHA `698a2dcb552dae0823e4eeb7188ddaafb156aa75f6a8be0d5c8d36c00125746f`，先前 `0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739` 與本頁舊 pin 均為各自歷史版本；舊稿逐 bytes 保存在 [scene-before.json](reviewed-roles-integrated-2026-12-21/scene-before.json)。已依逐句同題、文字、聲線、原始角色及音檔 SHA 加入 9 manager、9 coworker；題目 ID、revision、文字、選項及原音不變。移除所列 speaker 並還原 schema 3 後等於舊稿。schema 4 只用於隔離工作稿，不代表正式 index、App 或 shelf 已接。
+
+[逐句證據](reviewed-roles-integrated-2026-12-21/evidence.json) SHA `ab3822a304eef4048320d5fe274c84c31086a9965bfddf381887488ebcf24d97`，現行側車 SHA `cbdec5163bf04fec5ea85e330e8ea950b8f0c5af4f26a0003de2cd6e3dec55dd`；既有側車與證據 pin 保留歷史，不擴大用戶對角色 enum、聲音、UI 或時序的採用。41 個舊音檔均核 bytes 且未修改，未播放或解碼。使用者已表示母語審查通過，仍不代表聲音權利、最終素材或 App 驗收。
+
+固定驗證器（SHA `02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6`）在臨時目錄放入全部現有音檔、未提供詞表，[前](reviewed-roles-integrated-2026-12-21/validator-before.log)／[後](reviewed-roles-integrated-2026-12-21/validator-after.log)皆 exit 1，分別 28／9 條問題；後版仍有 clock-in 既有 screen 類型／choiceOrder 不合與空回應，以及 4 題 wordIds；打卡僅為模擬。結果不代表詞條實際存在、音質、權利或發布已驗。
+
+[可重跑驗證器](reviewed-roles-integrated-2026-12-21/verify.py) 核對逐句來源、音檔 bytes、歷史側車及前後 validator；若現行主稿已不同，會明示只驗本次封存版，不能將結果冒稱適用現行主稿。可用 `python3 -O` 執行，驗證不依賴 assert。

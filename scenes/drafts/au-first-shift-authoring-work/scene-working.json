@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "id": "au-first-shift",
   "revision": 1,
   "destination": "australia",
@@ -74,7 +74,8 @@
             "interaction": "read-only"
           },
           "id": "au-first-shift.clock-in.p1",
-          "audio": "au-first-shift.clock-in.p1.mp3"
+          "audio": "au-first-shift.clock-in.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -84,7 +85,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.clock-in.p2",
-          "audio": "au-first-shift.clock-in.p2.mp3"
+          "audio": "au-first-shift.clock-in.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -94,7 +96,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-first-shift.clock-in.p3",
-          "audio": "au-first-shift.clock-in.p3.mp3"
+          "audio": "au-first-shift.clock-in.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -147,7 +150,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.roster.p1",
-          "audio": "au-first-shift.roster.p1.mp3"
+          "audio": "au-first-shift.roster.p1.mp3",
+          "speaker": "coworker"
         },
         {
           "role": "review",
@@ -157,7 +161,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.roster.p2",
-          "audio": "au-first-shift.roster.p2.mp3"
+          "audio": "au-first-shift.roster.p2.mp3",
+          "speaker": "coworker"
         },
         {
           "role": "review",
@@ -167,7 +172,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-first-shift.roster.p3",
-          "audio": "au-first-shift.roster.p3.mp3"
+          "audio": "au-first-shift.roster.p3.mp3",
+          "speaker": "coworker"
         }
       ],
       "response": {
@@ -225,7 +231,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.break.p1",
-          "audio": "au-first-shift.break.p1.mp3"
+          "audio": "au-first-shift.break.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -235,7 +242,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.break.p2",
-          "audio": "au-first-shift.break.p2.mp3"
+          "audio": "au-first-shift.break.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -245,7 +253,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-first-shift.break.p3",
-          "audio": "au-first-shift.break.p3.mp3"
+          "audio": "au-first-shift.break.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -300,7 +309,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.register.p1",
-          "audio": "au-first-shift.register.p1.mp3"
+          "audio": "au-first-shift.register.p1.mp3",
+          "speaker": "coworker"
         },
         {
           "role": "review",
@@ -310,7 +320,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.register.p2",
-          "audio": "au-first-shift.register.p2.mp3"
+          "audio": "au-first-shift.register.p2.mp3",
+          "speaker": "coworker"
         },
         {
           "role": "review",
@@ -320,7 +331,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-first-shift.register.p3",
-          "audio": "au-first-shift.register.p3.mp3"
+          "audio": "au-first-shift.register.p3.mp3",
+          "speaker": "coworker"
         }
       ],
       "response": {
@@ -378,7 +390,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.closing.p1",
-          "audio": "au-first-shift.closing.p1.mp3"
+          "audio": "au-first-shift.closing.p1.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -388,7 +401,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.closing.p2",
-          "audio": "au-first-shift.closing.p2.mp3"
+          "audio": "au-first-shift.closing.p2.mp3",
+          "speaker": "manager"
         },
         {
           "role": "review",
@@ -398,7 +412,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-first-shift.closing.p3",
-          "audio": "au-first-shift.closing.p3.mp3"
+          "audio": "au-first-shift.closing.p3.mp3",
+          "speaker": "manager"
         }
       ],
       "response": {
@@ -453,7 +468,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.help.p1",
-          "audio": "au-first-shift.help.p1.mp3"
+          "audio": "au-first-shift.help.p1.mp3",
+          "speaker": "coworker"
         },
         {
           "role": "review",
@@ -463,7 +479,8 @@
           "ambience": false,
           "screen": null,
           "id": "au-first-shift.help.p2",
-          "audio": "au-first-shift.help.p2.mp3"
+          "audio": "au-first-shift.help.p2.mp3",
+          "speaker": "coworker"
         },
         {
           "role": "review",
@@ -473,7 +490,8 @@
           "ambience": true,
           "screen": null,
           "id": "au-first-shift.help.p3",
-          "audio": "au-first-shift.help.p3.mp3"
+          "audio": "au-first-shift.help.p3.mp3",
+          "speaker": "coworker"
         }
       ],
       "response": {

@@ -1,0 +1,46 @@
+# au-first-shift：結構化內容工作包
+
+**不可發布、含答案、非盲測；待獨立審查。** `scene-working.json` 為未完成的 schema 3 稿；題前／答後、日文字幕、受審版本、回應譯文、畫面及動作留在 `review-sidecar.json`，不能把整份側車當題前。題級採用不推逐語聽審、正式 UI 或素材權利。
+
+固定來源 SHA `622dbef30421f5170e2ff2189f2f5f932da0b239608a30da35c8abf189b97f89`、原始收件／範圍 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`、隔離候選 SHA `133b533f27671881d9b18e8be22f8a2ed8fcfbcf753c44609069ce46e0fd4c9b`。本包 6 題依同版來源核對繁簡選項、正選、問法及音軌；咖啡吧台採校準整合 v2 與固定題級證據。日文字幕採用不擴大為日文選項、介面或視覺；候選日文選項保留側車，未填入工作稿。clock-in 為虛構 app 模擬，無口語回應，不得假稱真打卡；主管／同事角色保留側車。
+
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** `schemaVersion: 3`、`revision: 1` 僅目標格式及初版。客群及權益沿隔離候選、仍須正式核定；title、summary 尚未填；兩題已有 wordIds 工作候選，其餘未填。`tuji-track-sha256` 是內部綁定，不當正式問法 ID；現行 enum 不支持的角色不偷換，保留側車。舊例與待決文字不得作發布定案；題前不得提前展示答後個案。
+
+`audio-evidence.json` 固定 23 筆音訊文字、來源、聲線與 SHA；工作檔只核 bytes 並複製，不播放、解碼或生成，不以雜湊冒稱已聽審、授權或擴大免重聽。純動作不造口語。圖片、角色、制度、安全、字幕與動作時序仍需另核。
+
+## 隔離純資料驗證
+
+**以下為 12/18 標題摘要採用前的歷史記錄；現況見下方更新。** 臨時目錄執行 `node scripts/scenes/validate-scenes.mjs --dir <臨時目錄>`；[補錄前歷史日誌](validator.log)有 28 行問題、驗證未通過，涉及 title、summary、wordIds、問法正式 ID、角色或無口語回應；逐項以日誌為準。前置欄位缺失可能使後續檢查未觸發，不代表後續已通過。未放寬 guard，未驗 UI、母語、音訊格式／聽審、素材權利或盲測。
+
+## 固定 SHA-256
+
+- scene-working.json 歷史版 `a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd`
+- review-sidecar.json `3702ca66ad3aeb9583656f9788b4514aeaa56fe56a4bff76f9fa74b0c54c727b`
+- audio-evidence.json `7e5867c935748ecdacc322626b1a849ab58517872525336799d90e6e7d06deb4`
+- validator.log（歷史） `f19b2ba001d5bb952fdcb6318ba22caec315ea77facdd138187c48bce7d77ad7`
+
+### 圖鑑詞條工作候選（待獨立複核）
+
+本次於 1 題補入既有 zh-en 英文詞頭工作候選；逐筆來源、原句和限制見[批次證據](../au-wordids-batch-2026-12-17/evidence.json)，SHA-256 `910a0cca6da7bc87ffd5dca93340a777eb3509a684a5295aa4828579e987b0b1`。詞義相符不證澳洲變體、口音或素材已核。本次前 scene SHA `a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd`，現行 `407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913`。既有日誌與舊審查僅適用歷史版本。以現行工作稿隔離重跑的[驗證日誌](validator-wordids-2026-12-17.log) SHA `4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd`，exit 1，27 行，仍未通過。
+
+詞義對應不等於用戶採用詞條，也不保證答前可見安全；僅作答後候選，工作包無法保證實際呈現時序，畫面、權利、母語、UI 和防洩答仍待驗。其他題未強配；本包不可發布。
+
+### 題意支持的圖鑑工作候選（待獨立複核）
+
+本次新增 1 筆；[逐筆證據](../remaining-wordids-36-2026-12-17/evidence.json) SHA `46fc0be472067dcfe30811f8ddf6acb02f2d090f7b4bf4733f809f61733e72f9`。修改前場面 SHA `407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913`，現行 `7d93a0091bd24306ae48dd0fa4994901e67033f2e58d88effd403193b4d1cef8`；此前審查及日誌均屬歷史版本。現行[隔離驗證](validator-remaining-wordids-2026-12-17.log) SHA `d915d2a541def0ad9f11e7e3fb8c3a03b2099d67a6e691351e13c0173c17f276`，exit 1，26 行，仍未通過。
+
+詞條僅答後候選，實際時序、防洩答、圖片及音訊權利與 UI 均待驗；英文公開詞不證澳洲變體或口音，不代表用戶採用或可發布。
+
+本批直接前版的詞條驗證日誌為 [validator-wordids-2026-12-17.log](validator-wordids-2026-12-17.log)，SHA `4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd`、27 行；更早的 28 行 validator.log 仍保留，並非直接前版。
+
+### 同版題級原始收件（待獨立複核）
+
+[依既有收件記錄的原始匯出](../portable-review-receipts-2026-12-17/7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3.json)原 bytes SHA-256 `7d23e105a3981d30d023da0b739c6fda6902a75b1381ba49764a612ccc3da1f3`；來源 `docs/content/scenes-three-audiences/au-realistic-review-intake-2026-12-07/originals/tuji-au-first-shift-realistic-v2-review.json`。側車 6 筆「可採用」與原件逐筆相符，限各自題目、來源與題版，不推定圖片、聲音、素材權利或 App 已採用。原件含匯出及決定時間，無意見文字。本輪以本機保留 originals 與固定來源鏈比對；未能直接重比既有交接所記、目前不存在的最初下載路徑，也不能由本輪單獨證明非測試。
+
+## 2026-12-18 標題與摘要
+
+依[使用者收件與固定來源](../titles-accepted-2026-12-18/README.md)逐字填入 original；僅限標題摘要，顯示時序、防洩答、音訊、權利及 App 未驗。原審與舊日誌僅適用各自固定版本。工作稿修改前 SHA `7d93a0091bd24306ae48dd0fa4994901e67033f2e58d88effd403193b4d1cef8`，現行 SHA `0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739`；[本版隔離驗證](validator-titles-2026-12-18.log) SHA `655ce1fe1cf23d0ee08f3cea57c585dec21320c4d9f293fa2a886fe9feaad802`，exit 1。不可發布，仍須獨立複核。
+
+2026-12-18 補充逐語標題／摘要線索：見[側車](review-sidecar.json)；僅記唯一正選主題的靜態建議，盲測與實際時序待驗。前側車 SHA `3702ca66ad3aeb9583656f9788b4514aeaa56fe56a4bff76f9fa74b0c54c727b`、本版 SHA `00c8fff5ad425ec95437f45117ab90563efbc02fbb86a983097b80a61ef0bb28`（此為前版，見下方修正）；待獨立審查。既有必要安全與加價顯示不變。
+
+獨審修正：au-first-shift.clock-in、au-first-shift.roster 改列可能主題線索，不能證明唯一揭答；保守題前限制及盲測待驗，並非 App 時序決定。側車前版 SHA `00c8fff5ad425ec95437f45117ab90563efbc02fbb86a983097b80a61ef0bb28`、現行 SHA `7f042f061794544e0c476b20a480474cd05bfe380ca3ac02cec456a31884b388`，待原審複核。

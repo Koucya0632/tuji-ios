@@ -41,3 +41,14 @@
 ## 2026-12-18 p3 引用與既有證據
 
 本次 p3 前版場面 SHA `f93c04263697c725e53829c0ee7f3823f3142e69356877c9973b030098a2852a` 為歷史版本，現行 SHA `6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6`；[p3 與既有證據版本綁定](p3-prior-evidence-rebinding-2026-12-18.json) 核對移除新 p3 ID/audio 後逐題與前版完全一致，原證據及收件均保留。此為隔離工作稿；來源、聲音權利、母語、App 播放／時序及格式驗證仍未完成。
+
+
+## 2026-12-21 已審說話者合入工作稿
+
+現行 [scene-working.json](scene-working.json) SHA `d279f50b352aeda7594e88b7f444f11018684673644907a068aa215cbae1830c`，先前 `6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6` 與本頁舊 pin 均為各自歷史版本；舊稿逐 bytes 保存在 [scene-before.json](reviewed-roles-integrated-2026-12-21/scene-before.json)。已依逐句同題、文字、聲線、原始角色及音檔 SHA 加入 18 customer、3 manager；題目 ID、revision、文字、選項及原音不變。移除所列 speaker 並還原 schema 3 後等於舊稿。schema 4 只用於隔離工作稿，不代表正式 index、App 或 shelf 已接。
+
+[逐句證據](reviewed-roles-integrated-2026-12-21/evidence.json) SHA `8ecc753fa582249e753908367bd54a22652ca0a112d21a6c4bfa10346b380b6f`，現行側車 SHA `af215be562b79af02213f1543dfc03eb0cd7484d24fe43e978e28fd0f1b06b13`；既有側車與證據 pin 保留歷史，不擴大用戶對角色 enum、聲音、UI 或時序的採用。49 個舊音檔均核 bytes 且未修改，未播放或解碼。使用者已表示母語審查通過，仍不代表聲音權利、最終素材或 App 驗收。
+
+固定驗證器（SHA `02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6`）在臨時目錄放入全部現有音檔、未提供詞表，[前](reviewed-roles-integrated-2026-12-21/validator-before.log)／[後](reviewed-roles-integrated-2026-12-21/validator-after.log)皆 exit 1，分別 27／6 條問題；後版尚缺 6 題 wordIds；過敏題仍僅教詢問廚房，不保證安全。結果不代表詞條實際存在、音質、權利或發布已驗。
+
+[可重跑驗證器](reviewed-roles-integrated-2026-12-21/verify.py) 核對逐句來源、音檔 bytes、歷史側車及前後 validator；若現行主稿已不同，會明示只驗本次封存版，不能將結果冒稱適用現行主稿。可用 `python3 -O` 執行，驗證不依賴 assert。

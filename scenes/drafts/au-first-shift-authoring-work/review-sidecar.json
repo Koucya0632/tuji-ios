@@ -2232,5 +2232,13 @@
     ],
     "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
     "status": "pending_independent_review"
+  },
+  "reviewed_roles_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_publishable",
+    "evidence": "reviewed-roles-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "ab3822a304eef4048320d5fe274c84c31086a9965bfddf381887488ebcf24d97",
+    "historical_scene_sha256": "0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739",
+    "current_scene_sha256": "698a2dcb552dae0823e4eeb7188ddaafb156aa75f6a8be0d5c8d36c00125746f",
+    "scope": "source roles only; no expanded user/audio/UI approval"
   }
 }
