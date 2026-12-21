@@ -1,0 +1,64 @@
+{
+  "status": "isolated_source_assessment_pending_review_not_publishable",
+  "original_source_directory": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/jp-shift-requests-realistic-2026-12-04",
+  "hashes": {
+    "source-data.json": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0",
+    "source-manifest.json": "3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed",
+    "review-receipt.json": "96eedce7cea5adb8946e9338c43387149f8cab52f08f3c79a24bfa87c7c1e324",
+    "sidecar-snapshot.json": "20d60a90d454db07b686222694bb3169f9ad2ef3b6532a594b974fd116c5c1ba",
+    "scene-snapshot.json": "1395016560b413dbb51e72a9a43eeb9e43cb0144177272fe87cc2cf04c5ef6ab",
+    "roster.png": "d91facdafa38832c5da7a792aa7da021b0ba49bd4f439be299a5d3cd42fc2ca6",
+    "read-roster-screen1.svg": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+    "read-roster-screen2.svg": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+    "read-roster-screen3.svg": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966"
+  },
+  "receipt": {
+    "question_id": "shift-requests.read-roster",
+    "version_sha256": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39",
+    "source_version": "854958291b4d57b420925a43ad128f2133536e74a8df5032716c142786d9a29e",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:21:21.273Z"
+  },
+  "question_id": "shift-requests.read-roster",
+  "source_screens": [
+    {
+      "correct_position_internal": "A",
+      "id": "shift-requests.read-roster.screen1",
+      "path": "screen-v5/read-roster-screen1.svg",
+      "position_to_choice_id": {
+        "A": "a",
+        "B": "b",
+        "C": "c"
+      },
+      "sha256": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+      "target_prompt": "金曜日は何時から？"
+    },
+    {
+      "correct_position_internal": "B",
+      "id": "shift-requests.read-roster.screen2",
+      "path": "screen-v5/read-roster-screen2.svg",
+      "position_to_choice_id": {
+        "A": "c",
+        "B": "a",
+        "C": "b"
+      },
+      "sha256": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+      "target_prompt": "金曜の開始時刻は？"
+    },
+    {
+      "correct_position_internal": "C",
+      "id": "shift-requests.read-roster.screen3",
+      "path": "screen-v5/read-roster-screen3.svg",
+      "position_to_choice_id": {
+        "A": "b",
+        "B": "c",
+        "C": "a"
+      },
+      "sha256": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966",
+      "target_prompt": "金曜日の開始時間を選択"
+    }
+  ],
+  "source_snapshot_scope": "12/7 同題版本的使用者可採用；僅原內容審稿，不推導素材權利、實機 UI 或正式發布",
+  "asset_note": "SVG 含靜態 A/B/C 選項，無實際互動；roster.png 為人物及模糊紙張的情境圖，不能取代可讀班表"
+}

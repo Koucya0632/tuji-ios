@@ -1,0 +1,62 @@
+{
+  "schema": "tuji-jp-shift-requests-realistic-review-v1",
+  "exported_at": "2026-12-07T13:22:09.488Z",
+  "entries": [
+    {
+      "question_id": "shift-requests.submit",
+      "version_sha256": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+      "source_version": "3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:20:17.892Z"
+    },
+    {
+      "question_id": "shift-requests.day",
+      "version_sha256": "760a14dce4f015d1ad215afa320135598daee3ff3e8fbc14245228740dc69f90",
+      "source_version": "1f0515a165d3a21a68f2e7da5e79b70a467b1ab57c6421a0f1e77ed9cb1d0dbd",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:20:28.640Z"
+    },
+    {
+      "question_id": "shift-requests.cover",
+      "version_sha256": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+      "source_version": "7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:20:38.706Z"
+    },
+    {
+      "question_id": "shift-requests.advance",
+      "version_sha256": "cffdbefe864095c0a12b5a658c3453b45567243f9f41902e0cc9a4a6018888d3",
+      "source_version": "b192b5bb29dc88f7e99559e856b24764ed37ab13d38f217cf1e2a15595e07f8c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:20:47.857Z"
+    },
+    {
+      "question_id": "shift-requests.phone",
+      "version_sha256": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+      "source_version": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:20:53.690Z"
+    },
+    {
+      "question_id": "shift-requests.roster",
+      "version_sha256": "a86076695796c1f6ca4dbb503bd831832cbb804197d18344a9295fb047098f5a",
+      "source_version": "cf14c5f78eef0565040b3a4d048f73388b14d953c5a2740bdfcbec4bfc496d4c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:21:03.490Z"
+    },
+    {
+      "question_id": "shift-requests.read-roster",
+      "version_sha256": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39",
+      "source_version": "854958291b4d57b420925a43ad128f2133536e74a8df5032716c142786d9a29e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T13:21:21.273Z"
+    }
+  ]
+}
