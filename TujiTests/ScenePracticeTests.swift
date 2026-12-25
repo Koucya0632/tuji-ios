@@ -723,6 +723,61 @@ struct StagedAnswerTests {
         return StageReply(id: id, text: id, meaning: text, fits: fits, result: text, show: nil, says: nil)
     }
 
+    private func stage(_ background: String, props: [String]) throws -> StageStep {
+        let json = #"{"background":"\#(background)","props":["\#(props.joined(separator: "\",\""))"]}"#
+        return try JSONDecoder().decode(StageStep.self, from: Data(json.utf8))
+    }
+
+    @Test
+    func whatAReplyPutOnTheCounterStaysForTheNextQuestions() throws {
+        let directory = Fixture.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = SceneProgressStore(directory: directory)
+        store.use(account: UUID())
+        let scene = try SceneCatalog.decode(SceneID(rawValue: "konbini-checkout"), bundle: .main)
+        let session = ScenePracticeSession(scene: scene, store: store)
+        let counter = "bg-konbini-register"
+        while let question = session.currentQuestion, !question.id.rawValue.hasSuffix(".bag") {
+            session.answer(question.correctChoice?.id ?? "")
+            session.next()
+        }
+        var bag = self.reply("bag", fits: false)
+        bag.show = ["prop-bag"]
+        session.reply(bag)
+        #expect(session.placed.isEmpty)
+        bag = self.reply("bag", fits: true)
+        bag.show = ["prop-bag"]
+        session.reply(bag)
+        let bento = try self.stage(counter, props: ["prop-bento"])
+        #expect(session.props(at: bento) == ["prop-bento", "prop-bag"])
+        #expect(try session.props(at: self.stage(counter, props: ["prop-bag"])) == ["prop-bag"])
+        // The photo has three places, and another photo is another counter.
+        #expect(try session.props(at: self.stage(counter, props: ["a", "b", "c"])) == ["a", "b", "c"])
+        #expect(try session.props(at: self.stage("scene-bg-cafe", props: ["a"])) == ["a"])
+    }
+
+    @Test(arguments: [
+        CGSize(width: 393, height: 300),
+        CGSize(width: 393, height: 420),
+        CGSize(width: 375, height: 215)
+    ])
+    func theClerkStandsOnTheCounterClearOfTheStrip(stage: CGSize) throws {
+        for name in ["bg-konbini-register", "scene-bg-cafe", "scene-bg-car-rental", "scene-bg-hotel-check-in"] {
+            let backdrop = StageBackdrop.named(name)
+            let layout = StageBackdropView.Layout(
+                container: stage,
+                image: CGSize(width: 1024, height: 1536),
+                backdrop: backdrop,
+                standing: .init(topInset: 40, lowest: backdrop.lowest(props: 1, card: false))
+            )
+            let figure = try #require(layout.figure, "\(name) \(stage)")
+            let edge = try #require(backdrop.counterEdge)
+            #expect(abs(figure.maxY - (layout.origin.y + edge * layout.drawn.height)) < 0.5)
+            #expect(figure.minY >= 40)
+            #expect(layout.origin.y <= 0 && layout.origin.y + layout.drawn.height >= stage.height - 0.5)
+        }
+    }
+
     @Test
     func aReplyThatDoesNotFitIsATryAndTheQuestionStaysOpen() {
         let (session, store, directory) = self.session()

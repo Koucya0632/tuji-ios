@@ -69,6 +69,15 @@ final class ScenePracticeSession {
     let steps: [PracticeStep]
     private(set) var phase: Phase
 
+    /// Props the replies of this pass put on the counter, with the photo they
+    /// were put in: a bag handed over stays for the 問句 after it.
+    private(set) var placed: [PlacedProp] = []
+
+    struct PlacedProp: Hashable {
+        let background: String
+        let name: String
+    }
+
     /// The pass whose missed 問句 this one goes over again.
     @ObservationIgnored private let retrying: Summary?
     @ObservationIgnored private let store: SceneProgressStore
@@ -138,7 +147,22 @@ final class ScenePracticeSession {
     /// A reply said on a staged listening 問句. One that does not fit this
     /// trip counts as a try; its result shows and the traveller tries again.
     func reply(_ reply: StageReply) {
+        let background = self.currentQuestion.flatMap { self.scene.stageStep($0.id)?.background }
         self.settle(tried: "reply:" + reply.id, correct: reply.fits)
+        guard reply.fits, let background else { return }
+        for name in reply.show ?? [] {
+            let prop = PlacedProp(background: background, name: name)
+            if !self.placed.contains(prop) { self.placed.append(prop) }
+        }
+    }
+
+    /// What is on the counter at `stage`: its own props, then what earlier
+    /// replies left there, as far as the photo has places for them.
+    func props(at stage: StageStep) -> [String] {
+        let own = stage.props ?? []
+        let left = self.placed.filter { $0.background == stage.background && !own.contains($0.name) }.map(\.name)
+        let room = self.scene.media.backdrop(stage.background).spots.count - own.count
+        return own + left.prefix(max(0, room))
     }
 
     /// A machine run to its end. Restarting a machine is the view's business;

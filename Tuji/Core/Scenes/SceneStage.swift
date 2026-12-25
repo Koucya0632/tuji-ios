@@ -76,10 +76,14 @@ nonisolated struct StageReply: Hashable, Decodable, Identifiable {
     /// What the traveller sees happen.
     let result: LocalizedText
     /// Props that appear as the result.
-    let show: [String]?
+    var show: [String]?
     /// False for something done rather than said (taking the plate off the
     /// belt): it is shown by its meaning and not read aloud.
     let says: Bool?
+    /// Props the clerk takes away as the result.
+    var hide: [String]?
+    /// What the clerk says back to a reply that fits.
+    var answer: StageAnswer?
 
     var isSpoken: Bool {
         self.says ?? true
@@ -101,6 +105,12 @@ nonisolated struct StageReply: Hashable, Decodable, Identifiable {
         let digest = SHA256.hash(data: Data(self.text.utf8)).map { String(format: "%02x", $0) }.joined()
         return "reply-\(digest.prefix(12)).mp3"
     }
+}
+
+/// What the clerk says once answered. Read, not heard: it has no clip.
+nonisolated struct StageAnswer: Hashable, Decodable {
+    let text: String
+    let meaning: LocalizedText
 }
 
 nonisolated struct StageMachine: Hashable, Decodable {
