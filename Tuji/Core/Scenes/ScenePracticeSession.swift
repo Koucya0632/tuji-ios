@@ -26,6 +26,8 @@ final class ScenePracticeSession {
     struct QuestionResult: Equatable, Identifiable {
         let question: SceneQuestion
         let wrongTries: Int
+        /// What was said, to hear again from the summary.
+        var line: SpokenLine?
         var usedHint = false
         /// A review not understood: it comes back tomorrow.
         var comesBack = false
@@ -33,6 +35,12 @@ final class ScenePracticeSession {
         /// Worth another look on the summary: missed, or got with help.
         var needsAnotherLook: Bool {
             self.wrongTries > 0 || self.usedHint
+        }
+
+        /// A listening 問句 to go over again now. A machine is not one: there
+        /// is nothing to listen for.
+        var canRetry: Bool {
+            self.question.kind == .listening && self.needsAnotherLook
         }
 
         var id: SceneQuestionID {
@@ -46,6 +54,13 @@ final class ScenePracticeSession {
         let results: [QuestionResult]
         /// The scene's standing after this pass, for the 明天複習 line.
         let status: SceneStatus
+        /// Nil when the pass had no listening 問句.
+        var score: SceneScore?
+        /// What was understood before this: on the last pass of the same
+        /// length, or before going over the missed ones.
+        var before: Int?
+        /// This is after going over the missed ones.
+        var isRetry = false
     }
 
     let scene: PracticeScene
@@ -54,6 +69,8 @@ final class ScenePracticeSession {
     let steps: [PracticeStep]
     private(set) var phase: Phase
 
+    /// The pass whose missed 問句 this one goes over again.
+    @ObservationIgnored private let retrying: Summary?
     @ObservationIgnored private let store: SceneProgressStore
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: Calendar
@@ -66,16 +83,27 @@ final class ScenePracticeSession {
         scene: PracticeScene,
         store: SceneProgressStore,
         route: StageRoute? = nil,
+        retrying: Summary? = nil,
         now: @escaping () -> Date = Date.init,
         calendar: Calendar = .current
     ) {
         self.scene = scene
         self.store = store
+        self.retrying = retrying
         self.now = now
         self.calendar = calendar
         let today = LocalDay(now(), calendar: calendar)
         self.route = route ?? ScenePractice.suggestedRoute(scene, book: store.book, today: today)
-        self.steps = ScenePractice.plan(scene, book: store.book, today: today, route: self.route)
+        self.steps = if let retrying {
+            ScenePractice.steps(
+                scene,
+                questions: retrying.results.filter(\.canRetry).map(\.id),
+                book: store.book,
+                today: today
+            )
+        } else {
+            ScenePractice.plan(scene, book: store.book, today: today, route: self.route)
+        }
         self.phase = .finished(Summary(
             results: [],
             status: ScenePractice.status(scene, book: store.book, today: today)
@@ -123,6 +151,12 @@ final class ScenePracticeSession {
     /// with either is not understood.
     func noteHint() {
         self.note { self.helped.insert($0) }
+    }
+
+    /// The meaning of the replies on a review. It says nothing about what the
+    /// clerk asked, so it is a hint and the review still counts.
+    func noteMeaning() {
+        self.note()
     }
 
     /// Marks the 問句 on screen as hinted, unless it is already answered.
@@ -197,26 +231,51 @@ final class ScenePracticeSession {
                 $0.cursors[self.scene.id] = nil
                 $0.finishedScenes.insert(self.scene.id)
             }
-            let today = LocalDay(self.now(), calendar: self.calendar)
-            self.phase = .finished(Summary(
-                results: {
-                    let all = self.steps.indices.map { index in
-                        QuestionResult(
-                            question: self.scene.questions[self.steps[index].questionIndex],
-                            wrongTries: self.wrongTries[index] ?? 0,
-                            usedHint: self.hinted.contains(index),
-                            comesBack: self.steps[index].mode == .review && !self.understood(index)
-                        )
-                    }
-                    return all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook }
-                }(),
-                status: ScenePractice.status(self.scene, book: self.store.book, today: today)
-            ))
+            self.phase = .finished(self.summary())
         }
+    }
+
+    private func summary() -> Summary {
+        let pass = self.steps.indices.map { index in
+            QuestionResult(
+                question: self.scene.questions[self.steps[index].questionIndex],
+                wrongTries: self.wrongTries[index] ?? 0,
+                line: self.steps[index].phrasing.spoken,
+                usedHint: self.hinted.contains(index),
+                comesBack: self.steps[index].mode == .review && !self.understood(index)
+            )
+        }
+        // Going over them now does not put off tomorrow's review.
+        let all = self.retrying?.results.map { old in
+            guard var new = pass.first(where: { $0.id == old.id }) else { return old }
+            new.comesBack = new.comesBack || old.comesBack
+            return new
+        } ?? pass
+        let listening = all.filter { $0.question.kind == .listening }
+        let score = listening.isEmpty ? nil : SceneScore(
+            understood: listening.count { !$0.needsAnotherLook },
+            total: listening.count
+        )
+        var before = self.retrying?.score?.understood
+        if self.retrying == nil, let score {
+            let last = self.store.book.lastScores[self.scene.id]
+            before = last?.total == score.total ? last?.understood : nil
+            self.store.update { $0.lastScores[self.scene.id] = score }
+        }
+        let today = LocalDay(self.now(), calendar: self.calendar)
+        return Summary(
+            results: all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook },
+            status: ScenePractice.status(self.scene, book: self.store.book, today: today),
+            score: score,
+            before: before,
+            isRetry: self.retrying != nil
+        )
     }
 
     private func show(_ index: Int) {
         self.phase = .practising(step: index, .presenting)
+        // Leaving halfway through the missed ones is not a pass left halfway.
+        guard self.retrying == nil else { return }
         let question = self.scene.questions[self.steps[index].questionIndex].id
         self.store.update { $0.cursors[self.scene.id] = question }
     }
@@ -232,7 +291,7 @@ final class ScenePracticeSession {
                 today: today,
                 calendar: self.calendar
             )
-            book.cursors[self.scene.id] = following
+            if self.retrying == nil { book.cursors[self.scene.id] = following }
             book.lastSceneId = self.scene.id
         }
     }

@@ -4641,6 +4641,16 @@
       "bytes": 7584,
       "durationSec": 1.896
     },
+    "reply-3e27f5e46d04.mp3": {
+      "digest": "333dc33f5af673481ad82ef19e6894bcae6616a43a7c18c0ec0dbf81967fb3f7",
+      "sha256": "cd9f94e2e43c5ab8821340a2fd26751e5a7f47dca46de758dd6fadc225dfe451",
+      "text": "袋をお願いします",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1,
+      "ambience": null,
+      "bytes": 6144,
+      "durationSec": 1.536
+    },
     "reply-3ed34d3ec2c1.mp3": {
       "digest": "a4ad2d55ab475b73b29131749468ceae254b7f45f7952138f5f1e4da6202fc1b",
       "sha256": "9a98de9b221292bd848f6e9e2cc54bf7b6bf02d648fd69812c983a03068312a8",
@@ -4820,16 +4830,6 @@
       "ambience": null,
       "bytes": 6624,
       "durationSec": 1.656
-    },
-    "reply-5c4a5ec234bd.mp3": {
-      "digest": "149372f1fa200e8816bc7c8c83c5c59cf47b2b97c740d806e2a7db876813ba98",
-      "sha256": "30759f067da1673e43ce7c20ff5102b29ac35e861a25234acf7a227048a36b62",
-      "text": "袋はいりません",
-      "voice": "ja-JP-Chirp3-HD-Orus",
-      "rate": 1,
-      "ambience": null,
-      "bytes": 6432,
-      "durationSec": 1.608
     },
     "reply-5d5f656f78cd.mp3": {
       "digest": "32724b782c20cb18cd2c7d99416dd8fb0a5dde30a2a5cc1fb6c168e87e2c5375",
@@ -5081,6 +5081,16 @@
       "bytes": 4032,
       "durationSec": 1.008
     },
+    "reply-8f1461a08371.mp3": {
+      "digest": "e31c06dc8acc7a151e621b8c17c6ae5516cd4f5458ef406e9e41383c030c46f1",
+      "sha256": "ea4a2b21dd452c880842c2c21039f44ef5dee1fb1fc656e2df350e2a7dc55719",
+      "text": "ポイントカードはありません",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1,
+      "ambience": null,
+      "bytes": 8832,
+      "durationSec": 2.208
+    },
     "reply-8f90d85ec13a.mp3": {
       "digest": "9522604096a04c825503628721858b18954a2366304bea87785cfda490173b7f",
       "sha256": "3e54684df6860e629dc463ff0c44b3f00ac6db3d0b02b068ec7c284bc6f4db0a",
@@ -5241,6 +5251,16 @@
       "bytes": 6816,
       "durationSec": 1.704
     },
+    "reply-a756ebc049a5.mp3": {
+      "digest": "df6ba1a21da52428487b0957b4bed2caf79b892a058b700f9d195fcb99d3b68d",
+      "sha256": "183f475f9197d12ef4ce2717f28d32ff3b511e255a0c50d1517506695cc4e686",
+      "text": "カードでお願いします",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1,
+      "ambience": null,
+      "bytes": 7776,
+      "durationSec": 1.944
+    },
     "reply-aa206c667704.mp3": {
       "digest": "a1b6241b0f774525ddc8049aea4a949bf963eab2b6913ab3231d3e9eb6b16fa7",
       "sha256": "17c3f074333bd1a4062573d1ce42f65c4889a75d31d4d8592845c8060d3b95bb",
@@ -5330,16 +5350,6 @@
       "ambience": null,
       "bytes": 6432,
       "durationSec": 1.608
-    },
-    "reply-b2ae5e4f7967.mp3": {
-      "digest": "419cd0478ba4d906e0928ed6b969720421352a4cd610f337c04709c8a7541983",
-      "sha256": "89ca54e730960a241f8767374bcee62428a9dc050585529489cfbd71d7867e3c",
-      "text": "そのままで大丈夫です",
-      "voice": "ja-JP-Chirp3-HD-Orus",
-      "rate": 1,
-      "ambience": null,
-      "bytes": 7392,
-      "durationSec": 1.848
     },
     "reply-b3105bc0c2d3.mp3": {
       "digest": "2bacc8caeb00ef39cf6b9d3966d27270fcfd15b9da2c8b80f232f0274788450a",
@@ -5620,6 +5630,16 @@
       "ambience": null,
       "bytes": 7104,
       "durationSec": 1.776
+    },
+    "reply-e8ad6140cf80.mp3": {
+      "digest": "f2afaeaad4fc811cfe5de704742a0fbf0bc46e934f6f0b8e6630ff2a6ad9fa14",
+      "sha256": "f59b99de7f3d13008cdb955434dfb78c98a9603fc272fc5d3d9b8f81900c4ee1",
+      "text": "お箸を一膳お願いします",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "rate": 1,
+      "ambience": null,
+      "bytes": 9504,
+      "durationSec": 2.376
     },
     "reply-edec67fe8470.mp3": {
       "digest": "16b4bf1701c5fb6d14a71b800e2ee7dee3ee7954c96393438dbc2be2ddd1c22a",

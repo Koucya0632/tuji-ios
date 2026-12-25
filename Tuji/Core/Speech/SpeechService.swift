@@ -55,6 +55,14 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
 
         let requestID: Int
         let phase: Phase
+        /// Nothing more will be heard from this request.
+        var isOver: Bool {
+            switch self.phase {
+            case .loading, .playing: false
+            case .finished, .failed, .stopped: true
+            }
+        }
+
         /// The pre-generated clip was missing or unreachable, so this is
         /// on-device synthesis. 聽句 records it as `audioFailed`: the sentence
         /// was still read aloud, but by a reading nothing can correct, so the

@@ -547,12 +547,157 @@ struct ScenePracticeSessionTests {
 
         #expect(session.phase == .finished(.init(
             results: [1, 0, 2].map { index in
-                .init(question: Fixture.scene.questions[index], wrongTries: index == 1 ? 1 : 0)
+                .init(
+                    question: Fixture.scene.questions[index],
+                    wrongTries: index == 1 ? 1 : 0,
+                    line: Fixture.scene.questions[index].firstPhrasing?.spoken
+                )
             },
-            status: .reviewLater(due: LocalDay(year: 2026, month: 11, day: 9))
+            status: .reviewLater(due: LocalDay(year: 2026, month: 11, day: 9)),
+            score: SceneScore(understood: 2, total: 3)
         )))
         #expect(store.book.cursors[SceneID(rawValue: "s")] == nil)
         #expect(store.book.lastSceneId == SceneID(rawValue: "s"))
+    }
+}
+
+/// The 練完 page's score, and going over only the missed 問句.
+@MainActor
+struct SceneRetryTests {
+    private let id = SceneID(rawValue: "s")
+
+    private func session(
+        _ store: SceneProgressStore,
+        day: Int = 8,
+        retrying: ScenePracticeSession.Summary? = nil
+    )
+        -> ScenePracticeSession
+    {
+        ScenePracticeSession(
+            scene: Fixture.scene,
+            store: store,
+            retrying: retrying,
+            now: { Fixture.date(2026, 11, day, 20) },
+            calendar: Fixture.calendar
+        )
+    }
+
+    /// Runs `session` to its end, missing the 問句 in `missed` once.
+    private func finish(
+        _ session: ScenePracticeSession,
+        missing missed: Set<String> = []
+    ) throws
+        -> ScenePracticeSession.Summary
+    {
+        while let question = session.currentQuestion {
+            if missed.contains(question.id.rawValue) { session.answer("b") }
+            session.answer("a")
+            session.next()
+        }
+        guard case let .finished(summary) = session.phase else {
+            throw CocoaError(.featureUnsupported)
+        }
+        return summary
+    }
+
+    private func withStore(_ body: (SceneProgressStore) throws -> Void) rethrows {
+        let directory = Fixture.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = SceneProgressStore(directory: directory)
+        store.use(account: UUID())
+        try body(store)
+    }
+
+    @Test
+    func onlyTheMissedAreGoneOverAndTheScoreCountsThemIn() throws {
+        try self.withStore { store in
+            let first = try self.finish(self.session(store), missing: ["s.q0", "s.q2"])
+            #expect(first.score == SceneScore(understood: 1, total: 3))
+            #expect(first.before == nil)
+
+            let retry = self.session(store, retrying: first)
+            #expect(retry.steps.map(\.questionIndex) == [0, 2])
+            let second = try self.finish(retry, missing: ["s.q2"])
+            #expect(second.isRetry)
+            #expect(second.score == SceneScore(understood: 2, total: 3))
+            #expect(second.before == 1)
+            #expect(second.results.map(\.id.rawValue) == ["s.q2", "s.q0", "s.q1"])
+
+            let third = try self.finish(self.session(store, retrying: second))
+            #expect(third.score == SceneScore(understood: 3, total: 3))
+            #expect(third.results.filter(\.canRetry).isEmpty)
+        }
+    }
+
+    @Test
+    func goingOverThemLeavesTheReviewWhereItWas() throws {
+        try self.withStore { store in
+            let first = try self.finish(self.session(store), missing: ["s.q0"])
+            let before = store.book
+            let retry = self.session(store, retrying: first)
+            #expect(store.book.cursors.isEmpty)
+            #expect(retry.steps.map(\.mode) == [.rehearsal])
+            _ = try self.finish(retry)
+            #expect(store.book == before)
+        }
+    }
+
+    @Test
+    func aMissedReviewStillComesBackAfterGoingOverIt() throws {
+        try self.withStore { store in
+            _ = try self.finish(self.session(store))
+            let review = try self.finish(self.session(store, day: 9), missing: ["s.q1"])
+            #expect(review.results.filter(\.comesBack).map(\.id.rawValue) == ["s.q1"])
+            let after = try self.finish(self.session(store, day: 9, retrying: review))
+            #expect(after.results.filter(\.comesBack).map(\.id.rawValue) == ["s.q1"])
+        }
+    }
+
+    @Test
+    func theNextPassOfTheSameLengthSaysHowTheLastOneWent() throws {
+        try self.withStore { store in
+            _ = try self.finish(self.session(store), missing: ["s.q0", "s.q1"])
+            let same = try self.finish(self.session(store, day: 9))
+            #expect(same.before == 1)
+            store.update { $0.lastScores[self.id] = SceneScore(understood: 1, total: 2) }
+            let shorter = try self.finish(self.session(store, day: 9))
+            #expect(shorter.before == nil)
+        }
+    }
+
+    @Test
+    func readingTheRepliesOnAReviewIsAHintButStillUnderstood() throws {
+        try self.withStore { store in
+            _ = try self.finish(self.session(store))
+            let review = self.session(store, day: 9)
+            review.noteMeaning()
+            let summary = try self.finish(review)
+            #expect(summary.results.first?.usedHint == true)
+            #expect(summary.results.filter(\.comesBack).isEmpty)
+            #expect(store.book.progress(SceneQuestionID(rawValue: "s.q0")).passes == 1)
+        }
+    }
+
+    @Test
+    func aFileFromBeforeScoresStillReadsAndAScoreIsKept() throws {
+        let old = Data(#"{"questions":{},"cursors":{},"finishedScenes":["s"]}"#.utf8)
+        var book = try JSONDecoder().decode(SceneProgressBook.self, from: old)
+        #expect(book.lastScores.isEmpty)
+        book.lastScores[self.id] = SceneScore(understood: 2, total: 5)
+        #expect(try JSONDecoder().decode(SceneProgressBook.self, from: JSONEncoder().encode(book)) == book)
+    }
+
+    @Test(arguments: [
+        ("麻煩了（要加熱）", nil, "麻煩了"),
+        ("Yes, please (heat it)", nil, "Yes, please"),
+        ("請幫我加熱", nil, "請幫我加熱"),
+        ("（舉手）", nil, "（舉手）"),
+        ("放回去（輸送帶）", false, "放回去（輸送帶）")
+    ] as [(String, Bool?, String)])
+    func aReplyDoesNotSayWhatWasAskedBeforeTheAnswer(meaning: String, says: Bool?, shown: String) {
+        let text = LocalizedText(zhHant: meaning, zhHans: meaning, en: meaning)
+        let reply = StageReply(id: "r", text: "r", meaning: text, fits: true, result: text, show: nil, says: says)
+        #expect(reply.prompt(.zhHant) == shown)
     }
 }
 
