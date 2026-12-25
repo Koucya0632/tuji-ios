@@ -28,6 +28,21 @@ struct ShadowingScoreTests {
         #expect(score.ratio < 1)
     }
 
+    @Test(arguments: [
+        ("お箸を一膳お願いします", "お箸を1膳お願いします"),
+        ("十五日です", "15日です"),
+        ("6時でお願いします", "六時でお願いします"),
+        ("805です", "８０５です"),
+    ])
+    func aNumberIsTheSameInDigitsOrKanji(line: String, heard: String) {
+        #expect(ShadowingScore(target: line, heard: heard, language: .ja).ratio == 1)
+    }
+
+    @Test
+    func aDifferentNumberIsMissed() {
+        #expect(ShadowingScore(target: "二人です", heard: "3人です", language: .ja).ratio < 1)
+    }
+
     @Test
     func punctuationIsNotScored() {
         let score = ShadowingScore(target: "いらっしゃいませ！", heard: "いらっしゃいませ", language: .ja)
