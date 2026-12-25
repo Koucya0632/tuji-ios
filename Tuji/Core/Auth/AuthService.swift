@@ -69,6 +69,9 @@ final class AuthService {
     /// listener below must not treat as the server ending the session.
     private var signingOut = false
 
+    /// Whose data the account-scoped stores hold — it outlives the session.
+    private let deviceAccount = DeviceAccount()
+
     private init() {
         Task { await self.listenForEndedSessions() }
     }
@@ -80,16 +83,32 @@ final class AuthService {
     private func listenForEndedSessions() async {
         for await (event, _) in self.supabase.auth.authStateChanges where event == .signedOut {
             guard !self.signingOut else { continue }
-            self.endSession(reason: "server ended session")
+            if case .signedIn = self.state {
+                self.endSession(reason: "server ended session")
+            } else {
+                // Refused while launch was refreshing it. `resolveSession`
+                // settles the state; the stores still have to start over.
+                self.forgetAccount()
+            }
         }
+    }
+
+    private func forgetAccount() {
+        GoogleSignInBridge.signOut()
+        self.deviceAccount.forget()
+    }
+
+    /// Every way in goes through here, so the stores always match the account.
+    private func enter(_ user: SessionUser) {
+        self.deviceAccount.claim(user.id)
+        self.session.signedIn(user)
     }
 
     /// Sends a session the server has already ended back to Welcome, clearing
     /// the same account-scoped stores a sign-out does.
     private func endSession(reason: String) {
         guard self.session.sessionEnded() else { return }
-        GoogleSignInBridge.signOut()
-        AccountScopedStores.resetAll()
+        self.forgetAccount()
         log.info("signed out: \(reason, privacy: .public)")
     }
 
@@ -101,7 +120,9 @@ final class AuthService {
     func resolveSession() async {
         do {
             let session = try await supabase.auth.session
-            self.session.restored(SessionUser(from: session.user))
+            let user = SessionUser(from: session.user)
+            self.deviceAccount.claim(user.id)
+            self.session.restored(user)
             log.info("session restored uid=\(session.user.id.uuidString, privacy: .public)")
         } catch {
             // `supabase.auth.session` refreshes an expired token over the
@@ -116,6 +137,7 @@ final class AuthService {
                 (error as? AuthError) == .sessionMissing ? .noSession : .unreachable
             self.session.failedRefresh(failure, cached: cached)
             if let cached, case .signedIn = self.session.state {
+                self.deviceAccount.claim(cached.id)
                 log.info(
                     "session refresh failed, keeping cached session uid=\(cached.id.uuidString, privacy: .public)"
                 )
@@ -156,7 +178,7 @@ final class AuthService {
                 redirectTo: emailConfirmationRedirectURL
             )
             if let session = resp.session {
-                self.session.signedIn(SessionUser(from: session.user))
+                self.enter(SessionUser(from: session.user))
                 await hydrateProfile()
                 log.info("signup ok uid=\(session.user.id.uuidString, privacy: .public)")
                 return .signedIn
@@ -177,7 +199,7 @@ final class AuthService {
         defer { loading = false }
         do {
             let session = try await supabase.auth.signIn(email: email, password: password)
-            self.session.signedIn(SessionUser(from: session.user))
+            self.enter(SessionUser(from: session.user))
             await hydrateProfile()
             log.info("signin ok uid=\(session.user.id.uuidString, privacy: .public)")
             return .succeeded
@@ -210,7 +232,7 @@ final class AuthService {
                     nonce: nonce
                 )
             )
-            self.session.signedIn(SessionUser(from: session.user))
+            self.enter(SessionUser(from: session.user))
             await hydrateProfile()
             log.info("apple signin ok uid=\(session.user.id.uuidString, privacy: .public)")
             return .succeeded
@@ -254,7 +276,7 @@ final class AuthService {
                     idToken: idToken
                 )
             )
-            self.session.signedIn(SessionUser(from: session.user))
+            self.enter(SessionUser(from: session.user))
             await hydrateProfile()
             log.info("google signin ok uid=\(session.user.id.uuidString, privacy: .public)")
             return .succeeded
@@ -292,7 +314,7 @@ final class AuthService {
         // why each store is on it — lives with the protocol, so a fifth
         // account-scoped store learns its obligation from `AccountScopedStore`
         // rather than from a comment inside the method that discharges it.
-        AccountScopedStores.resetAll()
+        self.deviceAccount.forget()
 
         self.session.signedOut()
         error = nil
