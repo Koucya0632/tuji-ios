@@ -13,10 +13,10 @@ Open the map of Japan from Sightings, pick a city, then a spot. Each spot lists 
 ■ New words in three steps, then spaced repetition
 "Look and remember → pick it out → put it together", with other words mixed in between. Each review is then scheduled from how quickly and how accurately you answered. Every word has five mastery levels, and the home screen shows what's due today.
 
-■ Snap a photo, grow your own atlas (Lifetime Membership, uses points)
+■ Snap a photo, grow your own atlas (uses points)
 Take a photo of something you can't name. AI recognises it and makes a card with a picture, meaning and example sentences.
 
-■ Ask Moira (Lifetime Membership, uses points)
+■ Ask Moira (uses points)
 Tap Moira on the Today screen:
 • AI vocabulary: look up a word or phrase, get an in-depth analysis, or ask for a memory aid.
 • AI grammar: explain a grammar point, compare similar ones, or get a practice set.
@@ -35,11 +35,11 @@ Anyone can browse published collections. Lifetime members can save and study the
 • Audio for every word, daily goals and a study record
 
 —— Free and Lifetime Membership ——
-• Free (signed in): study 8 topics, Fruits, Bedroom and the 6 topics in the Student set, and browse every other official topic. Practise the Convenience store checkout and Restaurant scenes. Study the spots marked free in Travel with Moira.
-• Lifetime Membership (one-time purchase): every official topic, scene and spot, 200 custom atlas slots, 20 personal word lists you can study from, word notes, and saving/studying/publishing on Sightings.
-• AI features need Lifetime Membership and use points, with the cost shown before every request. Photo recognition costs 100 points (standard) or 200 (high-precision), or 100 to upgrade a standard result, each including basic content for one card. Vocabulary, grammar, stories and topic chat are charged by length.
-• Lifetime members get 1,000 free points a month, valid that month only. Daily check-in gives 10 points, up to 300 a month.
-• Check-in and purchased points never expire. Packs of 1,000, 4,000 or 7,000 points are available.
+• Free (signed in): study 8 topics, Fruits, Bedroom and the 6 topics in the Student set, and browse every other official topic. Practise the Convenience store checkout and Restaurant scenes. Study the spots marked free in Travel with Moira. 3 custom atlas slots, for study.
+• Lifetime Membership (one-time purchase): every official topic, scene and spot, 200 custom atlas slots and 20 word lists, both for study, word notes, and saving/studying/publishing on Sightings.
+• AI features use points, with the cost shown before every request. Free accounts get 150 trial points once; more AI use needs Lifetime Membership. Photo recognition costs 100 points (standard) or 200 (high-precision), or 100 to upgrade a standard result, each including basic content for one card. Vocabulary, grammar, stories and topic chat are charged by length.
+• Buying Lifetime Membership adds 1,000 points, once per account, then 500 a month from the next month, valid that month only. Members get 10 points per daily check-in, up to 300 a month.
+• Only the monthly points expire. Members can buy packs of 1,000, 4,000 or 7,000.
 • Prices vary by region and are shown in the app. Membership and point packs are one-time purchases with no automatic renewal.
 • Payment is charged to your Apple ID account when you confirm the purchase.
 
