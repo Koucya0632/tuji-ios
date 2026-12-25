@@ -49,6 +49,8 @@ struct ShadowingFeedback: View {
     let line: Int
     let language: TargetLanguage
     var speech: SpeechService = .shared
+    /// How the score is put into words, from a whole percentage.
+    var score: (Int) -> LocalizedStringKey = { "正確率：\($0)%" }
 
     @Environment(\.openURL) private var openURL
 
@@ -92,12 +94,12 @@ struct ShadowingFeedback: View {
     }
 
     @ViewBuilder
-    private func result(_ score: ShadowingScore, heard: String) -> some View {
+    private func result(_ result: ShadowingScore, heard: String) -> some View {
         if heard.isEmpty {
             Text("沒有聽到聲音").foregroundStyle(.tujiInk2)
         } else {
             HStack(spacing: Space.s3) {
-                Text("正確率：\(Int((score.ratio * 100).rounded()))%")
+                Text(self.score(Int((result.ratio * 100).rounded())))
                     .font(.tujiBody(.strong).monospacedDigit())
                     .foregroundStyle(.tujiInk)
                 if self.recorder.recording != nil {

@@ -143,7 +143,7 @@ private struct SpeakingBars: View {
 }
 
 /// An outline given as fractions of the photo.
-struct StageOutline: Shape {
+nonisolated struct StageOutline: Shape {
     let points: [UnitPoint]
 
     func path(in rect: CGRect) -> Path {

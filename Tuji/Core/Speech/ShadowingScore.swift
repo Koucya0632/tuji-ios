@@ -12,7 +12,8 @@
 //   its Latin transcription. The tokenizer may read a kanji wrongly, but it
 //   reads it the same wrong way on both sides. Hiragana rather than romaji
 //   because romaji is mostly the same five vowels, and a longest common
-//   subsequence over it credits sounds that were never said.
+//   subsequence over it credits sounds that were never said. Digits are
+//   written as kanji numerals first: a recogniser writes 一膳 as 1膳.
 // - English is compared word by word, lowercased, punctuation dropped.
 //
 // A word of the line counts as heard when most of its characters appear, in
@@ -91,7 +92,22 @@ nonisolated struct ShadowingScore: Equatable {
                 return Unit(surface: piece.trimmingCharacters(in: .punctuationCharacters), key: key)
             }
         case .ja:
-            self.japaneseUnits(text)
+            self.japaneseUnits(self.withKanjiNumerals(text))
+        }
+    }
+
+    /// 15日 as 十五日. A number past what a line would say as one is left as it is.
+    private static func withKanjiNumerals(_ text: String) -> String {
+        text.replacing(/[0-9０-９]+/) { match in
+            let digits = match.output.compactMap(\.wholeNumberValue)
+            guard digits.count <= 4 else { return String(match.output) }
+            let number = digits.reduce(0) { $0 * 10 + $1 }
+            guard number > 0 else { return String(match.output) }
+            return [(1000, "千"), (100, "百"), (10, "十"), (1, "")].map { unit, mark in
+                let digit = number / unit % 10
+                if digit == 0 { return "" }
+                return digit == 1 && unit > 1 ? mark : ["一", "二", "三", "四", "五", "六", "七", "八", "九"][digit - 1] + mark
+            }.joined()
         }
     }
 
