@@ -85,6 +85,16 @@ nonisolated struct StageReply: Hashable, Decodable, Identifiable {
         self.says ?? true
     }
 
+    /// What it means, as shown before the answer: without the trailing
+    /// 「（要加熱）」, which would say what the clerk is asking about. Something
+    /// done rather than said has only this to go by and keeps it.
+    func prompt(_ language: UILanguage) -> String {
+        let full = self.meaning.resolved(language)
+        guard self.isSpoken else { return full }
+        let bare = full.replacing(/\s*[（(][^（）()]*[）)]$/, with: "")
+        return bare.isEmpty ? full : bare
+    }
+
     /// Its clip's file name, named by what it says so every scene that uses
     /// the same reply shares one (`generate-scene-audio.mjs` names it alike).
     var clip: String {

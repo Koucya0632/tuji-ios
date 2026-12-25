@@ -42,6 +42,16 @@ extension Phrasing.Speaker {
         }
     }
 
+    /// Said after two misses, with what the 問句 means.
+    func asked(_ meaning: String) -> LocalizedStringKey {
+        switch self {
+        case .clerk: "店員在問：\(meaning)"
+        case .staff: "職員在問：\(meaning)"
+        case .register: "收銀機在問：\(meaning)"
+        case .screen: "畫面在問：\(meaning)"
+        }
+    }
+
     var symbol: String {
         switch self {
         case .clerk, .staff: "person.fill"

@@ -24,6 +24,13 @@ struct StagedQuestionView: View {
     @Environment(WordsStore.self) private var words
     @State private var line: SpokenLine?
     @State private var subtitles = false
+    /// The line has been heard to its end, so the replies may show. Before
+    /// that they would say what it is about.
+    @State private var heard = false
+    /// The playback `heard` waits for.
+    @State private var listening: Int?
+    @State private var showsMeaning = false
+    @State private var showsWholeIntent = false
     @State private var chosen: StageReply?
     @State private var glossed: GlossToken?
     @State private var machine: SceneMachine?
@@ -48,14 +55,19 @@ struct StagedQuestionView: View {
                         card: self.stage.card,
                         media: self.session.scene.media
                     )
-                    if self.entered, let note = self.stage.note {
-                        Text(verbatim: note.resolved(self.language))
-                            .font(.tujiBodySm(.strong))
-                            .foregroundStyle(.tujiPaper)
-                            .padding(.horizontal, Space.s3)
-                            .padding(.vertical, Space.s2)
-                            .background(.tujiInk.opacity(0.78))
-                            .padding(Space.s3)
+                    if self.entered {
+                        VStack(alignment: .leading, spacing: 0) {
+                            self.intentStrip
+                            if let note = self.stage.note {
+                                Text(verbatim: note.resolved(self.language))
+                                    .font(.tujiBodySm(.strong))
+                                    .foregroundStyle(.tujiPaper)
+                                    .padding(.horizontal, Space.s3)
+                                    .padding(.vertical, Space.s2)
+                                    .background(.tujiInk.opacity(0.78))
+                                    .padding(Space.s3)
+                            }
+                        }
                     }
                 }
                 .frame(minHeight: 150, maxHeight: .infinity)
@@ -75,8 +87,17 @@ struct StagedQuestionView: View {
                 self.machine = kind.makeMachine()
             }
             if self.entered, self.line == nil, let line = self.step.phrasing.spoken {
-                self.play(line)
+                self.listen(line)
             }
+        }
+        .onChange(of: SpeechService.shared.playback) { _, state in
+            if let state, state.requestID == self.listening, state.isOver { self.heard = true }
+        }
+        // A phone call or another app can end a clip without a word about it.
+        // The longest one is under 6 seconds.
+        .task(id: self.listening) {
+            guard self.listening != nil, await (try? Task.sleep(for: .seconds(10))) != nil else { return }
+            self.heard = true
         }
     }
 
@@ -118,15 +139,69 @@ struct StagedQuestionView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    /// What the traveller is after, in sight for the whole trip: the replies
+    /// are judged by it. Two lines, or all of it when tapped.
+    private var intentStrip: some View {
+        Button { self.showsWholeIntent.toggle() } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text("這次")
+                    .foregroundStyle(.tujiCurrent)
+                Text(verbatim: self.route.intent.resolved(self.language))
+                    .foregroundStyle(.tujiPaper)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(self.showsWholeIntent ? nil : 2)
+            }
+            .font(.scene(13))
+            .padding(.horizontal, Space.s3)
+            .padding(.vertical, Space.s2)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .background(.tujiInk)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var tried: Set<String> {
+        if case let .answeredWrong(tried) = self.phase { tried } else { [] }
+    }
+
+    /// The line and what it asks are given away only after a second miss.
+    private var explains: Bool {
+        self.tried.count > 1
+    }
+
+    private var waits: Bool {
+        !self.revealed && !self.heard && self.step.phrasing.spoken != nil
+    }
+
     private var shownProps: [String] {
         let props = self.stage.props ?? []
-        let extra = self.chosen?.show ?? []
+        let extra = self.revealed || self.explains ? self.chosen?.show ?? [] : []
         return props + extra.filter { !props.contains($0) }
     }
 
-    private func play(_ line: SpokenLine, rate: Float = 1) {
+    @discardableResult
+    private func play(_ line: SpokenLine, rate: Float = 1) -> Int {
         self.line = line
-        SceneAudio.play(line, in: self.session.scene, rate: rate)
+        return SceneAudio.play(line, in: self.session.scene, rate: rate)
+    }
+
+    /// Play `line` with the replies out of sight until it ends.
+    private func listen(_ line: SpokenLine) {
+        self.heard = false
+        self.listening = self.play(line)
+    }
+
+    private func choose(_ reply: StageReply) {
+        let isFirstMiss = self.tried.isEmpty
+        self.chosen = reply
+        self.session.reply(reply)
+        if reply.fits {
+            if reply.isSpoken { SceneAudio.say(reply, in: self.session.scene) }
+        } else if let line = self.step.phrasing.spoken {
+            // Hear it again. The first time with nothing else to go by.
+            if isFirstMiss { self.listen(line) } else { self.play(line) }
+        }
     }
 
     // MARK: - Panel
@@ -135,7 +210,7 @@ struct StagedQuestionView: View {
         VStack(alignment: .leading, spacing: Space.s3) {
             switch self.question.kind {
             case .listening:
-                self.listening
+                self.hearing
             case .screen:
                 self.screen
             }
@@ -165,7 +240,7 @@ struct StagedQuestionView: View {
     // MARK: Listening
 
     @ViewBuilder
-    private var listening: some View {
+    private var hearing: some View {
         let shown = self.line ?? self.step.phrasing.spoken
         VStack(alignment: .leading, spacing: Space.s2) {
             HStack(spacing: 6) {
@@ -178,7 +253,7 @@ struct StagedQuestionView: View {
                 Spacer()
             }
             .foregroundStyle(.tujiInk2)
-            if let shown, self.subtitles || self.revealed {
+            if let shown, self.subtitles || self.explains || self.revealed {
                 // Words open only once answered: before that they give it away.
                 GlossedLine(
                     text: shown.text,
@@ -210,38 +285,76 @@ struct StagedQuestionView: View {
                     }
                 }
             }
+            .opacity(self.waits ? 0 : 1)
+            .allowsHitTesting(!self.waits)
+            .accessibilityHidden(self.waits)
         }
         if !self.revealed {
+            // Laid out all along, so the photo keeps its size when they show.
             self.replies
+                .opacity(self.waits ? 0 : 1)
+                .allowsHitTesting(!self.waits)
+                .accessibilityHidden(self.waits)
+                .overlay { if self.waits { self.listenFirst } }
         }
     }
 
-    private var replies: some View {
-        let tried: Set<String> = if case let .answeredWrong(tried) = self.phase { tried } else { [] }
-        return VStack(alignment: .leading, spacing: Space.s2) {
-            if let chosen, tried.contains("reply:" + chosen.id) {
-                self.result(chosen.result, fits: false)
-            }
-            Text(self.stage.replies?.contains { !$0.isSpoken } == true ? "你要怎麼做？" : "你要怎麼回？")
-                .font(.tujiH3)
+    private var listenFirst: some View {
+        VStack(spacing: Space.s1) {
+            Text(self.tried.isEmpty ? "先聽" : "再聽一次")
+                .font(.tujiH2)
                 .foregroundStyle(.tujiInk)
+            Text(self.tried.isEmpty ? "說完才會出現選項" : "剛才選的不對。說完再選一次。")
+                .font(.tujiBodySm)
+                .foregroundStyle(.tujiInk2)
+                .multilineTextAlignment(.center)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var replies: some View {
+        VStack(alignment: .leading, spacing: Space.s2) {
+            if self.explains, let chosen {
+                if let meaning = self.question.meaning {
+                    Text(self.step.phrasing.speaker.asked(meaning.resolved(self.language)))
+                        .font(.tujiBody(.strong))
+                        .foregroundStyle(.tujiInk)
+                }
+                self.result(chosen.result, fits: false, again: "再選一次")
+            }
+            if self.tried.count == 1 {
+                Text("再選一次").font(.tujiLabel).foregroundStyle(.tujiInk2)
+            }
+            HStack {
+                Text(self.stage.replies?.contains { !$0.isSpoken } == true ? "你要怎麼做？" : "你要怎麼回？")
+                    .font(.tujiH3)
+                    .foregroundStyle(.tujiInk)
+                Spacer()
+                if self.step.mode == .review, self.stage.replies?.contains(where: \.isSpoken) == true {
+                    self.pill("看中文", systemImage: "character.bubble", pressed: self.showsMeaning) {
+                        self.showsMeaning.toggle()
+                        if self.showsMeaning { self.session.noteMeaning() }
+                    }
+                }
+            }
             ForEach(self.stage.replies(for: self.step.phrasing.id)) { reply in
-                let missed = tried.contains("reply:" + reply.id)
+                let missed = self.tried.contains("reply:" + reply.id)
                 Button {
-                    self.chosen = reply
-                    if reply.isSpoken { SceneAudio.say(reply, in: self.session.scene) }
-                    self.session.reply(reply)
+                    self.choose(reply)
                 } label: {
                     VStack(alignment: .leading, spacing: 2) {
                         if reply.isSpoken {
                             Text(verbatim: reply.text)
                                 .font(.tujiH3)
                                 .foregroundStyle(missed ? .tujiInk3 : .tujiInk)
-                            Text(verbatim: reply.meaning.resolved(self.language))
-                                .font(.scene(13, bold: false))
-                                .foregroundStyle(.tujiInk2)
+                            // A review gives the Japanese alone, as the shop does.
+                            if self.step.mode != .review || self.showsMeaning {
+                                Text(verbatim: reply.prompt(self.language))
+                                    .font(.scene(13, bold: false))
+                                    .foregroundStyle(.tujiInk2)
+                            }
                         } else {
-                            Text(verbatim: reply.meaning.resolved(self.language))
+                            Text(verbatim: reply.prompt(self.language))
                                 .font(.tujiH3)
                                 .foregroundStyle(missed ? .tujiInk3 : .tujiInk)
                         }
@@ -264,7 +377,6 @@ struct StagedQuestionView: View {
 
     @ViewBuilder
     private var screen: some View {
-        let tried: Set<String> = if case let .answeredWrong(tried) = self.phase { tried } else { [] }
         if let spoken = self.step.phrasing.spoken {
             VStack(alignment: .leading, spacing: Space.s2) {
                 HStack(spacing: Space.s2) {
@@ -294,7 +406,7 @@ struct StagedQuestionView: View {
                     self.session.finish(outcome, fits: spec.fits(outcome))
                 }
             }
-            if !tried.isEmpty, !self.revealed {
+            if !self.tried.isEmpty, !self.revealed {
                 self.result(self.question.goal, fits: false)
                 Button {
                     self.machine = spec.makeMachine()
@@ -314,7 +426,7 @@ struct StagedQuestionView: View {
                 .foregroundStyle(.tujiInk2)
             ScreenMockView(
                 screen: screen,
-                tried: tried,
+                tried: self.tried,
                 correctId: self.revealed ? self.question.correctChoice?.id : nil,
                 onTap: { self.session.answer($0) }
             )
@@ -350,7 +462,13 @@ struct StagedQuestionView: View {
 
     /// What happened after the traveller acted: plain when it went the way
     /// the trip wanted, marked when they should try again.
-    private func result(_ text: LocalizedText, fits: Bool) -> some View {
+    private func result(
+        _ text: LocalizedText,
+        fits: Bool,
+        again: LocalizedStringKey = "這不是這次想要的。再試一次。"
+    )
+        -> some View
+    {
         HStack(alignment: .top, spacing: Space.s2) {
             Rectangle().fill(fits ? .tujiAccumulation : .tujiAlert).frame(width: 3)
             VStack(alignment: .leading, spacing: 2) {
@@ -358,7 +476,7 @@ struct StagedQuestionView: View {
                     .font(.tujiBody(.strong))
                     .foregroundStyle(.tujiInk)
                 if !fits {
-                    Text("這不是這次想要的。再試一次。")
+                    Text(again)
                         .font(.scene(13, bold: false))
                         .foregroundStyle(.tujiInk2)
                 }

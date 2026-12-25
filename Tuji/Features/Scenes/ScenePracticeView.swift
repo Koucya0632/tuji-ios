@@ -43,7 +43,14 @@ struct ScenePracticeView: View {
                         }
                     }
                 case let .finished(summary):
-                    SceneDoneView(scene: session.scene, summary: summary)
+                    SceneDoneView(scene: session.scene, summary: summary) {
+                        self.session = ScenePracticeSession(
+                            scene: session.scene,
+                            store: .shared,
+                            route: session.route,
+                            retrying: summary
+                        )
+                    }
                 }
             } else {
                 Spacer()

@@ -92,6 +92,12 @@ extension QuestionProgress {
     }
 }
 
+/// How many of a pass's listening 問句 were understood the first time.
+nonisolated struct SceneScore: Hashable, Codable {
+    let understood: Int
+    let total: Int
+}
+
 /// One account's whole 場面練習 record: the file `SceneProgressStore` keeps.
 nonisolated struct SceneProgressBook: Hashable, Codable {
     var questions: [SceneQuestionID: QuestionProgress] = [:]
@@ -106,6 +112,8 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
     /// Scenes whose practice reached the done page at least once. 走一遍 opens
     /// from the scene page only for these; it never changes the rest of the book.
     var finishedScenes: Set<SceneID> = []
+    /// How the last full pass through each scene went, for 「上次」 on the next.
+    var lastScores: [SceneID: SceneScore] = [:]
 
     func progress(_ id: SceneQuestionID) -> QuestionProgress {
         self.questions[id] ?? QuestionProgress()
@@ -114,13 +122,14 @@ nonisolated struct SceneProgressBook: Hashable, Codable {
 
 extension SceneProgressBook {
     private nonisolated enum CodingKeys: String, CodingKey {
-        case questions, lastSceneId, finishedScenes
+        case questions, lastSceneId, finishedScenes, lastScores
         case cursors = "resumeAt"
         case legacyCursors = "cursors"
     }
 
     /// A file from before `finishedScenes` has none: no scene counts as
-    /// finished. One from before `resumeAt` has numbers under `cursors`.
+    /// finished. One from before `lastScores` has no 「上次」 to show. One from
+    /// before `resumeAt` has numbers under `cursors`.
     nonisolated init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(
@@ -128,7 +137,8 @@ extension SceneProgressBook {
             cursors: c.decodeIfPresent([SceneID: SceneQuestionID].self, forKey: .cursors) ?? [:],
             legacyCursors: c.decodeIfPresent([SceneID: Int].self, forKey: .legacyCursors) ?? [:],
             lastSceneId: c.decodeIfPresent(SceneID.self, forKey: .lastSceneId),
-            finishedScenes: c.decodeIfPresent(Set<SceneID>.self, forKey: .finishedScenes) ?? []
+            finishedScenes: c.decodeIfPresent(Set<SceneID>.self, forKey: .finishedScenes) ?? [],
+            lastScores: c.decodeIfPresent([SceneID: SceneScore].self, forKey: .lastScores) ?? [:]
         )
     }
 
@@ -140,6 +150,7 @@ extension SceneProgressBook {
         try c.encode([SceneID: Int](), forKey: .legacyCursors)
         try c.encodeIfPresent(self.lastSceneId, forKey: .lastSceneId)
         try c.encode(self.finishedScenes, forKey: .finishedScenes)
+        try c.encode(self.lastScores, forKey: .lastScores)
     }
 
     /// Turn numbered cursors into the questions they pointed at. One with no
@@ -217,6 +228,25 @@ nonisolated enum ScenePractice {
         }
     }
 
+    /// One step for each of `questions`, in that order.
+    static func steps(
+        _ scene: PracticeScene,
+        questions: [SceneQuestionID],
+        book: SceneProgressBook,
+        today: LocalDay
+    )
+        -> [PracticeStep]
+    {
+        questions.compactMap { id in
+            guard let index = scene.questions.firstIndex(where: { $0.id == id }) else { return nil }
+            let progress = book.progress(id)
+            let mode = self.mode(for: progress, today: today)
+            guard let phrasing = self.phrasing(for: scene.questions[index], progress: progress, mode: mode)
+            else { return nil }
+            return PracticeStep(questionIndex: index, mode: mode, phrasing: phrasing)
+        }
+    }
+
     /// The questions to practise now, starting from the scene's cursor and
     /// wrapping around. Only what is owed today (new or due) when anything is;
     /// otherwise the whole scene as a rehearsal.
@@ -228,16 +258,8 @@ nonisolated enum ScenePractice {
     )
         -> [PracticeStep]
     {
-        let indices = route.map { route in
-            route.questions.compactMap { id in scene.questions.firstIndex { $0.id == id } }
-        } ?? Array(scene.questions.indices)
-        let all = indices.compactMap { index -> PracticeStep? in
-            let question = scene.questions[index]
-            let progress = book.progress(question.id)
-            let mode = self.mode(for: progress, today: today)
-            guard let phrasing = self.phrasing(for: question, progress: progress, mode: mode) else { return nil }
-            return PracticeStep(questionIndex: index, mode: mode, phrasing: phrasing)
-        }
+        let questions = route?.questions ?? scene.questions.map(\.id)
+        let all = self.steps(scene, questions: questions, book: book, today: today)
         let owed = all.filter { $0.mode != .rehearsal }
         let steps = owed.isEmpty ? all : owed
         let cursor = book.cursors[scene.id].flatMap { id in scene.questions.firstIndex { $0.id == id } }
