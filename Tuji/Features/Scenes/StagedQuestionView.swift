@@ -468,6 +468,9 @@ struct StagedQuestionView: View {
     private var reveal: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             if let chosen {
+                if chosen.isSpoken {
+                    ReplyReadAlong(reply: chosen, scene: self.session.scene, glossed: self.$glossed)
+                }
                 self.result(chosen.result, fits: true)
             }
             if let meaning = self.question.meaning {

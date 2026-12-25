@@ -29681,6 +29681,54 @@
         }
       }
     },
+    "你說的" : {
+      "comment" : "場面練習: Over the reply the traveller picked, to say aloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You said"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの返事"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你说的"
+          }
+        }
+      }
+    },
+    "手機聽懂 %lld%%" : {
+      "comment" : "場面練習: After 跟讀, how much of the line the speech recogniser heard. Not a grade.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your phone caught %lld%%"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スマホが聞き取れた割合 %lld%%"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手机听懂 %lld%%"
+          }
+        }
+      }
+    },
     "這不是這次想要的。再試一次。" : {
       "comment" : "場面練習: Under the result of a reply or machine finish that does not fit the trip.",
       "extractionState" : "manual",

@@ -146,6 +146,9 @@ final class LiveSpeechInput: SpeechListening {
     }
 
     private func releaseSession() {
+        // A clip that started over the open mic has taken the session for
+        // itself; deactivating it now would silence the clip.
+        guard AVAudioSession.sharedInstance().category == .playAndRecord else { return }
         do {
             try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         } catch {

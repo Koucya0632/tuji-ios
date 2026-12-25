@@ -409,4 +409,53 @@ struct ShadowingRecorderTests {
         }
         #expect(heard.isEmpty)
     }
+
+    @Test
+    func aNewClipDropsATryInProgress() async {
+        let recorder = self.make()
+        await self.start(recorder)
+        self.input.say("コーヒー")
+        let cancelled = self.input.cancelled
+        recorder.yieldToPlayback()
+        #expect(recorder.phase == .idle)
+        #expect(self.input.cancelled > cancelled)
+        self.input.final("コーヒーをください")
+        #expect(recorder.phase == .idle)
+    }
+
+    @Test
+    func aNewClipDropsATryWaitingForItsLastWord() async {
+        let recorder = self.make()
+        await self.start(recorder)
+        self.input.say("コーヒー")
+        recorder.stop()
+        recorder.yieldToPlayback()
+        await self.clock.advance(ShadowingRecorder.lastWord)
+        #expect(recorder.phase == .idle)
+    }
+
+    @Test
+    func aNewClipWhileTheSystemAsksForTheMicOpensNothing() async {
+        let recorder = self.make()
+        self.input.asks = true
+        let starting = Task { await self.start(recorder) }
+        await SpeechClock.settle()
+        recorder.yieldToPlayback()
+        self.input.answer(true)
+        await starting.value
+        #expect(recorder.phase == .idle)
+        #expect(self.input.opened.isEmpty)
+    }
+
+    @Test
+    func aNewClipKeepsAFinishedTryAndItsRecording() async {
+        let recorder = self.make()
+        self.input.recording = URL(fileURLWithPath: "/tmp/try.caf")
+        await self.start(recorder)
+        self.input.final("コーヒーをください")
+        recorder.yieldToPlayback()
+        #expect(self.ratio(recorder) == 1)
+        #expect(recorder.recording == self.input.recording)
+        #expect(recorder.lineID == 0)
+    }
 }

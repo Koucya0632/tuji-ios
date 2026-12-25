@@ -176,6 +176,17 @@ final class ShadowingRecorder {
         self.phase = .idle
     }
 
+    /// Another clip has started. A try still under way is dropped, since the mic
+    /// would hear the clip; a finished one stays, to be compared with it.
+    func yieldToPlayback() {
+        self.stopPlayback()
+        switch self.phase {
+        // Idle covers a try still waiting for the permission prompt.
+        case .idle, .listening, .finishing: self.cancel()
+        case .scored, .denied, .unavailable, .offline, .failed: break
+        }
+    }
+
     // MARK: - Recogniser events
 
     @ObservationIgnored private var lastHeard = ""
