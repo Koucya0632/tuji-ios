@@ -185,6 +185,28 @@ function checkScene(file, scene, ids) {
     problem(where, `needs ${QUESTIONS_PER_SCENE.min}-${QUESTIONS_PER_SCENE.max} questions, has ${scene.questions.length}`);
   }
   for (const q of scene.questions) checkQuestion(scene, q, ids, copy);
+  checkReplies(scene, copy);
+}
+
+// What a staged reply that fits brings about: props put down or taken away,
+// and what the clerk says back.
+function checkReplies(scene, copy) {
+  for (const [id, step] of Object.entries(scene.stage?.steps ?? {})) {
+    for (const r of Array.isArray(step?.replies) ? step.replies : []) {
+      const where = `${id} reply ${r?.id}`;
+      for (const field of ["show", "hide"]) {
+        const names = r?.[field];
+        if (!isAbsent(names) && !(Array.isArray(names) && names.every(isString))) problem(where, `${field} must be a list of prop names`);
+      }
+      for (const name of Array.isArray(r?.hide) ? r.hide : []) {
+        if (!step.props?.includes(name)) problem(where, `hides ${name}, which is not on the counter`);
+      }
+      if (isAbsent(r?.answer)) continue;
+      if (!r.fits) problem(where, "only a reply that fits is answered");
+      if (!isString(r.answer.text) || BLANK.test(r.answer.text)) problem(where, "answer.text missing or empty");
+      checkLocalized(where, "answer.meaning", r.answer.meaning, copy);
+    }
+  }
 }
 
 function checkAudience(where, audience) {

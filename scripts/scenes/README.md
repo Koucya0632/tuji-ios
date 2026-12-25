@@ -23,7 +23,7 @@ New photos and props go in `scenes/images/<name>.jpg` or `.png`, and `scenes/ima
 
 Every new picture says in `source` where it is from and why it may be used: a URL and its licence, or 「自己拍的」. The server will not take a new picture without one; the app never reads it.
 
-A backdrop is 2:3 portrait. Positions are fractions of the photo: `focus` is the point kept in view when the photo is cropped, `spots` where props stand, in order, `propWidth` a prop's width, `cardSpot` where a paper slip sits (`[0.5, 0.72]` when left out), and `counterEdge` the height of the counter's back edge, which hides whoever stands behind it. Leave `counterEdge` out when there is no counter.
+A backdrop is 2:3 portrait. Positions are fractions of the photo: `focus` is the point kept in view when the photo is cropped, `spots` where props stand, in order, `propWidth` a prop's width, `cardSpot` where a paper slip sits (`[0.5, 0.72]` when left out), and `counterEdge` the height of the counter's back edge, which hides whoever stands behind it. Leave `counterEdge` out when there is no counter. `clerkX` is where they stand across the photo (0.4 when left out), and `front` the outline of whatever stands on the counter in front of them, as a list of points.
 
 ## Audio
 

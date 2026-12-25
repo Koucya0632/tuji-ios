@@ -30185,6 +30185,30 @@
         }
       }
     },
+    "店員在說話" : {
+      "comment" : "場面練習: VoiceOver, while the clerk's line plays",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clerk is speaking"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "店員が話しています"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "店员在说话"
+          }
+        }
+      }
+    },
     "店員在問：%@" : {
       "comment" : "場面練習: After two misses, what the line means.",
       "extractionState" : "manual",

@@ -32,6 +32,10 @@ struct StagedQuestionView: View {
     @State private var showsMeaning = false
     @State private var showsWholeIntent = false
     @State private var chosen: StageReply?
+    /// The playback of the clerk's line.
+    @State private var asking: Int?
+    /// How much of the photo's top the strip and the note cover.
+    @State private var coveredTop: CGFloat = 0
     @State private var glossed: GlossToken?
     @State private var machine: SceneMachine?
     /// The panel's natural height; it scrolls only past what the photo can spare.
@@ -53,7 +57,10 @@ struct StagedQuestionView: View {
                         background: self.stage.background,
                         props: self.shownProps,
                         card: self.stage.card,
-                        media: self.session.scene.media
+                        media: self.session.scene.media,
+                        away: self.away,
+                        clerk: self.clerk,
+                        topInset: self.entered ? self.coveredTop : 0
                     )
                     if self.entered {
                         VStack(alignment: .leading, spacing: 0) {
@@ -68,6 +75,7 @@ struct StagedQuestionView: View {
                                     .padding(Space.s3)
                             }
                         }
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { self.coveredTop = $0 }
                     }
                 }
                 .frame(minHeight: 150, maxHeight: .infinity)
@@ -175,15 +183,37 @@ struct StagedQuestionView: View {
     }
 
     private var shownProps: [String] {
-        let props = self.stage.props ?? []
+        let props = self.session.props(at: self.stage)
         let extra = self.revealed || self.explains ? self.chosen?.show ?? [] : []
         return props + extra.filter { !props.contains($0) }
+    }
+
+    private var away: Set<String> {
+        self.revealed ? Set(self.chosen?.hide ?? []) : []
+    }
+
+    /// Moira, where the photo has a counter to stand behind.
+    private var clerk: StageClerk? {
+        guard self.session.scene.media.backdrop(self.stage.background).counterEdge != nil else { return nil }
+        let pose: StoryStagePresentation.Action = if self.revealed { .nod } else if self.tried.isEmpty { .listen }
+        else { .confused }
+        return StageClerk(pose: pose, bubble: self.bubble)
+    }
+
+    private var bubble: StageBubble.Content? {
+        if self.revealed, let answer = self.chosen?.answer { return .answer(answer) }
+        guard [.clerk, .staff].contains(self.step.phrasing.speaker), let asking,
+              let state = SpeechService.shared.playback, state.requestID == asking, !state.isOver
+        else { return nil }
+        return .speaking
     }
 
     @discardableResult
     private func play(_ line: SpokenLine, rate: Float = 1) -> Int {
         self.line = line
-        return SceneAudio.play(line, in: self.session.scene, rate: rate)
+        let id = SceneAudio.play(line, in: self.session.scene, rate: rate)
+        self.asking = id
+        return id
     }
 
     /// Play `line` with the replies out of sight until it ends.

@@ -733,7 +733,18 @@
               "zh-Hant": "店員把便當拿去微波爐加熱。",
               "zh-Hans": "店员把便当拿去微波炉加热。",
               "en": "The clerk takes the bento to the microwave."
-            }
+            },
+            "answer": {
+              "text": "かしこまりました。",
+              "meaning": {
+                "zh-Hant": "好的。",
+                "zh-Hans": "好的。",
+                "en": "Certainly."
+              }
+            },
+            "hide": [
+              "prop-bento"
+            ]
           },
           {
             "id": "bag",
@@ -789,7 +800,15 @@
             },
             "show": [
               "prop-bag"
-            ]
+            ],
+            "answer": {
+              "text": "かしこまりました。",
+              "meaning": {
+                "zh-Hant": "好的。",
+                "zh-Hans": "好的。",
+                "en": "Certainly."
+              }
+            }
           },
           {
             "id": "chopsticks",
@@ -845,7 +864,15 @@
             },
             "show": [
               "prop-utensils"
-            ]
+            ],
+            "answer": {
+              "text": "かしこまりました。",
+              "meaning": {
+                "zh-Hant": "好的。",
+                "zh-Hans": "好的。",
+                "en": "Certainly."
+              }
+            }
           },
           {
             "id": "pay",
@@ -898,6 +925,14 @@
               "zh-Hant": "店員點點頭，開始結帳。",
               "zh-Hans": "店员点点头，开始结账。",
               "en": "The clerk nods and rings you up."
+            },
+            "answer": {
+              "text": "失礼しました。",
+              "meaning": {
+                "zh-Hant": "不好意思。",
+                "zh-Hans": "不好意思。",
+                "en": "Excuse me."
+              }
             }
           },
           {
