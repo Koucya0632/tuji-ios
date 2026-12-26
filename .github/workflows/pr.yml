@@ -314,6 +314,11 @@ jobs:
         # Info.plist、品牌底色與 1x/2x/3x 的像素契約。
         run: python3 scripts/check-launch-assets.py
 
+      - name: Test scene audio script
+        # 腳本決定哪些場面音檔要重錄。沒有 readAs 的句子 digest 一變，
+        # 發佈時就會要求把六百多個音檔全部重做。
+        run: node --test scripts/scenes/*.test.mjs
+
       - name: Check ARCHITECTURE links
         # 提醒：若 PR 改了 Endpoint enum / Models.swift，描述要連結 backend PR。
         # PR body 透過 env 傳入（不要內插進 script，否則描述裡的反引號/括號會被當成 shell）。

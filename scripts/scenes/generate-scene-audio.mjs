@@ -60,6 +60,17 @@ const DESTINATIONS = {
 };
 const replyClip = (text) => `reply-${sha256(text).slice(0, 12)}.mp3`;
 
+/** The line as the voice is given it: `text`, with the words in `readAs` written the way they are read. */
+function spokenLine(text, readAs) {
+  if (readAs == null) return text;
+  if (typeof readAs !== "object" || Array.isArray(readAs)) throw new Error("readAs must be { word: reading }");
+  return Object.entries(readAs).reduce((line, [word, reading]) => {
+    if (!word || !line.includes(word)) throw new Error(`readAs has ${JSON.stringify(word)}, which is not in "${line}"`);
+    if (typeof reading !== "string" || !reading.trim()) throw new Error(`readAs has no reading for ${word}`);
+    return line.replaceAll(word, reading);
+  }, text);
+}
+
 function loadJobs() {
   const files = fs.existsSync(scenesDir)
     ? fs.readdirSync(scenesDir).filter((f) => f.endsWith(".json") && f !== "index.json").sort()
@@ -72,7 +83,7 @@ function loadJobs() {
   const jobs = new Map();
   const errors = [];
 
-  const add = (source, locale, { audio, text, voice, speed, ambience }) => {
+  const add = (source, locale, { audio, text, readAs, voice, speed, ambience }) => {
     if (typeof audio !== "string" || !audio.endsWith(".mp3") || audio.includes("/")) {
       return errors.push(`${source}: audio must be a bare .mp3 filename, got ${JSON.stringify(audio)}`);
     }
@@ -80,16 +91,27 @@ function loadJobs() {
     if (typeof voice !== "string" || !voice) return errors.push(`${source}: voice is missing`);
     if (!(speed in RATES)) return errors.push(`${source}: unknown speed ${JSON.stringify(speed)}`);
     if (ambience && !ambienceHash) return errors.push(`${source}: ambience requested but ${ambienceFile} is missing`);
+    let spoken;
+    try {
+      spoken = spokenLine(text, readAs);
+    } catch (error) {
+      return errors.push(`${source}: ${error.message}`);
+    }
     const job = {
       audio,
       text,
+      spoken,
       locale,
       voice: `${locale}-Chirp3-HD-${voice}`,
       rate: RATES[speed],
       ambience: Boolean(ambience),
     };
+    // The spoken line only where it differs, so a line without readAs keeps the digest it was recorded under.
     job.digest = sha256(
-      JSON.stringify([job.text, job.voice, job.rate, job.ambience ? `${MIX_VERSION}:${ambienceHash}` : null]),
+      JSON.stringify([
+        job.text, job.voice, job.rate, job.ambience ? `${MIX_VERSION}:${ambienceHash}` : null,
+        ...(spoken === text ? [] : [spoken]),
+      ]),
     );
     const existing = jobs.get(audio);
     if (!existing) return jobs.set(audio, { ...job, sources: [source] });
@@ -123,6 +145,7 @@ function loadJobs() {
         add(`${file}:${question.id}.response`, locale, {
           audio: r.audio,
           text: r.text,
+          readAs: r.readAs,
           voice: r.voice,
           speed: "normal",
           ambience: false,
@@ -141,6 +164,7 @@ function loadJobs() {
         add(`${file}:${qid}.${reply.id}`, locale, {
           audio: replyClip(reply.text),
           text: reply.text,
+          readAs: reply.readAs,
           voice: destination.traveller,
           speed: "normal",
           ambience: false,
@@ -185,7 +209,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function synthesize(job, apiKey) {
   const body = {
-    input: { text: job.text },
+    input: { text: job.spoken },
     voice: { languageCode: job.locale, name: job.voice },
     audioConfig: { audioEncoding: "MP3", speakingRate: job.rate },
   };
@@ -287,7 +311,7 @@ if (args["dry-run"]) {
   for (const job of selected) {
     const state = pending.includes(job) ? (manifest.files[job.audio] ? "changed" : "new") : "unchanged";
     const flags = [job.rate === 1 ? "normal" : `rate ${job.rate}`, job.ambience ? "ambience" : null].filter(Boolean);
-    console.log(`${state.padEnd(9)} ${job.audio}  ${job.voice}  ${flags.join(", ")}  ${job.text}`);
+    console.log(`${state.padEnd(9)} ${job.audio}  ${job.voice}  ${flags.join(", ")}  ${job.spoken}`);
   }
   console.log(`\n${jobs.length} jobs, ${selected.length} selected, ${pending.length} to generate (dry run, nothing written)`);
   process.exit(0);
@@ -320,6 +344,7 @@ try {
         digest: job.digest,
         sha256: sha256(bytes),
         text: job.text,
+        ...(job.spoken !== job.text && { spoken: job.spoken }),
         voice: job.voice,
         rate: job.rate,
         ambience: job.ambience ? path.basename(ambienceFile) : null,

@@ -39,7 +39,17 @@ Options: `--scenes <dir>`, `--out <dir>`, `--ambience <file>`, `--limit N`, `--d
 
 Needs Node 20 or later, plus `ffmpeg` and `ffprobe` on `PATH`. The key comes from `GOOGLE_TTS_API_KEY`. When that is empty, the script reads the same variable from `tuji-web/.env.local` in a parent directory. Dry runs and `--check` need no key.
 
-`audio/manifest.json` records a digest of text, voice, speaking rate and ambience source for each file. A rerun regenerates only files whose inputs changed or whose bytes no longer match. After generating, every file must decode and last 0.3 to 8 seconds (a bare 「はい」 is about 0.35 s), or the script exits non-zero with the list. Two scene entries that share an `audio` name with different inputs are an error before any API call.
+The voice sometimes reads a word the wrong way: 大人の方 came out as おとなのほう. `readAs`, on a 問法, a 回應 or a staged reply, says how to read a word. Only the voice is given it; the screen still shows `text`.
+
+```json
+{ "text": "大人の方、何名様ですか？", "readAs": { "方": "かた" } }
+```
+
+A word must stand in `text`, and is replaced everywhere it does, so write enough of it to mean one thing (`"何時": "なんじ"`, not `"何": "なん"`). Scenes that share a staged reply share its clip, so all of them must read it the same way. The same words can be read right in one recording and wrong in the next, with or without `readAs`, so listen to every new clip before it is published. To record a line again as it stands, delete its MP3 and rerun.
+
+The ／ between two answers is sometimes read out as a noise: コーラで／これで came out with a バランティー in the middle. `{ "／": "。" }` makes it a pause.
+
+`audio/manifest.json` records a digest of text, readings, voice, speaking rate and ambience source for each file. A line without `readAs` has the digest it had before there was one. A rerun regenerates only files whose inputs changed or whose bytes no longer match. After generating, every file must decode and last 0.3 to 8 seconds (a bare 「はい」 is about 0.35 s), or the script exits non-zero with the list. Two scene entries that share an `audio` name with different inputs are an error before any API call.
 
 `speed: "fast"` is speaking rate 1.25. `ambience: true` mixes a store bed about 18 dB under the voice, with 0.4 s of bed before and after, as mono 80 kbps MP3.
 
