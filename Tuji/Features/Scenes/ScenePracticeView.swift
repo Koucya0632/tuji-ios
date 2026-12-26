@@ -70,7 +70,12 @@ struct ScenePracticeView: View {
                 return
             }
             SceneProgressStore.shared.use(account: user.id)
-            self.session = ScenePracticeSession(scene: scene, store: .shared, route: scene.stage?.route(self.routeId))
+            self.session = ScenePracticeSession(
+                scene: scene,
+                store: .shared,
+                route: scene.stage?.route(self.routeId),
+                track: { AnalyticsService.shared.track($0, category: scene.id.rawValue) }
+            )
         }
         .task(id: self.session?.currentStep) {
             self.showsTranscript = false
