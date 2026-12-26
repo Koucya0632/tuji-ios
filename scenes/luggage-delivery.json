@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "luggage-delivery",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -44,6 +44,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何個口ですか？",
+          "readAs": {
+            "何個口": "なんこぐち"
+          },
           "voice": "Puck",
           "speed": "fast",
           "ambience": true,

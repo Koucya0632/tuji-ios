@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "fast-food",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -177,6 +177,9 @@
       ],
       "response": {
         "text": "セットで／単品で",
+        "readAs": {
+          "／": "。"
+        },
         "audio": "fast-food.set-or-single.response.mp3",
         "voice": "Orus"
       },
@@ -261,6 +264,9 @@
       ],
       "response": {
         "text": "コーラで／これで",
+        "readAs": {
+          "／": "。"
+        },
         "audio": "fast-food.set-drink.response.mp3",
         "voice": "Orus"
       },
@@ -431,6 +437,9 @@
       ],
       "response": {
         "text": "バーベキューで／これで",
+        "readAs": {
+          "／": "。"
+        },
         "audio": "fast-food.nugget-sauce.response.mp3",
         "voice": "Orus"
       },

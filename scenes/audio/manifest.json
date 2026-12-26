@@ -102,14 +102,15 @@
       "durationSec": 2.384
     },
     "airport-check-in.fragile.p3.mp3": {
-      "digest": "1acb8fb5039068aa5c1fa58e20c90cb7ad2e27d9168976dea63536a76c891564",
-      "sha256": "2749828546fe7b08b92e34bcd42aacdece0d95eb198a849091bf4e9ff6488240",
+      "digest": "ef8871d97e45bb22ec57088aa904efe71f695978af13bb6d563fabdcc6ecf469",
+      "sha256": "db32dded350eed5112cdc21de3ce494aaf38db3801682cbf10ede77ec20270cf",
       "text": "中に壊れやすい物はございますか？",
+      "spoken": "なかに壊れやすい物はございますか？",
       "voice": "ja-JP-Chirp3-HD-Kore",
       "rate": 1,
       "ambience": null,
-      "bytes": 10944,
-      "durationSec": 2.736
+      "bytes": 9696,
+      "durationSec": 2.424
     },
     "airport-check-in.fragile.response.mp3": {
       "digest": "673ad1586f43cd973007660fadd7f357a7a4b4f347d5cf17ca3e2a9fe9c0b20a",
@@ -132,9 +133,10 @@
       "durationSec": 4.728
     },
     "airport-check-in.gate.p2.mp3": {
-      "digest": "b48befa51356a0379cb97e84e63458652883c68c0264dc53fbaa3b3ca911c2c6",
-      "sha256": "c6f0e9093d339ada85d14a8a0e16aaf4ae64d27326c05792e11d59d245675a74",
+      "digest": "2fa8356a8ac6410b9753bcdce7c4b0dc7e1f5a33f00cd6d778cc7547fde6a143",
+      "sha256": "c25c7264b859f6327be3da54ec5ed7c46af1352ec69a2ba68b00e49ffcd711e8",
       "text": "搭乗口は12番、搭乗開始は10時5分です。",
+      "spoken": "とうじょうぐちは12番、搭乗開始は10時5分です。",
       "voice": "ja-JP-Chirp3-HD-Puck",
       "rate": 1.25,
       "ambience": "ambience-placeholder.mp3",
@@ -312,14 +314,15 @@
       "durationSec": 1.944
     },
     "cafe.hot-or-iced.response.mp3": {
-      "digest": "0341331e970330754b1e6c1e8e8773e39dcbdc1b64b0a29f0fd174e1d38dca75",
-      "sha256": "700eb63f211ecd4868a5bddb2308b3006425ed011f114033484e3ae5c4c8dd45",
+      "digest": "0f4231713440e965b2e86d2483df1b7051e4ea80adf23907254b3df89243fff1",
+      "sha256": "6294721583c937567cf379b6af458648a940e700b19d6e3accbc4bce92447478",
       "text": "ホットで／アイスで",
+      "spoken": "ホットで。アイスで",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 10944,
-      "durationSec": 2.736
+      "bytes": 9696,
+      "durationSec": 2.424
     },
     "cafe.milk-and-syrup.p1.mp3": {
       "digest": "ca17b9c8ca8e119733e5adac11586c36f8bb1d7546cf4b0d76f77630cc50aaaa",
@@ -732,14 +735,15 @@
       "durationSec": 2.96
     },
     "car-rental.return-time.p3.mp3": {
-      "digest": "476707261075b40e8083cbf8306092021ba565648a6b1d2f1be28cadd21b66ee",
-      "sha256": "728b8d49c3a35293ee97be9310462730d953ceb7ba934817d1eff77d5efcec7d",
+      "digest": "ff13de4a912031deb43e61bab6a78f4fe3d79d61238b42434728cefa09b0f3f9",
+      "sha256": "325338aa231fecb13b435cb8d511564384b39ba5391d449f3d6534e55514b50f",
       "text": "お戻りは何時ごろのご予定ですか？",
+      "spoken": "お戻りはなんじごろのご予定ですか？",
       "voice": "ja-JP-Chirp3-HD-Kore",
       "rate": 1,
       "ambience": null,
-      "bytes": 11424,
-      "durationSec": 2.856
+      "bytes": 10944,
+      "durationSec": 2.736
     },
     "car-rental.return-time.response.mp3": {
       "digest": "c5fb18219996147a0f5dbf2fcd1b42a8d5640b6a58d0d8a758a2b79caac9b280",
@@ -1582,14 +1586,15 @@
       "durationSec": 1.536
     },
     "drugstore-checkout.small-bags.p1.mp3": {
-      "digest": "fc71bf77d1677383d4d5495faa365898307845cbf07e3099e939b7e0d0df61c7",
-      "sha256": "8ad443fd0785cb9debd6b7837c33243e0a7b5365151b9918e00542418dc39d16",
+      "digest": "dcc4577e5be194c2a1c0d4108e16d6c338ecb08f73dd30ed32fa255514dd14bf",
+      "sha256": "b1c56174cf2a5d535edba201e613348a6b53f229834ea575baaab2c09b716da3",
       "text": "小分けの袋はご入用ですか？",
+      "spoken": "小分けの袋はごいりようですか？",
       "voice": "ja-JP-Chirp3-HD-Aoede",
       "rate": 1,
       "ambience": null,
-      "bytes": 10272,
-      "durationSec": 2.568
+      "bytes": 9312,
+      "durationSec": 2.328
     },
     "drugstore-checkout.small-bags.p2.mp3": {
       "digest": "82f140b53e39c01940a33742eb0f6070b1a7d04db84270ad5d6ced7d857d3c75",
@@ -1972,14 +1977,15 @@
       "durationSec": 2.304
     },
     "fast-food.nugget-sauce.response.mp3": {
-      "digest": "250cf796395cb97f6d20633aa11f7fa22091e6ed8ea1a274d4fae5628ddf01f7",
-      "sha256": "c197b3f0cc60c9e9305d628cef097dd1c9b15a08d9257df4d23b5b24b0cf6225",
+      "digest": "913eb4e847282df9c5bc84ef2fddf84e976a3477825c9ec3d480ea7ca205e53f",
+      "sha256": "5252f349b3008cc0b11659344c58a6515aa447ca11e7194c87bf50a749dbbe4e",
       "text": "バーベキューで／これで",
+      "spoken": "バーベキューで。これで",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 12384,
-      "durationSec": 3.096
+      "bytes": 10464,
+      "durationSec": 2.616
     },
     "fast-food.set-drink.p1.mp3": {
       "digest": "64bd802ff74f7884d6f4f04d6f45581d8a6357f2b61a0c8e31d7f71e0bc35f9a",
@@ -2012,14 +2018,15 @@
       "durationSec": 2.688
     },
     "fast-food.set-drink.response.mp3": {
-      "digest": "480260c3e19635187b504071b7e1a4502003197e3d0f6c2a323b030b33a6112e",
-      "sha256": "175c2e17bfc77869a0498876776fe15d5b9df7b4aa8cd6c39a34c71dbde84825",
+      "digest": "a7c6bd47f25a8d2497ba2bff9476f811000bb706291b724c6747c6bf8c2c9c44",
+      "sha256": "6d8f2c81ebfc3424d38e407098bf23966f4d9ee33ef69b4ebea529b992f04644",
       "text": "コーラで／これで",
+      "spoken": "コーラで。これで",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 13824,
-      "durationSec": 3.456
+      "bytes": 9216,
+      "durationSec": 2.304
     },
     "fast-food.set-or-single.p1.mp3": {
       "digest": "e4d90a33070188800af446b9a803c524e9a1c0e87723a76bfeed938d953e4c03",
@@ -2052,14 +2059,15 @@
       "durationSec": 3.768
     },
     "fast-food.set-or-single.response.mp3": {
-      "digest": "3b364a64a6cc13954793765287bdeb15fd7256e6b75b2a0d16b17c3e8fd6eb97",
-      "sha256": "e913ed1cad772937f0d6afc027f894700fe01dcae8463d2dfa9638c3364e8a38",
+      "digest": "b13562f67cf7bbdd87228fffbab609dd514cda255a6cef50d3fa1183f1d82bf3",
+      "sha256": "bc3b50a3fa8fbb953f3bf94360bd2c15bb44dddc31ec63944bd0fc09e49344bc",
       "text": "セットで／単品で",
+      "spoken": "セットで。単品で",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 14304,
-      "durationSec": 3.576
+      "bytes": 9504,
+      "durationSec": 2.376
     },
     "fast-food.size.p1.mp3": {
       "digest": "700b82f9672251b81b41953abacdf914d501dbe63a28bee093f859aa95621ab9",
@@ -2222,14 +2230,15 @@
       "durationSec": 3.504
     },
     "hair-salon.length.p1.mp3": {
-      "digest": "9724fd7e20e9d1dff79eddfea20e10866392657253155878e0582d6c7be09248",
-      "sha256": "05dd93c43ff2e55689a6fe09e748d806e20de1ac71d693d9d65b6896b47b5403",
+      "digest": "eca05bda9f0267e8b41483f3b411b86527cc8efd210126df10db8d6582d666d5",
+      "sha256": "cf80dc46b4acfab3072b1378fe09613db6380c9d5b989ee600b7cdb3ba524346",
       "text": "長さはどのくらい切りますか？",
+      "spoken": "長さはどのくらいきりますか？",
       "voice": "ja-JP-Chirp3-HD-Charon",
       "rate": 1,
       "ambience": null,
-      "bytes": 9696,
-      "durationSec": 2.424
+      "bytes": 9312,
+      "durationSec": 2.328
     },
     "hair-salon.length.p2.mp3": {
       "digest": "ea6f2816e2480a7736050c0f0748bc8ab1cc071eecada822159e74a220a59c5e",
@@ -2372,14 +2381,15 @@
       "durationSec": 2.328
     },
     "hair-salon.thinning.response.mp3": {
-      "digest": "969473ba9312eac3ef6efafb05fd7d74a25b95368273f3628bdd5b3169ecd5dd",
-      "sha256": "5be7fe2096b5ba24050957b140748b2dbc6db9d6d63257e40db0fb4bca93b781",
+      "digest": "3a6039e0bfa31a9a6fe417a42e7b7d8805872531a1375959d214ac092da562ef",
+      "sha256": "bba3b2e591685f5a3d41a8f53c69c7b8d0181fddcc110c8cf785f5d1b9af51e3",
       "text": "少しお願いします／そのままで",
+      "spoken": "少しお願いします。そのままで",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 14496,
-      "durationSec": 3.624
+      "bytes": 10464,
+      "durationSec": 2.616
     },
     "hair-salon.water-temperature.p1.mp3": {
       "digest": "181600aba09a6bbe2d4570400a9bd51bfd20099f474586c728e3b003579be30b",
@@ -2752,14 +2762,15 @@
       "durationSec": 3.456
     },
     "hotel-check-out.receipt-name.p2.mp3": {
-      "digest": "44ef01c974feaec8f6666167b2fa145bb0ce068fab26142871e46d27ef4ce3bd",
-      "sha256": "59e523d7d7466d64eb23bd2f555d527af63dcb7ce92e7a31c491e0da78546ed9",
+      "digest": "d53400ec58305112581cf466a5b7f4b448b3e31c7ee02c763d55bfd3eb302004",
+      "sha256": "24f281ba75c922b1b600bc9c3fe1de97955a9a348545c70ad00b2cc1b80a1415",
       "text": "宛名はどうされますか？",
+      "spoken": "あてなはどうされますか？",
       "voice": "ja-JP-Chirp3-HD-Puck",
       "rate": 1.25,
       "ambience": "ambience-placeholder.mp3",
-      "bytes": 20204,
-      "durationSec": 1.928
+      "bytes": 27164,
+      "durationSec": 2.624
     },
     "hotel-check-out.receipt-name.p3.mp3": {
       "digest": "9fb6913c136cd6643c432b9c534fe44a4e30a91852df6ae6f55d380a7b2ac726",
@@ -2782,14 +2793,15 @@
       "durationSec": 1.848
     },
     "hotel-check-out.receipt.p1.mp3": {
-      "digest": "e78fd10d605edbdf4a2e6210e97561ca372d62848033fa209689b2e0623cdf52",
-      "sha256": "80cbe8c609f55206c1461a4c1a3d1cd36ededbd51e66e15aaa6601d582cee929",
+      "digest": "62266bb6f2ba1e046a350eb07c67b13738fbdc32b5f471c05c62f133f8da1167",
+      "sha256": "3d4b33723f79c4acff440afca39c48dc953fad93b431d61c0f2abb436370f55a",
       "text": "領収書はご入用ですか？",
+      "spoken": "領収書はごいりようですか？",
       "voice": "ja-JP-Chirp3-HD-Aoede",
       "rate": 1,
       "ambience": null,
-      "bytes": 9312,
-      "durationSec": 2.328
+      "bytes": 8832,
+      "durationSec": 2.208
     },
     "hotel-check-out.receipt.p2.mp3": {
       "digest": "69350840c35f0b116e17b46068b7e74a486f013011a0d755260930e654b3e9f3",
@@ -3412,14 +3424,15 @@
       "durationSec": 2.688
     },
     "luggage-delivery.count.p2.mp3": {
-      "digest": "0863c28fb8981fd7f81dbfc467628a7a324c7fcfcbf08fad9d0e7c886a581741",
-      "sha256": "232c62c87786f801cffa781f85941af87d765fb2803a99f9504621f8b7334fac",
+      "digest": "5e8e8a8c601af4b75eaa7262e696406808038a42767f3a73dddefa8e512e82eb",
+      "sha256": "7499c38ac61affe2d55870ec39c08da2f991f45cbecdd946f574dace3db9126a",
       "text": "何個口ですか？",
+      "spoken": "なんこぐちですか？",
       "voice": "ja-JP-Chirp3-HD-Puck",
       "rate": 1.25,
       "ambience": "ambience-placeholder.mp3",
-      "bytes": 19244,
-      "durationSec": 1.832
+      "bytes": 20924,
+      "durationSec": 2
     },
     "luggage-delivery.count.p3.mp3": {
       "digest": "99d4dca7bf086c631d246332885a666fdd4cefcc519cbe125a19aca4be3d08dc",
@@ -3782,14 +3795,15 @@
       "durationSec": 3.488
     },
     "post-office.batteries.p3.mp3": {
-      "digest": "f3a61d4d5e360b988a74ff496e8ff05f64cbf2cfaf666760140fab7da53dd73a",
-      "sha256": "0751b07c9cca6d86c7ad8df0b8307ac5934e9e9924e6b26201ee54d1512ff81f",
+      "digest": "a9bcbba244e4d5d7f78c8a09de4a8c120dcb0e223cb607d453523fbb07fef760",
+      "sha256": "5d445d68a28bd59ddb50a995f24faddb19718139836662be39597fceb3b65425",
       "text": "危険物は入っていませんか？",
+      "spoken": "きけんぶつは入っていませんか？",
       "voice": "ja-JP-Chirp3-HD-Kore",
       "rate": 1,
       "ambience": null,
-      "bytes": 8352,
-      "durationSec": 2.088
+      "bytes": 10464,
+      "durationSec": 2.616
     },
     "post-office.batteries.response.mp3": {
       "digest": "0239e56147afcb75a900e390edae35213fffda56a2e25c9e87d6f14327f11408",
@@ -3942,14 +3956,15 @@
       "durationSec": 2.792
     },
     "post-office.method.p3.mp3": {
-      "digest": "fda08ca1337dab7a6b94f40a44ad15f5a3e678c0c3db47c98eee4e8027a1d37a",
-      "sha256": "771301131ba8d6f9e170dcd25af4b813892e7e69b4eed22ca419ec1133793330",
+      "digest": "200f036855834866c41f9d1788c6defb31029d87dd74f86eb6d4ab3011819788",
+      "sha256": "b23d503619d0be66923a6ee384849b0403d4e307788c64e2ada462dcea404fd9",
       "text": "航空便と船便がございますが、どうなさいますか？",
+      "spoken": "航空便とふなびんがございますが、どうなさいますか？",
       "voice": "ja-JP-Chirp3-HD-Kore",
       "rate": 1,
       "ambience": null,
-      "bytes": 13632,
-      "durationSec": 3.408
+      "bytes": 14112,
+      "durationSec": 3.528
     },
     "post-office.method.response.mp3": {
       "digest": "6f4278e48190350ca1bb8b13267eff163b86a89a8ebb5c7c09f512d69a272824",
@@ -4342,14 +4357,15 @@
       "durationSec": 2.016
     },
     "reply-1634f8d2b9fb.mp3": {
-      "digest": "382a9a23c22324a2c19b4f7348231f5543d2e7e3a4384f0c23801c48f668c596",
-      "sha256": "f85a12164bfa4abc8b47a19b9174dd9f39f11b2228feeaf4b32180ab9c25ef1e",
+      "digest": "9f2a5570c7b8a9ef20c8f81e8f458442f2337392d028af2e0e43cb457fd1efad",
+      "sha256": "29df6e48e25a92bc290dfea4113e60de88084e29c4c3d661e43eaccf2ced2003",
       "text": "船便で",
+      "spoken": "ふなびんで",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 5376,
-      "durationSec": 1.344
+      "bytes": 4032,
+      "durationSec": 1.008
     },
     "reply-19f289699c78.mp3": {
       "digest": "d08f573902a26d58b4ae199508e28ea46a0df5baa1a3890b74c79c8185a468d5",
@@ -5132,14 +5148,15 @@
       "durationSec": 1.848
     },
     "reply-99d005264639.mp3": {
-      "digest": "e72b15eef6fd77224e31be897301eb6315363a777569de6ce7930f27b1bd66b5",
-      "sha256": "904585f47185be8a4ab7e79a90641507bc58527faed26177e7df1de70e278983",
+      "digest": "5efb67f68ef90aee2080df45307044fe0476097525be18ae22034e9e169d12ba",
+      "sha256": "cff6099820aa4b6cfd6ce7c389c1b524e4742b31528c6af4781ccac03f2f347b",
       "text": "濃いめ、油多めで",
+      "spoken": "濃いめ、あぶらおおめで",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 8544,
-      "durationSec": 2.136
+      "bytes": 8256,
+      "durationSec": 2.064
     },
     "reply-9a71cdb2899e.mp3": {
       "digest": "5a06a9cd658b44929dae551acdb902cd8375adf719747ad8e39025bf7d2c4736",
@@ -5522,14 +5539,15 @@
       "durationSec": 1.824
     },
     "reply-d9704ad002bf.mp3": {
-      "digest": "70ece697ce6cd22686bf419a9c69e74b7ac242680531318383a7012668eb6a5c",
-      "sha256": "45af02050e5c9814cabbebf400472cd123a3adb8a903574b7b7718b569262e42",
+      "digest": "b566ac39ecda22651fbfb4065aa3b3a7d81c6ea2b8450d6eecee53dd16bc06ee",
+      "sha256": "6e35f86d05e07b4bb59ea6785c4dc25f67704da4db8c5a2af6e273a08ee48e01",
       "text": "下の道でお願いします",
+      "spoken": "したの道でお願いします",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 8352,
-      "durationSec": 2.088
+      "bytes": 8544,
+      "durationSec": 2.136
     },
     "reply-da3f81b1042f.mp3": {
       "digest": "ba949e847dc8661d28842c3bcc7c78e0b531fc96c24933967d7ddde43d8cfc12",
@@ -6292,14 +6310,15 @@
       "durationSec": 1.296
     },
     "station-ticket-office.how-many.p2.mp3": {
-      "digest": "81727b4d8c57913401dd3fbc0faa02bb909904be79d3e637ff7e76ce358fbc5d",
-      "sha256": "d2ec1f6eec4b3655fe0fb4559ece4f0e7d04efca7a0e98d05faadcb26519b615",
+      "digest": "e7860b815d6784505e7794619924c79dd6c85559835aa8ebef4d2bdc940d973c",
+      "sha256": "9ef0382071eba0514f31b1142f13242c9b6e7115a233300fd0083f5cc666f8fe",
       "text": "大人の方、何名様ですか？",
+      "spoken": "大人のかた、何名様ですか？",
       "voice": "ja-JP-Chirp3-HD-Puck",
       "rate": 1.25,
       "ambience": "ambience-placeholder.mp3",
-      "bytes": 24764,
-      "durationSec": 2.384
+      "bytes": 25964,
+      "durationSec": 2.504
     },
     "station-ticket-office.how-many.p3.mp3": {
       "digest": "ef7cf4b301fd756432ef5002c4af427ef3872184abfd498bb0c009a2a340dcd5",
@@ -6452,14 +6471,15 @@
       "durationSec": 3.536
     },
     "station-ticket-office.when.p3.mp3": {
-      "digest": "9f7fbcbef42f2f7d33877167d03eef8dc434cf93e945a1b228cd7923f8e08390",
-      "sha256": "b82ff71307599058102aa7f7e3bdde5737261d88e53b82f675b15c90041ed12f",
+      "digest": "c1dc86ace4862ac2ac24ca2fbd3132585253eb8d98add141f9e197e20bf484a6",
+      "sha256": "192135f70e9ad59369c34a19e23ff63b67cae7adb5dc0f34f598a74e00aa3ede",
       "text": "何日の何時ごろのご乗車ですか？",
+      "spoken": "何日のなんじごろのご乗車ですか？",
       "voice": "ja-JP-Chirp3-HD-Aoede",
       "rate": 1,
       "ambience": null,
-      "bytes": 13056,
-      "durationSec": 3.264
+      "bytes": 11136,
+      "durationSec": 2.784
     },
     "station-ticket-office.when.response.mp3": {
       "digest": "c9f1b6902e7e5677c250accab87402ecc90f46e14bbda37a6fa14752d2f764c4",
@@ -6582,14 +6602,15 @@
       "durationSec": 3.504
     },
     "taxi.highway.response.mp3": {
-      "digest": "1eb6bb83c2a827db1bef38bf9440e8a6c7c812261868d7c9a7f200f8482c786f",
-      "sha256": "f5382fa3cdb793e6b09d3b141115e7c0927e17d65a30b9312d5761151adec850",
+      "digest": "3cffdc66355176b3f1a7fc99313fc72883f7b7a17c8389034ad16dba6600321b",
+      "sha256": "7a8caccada710ed8f22059d8a26bf35970ca31597240b46862fbb84cfc71eddf",
       "text": "お願いします／下の道でお願いします",
+      "spoken": "お願いします／したの道でお願いします",
       "voice": "ja-JP-Chirp3-HD-Orus",
       "rate": 1,
       "ambience": null,
-      "bytes": 12864,
-      "durationSec": 3.216
+      "bytes": 13536,
+      "durationSec": 3.384
     },
     "taxi.luggage.p1.mp3": {
       "digest": "8695e245f0cf4301ef87fdcdb9120c319016bfb84c26a89c8fc9378a899b6cb6",
@@ -6662,14 +6683,15 @@
       "durationSec": 1.536
     },
     "taxi.receipt.p1.mp3": {
-      "digest": "a9df241a266369715c0cc6ddb42e080af7d6f80509e6f4eaaefb8c14e7ff1d2b",
-      "sha256": "5c1a54b578a88809da44ede9de416547dd305fd3bacc37177be7e0b7f808114f",
+      "digest": "91fed49d81982e29c83e772aad4f303caf900cd600344256865434470b0aa58e",
+      "sha256": "42dd4e203a630fdd61c486f72d78da4951566df7d4aff737fe1c1174a2d04a29",
       "text": "領収書はご入用ですか？",
+      "spoken": "領収書はごいりようですか？",
       "voice": "ja-JP-Chirp3-HD-Charon",
       "rate": 1,
       "ambience": null,
-      "bytes": 9216,
-      "durationSec": 2.304
+      "bytes": 9504,
+      "durationSec": 2.376
     },
     "taxi.receipt.p2.mp3": {
       "digest": "8fbb8dc04fc1c8e7ddda67cad1bf8770c4e97094f53b2c2ee361ca9084b5f956",

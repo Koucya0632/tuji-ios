@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "station-ticket-office",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -141,6 +141,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何日の何時ごろのご乗車ですか？",
+          "readAs": {
+            "何時": "なんじ"
+          },
           "voice": "Aoede",
           "speed": "normal",
           "ambience": false,
@@ -216,6 +219,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "大人の方、何名様ですか？",
+          "readAs": {
+            "方": "かた"
+          },
           "voice": "Puck",
           "speed": "fast",
           "ambience": true,

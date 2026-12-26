@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "car-rental",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -667,6 +667,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お戻りは何時ごろのご予定ですか？",
+          "readAs": {
+            "何時": "なんじ"
+          },
           "voice": "Kore",
           "speed": "normal",
           "ambience": false,

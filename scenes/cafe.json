@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "cafe",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -261,6 +261,9 @@
       ],
       "response": {
         "text": "ホットで／アイスで",
+        "readAs": {
+          "／": "。"
+        },
         "audio": "cafe.hot-or-iced.response.mp3",
         "voice": "Orus"
       },

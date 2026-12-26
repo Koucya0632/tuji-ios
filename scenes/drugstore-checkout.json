@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "drugstore-checkout",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -382,6 +382,9 @@
           "role": "first",
           "speaker": "clerk",
           "text": "小分けの袋はご入用ですか？",
+          "readAs": {
+            "入用": "いりよう"
+          },
           "voice": "Aoede",
           "speed": "normal",
           "ambience": false,

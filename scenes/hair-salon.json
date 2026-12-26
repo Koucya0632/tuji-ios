@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "hair-salon",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -206,6 +206,9 @@
           "role": "first",
           "speaker": "clerk",
           "text": "長さはどのくらい切りますか？",
+          "readAs": {
+            "切り": "きり"
+          },
           "voice": "Charon",
           "speed": "normal",
           "ambience": false,
@@ -439,6 +442,9 @@
       ],
       "response": {
         "text": "少しお願いします／そのままで",
+        "readAs": {
+          "／": "。"
+        },
         "audio": "hair-salon.thinning.response.mp3",
         "voice": "Orus"
       },

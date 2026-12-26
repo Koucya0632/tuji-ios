@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "post-office",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -142,6 +142,9 @@
           "role": "review",
           "speaker": "staff",
           "text": "航空便と船便がございますが、どうなさいますか？",
+          "readAs": {
+            "船便": "ふなびん"
+          },
           "voice": "Kore",
           "speed": "normal",
           "ambience": false,
@@ -314,6 +317,9 @@
           "role": "review",
           "speaker": "staff",
           "text": "危険物は入っていませんか？",
+          "readAs": {
+            "危険物": "きけんぶつ"
+          },
           "voice": "Kore",
           "speed": "normal",
           "ambience": false,
@@ -638,6 +644,9 @@
           {
             "id": "sea",
             "text": "船便で",
+            "readAs": {
+              "船便": "ふなびん"
+            },
             "meaning": {
               "zh-Hant": "用海運",
               "zh-Hans": "用海运",
