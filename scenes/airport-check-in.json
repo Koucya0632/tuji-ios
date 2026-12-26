@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "airport-check-in",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -316,6 +316,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "中に壊れやすい物はございますか？",
+          "readAs": {
+            "中": "なか"
+          },
           "voice": "Kore",
           "speed": "normal",
           "ambience": false,
@@ -494,6 +497,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "搭乗口は12番、搭乗開始は10時5分です。",
+          "readAs": {
+            "搭乗口": "とうじょうぐち"
+          },
           "voice": "Puck",
           "speed": "fast",
           "ambience": true,

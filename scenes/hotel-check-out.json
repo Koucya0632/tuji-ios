@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "hotel-check-out",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -205,6 +205,9 @@
           "role": "first",
           "speaker": "clerk",
           "text": "領収書はご入用ですか？",
+          "readAs": {
+            "入用": "いりよう"
+          },
           "voice": "Aoede",
           "speed": "normal",
           "ambience": false,
@@ -302,6 +305,9 @@
           "role": "review",
           "speaker": "clerk",
           "text": "宛名はどうされますか？",
+          "readAs": {
+            "宛名": "あてな"
+          },
           "voice": "Puck",
           "speed": "fast",
           "ambience": true,

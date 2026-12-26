@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "taxi",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -350,6 +350,9 @@
       ],
       "response": {
         "text": "お願いします／下の道でお願いします",
+        "readAs": {
+          "下": "した"
+        },
         "audio": "taxi.highway.response.mp3",
         "voice": "Orus"
       },
@@ -616,6 +619,9 @@
           "role": "first",
           "speaker": "clerk",
           "text": "領収書はご入用ですか？",
+          "readAs": {
+            "入用": "いりよう"
+          },
           "voice": "Charon",
           "speed": "normal",
           "ambience": false,
@@ -806,6 +812,9 @@
           {
             "id": "local",
             "text": "下の道でお願いします",
+            "readAs": {
+              "下": "した"
+            },
             "meaning": {
               "zh-Hant": "走一般道路",
               "zh-Hans": "走普通道路",
@@ -876,6 +885,9 @@
           {
             "id": "local",
             "text": "下の道でお願いします",
+            "readAs": {
+              "下": "した"
+            },
             "meaning": {
               "zh-Hant": "走一般道路",
               "zh-Hans": "走普通道路",

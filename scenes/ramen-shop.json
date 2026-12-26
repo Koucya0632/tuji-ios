@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "ramen-shop",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -810,6 +810,9 @@
           {
             "id": "rich",
             "text": "濃いめ、油多めで",
+            "readAs": {
+              "油多め": "あぶらおおめ"
+            },
             "meaning": {
               "zh-Hant": "口味重一點，油多一點",
               "zh-Hans": "口味重一点，油多一点",
