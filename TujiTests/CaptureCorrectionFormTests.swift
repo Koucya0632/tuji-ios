@@ -64,6 +64,28 @@ struct CaptureCorrectionFormTests {
     }
 
     @Test
+    func aNameTheServerRefusesCannotBeSent() {
+        var form = CaptureCorrectionForm()
+        form.select(self.cat)
+        // Hyphen, full-width, en and em dash, and any of them with spaces.
+        for name in ["-", " - ", "－", "–—", "- -"] {
+            form.lemma = name
+            #expect(!form.isComplete, "\(name)")
+            #expect(form.nameIsOnlyDashes, "\(name)")
+            #expect(form.request(operationId: "op-1", second: .chineseName) == nil, "\(name)")
+        }
+        // The Japanese long mark is a letter, not a dash.
+        for name in ["T-shirt", "ー", "１", "-a"] {
+            form.lemma = name
+            #expect(form.isComplete, "\(name)")
+            #expect(!form.nameIsOnlyDashes, "\(name)")
+        }
+        // An empty field already says what is missing.
+        form.lemma = " "
+        #expect(!form.nameIsOnlyDashes)
+    }
+
+    @Test
     func aDuplicateNameIsFoundWhateverItsCaseOrPadding() {
         var form = CaptureCorrectionForm()
         form.select(self.cat)

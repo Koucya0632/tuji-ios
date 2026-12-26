@@ -340,7 +340,11 @@ struct CreditCaptureView: View {
                 .tracking(0.5)
                 .foregroundStyle(.tujiInk3)
             self.field("圖片名稱", text: $model.form.lemma, suggested: .lemma)
-            if let warning = self.model.duplicateLemmaWarning {
+            if self.model.form.nameIsOnlyDashes {
+                Text("名稱不能只有橫線。")
+                    .font(.tujiBodySm)
+                    .foregroundStyle(.tujiInk2)
+            } else if let warning = self.model.duplicateLemmaWarning {
                 Text(warning)
                     .font(.tujiBodySm)
                     .foregroundStyle(.tujiInk2)

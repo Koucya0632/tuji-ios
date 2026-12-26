@@ -44,10 +44,16 @@ struct CaptureCorrectionForm: Equatable {
         }
     }
 
+    /// A name the server refuses, for a reason the form has to spell out: with
+    /// only dashes there is nothing for 複習 to ask. An empty field explains itself.
+    var nameIsOnlyDashes: Bool {
+        !Self.trim(self.lemma).isEmpty && choiceKey(self.lemma).isEmpty
+    }
+
     /// A candidate is chosen and the card has a name. The Chinese name is
     /// required even where it is not on screen: it arrives with the candidate.
     var isComplete: Bool {
-        self.selectedCandidateId != nil && !Self.trim(self.lemma).isEmpty && !Self.trim(self.displayZhHant).isEmpty
+        self.selectedCandidateId != nil && !choiceKey(self.lemma).isEmpty && !Self.trim(self.displayZhHant).isEmpty
     }
 
     /// The lemma, if the account already has a card by that name. A warning,

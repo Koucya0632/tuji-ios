@@ -435,7 +435,7 @@ App 啟動
 - **弱網韌性**:job 經 `CaptureJobJournal` 持久化到 Application Support;App 被殺後啟動時恢復續跑。confirm 是**非冪等** INSERT — 成功後 checkpoint `itemId`,恢復時跳過 confirm 只重跑(冪等的)createCards 之後。有 checkpoint 的 job 從 50% 續跑,不從頭重報。
 - enrich(定義/同義詞/詞形/字源)best-effort,失敗不影響卡片(詳情頁開啟時會 lazy enrich)。
 - 完成後 `reload()`(絕不 `invalidate()` — 那會清 `loaded` 把整個 App 彈回 Splash)刷新 WordsStore(新卡要出現在圖鑑格)+ ProgressStore + StudyStatsStore,並以 OSSignposter 打點各階段耗時。
-- **失敗分兩種**(`CaptureFailure`):`.transient` 留占位格供手動 retry(從 checkpoint 續跑);`.atCapacity`(402)不給 retry —— 再按一次也只會一樣失敗,出路是刪卡或升級。
+- **失敗分三種**(`CaptureFailure`):`.transient` 留占位格供手動 retry(從 checkpoint 續跑);`.atCapacity`(402)不給 retry —— 再按一次也只會一樣失敗,出路是刪卡或升級;`.nameRefused`(confirm 回 400 `invalid_ai_request`)也不給 retry —— 識別結果還留著,點占位格回到那張照片重新命名,不再扣點。照片刪掉時,它的占位格一起消失。
 - 依賴全部從 init 進來(`AtlasCardGenerating` / `CaptureJobJournal` / `AtlasMutationRefreshing`),測試用 `enqueue` 回傳的 Task 或 `settle()` 等它跑完。
 
 ### 資料同步 — `Core/Atlas/AtlasStore.swift`

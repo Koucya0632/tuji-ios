@@ -76,6 +76,13 @@ enum APIError: LocalizedError {
         }
     }
 
+    /// The machine name an unmapped refusal's body gives itself (`error`). For
+    /// deciding what to offer next; never put this on screen either.
+    var refusal: String? {
+        guard case let .server(_, body?) = self else { return nil }
+        return Self.string(Self.errorBody(from: Data(body.utf8)), "error")
+    }
+
     /// Maps common `URLError` codes (offline, timeout, unreachable host) to
     /// plain-language Chinese copy instead of Foundation's raw English
     /// description, so weak/no-network states read like the rest of the UI.

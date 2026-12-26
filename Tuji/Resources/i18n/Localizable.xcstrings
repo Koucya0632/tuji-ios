@@ -7297,6 +7297,50 @@
         }
       }
     },
+    "名稱不能只有橫線。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A name can’t be only dashes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハイフンだけの名前は使えません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称不能只有横线。"
+          }
+        }
+      }
+    },
+    "名稱不能用，點一下改名" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t use this name — tap to rename"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この名前は使えません。タップで変更"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称不能用，点一下改名"
+          }
+        }
+      }
+    },
     "向上拉看完整詳情" : {
       "localizations" : {
         "en" : {

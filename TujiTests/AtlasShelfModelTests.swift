@@ -83,6 +83,46 @@ struct AtlasShelfModelTests {
         #expect(model.rows.first?.statusLabel == CaptureProgress.failed(.transient).label)
     }
 
+    /// A refused name is the user's move again: the row reads 待確認, which is what
+    /// lets its page offer 繼續確認. Deleting the photo takes the tile with it.
+    @Test
+    func aRefusedNameReadsTheServerRowAndLeavesWithItsPhoto() async {
+        let (store, _) = await self.store(
+            images: [AtlasFixtures.image("img-1", status: "needs_review"), AtlasFixtures.image("img-2")],
+            items: []
+        )
+        let credits = FakeCreditConfirming()
+        credits.confirmFailures = 1
+        credits.failureError = APIError.server(status: 400, body: #"{"error":"invalid_ai_request"}"#)
+        let queue = AtlasCaptureQueue(
+            cards: FakeCardGenerating(),
+            credits: credits,
+            journal: InMemoryCaptureJobJournal(),
+            mutations: SpyAtlasMutationRefreshing(),
+            doneLinger: .zero,
+            celebrate: {}
+        )
+        let model = AtlasShelfModel(
+            store: store, mutations: SpyAtlasMutationRefreshing(), queue: queue, targetLanguage: .ja
+        )
+        await queue.enqueue(
+            credit: CreditConfirmRequest(
+                operationId: "op-1", candidateId: "cand-1", lemma: "-", displayZhHant: "鏡子", displayGloss: nil
+            ),
+            imageId: "img-1",
+            thumbnail: nil
+        ).value
+
+        let row = model.rows.first { $0.id == "img-1" }
+        #expect(row?.inFlight == nil)
+        #expect(row?.statusLabel == AtlasImageStatus.needsReview.label)
+
+        await model.delete(["img-2"])
+        #expect(queue.jobs.count == 1)
+        await model.delete(["img-1"])
+        #expect(queue.jobs.isEmpty)
+    }
+
     @Test
     func aShelfRowWithNoJobStillReadsTheServer() async {
         let (store, _) = await self.store(
