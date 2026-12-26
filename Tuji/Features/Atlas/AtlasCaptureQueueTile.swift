@@ -62,8 +62,9 @@ struct AtlasCaptureQueueTile: View {
                         .font(.tujiIcon(26, weight: .semibold))
                         .foregroundStyle(.tujiInk2)
                 } else {
-                    // A capacity dead end. An arrow here would be an invitation
-                    // to do the one thing that cannot work.
+                    // Out of slots, or a name the server will not take. An arrow
+                    // here would be an invitation to do the one thing that cannot
+                    // work.
                     Image(systemName: "exclamationmark.triangle")
                         .font(.tujiIcon(26, weight: .semibold))
                         .foregroundStyle(.tujiInk2)
@@ -87,6 +88,8 @@ struct AtlasCaptureQueueTile: View {
 /// `LazyVGrid` and share its columns — a nested grid would have its own column
 /// maths and drift from the real one on the next layout change.
 struct AtlasCaptureQueueTiles: View {
+    /// A photo whose name the server refused: open its result again, to name it.
+    let onRename: (_ imageId: String) -> Void
     @State private var queue = AtlasCaptureQueue.shared
 
     var body: some View {
@@ -99,6 +102,11 @@ struct AtlasCaptureQueueTiles: View {
                 .buttonStyle(.plain)
             case .failed where job.progress.canRetry:
                 Button { self.queue.retry(job.id) } label: {
+                    AtlasCaptureQueueTile(job: job)
+                }
+                .buttonStyle(.plain)
+            case .failed(.nameRefused):
+                Button { self.onRename(job.imageId) } label: {
                     AtlasCaptureQueueTile(job: job)
                 }
                 .buttonStyle(.plain)

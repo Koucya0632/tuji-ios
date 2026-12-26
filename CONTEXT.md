@@ -51,10 +51,11 @@ domain modeling. Names for the good seams. Keep terms sharp; add lazily as they 
   卡片 grid said 「生成中」 about a photo 圖鑑管理 was calling 「已上傳」. **The in-flight
   job wins over the server row**, because a job still running knows something the row it
   has not written yet cannot. `AtlasShelfRow.inFlight` is where the two meet.
-- **`CaptureFailure`** — why a capture stopped, in the only two kinds a screen must tell
-  apart: `.atCapacity` (another attempt fails the same way — no 重試 offered) and
-  `.transient`. The queue's `catch` used to flatten every error into one untyped failure,
-  so a full atlas wore a retry's costume.
+- **`CaptureFailure`** — why a capture stopped, in the only three kinds a screen must tell
+  apart: `.atCapacity` (another attempt fails the same way — no 重試 offered),
+  `.nameRefused` (the server will not take this name; the paid result is still open, so
+  the tile reopens it to be named again) and `.transient`. The queue's `catch` used to
+  flatten every error into one untyped failure, so a full atlas wore a retry's costume.
 - **校正欄位 (`CaptureCorrectionFields`)** — which second field the correction form asks
   for (`chineseName` / `gloss` / `hidden`), over the {UILanguage × TargetLanguage} grid —
   and everything that is the same question read another way: the meaning under a

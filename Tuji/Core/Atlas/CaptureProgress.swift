@@ -17,8 +17,8 @@
 
 import Foundation
 
-/// Why a capture job stopped, in the only two kinds a screen must tell apart:
-/// one another attempt could fix, and one it could not.
+/// Why a capture job stopped, in the only three kinds a screen must tell apart:
+/// each has a different way out, and only one of them is another attempt.
 /// `Hashable` because `AtlasShelfRow` carries one and is itself `Hashable` —
 /// SwiftUI selection and `ForEach` identity both need it.
 enum CaptureFailure: Hashable {
@@ -26,6 +26,9 @@ enum CaptureFailure: Hashable {
     /// the user has to free a slot or upgrade. Carries the server's own copy
     /// when it sent some.
     case atCapacity(String?)
+    /// The server will not take this name. The 識別 it came from is paid for and
+    /// still open, so the way out is another name — nothing is charged again.
+    case nameRefused
     /// Network, server, decode. Worth another attempt.
     case transient
 
@@ -38,6 +41,9 @@ enum CaptureFailure: Hashable {
         } else if let api = error as? APIError, case let .conflict("capacity_full", message) = api {
             // The 罐頭點數 confirm's spelling of the same dead end.
             self = .atCapacity(message)
+        } else if let api = error as? APIError, case .server(400, _) = api, api.refusal == "invalid_ai_request" {
+            // What the confirm says to a name it will not store. Sent again, it is refused again.
+            self = .nameRefused
         } else {
             self = .transient
         }
@@ -68,6 +74,7 @@ enum CaptureProgress: Hashable {
             switch failure {
             case let .atCapacity(message):
                 message ?? tujiLocalized("自製圖鑑已達上限，刪除一些後再試。")
+            case .nameRefused: tujiLocalized("名稱不能用，點一下改名")
             case .transient: tujiLocalized("生成失敗，點一下重試")
             }
         }
@@ -87,10 +94,15 @@ enum CaptureProgress: Hashable {
         return false
     }
 
-    /// Only a transient failure offers 重試. Offering it for a spent quota is
-    /// offering the impossible.
+    /// Only a transient failure offers 重試. Offering it for a spent quota, or
+    /// for a name the server refused, is offering the impossible.
     var canRetry: Bool {
         if case let .failed(failure) = self { return failure.isRetryable }
         return false
+    }
+
+    /// Only another name moves this one on.
+    var needsNewName: Bool {
+        self == .failed(.nameRefused)
     }
 }

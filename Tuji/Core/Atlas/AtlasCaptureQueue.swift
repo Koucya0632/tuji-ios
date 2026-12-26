@@ -118,14 +118,19 @@ final class AtlasCaptureQueue {
     /// pipeline can only assert on it by polling, which is how CI flakes start.
     @discardableResult
     func enqueue(credit: CreditConfirmRequest, imageId: String, thumbnail: UIImage?) -> Task<Void, Never> {
+        // One photo makes one card, so this is the new name a refused tile was asking for.
+        for job in self.jobs where job.imageId == imageId && job.progress.needsNewName {
+            self.remove(job.id)
+        }
         let record = CaptureJobRecord(id: UUID(), imageId: imageId, lemma: credit.lemma, credit: credit)
         return self.add(record, thumbnail: thumbnail)
     }
 
     /// Operations whose confirm this queue owns. 拍照新增 must not reopen one as
-    /// a result still waiting to be picked.
+    /// a result still waiting to be picked. A refused name is not one of them:
+    /// that result *is* waiting again, and naming it is the only way on.
     var creditOperationIds: Set<String> {
-        Set(self.jobs.map(\.credit.operationId))
+        Set(self.jobs.filter { !$0.progress.needsNewName }.map(\.credit.operationId))
     }
 
     private func add(_ record: CaptureJobRecord, thumbnail: UIImage?) -> Task<Void, Never> {
@@ -134,8 +139,9 @@ final class AtlasCaptureQueue {
         return self.start(record.id)
     }
 
-    /// Only a transient failure can be retried. A capture that died at capacity
-    /// would fail the same way every time, so the tile does not offer it.
+    /// Only a transient failure can be retried. A capture that died at capacity,
+    /// or on its name, would fail the same way every time, so the tile does not
+    /// offer it.
     @discardableResult
     func retry(_ id: UUID) -> Task<Void, Never>? {
         guard let job = self.jobs.first(where: { $0.id == id }), job.progress.canRetry else { return nil }
@@ -146,6 +152,13 @@ final class AtlasCaptureQueue {
     func remove(_ id: UUID) {
         self.jobs.removeAll { $0.id == id }
         self.journal.remove(id)
+    }
+
+    /// The photo is gone, so nothing made from it can finish.
+    func photoDeleted(_ imageId: String) {
+        for job in self.jobs where job.imageId == imageId {
+            self.remove(job.id)
+        }
     }
 
     /// Drop every job, in memory and on disk. Called on sign-out — a journalled

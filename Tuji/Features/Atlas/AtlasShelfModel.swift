@@ -130,8 +130,8 @@ final class AtlasShelfModel {
 
     private let store: AtlasStore
     private let mutations: AtlasMutationRefreshing
-    /// Read only for its in-flight jobs, so a row can say what the 卡片 grid is
-    /// saying about the same photo.
+    /// Read for its in-flight jobs, so a row can say what the 卡片 grid is saying
+    /// about the same photo, and told when a photo is deleted.
     private let queue: AtlasCaptureQueue
 
     init(
@@ -155,8 +155,10 @@ final class AtlasShelfModel {
     /// none for the frame it takes the View to say which one it is.
     var rows: [AtlasShelfRow] {
         guard let scope = self.targetLanguage else { return [] }
+        // A refused name is the user's move again: the row reads the server's
+        // 待確認, and its page offers 繼續確認.
         let inFlight = Dictionary(
-            self.queue.jobs.map { ($0.imageId, $0.progress) },
+            self.queue.jobs.filter { !$0.progress.needsNewName }.map { ($0.imageId, $0.progress) },
             uniquingKeysWith: { first, _ in first }
         )
         return self.store.images.compactMap { image in
@@ -278,6 +280,7 @@ final class AtlasShelfModel {
         for id in ids {
             do {
                 try await self.store.deleteImage(id: id)
+                self.queue.photoDeleted(id)
             } catch {
                 failed.append(id)
                 lastError = error

@@ -35,6 +35,12 @@ struct CardsListView: View {
     @State private var visibleCount: Int = CardsListPaging.pageSize
     @State private var peekWord: CardWord?
     @State private var pushAfterDismiss: String?
+    /// A 生成佇列 tile whose name was refused, tapped to be named again.
+    @State private var photoToName: PhotoToName?
+
+    private struct PhotoToName: Identifiable {
+        let id: String
+    }
 
     /// `alignment: .top` is the whole point. A GridItem with no alignment
     /// centres its cell inside the row, so the moment one word wrapped to two
@@ -67,6 +73,10 @@ struct CardsListView: View {
             guard let requested else { return }
             self.source = requested
             self.sourceRequest = nil
+        }
+        // Already on 我做的, where the renamed card's tile will be.
+        .fullScreenCover(item: self.$photoToName) { photo in
+            AtlasCaptureView(resume: photo.id)
         }
         // 看更多 pushes a *route*, so a `saved:` tile opens the same screen
         // whether it was tapped or long-pressed. It used to construct
@@ -250,7 +260,7 @@ struct CardsListView: View {
                     // same columns as the finished ones — they *are* cards, and
                     // the horizontal strip that used to announce them above the
                     // grid cost a permanent band at the top of the tab.
-                    AtlasCaptureQueueTiles()
+                    AtlasCaptureQueueTiles { self.photoToName = PhotoToName(id: $0) }
                     ForEach(self.visibleWords) { word in
                         NavigationLink(value: NavRoute.wordDetail(id: word.id)) {
                             WordTile(

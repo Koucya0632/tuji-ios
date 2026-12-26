@@ -195,6 +195,82 @@ struct AtlasCaptureQueueTests {
         #expect(retrying.jobs.isEmpty)
     }
 
+    private let nameRefused = APIError.server(status: 400, body: #"{"error":"invalid_ai_request"}"#)
+
+    @Test
+    func aRefusedNameAsksForAnotherOneInsteadOfOfferingARetry() async throws {
+        let credits = FakeCreditConfirming()
+        credits.confirmFailures = 1
+        credits.failureError = self.nameRefused
+        let queue = self.queue(credits: credits)
+
+        let task = queue.enqueue(credit: self.request, imageId: "img-1", thumbnail: nil)
+        // Still being confirmed: 拍照新增 must not reopen it.
+        #expect(queue.creditOperationIds == ["op-1"])
+        await task.value
+
+        let job = try #require(queue.jobs.first)
+        #expect(job.progress == .failed(.nameRefused))
+        #expect(!job.progress.canRetry)
+        #expect(job.progress.needsNewName)
+        // Resending the same name could only be refused again.
+        #expect(queue.retry(job.id) == nil)
+        // The paid result is waiting to be named, so the queue lets go of it.
+        #expect(queue.creditOperationIds.isEmpty)
+    }
+
+    @Test
+    func another400IsStillAnOrdinaryFailure() async {
+        let credits = FakeCreditConfirming()
+        credits.confirmFailures = 1
+        credits.failureError = APIError.server(status: 400, body: "<html>")
+        let queue = self.queue(credits: credits)
+
+        await queue.enqueue(credit: self.request, imageId: "img-1", thumbnail: nil).value
+
+        #expect(queue.jobs.first?.progress == .failed(.transient))
+    }
+
+    @Test
+    func namingThePhotoAgainReplacesTheRefusedTileAndLeavesTheOthers() async {
+        let credits = FakeCreditConfirming()
+        credits.confirmFailures = 2
+        credits.failureError = self.nameRefused
+        let journal = InMemoryCaptureJobJournal()
+        let queue = self.queue(credits: credits, journal: journal)
+        await queue.enqueue(credit: self.request, imageId: "img-1", thumbnail: nil).value
+        await queue.enqueue(credit: self.request, imageId: "img-2", thumbnail: nil).value
+
+        // The photo's other run counts too: one photo makes one card.
+        let renamed = CreditConfirmRequest(
+            operationId: "op-1b", candidateId: "cand-2", lemma: "手鏡", displayZhHant: "手鏡", displayGloss: nil
+        )
+        let task = queue.enqueue(credit: renamed, imageId: "img-1", thumbnail: nil)
+        #expect(queue.jobs.map(\.imageId) == ["img-2", "img-1"])
+        #expect(queue.jobs.last?.lemma == "手鏡")
+        #expect(journal.entries.count == 2)
+        await task.value
+
+        #expect(queue.jobs.map(\.imageId) == ["img-2"])
+        #expect(credits.confirmed == [renamed])
+    }
+
+    @Test
+    func deletingThePhotoTakesItsTileAndItsRecordWithIt() async {
+        let credits = FakeCreditConfirming()
+        credits.confirmFailures = 2
+        credits.failureError = self.nameRefused
+        let journal = InMemoryCaptureJobJournal()
+        let queue = self.queue(credits: credits, journal: journal)
+        await queue.enqueue(credit: self.request, imageId: "img-1", thumbnail: nil).value
+        await queue.enqueue(credit: self.request, imageId: "img-2", thumbnail: nil).value
+
+        queue.photoDeleted("img-1")
+
+        #expect(queue.jobs.map(\.imageId) == ["img-2"])
+        #expect(journal.restore().map(\.record.imageId) == ["img-2"])
+    }
+
     @Test
     func aFailedJobKeepsTheFrameTheUserTook() async throws {
         let cards = FakeCardGenerating()
