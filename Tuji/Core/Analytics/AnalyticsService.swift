@@ -27,6 +27,10 @@ enum AnalyticsEvent: String, CaseIterable {
     case atlasPublicItemViewed = "atlas_public_item_viewed"
     case atlasPublicSaved = "atlas_public_saved"
     case authorProfileViewed = "author_profile_viewed"
+    /// One 場面 practised: opened, and carried to its 完成頁. Which passes count
+    /// is `ScenePracticeSession`'s business.
+    case scenePracticeStart = "scene_practice_start"
+    case scenePracticeComplete = "scene_practice_complete"
     case sceneWalkDoneShown = "scene_walk_done_shown"
     case sceneWalkDoneTapped = "scene_walk_done_tapped"
     case sceneWalkDetailShown = "scene_walk_detail_shown"

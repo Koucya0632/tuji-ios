@@ -80,6 +80,7 @@ final class ScenePracticeSession {
 
     /// The pass whose missed 問句 this one goes over again.
     @ObservationIgnored private let retrying: Summary?
+    @ObservationIgnored private let track: (AnalyticsEvent) -> Void
     @ObservationIgnored private let store: SceneProgressStore
     @ObservationIgnored private let now: () -> Date
     @ObservationIgnored private let calendar: Calendar
@@ -93,12 +94,14 @@ final class ScenePracticeSession {
         store: SceneProgressStore,
         route: StageRoute? = nil,
         retrying: Summary? = nil,
+        track: @escaping (AnalyticsEvent) -> Void = { _ in },
         now: @escaping () -> Date = Date.init,
         calendar: Calendar = .current
     ) {
         self.scene = scene
         self.store = store
         self.retrying = retrying
+        self.track = track
         self.now = now
         self.calendar = calendar
         let today = LocalDay(now(), calendar: calendar)
@@ -121,6 +124,7 @@ final class ScenePracticeSession {
             self.store.update { $0.finishedScenes.insert(scene.id) }
         } else {
             self.show(0)
+            self.report(.scenePracticeStart)
         }
     }
 
@@ -256,7 +260,13 @@ final class ScenePracticeSession {
                 $0.finishedScenes.insert(self.scene.id)
             }
             self.phase = .finished(self.summary())
+            self.report(.scenePracticeComplete)
         }
+    }
+
+    /// Going over the missed ones is the end of the same pass, not another one.
+    private func report(_ event: AnalyticsEvent) {
+        if self.retrying == nil { self.track(event) }
     }
 
     private func summary() -> Summary {
