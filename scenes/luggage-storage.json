@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "luggage-storage",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "在前台寄存行李时会问的五件事",
     "en": "Five things the desk asks when you leave your bags"
   },
+  "clerk": "luggage storage clerk at the counter",
   "questions": [
     {
       "id": "luggage-storage.checked-out",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "チェックアウトはお済みですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "チェックアウト、もうされましたか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "チェックアウトのお手続きはお済みでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "はい、済みました",
         "audio": "luggage-storage.checked-out.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お済み」是已經辦好了。退房了說「はい、済みました」，還沒的話說「まだです」，櫃台會先幫你辦退房。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お荷物は何個ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お荷物はおいくつですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +142,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "こちら全部で3点でよろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +181,7 @@
       "response": {
         "text": "2つです",
         "audio": "luggage-storage.count.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「何個」「おいくつ」都是問幾件，「3点」是三件。說「2つです」「3つです」，或用手指比。",
@@ -205,7 +206,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "貴重品や割れ物は入っていませんか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -216,7 +217,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "貴重品や壊れ物、入っていませんか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -227,7 +228,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "現金やパソコン、割れ物などは入っていませんか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -266,7 +267,7 @@
       "response": {
         "text": "入っていません",
         "audio": "luggage-storage.valuables.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「貴重品」是現金、電腦這類貴重的東西，「割れ物」「壊れ物」是易碎物。這是否定問句，回「はい」是「對，沒有」，很容易答反，直接說「入っていません」。貴重品通常建議自己帶著，規定依店家不同，以現場說明為準。",
@@ -289,7 +290,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "何時頃お戻りになりますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -300,7 +301,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お引き取りは何時頃のご予定ですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -311,7 +312,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何時までお預かりしましょうか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -350,7 +351,7 @@
       "response": {
         "text": "5時ごろです",
         "audio": "luggage-storage.return-time.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お戻り」是回來，「お引き取り」是來領。說大概的時間加「ごろです」。寄放後會拿到一張牌子，回來時出示給櫃台。",
@@ -373,7 +374,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お名前をお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -384,7 +385,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お名前、伺ってもよろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -395,7 +396,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お預かりのお名前を頂戴できますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -434,7 +435,7 @@
       "response": {
         "text": "ワンです",
         "audio": "luggage-storage.name.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お名前」是名字，「頂戴」「伺う」都是客氣地問。說名字加「です」，櫃台會寫在行李牌上。",
@@ -702,6 +703,9 @@
           {
             "id": "room",
             "text": "805です",
+            "readAs": {
+              "805": "はっぴゃくご"
+            },
             "meaning": {
               "zh-Hant": "805（房號）",
               "zh-Hans": "805（房号）",

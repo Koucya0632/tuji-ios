@@ -18,6 +18,7 @@
     "zh-Hans": "药妆店结账时会被问的六件事",
     "en": "Six things you are asked at a drugstore checkout"
   },
+  "clerk": "drugstore clerk at the register",
   "questions": [
     {
       "id": "drugstore-checkout.point-card",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ポイントカードはお持ちですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "アプリのご提示はございますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "会員証はお持ちでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "持っていません",
         "audio": "drugstore-checkout.point-card.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ポイントカード」「会員証」是集點卡或會員卡，「アプリのご提示」是請你打開店家的 App 給他看。沒有就說「持っていません」。",
@@ -121,7 +122,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "免税のご利用ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -132,7 +133,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートはお持ちですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -143,7 +144,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "免税のお手続きはされますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -182,7 +183,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "drugstore-checkout.tax-free.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「免税」是免稅，問你「パスポート」也是在問要不要辦。2026 年 11 月起改成先付含稅價，出境時經海關確認後再退稅。細節依店家／規定不同，以現場說明為準。要辦就拿出護照說「お願いします」。",
@@ -208,7 +209,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらのお薬、お使いになるのはご本人様ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -219,7 +220,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご使用になる方はどなたですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -230,7 +231,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お客様ご自身でお使いですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -269,7 +270,7 @@
       "response": {
         "text": "私です／家族が使います",
         "audio": "drugstore-checkout.medicine-user.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "有些藥結帳時要確認是誰要用，藥劑師可能會接著問幾句。「ご本人様」「ご自身」是你本人，自己用就說「私です」。用藥的事依店家／規定不同，以現場藥劑師說明為準。",
@@ -296,7 +297,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "袋はご利用ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -307,7 +308,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "レジ袋お付けしますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -318,7 +319,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "袋はいかがなさいますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -357,7 +358,7 @@
       "response": {
         "text": "大丈夫です／お願いします",
         "audio": "drugstore-checkout.bag.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「袋」「レジ袋」是結帳用的袋子，通常要另外付費。不用說「大丈夫です」，要的話說「お願いします」。",
@@ -385,7 +386,7 @@
           "readAs": {
             "入用": "いりよう"
           },
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -396,7 +397,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お配り用の袋、お付けしますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -407,7 +408,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "袋、お分けしましょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -446,7 +447,7 @@
       "response": {
         "text": "三枚お願いします／大丈夫です",
         "audio": "drugstore-checkout.small-bags.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「小分け」「お配り用」是分送給別人用的小袋子，買伴手禮時常會被問。要的話說要幾個，例如「三枚お願いします」。",
@@ -469,7 +470,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払いは画面でお選びください",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -533,7 +534,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払い方法はいかがなさいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -602,7 +603,7 @@
       "response": {
         "text": "ICカードで",
         "audio": "drugstore-checkout.payment.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「電子マネー」「交通系IC」是交通卡這類的儲值卡，按了再把卡放到讀卡機上。店員開口問的話，說「ICカードで」就好。",

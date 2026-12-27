@@ -18,6 +18,7 @@
     "zh-Hans": "寄行李到机场时柜台会问的六件事",
     "en": "Six things the counter asks when you send bags to the airport"
   },
+  "clerk": "luggage delivery clerk at the counter",
   "questions": [
     {
       "id": "luggage-delivery.count",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お荷物は何個お送りしますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -47,7 +48,7 @@
           "readAs": {
             "何個口": "なんこぐち"
           },
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -58,7 +59,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お送りするのは全部で何点ですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -97,7 +98,7 @@
       "response": {
         "text": "2つです",
         "audio": "luggage-delivery.count.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「何個」「何点」都是問幾件，「個口」是宅配算件數的說法。說「2つです」，或用手指比。",
@@ -122,7 +123,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "貴重品や割れ物は入っていませんか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -133,7 +134,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "壊れ物や貴重品、入っていませんよね？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -144,7 +145,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パソコンや現金、割れ物などは入っていませんか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -183,7 +184,7 @@
       "response": {
         "text": "入っていません",
         "audio": "luggage-delivery.contents.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「貴重品」是現金、電腦這類東西，「割れ物」「壊れ物」是易碎物。這是否定問句，回「はい」是「對，沒有」，直接說「入っていません」。電池、噴霧罐等也可能不能寄，依業者規定不同，以現場說明為準。",
@@ -207,7 +208,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "どちらの空港をご利用ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -218,7 +219,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご出発の空港はどちらですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -229,7 +230,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "成田と羽田、どちらでしょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -268,7 +269,7 @@
       "response": {
         "text": "成田です",
         "audio": "luggage-delivery.airport.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「空港」是機場，「ご出発」是出發。說機場名加「です」，例如「成田です」「羽田です」「関空です」。寄到飯店的話，這裡會改問飯店名稱。",
@@ -293,7 +294,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご出発は何日ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -304,7 +305,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご搭乗日はいつでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -315,7 +316,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何日の便にお乗りになりますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -354,7 +355,7 @@
       "response": {
         "text": "15日です",
         "audio": "luggage-delivery.date.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「何日」是幾號，「ご搭乗日」是搭機那天。說日期加「です」，例如「15日です」。寄到機場要提早幾天寄出，截止時間依業者不同，請先確認，以現場說明為準。",
@@ -378,7 +379,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お便名はお分かりですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -389,7 +390,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご搭乗の便名をお願いします",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -400,7 +401,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "航空会社とお便名をお願いします",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -439,7 +440,7 @@
       "response": {
         "text": "これです",
         "audio": "luggage-delivery.flight.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「便名」是航班編號，例如 BR197，聽起來跟「お名前」很像。可以直接給他看電子機票，說「これです」。",
@@ -464,7 +465,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらの伝票にご記入をお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -475,7 +476,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "送り状にお名前とお電話番号をお願いします",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -486,7 +487,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "こちらの送り状にご記入いただけますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -525,7 +526,7 @@
       "response": {
         "text": "はい",
         "audio": "luggage-delivery.form.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「伝票」「送り状」是寄件單，要寫名字、電話、航班。填完交回櫃台，取件用的存根要收好。",

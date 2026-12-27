@@ -27,7 +27,24 @@ A backdrop is 2:3 portrait. Positions are fractions of the photo: `focus` is the
 
 ## Audio
 
-`generate-scene-audio.mjs` reads every `scenes/*.json` and writes one MP3 per 問法 with text and one per 回應 with audio into `scenes/audio/`. The file name is the `audio` field. All audio is Google Chirp3-HD TTS, in the language of the scene's `destination` (`japan` is `ja-JP`, `australia` is `en-AU`); a `voice` field names the voice only, such as `Aoede`. Australia has no voice yet for the traveller's staged replies: add one to `DESTINATIONS` in the script before its first staged scene.
+`generate-scene-audio.mjs` reads every `scenes/*.json` and writes one MP3 per 問法 with text, one per 回應 with audio and one per staged reply into `scenes/audio/`. All audio is synthetic, made by `gemini-3.8-flash-tts` in the language of the scene's `destination` (`japan` is `ja-JP`, `australia` is `en-AU`).
+
+A `voice` field names a voice of Google's voice library without its language, so `csagent-8` in a Japanese scene is `ja-jp-csagent-8`. Take Japanese voices only from those the library marks as Tokyo Japanese, and let someone who knows how Japanese people sound hear a new one before it is used: the voices the scenes had first (Chirp3-HD) and the model's 30 built-in ones have a foreign accent. Do not trust the library on who is speaking either: it lists `csagent-9` as a man of 39, and it sounds like a young woman.
+
+| Voice | Who | Says |
+| --- | --- | --- |
+| `csagent-8` | woman | most 首練 lines |
+| `csagent-12` | woman | 複習, and 首練 in three scenes |
+| `commercial-2` | man | 複習, mostly the fast lines |
+| `csagent-7` | man, older | 複習, and 首練 for the taxi driver, the hairdresser and the electronics store |
+| `advisor-5` | woman | machine announcements (`register`) |
+| `advisor-10` | man | the traveller: 回應 and staged replies |
+
+The product owner heard all six on 2026-12-27 and accepted them, five in a blind test and `csagent-7` in the recorded scenes. Three women nothing uses yet passed the blind test too: `commercial-3`, `advisor-12` and `csagent-9`.
+
+Australia has no voice yet for the traveller's staged replies: add one to `DESTINATIONS` in the script before its first staged scene.
+
+`clerk`, at the top of a scene, says in English who speaks the clerk's lines, such as `"taxi driver"`. The voice is told that and how to speak (`MANNER` in the script): 首練 is clear and steady, 複習 is a clerk's everyday speed, and `speed: "fast"` is faster still.
 
 ```sh
 node scripts/scenes/generate-scene-audio.mjs --dry-run   # list jobs as new / changed / unchanged
@@ -37,21 +54,23 @@ node scripts/scenes/generate-scene-audio.mjs             # generate, then valida
 
 Options: `--scenes <dir>`, `--out <dir>`, `--ambience <file>`, `--limit N`, `--dry-run`, `--check`.
 
-Needs Node 20 or later, plus `ffmpeg` and `ffprobe` on `PATH`. The key comes from `GOOGLE_TTS_API_KEY`. When that is empty, the script reads the same variable from `tuji-web/.env.local` in a parent directory. Dry runs and `--check` need no key.
+Needs Node 20 or later, plus `ffmpeg` and `ffprobe` on `PATH`. Generating also needs `gcloud`, signed in, and `GOOGLE_CLOUD_PROJECT` naming a project with the Agent Platform API on. Dry runs and `--check` need neither.
 
-The voice sometimes reads a word the wrong way: 大人の方 came out as おとなのほう. `readAs`, on a 問法, a 回應 or a staged reply, says how to read a word. Only the voice is given it; the screen still shows `text`.
+**Every take is different.** The same line can be read right in one take and wrong in the next, or come out faster, higher or slurred. Make a few sets with `--out`, keep the best take of each line with its entry in `manifest.json`, and check the words and the readings of what you keep. To record a line again, delete its MP3 and rerun. Several hundred lines in a row can run into Google's limit (HTTP 429); the script waits and tries again, and a rerun makes only what is still missing.
+
+`readAs`, on a 問法, a 回應 or a staged reply, says how to read a word the voice gets wrong: 大人の方 came out as おとなのほう. Only the voice is given it; the screen still shows `text`.
 
 ```json
 { "text": "大人の方、何名様ですか？", "readAs": { "方": "かた" } }
 ```
 
-A word must stand in `text`, and is replaced everywhere it does, so write enough of it to mean one thing (`"何時": "なんじ"`, not `"何": "なん"`). Scenes that share a staged reply share its clip, so all of them must read it the same way. The same words can be read right in one recording and wrong in the next, with or without `readAs`, so listen to every new clip before it is published. To record a line again as it stands, delete its MP3 and rerun.
+A letter that stands alone always needs one: the M of Mで came out as a hum, んで. The furigana gives a letter no reading, so comparing the sound with the furigana does not catch it.
 
-The ／ between two answers is sometimes read out as a noise: コーラで／これで came out with a バランティー in the middle. `{ "／": "。" }` makes it a pause.
+A word must stand in `text`, and is replaced everywhere it does, so write enough of it to mean one thing (`"何時": "なんじ"`, not `"何": "なん"`). Scenes that share a staged reply share its clip, so all of them must read it the same way. The ／ between two answers is always given to the voice as a pause.
 
-`audio/manifest.json` records a digest of text, readings, voice, speaking rate and ambience source for each file. A line without `readAs` has the digest it had before there was one. A rerun regenerates only files whose inputs changed or whose bytes no longer match. After generating, every file must decode and last 0.3 to 8 seconds (a bare 「はい」 is about 0.35 s), or the script exits non-zero with the list. Two scene entries that share an `audio` name with different inputs are an error before any API call.
+`audio/manifest.json` records a digest of model, voice, manner, spoken words, finish and ambience source for each file. A rerun regenerates only files whose inputs changed or whose bytes no longer match. After generating, every file must decode and last 0.3 to 8 seconds, or the script exits non-zero with the list. Two scene entries that share an `audio` name with different inputs are an error before any API call.
 
-`speed: "fast"` is speaking rate 1.25. `ambience: true` mixes a store bed about 18 dB under the voice, with 0.4 s of bed before and after, as mono 80 kbps MP3.
+Every clip is finished alike: 0.2 s of silence before and after the voice, −20 LUFS, mono 64 kbps MP3. `ambience: true` mixes a store bed about 18 dB under the voice, with 0.4 s more of bed before and after, at 80 kbps.
 
 **`ambience-placeholder.mp3` is a synthetic placeholder, not a store recording.** `make-ambience-placeholder.sh` builds it from filtered noise and two faint beeps. Before release, replace it with a licensed recording via `--ambience <file>` (or by overwriting the file). The digest includes the ambience file's hash, so every ambience MP3 regenerates on the next run.
 

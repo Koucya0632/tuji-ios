@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "hotel-check-in",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "入住时前台会问的六件事",
     "en": "Six things the front desk asks at check-in"
   },
+  "clerk": "hotel front desk clerk",
   "questions": [
     {
       "id": "hotel-check-in.name",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご予約のお名前をお伺いできますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お名前頂戴してもよろしいでしょうか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご予約者様のお名前をお願いします",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "ワンです",
         "audio": "hotel-check-in.name.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お名前」是名字，「ご予約者様」是訂房的人。說訂房時用的名字加「です」，也可以直接給他看預約畫面。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "本日から2泊でお間違いないでしょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "2泊のご予約ですね",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +142,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "シングルのお部屋で2泊、承っております",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +181,7 @@
       "response": {
         "text": "はい",
         "audio": "hotel-check-in.nights.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「泊」是晚：1泊（いっぱく）、2泊（にはく）、3泊（さんぱく）。「お間違いない」是確認沒錯。房型也可能一起確認，「シングル」是單人房，「ツイン」是兩張床。對的話說「はい」。",
@@ -205,7 +206,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "パスポートを拝見してもよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -216,7 +217,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートお願いできますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -227,7 +228,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートを一度お預かりしてもよろしいでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -275,7 +276,7 @@
       "response": {
         "text": "はい、どうぞ",
         "audio": "hotel-check-in.passport.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「拝見」是看，「お預かり」是先交給櫃台一下。日本的旅館通常會請外國旅客出示護照並影印，細節依規定與旅館不同，以現場說明為準。",
@@ -301,7 +302,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらにご記入をお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -312,7 +313,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お名前とご住所、こちらにお願いします",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -323,7 +324,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "こちらの宿泊カードにご記入いただけますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -371,7 +372,7 @@
       "response": {
         "text": "はい",
         "audio": "hotel-check-in.registration-card.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ご記入」是填寫，「宿泊カード」是住宿登記卡，通常要寫名字、地址、電話。填完交回櫃台。",
@@ -396,7 +397,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払いはこちらの機械でお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -428,7 +429,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは先にお願いしております",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -460,7 +461,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは現金とカード、どちらになさいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -529,7 +530,7 @@
       "response": {
         "text": "カードで",
         "audio": "hotel-check-in.payment.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "在付款機上選擇信用卡或現金，「クレジット」就是信用卡。選信用卡後，依提示插卡或感應；選現金後，投入足額金額，再取回找零和收據。「先にお願いしております」是要先付款；有的旅館入住時先付，有的退房時再付。部分城市另收住宿稅。",
@@ -552,7 +553,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "朝食はご利用になりますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -563,7 +564,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "朝食はお付けしますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -574,7 +575,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "朝食はいかがなさいますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -613,7 +614,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "hotel-check-in.breakfast.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「朝食」是早餐，「お付けします」是加上。要就說「お願いします」，不用說「大丈夫です」。早餐的地點和時間通常會接著說明。",

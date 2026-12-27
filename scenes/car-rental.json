@@ -18,6 +18,7 @@
     "zh-Hans": "取车时柜台会问的七件事",
     "en": "Seven things the counter asks when you pick up a car"
   },
+  "clerk": "car rental agent at the counter",
   "questions": [
     {
       "id": "car-rental.reservation",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご予約のお名前をお願いします。",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご予約番号をお願いできますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご予約のお名前を頂戴できますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "予約の画面はこちらです",
         "audio": "car-rental.reservation.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ご予約」是預約，「お名前」是名字，「番号」是號碼。報上名字，或給櫃台看手機上的預約畫面。",
@@ -118,7 +119,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "免許証を拝見してもよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -129,7 +130,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "国際免許証とパスポートをお願いします。",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -140,7 +141,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "免許証と翻訳文はお持ちですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -179,7 +180,7 @@
       "response": {
         "text": "はい、こちらです",
         "audio": "car-rental.licence.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「免許証」是駕照，「国際免許証」是國際駕照，「翻訳文」是日文譯本。要帶哪些文件才能在日本開車，依發照國家或地區不同，以官方公告和租車公司的說明為準。",
@@ -206,7 +207,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "補償はどうされますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -234,7 +235,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "免責補償にはご加入されますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -317,7 +318,7 @@
       "response": {
         "text": "これでお願いします",
         "audio": "car-rental.coverage.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「免責補償」是出事時減免你自付金額的方案，「NOC」是車子修理期間的營業損失。方案名稱、內容和價格各家租車公司不同，以櫃台說明為準。看不懂可以指著方案說「これでお願いします」。",
@@ -340,7 +341,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ETCカードはお持ちですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -351,7 +352,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ETCカードのお貸し出しはご利用になりますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -362,7 +363,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ETCカード、お付けしますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -401,7 +402,7 @@
       "response": {
         "text": "持っていません。お願いします／大丈夫です",
         "audio": "car-rental.etc-card.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ETCカード」是在高速公路收費站自動扣過路費的卡。沒有自己的卡又要走高速，就說「持っていません。お願いします」；不用就說「大丈夫です」。",
@@ -424,7 +425,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お車の傷を一緒に確認させてください。",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -452,7 +453,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ほかに気になる傷はございますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -480,7 +481,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "よろしければ、こちらにサインをお願いします。",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -536,7 +537,7 @@
       "response": {
         "text": "大丈夫です",
         "audio": "car-rental.damage-check.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「傷」是刮痕或凹痕。單子上標「×」的是原本就有的傷。發現沒標到的傷，先指給店員看；沒問題就說「大丈夫です」再簽名。",
@@ -561,7 +562,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご返却の際は、ガソリンを満タンにしてお戻しください。",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -572,7 +573,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "満タン返しでお願いします。",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -583,7 +584,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "返却前に近くのスタンドで給油をお願いします。",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -622,7 +623,7 @@
       "response": {
         "text": "わかりました",
         "audio": "car-rental.full-tank.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「満タン」是加滿，「ガソリン」是汽油，「スタンド」是加油站，「返却」是還車。聽懂就說「わかりました」。",
@@ -645,7 +646,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご返却は三日の午後五時でよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -656,7 +657,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "返却時間はお間違いないですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -670,7 +671,7 @@
           "readAs": {
             "何時": "なんじ"
           },
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -709,7 +710,7 @@
       "response": {
         "text": "はい、大丈夫です",
         "audio": "car-rental.return-time.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「返却」「お戻り」是還車。「三日」是三號，不是三天。時間對就說「はい、大丈夫です」。",

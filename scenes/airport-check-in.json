@@ -18,6 +18,7 @@
     "zh-Hans": "值机时地勤会问的六件事",
     "en": "Six things the agent asks at check-in"
   },
+  "clerk": "airline check-in agent at the counter",
   "questions": [
     {
       "id": "airport-check-in.passport",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "パスポートをお願いします。",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートを拝見してもよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートとご予約の控えをお願いします。",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "はい、お願いします",
         "audio": "airport-check-in.passport.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「パスポート」是護照，「拝見」是看一下。「ご予約の控え」是訂位確認，可以給地勤看手機畫面。",
@@ -120,7 +121,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お預けになるお荷物はございますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -131,7 +132,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お預けのお荷物は何個ですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -142,7 +143,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お荷物はお預けになりますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -181,7 +182,7 @@
       "response": {
         "text": "一つです／ありません",
         "audio": "airport-check-in.checked-bags.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「預ける」是託運，「お荷物」是行李。要託運就說件數，例如「一つです」；沒有就說「ありません」。",
@@ -208,7 +209,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お荷物の中に、モバイルバッテリーやライターは入っていませんか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -219,7 +220,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "リチウム電池やスプレー缶などは入っておりませんか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -230,7 +231,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "預けるお荷物に、モバイルバッテリーは入っていませんか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -269,7 +270,7 @@
       "response": {
         "text": "入っていません／入っています",
         "audio": "airport-check-in.dangerous-goods.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「入っていませんか」是否定問句，回「はい」是「對，沒有放」，很容易答反。直接說「入っていません」（沒有）或「入っています」（有）。哪些東西能託運、能帶上飛機，依航空公司和規定不同，以現場說明和官方公告為準。有的話照地勤的指示處理。",
@@ -294,7 +295,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "壊れ物や貴重品は入っていませんか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -305,7 +306,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "割れ物は入っていますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -319,7 +320,7 @@
           "readAs": {
             "中": "なか"
           },
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -358,7 +359,7 @@
       "response": {
         "text": "ありません／あります",
         "audio": "airport-check-in.fragile.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「壊れ物」「割れ物」是易碎品，「貴重品」是錢、電子產品這類貴重物品。這句有時用否定問法「入っていませんか」，回「はい」是「對，沒有」；直接說「ありません」或「あります」比較清楚。",
@@ -381,7 +382,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お座席は窓側と通路側、どちらがよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -392,7 +393,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お席のご希望はございますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -403,7 +404,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お座席のご希望、窓側と通路側どちらになさいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -442,7 +443,7 @@
       "response": {
         "text": "窓側で／どちらでも大丈夫です",
         "audio": "airport-check-in.seat.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「窓側」是靠窗，「通路側」是靠走道。沒有偏好就說「どちらでも大丈夫です」。",
@@ -465,7 +466,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "12番搭乗口から、10時5分にご搭乗開始です。",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -500,7 +501,7 @@
           "readAs": {
             "搭乗口": "とうじょうぐち"
           },
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -532,7 +533,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "出発の20分前までに、12番搭乗口へお越しください。",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -601,7 +602,7 @@
       "response": {
         "text": "12番ですね、わかりました",
         "audio": "airport-check-in.gate.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「搭乗口」「ゲート」是登機門，「搭乗開始」是開始登機的時間，不是起飛時間。「座席」是座位，「便名」是航班號碼。登機門偶爾會改，到機場內再看一次顯示板。",

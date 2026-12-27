@@ -18,6 +18,7 @@
     "zh-Hans": "点一杯咖啡会被问的六件事",
     "en": "Six things you are asked when ordering a coffee"
   },
+  "clerk": "cafe barista at the register",
   "questions": [
     {
       "id": "cafe.seat-first",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お席はお決まりですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "先にお席の確保をお願いします",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お席、お取りいただいてますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "まだです／取ってあります",
         "audio": "cafe.seat-first.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お席」是座位。人多的時候會請你先找好位子再點。這裡的「お決まり」問的是位子，不是點餐。還沒找就說「まだです」。",
@@ -117,7 +118,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "店内でご利用ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -128,7 +129,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お持ち帰りでよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -139,7 +140,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "テイクアウトですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -178,7 +179,7 @@
       "response": {
         "text": "店内で／持ち帰りで",
         "audio": "cafe.eat-in.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「店内」是在店裡喝，「お持ち帰り」「テイクアウト」是外帶。回「店内で」或「持ち帰りで」。",
@@ -201,7 +202,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ホットとアイス、どちらになさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -212,7 +213,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "温かいのと冷たいの、どちらがよろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -223,7 +224,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "アイスでよろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -261,11 +262,8 @@
       ],
       "response": {
         "text": "ホットで／アイスで",
-        "readAs": {
-          "／": "。"
-        },
         "audio": "cafe.hot-or-iced.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ホット」「温かいの」是熱的，「アイス」「冷たいの」是冰的。回「ホットで」或「アイスで」。",
@@ -288,7 +286,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "サイズはいかがなさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -299,7 +297,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "サイズはMでよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -310,7 +308,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "SとMがございますが、どちらになさいますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -348,8 +346,11 @@
       ],
       "response": {
         "text": "Mで",
+        "readAs": {
+          "M": "エム"
+        },
         "audio": "cafe.size.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「サイズ」是杯子大小。尺寸名稱各店不同，聽不懂就指著菜單上的杯子說「これで」。",
@@ -374,7 +375,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ミルクとお砂糖はお使いになりますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -385,7 +386,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ガムシロップとミルクはお付けしますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -396,7 +397,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "シロップはご利用ですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -435,7 +436,7 @@
       "response": {
         "text": "大丈夫です／お願いします",
         "audio": "cafe.milk-and-syrup.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ミルク」在這裡是小杯的奶精，「ガムシロップ」「シロップ」是液體糖漿，冰飲多半用它。不用說「大丈夫です」。",
@@ -460,7 +461,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "アイスカフェラテでお待ちのお客様",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -471,7 +472,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "12番でお待ちのお客様、お待たせしました",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -482,7 +483,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "アイスカフェラテのお客様、お待たせいたしました",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -521,7 +522,7 @@
       "response": {
         "text": "はい",
         "audio": "cafe.pickup.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「〜でお待ちのお客様」是在叫等某樣東西的客人，前面是飲料名或號碼。聽到自己的就舉手說「はい」去拿。有的店會給取餐呼叫器，響了再去拿。",
@@ -697,6 +698,9 @@
           {
             "id": "medium",
             "text": "Mで",
+            "readAs": {
+              "M": "エム"
+            },
             "meaning": {
               "zh-Hant": "M 杯",
               "zh-Hans": "M 杯",
@@ -717,6 +721,9 @@
           {
             "id": "medium",
             "text": "Mで",
+            "readAs": {
+              "M": "エム"
+            },
             "meaning": {
               "zh-Hant": "M 杯",
               "zh-Hans": "M 杯",
@@ -732,6 +739,9 @@
           {
             "id": "small",
             "text": "Sで",
+            "readAs": {
+              "S": "エス"
+            },
             "meaning": {
               "zh-Hant": "S 杯",
               "zh-Hans": "S 杯",
@@ -797,6 +807,9 @@
           {
             "id": "medium",
             "text": "Mで",
+            "readAs": {
+              "M": "エム"
+            },
             "meaning": {
               "zh-Hant": "M 杯",
               "zh-Hans": "M 杯",

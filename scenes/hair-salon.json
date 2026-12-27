@@ -18,6 +18,7 @@
     "zh-Hans": "剪头发时发型师会问的七件事",
     "en": "Seven things the stylist asks during a haircut"
   },
+  "clerk": "hairdresser",
   "questions": [
     {
       "id": "hair-salon.name",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご予約のお名前をお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お名前お伺いしてもよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご予約のお名前を伺ってもよろしいでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "ワンです",
         "audio": "hair-salon.name.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ご予約のお名前」是預約時用的名字。說名字加「です」，也可以給他看預約畫面。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "本日はどうされますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "今日はどんな感じにしますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +142,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "本日はカットのみでよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +181,7 @@
       "response": {
         "text": "カットだけでお願いします",
         "audio": "hair-salon.menu.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「カット」是剪髮，「のみ」是只有。只剪就說「カットだけでお願いします」。想要的髮型最好給他看照片，說「こんな感じで」。",
@@ -209,7 +210,7 @@
           "readAs": {
             "切り": "きり"
           },
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -220,7 +221,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "どれくらい短くしましょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -231,7 +232,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "長さは揃えるくらいでいいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -270,7 +271,7 @@
       "response": {
         "text": "3センチくらいでお願いします",
         "audio": "hair-salon.length.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「長さ」是長度，「揃える」是只修齊、長度不太變。說「3センチくらいで」或「揃えるだけで」。剪錯不好救，最好配照片或用手比位置。",
@@ -296,7 +297,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "前髪はどうしますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -307,7 +308,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "前髪も切りますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -318,7 +319,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "前髪の長さはどのくらいにしますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -357,7 +358,7 @@
       "response": {
         "text": "そのままで／眉くらいで",
         "audio": "hair-salon.bangs.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「前髪」是瀏海。不剪說「そのままで」，要剪到眉毛說「眉くらいで」。",
@@ -382,7 +383,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "量はすきますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -393,7 +394,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "毛量、少し軽くしますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -404,7 +405,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "量は減らしても大丈夫ですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -442,11 +443,8 @@
       ],
       "response": {
         "text": "少しお願いします／そのままで",
-        "readAs": {
-          "／": "。"
-        },
         "audio": "hair-salon.thinning.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「量」「毛量」是頭髮的量，「すく」「軽くする」「減らす」都是打薄。要就說「少しお願いします」，不要說「そのままで」。",
@@ -472,7 +470,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お湯加減いかがですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -483,7 +481,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "熱くないですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -494,7 +492,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お湯の温度は大丈夫ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -533,7 +531,7 @@
       "response": {
         "text": "大丈夫です",
         "audio": "hair-salon.water-temperature.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お湯加減」是水溫，「熱くないですか」是問會不會太燙。沒問題說「大丈夫です」，太燙說「ちょっと熱いです」。洗頭時也常問「かゆいところはございませんか」，是問有沒有哪裡癢。",
@@ -558,7 +556,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "後ろ、こんな感じでいかがですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -569,7 +567,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "長さ、大丈夫そうですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -580,7 +578,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "気になるところはございますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -619,7 +617,7 @@
       "response": {
         "text": "大丈夫です／もう少し短くしてください",
         "audio": "hair-salon.finish.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "設計師會拿鏡子給你看後面，確認長度。可以就說「大丈夫です」，想再短一點說「もう少し短くしてください」。",

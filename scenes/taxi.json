@@ -18,6 +18,7 @@
     "zh-Hans": "坐出租车时司机会问的七件事",
     "en": "Seven things the driver asks on a taxi ride"
   },
+  "clerk": "taxi driver",
   "questions": [
     {
       "id": "taxi.luggage",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お荷物はトランクにお入れしますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "トランク開けますね、お荷物入れましょうか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "スーツケースは後ろに積みましょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "taxi.luggage.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「トランク」是後車廂，「お荷物」是行李。要放就說「お願いします」，自己拿著就說「大丈夫です」。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "どちらまでですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "どちらまで行かれますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,11 +142,14 @@
           "role": "review",
           "speaker": "clerk",
           "text": "行き先はどちらでしょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
-          "audio": "taxi.destination.p3.mp3"
+          "audio": "taxi.destination.p3.mp3",
+          "readAs": {
+            "行き先": "いきさき"
+          }
         }
       ],
       "choices": [
@@ -180,7 +184,7 @@
       "response": {
         "text": "ここまでお願いします",
         "audio": "taxi.destination.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「どちらまで」是問到哪裡，不是「どちらから」（從哪裡來）。給司機看手機地圖或寫好的地址，說「ここまでお願いします」。用叫車 App 先設好目的地的話，司機通常不會再問。",
@@ -206,7 +210,7 @@
           "role": "first",
           "speaker": "register",
           "text": "シートベルトをお締めください。",
-          "voice": "Leda",
+          "voice": "advisor-5",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -217,7 +221,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ベルトお願いしますね。",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -228,7 +232,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "後ろの席もシートベルトの着用をお願いいたします。",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -267,7 +271,7 @@
       "response": {
         "text": "はい",
         "audio": "taxi.seatbelt.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「シートベルト」是安全帶，「締める」是繫上。後座也會被提醒。繫好之後說「はい」就好。",
@@ -290,7 +294,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "高速を使ってもよろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -301,7 +305,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "高速乗りますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -312,7 +316,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "高速道路を使うと早いですが、どうされますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -354,7 +358,7 @@
           "下": "した"
         },
         "audio": "taxi.highway.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「高速」是高速公路，不是開快。走高速通常比較快，但要另外付過路費。這裡回「大丈夫です」意思不清楚：要走就說「お願いします」，不走就說「下の道でお願いします」（走一般道路）。",
@@ -377,7 +381,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "このあたりでよろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -388,7 +392,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "こちらで大丈夫ですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -399,7 +403,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ここで停めてもよろしいでしょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -438,7 +442,7 @@
       "response": {
         "text": "ここで大丈夫です",
         "audio": "taxi.stop-here.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「このあたり」是這附近，「よろしいですか」是問可不可以。可以就說「ここで大丈夫です」，想再往前一點就說「もう少し先でお願いします」。",
@@ -461,7 +465,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払いは後ろの画面でお願いします。",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -493,7 +497,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは現金ですか、カードですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -594,7 +598,7 @@
       "response": {
         "text": "カードで",
         "audio": "taxi.payment.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "後座的螢幕可以自己選付款方式。「クレジットカード」「カード」是信用卡，選了之後依提示感應或插卡；「現金」是付現，把錢交給司機。司機開口問的話，說「カードで」就好。",
@@ -622,7 +626,7 @@
           "readAs": {
             "入用": "いりよう"
           },
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -633,7 +637,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "レシートお出ししますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -644,7 +648,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "領収書、要りますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -683,7 +687,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "taxi.receipt.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「領収書」「レシート」都是收據。要就說「お願いします」，不用就說「大丈夫です」。",
