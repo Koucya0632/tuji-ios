@@ -11,59 +11,25 @@ struct ScreenMockView: View {
     var correctId: String?
     var onTap: ((String) -> Void)?
 
-    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(verbatim: self.screen.heading)
-                .font(.tujiBodySm(.strong))
-                .foregroundStyle(.tujiMachineFace)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(.tujiMachineBar)
-            VStack(alignment: .leading, spacing: 10) {
-                if let detail = self.screen.detail {
-                    Text(verbatim: detail)
-                        .font(.tujiBody(.strong))
-                        .foregroundStyle(.tujiMachineBezel)
-                }
-                LazyVGrid(columns: self.columns, spacing: 10) {
-                    ForEach(self.screen.buttons, id: \.choiceId) { button in
-                        self.machineButton(button)
-                    }
-                }
+        MachineFace(title: self.screen.heading) {
+            if let detail = self.screen.detail {
+                Text(verbatim: detail)
+                    .font(.tujiBody(.strong))
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(14)
+            MachineKeys(items: self.screen.buttons) { button in
+                let isCorrect = self.correctId == button.choiceId
+                let isTried = self.tried.contains(button.choiceId)
+                Button { self.onTap?(button.choiceId) } label: {
+                    MachineKey(text: button.text, look: isCorrect ? .lit : isTried ? .wrong : .plain)
+                }
+                .buttonStyle(StageStill())
+                .allowsHitTesting(self.onTap != nil && !isTried && self.correctId == nil)
+                .accessibilityLabel(Text(verbatim: button.text))
+                .accessibilityValue(isTried ? Text("答錯") : isCorrect ? Text("正確") : Text(verbatim: ""))
+            }
         }
-        .background(.tujiMachineFace)
-        .padding(12)
-        .background(.tujiMachineBezel)
-    }
-
-    private func machineButton(_ button: ScreenMock.Button) -> some View {
-        let isCorrect = self.correctId == button.choiceId
-        let isTried = self.tried.contains(button.choiceId)
-        return Button {
-            self.onTap?(button.choiceId)
-        } label: {
-            Text(verbatim: button.text)
-                .font(.tujiBody(.strong))
-                .foregroundStyle(isCorrect ? .tujiPaper : .tujiMachineBezel)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, minHeight: 64)
-                .padding(.horizontal, Space.s1)
-                .background(isCorrect ? .tujiInk : .tujiMachineFace)
-                .overlay(Rectangle().strokeBorder(.tujiMachineEdge, lineWidth: 1))
-                .overlay(Rectangle().strokeBorder(
-                    isTried ? .tujiAlert : isCorrect ? .tujiAccumulation : .clear,
-                    lineWidth: 3
-                ))
-        }
-        .buttonStyle(.plain)
-        .allowsHitTesting(self.onTap != nil && !isTried && self.correctId == nil)
-        .accessibilityLabel(Text(verbatim: button.text))
-        .accessibilityValue(isTried ? Text("答錯") : isCorrect ? Text("正確") : Text(verbatim: ""))
     }
 }
 

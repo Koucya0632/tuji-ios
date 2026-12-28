@@ -73,6 +73,8 @@ extension Color {
 
     /// Errors, deletion, destructive actions, review rejection.
     static let tujiAlert = Color(hex: 0xD8452B)
+    /// The same said in words: `tujiAlert` is too light on paper for small text.
+    static let tujiAlertDeep = Color(hex: 0xB5341D)
 
     // MARK: - 遮罩
 
@@ -192,6 +194,10 @@ extension ShapeStyle where Self == Color {
 
     static var tujiAlert: Color {
         .tujiAlert
+    }
+
+    static var tujiAlertDeep: Color {
+        .tujiAlertDeep
     }
 
     static var tujiScrim: Color {

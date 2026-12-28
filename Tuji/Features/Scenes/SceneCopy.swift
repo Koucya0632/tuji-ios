@@ -157,34 +157,27 @@ struct SceneSegments: View {
     }
 
     let segments: [Segment]
-    var onInk = false
-    var height: CGFloat = 4
     var spacing: CGFloat = 3
 
     var body: some View {
         HStack(spacing: self.spacing) {
             ForEach(Array(self.segments.enumerated()), id: \.offset) { _, segment in
-                Rectangle().fill(self.color(segment)).frame(height: self.height)
+                Rectangle().fill(self.color(segment)).frame(height: 4)
             }
         }
         .accessibilityHidden(true)
     }
 
     private func color(_ segment: Segment) -> Color {
-        switch (segment, self.onInk) {
-        case (.done, false): .tujiAccumulation
-        case (.done, true): .tujiAccumulationSoft
-        case (.current, _): .tujiCurrent
-        case (.todo, false): .tujiPaper3
-        case (.todo, true): .tujiPaper.opacity(0.2)
+        switch segment {
+        case .done: .tujiAccumulation
+        case .current: .tujiCurrent
+        case .todo: .tujiPaper3
         }
     }
 
-    init(practised: [Bool], onInk: Bool = false, height: CGFloat = 4, spacing: CGFloat = 3) {
+    init(practised: [Bool]) {
         self.segments = practised.map { $0 ? .done : .todo }
-        self.onInk = onInk
-        self.height = height
-        self.spacing = spacing
     }
 
     init(segments: [Segment], spacing: CGFloat = 3) {
@@ -204,12 +197,6 @@ struct SceneSpeakerTag: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 1)
             .background(.tujiPaper2)
-    }
-}
-
-extension PracticeScene {
-    func practised(in book: SceneProgressBook) -> [Bool] {
-        self.counted(in: book).map { book.progress($0.id).stage != .new }
     }
 }
 

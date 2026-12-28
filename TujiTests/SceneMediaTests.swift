@@ -59,7 +59,6 @@ struct SceneMediaTests {
         #expect(places.spots == [UnitPoint(x: 0.4, y: 0.5), UnitPoint(x: 0.6, y: 0.7)])
         #expect(places.propWidth == 0.1)
         #expect(places.counterEdge == 0.55)
-        #expect(places.cardSpot == UnitPoint(x: 0.5, y: 0.72))
 
         let media = SceneMedia(backdrops: ["bg-new": places])
         #expect(media.backdrop("bg-new") == places)

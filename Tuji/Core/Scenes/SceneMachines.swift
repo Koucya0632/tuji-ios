@@ -96,7 +96,8 @@ nonisolated struct MachineControl: Hashable, Identifiable {
 
     let action: MachineAction
     let role: Role
-    var isPrimary = false
+    /// The one of several that is open now.
+    var isSelected = false
     var isEnabled = true
 
     var id: MachineAction {
@@ -232,11 +233,7 @@ nonisolated struct Payment: Hashable {
                 headline: "お支払い方法を選択してください",
                 info: "お買上げ 1 点　合計 \(yen(self.total))",
                 buttons: [
-                    MachineControl(
-                        action: .choose(.card),
-                        role: .onScreen("クレジットカード"),
-                        isPrimary: true
-                    ),
+                    MachineControl(action: .choose(.card), role: .onScreen("クレジットカード")),
                     MachineControl(action: .choose(.cash), role: .onScreen("現金"))
                 ]
             )
@@ -254,7 +251,7 @@ nonisolated struct Payment: Hashable {
                 headline: "現金を入れてください",
                 info: "合計 \(yen(self.total))　お預り \(yen(self.inserted))\n\(balance)",
                 buttons: (short <= 0
-                    ? [MachineControl(action: .settle, role: .onScreen("精算する"), isPrimary: true)]
+                    ? [MachineControl(action: .settle, role: .onScreen("精算する"))]
                     : []) + [back],
                 hardware: [100, 500, 1000].map {
                     MachineControl(action: .insert(yen: $0), role: .hardware(.coinSlot(yen: $0)))
@@ -265,7 +262,7 @@ nonisolated struct Payment: Hashable {
             return MachineScreen(
                 headline: cash ? "おつりとレシートをお取りください" : "レシートをお取りください",
                 paper: "お買上げ明細\n\(self.item)　\(yen(self.total))\n"
-                    + (cash ? "お預り　\(yen(self.inserted))\nおつり　\(yen(self.change))" : "クレジット"),
+                    + (cash ? "お預り　\(yen(self.inserted))\nおつり　\(yen(self.change))" : "クレジット　\(yen(self.total))"),
                 hardware: [MachineControl(action: .take, role: .hardware(.tray(withChange: cash)))]
             )
         case .done:
@@ -294,7 +291,7 @@ nonisolated struct AgeConfirm: Hashable {
                 headline: "年齢確認",
                 info: "お酒をご購入のお客様へ\n20歳以上ですか？",
                 buttons: [
-                    MachineControl(action: .answerAge(.yes), role: .onScreen("はい"), isPrimary: true),
+                    MachineControl(action: .answerAge(.yes), role: .onScreen("はい")),
                     MachineControl(action: .answerAge(.no), role: .onScreen("いいえ")),
                     MachineControl(action: .answerAge(.cancel), role: .onScreen("取消"))
                 ]
@@ -372,7 +369,7 @@ nonisolated struct FoodTicket: Hashable {
                 headline: "ご購入内容の確認",
                 info: "\(item.name) × 1　\(yen(item.price))",
                 buttons: [
-                    MachineControl(action: .payDishInCash, role: .onScreen("現金で支払う"), isPrimary: true),
+                    MachineControl(action: .payDishInCash, role: .onScreen("現金で支払う")),
                     MachineControl(action: .back, role: .onScreen("戻る"))
                 ]
             )
@@ -383,7 +380,7 @@ nonisolated struct FoodTicket: Hashable {
                 headline: "現金を入れてください",
                 info: "合計 \(yen(price))　お預り \(yen(self.inserted))"
                     + (enough ? "\nおつり \(yen(self.inserted - price))" : "\n不足 \(yen(price - self.inserted))"),
-                buttons: enough ? [MachineControl(action: .issueTicket, role: .onScreen("発券する"), isPrimary: true)] : [],
+                buttons: enough ? [MachineControl(action: .issueTicket, role: .onScreen("発券する"))] : [],
                 hardware: enough ? [] : [MachineControl(
                     action: .insert(yen: 1000),
                     role: .hardware(.coinSlot(yen: 1000))
@@ -467,7 +464,7 @@ nonisolated struct Kiosk: Hashable {
                 headline: "ご注文内容の確認",
                 info: "\(line)\n合計 \(yen(self.total(index)))",
                 buttons: [
-                    MachineControl(action: .confirmOrder, role: .onScreen("注文する"), isPrimary: true),
+                    MachineControl(action: .confirmOrder, role: .onScreen("注文する")),
                     MachineControl(action: .back, role: .onScreen("戻る"))
                 ]
             )
@@ -548,12 +545,12 @@ nonisolated struct OrderTablet: Hashable {
             let item = Self.items[self.category] ?? ("", 0)
             return MachineScreen(
                 headline: "メニュー",
-                info: "\(self.category.rawValue)　／　注文かご \(self.quantity) 点",
+                info: "\(self.category.rawValue)　注文かご \(self.quantity) 点",
                 buttons: TabletCategory.allCases.map {
                     MachineControl(
                         action: .pickCategory($0),
                         role: .onScreen($0.rawValue),
-                        isPrimary: $0 == self.category
+                        isSelected: $0 == self.category
                     )
                 } + [MachineControl(
                     action: .addToCart,
@@ -572,7 +569,7 @@ nonisolated struct OrderTablet: Hashable {
                         role: .onScreen("数量を増やす"),
                         isEnabled: self.quantity < Self.maxCount
                     ),
-                    MachineControl(action: .review, role: .onScreen("注文内容を確認"), isPrimary: true)
+                    MachineControl(action: .review, role: .onScreen("注文内容を確認"))
                 ]
             )
         case .confirm:
@@ -581,7 +578,7 @@ nonisolated struct OrderTablet: Hashable {
                 headline: "この内容で注文しますか？",
                 info: "\(item.name) × \(self.quantity)　\(yen(item.price * self.quantity))",
                 buttons: [
-                    MachineControl(action: .placeOrder, role: .onScreen("注文する"), isPrimary: true),
+                    MachineControl(action: .placeOrder, role: .onScreen("注文する")),
                     MachineControl(action: .back, role: .onScreen("戻る"))
                 ]
             )

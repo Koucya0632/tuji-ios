@@ -77,7 +77,7 @@ struct ConversationStage<Line: View>: View {
             )
             let canvas = ConversationStageLayout.canvas(for: self.pose, in: frame)
             ZStack(alignment: .topLeading) {
-                StageBackdropView(background: self.background, props: [], media: self.media)
+                StageBackdropView(background: self.background, media: self.media)
                 Image(self.pose.imageName)
                     .resizable()
                     .scaledToFit()
