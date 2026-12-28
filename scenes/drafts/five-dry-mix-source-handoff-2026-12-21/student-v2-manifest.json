@@ -1,0 +1,1461 @@
+{
+  "source": "../draft-v8.json",
+  "source_sha256": "782280b0c1279488dd28efe6e4b5109eeaa68d5428996c2ca898f0cefdcf49c5",
+  "status": "v2 candidates only; no listening, native review, App or final mix approval",
+  "excluded": [
+    "au-bank-account.tfn: ATO direct access pending"
+  ],
+  "jobs": [
+    {
+      "question": "au-university-enrolment.student-number",
+      "role": "p1",
+      "text": "What’s your student number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.student-number.p1.mp3",
+      "sha256": "08e2faf067593a92d070b98c6b64a5f38a1bdeab37adbf8403fa1c6fbbd023eb",
+      "seconds": 1.584,
+      "source_v1_sha256": "86b9e957d7cf6dd8e2e4dbe59d15d9ff4294231919c5c1b009cc95d6ec666414",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.student-number",
+      "role": "p2",
+      "text": "Could I have your student ID number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.student-number.p2.mp3",
+      "sha256": "b1168168ea57becd0af46058e74252f75e1a66fd0a8fab139d53d1d99dba400d",
+      "seconds": 2.184,
+      "source_v1_sha256": "568f7a4d42408bdce5074aa20e2ee50c8ea9ed04f32de643a709a6c5f5eee80a",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.student-number",
+      "role": "p3",
+      "text": "Can you tell me your student number, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.student-number.p3.mp3",
+      "sha256": "fcf42599358f5c19c05a7240841ae59487f4549fc08a146b13b85f0a4ba78d6f",
+      "seconds": 2.184,
+      "fast_mix": {
+        "file": "au-university-enrolment.student-number.p3-fast-mix.mp3",
+        "sha256": "5b52f33488d1b1ce5edec465c9a631c3192c16e1dc44df77f704792fcd40cd76",
+        "seconds": 2.592,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "0b0ea6f5bc95ee04d891e1beceb83a5d4ab2a6632dd179a9e7b2be7933d8d8f6",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.student-number",
+      "role": "response",
+      "text": "It’s 482731.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-university-enrolment.student-number.response.mp3",
+      "sha256": "55902c444dc8bdee0e8328822f1303f914cea897b3ae1ba6ceb55f9d81b1018f",
+      "seconds": 3.384,
+      "source_v1_sha256": "d269fbacafaaa6681d051d26478670a0d1aa71490fa08807ab13d0461ab137d6",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.enrolment-proof",
+      "role": "p1",
+      "text": "Can I see your proof of enrolment?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.enrolment-proof.p1.mp3",
+      "sha256": "eceb7f2da5b48e059ef67b711f64c3d0a3d7fdce3ac50654e5fc0fe5050c66a6",
+      "seconds": 1.968,
+      "source_v1_sha256": "ae6a728c0570d3fd3f2788d76fb27fb7592d29d8a9328d1ec75451396aea6b4c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.enrolment-proof",
+      "role": "p2",
+      "text": "Could you show me your proof of enrolment?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.enrolment-proof.p2.mp3",
+      "sha256": "8e4fc8a457ad4ddb45869fc8145c5d57e162da5bc50f37c1c8c54265c40b036c",
+      "seconds": 2.208,
+      "source_v1_sha256": "ee488634211bc82a5c938ce144729a75573f1ed5eab88d0eb834d35ca5725e39",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.enrolment-proof",
+      "role": "p3",
+      "text": "May I have a look at your proof of enrolment?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.enrolment-proof.p3.mp3",
+      "sha256": "2f3d71267ba2e85407f3f5af6672ca264d61d7e585c3d17f79b01805f41f6827",
+      "seconds": 2.208,
+      "fast_mix": {
+        "file": "au-university-enrolment.enrolment-proof.p3-fast-mix.mp3",
+        "sha256": "41b19fee395c5a1251a9f6490390fef8cfaddd3a124452f50aad27ff024803db",
+        "seconds": 2.592,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "5c78945b97b7f28781e01729f9ce7feefc04d1a7bb9e717c65256b2f6fdee9eb",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.enrolment-proof",
+      "role": "response",
+      "text": "Here it is.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-university-enrolment.enrolment-proof.response.mp3",
+      "sha256": "2cda551765dd1c5565381bbe28d483b88eedda63fb361ee312401c4373abd3af",
+      "seconds": 1.104,
+      "source_v1_sha256": "2fe5a99079b7c993678a889d0d37fa01a13d6cd80d1047e145cd1717cdf54522",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.photo",
+      "role": "p1",
+      "text": "We’ll take your photo for your student card now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.photo.p1.mp3",
+      "sha256": "63fd55e5c4cba2ce1e638f91b4d950f9321acec19cd2930b0b457be9b52accff",
+      "seconds": 2.568,
+      "source_v1_sha256": "c71481383a3708d90b3c86ee8b809f574352b2ca3977423d153a72562f29a087",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.photo",
+      "role": "p2",
+      "text": "We’re going to take your student card photo now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.photo.p2.mp3",
+      "sha256": "d108a0889f796ea4a0b7058f2375acd15a1701028ecc738954228702f904dfdd",
+      "seconds": 2.736,
+      "source_v1_sha256": "56df4b24ba53ffec4c53cfee9b666c15bb2f2b4b5a70b8c7842c01d6d1feb825",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.photo",
+      "role": "p3",
+      "text": "Let’s take the photo for your student card now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.photo.p3.mp3",
+      "sha256": "1028b3b533b0a89c8c2351f63aa9c44d6f440e3281cbf77e9716599980f74c38",
+      "seconds": 2.568,
+      "fast_mix": {
+        "file": "au-university-enrolment.photo.p3-fast-mix.mp3",
+        "sha256": "e2041be363186e0232771ba3f5af72e349f2262bfee8e139651b7e42b30b6dba",
+        "seconds": 2.88,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "f6d1dd212abdf784039922ff76287632f723c13c4b0f7955a9d4c4b1b6dc1b51",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.photo",
+      "role": "response",
+      "text": "Sure.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-university-enrolment.photo.response.mp3",
+      "sha256": "c4f1ad628d56ba6394a850aee1b4fb2a00e9a2a49f78e7382925e6151611789a",
+      "seconds": 0.576,
+      "source_v1_sha256": "d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.oshc",
+      "role": "p1",
+      "text": "Could you show me your OSHC details?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.oshc.p1.mp3",
+      "sha256": "0df44fb649354ec0bb2a90325ff58e1def0be689454a2548d827bfcfec8f98b7",
+      "seconds": 2.544,
+      "source_v1_sha256": "a68bb6425bdd3b30efa5c7a9c5a2a8c21c3f0969316c9aae3ca8ddd560c8fe9b",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.oshc",
+      "role": "p2",
+      "text": "Can I see your overseas student health cover details?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.oshc.p2.mp3",
+      "sha256": "bd4b22f1c5ea6ec1773676e7c7454a84a09db77eb40cde2ac88da532eaa77002",
+      "seconds": 3.024,
+      "source_v1_sha256": "014529ae84d60bc94c4552a5b15264db42143353aa451354d3380d68ae24dbad",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.oshc",
+      "role": "p3",
+      "text": "May I check your OSHC information?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.oshc.p3.mp3",
+      "sha256": "4cc1bcaec2fa9b4d9c52d062d627f1d0c42c46c3eb8e039b46c7fa776be83ce7",
+      "seconds": 2.784,
+      "fast_mix": {
+        "file": "au-university-enrolment.oshc.p3-fast-mix.mp3",
+        "sha256": "1a125d97714769e6d7db7b45aebc44bd521d7164dd8369f254118a67613ef36e",
+        "seconds": 3.072,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "05d836f9cb9940196b6f6654676b5a23f8a2ffa8847316d58d1aa39dae0e4575",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.oshc",
+      "role": "response",
+      "text": "Here are my OSHC details.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-university-enrolment.oshc.response.mp3",
+      "sha256": "b437a31fa81881c946084d6163aed85816c7da224c93f936ea7f933e1b9f9ce4",
+      "seconds": 1.968,
+      "source_v1_sha256": "affd4936eba4c59aa3856f396d91faeb0177e227da6ee94e8d83edd4f1c7b5dd",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.address",
+      "role": "p1",
+      "text": "What’s your address in Australia?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.address.p1.mp3",
+      "sha256": "3e43e49795e20bd95c4a5971d0f66b77d8121b07206253a1162345937cc41ff5",
+      "seconds": 2.016,
+      "source_v1_sha256": "55694720c046bf4dbbbd0cb136a530939d9d08e68f16691493bcd1cf3141a2e2",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.address",
+      "role": "p2",
+      "text": "Could you tell me your Australian address?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.address.p2.mp3",
+      "sha256": "698b945111826af4b6293e7855dc8c606f6f2ceb9768e13e80e28ef197e0167c",
+      "seconds": 2.256,
+      "source_v1_sha256": "c72e3addafb89ba78a208903bdf242c75296a0f2943adf2078ec0aa13a73a1d5",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.address",
+      "role": "p3",
+      "text": "Can I have your current address in Australia?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.address.p3.mp3",
+      "sha256": "7ef7bce822430bb4b3732eda26f60155f6e7f8077c9947079c24fef3d8dce160",
+      "seconds": 2.544,
+      "fast_mix": {
+        "file": "au-university-enrolment.address.p3-fast-mix.mp3",
+        "sha256": "e1395f97f6003e9f8af6f93d6f2d045dac1e79952f27d7ee46bbbf05ac49d947",
+        "seconds": 2.88,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "e647b51fa7c0362d683570bcfed26c113db6876ea7809e212f06e3d1a065d2ff",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.address",
+      "role": "response",
+      "text": "It’s on this form.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-university-enrolment.address.response.mp3",
+      "sha256": "4214edba3cf3ff37c97f3e0586a5f5a6ebb172693d29799ca7c221be19389af0",
+      "seconds": 1.656,
+      "source_v1_sha256": "208b9be908169b479d636c9630dcc299ef0b44482a33f123fd6b4710c77702a3",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.orientation",
+      "role": "p1",
+      "text": "Orientation starts at ten on Monday morning.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.orientation.p1.mp3",
+      "sha256": "a980397b0c0a2ac9961296b3223bf03322d11d396f8406f94bb4d78424d741ee",
+      "seconds": 3.024,
+      "source_v1_sha256": "97c6fd6e6bc964670149c3e6040dfed16f04b78d9d056f1eb7edd4aea44cf56d",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.orientation",
+      "role": "p2",
+      "text": "Your orientation begins at 10 a.m. on Monday.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.orientation.p2.mp3",
+      "sha256": "0c9601c8f751b87fc40581d2983463d729b74e1a2b277a56791e2d24a82dd0c4",
+      "seconds": 3.288,
+      "source_v1_sha256": "2753f8aa5cdb596f26fbd4486835396c721db009c4bf77a666b80520bbc56f4a",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.orientation",
+      "role": "p3",
+      "text": "The orientation starts Monday at ten in the morning.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-university-enrolment.orientation.p3.mp3",
+      "sha256": "03822176af80a764a3ea76e459042a742c6818acc4776aa2a61720ea8d5f6ead",
+      "seconds": 3.264,
+      "fast_mix": {
+        "file": "au-university-enrolment.orientation.p3-fast-mix.mp3",
+        "sha256": "049dedd84be6e0ba20ebb1c9717a8c397b063ef5965d300d867ae07b46c202b5",
+        "seconds": 3.456,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "50cb81ecc8c64e527849b15a6dec289389eb81e1d895c9896e5c5aed03c44117",
+      "gain_db": -4
+    },
+    {
+      "question": "au-university-enrolment.orientation",
+      "role": "response",
+      "text": "Monday at ten.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-university-enrolment.orientation.response.mp3",
+      "sha256": "e591be5e7e337c7a75a47719b8376b092a85023c4d53a07f9b5be3243fd43422",
+      "seconds": 1.128,
+      "source_v1_sha256": "cb03e7eeb903b5f4a6821599ed7bc88b7a512cb1176e598d016c011d31d67070",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.id-documents",
+      "role": "p1",
+      "text": "Could I see your passport and visa details?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.id-documents.p1.mp3",
+      "sha256": "363892b873c1c5fbefaa0e71c29a8d17968c9063a9ccf3bdeb70387bb874cc68",
+      "seconds": 2.496,
+      "source_v1_sha256": "ea2ce30fc7fca8ac30a646aee1067be752dc252ed0ecc59980f2a8dba595f524",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.id-documents",
+      "role": "p2",
+      "text": "Can you show me your passport and visa details?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.id-documents.p2.mp3",
+      "sha256": "1244900e54050ed4733ef329f2bfa1d458d68672d160b6183fcb8f0d18a5f8d8",
+      "seconds": 2.568,
+      "source_v1_sha256": "8c09a1e0df22655195449027a47db92271adf49aeddba8f22d711ebe78bef45c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.id-documents",
+      "role": "p3",
+      "text": "May I check your passport and visa information?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.id-documents.p3.mp3",
+      "sha256": "126e7cbf090c7c5729ebc50ea959ec489618773b4f12add450996f8c2341eb10",
+      "seconds": 2.664,
+      "fast_mix": {
+        "file": "au-bank-account.id-documents.p3-fast-mix.mp3",
+        "sha256": "39fc6a157b6da0c8362258cced186bcd48e719ef5b818d682a915f53d11ba8b7",
+        "seconds": 2.976,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "cb87c11ad413ab9b0801e4d8ba787241d902954b321b7c7396fc86a15168ad85",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.id-documents",
+      "role": "response",
+      "text": "Here they are.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-bank-account.id-documents.response.mp3",
+      "sha256": "8d7f53a5d03cafb15af0d052a7b0a38c5d8d68b5ab22336e1e3be513911b0b71",
+      "seconds": 1.608,
+      "source_v1_sha256": "ec3f187dfeea942c4ba1c206da6c9947fc43afb2d500ec65a43d3fc2c0aaf36c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.address",
+      "role": "p1",
+      "text": "What’s your Australian address?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.address.p1.mp3",
+      "sha256": "aaee3bc00a4e8fe26dc4c0a36f801839bf337b1960adb47b8715cc6b48989dfe",
+      "seconds": 1.944,
+      "source_v1_sha256": "d39aa43927e8aee8be46bd41093b70b70fabf347ab77da7f8ca6ff8b36b230b9",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.address",
+      "role": "p2",
+      "text": "Could you give me your address in Australia?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.address.p2.mp3",
+      "sha256": "17e79de3fdc2fe426cf8f13ce1539117cd1d54b677e61b27f85d60fe28036bdf",
+      "seconds": 2.136,
+      "source_v1_sha256": "e43b45cf361aa1ab29b07b6730956e7d193a18b04b7cf83e07ec2cbcd4d3c7cc",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.address",
+      "role": "p3",
+      "text": "Can you tell me your current Australian address?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.address.p3.mp3",
+      "sha256": "a6f4c4a2b27ceded03d8f3a7cce82b92987ed3308bcc59821e01682c13ae6689",
+      "seconds": 2.424,
+      "fast_mix": {
+        "file": "au-bank-account.address.p3-fast-mix.mp3",
+        "sha256": "e32d99710e6a3054e9d8ed51e3e5d66e73a56a72ebea4253f9a6bccc179aa3cf",
+        "seconds": 2.784,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "9290954cb5677ca3da1834fd4c6a7816cc905c5a6b494b7ba2e3fb9b8da90c5a",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.address",
+      "role": "response",
+      "text": "It’s on this form.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-bank-account.address.response.mp3",
+      "sha256": "6812b46f4019c8df098e20b5875f02be3f630a064e058da173758290d5d45287",
+      "seconds": 1.536,
+      "source_v1_sha256": "5421613fb642a3f5aba92ea166b0fe5a4fe49b9dfc822a6f0e2522e7a1216aa7",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.account-type",
+      "role": "p1",
+      "text": "What type of account would you like?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.account-type.p1.mp3",
+      "sha256": "18bc5004342671b46d10539ccb0e929506e2a169a3c46db895fdaa87fcfe7323",
+      "seconds": 1.968,
+      "source_v1_sha256": "637e3765f6c8ac72e73bb8ae334c7088a44030e719d3657ba518a51a8275f4eb",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.account-type",
+      "role": "p2",
+      "text": "Which kind of account would you like to open?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.account-type.p2.mp3",
+      "sha256": "8e3c398f991d88173e8650e932762fc27b1e2cad5f98a7d64ab97a69ab2f3b49",
+      "seconds": 2.256,
+      "source_v1_sha256": "6cfb0df45cb9a2c52bc190f07cfb25ff6547bfbd6c7ac8b4027a3993c0428c6b",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.account-type",
+      "role": "p3",
+      "text": "What sort of account are you after?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.account-type.p3.mp3",
+      "sha256": "6b0aead7c863218ca0349ad961271c9291e2a746ad1840d87508b21ea7f4cbc3",
+      "seconds": 1.728,
+      "fast_mix": {
+        "file": "au-bank-account.account-type.p3-fast-mix.mp3",
+        "sha256": "6fba769dfbeafec5c478a6e5636262c487e665910f3605312a30928b00da8be8",
+        "seconds": 2.208,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "adb02d447c198f9f0bde12cd2e37fa4c61c2ce21698b3da1d94c135c2806fe2c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.account-type",
+      "role": "response",
+      "text": "An everyday account, please.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-bank-account.account-type.response.mp3",
+      "sha256": "06c0970c480c0232576a03450517e62b6fdd5d3cf28d19586241d420cabcb4c6",
+      "seconds": 1.824,
+      "source_v1_sha256": "2163094df15829eaae4087ba0a63c558d9ecc4c225dcb45c87f19869bb77c008",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.card-delivery",
+      "role": "p1",
+      "text": "Your debit card will be posted to your address.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.card-delivery.p1.mp3",
+      "sha256": "ec826097faf80a5a31bd41e65822ca05029c5a1a89f51103b3976d21e6532ff7",
+      "seconds": 2.568,
+      "source_v1_sha256": "a63e4ba55a48d400eca252d72410041a6c2837f4dfdec016fb58e3c4713bd422",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.card-delivery",
+      "role": "p2",
+      "text": "We’ll send your debit card to your address by post.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.card-delivery.p2.mp3",
+      "sha256": "26ced1ff25e67e2a89ede90db565eed76960f3a247361ed97f7e0639609f1aaa",
+      "seconds": 3.096,
+      "source_v1_sha256": "252298d88c78ecf684bf87321ee288baa843ea4cda8ae5e370fe37cd36aff67e",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.card-delivery",
+      "role": "p3",
+      "text": "Your card will be mailed to your address.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.card-delivery.p3.mp3",
+      "sha256": "3c4936828e3f870621322b02691f0817a56e6f753ef7d89407d337c0c0f3a9a0",
+      "seconds": 2.184,
+      "fast_mix": {
+        "file": "au-bank-account.card-delivery.p3-fast-mix.mp3",
+        "sha256": "251e9e39af6d3a7a9d9256ee57744dc5299f514d267158f76d9ad7a9e0c5c66e",
+        "seconds": 2.592,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "60dc79e6b099278d0a42fda393de9a42250da1173ac4b4b950b9cf3ed6189027",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.card-delivery",
+      "role": "response",
+      "text": "Thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-bank-account.card-delivery.response.mp3",
+      "sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+      "seconds": 1.176,
+      "source_v1_sha256": "d1a3d58b5306da932a2c91ae0c5ae10a02fa5f3ecba049ab0eae50ef83855149",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.app",
+      "role": "p1",
+      "text": "You can set up the banking app on your phone.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.app.p1.mp3",
+      "sha256": "1302b118f1088cac1c9a216bc199824050a10967697a4c084a39d0e8a5aa79b6",
+      "seconds": 2.208,
+      "source_v1_sha256": "d71efbd005a6fc3d7472838c075945163f027d516bf2d19fac780338bc155463",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.app",
+      "role": "p2",
+      "text": "You can set up our app on your mobile.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.app.p2.mp3",
+      "sha256": "4fc872317d28150d8f774c53eb5c99fe722f3c703c29776f34029971bc3ea1df",
+      "seconds": 2.256,
+      "source_v1_sha256": "6c254fd752bb252331897d3860fc639aae500e1a647e036bd243ec8d23f9e58d",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.app",
+      "role": "p3",
+      "text": "You’re able to set up the bank app on your phone.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-bank-account.app.p3.mp3",
+      "sha256": "897dc4d2b588c3c1778d6b59ff116398f1328c92b858c37d6b4f7705b86d9db8",
+      "seconds": 2.736,
+      "fast_mix": {
+        "file": "au-bank-account.app.p3-fast-mix.mp3",
+        "sha256": "6d9c242aadbef04342ec3bbd58f22a65298a057df2388c0eca179fae8a25ab32",
+        "seconds": 3.024,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "eb311130725a99778f59fbea86301acc6d26943d56e668b29dbb9e6d2113902d",
+      "gain_db": -4
+    },
+    {
+      "question": "au-bank-account.app",
+      "role": "response",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-bank-account.app.response.mp3",
+      "sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+      "seconds": 1.104,
+      "source_v1_sha256": "27541fa9cd1c1ba65249886dd18f4c69f7188c3301dccad1e92624bff9f5fd32",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.plan",
+      "role": "p1",
+      "text": "Would you like prepaid or a monthly plan?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.plan.p1.mp3",
+      "sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+      "seconds": 2.376,
+      "source_v1_sha256": "a6071d40df952da5bdf54e5ebbdfce5500866cce14b99a8093d00ce33dd0e3e5",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.plan",
+      "role": "p2",
+      "text": "Are you after prepaid or a monthly plan?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.plan.p2.mp3",
+      "sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+      "seconds": 2.784,
+      "source_v1_sha256": "d85cbf7dd1ac46738b4be658c277d04c40e8c190a46f5dd6229b3bc30e6dccb4",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.plan",
+      "role": "p3",
+      "text": "Do you want a prepaid plan or a monthly plan?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.plan.p3.mp3",
+      "sha256": "ef99f380d51fd47368dd96ed1b72e4533de47203cdb2f4419721f2332864ed48",
+      "seconds": 2.736,
+      "fast_mix": {
+        "file": "au-phone-sim.plan.p3-fast-mix.mp3",
+        "sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+        "seconds": 3.024,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "cb337cc3097791a5d33c969d5c6a1b3cc6068b65b0599bbcb2c032c11a9f510a",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.plan",
+      "role": "response",
+      "text": "Prepaid, please.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-phone-sim.plan.response.mp3",
+      "sha256": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+      "seconds": 1.896,
+      "source_v1_sha256": "e7dfc3077a1f74d0b7ab0a12cac002bfdf0c43ed7ec8928922ba0d8848fe1db2",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.data",
+      "role": "p1",
+      "text": "How much data do you need?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.data.p1.mp3",
+      "sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+      "seconds": 1.536,
+      "source_v1_sha256": "5b17c49958021b48d4bb9733be0043a36c2a46c6a55466850e6e9745d28513c4",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.data",
+      "role": "p2",
+      "text": "How much mobile data would you like?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.data.p2.mp3",
+      "sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+      "seconds": 2.088,
+      "source_v1_sha256": "fd7ae9cbc5392584500007a4700be38b5280702842a1de3c943c74a30d280746",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.data",
+      "role": "p3",
+      "text": "What amount of data are you after?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.data.p3.mp3",
+      "sha256": "4dbb5a052ca3aeb35ac40e45d93cceb2d79db17f2d9f9db6fdac2bb80187e1bb",
+      "seconds": 2.136,
+      "fast_mix": {
+        "file": "au-phone-sim.data.p3-fast-mix.mp3",
+        "sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+        "seconds": 2.544,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "580608dc5b8c563085144a7fecded97b026238aa919c96b5e7198ede2f12aef6",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.data",
+      "role": "response",
+      "text": "Twenty gigabytes, please.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-phone-sim.data.response.mp3",
+      "sha256": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+      "seconds": 1.968,
+      "source_v1_sha256": "60a3a9c63749db0cf7278c2b734e00853c0a2647618e6d47a6b342c0fb11f6c8",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.identity",
+      "role": "p1",
+      "text": "May I see your ID, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.identity.p1.mp3",
+      "sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+      "seconds": 2.016,
+      "source_v1_sha256": "c29de13a8402393667249cde37ce8a163e3b8625909b432768c851f6a8cc308f",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.identity",
+      "role": "p2",
+      "text": "Could you show me some ID?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.identity.p2.mp3",
+      "sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+      "seconds": 1.704,
+      "source_v1_sha256": "b0909e8c564f54348a1758a19d6bcafb2896873500189a4d4528447fc60ec770",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.identity",
+      "role": "p3",
+      "text": "Can I check your identification?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.identity.p3.mp3",
+      "sha256": "12b09382bac83e641c679813943a6ad4cbf71e41ec792657d839ed8106d75f44",
+      "seconds": 1.968,
+      "fast_mix": {
+        "file": "au-phone-sim.identity.p3-fast-mix.mp3",
+        "sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+        "seconds": 2.4,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "3790a4257f01db525b3b4b3a49887df26f825912117c1eba51a6826f552200c4",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.identity",
+      "role": "response",
+      "text": "Here’s my passport.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-phone-sim.identity.response.mp3",
+      "sha256": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+      "seconds": 1.704,
+      "source_v1_sha256": "1869f4d740579058fbd0d81b648e4770359890e13caed9486d6452950becea89",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.number",
+      "role": "p1",
+      "text": "Would you like to keep your current number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.number.p1.mp3",
+      "sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+      "seconds": 2.088,
+      "source_v1_sha256": "741ed79742b9e1e61888d65298cbba011f976881b12d728d4cde041179ddeffb",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.number",
+      "role": "p2",
+      "text": "Do you want to keep your existing number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.number.p2.mp3",
+      "sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+      "seconds": 2.088,
+      "source_v1_sha256": "a1ea68b6c802ec902c770b427689f5d07e52c4bbe2f1349400434c7d5c815619",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.number",
+      "role": "p3",
+      "text": "Would you like to bring your current number across?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.number.p3.mp3",
+      "sha256": "e06cefc5b84ce335afbbf09191d38661ff2b55a3b63002e1e8ed835348ccde63",
+      "seconds": 2.256,
+      "fast_mix": {
+        "file": "au-phone-sim.number.p3-fast-mix.mp3",
+        "sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+        "seconds": 2.64,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "c3ad56e6751391d07606100a7724e290e244dcbf4fa5057388f46dc4fce1b070",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.number",
+      "role": "response",
+      "text": "I’d like a new number.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-phone-sim.number.response.mp3",
+      "sha256": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+      "seconds": 1.704,
+      "source_v1_sha256": "6e3e085c0e9575c52d7051a5d9ad93796a31643a67e923283427356c22ca22e2",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.recharge",
+      "role": "p1",
+      "text": "You can recharge through our app.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.recharge.p1.mp3",
+      "sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+      "seconds": 2.016,
+      "source_v1_sha256": "34f1689a3ac24b0e154b2d8b35039925766b93b5e12eef1bc3309cbbe83e5d17",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.recharge",
+      "role": "p2",
+      "text": "You can top up using our app.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.recharge.p2.mp3",
+      "sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+      "seconds": 1.704,
+      "source_v1_sha256": "dac596ab83faf3528ccb905b6353b1d958533bcd589c8b78c86c490301e9f873",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.recharge",
+      "role": "p3",
+      "text": "You can use our app to recharge.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.recharge.p3.mp3",
+      "sha256": "e57e9edd70e45960c1ab4a5f34e0fdb1b7b985ac66355e73d6687adba6567815",
+      "seconds": 2.136,
+      "fast_mix": {
+        "file": "au-phone-sim.recharge.p3-fast-mix.mp3",
+        "sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+        "seconds": 2.544,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "9ca91781e57f930f08cca909c1c2358d026644de8315822f9f4396a218fa0542",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.recharge",
+      "role": "response",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-phone-sim.recharge.response.mp3",
+      "sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+      "seconds": 1.104,
+      "source_v1_sha256": "27541fa9cd1c1ba65249886dd18f4c69f7188c3301dccad1e92624bff9f5fd32",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.activation",
+      "role": "p1",
+      "text": "I’ll activate the SIM for you now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.activation.p1.mp3",
+      "sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+      "seconds": 2.136,
+      "source_v1_sha256": "e5c53cdd238e7c27a3ccd2d4842fa623888eccebe05dfaa4aa03116843d3a8df",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.activation",
+      "role": "p2",
+      "text": "I’ll activate your SIM now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.activation.p2.mp3",
+      "sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+      "seconds": 1.824,
+      "source_v1_sha256": "363e68aa77f658e14b5e4dac73fdd718c6b04a0b567d8754d71f6e040d1b1e50",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.activation",
+      "role": "p3",
+      "text": "I’m going to activate your SIM now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-phone-sim.activation.p3.mp3",
+      "sha256": "15d61558fd418afb637cffb69471841fb5e8f48520ec7f2c26951a40e9fd769b",
+      "seconds": 2.856,
+      "fast_mix": {
+        "file": "au-phone-sim.activation.p3-fast-mix.mp3",
+        "sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+        "seconds": 3.12,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "dd2714fc2e703865d172cd0e68d84e60bc2047206b5be69f49f57fc7241732c5",
+      "gain_db": -4
+    },
+    {
+      "question": "au-phone-sim.activation",
+      "role": "response",
+      "text": "Thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-phone-sim.activation.response.mp3",
+      "sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+      "seconds": 1.176,
+      "source_v1_sha256": "d1a3d58b5306da932a2c91ae0c5ae10a02fa5f3ecba049ab0eae50ef83855149",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.move-in",
+      "role": "p1",
+      "text": "When are you looking to move in?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.move-in.p1.mp3",
+      "sha256": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+      "seconds": 1.728,
+      "source_v1_sha256": "e3a372c5b5601d0f9bab14b455cf1ea8d48821f1f5a50441b00f18d3abcc7cdf",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.move-in",
+      "role": "p2",
+      "text": "When would you like to move in?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.move-in.p2.mp3",
+      "sha256": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+      "seconds": 2.184,
+      "source_v1_sha256": "ed6961a34b9ce27b707888257369132e856909df429611acdc32262b3aef6e9b",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.move-in",
+      "role": "p3",
+      "text": "What date are you hoping to move in?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.move-in.p3.mp3",
+      "sha256": "78ed2e3e92e9a0bdebd1c14306a2e2e74dc0bcbae424a4c526083ea692c76db6",
+      "seconds": 2.136,
+      "fast_mix": {
+        "file": "au-share-house-inspection.move-in.p3-fast-mix.mp3",
+        "sha256": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+        "seconds": 2.544,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "d90c9a61e538a4e69a5b30426ae6984a523949c63e994506c3cdd34d2d006a1b",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.move-in",
+      "role": "response",
+      "text": "On 10 January.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-share-house-inspection.move-in.response.mp3",
+      "sha256": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+      "seconds": 1.776,
+      "source_v1_sha256": "a38de18bb707944a85b99e74bde744e6dbbe4a9495bb706afa404b29d95b67c6",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.stay-length",
+      "role": "p1",
+      "text": "How long are you planning to stay?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.stay-length.p1.mp3",
+      "sha256": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+      "seconds": 1.704,
+      "source_v1_sha256": "5e772af622aeddc7f30b122f249ec0caaa2f4a51d12c51325dae383a4054d34c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.stay-length",
+      "role": "p2",
+      "text": "How long do you plan to live here?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.stay-length.p2.mp3",
+      "sha256": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+      "seconds": 1.944,
+      "source_v1_sha256": "e9cf0c8809575a5e65accba342dc40a2686293eded169cb70d7840668940993c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.stay-length",
+      "role": "p3",
+      "text": "How long are you looking to stay for?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.stay-length.p3.mp3",
+      "sha256": "5b7cf934d5ce78ba5faead49bcef4d16fc90443f88e852b6899414962325b79c",
+      "seconds": 2.016,
+      "fast_mix": {
+        "file": "au-share-house-inspection.stay-length.p3-fast-mix.mp3",
+        "sha256": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+        "seconds": 2.448,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "1e4d3726d533c1eed697413f272477a8aa546646306ea6b250132f7cfec91415",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.stay-length",
+      "role": "response",
+      "text": "About six months.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-share-house-inspection.stay-length.response.mp3",
+      "sha256": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+      "seconds": 1.296,
+      "source_v1_sha256": "875c85b7f7c8f425c999242a78cbefb4900cbeaf5c00b098fab11b1fe147bf8d",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.weekly-rent",
+      "role": "p1",
+      "text": "The rent is three hundred dollars a week.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.weekly-rent.p1.mp3",
+      "sha256": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+      "seconds": 2.256,
+      "source_v1_sha256": "a7ae5f596d4ac813a18dd58dc03857fdd531b601b79b07eb50e98e9e99ba3fd8",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.weekly-rent",
+      "role": "p2",
+      "text": "It’s three hundred dollars per week in rent.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.weekly-rent.p2.mp3",
+      "sha256": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+      "seconds": 2.256,
+      "source_v1_sha256": "0ebcc1b38c826bccfeffac648a1c81d32052122d242466baa2ce81577845c749",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.weekly-rent",
+      "role": "p3",
+      "text": "The weekly rent is three hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.weekly-rent.p3.mp3",
+      "sha256": "0ef7a88681272c946224f37f2a4e97bf4611ac3755af263c9e4f602361c3c62f",
+      "seconds": 2.568,
+      "fast_mix": {
+        "file": "au-share-house-inspection.weekly-rent.p3-fast-mix.mp3",
+        "sha256": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+        "seconds": 2.88,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "170501fc657e508c9ffa225165b9f4660aec01f695a3f0627108a5b6d573f323",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.weekly-rent",
+      "role": "response",
+      "text": "Three hundred a week.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-share-house-inspection.weekly-rent.response.mp3",
+      "sha256": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+      "seconds": 1.296,
+      "source_v1_sha256": "91f5ef972d980c12536beb227cc7bface31f9e29b31da17bbed9f6370a511daf",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.included",
+      "role": "p1",
+      "text": "The rent includes electricity, water and internet.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.included.p1.mp3",
+      "sha256": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+      "seconds": 3.408,
+      "source_v1_sha256": "3e30796471afff550e462a585e007248376e58e7c253b7dbeaa312cabe51d0be",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.included",
+      "role": "p2",
+      "text": "Electricity, water and internet are included in the rent.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.included.p2.mp3",
+      "sha256": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+      "seconds": 3.216,
+      "source_v1_sha256": "a8e0f4a607c18a7b7e7388cb50522f219097517a9f50af6a03d62f698f696f1a",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.included",
+      "role": "p3",
+      "text": "The rent covers water, electricity and internet.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.included.p3.mp3",
+      "sha256": "dc581d92673d7d00464d79614733842d3e940b9c4406b0aecc38e11a7c2589c6",
+      "seconds": 2.904,
+      "fast_mix": {
+        "file": "au-share-house-inspection.included.p3-fast-mix.mp3",
+        "sha256": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+        "seconds": 3.12,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "8f6a3696f09d38f3dc465ec9f7eda5e071e5efad94280dbcca382b6cf0c8ddd9",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.included",
+      "role": "response",
+      "text": "Water, electricity and internet.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-share-house-inspection.included.response.mp3",
+      "sha256": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+      "seconds": 2.568,
+      "source_v1_sha256": "cd93f7d337e6ee3f6175c3475c38a8875416051d991f135cc6ad9a5ea9e27d88",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.bond",
+      "role": "p1",
+      "text": "The bond is six hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.bond.p1.mp3",
+      "sha256": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+      "seconds": 1.944,
+      "source_v1_sha256": "786a3da2d2da5ee51721d033182b27b50ff432572305eeccabdf4d6230a0d811",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.bond",
+      "role": "p2",
+      "text": "The rental bond is six hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.bond.p2.mp3",
+      "sha256": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+      "seconds": 2.184,
+      "source_v1_sha256": "b8b5796c9aa7e976454a6c56de951e7ec95ced65c8a30f37df05cbd7ba83aa90",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.bond",
+      "role": "p3",
+      "text": "It’s a six-hundred-dollar bond.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.bond.p3.mp3",
+      "sha256": "aa6015655da4053cf339ee67edcae664552cdf77c90e4be40225a5f21a1a54e5",
+      "seconds": 1.824,
+      "fast_mix": {
+        "file": "au-share-house-inspection.bond.p3-fast-mix.mp3",
+        "sha256": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+        "seconds": 2.304,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "01fe5bc48a659ff3c6a735a09e665a7a96a5dd4e0c4ebf36bfa2e3139e502e87",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.bond",
+      "role": "response",
+      "text": "Six hundred dollars.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-share-house-inspection.bond.response.mp3",
+      "sha256": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+      "seconds": 1.488,
+      "source_v1_sha256": "ef42a1922a58cd008a5ba9b33a3988d4f4068c3dd4284e2fc7db90b96fde5e96",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.residents",
+      "role": "p1",
+      "text": "Two other people live here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.residents.p1.mp3",
+      "sha256": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+      "seconds": 1.848,
+      "source_v1_sha256": "4e2b4a7ec901205a4fa8bed11b72c6cb0bd99ac8a9fe0e3e7e93f0f735ba13a2",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.residents",
+      "role": "p2",
+      "text": "There are two other people living here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.residents.p2.mp3",
+      "sha256": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+      "seconds": 1.944,
+      "source_v1_sha256": "89d3f17d030c61f27a42f6acc7581752afe01c51bfa7a3ed6b399e9aa7310a6f",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.residents",
+      "role": "p3",
+      "text": "Two other housemates live here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-share-house-inspection.residents.p3.mp3",
+      "sha256": "53b97a137024bf1db604518be4849757b1e8c97dbd4e5a8398fa81496b6dc3fc",
+      "seconds": 1.776,
+      "fast_mix": {
+        "file": "au-share-house-inspection.residents.p3-fast-mix.mp3",
+        "sha256": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+        "seconds": 2.256,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "c7f13353dc28dffcbb420f2c6f8032a929d6192718e143f229ed698621fcbedb",
+      "gain_db": -4
+    },
+    {
+      "question": "au-share-house-inspection.residents",
+      "role": "response",
+      "text": "Two other people.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-share-house-inspection.residents.response.mp3",
+      "sha256": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+      "seconds": 1.488,
+      "source_v1_sha256": "cb96b401105d3de7d29fdae4e1404aefdcaf9f83f3d6e98746a4fe2f3d22eb37",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.first-visit",
+      "role": "p1",
+      "text": "Is this your first visit to the clinic?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.first-visit.p1.mp3",
+      "sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+      "seconds": 1.968,
+      "source_v1_sha256": "ae47eabec76889fd4d603bb9b0ba5cb82f3cc85d6a89986d7ab7011e7b4fbcca",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.first-visit",
+      "role": "p2",
+      "text": "Is it your first time at this clinic?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.first-visit.p2.mp3",
+      "sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+      "seconds": 2.256,
+      "source_v1_sha256": "3bb4a767bbdd06ea8774f3066882607a56181ac0349487b21c33ba324ec89dfc",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.first-visit",
+      "role": "p3",
+      "text": "Is this your first visit here?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.first-visit.p3.mp3",
+      "sha256": "27d8dc552d1df743a30abd95cca7816c48b5beb8850ce32798366cffa6624264",
+      "seconds": 1.704,
+      "fast_mix": {
+        "file": "au-gp-reception.first-visit.p3-fast-mix.mp3",
+        "sha256": "a5313fca8f3df08ce7f418c67c6435734d69ab2b07cc96f7ec3ad21cae0bc723",
+        "seconds": 2.208,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "e831e507b8dd49023eb420331f8c9d7fbe9feca7ce99f76a0564c28e7561c255",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.first-visit",
+      "role": "response",
+      "text": "This is my first visit.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-gp-reception.first-visit.response.mp3",
+      "sha256": "56546841b5554c1f14e42a6995c85cef03e74ec8c1e792c134aa5c7eae7aa0b9",
+      "seconds": 2.376,
+      "source_v1_sha256": "9496584c1a3d38f1b88d029a5065f44a46e16e082208f423732b6501f5e39cbb",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.insurance",
+      "role": "p1",
+      "text": "Do you have Medicare or OSHC?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.insurance.p1.mp3",
+      "sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+      "seconds": 2.784,
+      "source_v1_sha256": "f8bb5a118d98cc134f64a7cc9ae0cb57b33efbc9cb07892d39987541f704bac3",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.insurance",
+      "role": "p2",
+      "text": "Are you covered by Medicare or OSHC?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.insurance.p2.mp3",
+      "sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+      "seconds": 2.688,
+      "source_v1_sha256": "8dc55c31c4d6559eb26698f6d22bba2d2ce5a6c88e21a4b118f8b1a58842fe77",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.insurance",
+      "role": "p3",
+      "text": "Do you have Medicare or overseas student health cover?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.insurance.p3.mp3",
+      "sha256": "20e4932a2b57d96055183cdfa73bb395d8e5c9ac439d3603ce10d36dc26a1079",
+      "seconds": 2.904,
+      "fast_mix": {
+        "file": "au-gp-reception.insurance.p3-fast-mix.mp3",
+        "sha256": "1cd41a4d868a7290f722a81bec5f9cb987ef131dd192e5863a10e382e82cc52b",
+        "seconds": 3.12,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "5c07bcf5a30d0d18f0a90e4729daef4f937d5821c618fbf6ca421dd2a85010ae",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.insurance",
+      "role": "response",
+      "text": "I have OSHC.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-gp-reception.insurance.response.mp3",
+      "sha256": "f5cd6f3deacc379e2748cbea4f55412b272b038ac6a605db94eec8fb6559394a",
+      "seconds": 1.536,
+      "source_v1_sha256": "94fd79043be7b721edd5cd15c75121d9b27eeab45b9accfb956c53061d187a9c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.new-patient-form",
+      "role": "p1",
+      "text": "Please fill in this new patient form.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.new-patient-form.p1.mp3",
+      "sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+      "seconds": 2.376,
+      "source_v1_sha256": "459967acb870cb91279bf726b98d58040f7b79e423e35c3662dbb97abc701de7",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.new-patient-form",
+      "role": "p2",
+      "text": "Could you complete this new patient form?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.new-patient-form.p2.mp3",
+      "sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+      "seconds": 2.184,
+      "source_v1_sha256": "5a06e7b3e39f211a8f75cde45adb7a711bdf93c9814f534946537e4a185c83d7",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.new-patient-form",
+      "role": "p3",
+      "text": "Please complete the form for new patients.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.new-patient-form.p3.mp3",
+      "sha256": "e601173ef7f5458ba1a03f3f8f39b003882709fbbed740acb66103d8d9eff058",
+      "seconds": 2.544,
+      "fast_mix": {
+        "file": "au-gp-reception.new-patient-form.p3-fast-mix.mp3",
+        "sha256": "ee954dce0f802df494d72a79f91fe83eb7a76c41c72765489fc14be2eee767bc",
+        "seconds": 2.832,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "8c242dd37f3067775ea272b126b2c8aac161041e775e17c6552da1d405e255b0",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.new-patient-form",
+      "role": "response",
+      "text": "Okay.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-gp-reception.new-patient-form.response.mp3",
+      "sha256": "db16ea5581b7818110e6b1919423b2d024db9e59e9f5fc30490cff2433670c99",
+      "seconds": 1.296,
+      "source_v1_sha256": "d97e339f7ea717c8a5165863305a3bbfa2bf9df9343f189048ea9a7d24552ed9",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.delay",
+      "role": "p1",
+      "text": "The doctor is running about twenty minutes late.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.delay.p1.mp3",
+      "sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+      "seconds": 2.568,
+      "source_v1_sha256": "aff825a6880725dca862146ac2954501c405dddd3fe61cad6dc192ae1651b221",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.delay",
+      "role": "p2",
+      "text": "The doctor is about twenty minutes behind schedule.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.delay.p2.mp3",
+      "sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+      "seconds": 2.688,
+      "source_v1_sha256": "c38a44a1cb7c06218c4748b2e750814cbaeb7f37bac325e3e9685b2f344a4ab0",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.delay",
+      "role": "p3",
+      "text": "There’s about a twenty-minute delay for the doctor.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.delay.p3.mp3",
+      "sha256": "ce49eab5b1fb400e449a46460e7d1a5542df2b42e473e4f883253d471d0efd17",
+      "seconds": 2.568,
+      "fast_mix": {
+        "file": "au-gp-reception.delay.p3-fast-mix.mp3",
+        "sha256": "3731eda6abe26b1dc2d48f696b618d8a736c2cb37246e936951da26cad6828fa",
+        "seconds": 2.88,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "c9fe61c6d85bd69b01d62df17b5b96314abeda9b1be1ed2ea33f81c542fa48cb",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.delay",
+      "role": "response",
+      "text": "Twenty minutes, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-gp-reception.delay.response.mp3",
+      "sha256": "4b6fc60c29a66195c1bce615f0e35c91cb9b08a2ec20188954bd5c61b3313274",
+      "seconds": 1.848,
+      "source_v1_sha256": "748bd61786a94b94b46cdb762bb126104b6a0387fc50883f33f1af36f4c2159a",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.fees",
+      "role": "p1",
+      "text": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.fees.p1.mp3",
+      "sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+      "seconds": 5.736,
+      "source_v1_sha256": "2a317e569e685f12edbc408e18e62b60b3a42b663b648a9ac2b9b23179fed9d5",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.fees",
+      "role": "p2",
+      "text": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.fees.p2.mp3",
+      "sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+      "seconds": 5.784,
+      "source_v1_sha256": "0f856703a7f59068b8466ba82d268ef0523eb9b8f8e10f6040440478a9584aaa",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.fees",
+      "role": "p3",
+      "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.fees.p3.mp3",
+      "sha256": "ac9fc980c77c7db41b0a1746ca4e44f93b78abc6901c06a7b77556ca1e40995a",
+      "seconds": 4.608,
+      "fast_mix": {
+        "file": "au-gp-reception.fees.p3-fast-mix.mp3",
+        "sha256": "73efa9d09ba15d63525d74110c758e4f4225deb0f66d690a363554dfa396a1fe",
+        "seconds": 4.512,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "6bfe359f6bcef93736322de259f6dce1a64bf3011454da63a3ea8d0cf02bafee",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.fees",
+      "role": "response",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-gp-reception.fees.response.mp3",
+      "sha256": "3f8b7e0db102fd9c92c1d8cd65f26345db56805f14b9afef7448d086e57d18cc",
+      "seconds": 1.368,
+      "source_v1_sha256": "d67cd4835a798c36437cb9ab7dcf7c40516a3b931d70526e04c592b91ce31a97",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.wait",
+      "role": "p1",
+      "text": "Please take a seat and wait.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.wait.p1.mp3",
+      "sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+      "seconds": 2.064,
+      "source_v1_sha256": "65eda8cf4089d28ca62f7a444580eabd82d2e680c0f8a402aba1d7721dedd45c",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.wait",
+      "role": "p2",
+      "text": "Please have a seat and wait here.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.wait.p2.mp3",
+      "sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+      "seconds": 1.848,
+      "source_v1_sha256": "55f5f811967f47818106b61c12c308fa810382b8a6e30fac0972c4c12987b6ed",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.wait",
+      "role": "p3",
+      "text": "Take a seat and wait here, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "file": "au-gp-reception.wait.p3.mp3",
+      "sha256": "db8657acb0994f311e91202502f40dfb299b0b0d8482936dc8ed952c5941298c",
+      "seconds": 2.376,
+      "fast_mix": {
+        "file": "au-gp-reception.wait.p3-fast-mix.mp3",
+        "sha256": "ee40e1468010daf72660808e8bd02a4c7c340aa658b201db73fef0e025733d8d",
+        "seconds": 2.736,
+        "description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+      },
+      "source_v1_sha256": "ca55444fd904e7888fa390a927992923c986ba1c856c42b7ccecbc5c861eefab",
+      "gain_db": -4
+    },
+    {
+      "question": "au-gp-reception.wait",
+      "role": "response",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "file": "au-gp-reception.wait.response.mp3",
+      "sha256": "37035ac77ade9d6c62397e6b3f95cab549830b58e574a22892dc9e1d8c12fdf6",
+      "seconds": 1.128,
+      "source_v1_sha256": "e1e340d81d056d0d972ca26eae17196a9df3ccd9b1b46a95c1a7483f00cb625e",
+      "gain_db": -4
+    }
+  ],
+  "source_audio_manifest_sha256": "aeaf3be011974d30241b5e635e6659c21a0a9816a16ea474d741685609dee8fd"
+}

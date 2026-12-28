@@ -1,0 +1,181 @@
+{
+  "status": "draft_pending_independent_review_not_publishable",
+  "scene_before_sha256": "7c479720330930671c347ba615ae50aea4cc53ae671eb02baf4fdc7589d28e27",
+  "scene_after_sha256": "975f09c13cb58ea5026886fe2a10a267d9b1a0e406407c961bff9632b4718a5f",
+  "sidecar_before_sha256": "19ef5c63bcb652d414b20a433739d5f38715eba5a7f59c5e0824070e294d7b44",
+  "readme_before_sha256": "e703f345a89b071a443af2efabb716c670aa512b029c089abe73578d304827f6",
+  "prior_role_evidence_sha256": "4ae295fbe5995340dc3ad9fc0479f63fc77eac1d539d06436551cdcab82430e2",
+  "prior_word_evidence_sha256": "4e1402b56e8ede3ded0bd3a0be811248efad92df783fd6d804d60acebaa0761e",
+  "receipt_path": "scenes/drafts/portable-review-receipts-2026-12-17/9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88.json",
+  "receipt_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+  "receipt": {
+    "question_id": "clinic-reception.insurance",
+    "version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+    "source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T14:31:58.983Z"
+  },
+  "question_before": {
+    "id": "clinic-reception.insurance",
+    "goal": {
+      "en": "You are at a clinic reception for your first visit.",
+      "zh-Hans": "你在诊所柜台办理初诊。",
+      "zh-Hant": "你在診所櫃台辦理初診。"
+    },
+    "choices": [
+      {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Request the qualification certificate",
+          "zh-Hans": "请出示资格确认书",
+          "zh-Hant": "請出示資格確認書"
+        }
+      },
+      {
+        "correct": false,
+        "id": "b",
+        "text": {
+          "en": "Request a student ID",
+          "zh-Hans": "请出示学生证",
+          "zh-Hant": "請出示學生證"
+        }
+      },
+      {
+        "correct": false,
+        "id": "c",
+        "text": {
+          "en": "Request an address",
+          "zh-Hans": "请填地址",
+          "zh-Hant": "請填地址"
+        }
+      }
+    ],
+    "phrasings": [
+      {
+        "text": "資格確認書を見せてください。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "id": "clinic-reception.insurance.draft-p1",
+        "audio": "clinic-reception.insurance.draft-p1.mp3",
+        "role": "first",
+        "speed": "normal",
+        "ambience": false
+      },
+      {
+        "text": "資格確認書をお願いします。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "id": "clinic-reception.insurance.draft-p2",
+        "audio": "clinic-reception.insurance.draft-p2.mp3",
+        "role": "review",
+        "speed": "normal",
+        "ambience": false
+      },
+      {
+        "text": "資格確認書をご提示ください。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "id": "clinic-reception.insurance.draft-p3",
+        "audio": "clinic-reception.insurance.draft-p3.mp3",
+        "speed": "fast",
+        "ambience": true,
+        "role": "review"
+      }
+    ],
+    "response": {
+      "text": "こちらです。",
+      "audio": "clinic-reception.insurance.response.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore"
+    },
+    "explanation": {
+      "zh-Hant": "本例請出示資格確認書；依個人情況，也可能使用適用的マイナ保険証。",
+      "zh-Hans": "本例请出示资格确认书；依个人情况，也可能使用适用的マイナ保険証。",
+      "en": "In this example, show the qualification certificate. Depending on the individual situation, an applicable My Number health insurance card may also be used."
+    },
+    "kind": "listening",
+    "wordIds": [
+      "health-insurance-eligibility-certificate"
+    ]
+  },
+  "snapshot_sha256": "b8c23df7dcab3033d0f6cfdcd6ad91c4d3df8c62b3e0938e49850481f52a3724",
+  "snapshot_total": 1452,
+  "word_row": {
+    "id": "health-insurance-eligibility-certificate",
+    "word": "資格確認書",
+    "chinese": "健保資格確認書",
+    "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/health-insurance-eligibility-certificate-v1-dffdf161b8bc.webp",
+    "category": "identity-documents",
+    "pronunciation": "しかくかくにんしょ",
+    "reading": "しかくかくにんしょ",
+    "readingSegments": [
+      {
+        "ruby": "しかくかくにんしょ",
+        "text": "資格確認書"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/health-insurance-eligibility-certificate/ja-JP/6ee7b68890cdb2ff0431.mp3"
+    }
+  },
+  "audio_sha256": {
+    "clinic-reception.payment.response.mp3": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+    "clinic-reception.temperature.p1.mp3": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+    "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb.mp3": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+    "clinic-reception.form.response.mp3": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+    "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6.mp3": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+    "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d.mp3": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+    "clinic-reception.next.response.mp3": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+    "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76.mp3": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+    "clinic-reception.temperature.p2.mp3": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+    "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574.mp3": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+    "clinic-reception.first-visit.accepted-kore-p2.mp3": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+    "clinic-reception.temperature.p3.mp3": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+    "clinic-reception.insurance.draft-p2.mp3": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+    "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a.mp3": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+    "clinic-reception.insurance.draft-p3.mp3": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+    "clinic-reception.insurance.draft-p1.mp3": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+    "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd.mp3": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+    "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87.mp3": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+    "clinic-reception.first-visit.response.mp3": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+    "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2.mp3": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+    "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71.mp3": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+    "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc.mp3": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+    "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd.mp3": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+    "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a.mp3": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+    "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b.mp3": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+    "clinic-reception.next.p1.mp3": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+    "clinic-reception.payment.draft-p1.mp3": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+    "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b.mp3": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+    "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384.mp3": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+    "clinic-reception.payment.draft-p3.mp3": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+    "clinic-reception.next.p2.mp3": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+    "clinic-reception.next.p3.mp3": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+    "clinic-reception.payment.draft-p2.mp3": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+    "clinic-reception.form.p2.mp3": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+    "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca.mp3": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+    "clinic-reception.first-visit.p1.mp3": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+    "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa.mp3": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+    "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e.mp3": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+    "clinic-reception.form.p3.mp3": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+    "clinic-reception.form.p1.mp3": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+    "clinic-reception.first-visit.p3.mp3": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+    "clinic-reception.first-visit.p2.mp3": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+    "clinic-reception.insurance.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2.mp3": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+    "clinic-reception.wait.p1.mp3": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+    "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8.mp3": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+    "clinic-reception.wait.p2.mp3": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+    "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369.mp3": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+    "clinic-reception.wait.p3.mp3": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+    "clinic-reception.wait.response.mp3": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+    "clinic-reception.form.accepted-kore-p2.mp3": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+    "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce.mp3": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+    "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21.mp3": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+    "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd.mp3": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+    "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac.mp3": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "validator_commit": "806df39",
+  "limits": "既有詞卡標題與唯一正選資格確認書完全相同，其他選項不含該證件，故列可能直接揭答並提案解決後呈現；不等於題級收件已審此新時序。保留原醫療資格說明與病例虛構界線，不判個案；無 stage。場面其他題/聲線與詞條未完成，圖片 bytes/權利、兩端實機/讀屏/盲測/跳題與進度未驗。schema4 shelf 關，不可發布。"
+}

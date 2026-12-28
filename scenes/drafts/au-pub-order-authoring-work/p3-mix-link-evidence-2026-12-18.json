@@ -1,0 +1,64 @@
+{
+  "releaseable": false,
+  "before_sha256": "690acc627bbf1836122c304a9d1b24b17b7de54f93b54825df0e8b50e22b6362",
+  "after_sha256": "4ea7326177dc04cedfad2504d1b504f98aaead69b97d12bf9bc43a39575be850",
+  "normalized_sha256": "311be438c4a70d1fa038b06545cf4b00e3a9b26c017d7ad6ca3853802262ec33",
+  "audio_evidence_sha256": "b126f42f60c69b27e6d71a9987940694660d7c81e56d37b0f06d545707860f0e",
+  "entries": [
+    {
+      "id": "au-pub-order.surcharge-pending.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-fee-v1/manifest.json",
+      "manifest_sha256": "2a3b2b7bd8e86f289a785fdf309f1dd652387b8f6d06e1b54e72b91b446763d3",
+      "dry_sha256": "b07f9a5d9fba99a8c41a7ef337d141fdaca91f63dabf5d97b5854acfb8fb351c",
+      "fast_sha256": "6f645e6cf87353b5e619dc0805b66725127e37f97eb789fab2729268a84bd344",
+      "bed_sha256": "d7cd42cc741a7131d2860e6799a84859bfdf9ff608a02b4addebe9783f56cc2e",
+      "mix_sha256": "8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94"
+    },
+    {
+      "id": "au-pub-order.at-bar.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "c3eb7b225f02c81159bd5d32d780e4b5ebd1f3ad400f0b30dbae800dd475a7bb",
+      "fast_sha256": "5690dd716210db04f94457a0b8500748fa484f32f3a2d0194ae42d2c9f66edd4",
+      "bed_sha256": "d7cd42cc741a7131d2860e6799a84859bfdf9ff608a02b4addebe9783f56cc2e",
+      "mix_sha256": "a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603"
+    },
+    {
+      "id": "au-pub-order.table-number.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "4704ae7df8d6464ac8ec165f0a0fd243a039972764e811e3850c6de3568dc257",
+      "fast_sha256": "e9f3ea041203a6fe0510cf24cab1594205ddedc89143daddaf6f52b9d95c7ae0",
+      "bed_sha256": "d7cd42cc741a7131d2860e6799a84859bfdf9ff608a02b4addebe9783f56cc2e",
+      "mix_sha256": "1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4"
+    },
+    {
+      "id": "au-pub-order.tab.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "1f2965c2da14ffebfe4013fe930367b28f7be09050f03a8b2db1032e415a201d",
+      "fast_sha256": "88e0e72744d163469984b4ee527a515759270c053ec0989d8eedb3fb4758d9d0",
+      "bed_sha256": "d7cd42cc741a7131d2860e6799a84859bfdf9ff608a02b4addebe9783f56cc2e",
+      "mix_sha256": "6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d"
+    },
+    {
+      "id": "au-pub-order.id.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "21cf0ede5a13135e88fcba9112d33bb543b132039718823df8aeab29920223d7",
+      "fast_sha256": "6cec06b6ff8633677fd4d40359082405657d7f11c91e287af76ee66c5c356e1c",
+      "bed_sha256": "d7cd42cc741a7131d2860e6799a84859bfdf9ff608a02b4addebe9783f56cc2e",
+      "mix_sha256": "f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf"
+    },
+    {
+      "id": "au-pub-order.deliver.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "6fbae569ecc5ae77ccfc23d14d85f81691bb4a753b478cd0583460fd00050447",
+      "fast_sha256": "aabd9f9805d07cb159bf08464808903e5c32f6f7e0be5a18e0f1d5795f40cead",
+      "bed_sha256": "d7cd42cc741a7131d2860e6799a84859bfdf9ff608a02b4addebe9783f56cc2e",
+      "mix_sha256": "8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

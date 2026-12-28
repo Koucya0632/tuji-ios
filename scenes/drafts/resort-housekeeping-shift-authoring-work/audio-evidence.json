@@ -1,0 +1,220 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "resort-housekeeping-shift.checkout",
+      "text": "チェックアウトした部屋から掃除してください。",
+      "voice": null,
+      "sha256": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.checkout.p1.mp3",
+      "working_file": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "resort-housekeeping-shift.checkout",
+      "text": "チェックアウト済みの部屋を先に清掃してください。",
+      "voice": null,
+      "sha256": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8",
+      "source": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.checkout.p2.mp3",
+      "working_file": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "resort-housekeeping-shift.checkout",
+      "text": "まずチェックアウト後の部屋を掃除してください。",
+      "voice": null,
+      "sha256": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+      "source": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.checkout.p3.mp3",
+      "working_file": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.checkout",
+      "type": "response",
+      "text": "分かりました。",
+      "voice": null,
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.checkout.response.mp3",
+      "working_file": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "resort-housekeeping-shift.stayover",
+      "text": "連泊の部屋は簡単に整えてください。",
+      "voice": null,
+      "sha256": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211",
+      "source": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.stayover.p1.mp3",
+      "working_file": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "resort-housekeeping-shift.stayover",
+      "text": "連泊中のお部屋は簡単な清掃をお願いします。",
+      "voice": null,
+      "sha256": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a",
+      "source": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.stayover.p2.mp3",
+      "working_file": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "resort-housekeeping-shift.stayover",
+      "text": "連泊のお部屋は簡単にお掃除してください。",
+      "voice": null,
+      "sha256": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+      "source": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.stayover.p3.mp3",
+      "working_file": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.stayover",
+      "type": "response",
+      "text": "分かりました。",
+      "voice": null,
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.stayover.response.mp3",
+      "working_file": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "resort-housekeeping-shift.supplies",
+      "text": "アメニティを補充してください。",
+      "voice": null,
+      "sha256": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.p1.mp3",
+      "working_file": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "resort-housekeeping-shift.supplies",
+      "text": "備品を補充しておいてください。",
+      "voice": null,
+      "sha256": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.p2.mp3",
+      "working_file": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "resort-housekeeping-shift.supplies",
+      "text": "お部屋のアメニティを補充してください。",
+      "voice": null,
+      "sha256": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+      "source": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.supplies.p3.mp3",
+      "working_file": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.supplies",
+      "type": "response",
+      "text": "分かりました。",
+      "voice": null,
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.supplies.response.mp3",
+      "working_file": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "resort-housekeeping-shift.futon",
+      "text": "布団を敷いてください。",
+      "voice": null,
+      "sha256": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.p1.mp3",
+      "working_file": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "resort-housekeeping-shift.futon",
+      "text": "お布団を敷いておいてください。",
+      "voice": null,
+      "sha256": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.p2.mp3",
+      "working_file": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "resort-housekeeping-shift.futon",
+      "text": "布団を用意して敷いてください。",
+      "voice": null,
+      "sha256": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+      "source": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.futon.p3.mp3",
+      "working_file": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.futon",
+      "type": "response",
+      "text": "分かりました。",
+      "voice": null,
+      "sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.futon.response.mp3",
+      "working_file": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "resort-housekeeping-shift.towel",
+      "text": "タオルをもう一枚ください。",
+      "voice": null,
+      "sha256": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.p1.mp3",
+      "working_file": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "resort-housekeeping-shift.towel",
+      "text": "タオルを一枚追加でお願いします。",
+      "voice": null,
+      "sha256": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.p2.mp3",
+      "working_file": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "resort-housekeeping-shift.towel",
+      "text": "タオルをもう一枚いただけますか。",
+      "voice": null,
+      "sha256": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+      "source": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.towel.p3.mp3",
+      "working_file": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.towel",
+      "type": "response",
+      "text": "かしこまりました。",
+      "voice": null,
+      "sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.towel.response.mp3",
+      "working_file": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "resort-housekeeping-shift.bath",
+      "text": "大浴場は何時までですか。",
+      "voice": null,
+      "sha256": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.bath.p1.mp3",
+      "working_file": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "resort-housekeeping-shift.bath",
+      "text": "大浴場は何時まで使えますか。",
+      "voice": null,
+      "sha256": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea",
+      "source": "scenes-jp-wh-01/audio-draft-v4/resort-housekeeping-shift.bath.p2.mp3",
+      "working_file": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "resort-housekeeping-shift.bath",
+      "text": "大浴場は何時まで利用できますか。",
+      "voice": null,
+      "sha256": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+      "source": "scenes-jp-wh-01/fast-mix-v5/resort-housekeeping-shift.bath.p3.mp3",
+      "working_file": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.bath",
+      "type": "response",
+      "text": "二十三時までです。",
+      "voice": null,
+      "sha256": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+      "source": "scenes-jp-wh-01/audio-draft-v1/resort-housekeeping-shift.bath.response.mp3",
+      "working_file": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03.mp3"
+    }
+  ]
+}

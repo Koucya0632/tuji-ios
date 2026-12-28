@@ -1,0 +1,68 @@
+{
+  "scene": "clinic-reception",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+  "scene_sha256_after": "d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/media-v1/manifest.json",
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "selected_evidence_sha256": "afe4f5b5c6ceafc454df7d3e70a8cc92e4755538b1d689a868f5f71a6002633f",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "text": "初めてです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/22",
+      "audio": "clinic-reception.first-visit.response.mp3"
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "text": "こちらです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/30",
+      "audio": "clinic-reception.insurance.response.mp3"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "text": "わかりました。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/26",
+      "audio": "clinic-reception.form.response.mp3"
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "text": "わかりました。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+      "selection_pointer": "/clips/18",
+      "manifest_pointer": "/jobs/45",
+      "audio": "clinic-reception.wait.response.mp3"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "text": "千円ですね。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+      "selection_pointer": "/clips/22",
+      "manifest_pointer": "/jobs/38",
+      "audio": "clinic-reception.payment.response.mp3"
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "text": "お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+      "selection_pointer": "/clips/26",
+      "manifest_pointer": "/jobs/34",
+      "audio": "clinic-reception.next.response.mp3"
+    }
+  ]
+}

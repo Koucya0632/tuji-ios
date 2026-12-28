@@ -1,0 +1,298 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "source_url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "scope": "公開日本學習方向 API 有界詞頭搜尋；不代表 DB 全量、權利、圖片驗收",
+  "response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "total": 1450,
+  "rows": [
+    {
+      "id": "school-uniform",
+      "word": "学校の制服",
+      "chinese": "學生制服",
+      "imageUrl": "https://img.nexflow.team/word-images/school-uniform-ai-67c7ad5bb1e5.webp",
+      "category": "clothing",
+      "pronunciation": "がっこうのせいふく",
+      "reading": "がっこうのせいふく",
+      "readingSegments": [
+        {
+          "ruby": "がっこう",
+          "text": "学校"
+        },
+        {
+          "ruby": null,
+          "text": "の"
+        },
+        {
+          "ruby": "せいふく",
+          "text": "制服"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/school-uniform/ja-JP/f073852870db06e44fa8.mp3"
+      }
+    },
+    {
+      "id": "cash-register",
+      "word": "レジ",
+      "chinese": "收銀機",
+      "imageUrl": "https://img.nexflow.team/word-images/cash-register-ai-4a9464246913.webp",
+      "category": "convenience-store",
+      "pronunciation": "レジ",
+      "reading": "レジ",
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/cash-register/ja-JP/99150c93d72bb9091a09.mp3"
+      }
+    },
+    {
+      "id": "parcel-counter",
+      "word": "宅配便受付",
+      "chinese": "包裹寄送櫃台",
+      "imageUrl": "https://img.nexflow.team/word-images/parcel-counter-ai-e86a886b8568.webp",
+      "category": "convenience-store",
+      "pronunciation": "たくはいびんうけつけ",
+      "reading": "たくはいびんうけつけ",
+      "readingSegments": [
+        {
+          "ruby": "たくはいびんうけつけ",
+          "text": "宅配便受付"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/parcel-counter/ja-JP/656e28d5e527d2b90eb9.mp3"
+      }
+    },
+    {
+      "id": "residence-card",
+      "word": "在留カード",
+      "chinese": "在留卡",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/residence-card-v1-087cf90e4751.webp",
+      "category": "identity-documents",
+      "pronunciation": "ざいりゅうカード",
+      "reading": "ざいりゅうカード",
+      "readingSegments": [
+        {
+          "ruby": "ざいりゅうカード",
+          "text": "在留カード"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/residence-card/ja-JP/a0ebc0f03aecc4f99791.mp3"
+      }
+    },
+    {
+      "id": "chopsticks",
+      "word": "箸",
+      "chinese": "筷子",
+      "imageUrl": "https://img.nexflow.team/word-images/chopsticks.webp",
+      "category": "kitchen",
+      "pronunciation": "はし",
+      "reading": "はし",
+      "readingSegments": [
+        {
+          "ruby": "はし",
+          "text": "箸"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/chopsticks/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "telephone",
+      "word": "電話",
+      "chinese": "電話",
+      "imageUrl": "https://img.nexflow.team/word-images/telephone.webp",
+      "category": "living-room",
+      "pronunciation": "でんわ",
+      "reading": "でんわ",
+      "readingSegments": [
+        {
+          "ruby": "でん",
+          "text": "電"
+        },
+        {
+          "ruby": "わ",
+          "text": "話"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/telephone/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "employee-id-card",
+      "word": "社員証",
+      "chinese": "員工證",
+      "imageUrl": "https://img.nexflow.team/word-images/employee-id-card.webp",
+      "category": "office",
+      "pronunciation": "しゃいんしょう",
+      "reading": "しゃいんしょう",
+      "readingSegments": [
+        {
+          "ruby": "しゃ",
+          "text": "社"
+        },
+        {
+          "ruby": "いん",
+          "text": "員"
+        },
+        {
+          "ruby": "しょう",
+          "text": "証"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/employee-id-card/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "convenience-store-clerk",
+      "word": "コンビニ店員",
+      "chinese": "便利商店店員",
+      "imageUrl": "https://img.nexflow.team/word-images/convenience-store-clerk-ai-6d451e38dc78.webp",
+      "category": "professions",
+      "pronunciation": "コンビニてんいん",
+      "reading": "コンビニてんいん",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "コンビニ"
+        },
+        {
+          "ruby": "てんいん",
+          "text": "店員"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/convenience-store-clerk/ja-JP/666a04eabc97a200fdf0.mp3"
+      }
+    },
+    {
+      "id": "disposable-chopsticks",
+      "word": "割り箸",
+      "chinese": "免洗筷",
+      "imageUrl": "https://img.nexflow.team/word-images/restaurant-2026-10/disposable-chopsticks-v1-17528fc942e0.webp",
+      "category": "restaurant",
+      "pronunciation": "わりばし",
+      "reading": "わりばし",
+      "readingSegments": [
+        {
+          "ruby": "わり",
+          "text": "割り"
+        },
+        {
+          "ruby": "ばし",
+          "text": "箸"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/disposable-chopsticks/ja-JP/69519d8e1f6d56616b3a.mp3"
+      }
+    },
+    {
+      "id": "station",
+      "word": "駅",
+      "chinese": "車站",
+      "imageUrl": "https://img.nexflow.team/word-images/station.webp",
+      "category": "street",
+      "pronunciation": "えき",
+      "reading": "えき",
+      "readingSegments": [
+        {
+          "ruby": "えき",
+          "text": "駅"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/station/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "bag",
+      "word": "袋",
+      "chinese": "袋子",
+      "imageUrl": "https://img.nexflow.team/word-images/bag.webp",
+      "category": "supermarket",
+      "pronunciation": "ふくろ",
+      "reading": "ふくろ",
+      "readingSegments": [
+        {
+          "ruby": "ふくろ",
+          "text": "袋"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/bag/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "cashier",
+      "word": "レジ係",
+      "chinese": "收銀員",
+      "imageUrl": "https://img.nexflow.team/word-images/cashier-ai-23f628168c35.webp",
+      "category": "supermarket",
+      "pronunciation": "レジがかり",
+      "reading": "レジがかり",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "レジ"
+        },
+        {
+          "ruby": "がかり",
+          "text": "係"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/cashier/ja-JP.mp3"
+      }
+    },
+    {
+      "id": "plastic-bag",
+      "word": "ビニール袋",
+      "chinese": "塑膠袋",
+      "imageUrl": "https://img.nexflow.team/word-images/plastic-bag.webp",
+      "category": "supermarket",
+      "pronunciation": "ビニールぶくろ",
+      "reading": "ビニールぶくろ",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "ビ"
+        },
+        {
+          "ruby": null,
+          "text": "ニ"
+        },
+        {
+          "ruby": null,
+          "text": "ー"
+        },
+        {
+          "ruby": null,
+          "text": "ル"
+        },
+        {
+          "ruby": "ぶくろ",
+          "text": "袋"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/plastic-bag/ja-JP.mp3"
+      }
+    }
+  ]
+}

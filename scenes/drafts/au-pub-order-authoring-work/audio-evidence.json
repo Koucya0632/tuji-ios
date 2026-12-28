@@ -1,0 +1,244 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:1d024f0370c077786766a2621b6ef26e201d5302f77d2f06f262849c0a5c01df",
+      "question_id": "au-pub-order.surcharge-pending",
+      "text": "Just so you know, there is a 15 per cent weekend surcharge. Is that okay?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925",
+      "source": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p1.mp3",
+      "working_file": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:c72f96ecc397825a801d351d78056fc712dfae6343d0ee74c1e100d0dc427555",
+      "question_id": "au-pub-order.surcharge-pending",
+      "text": "We have a 15 per cent surcharge on weekends. Is that all right?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03",
+      "source": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p2.mp3",
+      "working_file": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:c11807b21adc6cb1c7d0e7163deb5451e587023a7e24db9a86117e9025756474",
+      "question_id": "au-pub-order.surcharge-pending",
+      "text": "There is an extra 15 per cent on weekends. Is that okay?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94",
+      "source": "scenes-au-travel-01/audio-fee-v1/mix/au-pub-order.surcharge-pending-p3.mp3",
+      "working_file": "8c02126d461687e716eb1eb858fe2aea7860bb29441ba64906f531c3dbdf9d94.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-pub-order.surcharge-pending",
+      "text": "Yes, that’s fine.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f",
+      "source": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-response.mp3",
+      "working_file": "77f19fc479dcd5c9c3ad29ed33ff9883dcb068cca1519f4d68b12c68b1a4bf4f.mp3",
+      "schema_alias": "au-pub-order.surcharge-pending.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e23c0819323a098c89cd15d1ebea1f699548b5d58831be0b752eeebc2e3fb6e7",
+      "question_id": "au-pub-order.at-bar",
+      "text": "Please order at the bar.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p1.mp3",
+      "working_file": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:b535f87cf26019520e2762ec17efe28c190aea798c7ee52a63fffd60fec3c4f5",
+      "question_id": "au-pub-order.at-bar",
+      "text": "You can order at the bar.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p2.mp3",
+      "working_file": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:03e390b62bfa9ed49187cb94e2e61cb3905ae1aab0d23c2172e0a96e55fa41c1",
+      "question_id": "au-pub-order.at-bar",
+      "text": "Orders are taken at the bar.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-pub-order.at-bar-p3.mp3",
+      "working_file": "a870bb7c17efe45f7f673e52bc53e44cfada7ea35b34c4b3fec1036c9fc02603.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-pub-order.at-bar",
+      "text": "Thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-response.mp3",
+      "working_file": "791bcd4fadd93f562c4b8cc071268a76b068e60e1f0976f6f68b1edff987df7f.mp3",
+      "schema_alias": "au-pub-order.at-bar.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:b19b4424ec2b9f89486420f65e81058289139b3350cade67c35042e3bf54f33f",
+      "question_id": "au-pub-order.table-number",
+      "text": "What table are you at?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p1.mp3",
+      "working_file": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:d95ce9157f5d2501ac65d016665ee4a3876dd19c76ace958e519e080ef0da1f2",
+      "question_id": "au-pub-order.table-number",
+      "text": "What’s your table number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p2.mp3",
+      "working_file": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:109e07fcc7242c648708fb944b1c1bd06f7934f216ae574b721fa5404931ecdd",
+      "question_id": "au-pub-order.table-number",
+      "text": "Which table are you sitting at?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-pub-order.table-number-p3.mp3",
+      "working_file": "1ba11f4103f344cf8317df3059630512a31eb63387b4fee0d49d2c81db7abab4.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-pub-order.table-number",
+      "text": "Table twelve.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-response.mp3",
+      "working_file": "f9dd17b8f3739f7f6423c601d632abc24a124825c6866733f0cf80c995ddc73a.mp3",
+      "schema_alias": "au-pub-order.table-number.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1081e5471ccae4b0036e862e9cc91f1efab9874800e95856f9e0752ec80e05d1",
+      "question_id": "au-pub-order.tab",
+      "text": "Would you like to open a tab?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p1.mp3",
+      "working_file": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:51a9971d18b4a71d461e4c0d36a11ea9d77111e33635e776197736535d91d82d",
+      "question_id": "au-pub-order.tab",
+      "text": "Do you want to start a tab?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p2.mp3",
+      "working_file": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f9acd23b0c9bbc60e694b48a3d3203ce8d81b11ef08b7d48b933a072d80feefa",
+      "question_id": "au-pub-order.tab",
+      "text": "Would you like to start a tab for this?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-pub-order.tab-p3.mp3",
+      "working_file": "6d63513f40a73a0ad26d7d91c16a300c327e4ed0f3deefde7d41499048fdcb6d.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-pub-order.tab",
+      "text": "I’ll pay now, thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-response.mp3",
+      "working_file": "6cc88f7e9c0a727e5d2c6dba9ae9fe68e220a03365c94a91135c2ddd995710aa.mp3",
+      "schema_alias": "au-pub-order.tab.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ad5aaed7b7a2565ab9248c0d7dcb26117a4c0421a31d44217a5ab944bcc3a38f",
+      "question_id": "au-pub-order.id",
+      "text": "Could I see your ID, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p1.mp3",
+      "working_file": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e1228ed01d8f4cbfcf022a7d6ded7a4a46a92b8f0e2f530bfdc05f91caf89a0f",
+      "question_id": "au-pub-order.id",
+      "text": "Can I check your ID, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p2.mp3",
+      "working_file": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:61d36efc7c2662c04d25ae7143e42d421cf7eb1cad26325a75a7f700ed35bfe6",
+      "question_id": "au-pub-order.id",
+      "text": "May I see some ID?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-pub-order.id-p3.mp3",
+      "working_file": "f37b403ee16f7dba711ea90601705250a87db8e14c3e231e26185057d4603ecf.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-pub-order.id",
+      "text": "Here it is.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-response.mp3",
+      "working_file": "54f50dd64fde5f997fee4835511dfc0102d87297b3fda97f29d13e5d47baa2fd.mp3",
+      "schema_alias": "au-pub-order.id.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:99ebe342f0528881e11d4a6692c24f809756d17b2f6ac6e002ef094bf967479d",
+      "question_id": "au-pub-order.deliver",
+      "text": "We’ll bring it to your table.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p1.mp3",
+      "working_file": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e70d63c010215f4916112ab0b26577223445b8db7f9e4577cc6c53f87e0b352c",
+      "question_id": "au-pub-order.deliver",
+      "text": "We’ll bring your order over to your table.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p2.mp3",
+      "working_file": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:378238d6e1c48547b44f4677c6819ea1e0bd35b6d1e667d7a7e463dd0de0e9f1",
+      "question_id": "au-pub-order.deliver",
+      "text": "We’ll bring your order to the table.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "staff",
+      "sha256": "8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-pub-order.deliver-p3.mp3",
+      "working_file": "8c2f202e661b442e9c7813b13e2fa466d526a60e6e4e6e80f7ef163544dfac5c.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-pub-order.deliver",
+      "text": "Thanks.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-response.mp3",
+      "working_file": "991fba654c81667afed7dce705bed080bd4551c858d08bb116ddb23e09724307.mp3",
+      "schema_alias": "au-pub-order.deliver.response.mp3"
+    }
+  ]
+}

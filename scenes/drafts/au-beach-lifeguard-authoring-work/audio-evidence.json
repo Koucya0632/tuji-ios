@@ -1,0 +1,220 @@
+{
+  "clips": [
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "index": 0,
+      "text": "Please swim between the red and yellow flags.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-p1.mp3",
+      "sha256": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566",
+      "voice": null,
+      "working_file": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "index": 1,
+      "text": "Stay between the red and yellow flags when you swim.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-p2.mp3",
+      "sha256": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3",
+      "voice": null,
+      "working_file": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "index": 2,
+      "text": "Swim in between those red and yellow flags, please.",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.between-flags-p3.mp3",
+      "sha256": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2",
+      "voice": null,
+      "working_file": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.between-flags",
+      "index": 3,
+      "text": "Okay.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.between-flags-response.mp3",
+      "sha256": "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425",
+      "voice": null,
+      "working_file": "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "index": 0,
+      "text": "There’s a rip over there.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-p1.mp3",
+      "sha256": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412",
+      "voice": null,
+      "working_file": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "index": 1,
+      "text": "There’s a rip current over there.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-p2.mp3",
+      "sha256": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538",
+      "voice": null,
+      "working_file": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "index": 2,
+      "text": "That area over there has a rip.",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.rip-warning-p3.mp3",
+      "sha256": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d",
+      "voice": null,
+      "working_file": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.rip-warning",
+      "index": 3,
+      "text": "Okay, thanks.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.rip-warning-response.mp3",
+      "sha256": "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3",
+      "voice": null,
+      "working_file": "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "index": 0,
+      "text": "The beach is closed. Please don’t enter the water.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-p1.mp3",
+      "sha256": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3",
+      "voice": null,
+      "working_file": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "index": 1,
+      "text": "The beach is closed, so stay out of the water.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-p2.mp3",
+      "sha256": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2",
+      "voice": null,
+      "working_file": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "index": 2,
+      "text": "The beach is closed. Don’t go into the water.",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.closed-p3.mp3",
+      "sha256": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787",
+      "voice": null,
+      "working_file": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.closed",
+      "index": 3,
+      "text": "Okay.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.closed-response.mp3",
+      "sha256": "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e",
+      "voice": null,
+      "working_file": "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "index": 0,
+      "text": "If you need help, raise your arm and call out.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-p1.mp3",
+      "sha256": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1",
+      "voice": null,
+      "working_file": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "index": 1,
+      "text": "Raise your arm and call out if you need help.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-p2.mp3",
+      "sha256": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c",
+      "voice": null,
+      "working_file": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "index": 2,
+      "text": "If you need help, put your arm up and call out.",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.help-p3.mp3",
+      "sha256": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64",
+      "voice": null,
+      "working_file": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.help",
+      "index": 3,
+      "text": "Okay.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.help-response.mp3",
+      "sha256": "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624",
+      "voice": null,
+      "working_file": "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "index": 0,
+      "text": "Please come back between the flags.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-p1.mp3",
+      "sha256": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6",
+      "voice": null,
+      "working_file": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "index": 1,
+      "text": "Come back to the area between the flags, please.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-p2.mp3",
+      "sha256": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584",
+      "voice": null,
+      "working_file": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "index": 2,
+      "text": "Please return to the area between the flags.",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.return-flags-p3.mp3",
+      "sha256": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938",
+      "voice": null,
+      "working_file": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.return-flags",
+      "index": 3,
+      "text": "Okay.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.return-flags-response.mp3",
+      "sha256": "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405",
+      "voice": null,
+      "working_file": "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "index": 0,
+      "text": "Check the safety signs before you go in.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-p1.mp3",
+      "sha256": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7",
+      "voice": null,
+      "working_file": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "index": 1,
+      "text": "Please read the safety signs before entering the water.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-p2.mp3",
+      "sha256": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927",
+      "voice": null,
+      "working_file": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "index": 2,
+      "text": "Before you go in, check the beach safety signs.",
+      "source": "scenes-au-travel-01/audio-v2/mix/au-beach-lifeguard.safety-signs-p3.mp3",
+      "sha256": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620",
+      "voice": null,
+      "working_file": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620.mp3"
+    },
+    {
+      "question_id": "au-beach-lifeguard.safety-signs",
+      "index": 3,
+      "text": "Okay, thanks.",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-beach-lifeguard.safety-signs-response.mp3",
+      "sha256": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611",
+      "voice": null,
+      "working_file": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611.mp3"
+    }
+  ]
+}

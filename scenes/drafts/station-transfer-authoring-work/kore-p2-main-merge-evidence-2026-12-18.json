@@ -1,0 +1,52 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "before_sha256": "4b3d1544ef72ffcd39ffb5c56ff0a45a9d2cf5e13b553304c2799337969ccb72",
+  "after_sha256": "f5e102a200dbeedaca9e380b6fb83ac048d82ed6380685f7f20c4f52ccdf59b0",
+  "acceptance_binding_sha256": "769180b1e75a2b83aae5ba6827bc9dc8fe74d5a55a83c58cce6b66d32c37d56e",
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "interactive_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "entries": [
+    {
+      "id": "station-transfer.platform.p2",
+      "original_file": "station-transfer.platform.p2.mp3",
+      "original_sha256": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+      "original_voice": "ja-JP-Chirp3-HD-Aoede",
+      "accepted_file": "station-transfer.platform.p2.accepted-kore.mp3",
+      "accepted_sha256": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b"
+    },
+    {
+      "id": "station-transfer.stops-here.p2",
+      "original_file": "station-transfer.stops-here.p2.mp3",
+      "original_sha256": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+      "original_voice": "ja-JP-Chirp3-HD-Aoede",
+      "accepted_file": "station-transfer.stops-here.p2.accepted-kore.mp3",
+      "accepted_sha256": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f"
+    },
+    {
+      "id": "station-transfer.transfer-station.p2",
+      "original_file": "station-transfer.transfer-station.p2.mp3",
+      "original_sha256": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+      "original_voice": "ja-JP-Chirp3-HD-Aoede",
+      "accepted_file": "station-transfer.transfer-station.p2.accepted-kore.mp3",
+      "accepted_sha256": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3"
+    },
+    {
+      "id": "station-transfer.destination.p2",
+      "original_file": "station-transfer.destination.p2.mp3",
+      "original_sha256": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+      "original_voice": "ja-JP-Chirp3-HD-Aoede",
+      "accepted_file": "station-transfer.destination.p2.accepted-kore.mp3",
+      "accepted_sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a"
+    },
+    {
+      "id": "station-transfer.gate.p2",
+      "original_file": "station-transfer.gate.p2.mp3",
+      "original_sha256": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+      "original_voice": "ja-JP-Chirp3-HD-Aoede",
+      "accepted_file": "station-transfer.gate.p2.accepted-kore.mp3",
+      "accepted_sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62"
+    }
+  ],
+  "limitations": "accepted candidates only; new suffixed files preserve originals but violate current schema exact filename requirement; not App-ready; p3, hearing/rights/timing unchanged"
+}

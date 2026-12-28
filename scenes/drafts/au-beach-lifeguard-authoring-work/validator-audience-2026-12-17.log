@@ -1,0 +1,44 @@
+au-beach-lifeguard.json: title must be { zh-Hant, zh-Hans }
+au-beach-lifeguard.json: summary must be { zh-Hant, zh-Hans }
+au-beach-lifeguard.between-flags.phrasings[?]: phrasing id missing
+au-beach-lifeguard.between-flags.phrasings[?]: phrasing id missing
+au-beach-lifeguard.between-flags.phrasings[?]: phrasing id missing
+au-beach-lifeguard.between-flags: needs exactly 1 first phrasing, has 0
+au-beach-lifeguard.between-flags: needs at least 2 review phrasings, has 0
+au-beach-lifeguard.between-flags: needs a review phrasing with speed fast and ambience true
+au-beach-lifeguard.between-flags: wordIds must be an array
+au-beach-lifeguard.rip-warning.phrasings[?]: phrasing id missing
+au-beach-lifeguard.rip-warning.phrasings[?]: phrasing id missing
+au-beach-lifeguard.rip-warning.phrasings[?]: phrasing id missing
+au-beach-lifeguard.rip-warning: needs exactly 1 first phrasing, has 0
+au-beach-lifeguard.rip-warning: needs at least 2 review phrasings, has 0
+au-beach-lifeguard.rip-warning: needs a review phrasing with speed fast and ambience true
+au-beach-lifeguard.rip-warning: wordIds must be an array
+au-beach-lifeguard.closed.phrasings[?]: phrasing id missing
+au-beach-lifeguard.closed.phrasings[?]: phrasing id missing
+au-beach-lifeguard.closed.phrasings[?]: phrasing id missing
+au-beach-lifeguard.closed: needs exactly 1 first phrasing, has 0
+au-beach-lifeguard.closed: needs at least 2 review phrasings, has 0
+au-beach-lifeguard.closed: needs a review phrasing with speed fast and ambience true
+au-beach-lifeguard.closed: wordIds must be an array
+au-beach-lifeguard.help.phrasings[?]: phrasing id missing
+au-beach-lifeguard.help.phrasings[?]: phrasing id missing
+au-beach-lifeguard.help.phrasings[?]: phrasing id missing
+au-beach-lifeguard.help: needs exactly 1 first phrasing, has 0
+au-beach-lifeguard.help: needs at least 2 review phrasings, has 0
+au-beach-lifeguard.help: needs a review phrasing with speed fast and ambience true
+au-beach-lifeguard.help: wordIds must be an array
+au-beach-lifeguard.return-flags.phrasings[?]: phrasing id missing
+au-beach-lifeguard.return-flags.phrasings[?]: phrasing id missing
+au-beach-lifeguard.return-flags.phrasings[?]: phrasing id missing
+au-beach-lifeguard.return-flags: needs exactly 1 first phrasing, has 0
+au-beach-lifeguard.return-flags: needs at least 2 review phrasings, has 0
+au-beach-lifeguard.return-flags: needs a review phrasing with speed fast and ambience true
+au-beach-lifeguard.return-flags: wordIds must be an array
+au-beach-lifeguard.safety-signs.phrasings[?]: phrasing id missing
+au-beach-lifeguard.safety-signs.phrasings[?]: phrasing id missing
+au-beach-lifeguard.safety-signs.phrasings[?]: phrasing id missing
+au-beach-lifeguard.safety-signs: needs exactly 1 first phrasing, has 0
+au-beach-lifeguard.safety-signs: needs at least 2 review phrasings, has 0
+au-beach-lifeguard.safety-signs: needs a review phrasing with speed fast and ambience true
+au-beach-lifeguard.safety-signs: wordIds must be an array

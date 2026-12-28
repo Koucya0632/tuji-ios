@@ -1,0 +1,102 @@
+real-estate-agent.move-in.p1: role must be one of first | review, got undefined
+real-estate-agent.move-in.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.move-in.p1: speed must be one of normal | fast, got undefined
+real-estate-agent.move-in.p1: ambience must be true or false
+real-estate-agent.move-in.p2: role must be one of first | review, got undefined
+real-estate-agent.move-in.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.move-in.p2: speed must be one of normal | fast, got undefined
+real-estate-agent.move-in.p2: ambience must be true or false
+real-estate-agent.move-in.p3: role must be one of first | review, got undefined
+real-estate-agent.move-in.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.move-in.p3: speed must be one of normal | fast, got undefined
+real-estate-agent.move-in.p3: ambience must be true or false
+real-estate-agent.move-in: needs exactly 1 first phrasing, has 0
+real-estate-agent.move-in: needs at least 2 review phrasings, has 0
+real-estate-agent.move-in: needs a review phrasing with speed fast and ambience true
+real-estate-agent.move-in: wordIds must be an array
+real-estate-agent.budget.p1: role must be one of first | review, got undefined
+real-estate-agent.budget.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.budget.p1: speed must be one of normal | fast, got undefined
+real-estate-agent.budget.p1: ambience must be true or false
+real-estate-agent.budget.p2: role must be one of first | review, got undefined
+real-estate-agent.budget.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.budget.p2: speed must be one of normal | fast, got undefined
+real-estate-agent.budget.p2: ambience must be true or false
+real-estate-agent.budget.p3: role must be one of first | review, got undefined
+real-estate-agent.budget.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.budget.p3: speed must be one of normal | fast, got undefined
+real-estate-agent.budget.p3: ambience must be true or false
+real-estate-agent.budget: needs exactly 1 first phrasing, has 0
+real-estate-agent.budget: needs at least 2 review phrasings, has 0
+real-estate-agent.budget: needs a review phrasing with speed fast and ambience true
+real-estate-agent.budget: wordIds must be an array
+real-estate-agent.station.p1: role must be one of first | review, got undefined
+real-estate-agent.station.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.station.p1: speed must be one of normal | fast, got undefined
+real-estate-agent.station.p1: ambience must be true or false
+real-estate-agent.station.p2: role must be one of first | review, got undefined
+real-estate-agent.station.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.station.p2: speed must be one of normal | fast, got undefined
+real-estate-agent.station.p2: ambience must be true or false
+real-estate-agent.station.p3: role must be one of first | review, got undefined
+real-estate-agent.station.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.station.p3: speed must be one of normal | fast, got undefined
+real-estate-agent.station.p3: ambience must be true or false
+real-estate-agent.station: needs exactly 1 first phrasing, has 0
+real-estate-agent.station: needs at least 2 review phrasings, has 0
+real-estate-agent.station: needs a review phrasing with speed fast and ambience true
+real-estate-agent.layout.p1: role must be one of first | review, got undefined
+real-estate-agent.layout.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.layout.p1: speed must be one of normal | fast, got undefined
+real-estate-agent.layout.p1: ambience must be true or false
+real-estate-agent.layout.p2: role must be one of first | review, got undefined
+real-estate-agent.layout.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.layout.p2: speed must be one of normal | fast, got undefined
+real-estate-agent.layout.p2: ambience must be true or false
+real-estate-agent.layout.p3: role must be one of first | review, got undefined
+real-estate-agent.layout.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.layout.p3: speed must be one of normal | fast, got undefined
+real-estate-agent.layout.p3: ambience must be true or false
+real-estate-agent.layout: needs exactly 1 first phrasing, has 0
+real-estate-agent.layout: needs at least 2 review phrasings, has 0
+real-estate-agent.layout: needs a review phrasing with speed fast and ambience true
+real-estate-agent.layout: wordIds must be an array
+real-estate-agent.guarantor.p1: role must be one of first | review, got undefined
+real-estate-agent.guarantor.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.guarantor.p1: speed must be one of normal | fast, got undefined
+real-estate-agent.guarantor.p1: ambience must be true or false
+real-estate-agent.guarantor.p2: role must be one of first | review, got undefined
+real-estate-agent.guarantor.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.guarantor.p2: speed must be one of normal | fast, got undefined
+real-estate-agent.guarantor.p2: ambience must be true or false
+real-estate-agent.guarantor.p3: role must be one of first | review, got undefined
+real-estate-agent.guarantor.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.guarantor.p3: speed must be one of normal | fast, got undefined
+real-estate-agent.guarantor.p3: ambience must be true or false
+real-estate-agent.guarantor: needs exactly 1 first phrasing, has 0
+real-estate-agent.guarantor: needs at least 2 review phrasings, has 0
+real-estate-agent.guarantor: needs a review phrasing with speed fast and ambience true
+real-estate-agent.guarantor: wordIds must be an array
+real-estate-agent.viewing.p1: role must be one of first | review, got undefined
+real-estate-agent.viewing.p1: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.viewing.p1: speed must be one of normal | fast, got undefined
+real-estate-agent.viewing.p1: ambience must be true or false
+real-estate-agent.viewing.p2: role must be one of first | review, got undefined
+real-estate-agent.viewing.p2: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.viewing.p2: speed must be one of normal | fast, got undefined
+real-estate-agent.viewing.p2: ambience must be true or false
+real-estate-agent.viewing.p3: role must be one of first | review, got undefined
+real-estate-agent.viewing.p3: speaker must be one of clerk | staff | register | screen, got undefined
+real-estate-agent.viewing.p3: speed must be one of normal | fast, got undefined
+real-estate-agent.viewing.p3: ambience must be true or false
+real-estate-agent.viewing: needs exactly 1 first phrasing, has 0
+real-estate-agent.viewing: needs at least 2 review phrasings, has 0
+real-estate-agent.viewing: needs a review phrasing with speed fast and ambience true
+real-estate-agent.viewing: wordIds must be an array
+real-estate-agent.initial-cost-names.phrasings[?]: phrasing id missing
+real-estate-agent.initial-cost-names.phrasings[?]: phrasing id missing
+real-estate-agent.initial-cost-names.phrasings[?]: phrasing id missing
+real-estate-agent.initial-cost-names: needs exactly 1 first phrasing, has 0
+real-estate-agent.initial-cost-names: needs at least 2 review phrasings, has 0
+real-estate-agent.initial-cost-names: needs a review phrasing with speed fast and ambience true
+real-estate-agent.initial-cost-names: wordIds must be an array

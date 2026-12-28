@@ -1,0 +1,2704 @@
+{
+  "source_data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "34c4c8fd7857cd4476c867e0c5d7f0e2281a11b307e9382f052f0f2f5f1e1b82",
+      "index.html": "85c1687298c172a47a421c8140894327574b37842a4d1cd0fd0a5ad2a31e62a2",
+      "app.js": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+      "data.json": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926"
+    },
+    "versions": {
+      "au-job-interview.availability": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+      "au-job-interview.weekend": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+      "au-job-interview.experience": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec",
+      "au-job-interview.work-rights": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae",
+      "au-job-interview.start-date": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927",
+      "au-job-interview.trial": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b"
+    }
+  },
+  "source_readme": "# au-job-interview｜獨立音訊互斥 v2\n\n保留 [v1](../au-job-interview-realistic-2026-12-04/README.md) 與使用者意見；同頁播放另一段音訊時暫停前一段，切題前暫停舊題。六題原稿及圖片不變，音訊沿用原來源；因頁面程式變更，各題候選版本重新計算，不自動承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-job-interview-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-job-interview-realistic-2026-12-04-v2`，正式匯出 `tuji-au-job-interview-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n`python3 build.py` 與 `python3 -O build.py` 驗證 v1 清冊、背景、固定逐題及採用匯出，同版來源及版本相符，既有產物若不同拒絕覆寫。`python3 test.py` 驗六題原欄位與全部音訊 HTTP 雜湊；`node test-review.js` 驗本頁語言與隔離模擬匯出。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-audit-2026-12-04/test-fixed.py`，以暫存 Chrome profile 驗證四個新候選全部題目音訊來源、播放進度、播放器兩兩互斥及切題；使用靜音與自動播放允許旗標，不是主觀聽審。待另一位獨立審查及使用者確認，不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-job-interview-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構澳洲餐廳打工面試服務櫃台。';pic.append(img);\nlet panel=make('div');const rt=q.review_text||{};panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh_hant','zh_hans'])panel.append(make('p',lang+'：'+(rt['pre_'+lang]||'')));panel.append(make('h3','問法、選項與答後資料（供審稿）'));function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',(rt.phrasings||[]).map(x=>x.text));lines('選項',(rt.choices||[]).map(c=>c.id+'：'+c.zh_hant+' / '+c.zh_hans));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.feedback_zh_hant,rt.feedback_zh_hans]);lines('答後個案',[rt.response_context?.zh_hant,rt.response_context?.zh_hans]);lines('回應',[rt.response,rt.response_zh_hant,rt.response_zh_hans]);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-job-interview-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-job-interview-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-job-interview-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲餐廳打工面試｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲餐廳打工面試｜實景風格候選</h1><p>虛構澳洲餐廳打工面試；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">本例為虛構餐廳面試；選項與答後內容僅供審稿，圖像及答案不代表交易或手續已完成。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+  "candidate_sha256": "e160f475c5b4dcded890aa34d478df9d223835401ec297756f8c1cb7f536439e",
+  "normalized_working_sha256": "a954f9d80a9e862da87c4fc43130451727a1d07fc1bc7c1e564f929fde1c16a7",
+  "normalized_working_text": "# au-job-interview：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `e160f475c5b4dcded890aa34d478df9d223835401ec297756f8c1cb7f536439e`；題級證據 SHA `a2f62cfed580e67fafad772e75640ab0b1e9843d8f29fd362f5c4ec32cab382d`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- start-date 的 earliest／soon 與例答是否最早未確立；候選及母語審查待決，不推下週一一定最早。\n\n## au-job-interview.availability\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで面接を受けています。\", \"zh-Hans\": \"你正在虚构餐厅接受面试。\", \"zh-Hant\": \"你正在虛構餐廳接受面試。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"働ける曜日を聞く\", \"zh-Hans\": \"哪些日子可上班\", \"zh-Hant\": \"哪些日子可上班\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"給料日を聞く\", \"zh-Hans\": \"何时领工资\", \"zh-Hant\": \"何時領薪水\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"職務経験の長さを聞く\", \"zh-Hans\": \"有多少工作经验\", \"zh-Hant\": \"有多少工作經驗\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd.mp3\", \"text\": \"Monday to Wednesday.\", \"translation\": {\"ja\": \"月曜日から水曜日までです。\", \"zh-Hans\": \"周一到周三。\", \"zh-Hant\": \"週一到週三。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"働ける曜日を聞いています。\", \"zh-Hans\": \"哪些日子可上班。\", \"zh-Hant\": \"哪些日子可上班。\"}\n- 問法／畫面 tuji-track-sha256:7659514228c53e2927cfaf92570e09321c46b46b679b4efe478a62ae97e9ed07：{\"audio_sha_if_named\": \"f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a\", \"screen\": null, \"text\": \"What days are you available to work?\"}\n- 問法／畫面 tuji-track-sha256:2344ace949d4c998ab9c3ae34d6406cd267b4224b180d26628bc0349772809ac：{\"audio_sha_if_named\": \"46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331\", \"screen\": null, \"text\": \"Which days can you work?\"}\n- 問法／畫面 tuji-track-sha256:be13ca89c4d4a60b363f5ecacdd70bbd50fdc51dc571566a65406e83da46f80a：{\"audio_sha_if_named\": \"953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0\", \"screen\": null, \"text\": \"What days are you free to work?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29\"}, \"source_version\": \"a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"月曜から水曜に働けます。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你周一至周三可工作。\", \"zh-Hant\": \"你週一至週三可工作。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"何曜日に働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"何曜日に働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"何曜日に働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"月曜日から水曜日までです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-job-interview.weekend\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで面接を受けています。\", \"zh-Hans\": \"你正在虚构餐厅接受面试。\", \"zh-Hant\": \"你正在虛構餐廳接受面試。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"週末に働けるか聞く\", \"zh-Hans\": \"周末能否上班\", \"zh-Hant\": \"週末能否上班\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"平日に残業できるか聞く\", \"zh-Hans\": \"工作日能否加班\", \"zh-Hant\": \"平日能否加班\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"週末に行きたい場所を聞く\", \"zh-Hans\": \"周末想去哪里\", \"zh-Hant\": \"週末想去哪裡\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4.mp3\", \"text\": \"I can work weekends.\", \"translation\": {\"ja\": \"週末に働けます。\", \"zh-Hans\": \"我周末可以上班。\", \"zh-Hant\": \"我週末可以上班。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"週末に働けるか聞いています。\", \"zh-Hans\": \"周末能否上班。\", \"zh-Hant\": \"週末能否上班。\"}\n- 問法／畫面 tuji-track-sha256:5552d4137b06149930524bfad39c8433427665cb21b4f76cf29d8c97590717c9：{\"audio_sha_if_named\": \"83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d\", \"screen\": null, \"text\": \"Can you work on weekends?\"}\n- 問法／畫面 tuji-track-sha256:7303beb9bc1bb40b05b06a6f1d89ed3a5b7b88165fab38f8f4f3d607770c2184：{\"audio_sha_if_named\": \"1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd\", \"screen\": null, \"text\": \"Are you available on weekends?\"}\n- 問法／畫面 tuji-track-sha256:5e46012cc04557a15750ccc5b443ebc92c7f0aaeda1d9d473e4e2e3403ff78c0：{\"audio_sha_if_named\": \"f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e\", \"screen\": null, \"text\": \"Would you be able to work weekends?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e\"}, \"source_version\": \"ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"週末に働けます。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你周末可以上班。\", \"zh-Hant\": \"你週末可以上班。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"週末に働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末に働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末に働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末に働けます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-job-interview.experience\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで面接を受けています。\", \"zh-Hans\": \"你正在虚构餐厅接受面试。\", \"zh-Hant\": \"你正在虛構餐廳接受面試。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"飲食店で働いた経験があるか聞く\", \"zh-Hans\": \"是否有餐厅工作经验\", \"zh-Hant\": \"是否有餐廳工作經驗\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"レストランを予約するか聞く\", \"zh-Hans\": \"是否要预订餐厅\", \"zh-Hant\": \"是否要預約餐廳\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"料理が好きか聞く\", \"zh-Hans\": \"是否喜欢餐厅食物\", \"zh-Hant\": \"是否喜歡餐廳食物\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101.mp3\", \"text\": \"Yes, six months.\", \"translation\": {\"ja\": \"はい、6か月あります。\", \"zh-Hans\": \"有，六个月。\", \"zh-Hant\": \"有，六個月。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"飲食店での勤務経験があるか聞いています。\", \"zh-Hans\": \"是否有餐厅工作经验。\", \"zh-Hant\": \"是否有餐廳工作經驗。\"}\n- 問法／畫面 tuji-track-sha256:cb4ef3a2124de38e9b8c5db5113bb643cdd25c48eafa22e8256f77a1680603c6：{\"audio_sha_if_named\": \"b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf\", \"screen\": null, \"text\": \"Have you worked in a restaurant before?\"}\n- 問法／畫面 tuji-track-sha256:5f062b3ba6e8f3d2912654fbf673800920f44f4ceedc1f5e579c6d8424b035e2：{\"audio_sha_if_named\": \"a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9\", \"screen\": null, \"text\": \"Do you have any restaurant experience?\"}\n- 問法／畫面 tuji-track-sha256:279da19c9fc29fe05dd383cddf16ced8f0e0fc1290436bb0fa505b52cbbd5c93：{\"audio_sha_if_named\": \"307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c\", \"screen\": null, \"text\": \"Have you got experience working in a restaurant?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de\"}, \"source_version\": \"ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"飲食店で半年働いた経験があります。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你有半年餐厅经验。\", \"zh-Hant\": \"你有半年餐廳經驗。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"飲食店で働いたことはありますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"飲食店での経験はありますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"飲食店で働いた経験はありますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、6か月あります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-job-interview.work-rights\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで面接を受けています。\", \"zh-Hans\": \"你正在虚构餐厅接受面试。\", \"zh-Hant\": \"你正在虛構餐廳接受面試。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"ビザの種類と就労資格を聞く\", \"zh-Hans\": \"持哪种签证及是否有工作权\", \"zh-Hant\": \"持哪種簽證及是否有工作權\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"パスポートの期限を聞く\", \"zh-Hans\": \"护照何时到期\", \"zh-Hant\": \"護照何時到期\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"住んでいる都市を聞く\", \"zh-Hans\": \"住哪个城市\", \"zh-Hant\": \"住哪個城市\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171.mp3\", \"text\": \"A Working Holiday visa. I have work rights.\", \"translation\": {\"ja\": \"ワーキングホリデービザです。就労資格があります。\", \"zh-Hans\": \"打工度假签证；我有工作权。\", \"zh-Hant\": \"打工度假簽證；我有工作權。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"ビザの種類と就労資格があるか聞いています。\", \"zh-Hans\": \"持哪种签证及是否有工作权。\", \"zh-Hant\": \"持哪種簽證及是否有工作權。\"}\n- 問法／畫面 tuji-track-sha256:8e2bc050bd2e10d68bfcbbf2ba7fafa6332cd671032ed08cec46d419c0edc630：{\"audio_sha_if_named\": \"59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009\", \"screen\": null, \"text\": \"What visa do you hold, and does it allow you to work?\"}\n- 問法／畫面 tuji-track-sha256:b54579dcb975ae962a66a0a4419f13f237beeed6bd5043634ecce2724caf8320：{\"audio_sha_if_named\": \"c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc\", \"screen\": null, \"text\": \"Which visa are you on, and do you have work rights?\"}\n- 問法／畫面 tuji-track-sha256:31a015f01e85371c82a15f6f0e06b0d23a02aa6616d8c8ac482fd9a91737bedb：{\"audio_sha_if_named\": \"bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad\", \"screen\": null, \"text\": \"What kind of visa have you got, and can you work on it?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643\"}, \"source_version\": \"97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"有効なワーキングホリデービザを持ち、就労資格は自分で確認済みです。ビザ情報は架空です。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你持有有效打工度假签证，并已自行确认工作权；签证资料均为虚构。\", \"zh-Hant\": \"你持有有效打工度假簽證，並已自行確認工作權；簽證資料均為虛構。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"どのビザをお持ちですか。また、そのビザで働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"どのビザをお持ちですか。また、就労資格はありますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"どの種類のビザをお持ちですか。また、そのビザで働けますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ワーキングホリデービザです。就労資格があります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-job-interview.start-date\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで面接を受けています。\", \"zh-Hans\": \"你正在虚构餐厅接受面试。\", \"zh-Hant\": \"你正在虛構餐廳接受面試。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"最も早くいつ働き始められるか聞く\", \"zh-Hans\": \"最早何时开始上班\", \"zh-Hant\": \"最早何時開始上班\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"今日の退勤時刻を聞く\", \"zh-Hans\": \"今天几点下班\", \"zh-Hant\": \"今天幾點下班\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"面接の開始時刻を聞く\", \"zh-Hans\": \"何时开始面试\", \"zh-Hant\": \"何時開始面試\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a.mp3\", \"text\": \"Next Monday.\", \"translation\": {\"ja\": \"次の月曜日です。\", \"zh-Hans\": \"下周一。\", \"zh-Hant\": \"下週一。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"最も早くいつ働き始められるか聞いています。\", \"zh-Hans\": \"最早何时开始上班。\", \"zh-Hant\": \"最早何時開始上班。\"}\n- 問法／畫面 tuji-track-sha256:4c75a828e75920b0aa461c96720760c10fe7ae4b4a4788cf27bde91e26412b81：{\"audio_sha_if_named\": \"90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082\", \"screen\": null, \"text\": \"When can you start?\"}\n- 問法／畫面 tuji-track-sha256:1640777ea428b6cbe6b552c39d60307f7152c2af97a440037d1b4b7becd80069：{\"audio_sha_if_named\": \"22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7\", \"screen\": null, \"text\": \"What is the earliest you can start?\"}\n- 問法／畫面 tuji-track-sha256:7ab54634180a7f7c765899faa966c66804caf11595ea6031ed58a3c7edee072d：{\"audio_sha_if_named\": \"6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102\", \"screen\": null, \"text\": \"How soon can you start work?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0\"}, \"source_version\": \"3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"来週の月曜から働き始められます。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你下周一可以开始。\", \"zh-Hant\": \"你下週一可以開始。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"いつから始められますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"最も早くていつから始められますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"いつから仕事を始められますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"次の月曜日です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- **待決：** 可開始時間與最早時間不完全等同；例答不能證最早。\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-job-interview.trial\n\n- 說話者／角色：[\"manager\", \"manager\", \"manager\"]\n- 題前（候選）：{\"ja\": \"架空のレストランで面接を受けています。\", \"zh-Hans\": \"你正在虚构餐厅接受面试。\", \"zh-Hant\": \"你正在虛構餐廳接受面試。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"試しに働きに来られるか聞く\", \"zh-Hans\": \"能否来参加一次试工\", \"zh-Hant\": \"能否來參加一次試工\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"今すぐ正式に働けるか聞く\", \"zh-Hans\": \"能否现在正式上班\", \"zh-Hant\": \"能否現在正式上班\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"試しの勤務を終えたか聞く\", \"zh-Hans\": \"是否已完成试工\", \"zh-Hant\": \"是否已完成試工\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13.mp3\", \"text\": \"Could you tell me the details?\", \"translation\": {\"ja\": \"詳しい内容を教えていただけますか。\", \"zh-Hans\": \"可以告诉我细节吗？\", \"zh-Hant\": \"可以告訴我細節嗎？\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"試しに働きに来られるか聞いています。\", \"zh-Hans\": \"能否来参加一次试工。\", \"zh-Hant\": \"能否來參加一次試工。\"}\n- 問法／畫面 tuji-track-sha256:d5ff26c6094563f7f591cd0de1c3ad7de77e1f68bb986f7ed6ebf6af15cb9d62：{\"audio_sha_if_named\": \"5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210\", \"screen\": null, \"text\": \"Would you be able to do a trial shift?\"}\n- 問法／畫面 tuji-track-sha256:6398bb67e0d2ca438b78de7023f9137379786900415b00d2d8485d907eacfbe0：{\"audio_sha_if_named\": \"acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1\", \"screen\": null, \"text\": \"Could you come in for a trial shift?\"}\n- 問法／畫面 tuji-track-sha256:01aced0b0a8eb0b7bf4b25f3f5bf4483be296c57b1c551e5f050059bbace2f2b：{\"audio_sha_if_named\": \"2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3\", \"screen\": null, \"text\": \"Are you available for a trial shift?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f\"}, \"source_version\": \"7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"面接はまだ終わっておらず、試しの勤務時間、報酬、手配は説明されていません。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"面试尚未结束；试工的时长、报酬和安排均未交代。\", \"zh-Hant\": \"面試尚未結束；試工的時長、報酬和安排均未交代。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"試しに勤務できますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"試しに勤務しに来られますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"試しに勤務できますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"詳しい内容を教えていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13\", \"source_sha256\": \"c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75\", \"source_version\": \"7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-job-interview.availability",
+      "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+      "version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+      "receipt": {
+        "question_id": "au-job-interview.availability",
+        "version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+        "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:11.339Z"
+      },
+      "source_question": {
+        "id": "au-job-interview.availability",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在虛構餐廳接受面試。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p1.mp3",
+            "sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+            "transcript_verified": "What days are you available to work?",
+            "url": "/media/f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p2.mp3",
+            "sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+            "transcript_verified": "Which days can you work?",
+            "url": "/media/46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.availability.p3.mix.mp3",
+            "sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+            "transcript_verified": "What days are you free to work?",
+            "url": "/media/953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.response.mp3",
+            "sha256": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+            "transcript_verified": "Monday to Wednesday.",
+            "url": "/media/4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "availability：本機候選英文表格未見日本字樣；非本題虛構本人班表。澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": [
+              "availability"
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "哪些日子可上班",
+              "zh_hant": "哪些日子可上班"
+            },
+            {
+              "id": "b",
+              "zh_hans": "何时领工资",
+              "zh_hant": "何時領薪水"
+            },
+            {
+              "id": "c",
+              "zh_hans": "有多少工作经验",
+              "zh_hant": "有多少工作經驗"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "哪些日子可上班。",
+          "feedback_zh_hant": "哪些日子可上班。",
+          "id": "au-job-interview.availability",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "候選圖的週一上午／週二下午不是本例週一至週三的設定，不得充當本人班表；答後僅可標示為其他人的示意圖。"
+          },
+          "meaning_zh_hant": "詢問可上班日",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.availability.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "What days are you available to work?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.availability.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Which days can you work?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-job-interview.availability.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "What days are you free to work?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在虚构餐厅接受面试。",
+          "pre_zh_hant": "你正在虛構餐廳接受面試。",
+          "response": "Monday to Wednesday.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你周一至周三可工作。",
+            "zh_hant": "你週一至週三可工作。"
+          },
+          "response_zh_hans": "周一到周三。",
+          "response_zh_hant": "週一到週三。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+        "version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "働ける曜日を聞く",
+              "zh-Hans": "哪些日子可上班",
+              "zh-Hant": "哪些日子可上班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "給料日を聞く",
+              "zh-Hans": "何时领工资",
+              "zh-Hant": "何時領薪水"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "職務経験の長さを聞く",
+              "zh-Hans": "有多少工作经验",
+              "zh-Hant": "有多少工作經驗"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "働ける曜日を聞いています。",
+          "zh-Hans": "哪些日子可上班。",
+          "zh-Hant": "哪些日子可上班。"
+        },
+        "goal": {
+          "ja": "架空のレストランで面接を受けています。",
+          "zh-Hans": "你正在虚构餐厅接受面试。",
+          "zh-Hant": "你正在虛構餐廳接受面試。"
+        },
+        "id": "au-job-interview.availability",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a.mp3",
+            "id": "tuji-track-sha256:7659514228c53e2927cfaf92570e09321c46b46b679b4efe478a62ae97e9ed07",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "What days are you available to work?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331.mp3",
+            "id": "tuji-track-sha256:2344ace949d4c998ab9c3ae34d6406cd267b4224b180d26628bc0349772809ac",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Which days can you work?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0.mp3",
+            "id": "tuji-track-sha256:be13ca89c4d4a60b363f5ecacdd70bbd50fdc51dc571566a65406e83da46f80a",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "What days are you free to work?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd.mp3",
+          "text": "Monday to Wednesday.",
+          "translation": {
+            "ja": "月曜日から水曜日までです。",
+            "zh-Hans": "周一到周三。",
+            "zh-Hant": "週一到週三。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで面接を受けています。",
+            "zh-Hans": "你正在虚构餐厅接受面试。",
+            "zh-Hant": "你正在虛構餐廳接受面試。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-job-interview.weekend",
+      "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+      "version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+      "receipt": {
+        "question_id": "au-job-interview.weekend",
+        "version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+        "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:19.279Z"
+      },
+      "source_question": {
+        "id": "au-job-interview.weekend",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在虛構餐廳接受面試。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p1.mp3",
+            "sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+            "transcript_verified": "Can you work on weekends?",
+            "url": "/media/83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p2.mp3",
+            "sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+            "transcript_verified": "Are you available on weekends?",
+            "url": "/media/1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.weekend.p3.mix.mp3",
+            "sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+            "transcript_verified": "Would you be able to work weekends?",
+            "url": "/media/f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.response.mp3",
+            "sha256": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+            "transcript_verified": "I can work weekends.",
+            "url": "/media/60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "周末能否上班",
+              "zh_hant": "週末能否上班"
+            },
+            {
+              "id": "b",
+              "zh_hans": "工作日能否加班",
+              "zh_hant": "平日能否加班"
+            },
+            {
+              "id": "c",
+              "zh_hans": "周末想去哪里",
+              "zh_hant": "週末想去哪裡"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "周末能否上班。",
+          "feedback_zh_hant": "週末能否上班。",
+          "id": "au-job-interview.weekend",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "問週末能否工作",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.weekend.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Can you work on weekends?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.weekend.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Are you available on weekends?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-job-interview.weekend.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Would you be able to work weekends?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在虚构餐厅接受面试。",
+          "pre_zh_hant": "你正在虛構餐廳接受面試。",
+          "response": "I can work weekends.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你周末可以上班。",
+            "zh_hant": "你週末可以上班。"
+          },
+          "response_zh_hans": "我周末可以上班。",
+          "response_zh_hant": "我週末可以上班。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+        "version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "週末に働けるか聞く",
+              "zh-Hans": "周末能否上班",
+              "zh-Hant": "週末能否上班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "平日に残業できるか聞く",
+              "zh-Hans": "工作日能否加班",
+              "zh-Hant": "平日能否加班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "週末に行きたい場所を聞く",
+              "zh-Hans": "周末想去哪里",
+              "zh-Hant": "週末想去哪裡"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "週末に働けるか聞いています。",
+          "zh-Hans": "周末能否上班。",
+          "zh-Hant": "週末能否上班。"
+        },
+        "goal": {
+          "ja": "架空のレストランで面接を受けています。",
+          "zh-Hans": "你正在虚构餐厅接受面试。",
+          "zh-Hant": "你正在虛構餐廳接受面試。"
+        },
+        "id": "au-job-interview.weekend",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d.mp3",
+            "id": "tuji-track-sha256:5552d4137b06149930524bfad39c8433427665cb21b4f76cf29d8c97590717c9",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Can you work on weekends?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd.mp3",
+            "id": "tuji-track-sha256:7303beb9bc1bb40b05b06a6f1d89ed3a5b7b88165fab38f8f4f3d607770c2184",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Are you available on weekends?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e.mp3",
+            "id": "tuji-track-sha256:5e46012cc04557a15750ccc5b443ebc92c7f0aaeda1d9d473e4e2e3403ff78c0",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Would you be able to work weekends?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4.mp3",
+          "text": "I can work weekends.",
+          "translation": {
+            "ja": "週末に働けます。",
+            "zh-Hans": "我周末可以上班。",
+            "zh-Hant": "我週末可以上班。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで面接を受けています。",
+            "zh-Hans": "你正在虚构餐厅接受面试。",
+            "zh-Hant": "你正在虛構餐廳接受面試。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-job-interview.experience",
+      "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+      "version_sha256": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec",
+      "receipt": {
+        "question_id": "au-job-interview.experience",
+        "version_sha256": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec",
+        "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:25.332Z"
+      },
+      "source_question": {
+        "id": "au-job-interview.experience",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在虛構餐廳接受面試。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p1.mp3",
+            "sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+            "transcript_verified": "Have you worked in a restaurant before?",
+            "url": "/media/b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p2.mp3",
+            "sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+            "transcript_verified": "Do you have any restaurant experience?",
+            "url": "/media/a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.experience.p3.mix.mp3",
+            "sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+            "transcript_verified": "Have you got experience working in a restaurant?",
+            "url": "/media/307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.response.mp3",
+            "sha256": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+            "transcript_verified": "Yes, six months.",
+            "url": "/media/a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "是否有餐厅工作经验",
+              "zh_hant": "是否有餐廳工作經驗"
+            },
+            {
+              "id": "b",
+              "zh_hans": "是否要预订餐厅",
+              "zh_hant": "是否要預約餐廳"
+            },
+            {
+              "id": "c",
+              "zh_hans": "是否喜欢餐厅食物",
+              "zh_hant": "是否喜歡餐廳食物"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "是否有餐厅工作经验。",
+          "feedback_zh_hant": "是否有餐廳工作經驗。",
+          "id": "au-job-interview.experience",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "問是否有餐飲經驗",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.experience.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Have you worked in a restaurant before?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.experience.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Do you have any restaurant experience?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-job-interview.experience.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Have you got experience working in a restaurant?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在虚构餐厅接受面试。",
+          "pre_zh_hant": "你正在虛構餐廳接受面試。",
+          "response": "Yes, six months.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你有半年餐厅经验。",
+            "zh_hant": "你有半年餐廳經驗。"
+          },
+          "response_zh_hans": "有，六个月。",
+          "response_zh_hant": "有，六個月。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+        "version_sha256": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "飲食店で働いた経験があるか聞く",
+              "zh-Hans": "是否有餐厅工作经验",
+              "zh-Hant": "是否有餐廳工作經驗"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "レストランを予約するか聞く",
+              "zh-Hans": "是否要预订餐厅",
+              "zh-Hant": "是否要預約餐廳"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "料理が好きか聞く",
+              "zh-Hans": "是否喜欢餐厅食物",
+              "zh-Hant": "是否喜歡餐廳食物"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "飲食店での勤務経験があるか聞いています。",
+          "zh-Hans": "是否有餐厅工作经验。",
+          "zh-Hant": "是否有餐廳工作經驗。"
+        },
+        "goal": {
+          "ja": "架空のレストランで面接を受けています。",
+          "zh-Hans": "你正在虚构餐厅接受面试。",
+          "zh-Hant": "你正在虛構餐廳接受面試。"
+        },
+        "id": "au-job-interview.experience",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf.mp3",
+            "id": "tuji-track-sha256:cb4ef3a2124de38e9b8c5db5113bb643cdd25c48eafa22e8256f77a1680603c6",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Have you worked in a restaurant before?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9.mp3",
+            "id": "tuji-track-sha256:5f062b3ba6e8f3d2912654fbf673800920f44f4ceedc1f5e579c6d8424b035e2",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Do you have any restaurant experience?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c.mp3",
+            "id": "tuji-track-sha256:279da19c9fc29fe05dd383cddf16ced8f0e0fc1290436bb0fa505b52cbbd5c93",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Have you got experience working in a restaurant?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101.mp3",
+          "text": "Yes, six months.",
+          "translation": {
+            "ja": "はい、6か月あります。",
+            "zh-Hans": "有，六个月。",
+            "zh-Hant": "有，六個月。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで面接を受けています。",
+            "zh-Hans": "你正在虚构餐厅接受面试。",
+            "zh-Hant": "你正在虛構餐廳接受面試。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-job-interview.work-rights",
+      "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+      "version_sha256": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae",
+      "receipt": {
+        "question_id": "au-job-interview.work-rights",
+        "version_sha256": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae",
+        "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:30.951Z"
+      },
+      "source_question": {
+        "id": "au-job-interview.work-rights",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在虛構餐廳接受面試。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p1.mp3",
+            "sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+            "transcript_verified": "What visa do you hold, and does it allow you to work?",
+            "url": "/media/59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p2.mp3",
+            "sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+            "transcript_verified": "Which visa are you on, and do you have work rights?",
+            "url": "/media/c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.work-rights.p3.mix.mp3",
+            "sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+            "transcript_verified": "What kind of visa have you got, and can you work on it?",
+            "url": "/media/bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.response.mp3",
+            "sha256": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+            "transcript_verified": "A Working Holiday visa. I have work rights.",
+            "url": "/media/fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "簽證及工作權詞條需圖鑑查重；僅為虛構個案，不判定資格。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "持哪种签证及是否有工作权",
+              "zh_hant": "持哪種簽證及是否有工作權"
+            },
+            {
+              "id": "b",
+              "zh_hans": "护照何时到期",
+              "zh_hant": "護照何時到期"
+            },
+            {
+              "id": "c",
+              "zh_hans": "住哪个城市",
+              "zh_hant": "住哪個城市"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "持哪种签证及是否有工作权。",
+          "feedback_zh_hant": "持哪種簽證及是否有工作權。",
+          "id": "au-job-interview.work-rights",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "問簽證種類與工作權",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.work-rights.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "What visa do you hold, and does it allow you to work?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.work-rights.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Which visa are you on, and do you have work rights?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-job-interview.work-rights.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "What kind of visa have you got, and can you work on it?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在虚构餐厅接受面试。",
+          "pre_zh_hant": "你正在虛構餐廳接受面試。",
+          "response": "A Working Holiday visa. I have work rights.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你持有有效打工度假签证，并已自行确认工作权；签证资料均为虚构。",
+            "zh_hant": "你持有有效打工度假簽證，並已自行確認工作權；簽證資料均為虛構。"
+          },
+          "response_zh_hans": "打工度假签证；我有工作权。",
+          "response_zh_hant": "打工度假簽證；我有工作權。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+        "version_sha256": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "ビザの種類と就労資格を聞く",
+              "zh-Hans": "持哪种签证及是否有工作权",
+              "zh-Hant": "持哪種簽證及是否有工作權"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "パスポートの期限を聞く",
+              "zh-Hans": "护照何时到期",
+              "zh-Hant": "護照何時到期"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "住んでいる都市を聞く",
+              "zh-Hans": "住哪个城市",
+              "zh-Hant": "住哪個城市"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "ビザの種類と就労資格があるか聞いています。",
+          "zh-Hans": "持哪种签证及是否有工作权。",
+          "zh-Hant": "持哪種簽證及是否有工作權。"
+        },
+        "goal": {
+          "ja": "架空のレストランで面接を受けています。",
+          "zh-Hans": "你正在虚构餐厅接受面试。",
+          "zh-Hant": "你正在虛構餐廳接受面試。"
+        },
+        "id": "au-job-interview.work-rights",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009.mp3",
+            "id": "tuji-track-sha256:8e2bc050bd2e10d68bfcbbf2ba7fafa6332cd671032ed08cec46d419c0edc630",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "What visa do you hold, and does it allow you to work?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc.mp3",
+            "id": "tuji-track-sha256:b54579dcb975ae962a66a0a4419f13f237beeed6bd5043634ecce2724caf8320",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Which visa are you on, and do you have work rights?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad.mp3",
+            "id": "tuji-track-sha256:31a015f01e85371c82a15f6f0e06b0d23a02aa6616d8c8ac482fd9a91737bedb",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "What kind of visa have you got, and can you work on it?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171.mp3",
+          "text": "A Working Holiday visa. I have work rights.",
+          "translation": {
+            "ja": "ワーキングホリデービザです。就労資格があります。",
+            "zh-Hans": "打工度假签证；我有工作权。",
+            "zh-Hant": "打工度假簽證；我有工作權。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで面接を受けています。",
+            "zh-Hans": "你正在虚构餐厅接受面试。",
+            "zh-Hant": "你正在虛構餐廳接受面試。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-job-interview.start-date",
+      "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+      "version_sha256": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927",
+      "receipt": {
+        "question_id": "au-job-interview.start-date",
+        "version_sha256": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927",
+        "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:36.319Z"
+      },
+      "source_question": {
+        "id": "au-job-interview.start-date",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在虛構餐廳接受面試。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p1.mp3",
+            "sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+            "transcript_verified": "When can you start?",
+            "url": "/media/90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p2.mp3",
+            "sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+            "transcript_verified": "What is the earliest you can start?",
+            "url": "/media/22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.start-date.p3.mix.mp3",
+            "sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+            "transcript_verified": "How soon can you start work?",
+            "url": "/media/6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.response.mp3",
+            "sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+            "transcript_verified": "Next Monday.",
+            "url": "/media/6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "最早何时开始上班",
+              "zh_hant": "最早何時開始上班"
+            },
+            {
+              "id": "b",
+              "zh_hans": "今天几点下班",
+              "zh_hant": "今天幾點下班"
+            },
+            {
+              "id": "c",
+              "zh_hans": "何时开始面试",
+              "zh_hant": "何時開始面試"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "最早何时开始上班。",
+          "feedback_zh_hant": "最早何時開始上班。",
+          "id": "au-job-interview.start-date",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "問最早何時開始",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.start-date.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "When can you start?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.start-date.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "What is the earliest you can start?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-job-interview.start-date.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "How soon can you start work?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在虚构餐厅接受面试。",
+          "pre_zh_hant": "你正在虛構餐廳接受面試。",
+          "response": "Next Monday.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你下周一可以开始。",
+            "zh_hant": "你下週一可以開始。"
+          },
+          "response_zh_hans": "下周一。",
+          "response_zh_hant": "下週一。",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+        "version_sha256": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "最も早くいつ働き始められるか聞く",
+              "zh-Hans": "最早何时开始上班",
+              "zh-Hant": "最早何時開始上班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "今日の退勤時刻を聞く",
+              "zh-Hans": "今天几点下班",
+              "zh-Hant": "今天幾點下班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "面接の開始時刻を聞く",
+              "zh-Hans": "何时开始面试",
+              "zh-Hant": "何時開始面試"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "最も早くいつ働き始められるか聞いています。",
+          "zh-Hans": "最早何时开始上班。",
+          "zh-Hant": "最早何時開始上班。"
+        },
+        "goal": {
+          "ja": "架空のレストランで面接を受けています。",
+          "zh-Hans": "你正在虚构餐厅接受面试。",
+          "zh-Hant": "你正在虛構餐廳接受面試。"
+        },
+        "id": "au-job-interview.start-date",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082.mp3",
+            "id": "tuji-track-sha256:4c75a828e75920b0aa461c96720760c10fe7ae4b4a4788cf27bde91e26412b81",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "When can you start?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7.mp3",
+            "id": "tuji-track-sha256:1640777ea428b6cbe6b552c39d60307f7152c2af97a440037d1b4b7becd80069",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "What is the earliest you can start?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102.mp3",
+            "id": "tuji-track-sha256:7ab54634180a7f7c765899faa966c66804caf11595ea6031ed58a3c7edee072d",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "How soon can you start work?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a.mp3",
+          "text": "Next Monday.",
+          "translation": {
+            "ja": "次の月曜日です。",
+            "zh-Hans": "下周一。",
+            "zh-Hant": "下週一。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで面接を受けています。",
+            "zh-Hans": "你正在虚构餐厅接受面试。",
+            "zh-Hant": "你正在虛構餐廳接受面試。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-job-interview.trial",
+      "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+      "version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b",
+      "receipt": {
+        "question_id": "au-job-interview.trial",
+        "version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b",
+        "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:44.736Z"
+      },
+      "source_question": {
+        "id": "au-job-interview.trial",
+        "batch": "scenes-au-wh-01",
+        "context": "你正在虛構餐廳接受面試。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p1.mp3",
+            "sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+            "transcript_verified": "Would you be able to do a trial shift?",
+            "url": "/media/5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p2.mp3",
+            "sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+            "transcript_verified": "Could you come in for a trial shift?",
+            "url": "/media/acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.trial.p3.mix.mp3",
+            "sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+            "transcript_verified": "Are you available for a trial shift?",
+            "url": "/media/2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.response.mp3",
+            "sha256": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+            "transcript_verified": "Could you tell me the details?",
+            "url": "/media/aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "trial-shift：本機候選未見日本介面，是咖啡吧台而非題目餐廳；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+            "learning": "zh-en",
+            "missing_or_conditional": "報酬與合法性依實際情況；參考 Fair Work，不從題目推定無薪合法。",
+            "recommended_candidates": [
+              "trial-shift"
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "能否来参加一次试工",
+              "zh_hant": "能否來參加一次試工"
+            },
+            {
+              "id": "b",
+              "zh_hans": "能否现在正式上班",
+              "zh_hant": "能否現在正式上班"
+            },
+            {
+              "id": "c",
+              "zh_hans": "是否已完成试工",
+              "zh_hant": "是否已完成試工"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "能否来参加一次试工。",
+          "feedback_zh_hant": "能否來參加一次試工。",
+          "id": "au-job-interview.trial",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "咖啡吧台候選圖不代表本題餐廳面試場地；答後僅作其他場所相關詞彙示意。"
+          },
+          "meaning_zh_hant": "問能否參加一次試工",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.trial.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Would you be able to do a trial shift?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-job-interview.trial.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Could you come in for a trial shift?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-job-interview.trial.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Are you available for a trial shift?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你正在虚构餐厅接受面试。",
+          "pre_zh_hant": "你正在虛構餐廳接受面試。",
+          "response": "Could you tell me the details?",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "面试尚未结束；试工的时长、报酬和安排均未交代。",
+            "zh_hant": "面試尚未結束；試工的時長、報酬和安排均未交代。"
+          },
+          "response_zh_hans": "可以告诉我细节吗？",
+          "response_zh_hant": "可以告訴我細節嗎？",
+          "speaker": "經理",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+        "version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "試しに働きに来られるか聞く",
+              "zh-Hans": "能否来参加一次试工",
+              "zh-Hant": "能否來參加一次試工"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "今すぐ正式に働けるか聞く",
+              "zh-Hans": "能否现在正式上班",
+              "zh-Hant": "能否現在正式上班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "試しの勤務を終えたか聞く",
+              "zh-Hans": "是否已完成试工",
+              "zh-Hant": "是否已完成試工"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "試しに働きに来られるか聞いています。",
+          "zh-Hans": "能否来参加一次试工。",
+          "zh-Hant": "能否來參加一次試工。"
+        },
+        "goal": {
+          "ja": "架空のレストランで面接を受けています。",
+          "zh-Hans": "你正在虚构餐厅接受面试。",
+          "zh-Hant": "你正在虛構餐廳接受面試。"
+        },
+        "id": "au-job-interview.trial",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210.mp3",
+            "id": "tuji-track-sha256:d5ff26c6094563f7f591cd0de1c3ad7de77e1f68bb986f7ed6ebf6af15cb9d62",
+            "role": "first",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Would you be able to do a trial shift?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1.mp3",
+            "id": "tuji-track-sha256:6398bb67e0d2ca438b78de7023f9137379786900415b00d2d8485d907eacfbe0",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "normal",
+            "text": "Could you come in for a trial shift?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3.mp3",
+            "id": "tuji-track-sha256:01aced0b0a8eb0b7bf4b25f3f5bf4483be296c57b1c551e5f050059bbace2f2b",
+            "role": "review",
+            "screen": null,
+            "speaker": "manager",
+            "speed": "fast",
+            "text": "Are you available for a trial shift?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13.mp3",
+          "text": "Could you tell me the details?",
+          "translation": {
+            "ja": "詳しい内容を教えていただけますか。",
+            "zh-Hans": "可以告诉我细节吗？",
+            "zh-Hant": "可以告訴我細節嗎？"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のレストランで面接を受けています。",
+            "zh-Hans": "你正在虚构餐厅接受面试。",
+            "zh-Hant": "你正在虛構餐廳接受面試。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "candidate_evidence": {
+    "english_goal_choice_explanation": "not provided; do not fabricate",
+    "not_added_to_catalog": true,
+    "questions": [
+      {
+        "atlas": {
+          "image_locality": "availability：本機候選英文表格未見日本字樣；非本題虛構本人班表。澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": [
+            "availability"
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-job-interview.availability",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "月曜から水曜に働けます。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你周一至周三可工作。",
+          "zh-Hant": "你週一至週三可工作。"
+        },
+        "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p1.mp3",
+              "audio_pointer": "/4/scenes/0/questions/0/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7659514228c53e2927cfaf92570e09321c46b46b679b4efe478a62ae97e9ed07",
+              "identity": {
+                "audio_sha256": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.availability",
+                "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+                "text_en": "What days are you available to work?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.availability.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "何曜日に働けますか。",
+              "text_pointer": "/4/scenes/0/questions/0/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.p2.mp3",
+              "audio_pointer": "/4/scenes/0/questions/0/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:2344ace949d4c998ab9c3ae34d6406cd267b4224b180d26628bc0349772809ac",
+              "identity": {
+                "audio_sha256": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.availability",
+                "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+                "text_en": "Which days can you work?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.availability.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "何曜日に働けますか。",
+              "text_pointer": "/4/scenes/0/questions/0/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.availability.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/0/questions/0/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:be13ca89c4d4a60b363f5ecacdd70bbd50fdc51dc571566a65406e83da46f80a",
+              "identity": {
+                "audio_sha256": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.availability",
+                "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+                "text_en": "What days are you free to work?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.availability.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "何曜日に働けますか。",
+              "text_pointer": "/4/scenes/0/questions/0/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.availability.response.mp3",
+              "audio_pointer": "/4/scenes/0/questions/0/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:1fdcde945a6bdf177350b4a071d1048219dc78b5e58f441ed05f9b05708c78e9",
+              "identity": {
+                "audio_sha256": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-job-interview.availability",
+                "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+                "text_en": "Monday to Wednesday."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "月曜日から水曜日までです。",
+              "text_pointer": "/4/scenes/0/questions/0/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+            "data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+            "locale_recorded": null,
+            "page": "au-job-interview-realistic-v2-2026-12-04",
+            "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+            "question_version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-job-interview-realistic-v2-review.json",
+            "review_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-job-interview.weekend",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "週末に働けます。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你周末可以上班。",
+          "zh-Hant": "你週末可以上班。"
+        },
+        "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p1.mp3",
+              "audio_pointer": "/4/scenes/0/questions/1/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:5552d4137b06149930524bfad39c8433427665cb21b4f76cf29d8c97590717c9",
+              "identity": {
+                "audio_sha256": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.weekend",
+                "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+                "text_en": "Can you work on weekends?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.weekend.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "週末に働けますか。",
+              "text_pointer": "/4/scenes/0/questions/1/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.p2.mp3",
+              "audio_pointer": "/4/scenes/0/questions/1/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7303beb9bc1bb40b05b06a6f1d89ed3a5b7b88165fab38f8f4f3d607770c2184",
+              "identity": {
+                "audio_sha256": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.weekend",
+                "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+                "text_en": "Are you available on weekends?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.weekend.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "週末に働けますか。",
+              "text_pointer": "/4/scenes/0/questions/1/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.weekend.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/0/questions/1/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:5e46012cc04557a15750ccc5b443ebc92c7f0aaeda1d9d473e4e2e3403ff78c0",
+              "identity": {
+                "audio_sha256": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.weekend",
+                "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+                "text_en": "Would you be able to work weekends?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.weekend.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "週末に働けますか。",
+              "text_pointer": "/4/scenes/0/questions/1/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.weekend.response.mp3",
+              "audio_pointer": "/4/scenes/0/questions/1/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:1401d9d76399497981aeb525fee4e789dbf4f1a928bdd1f318af02d612784c3e",
+              "identity": {
+                "audio_sha256": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-job-interview.weekend",
+                "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+                "text_en": "I can work weekends."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末に働けます。",
+              "text_pointer": "/4/scenes/0/questions/1/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+            "data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+            "locale_recorded": null,
+            "page": "au-job-interview-realistic-v2-2026-12-04",
+            "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+            "question_version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-job-interview-realistic-v2-review.json",
+            "review_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-job-interview.experience",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "飲食店で半年働いた経験があります。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你有半年餐厅经验。",
+          "zh-Hant": "你有半年餐廳經驗。"
+        },
+        "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p1.mp3",
+              "audio_pointer": "/4/scenes/0/questions/2/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:cb4ef3a2124de38e9b8c5db5113bb643cdd25c48eafa22e8256f77a1680603c6",
+              "identity": {
+                "audio_sha256": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.experience",
+                "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+                "text_en": "Have you worked in a restaurant before?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.experience.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "飲食店で働いたことはありますか。",
+              "text_pointer": "/4/scenes/0/questions/2/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.p2.mp3",
+              "audio_pointer": "/4/scenes/0/questions/2/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:5f062b3ba6e8f3d2912654fbf673800920f44f4ceedc1f5e579c6d8424b035e2",
+              "identity": {
+                "audio_sha256": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.experience",
+                "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+                "text_en": "Do you have any restaurant experience?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.experience.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "飲食店での経験はありますか。",
+              "text_pointer": "/4/scenes/0/questions/2/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.experience.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/0/questions/2/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:279da19c9fc29fe05dd383cddf16ced8f0e0fc1290436bb0fa505b52cbbd5c93",
+              "identity": {
+                "audio_sha256": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.experience",
+                "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+                "text_en": "Have you got experience working in a restaurant?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.experience.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "飲食店で働いた経験はありますか。",
+              "text_pointer": "/4/scenes/0/questions/2/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.experience.response.mp3",
+              "audio_pointer": "/4/scenes/0/questions/2/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:e394b203495a7f6ad15623434873b66bbdf2b64b86a425ce0a40730bbf329eaf",
+              "identity": {
+                "audio_sha256": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-job-interview.experience",
+                "source_version": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+                "text_en": "Yes, six months."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "はい、6か月あります。",
+              "text_pointer": "/4/scenes/0/questions/2/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+            "data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+            "locale_recorded": null,
+            "page": "au-job-interview-realistic-v2-2026-12-04",
+            "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+            "question_version_sha256": "ccd790b815e1f8e2d681aa7b1d591d8f9ae4c9ca8b244df9385a5830b6c0c6ec",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-job-interview-realistic-v2-review.json",
+            "review_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "ccc0197c21ef059b0c4d5df65b5320829e9fc00a375b288b0f56de12cdde93de",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "簽證及工作權詞條需圖鑑查重；僅為虛構個案，不判定資格。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-job-interview.work-rights",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "有効なワーキングホリデービザを持ち、就労資格は自分で確認済みです。ビザ情報は架空です。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你持有有效打工度假签证，并已自行确认工作权；签证资料均为虚构。",
+          "zh-Hant": "你持有有效打工度假簽證，並已自行確認工作權；簽證資料均為虛構。"
+        },
+        "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p1.mp3",
+              "audio_pointer": "/4/scenes/0/questions/3/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:8e2bc050bd2e10d68bfcbbf2ba7fafa6332cd671032ed08cec46d419c0edc630",
+              "identity": {
+                "audio_sha256": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.work-rights",
+                "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+                "text_en": "What visa do you hold, and does it allow you to work?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.work-rights.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "どのビザをお持ちですか。また、そのビザで働けますか。",
+              "text_pointer": "/4/scenes/0/questions/3/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.p2.mp3",
+              "audio_pointer": "/4/scenes/0/questions/3/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:b54579dcb975ae962a66a0a4419f13f237beeed6bd5043634ecce2724caf8320",
+              "identity": {
+                "audio_sha256": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.work-rights",
+                "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+                "text_en": "Which visa are you on, and do you have work rights?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.work-rights.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "どのビザをお持ちですか。また、就労資格はありますか。",
+              "text_pointer": "/4/scenes/0/questions/3/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.work-rights.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/0/questions/3/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:31a015f01e85371c82a15f6f0e06b0d23a02aa6616d8c8ac482fd9a91737bedb",
+              "identity": {
+                "audio_sha256": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.work-rights",
+                "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+                "text_en": "What kind of visa have you got, and can you work on it?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.work-rights.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "どの種類のビザをお持ちですか。また、そのビザで働けますか。",
+              "text_pointer": "/4/scenes/0/questions/3/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.work-rights.response.mp3",
+              "audio_pointer": "/4/scenes/0/questions/3/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:af87d092efe43fd717a7b7b505ace819456a9495109e2400b78bba13e8b9e677",
+              "identity": {
+                "audio_sha256": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-job-interview.work-rights",
+                "source_version": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+                "text_en": "A Working Holiday visa. I have work rights."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ワーキングホリデービザです。就労資格があります。",
+              "text_pointer": "/4/scenes/0/questions/3/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+            "data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+            "locale_recorded": null,
+            "page": "au-job-interview-realistic-v2-2026-12-04",
+            "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+            "question_version_sha256": "7cfd8cd97e262900bf00564060e2f2530b79837ac085708b14c4ea932cefa0ae",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-job-interview-realistic-v2-review.json",
+            "review_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "97eb803673ebcf97db7bbdeb6ad6d2fd55faeafb68e9e87d9506dabc29053643",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-job-interview.start-date",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "来週の月曜から働き始められます。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你下周一可以开始。",
+          "zh-Hant": "你下週一可以開始。"
+        },
+        "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p1.mp3",
+              "audio_pointer": "/4/scenes/0/questions/4/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:4c75a828e75920b0aa461c96720760c10fe7ae4b4a4788cf27bde91e26412b81",
+              "identity": {
+                "audio_sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.start-date",
+                "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+                "text_en": "When can you start?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.start-date.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "いつから始められますか。",
+              "text_pointer": "/4/scenes/0/questions/4/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.p2.mp3",
+              "audio_pointer": "/4/scenes/0/questions/4/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1640777ea428b6cbe6b552c39d60307f7152c2af97a440037d1b4b7becd80069",
+              "identity": {
+                "audio_sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.start-date",
+                "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+                "text_en": "What is the earliest you can start?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.start-date.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "最も早くていつから始められますか。",
+              "text_pointer": "/4/scenes/0/questions/4/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.start-date.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/0/questions/4/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7ab54634180a7f7c765899faa966c66804caf11595ea6031ed58a3c7edee072d",
+              "identity": {
+                "audio_sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.start-date",
+                "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+                "text_en": "How soon can you start work?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.start-date.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "いつから仕事を始められますか。",
+              "text_pointer": "/4/scenes/0/questions/4/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.start-date.response.mp3",
+              "audio_pointer": "/4/scenes/0/questions/4/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:3cc682ff72d95bbf9e353c42583ea494c0efa69eae690fcd2aeb8f3e09dbda4a",
+              "identity": {
+                "audio_sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-job-interview.start-date",
+                "source_version": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+                "text_en": "Next Monday."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "次の月曜日です。",
+              "text_pointer": "/4/scenes/0/questions/4/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+            "data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+            "locale_recorded": null,
+            "page": "au-job-interview-realistic-v2-2026-12-04",
+            "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+            "question_version_sha256": "b96cc8a0273ce7fb4bad37b69e5178b35fa74e175fb5b1f293823b13810f7927",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-job-interview-realistic-v2-review.json",
+            "review_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "3f26b7e356b4849098b9bb08b234dbe5a80005eca324e52ac342342717e5e8b0",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "trial-shift：本機候選未見日本介面，是咖啡吧台而非題目餐廳；澳洲／雪梨適用性、正式 CDN 及實機未核准。",
+          "learning": "zh-en",
+          "missing_or_conditional": "報酬與合法性依實際情況；參考 Fair Work，不從題目推定無薪合法。",
+          "recommended_candidates": [
+            "trial-shift"
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "question_id": "au-job-interview.trial",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "面接はまだ終わっておらず、試しの勤務時間、報酬、手配は説明されていません。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "面试尚未结束；试工的时长、报酬和安排均未交代。",
+          "zh-Hant": "面試尚未結束；試工的時長、報酬和安排均未交代。"
+        },
+        "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p1.mp3",
+              "audio_pointer": "/4/scenes/0/questions/5/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:d5ff26c6094563f7f591cd0de1c3ad7de77e1f68bb986f7ed6ebf6af15cb9d62",
+              "identity": {
+                "audio_sha256": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.trial",
+                "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+                "text_en": "Would you be able to do a trial shift?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.trial.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "試しに勤務できますか。",
+              "text_pointer": "/4/scenes/0/questions/5/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.p2.mp3",
+              "audio_pointer": "/4/scenes/0/questions/5/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:6398bb67e0d2ca438b78de7023f9137379786900415b00d2d8485d907eacfbe0",
+              "identity": {
+                "audio_sha256": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.trial",
+                "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+                "text_en": "Could you come in for a trial shift?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.trial.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "試しに勤務しに来られますか。",
+              "text_pointer": "/4/scenes/0/questions/5/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/au-job-interview.trial.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/0/questions/5/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:01aced0b0a8eb0b7bf4b25f3f5bf4483be296c57b1c551e5f050059bbace2f2b",
+              "identity": {
+                "audio_sha256": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-job-interview.trial",
+                "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+                "text_en": "Are you available for a trial shift?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": "au-job-interview.trial.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "試しに勤務できますか。",
+              "text_pointer": "/4/scenes/0/questions/5/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-nine-v1/au-job-interview.trial.response.mp3",
+              "audio_pointer": "/4/scenes/0/questions/5/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "c63408f34db0031eff41727a608375b73196362759451184acb60ac9ed428b75",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:65ac3a79af20579bf3b5031436c0b7cf7a7ff5c1806b980d9e8080bf7c650f7c",
+              "identity": {
+                "audio_sha256": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-job-interview.trial",
+                "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+                "text_en": "Could you tell me the details?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "8d555cf6af2e448d64fe06abf55d8ca6f25c21489d938ca6213c254fb33b5c31",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "詳しい内容を教えていただけますか。",
+              "text_pointer": "/4/scenes/0/questions/5/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "6a00644cb51da9941bad94581171e0c461db289c112d022ffc2143bea6edfdec",
+            "data_sha256": "9184ee8ecc23e9bb2920b7a79c4bad2c00abe682cd92bf61d10d99b460e13926",
+            "locale_recorded": null,
+            "page": "au-job-interview-realistic-v2-2026-12-04",
+            "page_manifest_sha256": "edfaf809420e89a57336d5e78b620e7965361e25bbb8a3360669828ce14c3e09",
+            "question_version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-job-interview-realistic-v2-review.json",
+            "review_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "source_pins": {
+      "docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-job-interview.json": "c941c9ee87c4725ba905b5a172ea536ac03901b8965085da4463a98ebadc149e",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833",
+      "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "summary": "new editorial, Japanese missing and pending review"
+  },
+  "candidate_evidence_sha256": "a2f62cfed580e67fafad772e75640ab0b1e9843d8f29fd362f5c4ec32cab382d",
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-job-interview.experience",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "打工面試",
+          "summary": "在雪梨以應徵者身分，練習理解有關可上班時間、經驗與到職的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "打工面试",
+          "summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。"
+        },
+        "en": {
+          "title": "A job interview",
+          "summary": "As an applicant in Sydney, practise understanding dialogue and prompts about availability, experience and starting work."
+        }
+      },
+      "matching_term_zh_hant": "經驗",
+      "correct_choice": {
+        "id": "a",
+        "correct": true,
+        "text": {
+          "zh-Hant": "是否有餐廳工作經驗",
+          "zh-Hans": "是否有餐厅工作经验"
+        }
+      },
+      "other_choices": [
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否要預約餐廳",
+            "zh-Hans": "是否要预订餐厅"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否喜歡餐廳食物",
+            "zh-Hans": "是否喜欢餐厅食物"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf"
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "249c94344976559a4175aa12a953228a90b5a0ce8f8c55855efa9444f72ce5cf",
+    "prior_sidecar_sha256": "bb7713c9404bd88ee6ab1024ae05506334df9900dd78bafa8e1a19e0b84e9913",
+    "records": [
+      {
+        "question_id": "au-job-interview.availability",
+        "language": "zh-Hant",
+        "matched_text": "可上班",
+        "accepted_title": "打工面試",
+        "accepted_summary": "在雪梨以應徵者身分，練習理解有關可上班時間、經驗與到職的對話與提示。",
+        "correct_choice": "哪些日子可上班",
+        "distractors": [
+          "何時領薪水",
+          "有多少工作經驗"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-job-interview.availability",
+        "language": "zh-Hans",
+        "matched_text": "可上班",
+        "accepted_title": "打工面试",
+        "accepted_summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。",
+        "correct_choice": "哪些日子可上班",
+        "distractors": [
+          "何时领工资",
+          "有多少工作经验"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "au-job-interview.experience",
+        "language": "zh-Hans",
+        "matched_text": "经验",
+        "accepted_title": "打工面试",
+        "accepted_summary": "在悉尼以应聘者身份，练习理解有关可上班时间、经验与入职的对话和提示。",
+        "correct_choice": "是否有餐厅工作经验",
+        "distractors": [
+          "是否要预订餐厅",
+          "是否喜欢餐厅食物"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  },
+  "eleven_decisions_2026_12_18": {
+    "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
+    "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+    "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "reviewed_manager_integrated_2026_12_21": {
+    "scene_sha256": "d0a41874a5ced7ede2a6c6e3057db2c25d605397fab56c18ecab4b6d2aba6f9a",
+    "evidence_sha256": "f8fc47903d3cbcc13fd0199e4afa37ae7a0db165de6d623f537cb19bbd8b7700"
+  }
+}

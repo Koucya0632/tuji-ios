@@ -1,0 +1,1974 @@
+{
+  "source_directory": "jp-clinic-realistic-v2-2026-12-04",
+  "source_data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "6b0d12e787610403224de86ff00e1730a28bcf4285cac3a1d89d194669ff0c59",
+      "form.svg": "e9f9c827ee9ad07e20de48bf1228483c10caab7cc6c8712f352784cd4e288311",
+      "thermometer.svg": "71b135adfe155d7cfa74d823d010641ed126fa9f8e57162cea6d323a64dd2bca",
+      "index.html": "c12b587a2e40adfd94487f97d3fa3b9fae905bef32d4b5cb711fa5fdb90b6e6c",
+      "app.js": "90fb42b852430c676d90a56ae6fc302755a095b793ecbfa5da2c99e6a5db1456",
+      "data.json": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3"
+    },
+    "versions": {
+      "clinic-reception.first-visit": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+      "clinic-reception.insurance": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+      "clinic-reception.form": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+      "clinic-reception.temperature": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+      "clinic-reception.wait": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+      "clinic-reception.payment": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+      "clinic-reception.next": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda"
+    }
+  },
+  "manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+  "source_readme": "# jp-clinic-realistic-v2-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../jp-clinic-realistic-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-clinic-realistic-2026-12-04-v2`，正式匯出 `tuji-jp-clinic-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-3-2026-12-04/verify-change.py` 及 `test-fixed.py`，檢查四頁精確變更，並在暫存 Chrome 驗逐題音訊來源、播放前進、播放器兩兩互斥、切題和合成意見實際 JSON 下載。靜音及自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認，不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-clinic-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構日本診所行政櫃台與候診區。';pic.append(img);if(q.id==='clinic-reception.form'||q.id==='clinic-reception.temperature'){let prop=make('img');prop.src=q.id.endsWith('.form')?'form.svg':'thermometer.svg';prop.className=q.id.endsWith('.form')?'form':'thermometer';prop.alt=q.id.endsWith('.form')?'虛構空白表單與筆，無醫療或個人資料。':'虛構體溫計位置示意，題前可見可能提示答案。';pic.append(prop)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let displayed=Object.fromEntries(Object.entries(q.review_text||{}).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選擇後、口語回應前揭示（三語）','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-clinic-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-clinic-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-clinic-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==7)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本診所受付｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.photo>img.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}.photo>img.thermometer{position:absolute;top:53%;right:18%;width:18%;height:auto}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本診所受付｜實景風格候選</h1><p>虛構日本診所行政受付；題前與答後並列僅供審稿，不代表實際 App 學習時序。</p><p class=\"help\">問診表僅為虛構示意，請勿填寫醫療或個人資料；診療與實際付款不在本練習範圍。體溫計題的可見道具可能提示答案，需另行審查。原音與舊版意見保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "9e94aaa9147221b48e712c65a53ad6d3e90b34163052d9f78a0cc00818422390",
+  "normalized_working_text": "# clinic-reception：逐題內容工作稿\n\n**不可發布、非盲測。** 本稿以使用者題級可採用的固定實景版本為基底，以下是題前、選項、問法、回應與答後的審閱整理；採用不推逐語逐段聽審、更新候選、聲音權利或 App。題前與答後分開，畫面不得從內部前提揭答案。\n\n來源 `jp-clinic-realistic-v2-2026-12-04/data.json` SHA `fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3`；使用者匯出 SHA `9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88`、題級收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`、素材清冊 SHA `b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332`。內容原件及完整素材欄位見同場原稿；版本號逐題記錄。\n\n## clinic-reception.first-visit\n\n- 已收題版 `e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322`；來源版 `f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"You are at the clinic reception. A staff member speaks.\", \"zh-Hans\": \"你在诊所前台，工作人员开始说话。\", \"zh-Hant\": \"你在診所櫃台，職員開始說話。\"}\n- 三語選項（來源未標穩定 ID）：[\"問是否第一次來 / 問是否已付費 / 問是否要看房\", \"问是否第一次来 / 问是否已付款 / 问是否要看房\", \"Ask whether this is your first visit / Ask whether you paid / Ask whether to view a room\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"\", \"after_example\": \"This is your first visit to this clinic.\", \"before\": \"You are at the clinic reception. A staff member speaks.\", \"correct_feedback\": \"Say this is your first visit.\", \"original_context\": \"This is your first visit to this clinic.\", \"response\": \"初めてです。\"}, \"zh-Hans\": {\"action\": \"\", \"after_example\": \"你是第一次到这间诊所。\", \"before\": \"你在诊所前台，工作人员开始说话。\", \"correct_feedback\": \"告知第一次来。\", \"original_context\": \"你是第一次到这间诊所。\", \"response\": \"初めてです。\"}, \"zh-Hant\": {\"action\": \"\", \"after_example\": \"你是第一次到這間診所。\", \"before\": \"你在診所櫃台，職員開始說話。\", \"correct_feedback\": \"告知第一次來。\", \"original_context\": \"你是第一次到這間診所。\", \"response\": \"初めてです。\"}}\n- 答後解說：{\"en\": \"Say this is your first visit.\", \"zh-Hans\": \"告知第一次来。\", \"zh-Hant\": \"告知第一次來。\"}\n- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 当院は初めてですか。\", \"sha256\": \"b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369\", \"text\": \"当院は初めてですか。\"}, {\"label\": \"p2 こちらのクリニックは初めてですか。\", \"sha256\": \"5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71\", \"text\": \"こちらのクリニックは初めてですか。\"}, {\"label\": \"p3 当院の受診は初めてでしょうか。\", \"sha256\": \"4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd\", \"text\": \"当院の受診は初めてでしょうか。\"}, {\"label\": \"response 初めてです。\", \"sha256\": \"f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca\", \"text\": \"初めてです。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## clinic-reception.insurance\n\n- 已收題版 `1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17`；來源版 `c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": {\"before\": \"You are at a clinic reception for your first visit.\", \"correct_feedback\": \"Show the qualification certificate; others may use an applicable My Number health insurance card.\", \"correct_feedback_after_incorrect\": \"Show the qualification certificate; others may use an applicable My Number health insurance card.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你在诊所柜台办理初诊。\", \"correct_feedback\": \"出示资格确认书；其他人可使用适用的マイナ保険証。\", \"correct_feedback_after_incorrect\": \"出示资格确认书；其他人可使用适用的マイナ保険証。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你在診所櫃台辦理初診。\", \"correct_feedback\": \"出示資格確認書；其他人可使用適用的マイナ保険証。\", \"correct_feedback_after_incorrect\": \"出示資格確認書；其他人可使用適用的マイナ保険証。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"資格確認書を見せてください。／資格確認書をお願いします。／資格確認書をご提示ください。\"\n- 三語選項：[\"請出示資格確認書 / 請出示學生證 / 請填地址\", \"请出示资格确认书 / 请出示学生证 / 请填地址\", \"Request the qualification certificate / Request a student ID / Request an address\"]\n- 回應：\"こちらです。並出示資格確認書\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"出示資格確認書；其他人可使用適用的マイナ保険証。／出示资格确认书；其他人可使用适用的マイナ保険証。／Show the qualification certificate; others may use an applicable My Number health insurance card.\", \"選擇後、口語回應前揭示（三語）\": {\"en\": \"In this example, you have a qualification certificate.\", \"zh-Hans\": \"本例你带着资格确认书。\", \"zh-Hant\": \"本例你帶著資格確認書。\"}}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 資格確認書を見せてください。\", \"sha256\": \"86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb\", \"text\": \"資格確認書を見せてください。\"}, {\"label\": \"p2 資格確認書をお願いします。\", \"sha256\": \"3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a\", \"text\": \"資格確認書をお願いします。\"}, {\"label\": \"p3 資格確認書をご提示ください。\", \"sha256\": \"d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa\", \"text\": \"資格確認書をご提示ください。\"}, {\"label\": \"response こちらです。\", \"sha256\": \"7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549\", \"text\": \"こちらです。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## clinic-reception.form\n\n- 已收題版 `5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e`；來源版 `df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"Reception hands you a fictional form.\", \"zh-Hans\": \"前台递给你一张虚构表格。\", \"zh-Hant\": \"櫃台遞給你一張虛構表單。\"}\n- 三語選項（來源未標穩定 ID）：[\"請填問診表 / 請保管空白問診表 / 請交回已填妥的問診表\", \"请填问诊表 / 请保管空白问诊表 / 请交回已填妥的问诊表\", \"Ask you to fill out the questionnaire / Ask you to keep the blank questionnaire / Ask you to return the completed questionnaire\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"Or demonstrate filling the form with fictional information; do not enter medical information.\", \"after_example\": \"Reception hands you a fictional form.\", \"before\": \"Reception hands you a fictional form.\", \"correct_feedback\": \"Fill in the questionnaire; the exercise does not ask for medical information.\", \"original_context\": \"Reception hands you a fictional form.\", \"response\": \"わかりました。\"}, \"zh-Hans\": {\"action\": \"或以虚构资料示意填写；不输入医疗资料。\", \"after_example\": \"前台递给你一张虚构表格。\", \"before\": \"前台递给你一张虚构表格。\", \"correct_feedback\": \"填写问诊表；不回答医疗问题。\", \"original_context\": \"前台递给你一张虚构表格。\", \"response\": \"わかりました。\"}, \"zh-Hant\": {\"action\": \"或以虛構資料示意填寫；不輸入醫療資料。\", \"after_example\": \"櫃台遞給你一張虛構表單。\", \"before\": \"櫃台遞給你一張虛構表單。\", \"correct_feedback\": \"填寫問診表；不回答醫療問題。\", \"original_context\": \"櫃台遞給你一張虛構表單。\", \"response\": \"わかりました。\"}}\n- 答後解說：{\"en\": \"Fill in the questionnaire; the exercise does not ask for medical information.\", \"zh-Hans\": \"填写问诊表；不回答医疗问题。\", \"zh-Hant\": \"填寫問診表；不回答醫療問題。\"}\n- 歷史來源未明示穩定正選 ID；本次新賦值見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 こちらの問診票をご記入ください。\", \"sha256\": \"80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce\", \"text\": \"こちらの問診票をご記入ください。\"}, {\"label\": \"p2 問診票に記入をお願いします。\", \"sha256\": \"63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd\", \"text\": \"問診票に記入をお願いします。\"}, {\"label\": \"p3 この問診票をお書きください。\", \"sha256\": \"cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2\", \"text\": \"この問診票をお書きください。\"}, {\"label\": \"response わかりました。\", \"sha256\": \"80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6\", \"text\": \"わかりました。\"}]\n- **內容部新賦 ID（非歷史 ID，僅工作稿）：** [{\"new_id\": \"fill-form\", \"text\": {\"zh-Hant\": \"請填問診表\", \"zh-Hans\": \"请填问诊表\", \"en\": \"Ask you to fill out the questionnaire\"}, \"proposed_correct\": true}, {\"new_id\": \"keep-blank-form\", \"text\": {\"zh-Hant\": \"請保管空白問診表\", \"zh-Hans\": \"请保管空白问诊表\", \"en\": \"Ask you to keep the blank questionnaire\"}, \"proposed_correct\": false}, {\"new_id\": \"return-completed-form\", \"text\": {\"zh-Hant\": \"請交回已填妥的問診表\", \"zh-Hans\": \"请交回已填妥的问诊表\", \"en\": \"Ask you to return the completed questionnaire\"}, \"proposed_correct\": false}]；正選為 `fill-form`，依同版三語選項及解說編製，不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## clinic-reception.temperature\n\n- 已收題版 `24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a`；來源版 `ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"You are at a clinic reception, where a thermometer is available.\", \"zh-Hans\": \"你在诊所前台旁，现场有体温计。\", \"zh-Hant\": \"你在診所櫃台旁，現場有體溫計。\"}\n- 三語選項（來源未標穩定 ID）：[\"請量體溫 / 請把體溫計交給櫃台 / 請詢問體溫計是否有電\", \"请测量体温 / 请把体温计交给前台 / 请询问体温计是否有电\", \"Ask you to take your temperature / Ask you to hand the thermometer to reception / Ask whether the thermometer has power\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"Simulate taking your temperature.\", \"after_example\": \"A thermometer is available at reception.\", \"before\": \"You are at a clinic reception, where a thermometer is available.\", \"correct_feedback\": \"Take your temperature as directed.\", \"original_context\": \"A thermometer is available at reception.\", \"response\": \"\", \"response_translation\": \"\"}, \"zh-Hans\": {\"action\": \"模拟测量体温。\", \"after_example\": \"前台旁有体温计。\", \"before\": \"你在诊所前台旁，现场有体温计。\", \"correct_feedback\": \"按前台指示测体温。\", \"original_context\": \"前台旁有体温计。\", \"response\": \"\", \"response_translation\": \"\"}, \"zh-Hant\": {\"action\": \"模擬量體溫。\", \"after_example\": \"櫃台旁有體溫計。\", \"before\": \"你在診所櫃台旁，現場有體溫計。\", \"correct_feedback\": \"照櫃台指示量溫。\", \"original_context\": \"櫃台旁有體溫計。\", \"response\": \"\", \"response_translation\": \"\"}}\n- 答後解說：{\"en\": \"Take your temperature as directed.\", \"zh-Hans\": \"按前台指示测体温。\", \"zh-Hant\": \"照櫃台指示量溫。\"}\n- 歷史來源未明示穩定正選 ID；本次新賦值見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 体温を測ってください。\", \"sha256\": \"9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76\", \"text\": \"体温を測ってください。\"}, {\"label\": \"p2 こちらで熱を測ってください。\", \"sha256\": \"d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21\", \"text\": \"こちらで熱を測ってください。\"}, {\"label\": \"p3 体温測定をお願いします。\", \"sha256\": \"4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384\", \"text\": \"体温測定をお願いします。\"}]\n- **內容部新賦 ID（非歷史 ID，僅工作稿）：** [{\"new_id\": \"take-temperature\", \"text\": {\"zh-Hant\": \"請量體溫\", \"zh-Hans\": \"请测量体温\", \"en\": \"Ask you to take your temperature\"}, \"proposed_correct\": true}, {\"new_id\": \"hand-thermometer-to-reception\", \"text\": {\"zh-Hant\": \"請把體溫計交給櫃台\", \"zh-Hans\": \"请把体温计交给前台\", \"en\": \"Ask you to hand the thermometer to reception\"}, \"proposed_correct\": false}, {\"new_id\": \"ask-thermometer-power\", \"text\": {\"zh-Hant\": \"請詢問體溫計是否有電\", \"zh-Hans\": \"请询问体温计是否有电\", \"en\": \"Ask whether the thermometer has power\"}, \"proposed_correct\": false}]；正選為 `take-temperature`，依同版三語選項及解說編製，不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## clinic-reception.wait\n\n- 已收題版 `a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767`；來源版 `7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"You are waiting in the reception area.\", \"zh-Hans\": \"你在候诊区等候。\", \"zh-Hant\": \"你在候診區等候。\"}\n- 三語選項（來源未標穩定 ID）：[\"等工作人員叫名字 / 等工作人員叫號碼 / 等螢幕顯示號碼\", \"等工作人员叫名字 / 等工作人员叫号码 / 等屏幕显示号码\", \"Wait for staff to call your name / Wait for staff to call a number / Wait for a number to appear on a screen\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"\", \"after_example\": \"You are waiting in the reception area.\", \"before\": \"You are waiting in the reception area.\", \"correct_feedback\": \"Wait until your name is called; clinics differ.\", \"original_context\": \"You are waiting in the reception area.\", \"response\": \"わかりました。\"}, \"zh-Hans\": {\"action\": \"\", \"after_example\": \"你在候诊区等候。\", \"before\": \"你在候诊区等候。\", \"correct_feedback\": \"等叫名字；各诊所方式不同。\", \"original_context\": \"你在候诊区等候。\", \"response\": \"わかりました。\"}, \"zh-Hant\": {\"action\": \"\", \"after_example\": \"你在候診區等候。\", \"before\": \"你在候診區等候。\", \"correct_feedback\": \"等叫名字；每間診所方式不同。\", \"original_context\": \"你在候診區等候。\", \"response\": \"わかりました。\"}}\n- 答後解說：{\"en\": \"Wait until your name is called; clinics differ.\", \"zh-Hans\": \"等叫名字；各诊所方式不同。\", \"zh-Hant\": \"等叫名字；每間診所方式不同。\"}\n- 歷史來源未明示穩定正選 ID；本次新賦值見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 お名前をお呼びするまでお待ちください。\", \"sha256\": \"dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd\", \"text\": \"お名前をお呼びするまでお待ちください。\"}, {\"label\": \"p2 名前を呼ばれるまでお待ちください。\", \"sha256\": \"aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac\", \"text\": \"名前を呼ばれるまでお待ちください。\"}, {\"label\": \"p3 お名前をお呼びしますので、お待ちください。\", \"sha256\": \"e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e\", \"text\": \"お名前をお呼びしますので、お待ちください。\"}, {\"label\": \"response わかりました。\", \"sha256\": \"66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b\", \"text\": \"わかりました。\"}]\n- **內容部新賦 ID（非歷史 ID，僅工作稿）：** [{\"new_id\": \"wait-for-name\", \"text\": {\"zh-Hant\": \"等工作人員叫名字\", \"zh-Hans\": \"等工作人员叫名字\", \"en\": \"Wait for staff to call your name\"}, \"proposed_correct\": true}, {\"new_id\": \"wait-for-number-called\", \"text\": {\"zh-Hant\": \"等工作人員叫號碼\", \"zh-Hans\": \"等工作人员叫号码\", \"en\": \"Wait for staff to call a number\"}, \"proposed_correct\": false}, {\"new_id\": \"wait-for-screen-number\", \"text\": {\"zh-Hant\": \"等螢幕顯示號碼\", \"zh-Hans\": \"等屏幕显示号码\", \"en\": \"Wait for a number to appear on a screen\"}, \"proposed_correct\": false}]；正選為 `wait-for-name`，依同版三語選項及解說編製，不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## clinic-reception.payment\n\n- 已收題版 `27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51`；來源版 `965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": {\"before\": \"Time jumps to the administrative counter after the consultation; medical care is not shown.\", \"correct_feedback\": \"The fictional charge is ¥1,000; it is not an estimate of medical cost.\", \"correct_feedback_after_incorrect\": \"The fictional charge is ¥1,000; it is not an estimate of medical cost.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"时间跳转至诊后行政前台；诊疗不在练习内。\", \"correct_feedback\": \"本例结账一千日元；不推算诊疗费。\", \"correct_feedback_after_incorrect\": \"本例结账一千日元；不推算诊疗费。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"時間跳轉至診後行政櫃台；診療不在練習內。\", \"correct_feedback\": \"本例結帳一千日圓；不推算診療費。\", \"correct_feedback_after_incorrect\": \"本例結帳一千日圓；不推算診療費。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"お会計は千円です。／お支払いは千円になります。／お会計、千円をお願いします。\"\n- 三語選項：[\"本例結帳一千日圓 / 一百日圓 / 一萬日圓\", \"本例结账一千日元 / 一百日元 / 一万日元\", \"The fictional charge is ¥1,000 / ¥100 / ¥10,000\"]\n- 回應：\"千円ですね。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"本例結帳一千日圓；不推算診療費。／本例结账一千日元；不推算诊疗费。／The fictional charge is ¥1,000; it is not an estimate of medical cost.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 お会計は千円です。\", \"sha256\": \"e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc\", \"text\": \"お会計は千円です。\"}, {\"label\": \"p2 お支払いは千円になります。\", \"sha256\": \"d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87\", \"text\": \"お支払いは千円になります。\"}, {\"label\": \"p3 お会計、千円をお願いします。\", \"sha256\": \"4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574\", \"text\": \"お会計、千円をお願いします。\"}, {\"label\": \"response 千円ですね。\", \"sha256\": \"3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2\", \"text\": \"千円ですね。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## clinic-reception.next\n\n- 已收題版 `7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda`；來源版 `c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f`；題級可採用，未記逐語審核。\n- 制度來源僅限既有官方核對範圍；具體資格、費用或結果不可由虛構例子推定。\n- 題前（歷史版本）：{\"en\": \"At the administrative desk after the consultation, a staff member speaks.\", \"zh-Hans\": \"看诊后的行政前台片段；工作人员开始说话。\", \"zh-Hant\": \"診後的行政櫃台片段；職員開始說話。\"}\n- 三語選項（來源未標穩定 ID）：[\"問是否預約下次 / 問是否第一次來 / 問是否要收據\", \"问是否预约下次 / 问是否第一次来 / 问是否要收据\", \"Ask whether to make the next appointment / Ask whether this is your first visit / Ask whether you want a receipt\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"\", \"after_example\": \"In this post-consultation administrative scene, you want another appointment.\", \"before\": \"At the administrative desk after the consultation, a staff member speaks.\", \"correct_feedback\": \"Ask to make the next appointment; medical decisions are out of scope.\", \"original_context\": \"In this post-consultation administrative scene, you want another appointment.\", \"response\": \"お願いします。\"}, \"zh-Hans\": {\"action\": \"\", \"after_example\": \"诊后行政片段；你希望预约下次。\", \"before\": \"看诊后的行政前台片段；工作人员开始说话。\", \"correct_feedback\": \"回应要预约，诊疗决定不在练习范围。\", \"original_context\": \"诊后行政片段；你希望预约下次。\", \"response\": \"お願いします。\"}, \"zh-Hant\": {\"action\": \"\", \"after_example\": \"診後行政片段；你希望預約下次。\", \"before\": \"診後的行政櫃台片段；職員開始說話。\", \"correct_feedback\": \"回應要預約，診療決定不在練習範圍。\", \"original_context\": \"診後行政片段；你希望預約下次。\", \"response\": \"お願いします。\"}}\n- 答後解說：{\"en\": \"Ask to make the next appointment; medical decisions are out of scope.\", \"zh-Hans\": \"回应要预约，诊疗决定不在练习范围。\", \"zh-Hant\": \"回應要預約，診療決定不在練習範圍。\"}\n- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 次回の予約は取りますか。\", \"sha256\": \"3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b\", \"text\": \"次回の予約は取りますか。\"}, {\"label\": \"p2 次のご予約をお取りしますか。\", \"sha256\": \"7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a\", \"text\": \"次のご予約をお取りしますか。\"}, {\"label\": \"p3 次回のご予約をなさいますか。\", \"sha256\": \"1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8\", \"text\": \"次回のご予約をなさいますか。\"}, {\"label\": \"response お願いします。\", \"sha256\": \"ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d\", \"text\": \"お願いします。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## 尚待整合\n\n- 素材 SHA 僅作來源證據，不代表圖片或聲音已複製、合法使用或正式可載入；不播放或重聽既有免重聽音。\n- 本場使用者題級收件及較新明確採用只限各自版本，不推定未匯出決定；題前、答後、UI、母語、權利及防洩答仍待獨立核對。\n- 現行 App schema 與本稿表示不等同，未更改正式 index 或 App。\n",
+  "staging_scene_sha256": "a88e667bbe5a588b86dc692cc7930228592811b4ddc56fbef2cc8dd4d1cb62d6",
+  "questions": [
+    {
+      "id": "clinic-reception.first-visit",
+      "version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+      "source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+      "receipt": {
+        "question_id": "clinic-reception.first-visit",
+        "version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+        "source_version": "f31936265e47fb12da7773bd766f4e88036c863b95e016bacd73518f2533a6be",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:21.434Z"
+      },
+      "context": {
+        "en": "You are at the clinic reception. A staff member speaks.",
+        "zh-Hans": "你在诊所前台，工作人员开始说话。",
+        "zh-Hant": "你在診所櫃台，職員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "当院は初めてですか。",
+          "こちらのクリニックは初めてですか。",
+          "当院の受診は初めてでしょうか。"
+        ],
+        "原題資料": {
+          "三種問法": "当院は初めてですか。／こちらのクリニックは初めてですか。／当院の受診は初めてでしょうか。",
+          "回應": "初めてです。",
+          "解說": "告知第一次來。／告知第一次来。／Say this is your first visit.",
+          "選項": [
+            "問是否第一次來 / 問是否已付費 / 問是否要看房",
+            "问是否第一次来 / 问是否已付款 / 问是否要看房",
+            "Ask whether this is your first visit / Ask whether you paid / Ask whether to view a room"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "This is your first visit to this clinic.",
+            "before": "You are at the clinic reception. A staff member speaks.",
+            "correct_feedback": "Say this is your first visit.",
+            "original_context": "This is your first visit to this clinic.",
+            "response": "初めてです。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "你是第一次到这间诊所。",
+            "before": "你在诊所前台，工作人员开始说话。",
+            "correct_feedback": "告知第一次来。",
+            "original_context": "你是第一次到这间诊所。",
+            "response": "初めてです。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "你是第一次到這間診所。",
+            "before": "你在診所櫃台，職員開始說話。",
+            "correct_feedback": "告知第一次來。",
+            "original_context": "你是第一次到這間診所。",
+            "response": "初めてです。"
+          }
+        },
+        "解說": {
+          "en": "Say this is your first visit.",
+          "zh-Hans": "告知第一次来。",
+          "zh-Hant": "告知第一次來。"
+        },
+        "選項": [
+          "問是否第一次來 / 問是否已付費 / 問是否要看房",
+          "问是否第一次来 / 问是否已付款 / 问是否要看房",
+          "Ask whether this is your first visit / Ask whether you paid / Ask whether to view a room"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask whether this is your first visit",
+              "zh-Hans": "问是否第一次来",
+              "zh-Hant": "問是否第一次來"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask whether you paid",
+              "zh-Hans": "问是否已付款",
+              "zh-Hant": "問是否已付費"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask whether to view a room",
+              "zh-Hans": "问是否要看房",
+              "zh-Hant": "問是否要看房"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Say this is your first visit.",
+          "zh-Hans": "告知第一次来。",
+          "zh-Hant": "告知第一次來。"
+        },
+        "goal": {
+          "en": "You are at the clinic reception. A staff member speaks.",
+          "zh-Hans": "你在诊所前台，工作人员开始说话。",
+          "zh-Hant": "你在診所櫃台，職員開始說話。"
+        },
+        "id": "clinic-reception.first-visit",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.first-visit.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "当院は初めてですか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.first-visit.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "こちらのクリニックは初めてですか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.first-visit.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "当院の受診は初めてでしょうか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "初めてです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "This is your first visit to this clinic.",
+            "zh-Hans": "你是第一次到这间诊所。",
+            "zh-Hant": "你是第一次到這間診所。"
+          },
+          "before": {
+            "en": "You are at the clinic reception. A staff member speaks.",
+            "zh-Hans": "你在诊所前台，工作人员开始说话。",
+            "zh-Hant": "你在診所櫃台，職員開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "clinic-reception.first-visit",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322",
+          "visual_source": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.first-visit",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.response.mp3",
+              "audio_pointer": "/0/scenes/4/questions/0/audio/3",
+              "audio_sha256": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/4/questions/0/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "初めてです。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+          "question_id": "clinic-reception.first-visit",
+          "question_version_sha256": "e862fa21b4f280365e7bb4a61a7ba63bae88e0a4379e189e7608df38f5e7b322"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "clinic-reception.insurance",
+      "version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+      "source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+      "receipt": {
+        "question_id": "clinic-reception.insurance",
+        "version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+        "source_version": "c07cfd858c188615861cc251a2aaad7c4519077dbdd2d9fe8e74ec312ae3b1cf",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:31:58.983Z"
+      },
+      "context": {
+        "en": {
+          "before": "You are at a clinic reception for your first visit.",
+          "correct_feedback": "Show the qualification certificate; others may use an applicable My Number health insurance card.",
+          "correct_feedback_after_incorrect": "Show the qualification certificate; others may use an applicable My Number health insurance card.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你在诊所柜台办理初诊。",
+          "correct_feedback": "出示资格确认书；其他人可使用适用的マイナ保険証。",
+          "correct_feedback_after_incorrect": "出示资格确认书；其他人可使用适用的マイナ保険証。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你在診所櫃台辦理初診。",
+          "correct_feedback": "出示資格確認書；其他人可使用適用的マイナ保険証。",
+          "correct_feedback_after_incorrect": "出示資格確認書；其他人可使用適用的マイナ保険証。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "資格確認書を見せてください。／資格確認書をお願いします。／資格確認書をご提示ください。",
+        "回應": "こちらです。並出示資格確認書",
+        "解說": "出示資格確認書；其他人可使用適用的マイナ保険証。／出示资格确认书；其他人可使用适用的マイナ保険証。／Show the qualification certificate; others may use an applicable My Number health insurance card.",
+        "選擇後、口語回應前揭示（三語）": {
+          "en": "In this example, you have a qualification certificate.",
+          "zh-Hans": "本例你带着资格确认书。",
+          "zh-Hant": "本例你帶著資格確認書。"
+        },
+        "選項": [
+          "請出示資格確認書 / 請出示學生證 / 請填地址",
+          "请出示资格确认书 / 请出示学生证 / 请填地址",
+          "Request the qualification certificate / Request a student ID / Request an address"
+        ]
+      },
+      "warning": "題前情境與揭示時序已修正，此新版須重新審稿；原音沿用。圖鑑引用僅為候選，非正式綁定；此介面不代表 App 時序已實作。",
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Request the qualification certificate",
+              "zh-Hans": "请出示资格确认书",
+              "zh-Hant": "請出示資格確認書"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Request a student ID",
+              "zh-Hans": "请出示学生证",
+              "zh-Hant": "請出示學生證"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Request an address",
+              "zh-Hans": "请填地址",
+              "zh-Hant": "請填地址"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are at a clinic reception for your first visit.",
+          "zh-Hans": "你在诊所柜台办理初诊。",
+          "zh-Hant": "你在診所櫃台辦理初診。"
+        },
+        "id": "clinic-reception.insurance",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "資格確認書を見せてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "資格確認書をお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "資格確認書をご提示ください。",
+            "voice": null
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are at a clinic reception for your first visit.",
+            "zh-Hans": "你在诊所柜台办理初诊。",
+            "zh-Hant": "你在診所櫃台辦理初診。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.insurance",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.response.mp3",
+              "audio_sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified",
+                "action_preservation_and_timing_unresolved"
+              ],
+              "exact_original_response_match": false,
+              "original_response_text": "こちらです。並出示資格確認書",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/1/audio/3",
+              "source_review_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+              "speaker": null,
+              "speed": null,
+              "text": "こちらです。",
+              "visual_question_version_sha256": "1987fdd75741c63bf7a51dea5c40101f6aeb78242029db7b85e395d57b34ae17",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": null,
+              "audio_pointer": null,
+              "audio_sha256": null,
+              "blockers": [
+                "response_native_id_role_speed_unresolved",
+                "audio_text_not_uniquely_linked_or_missing"
+              ],
+              "evidence_method": null,
+              "native_complete": false,
+              "source_pointer": "/0/scenes/4/questions/1/review_text/回應",
+              "status": "blocked",
+              "text": "こちらです。並出示資格確認書",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "clinic-reception.form",
+      "version_sha256": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+      "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+      "receipt": {
+        "question_id": "clinic-reception.form",
+        "version_sha256": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+        "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:08.999Z"
+      },
+      "context": {
+        "en": "Reception hands you a fictional form.",
+        "zh-Hans": "前台递给你一张虚构表格。",
+        "zh-Hant": "櫃台遞給你一張虛構表單。"
+      },
+      "review_text": {
+        "三種問法": [
+          "こちらの問診票をご記入ください。",
+          "問診票に記入をお願いします。",
+          "この問診票をお書きください。"
+        ],
+        "原題資料": {
+          "三種問法": "こちらの問診票をご記入ください。／問診票に記入をお願いします。／この問診票をお書きください。",
+          "回應": "虛構填寫或  わかりました。",
+          "解說": "填寫問診表；不回答醫療問題。／填写问诊表；不回答医疗问题。／Fill in the questionnaire; the exercise does not ask for medical information.",
+          "選項": [
+            "請填問診表 / 請排隊結帳 / 請出示車票",
+            "请填问诊表 / 请排队结账 / 请出示车票",
+            "Ask you to fill out the questionnaire / Ask you to queue to pay / Request a ticket"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Or demonstrate filling the form with fictional information; do not enter medical information.",
+            "after_example": "Reception hands you a fictional form.",
+            "before": "Reception hands you a fictional form.",
+            "correct_feedback": "Fill in the questionnaire; the exercise does not ask for medical information.",
+            "original_context": "Reception hands you a fictional form.",
+            "response": "わかりました。"
+          },
+          "zh-Hans": {
+            "action": "或以虚构资料示意填写；不输入医疗资料。",
+            "after_example": "前台递给你一张虚构表格。",
+            "before": "前台递给你一张虚构表格。",
+            "correct_feedback": "填写问诊表；不回答医疗问题。",
+            "original_context": "前台递给你一张虚构表格。",
+            "response": "わかりました。"
+          },
+          "zh-Hant": {
+            "action": "或以虛構資料示意填寫；不輸入醫療資料。",
+            "after_example": "櫃台遞給你一張虛構表單。",
+            "before": "櫃台遞給你一張虛構表單。",
+            "correct_feedback": "填寫問診表；不回答醫療問題。",
+            "original_context": "櫃台遞給你一張虛構表單。",
+            "response": "わかりました。"
+          }
+        },
+        "解說": {
+          "en": "Fill in the questionnaire; the exercise does not ask for medical information.",
+          "zh-Hans": "填写问诊表；不回答医疗问题。",
+          "zh-Hant": "填寫問診表；不回答醫療問題。"
+        },
+        "選項": [
+          "請填問診表 / 請保管空白問診表 / 請交回已填妥的問診表",
+          "请填问诊表 / 请保管空白问诊表 / 请交回已填妥的问诊表",
+          "Ask you to fill out the questionnaire / Ask you to keep the blank questionnaire / Ask you to return the completed questionnaire"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-090aee8eae4fdf088a155b5b1abd08d4a487354ecf77ffa53743a18f5d580c7b",
+            "text": {
+              "en": "Ask you to fill out the questionnaire",
+              "zh-Hans": "请填问诊表",
+              "zh-Hant": "請填問診表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-7973383aadd8d590e3fdaa275fd4314d6c403933bc2a3241e7f87bb17e4275dd",
+            "text": {
+              "en": "Ask you to keep the blank questionnaire",
+              "zh-Hans": "请保管空白问诊表",
+              "zh-Hant": "請保管空白問診表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-71a6e87a00462020ccfdfa2d584e2f90b3e718f5d29807724ebc979070ab5daa",
+            "text": {
+              "en": "Ask you to return the completed questionnaire",
+              "zh-Hans": "请交回已填妥的问诊表",
+              "zh-Hant": "請交回已填妥的問診表"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Fill in the questionnaire; the exercise does not ask for medical information.",
+          "zh-Hans": "填写问诊表；不回答医疗问题。",
+          "zh-Hant": "填寫問診表；不回答醫療問題。"
+        },
+        "goal": {
+          "en": "Reception hands you a fictional form.",
+          "zh-Hans": "前台递给你一张虚构表格。",
+          "zh-Hant": "櫃台遞給你一張虛構表單。"
+        },
+        "id": "clinic-reception.form",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.form.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "こちらの問診票をご記入ください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.form.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "問診票に記入をお願いします。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.form.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "この問診票をお書きください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "わかりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "Reception hands you a fictional form.",
+            "zh-Hans": "前台递给你一张虚构表格。",
+            "zh-Hant": "櫃台遞給你一張虛構表單。"
+          },
+          "before": {
+            "en": "Reception hands you a fictional form.",
+            "zh-Hans": "前台递给你一张虚构表格。",
+            "zh-Hant": "櫃台遞給你一張虛構表單。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "clinic-reception.form",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+          "visual_source": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.form",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.form.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.form.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.form.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.form.response.mp3",
+              "audio_pointer": "/0/scenes/4/questions/2/audio/3",
+              "audio_sha256": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/4/questions/2/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "わかりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+          "question_id": "clinic-reception.form",
+          "question_version_sha256": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e"
+        }
+      },
+      "clinic_new_id_evidence": {
+        "question_id": "clinic-reception.form",
+        "source_version": "df076057ce88afafcae2a0e33b5cc6c46af60513fffe370c0573a40655a87dee",
+        "review_version": "5956a5800ade39e884bd33f6a4695a2faca588f1abcaad5a0cd91812ef98952e",
+        "original_receipt_status": "可採用（題級，未記逐語）",
+        "prompts": [
+          "こちらの問診票をご記入ください。",
+          "問診票に記入をお願いします。",
+          "この問診票をお書きください。"
+        ],
+        "after_explanations": {
+          "en": "Fill in the questionnaire; the exercise does not ask for medical information.",
+          "zh-Hans": "填写问诊表；不回答医疗问题。",
+          "zh-Hant": "填寫問診表；不回答醫療問題。"
+        },
+        "reviewed_options_raw": [
+          "請填問診表 / 請保管空白問診表 / 請交回已填妥的問診表",
+          "请填问诊表 / 请保管空白问诊表 / 请交回已填妥的问诊表",
+          "Ask you to fill out the questionnaire / Ask you to keep the blank questionnaire / Ask you to return the completed questionnaire"
+        ],
+        "new_id_proposals": [
+          {
+            "new_id": "fill-form",
+            "text": {
+              "zh-Hant": "請填問診表",
+              "zh-Hans": "请填问诊表",
+              "en": "Ask you to fill out the questionnaire"
+            },
+            "proposed_correct": true
+          },
+          {
+            "new_id": "keep-blank-form",
+            "text": {
+              "zh-Hant": "請保管空白問診表",
+              "zh-Hans": "请保管空白问诊表",
+              "en": "Ask you to keep the blank questionnaire"
+            },
+            "proposed_correct": false
+          },
+          {
+            "new_id": "return-completed-form",
+            "text": {
+              "zh-Hant": "請交回已填妥的問診表",
+              "zh-Hans": "请交回已填妥的问诊表",
+              "en": "Ask you to return the completed questionnaire"
+            },
+            "proposed_correct": false
+          }
+        ],
+        "reason": "三句均請填問診票；三語答後均說填寫，另外兩項為保管空白或交回已完成表單。",
+        "id_provenance": "人工新賦值，非歷史 ID、非用戶決定或正式判分",
+        "media_and_ui": "未驗；不得題前顯示正選"
+      }
+    },
+    {
+      "id": "clinic-reception.temperature",
+      "version_sha256": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+      "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+      "receipt": {
+        "question_id": "clinic-reception.temperature",
+        "version_sha256": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+        "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:16.916Z"
+      },
+      "context": {
+        "en": "You are at a clinic reception, where a thermometer is available.",
+        "zh-Hans": "你在诊所前台旁，现场有体温计。",
+        "zh-Hant": "你在診所櫃台旁，現場有體溫計。"
+      },
+      "review_text": {
+        "三種問法": [
+          "体温を測ってください。",
+          "こちらで熱を測ってください。",
+          "体温測定をお願いします。"
+        ],
+        "原題資料": {
+          "三種問法": "体温を測ってください。／こちらで熱を測ってください。／体温測定をお願いします。",
+          "回應": "量體溫（模擬）",
+          "解說": "照櫃台指示量溫。／按前台指示测体温。／Take your temperature as directed.",
+          "選項": [
+            "請量體溫 / 請量身高 / 請量體重",
+            "请测体温 / 请量身高 / 请量体重",
+            "Ask you to take your temperature / Ask you to measure height / Ask you to measure weight"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Simulate taking your temperature.",
+            "after_example": "A thermometer is available at reception.",
+            "before": "You are at a clinic reception, where a thermometer is available.",
+            "correct_feedback": "Take your temperature as directed.",
+            "original_context": "A thermometer is available at reception.",
+            "response": "",
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "action": "模拟测量体温。",
+            "after_example": "前台旁有体温计。",
+            "before": "你在诊所前台旁，现场有体温计。",
+            "correct_feedback": "按前台指示测体温。",
+            "original_context": "前台旁有体温计。",
+            "response": "",
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "action": "模擬量體溫。",
+            "after_example": "櫃台旁有體溫計。",
+            "before": "你在診所櫃台旁，現場有體溫計。",
+            "correct_feedback": "照櫃台指示量溫。",
+            "original_context": "櫃台旁有體溫計。",
+            "response": "",
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "Take your temperature as directed.",
+          "zh-Hans": "按前台指示测体温。",
+          "zh-Hant": "照櫃台指示量溫。"
+        },
+        "選項": [
+          "請量體溫 / 請把體溫計交給櫃台 / 請詢問體溫計是否有電",
+          "请测量体温 / 请把体温计交给前台 / 请询问体温计是否有电",
+          "Ask you to take your temperature / Ask you to hand the thermometer to reception / Ask whether the thermometer has power"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-9d29d98e0ad92b1db7ad6cc0b1538a949563059b9397df12a7b105c2b5742933",
+            "text": {
+              "en": "Ask you to take your temperature",
+              "zh-Hans": "请测量体温",
+              "zh-Hant": "請量體溫"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-c12bc140e3348df0c1bcb97b3becf9131031176a71d75e998d73fc87288d156f",
+            "text": {
+              "en": "Ask you to hand the thermometer to reception",
+              "zh-Hans": "请把体温计交给前台",
+              "zh-Hant": "請把體溫計交給櫃台"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-7e2cc8f9caec9ccb1bf30a3c536bff1f66a3fa964fcbd1d6b0788d5c77fb916a",
+            "text": {
+              "en": "Ask whether the thermometer has power",
+              "zh-Hans": "请询问体温计是否有电",
+              "zh-Hant": "請詢問體溫計是否有電"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Take your temperature as directed.",
+          "zh-Hans": "按前台指示测体温。",
+          "zh-Hant": "照櫃台指示量溫。"
+        },
+        "goal": {
+          "en": "You are at a clinic reception, where a thermometer is available.",
+          "zh-Hans": "你在诊所前台旁，现场有体温计。",
+          "zh-Hant": "你在診所櫃台旁，現場有體溫計。"
+        },
+        "id": "clinic-reception.temperature",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.temperature.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "体温を測ってください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.temperature.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "こちらで熱を測ってください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.temperature.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "体温測定をお願いします。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": {
+            "en": "A thermometer is available at reception.",
+            "zh-Hans": "前台旁有体温计。",
+            "zh-Hant": "櫃台旁有體溫計。"
+          },
+          "before": {
+            "en": "You are at a clinic reception, where a thermometer is available.",
+            "zh-Hans": "你在诊所前台旁，现场有体温计。",
+            "zh-Hant": "你在診所櫃台旁，現場有體溫計。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "clinic-reception.temperature",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+          "visual_source": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.temperature",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.temperature.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.temperature.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.temperature.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": []
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+          "question_id": "clinic-reception.temperature",
+          "question_version_sha256": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a"
+        }
+      },
+      "clinic_new_id_evidence": {
+        "question_id": "clinic-reception.temperature",
+        "source_version": "ef0bdcc6bdbaabc6fa28a7899827dfc9f3e4728189be035e7d483bd5f7331e3d",
+        "review_version": "24c7e657277945f35b8aab1fc458cc575150dcdada981bad045641090b11db4a",
+        "original_receipt_status": "可採用（題級，未記逐語）",
+        "prompts": [
+          "体温を測ってください。",
+          "こちらで熱を測ってください。",
+          "体温測定をお願いします。"
+        ],
+        "after_explanations": {
+          "en": "Take your temperature as directed.",
+          "zh-Hans": "按前台指示测体温。",
+          "zh-Hant": "照櫃台指示量溫。"
+        },
+        "reviewed_options_raw": [
+          "請量體溫 / 請把體溫計交給櫃台 / 請詢問體溫計是否有電",
+          "请测量体温 / 请把体温计交给前台 / 请询问体温计是否有电",
+          "Ask you to take your temperature / Ask you to hand the thermometer to reception / Ask whether the thermometer has power"
+        ],
+        "new_id_proposals": [
+          {
+            "new_id": "take-temperature",
+            "text": {
+              "zh-Hant": "請量體溫",
+              "zh-Hans": "请测量体温",
+              "en": "Ask you to take your temperature"
+            },
+            "proposed_correct": true
+          },
+          {
+            "new_id": "hand-thermometer-to-reception",
+            "text": {
+              "zh-Hant": "請把體溫計交給櫃台",
+              "zh-Hans": "请把体温计交给前台",
+              "en": "Ask you to hand the thermometer to reception"
+            },
+            "proposed_correct": false
+          },
+          {
+            "new_id": "ask-thermometer-power",
+            "text": {
+              "zh-Hant": "請詢問體溫計是否有電",
+              "zh-Hans": "请询问体温计是否有电",
+              "en": "Ask whether the thermometer has power"
+            },
+            "proposed_correct": false
+          }
+        ],
+        "reason": "三句均請測體溫；三語答後均說按指示測量，另外兩項為交還體溫計或詢問電力。",
+        "id_provenance": "人工新賦值，非歷史 ID、非用戶決定或正式判分",
+        "media_and_ui": "未驗；不得題前顯示正選"
+      }
+    },
+    {
+      "id": "clinic-reception.wait",
+      "version_sha256": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+      "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+      "receipt": {
+        "question_id": "clinic-reception.wait",
+        "version_sha256": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+        "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:27.099Z"
+      },
+      "context": {
+        "en": "You are waiting in the reception area.",
+        "zh-Hans": "你在候诊区等候。",
+        "zh-Hant": "你在候診區等候。"
+      },
+      "review_text": {
+        "三種問法": [
+          "お名前をお呼びするまでお待ちください。",
+          "名前を呼ばれるまでお待ちください。",
+          "お名前をお呼びしますので、お待ちください。"
+        ],
+        "原題資料": {
+          "三種問法": "お名前をお呼びするまでお待ちください。／名前を呼ばれるまでお待ちください。／お名前をお呼びしますので、お待ちください。",
+          "回應": "わかりました。",
+          "解說": "等叫名字；每間診所方式不同。／等叫名字；各诊所方式不同。／Wait until your name is called; clinics differ.",
+          "選項": [
+            "等叫名字 / 現在離開 / 自己直接進診間",
+            "等叫名字 / 现在离开 / 自己直接进诊室",
+            "Wait until your name is called / Leave now / Enter the consultation room yourself"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "You are waiting in the reception area.",
+            "before": "You are waiting in the reception area.",
+            "correct_feedback": "Wait until your name is called; clinics differ.",
+            "original_context": "You are waiting in the reception area.",
+            "response": "わかりました。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "你在候诊区等候。",
+            "before": "你在候诊区等候。",
+            "correct_feedback": "等叫名字；各诊所方式不同。",
+            "original_context": "你在候诊区等候。",
+            "response": "わかりました。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "你在候診區等候。",
+            "before": "你在候診區等候。",
+            "correct_feedback": "等叫名字；每間診所方式不同。",
+            "original_context": "你在候診區等候。",
+            "response": "わかりました。"
+          }
+        },
+        "解說": {
+          "en": "Wait until your name is called; clinics differ.",
+          "zh-Hans": "等叫名字；各诊所方式不同。",
+          "zh-Hant": "等叫名字；每間診所方式不同。"
+        },
+        "選項": [
+          "等工作人員叫名字 / 等工作人員叫號碼 / 等螢幕顯示號碼",
+          "等工作人员叫名字 / 等工作人员叫号码 / 等屏幕显示号码",
+          "Wait for staff to call your name / Wait for staff to call a number / Wait for a number to appear on a screen"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "experiment-2f6f2cf75fb024e2bac90356603137993b56f301e86884fb6e12eb6a26d02fe1",
+            "text": {
+              "en": "Wait for staff to call your name",
+              "zh-Hans": "等工作人员叫名字",
+              "zh-Hant": "等工作人員叫名字"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-1bdcdb79eefd52c88c608010ed2c7af34f7be8d45fac41e1ba4ef58fe5362745",
+            "text": {
+              "en": "Wait for staff to call a number",
+              "zh-Hans": "等工作人员叫号码",
+              "zh-Hant": "等工作人員叫號碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "experiment-e2ec7c2494bf7cc0028c68f90b63910516abfc1c109ef89fb156bf606286f1bf",
+            "text": {
+              "en": "Wait for a number to appear on a screen",
+              "zh-Hans": "等屏幕显示号码",
+              "zh-Hant": "等螢幕顯示號碼"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Wait until your name is called; clinics differ.",
+          "zh-Hans": "等叫名字；各诊所方式不同。",
+          "zh-Hant": "等叫名字；每間診所方式不同。"
+        },
+        "goal": {
+          "en": "You are waiting in the reception area.",
+          "zh-Hans": "你在候诊区等候。",
+          "zh-Hant": "你在候診區等候。"
+        },
+        "id": "clinic-reception.wait",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.wait.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お名前をお呼びするまでお待ちください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.wait.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "名前を呼ばれるまでお待ちください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.wait.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お名前をお呼びしますので、お待ちください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "わかりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "You are waiting in the reception area.",
+            "zh-Hans": "你在候诊区等候。",
+            "zh-Hant": "你在候診區等候。"
+          },
+          "before": {
+            "en": "You are waiting in the reception area.",
+            "zh-Hans": "你在候诊区等候。",
+            "zh-Hant": "你在候診區等候。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "clinic-reception.wait",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+          "visual_source": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.wait",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.wait.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.wait.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.wait.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.wait.response.mp3",
+              "audio_pointer": "/0/scenes/4/questions/4/audio/3",
+              "audio_sha256": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/4/questions/4/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "わかりました。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+          "question_id": "clinic-reception.wait",
+          "question_version_sha256": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767"
+        }
+      },
+      "clinic_new_id_evidence": {
+        "question_id": "clinic-reception.wait",
+        "source_version": "7c7ffff640653095cf880b500f344ebbd3b252145fa624024fee36cdd5600213",
+        "review_version": "a75817f36b24a485f53e728f29f45d42705981cad1d806200a247134633d8767",
+        "original_receipt_status": "可採用（題級，未記逐語）",
+        "prompts": [
+          "お名前をお呼びするまでお待ちください。",
+          "名前を呼ばれるまでお待ちください。",
+          "お名前をお呼びしますので、お待ちください。"
+        ],
+        "after_explanations": {
+          "en": "Wait until your name is called; clinics differ.",
+          "zh-Hans": "等叫名字；各诊所方式不同。",
+          "zh-Hant": "等叫名字；每間診所方式不同。"
+        },
+        "reviewed_options_raw": [
+          "等工作人員叫名字 / 等工作人員叫號碼 / 等螢幕顯示號碼",
+          "等工作人员叫名字 / 等工作人员叫号码 / 等屏幕显示号码",
+          "Wait for staff to call your name / Wait for staff to call a number / Wait for a number to appear on a screen"
+        ],
+        "new_id_proposals": [
+          {
+            "new_id": "wait-for-name",
+            "text": {
+              "zh-Hant": "等工作人員叫名字",
+              "zh-Hans": "等工作人员叫名字",
+              "en": "Wait for staff to call your name"
+            },
+            "proposed_correct": true
+          },
+          {
+            "new_id": "wait-for-number-called",
+            "text": {
+              "zh-Hant": "等工作人員叫號碼",
+              "zh-Hans": "等工作人员叫号码",
+              "en": "Wait for staff to call a number"
+            },
+            "proposed_correct": false
+          },
+          {
+            "new_id": "wait-for-screen-number",
+            "text": {
+              "zh-Hant": "等螢幕顯示號碼",
+              "zh-Hans": "等屏幕显示号码",
+              "en": "Wait for a number to appear on a screen"
+            },
+            "proposed_correct": false
+          }
+        ],
+        "reason": "三句皆指等候叫名字；三語答後皆說等叫名字，另外兩項為叫號碼或看屏幕號碼。",
+        "id_provenance": "人工新賦值，非歷史 ID、非用戶決定或正式判分",
+        "media_and_ui": "未驗；不得題前顯示正選"
+      }
+    },
+    {
+      "id": "clinic-reception.payment",
+      "version_sha256": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+      "source_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+      "receipt": {
+        "question_id": "clinic-reception.payment",
+        "version_sha256": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+        "source_version": "965f9cd86b60981f353b749193de70a0af0ec937095abaed39ef6008178033e7",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:37.349Z"
+      },
+      "context": {
+        "en": {
+          "before": "Time jumps to the administrative counter after the consultation; medical care is not shown.",
+          "correct_feedback": "The fictional charge is ¥1,000; it is not an estimate of medical cost.",
+          "correct_feedback_after_incorrect": "The fictional charge is ¥1,000; it is not an estimate of medical cost.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "时间跳转至诊后行政前台；诊疗不在练习内。",
+          "correct_feedback": "本例结账一千日元；不推算诊疗费。",
+          "correct_feedback_after_incorrect": "本例结账一千日元；不推算诊疗费。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "時間跳轉至診後行政櫃台；診療不在練習內。",
+          "correct_feedback": "本例結帳一千日圓；不推算診療費。",
+          "correct_feedback_after_incorrect": "本例結帳一千日圓；不推算診療費。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "お会計は千円です。／お支払いは千円になります。／お会計、千円をお願いします。",
+        "回應": "千円ですね。",
+        "解說": "本例結帳一千日圓；不推算診療費。／本例结账一千日元；不推算诊疗费。／The fictional charge is ¥1,000; it is not an estimate of medical cost.",
+        "選項": [
+          "本例結帳一千日圓 / 一百日圓 / 一萬日圓",
+          "本例结账一千日元 / 一百日元 / 一万日元",
+          "The fictional charge is ¥1,000 / ¥100 / ¥10,000"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "The fictional charge is ¥1,000",
+              "zh-Hans": "本例结账一千日元",
+              "zh-Hant": "本例結帳一千日圓"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "¥100",
+              "zh-Hans": "一百日元",
+              "zh-Hant": "一百日圓"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "¥10,000",
+              "zh-Hans": "一万日元",
+              "zh-Hant": "一萬日圓"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "Time jumps to the administrative counter after the consultation; medical care is not shown.",
+          "zh-Hans": "时间跳转至诊后行政前台；诊疗不在练习内。",
+          "zh-Hant": "時間跳轉至診後行政櫃台；診療不在練習內。"
+        },
+        "id": "clinic-reception.payment",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お会計は千円です。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お支払いは千円になります。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お会計、千円をお願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "千円ですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "Time jumps to the administrative counter after the consultation; medical care is not shown.",
+            "zh-Hans": "时间跳转至诊后行政前台；诊疗不在练习内。",
+            "zh-Hant": "時間跳轉至診後行政櫃台；診療不在練習內。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.payment",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.payment.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.payment.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.payment.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.payment.response.mp3",
+              "audio_sha256": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "千円ですね。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/5/audio/3",
+              "source_review_sha256": "9d1b038196d2299e64106929ddb0674613c0102a7017d6c3df11c11a2a039f88",
+              "speaker": null,
+              "speed": null,
+              "text": "千円ですね。",
+              "visual_question_version_sha256": "27625e4a8a3e60ccd4a533cbdc0c5751c93c5d2c0d1c3ebcf2998183fd1d7e51",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.payment.response.mp3",
+              "audio_pointer": "/0/scenes/4/questions/5/audio/3",
+              "audio_sha256": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/4/questions/5/review_text/回應",
+              "status": "evidence_linked",
+              "text": "千円ですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "clinic-reception.next",
+      "version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+      "source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+      "receipt": {
+        "question_id": "clinic-reception.next",
+        "version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+        "source_version": "c711a3937e4438d5f8bcd9187ef469b1e414a7d26955e6ef33e1dea3b872237f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:32:43.633Z"
+      },
+      "context": {
+        "en": "At the administrative desk after the consultation, a staff member speaks.",
+        "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+        "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "次回の予約は取りますか。",
+          "次のご予約をお取りしますか。",
+          "次回のご予約をなさいますか。"
+        ],
+        "原題資料": {
+          "三種問法": "次回の予約は取りますか。／次のご予約をお取りしますか。／次回のご予約をなさいますか。",
+          "回應": "お願いします。",
+          "解說": "回應要預約，診療決定不在練習範圍。／回应要预约，诊疗决定不在练习范围。／Ask to make the next appointment; medical decisions are out of scope.",
+          "選項": [
+            "問是否預約下次 / 問是否第一次來 / 問是否要收據",
+            "问是否预约下次 / 问是否第一次来 / 问是否要收据",
+            "Ask whether to make the next appointment / Ask whether this is your first visit / Ask whether you want a receipt"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "In this post-consultation administrative scene, you want another appointment.",
+            "before": "At the administrative desk after the consultation, a staff member speaks.",
+            "correct_feedback": "Ask to make the next appointment; medical decisions are out of scope.",
+            "original_context": "In this post-consultation administrative scene, you want another appointment.",
+            "response": "お願いします。"
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "诊后行政片段；你希望预约下次。",
+            "before": "看诊后的行政前台片段；工作人员开始说话。",
+            "correct_feedback": "回应要预约，诊疗决定不在练习范围。",
+            "original_context": "诊后行政片段；你希望预约下次。",
+            "response": "お願いします。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "診後行政片段；你希望預約下次。",
+            "before": "診後的行政櫃台片段；職員開始說話。",
+            "correct_feedback": "回應要預約，診療決定不在練習範圍。",
+            "original_context": "診後行政片段；你希望預約下次。",
+            "response": "お願いします。"
+          }
+        },
+        "解說": {
+          "en": "Ask to make the next appointment; medical decisions are out of scope.",
+          "zh-Hans": "回应要预约，诊疗决定不在练习范围。",
+          "zh-Hant": "回應要預約，診療決定不在練習範圍。"
+        },
+        "選項": [
+          "問是否預約下次 / 問是否第一次來 / 問是否要收據",
+          "问是否预约下次 / 问是否第一次来 / 问是否要收据",
+          "Ask whether to make the next appointment / Ask whether this is your first visit / Ask whether you want a receipt"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask whether to make the next appointment",
+              "zh-Hans": "问是否预约下次",
+              "zh-Hant": "問是否預約下次"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask whether this is your first visit",
+              "zh-Hans": "问是否第一次来",
+              "zh-Hant": "問是否第一次來"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask whether you want a receipt",
+              "zh-Hans": "问是否要收据",
+              "zh-Hant": "問是否要收據"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask to make the next appointment; medical decisions are out of scope.",
+          "zh-Hans": "回应要预约，诊疗决定不在练习范围。",
+          "zh-Hant": "回應要預約，診療決定不在練習範圍。"
+        },
+        "goal": {
+          "en": "At the administrative desk after the consultation, a staff member speaks.",
+          "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+          "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+        },
+        "id": "clinic-reception.next",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.next.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "次回の予約は取りますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.next.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "次のご予約をお取りしますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "clinic-reception.next.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "次回のご予約をなさいますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "お願いします。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "In this post-consultation administrative scene, you want another appointment.",
+            "zh-Hans": "诊后行政片段；你希望预约下次。",
+            "zh-Hant": "診後行政片段；你希望預約下次。"
+          },
+          "before": {
+            "en": "At the administrative desk after the consultation, a staff member speaks.",
+            "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+            "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "clinic-reception.next",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda",
+          "visual_source": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 6,
+          "field_evidence_scene": "clinic-reception",
+          "join_question_id": "clinic-reception.next",
+          "join_scene": "clinic-reception"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.next.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.next.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.next.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/clinic-reception.next.response.mp3",
+              "audio_pointer": "/0/scenes/4/questions/6/audio/3",
+              "audio_sha256": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/4/questions/6/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "お願いします。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "fb2f2f3ec67f4125789b10257e1242e0578aab31104fe5cbc6db24dab4e64dc3",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-clinic-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "b8ed712d2840a78bf269fc73ec9f17b72ad39cd57851aaea28a1af8c8cbfd332",
+          "question_id": "clinic-reception.next",
+          "question_version_sha256": "7ccc6bcd2f2c76183c7c2d7b30b2b9406cb22c3bfa938db895e5a7e2c9f8afda"
+        }
+      },
+      "clinic_new_id_evidence": null
+    }
+  ]
+}

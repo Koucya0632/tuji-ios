@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 4,
+  "id": "shift-requests",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "shift-requests.submit",
+      "goal": {
+        "en": "You are working at a fictional shop. The manager speaks.",
+        "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+        "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+      },
+      "choices": [
+        {
+          "id": "submit-next-week",
+          "text": {
+            "zh-Hant": "交出下週希望班表",
+            "zh-Hans": "提交下周希望班表",
+            "en": "Submit your preferred shifts for next week"
+          },
+          "correct": true
+        },
+        {
+          "id": "submit-this-week",
+          "text": {
+            "zh-Hant": "交出本週希望班表",
+            "zh-Hans": "提交本周希望班表",
+            "en": "Submit your preferred shifts for this week"
+          },
+          "correct": false
+        },
+        {
+          "id": "submit-week-after-next",
+          "text": {
+            "zh-Hant": "交出下下週希望班表",
+            "zh-Hans": "提交下下周希望班表",
+            "en": "Submit your preferred shifts for the week after next"
+          },
+          "correct": false
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "来週のシフト希望を出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.submit.draft-p1",
+          "role": "first",
+          "audio": "shift-requests.submit.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "来週の希望シフトを提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.submit.draft-p2",
+          "role": "review",
+          "audio": "shift-requests.submit.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "来週のシフト希望、出してね。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.submit.draft-p3",
+          "role": "review",
+          "audio": "shift-requests.submit.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "manager"
+        }
+      ],
+      "explanation": {
+        "en": "Submit next week’s shift preferences",
+        "zh-Hans": "交出下周希望班表",
+        "zh-Hant": "交出下週希望班表"
+      },
+      "response": {
+        "text": "分かりました。",
+        "audio": "shift-requests.submit.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "shift-requests.day",
+      "goal": {
+        "en": "The manager asks about a shift; you are available both days this weekend.",
+        "zh-Hans": "主管询问班次，你周末两天都有空。",
+        "zh-Hant": "主管詢問班次，你週末兩天都有空。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether you can work Saturday",
+            "zh-Hans": "询问周六能否上班",
+            "zh-Hant": "詢問週六能否上班"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you can work Sunday",
+            "zh-Hans": "询问周日能否上班",
+            "zh-Hant": "詢問週日能否上班"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Say the store is closed Saturday",
+            "zh-Hans": "通知周六休店",
+            "zh-Hant": "通知週六休店"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "土曜日は入れますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.day.draft-p1",
+          "role": "first",
+          "audio": "shift-requests.day.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "土曜、シフトに入れますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.day.draft-p2",
+          "role": "review",
+          "audio": "shift-requests.day.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "土曜日は勤務できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.day.draft-p3",
+          "role": "review",
+          "audio": "shift-requests.day.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "manager"
+        }
+      ],
+      "response": {
+        "text": "土曜日は入れます。",
+        "audio": "shift-requests.day.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "詢問週六能否上班",
+        "zh-Hans": "询问周六能否上班",
+        "en": "Ask whether you can work Saturday"
+      }
+    },
+    {
+      "id": "shift-requests.cover",
+      "goal": {
+        "en": "You are working at a fictional shop. The manager speaks.",
+        "zh-Hans": "你在虚构店铺上班，主管开始说话。",
+        "zh-Hant": "你在虛構店舖上班，主管開始說話。"
+      },
+      "choices": [
+        {
+          "id": "cover-wednesday",
+          "text": {
+            "zh-Hant": "詢問週三能否代班",
+            "zh-Hans": "询问周三能否代班",
+            "en": "Ask whether you can cover Wednesday"
+          },
+          "correct": true
+        },
+        {
+          "id": "cover-tuesday",
+          "text": {
+            "zh-Hant": "詢問週二能否代班",
+            "zh-Hans": "询问周二能否代班",
+            "en": "Ask whether you can cover Tuesday"
+          },
+          "correct": false
+        },
+        {
+          "id": "cover-thursday",
+          "text": {
+            "zh-Hant": "詢問週四能否代班",
+            "zh-Hans": "询问周四能否代班",
+            "en": "Ask whether you can cover Thursday"
+          },
+          "correct": false
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "水曜日、代わりに入れますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.cover.draft-p1",
+          "role": "first",
+          "audio": "shift-requests.cover.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "水曜のシフト、代わってもらえますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.cover.draft-p2",
+          "role": "review",
+          "audio": "shift-requests.cover.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "水曜日に代わりに勤務できますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.cover.draft-p3",
+          "role": "review",
+          "audio": "shift-requests.cover.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "manager"
+        }
+      ],
+      "explanation": {
+        "en": "Ask whether you can cover Wednesday",
+        "zh-Hans": "询问周三能否代班",
+        "zh-Hant": "詢問週三能否代班"
+      },
+      "response": {
+        "text": "水曜日、代われます。",
+        "audio": "shift-requests.cover.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "shift-requests.advance",
+      "goal": {
+        "en": "The manager explains the fictional shop’s leave procedure.",
+        "zh-Hans": "主管说明虚构店家的请假方式。",
+        "zh-Hant": "主管說明虛構店家的請假方式。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Tell you to give advance notice when taking leave",
+            "zh-Hans": "请假要提早通知",
+            "zh-Hant": "請假要提早通知"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Say same-day notice is sufficient",
+            "zh-Hans": "请假当天才通知即可",
+            "zh-Hant": "請假當天才通知即可"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask a customer to notify the manager",
+            "zh-Hans": "请客人通知",
+            "zh-Hant": "請客人通知"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "休むときは早めに知らせてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.advance.draft-p1",
+          "role": "first",
+          "audio": "shift-requests.advance.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "お休みする場合は早めに連絡してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.advance.draft-p2",
+          "role": "review",
+          "audio": "shift-requests.advance.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "休みたいときは前もって言ってね。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.advance.draft-p3",
+          "role": "review",
+          "audio": "shift-requests.advance.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "manager"
+        }
+      ],
+      "response": {
+        "text": "分かりました。",
+        "audio": "shift-requests.advance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "請假要提早通知",
+        "zh-Hans": "请假要提早通知",
+        "en": "Tell you to give advance notice when taking leave"
+      }
+    },
+    {
+      "id": "shift-requests.phone",
+      "goal": {
+        "en": "The manager explains how to report lateness or absence at this fictional shop.",
+        "zh-Hans": "主管说明虚构店家的迟到与缺勤联络方式。",
+        "zh-Hant": "主管說明虛構店家的遲到與缺勤聯絡方式。"
+      },
+      "choices": [
+        {
+          "id": "call-when-late-or-absent",
+          "text": {
+            "zh-Hant": "遲到或缺勤時打電話聯絡",
+            "zh-Hans": "迟到或缺勤时打电话联系",
+            "en": "Call when late or absent"
+          },
+          "correct": true
+        },
+        {
+          "id": "app-message-when-late-or-absent",
+          "text": {
+            "zh-Hant": "遲到或缺勤時以 app 傳訊主管",
+            "zh-Hans": "迟到或缺勤时以 app 传讯给主管",
+            "en": "Message the supervisor in the app when late or absent"
+          },
+          "correct": false
+        },
+        {
+          "id": "email-when-late-or-absent",
+          "text": {
+            "zh-Hant": "遲到或缺勤時以電子郵件通知主管",
+            "zh-Hans": "迟到或缺勤时以电子邮件通知主管",
+            "en": "Email the supervisor when late or absent"
+          },
+          "correct": false
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "遅刻や欠勤のときは電話してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.phone.draft-p1",
+          "role": "first",
+          "audio": "shift-requests.phone.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "遅れるか休むときは電話で連絡してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.phone.draft-p2",
+          "role": "review",
+          "audio": "shift-requests.phone.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "遅刻や欠勤は電話で知らせてね。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.phone.draft-p3",
+          "role": "review",
+          "audio": "shift-requests.phone.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "manager"
+        }
+      ],
+      "explanation": {
+        "en": "Call if late or absent",
+        "zh-Hans": "迟到或缺勤时打电话联络",
+        "zh-Hant": "遲到或缺勤時打電話聯絡"
+      },
+      "response": {
+        "text": "電話で連絡します。",
+        "audio": "shift-requests.phone.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "shift-requests.roster",
+      "goal": {
+        "en": "You are looking at the roster; the manager tells you a shift time.",
+        "zh-Hans": "你在看班表，主管告诉你班次时间。",
+        "zh-Hant": "你在看班表，主管告訴你班次時間。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Say the Friday shift starts at 17:00",
+            "zh-Hans": "告知周五十七点开始",
+            "zh-Hant": "告知週五十七點開始"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Say Friday starts at 15:00",
+            "zh-Hans": "周五十五点开始",
+            "zh-Hant": "週五十五點開始"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Say Saturday starts at 17:00",
+            "zh-Hans": "周六十七点开始",
+            "zh-Hant": "週六十七點開始"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "金曜日は十七時からです。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.roster.draft-p1",
+          "role": "first",
+          "audio": "shift-requests.roster.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "金曜のシフトは十七時開始です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.roster.draft-p2",
+          "role": "review",
+          "audio": "shift-requests.roster.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "manager"
+        },
+        {
+          "text": "金曜日は午後五時から入ってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "shift-requests.roster.draft-p3",
+          "role": "review",
+          "audio": "shift-requests.roster.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "manager"
+        }
+      ],
+      "response": {
+        "text": "金曜日の十七時ですね。",
+        "audio": "shift-requests.roster.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "kind": "listening",
+      "explanation": {
+        "zh-Hant": "告知週五十七點開始",
+        "zh-Hans": "告知周五十七点开始",
+        "en": "Say the Friday shift starts at 17:00"
+      }
+    },
+    {
+      "id": "shift-requests.read-roster",
+      "goal": {
+        "en": "Read the fictional roster and find Friday’s shift start time.",
+        "zh-Hans": "请看虚构排班表，找出周五的上班开始时间。",
+        "zh-Hant": "請看虛構班表，找出週五的上班開始時間。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "17:00",
+            "zh-Hans": "17:00",
+            "zh-Hant": "17:00"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "15:00",
+            "zh-Hans": "15:00",
+            "zh-Hant": "15:00"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "19:00",
+            "zh-Hans": "19:00",
+            "zh-Hant": "19:00"
+          }
+        }
+      ],
+      "phrasings": [],
+      "response": {
+        "text": ""
+      },
+      "kind": "screen",
+      "explanation": {
+        "zh-Hant": "週五的班次從 17:00 開始。",
+        "zh-Hans": "周五的班次从 17:00 开始。",
+        "en": "The Friday shift starts at 17:00."
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "排班與請假",
+    "zh-Hans": "排班与请假",
+    "en": "Rosters and leave"
+  },
+  "summary": {
+    "zh-Hant": "在日本以員工身分，練習理解有關交班表、代班與請假的對話與提示。",
+    "zh-Hans": "在日本以员工身份，练习理解有关提交班表、代班与请假的对话和提示。",
+    "en": "As an employee in Japan, practise understanding dialogue and prompts about roster submissions, shift cover and leave."
+  }
+}

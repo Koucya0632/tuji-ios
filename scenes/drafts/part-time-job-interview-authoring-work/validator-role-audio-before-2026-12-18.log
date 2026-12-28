@@ -1,0 +1,132 @@
+part-time-job-interview.start.p1: role must be one of first | review, got undefined
+part-time-job-interview.start.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.start.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.start.p1: ambience must be true or false
+part-time-job-interview.start.p1: text, voice and audio must be all set or all null
+part-time-job-interview.start.p1: a listening phrasing needs text, voice and audio
+part-time-job-interview.start.p2: role must be one of first | review, got undefined
+part-time-job-interview.start.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.start.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.start.p2: ambience must be true or false
+part-time-job-interview.start.p2: text, voice and audio must be all set or all null
+part-time-job-interview.start.p2: a listening phrasing needs text, voice and audio
+part-time-job-interview.start.p3: role must be one of first | review, got undefined
+part-time-job-interview.start.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.start.p3: speed must be one of normal | fast, got undefined
+part-time-job-interview.start.p3: ambience must be true or false
+part-time-job-interview.start.p3: text, voice and audio must be all set or all null
+part-time-job-interview.start.p3: a listening phrasing needs text, voice and audio
+part-time-job-interview.start: needs exactly 1 first phrasing, has 0
+part-time-job-interview.start: needs at least 2 review phrasings, has 0
+part-time-job-interview.start: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.start: wordIds must be an array
+part-time-job-interview.availability.p1: role must be one of first | review, got undefined
+part-time-job-interview.availability.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.availability.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.availability.p1: ambience must be true or false
+part-time-job-interview.availability.p1: text, voice and audio must be all set or all null
+part-time-job-interview.availability.p1: a listening phrasing needs text, voice and audio
+part-time-job-interview.availability.p2: role must be one of first | review, got undefined
+part-time-job-interview.availability.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.availability.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.availability.p2: ambience must be true or false
+part-time-job-interview.availability.p2: text, voice and audio must be all set or all null
+part-time-job-interview.availability.p2: a listening phrasing needs text, voice and audio
+part-time-job-interview.availability.p3: role must be one of first | review, got undefined
+part-time-job-interview.availability.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.availability.p3: speed must be one of normal | fast, got undefined
+part-time-job-interview.availability.p3: ambience must be true or false
+part-time-job-interview.availability.p3: text, voice and audio must be all set or all null
+part-time-job-interview.availability.p3: a listening phrasing needs text, voice and audio
+part-time-job-interview.availability: needs exactly 1 first phrasing, has 0
+part-time-job-interview.availability: needs at least 2 review phrasings, has 0
+part-time-job-interview.availability: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.availability: wordIds must be an array
+part-time-job-interview.japanese.p1: role must be one of first | review, got undefined
+part-time-job-interview.japanese.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.japanese.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.japanese.p1: ambience must be true or false
+part-time-job-interview.japanese.p1: text, voice and audio must be all set or all null
+part-time-job-interview.japanese.p1: a listening phrasing needs text, voice and audio
+part-time-job-interview.japanese.p2: role must be one of first | review, got undefined
+part-time-job-interview.japanese.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.japanese.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.japanese.p2: ambience must be true or false
+part-time-job-interview.japanese.p2: text, voice and audio must be all set or all null
+part-time-job-interview.japanese.p2: a listening phrasing needs text, voice and audio
+part-time-job-interview.japanese.p3: role must be one of first | review, got undefined
+part-time-job-interview.japanese.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.japanese.p3: speed must be one of normal | fast, got undefined
+part-time-job-interview.japanese.p3: ambience must be true or false
+part-time-job-interview.japanese.p3: text, voice and audio must be all set or all null
+part-time-job-interview.japanese.p3: a listening phrasing needs text, voice and audio
+part-time-job-interview.japanese: needs exactly 1 first phrasing, has 0
+part-time-job-interview.japanese: needs at least 2 review phrasings, has 0
+part-time-job-interview.japanese: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.japanese: wordIds must be an array
+part-time-job-interview.experience.p1: role must be one of first | review, got undefined
+part-time-job-interview.experience.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.experience.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.experience.p1: ambience must be true or false
+part-time-job-interview.experience.p1: text, voice and audio must be all set or all null
+part-time-job-interview.experience.p1: a listening phrasing needs text, voice and audio
+part-time-job-interview.experience.p2: role must be one of first | review, got undefined
+part-time-job-interview.experience.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.experience.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.experience.p2: ambience must be true or false
+part-time-job-interview.experience.p2: text, voice and audio must be all set or all null
+part-time-job-interview.experience.p2: a listening phrasing needs text, voice and audio
+part-time-job-interview.experience.p3: role must be one of first | review, got undefined
+part-time-job-interview.experience.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.experience.p3: speed must be one of normal | fast, got undefined
+part-time-job-interview.experience.p3: ambience must be true or false
+part-time-job-interview.experience.p3: text, voice and audio must be all set or all null
+part-time-job-interview.experience.p3: a listening phrasing needs text, voice and audio
+part-time-job-interview.experience: needs exactly 1 first phrasing, has 0
+part-time-job-interview.experience: needs at least 2 review phrasings, has 0
+part-time-job-interview.experience: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.experience: wordIds must be an array
+part-time-job-interview.residence.p1: role must be one of first | review, got undefined
+part-time-job-interview.residence.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.residence.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.residence.p1: ambience must be true or false
+part-time-job-interview.residence.p1: text, voice and audio must be all set or all null
+part-time-job-interview.residence.p1: a listening phrasing needs text, voice and audio
+part-time-job-interview.residence.p2: role must be one of first | review, got undefined
+part-time-job-interview.residence.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.residence.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.residence.p2: ambience must be true or false
+part-time-job-interview.residence.p2: text, voice and audio must be all set or all null
+part-time-job-interview.residence.p2: a listening phrasing needs text, voice and audio
+part-time-job-interview.residence.p3: role must be one of first | review, got undefined
+part-time-job-interview.residence.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.residence.p3: speed must be one of normal | fast, got undefined
+part-time-job-interview.residence.p3: ambience must be true or false
+part-time-job-interview.residence.p3: text, voice and audio must be all set or all null
+part-time-job-interview.residence.p3: a listening phrasing needs text, voice and audio
+part-time-job-interview.residence: needs exactly 1 first phrasing, has 0
+part-time-job-interview.residence: needs at least 2 review phrasings, has 0
+part-time-job-interview.residence: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.residence: wordIds must be an array
+part-time-job-interview.commute.p1: role must be one of first | review, got undefined
+part-time-job-interview.commute.p1: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.commute.p1: speed must be one of normal | fast, got undefined
+part-time-job-interview.commute.p1: ambience must be true or false
+part-time-job-interview.commute.p1: text, voice and audio must be all set or all null
+part-time-job-interview.commute.p1: a listening phrasing needs text, voice and audio
+part-time-job-interview.commute.p2: role must be one of first | review, got undefined
+part-time-job-interview.commute.p2: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.commute.p2: speed must be one of normal | fast, got undefined
+part-time-job-interview.commute.p2: ambience must be true or false
+part-time-job-interview.commute.p2: text, voice and audio must be all set or all null
+part-time-job-interview.commute.p2: a listening phrasing needs text, voice and audio
+part-time-job-interview.commute.p3: role must be one of first | review, got undefined
+part-time-job-interview.commute.p3: speaker must be one of clerk | staff | register | screen, got undefined
+part-time-job-interview.commute.p3: speed must be one of normal | fast, got undefined
+part-time-job-interview.commute.p3: ambience must be true or false
+part-time-job-interview.commute.p3: text, voice and audio must be all set or all null
+part-time-job-interview.commute.p3: a listening phrasing needs text, voice and audio
+part-time-job-interview.commute: needs exactly 1 first phrasing, has 0
+part-time-job-interview.commute: needs at least 2 review phrasings, has 0
+part-time-job-interview.commute: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.commute: wordIds must be an array

@@ -1,0 +1,187 @@
+{
+  "status": "unreviewed_candidate_requires_independent_and_user_review",
+  "source_snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+  "questions": [
+    {
+      "question_id": "bank-account-opening.service",
+      "version_sha256": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+      "before_ja": "銀行の窓口で、行員が話し始めます。",
+      "choices": [
+        {
+          "id": null,
+          "text_ja": "何の手続きをするか尋ねている"
+        },
+        {
+          "id": null,
+          "text_ja": "どこに住んでいるか尋ねている"
+        },
+        {
+          "id": null,
+          "text_ja": "何時に出発するか尋ねている"
+        }
+      ],
+      "correct_choice_id": null,
+      "correct_feedback_ja": "口座を開きたいと伝えます。",
+      "incorrect_prefix_ja": "今回は不正解です。",
+      "correct_feedback_after_incorrect_ja": "口座を開きたいと伝えます。",
+      "after_correct_context_ja": "この例では、生活費用の口座を開きたいと考えています。",
+      "action_ja": null,
+      "spoken_response_original_ja": "口座を開きたいです。",
+      "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+      "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+      "historical_nested_choice_ids": [],
+      "historical_nested_correct_choice_id": null
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "version_sha256": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+      "before_ja": "銀行の窓口で、行員が話し始めます。",
+      "choices": [
+        {
+          "id": null,
+          "text_ja": "在留カードと学生証を求めている"
+        },
+        {
+          "id": null,
+          "text_ja": "パスポートだけを求めている"
+        },
+        {
+          "id": null,
+          "text_ja": "家賃の領収書を求めている"
+        }
+      ],
+      "correct_choice_id": null,
+      "correct_feedback_ja": "在留カードと学生証を提示します。",
+      "incorrect_prefix_ja": null,
+      "correct_feedback_after_incorrect_ja": null,
+      "after_correct_context_ja": "自分の在留カードと学生証を持っています。",
+      "action_ja": "両方の証明書を提示します。",
+      "spoken_response_original_ja": "こちらです。",
+      "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+      "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+      "historical_nested_choice_ids": [],
+      "historical_nested_correct_choice_id": null
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "version_sha256": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+      "before_ja": "印鑑を持参し、あらかじめ窓口にサインが使えるか尋ねました。",
+      "choices": [
+        {
+          "id": null,
+          "text_ja": "印鑑を用意し、サインが使えるかは確認待ち"
+        },
+        {
+          "id": null,
+          "text_ja": "印鑑を用意し、サインは既に断られた"
+        },
+        {
+          "id": null,
+          "text_ja": "サインだけでよく、印鑑は不要"
+        }
+      ],
+      "correct_choice_id": null,
+      "correct_feedback_ja": "印鑑を用意してください。サインが使えるかは別途確認します。サインが認められた、または断られたという意味ではありません。",
+      "incorrect_prefix_ja": "今回は不正解です。",
+      "correct_feedback_after_incorrect_ja": "印鑑を用意してください。サインが使えるかは別途確認します。サインが認められた、または断られたという意味ではありません。",
+      "after_correct_context_ja": null,
+      "action_ja": null,
+      "spoken_response_original_ja": "はい、印鑑を持っています。",
+      "timing_note": "原資料未提供具體動作或答後例子。",
+      "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+      "historical_nested_choice_ids": [],
+      "historical_nested_correct_choice_id": null
+    },
+    {
+      "question_id": "bank-account-opening.address",
+      "version_sha256": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+      "before_ja": "目の前に架空の書類とペンがあります。",
+      "choices": [
+        {
+          "id": null,
+          "text_ja": "住所と電話番号を記入する"
+        },
+        {
+          "id": null,
+          "text_ja": "学校名を記入する"
+        },
+        {
+          "id": null,
+          "text_ja": "パスポート番号を記入する"
+        }
+      ],
+      "correct_choice_id": null,
+      "correct_feedback_ja": "住所と電話番号を記入します。",
+      "incorrect_prefix_ja": null,
+      "correct_feedback_after_incorrect_ja": null,
+      "after_correct_context_ja": "目の前に架空の書類とペンがあります。",
+      "action_ja": "架空の情報で住所と電話番号を記入する様子を示します。実際の個人情報は入力しません。",
+      "spoken_response_original_ja": null,
+      "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+      "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+      "historical_nested_choice_ids": [],
+      "historical_nested_correct_choice_id": null
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "version_sha256": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+      "before_ja": "銀行の窓口で、行員が話し始めます。",
+      "choices": [
+        {
+          "id": null,
+          "text_ja": "口座開設の目的を尋ねている"
+        },
+        {
+          "id": null,
+          "text_ja": "部屋の間取りを尋ねている"
+        },
+        {
+          "id": null,
+          "text_ja": "授業が終わる時間を尋ねている"
+        }
+      ],
+      "correct_choice_id": null,
+      "correct_feedback_ja": "生活費のためと説明します。",
+      "incorrect_prefix_ja": null,
+      "correct_feedback_after_incorrect_ja": null,
+      "after_correct_context_ja": "この口座は生活費に使う予定です。",
+      "action_ja": null,
+      "spoken_response_original_ja": "生活費のためです。",
+      "timing_note": "原資料列示的答後範例與回應；非已驗 App 時序。",
+      "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+      "historical_nested_choice_ids": [],
+      "historical_nested_correct_choice_id": null
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "version_sha256": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+      "before_ja": "現在の住所は銀行に登録した住所と同じです。",
+      "choices": [
+        {
+          "id": null,
+          "text_ja": "カードは登録住所に郵送される"
+        },
+        {
+          "id": null,
+          "text_ja": "その場でカードを受け取る"
+        },
+        {
+          "id": null,
+          "text_ja": "カードは学校に郵送される"
+        }
+      ],
+      "correct_choice_id": null,
+      "correct_feedback_ja": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
+      "incorrect_prefix_ja": "今回は不正解です。",
+      "correct_feedback_after_incorrect_ja": "この例ではカードは登録住所へ郵送されます。実際は銀行の案内を確認してください。",
+      "after_correct_context_ja": null,
+      "action_ja": null,
+      "spoken_response_original_ja": "わかりました。",
+      "timing_note": "原資料未提供具體動作或答後例子。",
+      "ids_note": "此快照未找到可核舊稿選項 ID；當前同版正式判分映射待核，不依順序推定。",
+      "historical_nested_choice_ids": [],
+      "historical_nested_correct_choice_id": null
+    }
+  ],
+  "source_working_file_sha256": "41c12a7f6a739acf29024e8d6cc450e5eb2128d98593990592a1595961248b86"
+}

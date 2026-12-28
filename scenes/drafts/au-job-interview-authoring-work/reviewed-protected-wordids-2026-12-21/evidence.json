@@ -1,0 +1,261 @@
+{
+  "before_scene_sha256": "d0a41874a5ced7ede2a6c6e3057db2c25d605397fab56c18ecab4b6d2aba6f9a",
+  "after_scene_sha256": "2150ef3c5083c7c347daad5dfbfb6a2879f61a72182cbe10a2abcb99c66b9d71",
+  "before_sidecar_sha256": "6ef20376a85a6e210189565e3195b525c3bac8c8a7e144f5b0bd96709f6e7d33",
+  "snapshot_path": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-en-2026-12-18.json",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "snapshot_scope": "2026-12-18 公開 zh-en 快照；行中 en-AU 連結存在不證音檔授權或聽審",
+  "receipt_path": "scenes/drafts/portable-review-receipts-2026-12-17/96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a.json",
+  "receipt_sha256": "96dab2059cf490ebcabaec14798e9c564babc153cce59175a4a6f19bd73da83a",
+  "rows": [
+    {
+      "question_id": "au-job-interview.availability",
+      "prior_wordIds": null,
+      "word_id": "availability",
+      "word_snapshot": {
+        "id": "availability",
+        "word": "availability",
+        "chinese": "可上班時段",
+        "imageUrl": "https://img.nexflow.team/word-images/australia/words/availability/230acbd0ed14f810845dcc8da1484284f4590d3458a7605e9072cad4f57be18d.webp",
+        "category": "office",
+        "pronunciation": "",
+        "targetLanguage": "en",
+        "audioUrls": {
+          "en-US": "https://img.nexflow.team/word-audio/australia/audio/availability/en-US/3dddcc06f5e23b503233b5c6f3e16dee4e0862aba161c39e23e4d055eb726feb.mp3",
+          "en-GB": "https://img.nexflow.team/word-audio/australia/audio/availability/en-GB/469212c7e9c3fe683b94a42d81bbcd5590c7bb8b4d58ea4058d6ac03924a46c3.mp3",
+          "en-AU": "https://img.nexflow.team/word-audio/australia/audio/availability/en-AU/0b065f0ea8d018b9507edd33fdae5a19f4a0188cec12448b0464c641268f3433.mp3"
+        }
+      },
+      "phrasings": [
+        "What days are you available to work?",
+        "Which days can you work?",
+        "What days are you free to work?"
+      ],
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "哪些日子可上班",
+            "zh-Hans": "哪些日子可上班"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "何時領薪水",
+            "zh-Hans": "何时领工资"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "有多少工作經驗",
+            "zh-Hans": "有多少工作经验"
+          }
+        }
+      ],
+      "receipt": {
+        "question_id": "au-job-interview.availability",
+        "version_sha256": "d54c7a316f4a32bae8950601abefae4c93d7dd777d0297cdc84591c924ac354d",
+        "source_version": "a3a749ac2b43102f7d4070255ab81d771bb8cdb8785f12e544614fd3f74a6e29",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:11.339Z"
+      },
+      "basis": "詢問哪些日期可工作，三問法指可工作時間；詞頭並非班表。"
+    },
+    {
+      "question_id": "au-job-interview.weekend",
+      "prior_wordIds": null,
+      "word_id": "availability",
+      "word_snapshot": {
+        "id": "availability",
+        "word": "availability",
+        "chinese": "可上班時段",
+        "imageUrl": "https://img.nexflow.team/word-images/australia/words/availability/230acbd0ed14f810845dcc8da1484284f4590d3458a7605e9072cad4f57be18d.webp",
+        "category": "office",
+        "pronunciation": "",
+        "targetLanguage": "en",
+        "audioUrls": {
+          "en-US": "https://img.nexflow.team/word-audio/australia/audio/availability/en-US/3dddcc06f5e23b503233b5c6f3e16dee4e0862aba161c39e23e4d055eb726feb.mp3",
+          "en-GB": "https://img.nexflow.team/word-audio/australia/audio/availability/en-GB/469212c7e9c3fe683b94a42d81bbcd5590c7bb8b4d58ea4058d6ac03924a46c3.mp3",
+          "en-AU": "https://img.nexflow.team/word-audio/australia/audio/availability/en-AU/0b065f0ea8d018b9507edd33fdae5a19f4a0188cec12448b0464c641268f3433.mp3"
+        }
+      },
+      "phrasings": [
+        "Can you work on weekends?",
+        "Are you available on weekends?",
+        "Would you be able to work weekends?"
+      ],
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "週末能否上班",
+            "zh-Hans": "周末能否上班"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "平日能否加班",
+            "zh-Hans": "工作日能否加班"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "週末想去哪裡",
+            "zh-Hans": "周末想去哪里"
+          }
+        }
+      ],
+      "receipt": {
+        "question_id": "au-job-interview.weekend",
+        "version_sha256": "b2aa6c85e22444c3066fd784d94935df018433ba99fee3420cbb405e1a6857c8",
+        "source_version": "ce7b312646a5939e1c1a1f53ae7b04bf0ac540f0594414679414168acb85209e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:19.279Z"
+      },
+      "basis": "詢問週末能否工作，是可上班時段的特定範圍；不等同加班。"
+    },
+    {
+      "question_id": "au-job-interview.trial",
+      "prior_wordIds": [
+        "trial-shift"
+      ],
+      "word_id": "trial-shift",
+      "word_snapshot": {
+        "id": "trial-shift",
+        "word": "trial shift",
+        "chinese": "試工班次",
+        "imageUrl": "https://img.nexflow.team/word-images/australia/words/trial-shift/76cdd0c6a1793fb9e133706daa42dbd36c9cf3710e872c032cb19186d4230120.webp",
+        "category": "office",
+        "pronunciation": "",
+        "targetLanguage": "en",
+        "audioUrls": {
+          "en-US": "https://img.nexflow.team/word-audio/australia/audio/trial-shift/en-US/1ccd72c09ee69b590cdece25bd861a3767d980b7509d393eeb3cbfd05f480989.mp3",
+          "en-GB": "https://img.nexflow.team/word-audio/australia/audio/trial-shift/en-GB/0071d8b8afba6bca55647b4ad2452c099ca6c650fc85067d57b4424b93679e58.mp3",
+          "en-AU": "https://img.nexflow.team/word-audio/australia/audio/trial-shift/en-AU/943cef37387659577e60c4eb4bc6911bd1f41fb7417302511b484cf39cdd05f4.mp3"
+        }
+      },
+      "phrasings": [
+        "Would you be able to do a trial shift?",
+        "Could you come in for a trial shift?",
+        "Are you available for a trial shift?"
+      ],
+      "goal": {
+        "zh-Hant": "你正在虛構餐廳接受面試。",
+        "zh-Hans": "你正在虚构餐厅接受面试。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "能否來參加一次試工",
+            "zh-Hans": "能否来参加一次试工"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "能否現在正式上班",
+            "zh-Hans": "能否现在正式上班"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否已完成試工",
+            "zh-Hans": "是否已完成试工"
+          }
+        }
+      ],
+      "receipt": {
+        "question_id": "au-job-interview.trial",
+        "version_sha256": "56f2d0895bc9ba140059821a8d99d81ec3121689ece8bf6d293bc79fb345131b",
+        "source_version": "7f23472db9aaa679eaa800befc4affac42029fd3406faa3c9598352daaffd06f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:52:44.736Z"
+      },
+      "basis": "既有詞條指試工班，正選是能否參加試工，故既有答案型詞條也須保護。"
+    }
+  ],
+  "audio_sha256": {
+    "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd.mp3": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+    "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7.mp3": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+    "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3.mp3": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+    "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c.mp3": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+    "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331.mp3": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+    "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009.mp3": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+    "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210.mp3": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+    "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102.mp3": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+    "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d.mp3": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+    "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082.mp3": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+    "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0.mp3": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+    "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9.mp3": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+    "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1.mp3": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+    "au-job-interview.availability.p1.mp3": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+    "au-job-interview.availability.p2.mp3": "46d4d71eca251493f3271cb0d4236dfe49d3edf478e79c52007bd2a85959b331",
+    "au-job-interview.availability.p3.mp3": "953439b8456ebcad8a9b6a392e7d9051e91b2d4d4e9bffc8df7c8cf8ffac19d0",
+    "au-job-interview.availability.response.mp3": "4d99680d80e8c6ac9cb190861b8848d0d20dd548cd49c2b438a34698aa455fbd",
+    "au-job-interview.experience.p1.mp3": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+    "au-job-interview.experience.p2.mp3": "a1f3db0be27331c728f3620056db51bb526de3c0f1eaaa923dcea22c4f672da9",
+    "au-job-interview.experience.p3.mp3": "307b860d455787c8dbd4b532026c3cd0b1043c3040d67176c0ff64101332115c",
+    "au-job-interview.experience.response.mp3": "a1751a27c339452a21aef0952dddf540a6a52c869b41fe2f4121cb231537b101",
+    "au-job-interview.start-date.p1.mp3": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+    "au-job-interview.start-date.p2.mp3": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+    "au-job-interview.start-date.p3.mp3": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+    "au-job-interview.start-date.response.mp3": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+    "au-job-interview.trial.p1.mp3": "5d6c2ffd6dbb9180fde3bda06a2741f339af9406cf17b75a47f4b6936f5a0210",
+    "au-job-interview.trial.p2.mp3": "acd1bc5a7e96492b07509cffac6041fe9e0585d163e6e87b1cc7fb8f61fe72e1",
+    "au-job-interview.trial.p3.mp3": "2b24dc10e037e4b2a8b7895f9d42df3617636bfee60184e83998b79d60175ea3",
+    "au-job-interview.trial.response.mp3": "aa6ff69f7bb9414a4d58ff491698f8ebf469716bd623ad9fe43de4e85e6abc13",
+    "au-job-interview.weekend.p1.mp3": "83ed31fee7ae21a008def15ccf265bc4e0478f86f179a73262a711c74b3a1f2d",
+    "au-job-interview.weekend.p2.mp3": "1352d9be2c5434b175b1aeb0714db49401d1d1158468ec5c463fd483082dffbd",
+    "au-job-interview.weekend.p3.mp3": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e",
+    "au-job-interview.weekend.response.mp3": "60cc18928cd7cf5ce2156daa531ea735b00212dbf9c47442a453abf832a69ec4",
+    "au-job-interview.work-rights.p1.mp3": "59acbc47b8e88d96e8631d2e6fa1d72dda77f010edb03595f79e6a9742527009",
+    "au-job-interview.work-rights.p2.mp3": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+    "au-job-interview.work-rights.p3.mp3": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+    "au-job-interview.work-rights.response.mp3": "fae04d12989912e61665b8a0eb622516e5e8f9a9f38bf4b5766084438fbcf171",
+    "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf.mp3": "b019353d3586539e47afd91cc93fbfee1611b092acad063d8c2fc6f37222e0cf",
+    "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad.mp3": "bad80f350052c5d509e1f4d30368ffab950530b0a88c6ea8bf9d7e77135b8dad",
+    "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc.mp3": "c006a67573dc099287c28a230def255f925d2055b51b6099b350c566ec60efcc",
+    "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a.mp3": "f050b70a40deb54c77a409a2ad9d74fabb51c39e66c41f67f5f96e4d21adec3a",
+    "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e.mp3": "f9cab7d4a62b18252630b34b079d71e31a683bcae19e8de0069b63e5628ac75e"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "validator_results": {
+    "before": {
+      "exit": 1,
+      "issues": 4,
+      "sha256": "17687c74785e86a61894fdc929f5182c078c341a457ab6d5e5b7883412cf10df"
+    },
+    "after": {
+      "exit": 1,
+      "issues": 2,
+      "sha256": "3fb117b65d2ad6a5c581aa1a103c52b12eb104b69b412f3174101286b8d383ad"
+    }
+  },
+  "limitations": "afterResolution 為草稿欄位，兩端 draft 客戶端及 shelf/下載/舊版相容、反向/詳情/recap/UI 真機防洩答需獨審與驗證，不能宣稱端到端保護已發布；使用者已採摘要可能含可上班時間主題，先前側車標為可能線索仍待盲測。詞條圖片/音檔權利及實際地區適配未核，試工合法性/薪資不作推定；現有詞條內容非使用者逐欄採用。"
+}

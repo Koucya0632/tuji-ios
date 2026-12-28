@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const ctx={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'storage.js'),'utf8'),ctx);
+const ids=['address','account-type'];let items=ids.map(id=>({id,decision:'pending',note:''})),raw=null,queue=[],restores=0;
+const storage={getItem:()=>raw,setItem:(_k,v)=>{raw=v;}},locks={request:(_k,fn)=>new Promise((resolve,reject)=>queue.push(()=>{try{resolve(fn());}catch(e){reject(e);}}))};
+const make=(s=storage,l=locks)=>ctx.makeReviewStore({key:'test',page:'p',manifest:'m',ids,storage:s,locks:l,read:()=>items.map(x=>({...x})),restore:x=>{restores++;items=x;},notify:()=>{}});
+(async()=>{let store=make();items[0].note='pending note';store.changed();let saving=store.save();items[0].note='edited while waiting';store.changed();queue.shift()();assert.equal(await saving,'saved');assert.equal(JSON.parse(raw).items[0].note,'edited while waiting');
+let last=raw;items[1].decision='direction';items[1].note='';store.changed();saving=store.save();queue.shift()();assert.equal(await saving,'invalid');assert.equal(raw,last);items[1].decision='pending';
+let state=store.stateForExport();queue.shift()();assert.equal(await state,'unsaved_draft');raw='external';saving=store.save();queue.shift()();assert.equal(await saving,'conflict');assert.equal(raw,'external');
+raw='';restores=0;store=make();assert.equal(restores,0);assert.equal(await store.save(),'blocked');assert.equal(store.backup(),'');
+raw=last;let bad=JSON.parse(raw);bad.items[1].id='wrong';raw=JSON.stringify(bad);restores=0;store=make();assert.equal(restores,0);assert.equal(await store.save(),'blocked');
+raw=null;store=make(storage,null);assert.equal(await store.save(),'blocked');assert.equal(await store.stateForExport(),'unsaved_draft');
+raw=null;items=ids.map(id=>({id,decision:'pending',note:''}));store=make();items[0].note='one';items[1].decision='direction';items[1].note='';store.changed();let partial=store.saveItem(ids[0]);queue.shift()();assert.equal(await partial,'partial_saved');assert.equal(JSON.parse(raw).items[0].note,'one');assert.equal(JSON.parse(raw).items[1].decision,'pending');assert.equal(store.isDirty(),true);partial=store.saveItem(ids[1]);queue.shift()();assert.equal(await partial,'invalid');assert.equal(JSON.parse(raw).items[1].decision,'pending');
+store=make({getItem(){throw Error('denied');},setItem(){throw Error('denied');}},locks);assert.equal(await store.save(),'blocked');
+assert.equal(store.validItem({id:ids[0],decision:'v3',note:''},0),true);assert.equal(store.validItem({id:ids[1],decision:'v3',note:''},1),false);
+console.log('OK: lock-wait edit, atomic restore, empty/corrupt, conflict, no locks, failure, item decisions');})().catch(e=>{console.error(e);process.exitCode=1;});

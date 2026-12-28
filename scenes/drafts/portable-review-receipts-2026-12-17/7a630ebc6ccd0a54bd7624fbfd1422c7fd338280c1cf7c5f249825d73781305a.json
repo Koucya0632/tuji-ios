@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-bank-realistic-review-v3",
+  "exported_at": "2026-12-07T14:10:18.338Z",
+  "entries": [
+    {
+      "question_id": "bank-account-opening.service",
+      "version_sha256": "031f85a41f6b99f3329c766378cd2f0f9252db7c540dd1df42058f7b7ee798fc",
+      "source_version": "76c45b274a5c3dc63eb839ded8ca48f20e3bd1cb591819d6afdc2acc1dec4bcd",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:09:35.841Z"
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "version_sha256": "b50413d8155eca5ba28c073befd27b8a68f7a49bf93429c7ed367895d3168c19",
+      "source_version": "2c6bd17d8bbf886cc2db03c4075eec8eee29009c78246edc6a458b55b1f0038b",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:09:47.255Z"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "version_sha256": "f4557e19f473039441092516a61fd2be7f67f27a86f0bf791eeda343bc395501",
+      "source_version": "b4bcc16255e23ad49da60578f30ffadd7ba03bbe3f366005e5c7d5e3a0fe87bc",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:09:56.490Z"
+    },
+    {
+      "question_id": "bank-account-opening.address",
+      "version_sha256": "33d71dc056beb9c2569853d6c73203e480e34d4bbb7168574225e5925796de46",
+      "source_version": "9e4a7586ed1b7be71065d9fca3706aac04116e81cdec103e7e6712c6d1ee7287",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:10:01.607Z"
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "version_sha256": "4de1d1d8ec8c460ca85fce290f4d568973d81066fa27f5c138b175ad026a9674",
+      "source_version": "0094eb5ac08e4a8ad74b4574a5024456048b89a2fad4ca92dc90b06c83174902",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:10:09.023Z"
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "version_sha256": "90fc9ac0ab6dfff54d457afafd2c53fb873818ef3637dddc6949157e5413e4ca",
+      "source_version": "44bb077bc2ca2c54087c3ebea3355b648ac4e44b17fa05ed8ad66ecff41e4251",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:10:15.723Z"
+    }
+  ]
+}

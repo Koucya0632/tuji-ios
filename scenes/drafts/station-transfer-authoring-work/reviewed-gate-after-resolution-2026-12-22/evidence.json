@@ -1,0 +1,81 @@
+{
+  "status": "draft_pending_independent_review_not_publishable",
+  "before_sha256": "d5f3552df9bd5166d5824f378a21dee1a21f2d2737418bdbec40206cbe0cfce7",
+  "after_sha256": "3707a14e1716dc175d0f8df3207c77fc71473549a7e7d2cbe1b131f0e8cfdfe6",
+  "sidecar_before_sha256": "b3aa53c15e1a308ed0a1933c617cdab83fd59cb45752272307572bc6f4ea3a72",
+  "snapshot_sha256": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "receipt_sha256": "75971737370d5340b9d946d41e1aa344e3555246d7b1be4d13e604b0a2b6d12f",
+  "receipt": {
+    "question_id": "station-transfer.gate",
+    "version_sha256": "a488216ca76532a43c7cfb8fda1aed53ddaa6bf2616599c3651199849ffbf4ec",
+    "source_version": "2e8dd77443f72c188ac1345452ad619094ed797d85ae70dfb24b757abbbb0937",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:23:39.454Z"
+  },
+  "word": {
+    "id": "ticket-gate",
+    "word": "自動改札機",
+    "chinese": "自動驗票閘門",
+    "imageUrl": "https://img.nexflow.team/word-images/ticket-gate.webp",
+    "category": "transportation",
+    "pronunciation": "じどうかいさつき",
+    "reading": "じどうかいさつき",
+    "readingSegments": [
+      {
+        "ruby": "じどうかいさつき",
+        "text": "自動改札機"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/ticket-gate/ja-JP/e9dba64fe833205dce24.mp3"
+    }
+  },
+  "audio_files": {
+    "station-transfer.destination.p1.mp3": "f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a",
+    "station-transfer.destination.p2.accepted-kore.mp3": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+    "station-transfer.destination.p2.mp3": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+    "station-transfer.destination.p3.mp3": "95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d",
+    "station-transfer.destination.response.mp3": "597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c",
+    "station-transfer.direction.p1.mp3": "1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de",
+    "station-transfer.direction.p2.mp3": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1",
+    "station-transfer.direction.p3.mp3": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d",
+    "station-transfer.direction.response.mp3": "4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41",
+    "station-transfer.gate.p1.mp3": "c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b",
+    "station-transfer.gate.p2.accepted-kore.mp3": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+    "station-transfer.gate.p2.mp3": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+    "station-transfer.gate.p3.mp3": "2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9",
+    "station-transfer.gate.response.mp3": "a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85",
+    "station-transfer.platform.p1.mp3": "1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc",
+    "station-transfer.platform.p2.accepted-kore.mp3": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b",
+    "station-transfer.platform.p2.mp3": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+    "station-transfer.platform.p3.mp3": "39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02",
+    "station-transfer.platform.response.mp3": "f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c",
+    "station-transfer.stops-here.p1.mp3": "fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b",
+    "station-transfer.stops-here.p2.accepted-kore.mp3": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f",
+    "station-transfer.stops-here.p2.mp3": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+    "station-transfer.stops-here.p3.mp3": "b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913",
+    "station-transfer.stops-here.response.mp3": "7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56",
+    "station-transfer.transfer-station.p1.mp3": "d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930",
+    "station-transfer.transfer-station.p2.accepted-kore.mp3": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3",
+    "station-transfer.transfer-station.p2.mp3": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+    "station-transfer.transfer-station.p3.mp3": "9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784",
+    "station-transfer.transfer-station.response.mp3": "140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7"
+  },
+  "validator": {
+    "before": {
+      "exit": 1,
+      "sha256": "81c676ece131c8d1fc6d51c0e713ccf3751905736a8cba2933f1d3cfe209624f",
+      "lines": 10
+    },
+    "after": {
+      "exit": 1,
+      "sha256": "d4e1011d941cca05e180c244741e67cec356065a1bf8e5fc8c34e5a7e90b6f04",
+      "lines": 9
+    }
+  },
+  "source_url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "image_observation": "公開詞圖為自動驗票閘機；未見內外方向標示。未固定圖片 bytes、未驗權利或盲測；詞指相關閘機實體，不等於不出閘轉乘。"
+}

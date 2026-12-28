@@ -1,0 +1,42 @@
+[
+  {
+    "scene_id": "au-restaurant-floor-shift",
+    "matched": 3,
+    "excluded": 0,
+    "before_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+    "candidate_sha256": "ce0e706dfd8548823c0f45953153c1ba57bafe1a7175bcdaae81069161a56199",
+    "evidence_sha256": "fe81605ac8413a0955dbf2e38da6f642f6ecb1d83bba33e03a85678d1855e4e1",
+    "before_problems": 27,
+    "after_problems": 27
+  },
+  {
+    "scene_id": "au-first-shift",
+    "matched": 9,
+    "excluded": 0,
+    "before_sha256": "0da606288d7fa01cea5c50dadef099a5f5ae79ed7777a65f9b0eeacf2a734739",
+    "candidate_sha256": "6cf2027b70e616493a9669c2183184b2816925c28a2f4e59dc212ed5da2ab749",
+    "evidence_sha256": "2ddaf9f0bf47d35477d0f5b4c2cda674cadae5d4dec100ead6123c4826efbd95",
+    "before_problems": 24,
+    "after_problems": 24
+  },
+  {
+    "scene_id": "au-job-interview",
+    "matched": 18,
+    "excluded": 0,
+    "before_sha256": "a7b24fc8d65d2338709b4918c71417cea7e7caf4afca7002176d63f19f432fd9",
+    "candidate_sha256": "72385ba6e79cd561922dad92a6bf857b1cb5795fdbfeeb156cfc5d109dcd2470",
+    "evidence_sha256": "3a78011c7b131eb87d2ef00b17aaa9b1c95a9de49f577a1ead80c80da5f2ae2d",
+    "before_problems": 22,
+    "after_problems": 22
+  },
+  {
+    "scene_id": "au-onboarding-paperwork",
+    "matched": 17,
+    "excluded": 1,
+    "before_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+    "candidate_sha256": "d56834f7429c8ff3c2f61a2761ec9f16bd26e03b0cbd2493d0311ec7e25e6cf0",
+    "evidence_sha256": "a58e7d9c437e1b694fc722f3552a9c248b680e7ae4a495c84bbb94ba690db5b4",
+    "before_problems": 30,
+    "after_problems": 30
+  }
+]

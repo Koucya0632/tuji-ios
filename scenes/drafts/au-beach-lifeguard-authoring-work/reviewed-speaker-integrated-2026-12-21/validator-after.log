@@ -1,0 +1,7 @@
+exit 1
+au-beach-lifeguard.between-flags: wordIds must be an array
+au-beach-lifeguard.rip-warning: wordIds must be an array
+au-beach-lifeguard.closed: wordIds must be an array
+au-beach-lifeguard.help: wordIds must be an array
+au-beach-lifeguard.return-flags: wordIds must be an array
+au-beach-lifeguard.safety-signs: wordIds must be an array

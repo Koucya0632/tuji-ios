@@ -1,0 +1,55 @@
+{
+  "status": "user_accepted_specified_dry_candidates_only",
+  "releaseable": false,
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "interactive_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "limitations": [
+    "p3 mix pending",
+    "native language review pending",
+    "rights pending",
+    "formal schema and integration pending",
+    "previous accepted original voice scope preserved; no replacement performed"
+  ],
+  "items": [
+    {
+      "id": "bank-account-opening.service.p2",
+      "question_id": "bank-account-opening.service",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/bank-account-opening.service.p2.new-kore.mp3",
+      "audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "review_item_source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232"
+    },
+    {
+      "id": "bank-account-opening.service.p3",
+      "question_id": "bank-account-opening.service",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/bank-account-opening.service.p3.new-kore.mp3",
+      "audio_sha256": "c2325756cca23e3017ee8e645ca828daf0e7277a0f40f53d8a7bb44aa98d003e",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "review_item_source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232"
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance.p2",
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/bank-account-opening.seal-signature-guidance.p2.new-kore.mp3",
+      "audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "review_item_source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232"
+    },
+    {
+      "id": "bank-account-opening.seal-signature-guidance.p3",
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/bank-account-opening.seal-signature-guidance.p3.new-kore.mp3",
+      "audio_sha256": "d2c1c0ac0c7f8774cb20620031202b3b9322509270573d9dbe3c2515fa5b10b5",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+      "review_item_source_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232"
+    }
+  ]
+}

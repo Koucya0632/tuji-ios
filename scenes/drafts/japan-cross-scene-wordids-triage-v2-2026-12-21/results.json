@@ -1,0 +1,238 @@
+{
+  "status": "research-only-no-binding",
+  "source_sha256": {
+    "groups": "bdb6555018fe9599ae96504e4955aa7d098bb328f28c977b2690bb5daa97bab2",
+    "independent": "3ac9a5290b534612e0c38e3741c376b324e8abbc9f3fc3b121ece3e41d954333",
+    "words": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+    "bus": "221d4efc9f546624968986e1e55891ffdbcc1b138924c9c5c6c6bcce0d839f67",
+    "airport": "6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f"
+  },
+  "method": "85 questions, >=2-character Japanese word exact substring in at least one available phrasing; does not evaluate synonyms, semantics, or screens",
+  "repeated_literal_matches": {
+    "bus": [
+      {
+        "question_id": "city-bus.change-when-stopped",
+        "word": "バス"
+      },
+      {
+        "question_id": "airport-bus.boarding-point",
+        "word": "バス"
+      },
+      {
+        "question_id": "airport-bus.departure-time",
+        "word": "バス"
+      }
+    ],
+    "door": [
+      {
+        "question_id": "city-bus.front-door",
+        "word": "ドア"
+      },
+      {
+        "question_id": "city-bus.numbered-ticket",
+        "word": "ドア"
+      }
+    ],
+    "soba": [
+      {
+        "question_id": "restaurant-waitlist.stay-nearby",
+        "word": "そば"
+      },
+      {
+        "question_id": "first-shift.observe",
+        "word": "そば"
+      }
+    ],
+    "telephone": [
+      {
+        "question_id": "bank-account-opening.address",
+        "word": "電話"
+      },
+      {
+        "question_id": "shift-requests.phone",
+        "word": "電話"
+      }
+    ]
+  },
+  "bus_public_row": {
+    "id": "bus",
+    "word": "バス",
+    "chinese": "公車",
+    "imageUrl": "https://img.nexflow.team/word-images/bus.webp",
+    "category": "transportation",
+    "pronunciation": "バス",
+    "reading": "バス",
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/bus/ja-JP.mp3"
+    }
+  },
+  "questions": {
+    "city-bus.change-when-stopped": {
+      "goal": {
+        "en": "You are on a moving pay-on-exit cash bus.",
+        "zh-Hans": "你搭后付现金巴士，车正在行驶。",
+        "zh-Hant": "你搭後付現金巴士，車正在行駛。"
+      },
+      "beforeQuestion": {
+        "en": "You are on a moving pay-on-exit cash bus.",
+        "zh-Hans": "你搭后付现金巴士，车正在行驶。",
+        "zh-Hant": "你搭後付現金巴士，車正在行駛。"
+      },
+      "phrasings": [
+        {
+          "id": "city-bus.change-when-stopped.p1",
+          "text": "両替はバスが止まってからお願いします。",
+          "screen": null
+        },
+        {
+          "id": "city-bus.change-when-stopped.p2",
+          "text": "両替は停車中にお願いします。",
+          "screen": null
+        },
+        {
+          "id": "city-bus.change-when-stopped.p3",
+          "text": "バスが停車してから両替してください。",
+          "screen": null
+        }
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "review-v1-494c4f69fc7d0e89c2ad96c1899157c63ea811d3617d1acf1616e1feadf64633",
+          "text": {
+            "en": "Change money after the bus stops",
+            "zh-Hans": "等车停稳后换零钱",
+            "zh-Hant": "等車停妥後換零錢"
+          }
+        },
+        {
+          "correct": false,
+          "id": "review-v1-8b22392a8fbe1ee0b22a3687d0c2161bdcb51866e4ede3736aabceb15a925ac8",
+          "text": {
+            "en": "Pay the fare after the bus stops",
+            "zh-Hans": "等车停稳后支付车资",
+            "zh-Hant": "等車停妥後支付車資"
+          }
+        },
+        {
+          "correct": false,
+          "id": "review-v1-20866be4dfd81eebaea7d1f6f25cba8108854a96fdd4e2bc7b5d5a70b99eb1c5",
+          "text": {
+            "en": "Show a numbered ticket after the bus stops",
+            "zh-Hans": "等车停稳后出示整理券",
+            "zh-Hant": "等車停妥後出示整理券"
+          }
+        }
+      ]
+    },
+    "airport-bus.departure-time": {
+      "goal": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "beforeQuestion": null,
+      "phrasings": [
+        {
+          "id": "airport-bus.departure-time.p1",
+          "text": "何時のバスになさいますか。",
+          "screen": null
+        },
+        {
+          "id": "airport-bus.departure-time.p2.accepted-kore",
+          "text": "ご希望の便は何時ですか。",
+          "screen": null
+        },
+        {
+          "id": "airport-bus.departure-time.p3",
+          "text": "何時の便をご利用ですか。",
+          "screen": null
+        }
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks which departure time you want",
+            "zh-Hans": "询问想搭几点的车",
+            "zh-Hant": "詢問想搭幾點的車"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks which platform you want",
+            "zh-Hans": "询问想去几号月台",
+            "zh-Hant": "詢問想去幾號月台"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks how long the trip takes",
+            "zh-Hans": "询问车程要多久",
+            "zh-Hant": "詢問車程要多久"
+          }
+        }
+      ]
+    },
+    "airport-bus.boarding-point": {
+      "goal": {
+        "en": "You have your ticket; the clerk points out where to board.",
+        "zh-Hans": "已取票，售票员指着标识牌，告知乘车位置。",
+        "zh-Hant": "已取票，售票員指向標示牌，告知乘車位置。"
+      },
+      "beforeQuestion": null,
+      "phrasings": [
+        {
+          "id": "airport-bus.boarding-point.p1",
+          "text": "バスは３番乗り場から出ます。",
+          "screen": null
+        },
+        {
+          "id": "airport-bus.boarding-point.p2.accepted-kore",
+          "text": "乗り場は３番です。",
+          "screen": null
+        },
+        {
+          "id": "airport-bus.boarding-point.p3",
+          "text": "３番乗り場からご乗車ください。",
+          "screen": null
+        }
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Board at stop 3",
+            "zh-Hans": "从三号乘车处乘车",
+            "zh-Hant": "從三號乘車處搭車"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Board at stop 2",
+            "zh-Hans": "从二号乘车处乘车",
+            "zh-Hant": "從二號乘車處搭車"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Depart at 3:00",
+            "zh-Hans": "三点出发",
+            "zh-Hant": "三點出發"
+          }
+        }
+      ]
+    }
+  }
+}

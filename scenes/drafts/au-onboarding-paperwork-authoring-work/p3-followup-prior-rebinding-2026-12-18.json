@@ -1,0 +1,11 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112",
+  "new_scene_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+  "prior_binding_sha256": "ad22474fab95f592c38f6300f0e3e41f4394523e574c7c6ecdbb78d8d4201033",
+  "prior_binding": "p3-prior-evidence-rebinding-2026-12-18.json",
+  "p3_followup_evidence_sha256": "5329c8115d3de6c51d26dabf1c44bc08d378281a10e4887b9935f88c84617c1b",
+  "comparison": "remove listed p3 id/audio to recover exact prior scene; mix bytes verified",
+  "scope": "no expansion of prior decisions, audio listening, rights, timing or App validation"
+}

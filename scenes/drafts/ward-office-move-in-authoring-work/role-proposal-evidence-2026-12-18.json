@@ -1,0 +1,42 @@
+{
+  "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "f28aa17c1fd364cee287d71d794815f12dbd3d5d22c40c5224a122af2ecc52c2",
+      "after_sha256": "6e55d1de4793a1b4658e7a174c0cc142532a5972abe5d3bb3655f1ebb24f21d3",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "ward-office-move-in.move-03",
+          "phrases": [
+            "新しい住所をこちらに書いてください。",
+            "こちらに新住所をご記入ください。",
+            "新しいご住所をここにお願いします。"
+          ]
+        },
+        {
+          "id": "ward-office-move-in.move-04",
+          "phrases": [
+            "世帯主はご本人ですか。",
+            "世帯主はあなたご自身ですか。",
+            "ご本人が世帯主でよろしいですか。"
+          ]
+        },
+        {
+          "id": "ward-office-move-in.move-06",
+          "phrases": [
+            "マイナンバーカードの申請について説明をお聞きになりますか。",
+            "マイナンバーカードの申請方法をご案内しましょうか。",
+            "マイナンバーカードの申請の説明は必要ですか。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    }
+  ],
+  "excluded": "move-01 地點限定、move-02 出示與暫收、move-05 國保文案待核",
+  "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
+}

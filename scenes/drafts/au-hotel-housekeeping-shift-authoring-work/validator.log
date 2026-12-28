@@ -1,0 +1,26 @@
+au-hotel-housekeeping-shift.json: title must be { zh-Hant, zh-Hans }
+au-hotel-housekeeping-shift.json: summary must be { zh-Hant, zh-Hans }
+au-hotel-housekeeping-shift.checkout-first.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.checkout-first.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.checkout-first.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.checkout-first: wordIds must be an array
+au-hotel-housekeeping-shift.stayover.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.stayover.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.stayover.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.stayover: wordIds must be an array
+au-hotel-housekeeping-shift.dnd.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.dnd.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.dnd.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.dnd: wordIds must be an array
+au-hotel-housekeeping-shift.broken.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.broken.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.broken.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.broken: wordIds must be an array
+au-hotel-housekeeping-shift.towel.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.towel.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.towel.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.towel: wordIds must be an array
+au-hotel-housekeeping-shift.later.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.later.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.later.phrasings[?]: phrasing id missing
+au-hotel-housekeeping-shift.later: wordIds must be an array

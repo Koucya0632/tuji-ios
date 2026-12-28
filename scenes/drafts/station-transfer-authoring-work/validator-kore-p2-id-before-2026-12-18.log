@@ -1,0 +1,16 @@
+exit 1
+station-transfer.destination.p2: audio must be station-transfer.destination.p2.mp3, got station-transfer.destination.p2.accepted-kore.mp3
+station-transfer.destination.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.destination: wordIds must be an array
+station-transfer.platform.p2: audio must be station-transfer.platform.p2.mp3, got station-transfer.platform.p2.accepted-kore.mp3
+station-transfer.platform.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.stops-here.p2: audio must be station-transfer.stops-here.p2.mp3, got station-transfer.stops-here.p2.accepted-kore.mp3
+station-transfer.stops-here.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.transfer-station.p2: audio must be station-transfer.transfer-station.p2.mp3, got station-transfer.transfer-station.p2.accepted-kore.mp3
+station-transfer.transfer-station.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.transfer-station: wordIds must be an array
+station-transfer.gate.p2: audio must be station-transfer.gate.p2.mp3, got station-transfer.gate.p2.accepted-kore.mp3
+station-transfer.gate.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.gate: wordIds must be an array
+station-transfer.direction.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.direction.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede

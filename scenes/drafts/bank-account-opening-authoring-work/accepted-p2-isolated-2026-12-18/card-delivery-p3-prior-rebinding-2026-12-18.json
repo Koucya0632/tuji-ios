@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "old_scene_sha256": "6ed3a96dab787c09dec94f0d00a29ae27068cd485feafc0869251407978f82d7",
+  "new_scene_sha256": "3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2",
+  "prior_pronunciation_evidence_sha256": "09492add2f6695ff4a960a7d61bf0044c4d854f67c8b13de693e6444e64dbdaa",
+  "relink_evidence_sha256": "2215220d81f6c9886a1abf68ad7df6ec02802a4d37b0a3a1cd9e99f71fdcdaee",
+  "scope": "only card-delivery p3 id/audio/speed/ambience; source manifest candidate reviewer approval pending, no independent fast/bed hash, no hearing or rights/App approval"
+}

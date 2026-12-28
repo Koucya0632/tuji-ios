@@ -1,0 +1,13 @@
+{
+  "source_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "word_id": "train",
+  "headword": "電車",
+  "question_ids": [
+    "station-transfer.stops-here"
+  ],
+  "before_sha256": "e1bd69412bc63976b3acd29b2e20c0fdcbf73304ada639f8a3fb149faa4a7652",
+  "after_sha256": "4b3d1544ef72ffcd39ffb5c56ff0a45a9d2cf5e13b553304c2799337969ccb72",
+  "limitation": "只指列車／巴士實物，不等同站點、車次、時刻、方向或已完成乘車；僅答後候選，防洩答和 App 時序待驗。",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

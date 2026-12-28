@@ -1,0 +1,94 @@
+{
+  "releaseable": false,
+  "before_sha256": "204bd7a043f996cd65f0455f566800dd6907c2a05b5a007e57a245df089d76ac",
+  "after_sha256": "bd7d5a0b56531483529ef618f9474b51e72ed3cb5245c0d3e50c9053faaee05f",
+  "source_audio_evidence_sha256": "f9b35ef414ab22076dc3eacb4dcfb80e33e5dad0ca53596fa28a65081ce541fc",
+  "normalized_sha256": "af125252f3ed58ded274055553e3f18dbff60f91cb15f2d66bb8f4ac9bac95c7",
+  "entries": [
+    {
+      "id": "au-cafe-barista-shift.cafe-01.p1",
+      "source_sha256": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e",
+      "candidate_track_id": "tuji-track-sha256:e62cab8fa6ac3967e1d152fd99cf44e00dec5586b50018e12b2fc29961b27c13",
+      "source_speaker": "customer",
+      "working_original": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-01.p2",
+      "source_sha256": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c",
+      "candidate_track_id": "tuji-track-sha256:168722d836489ce76ec0d2b0d7eaec6e29c5acbbb0fcad8a5aee96b99ebbfe4b",
+      "source_speaker": "customer",
+      "working_original": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-02.p1",
+      "source_sha256": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb",
+      "candidate_track_id": "tuji-track-sha256:9ad74973cc7518ccff0a14df5c33ba322d14283af5d21327e5c7dba57350575b",
+      "source_speaker": "customer",
+      "working_original": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-02.p2",
+      "source_sha256": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5",
+      "candidate_track_id": "tuji-track-sha256:b1f27614f0f525476a4f9383416776404bc4974996ab39435b5f023499fea6f9",
+      "source_speaker": "customer",
+      "working_original": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-03.p1",
+      "source_sha256": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd",
+      "candidate_track_id": "tuji-track-sha256:4580abd370def9cbae91e6954a0a5f4a418aa065024db3631e95b6d2a13b6836",
+      "source_speaker": "customer",
+      "working_original": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-03.p2",
+      "source_sha256": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8",
+      "candidate_track_id": "tuji-track-sha256:df97dcbd98a916fc9cf565496f96e6b868fb0cf9c48cb6b70326a0066034bb38",
+      "source_speaker": "customer",
+      "working_original": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-04.p1",
+      "source_sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+      "candidate_track_id": "tuji-track-sha256:379c611766a75e16044b25b4e1ab338f835c1fa26e0e946605b1f39a94818dee",
+      "source_speaker": "customer",
+      "working_original": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-04.p2",
+      "source_sha256": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657",
+      "candidate_track_id": "tuji-track-sha256:2eee1a44b950c603da1f6f6e50f8a3002907a2429a08b430b7dffe8875dcb662",
+      "source_speaker": "customer",
+      "working_original": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-05.p1",
+      "source_sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+      "candidate_track_id": "tuji-track-sha256:eeb29324d5fe51d4343030dbdb9973b9dad1b93ef452b2eab9488155bf570ab0",
+      "source_speaker": "customer",
+      "working_original": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-05.p2",
+      "source_sha256": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6",
+      "candidate_track_id": "tuji-track-sha256:868583d9b773685ba2978f135fe296add990ae22e6196465678a176521af7774",
+      "source_speaker": "customer",
+      "working_original": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-06.p1",
+      "source_sha256": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1",
+      "candidate_track_id": "tuji-track-sha256:df00cf325f6922826d754ade4d69c465a8e625b0393cc9f0fa9d7ced5e61849d",
+      "source_speaker": "customer",
+      "working_original": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1.mp3"
+    },
+    {
+      "id": "au-cafe-barista-shift.cafe-06.p2",
+      "source_sha256": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92",
+      "candidate_track_id": "tuji-track-sha256:7dcedce9483ca1bbdca15032036a1ab1dfd97c959eee68c2850b352ca08cefbb",
+      "source_speaker": "customer",
+      "working_original": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker recorded but formal mapping not inferred; no p3, playback, decoding, rights or release approval implied"
+}

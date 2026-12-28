@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-share-house-realistic-review-v2",
+  "exported_at": "2026-12-07T12:49:48.128Z",
+  "entries": [
+    {
+      "question_id": "au-share-house-inspection.move-in",
+      "version_sha256": "1389c3bb8cbcc8a21d6c31c292b9594fc8019432128777cb5ea78ed1f0e3895d",
+      "source_version": "5ffb6b6d981143c69ea6002a9ed40fc36c5b28571a53addb37124ce1f10717d5",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:38:58.525Z"
+    },
+    {
+      "question_id": "au-share-house-inspection.stay-length",
+      "version_sha256": "7d06bdff787e244b5c6fa32cbef2d632132ffa1ccb90f2bd560fa7237138ee40",
+      "source_version": "b88ff372347ad13e6b4fac35fa81d14138172945b19421dfb6dc255ae06fb630",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:39:14.774Z"
+    },
+    {
+      "question_id": "au-share-house-inspection.weekly-rent",
+      "version_sha256": "87a093d7274425009ec232678a08c73161310492fd361be4bb489c1febe4b99d",
+      "source_version": "be2c5233ccef60a26edbdba3acb19ac9c3ec231de78a869c75b30141dc216df8",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:46:33.965Z"
+    },
+    {
+      "question_id": "au-share-house-inspection.included",
+      "version_sha256": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327",
+      "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:46:39.547Z"
+    },
+    {
+      "question_id": "au-share-house-inspection.bond",
+      "version_sha256": "cfe8236d763b5e3766ef873706a35d95dff8966b386d11c417ad5d971e852bb4",
+      "source_version": "73b64611a0b04b02759ea4249e4d0c42c9714545b96d019e4d78b6f8769a1f8c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:46:49.182Z"
+    },
+    {
+      "question_id": "au-share-house-inspection.residents",
+      "version_sha256": "cfc4253a8be8b92aba9388ccf212b5b2e92e5f4d324eacc53862d9ac437b1786",
+      "source_version": "a1ce49586da1e7691e1ddbdcd2684f8f5c7a4ce4c6848a84609d5c61fe5ca521",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:46:55.398Z"
+    }
+  ]
+}

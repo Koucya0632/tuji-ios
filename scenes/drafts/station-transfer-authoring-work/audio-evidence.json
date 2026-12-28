@@ -1,0 +1,220 @@
+{
+  "clips": [
+    {
+      "id": "station-transfer.destination.p1",
+      "text": "どちらの駅へ行かれますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.destination.p1.mp3",
+      "candidate_file": "f423113066d7b611389d99fa47e5a10e619ae2c9a627bafbbfcba4122885ba7a.mp3",
+      "working_file": "station-transfer.destination.p1.mp3"
+    },
+    {
+      "id": "station-transfer.destination.p2",
+      "text": "行き先の駅はどちらですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.destination.p2.mp3",
+      "candidate_file": "a6cbaa05a9008e2e9f6a341ff0fa6bf2b5f32c9360ba6df70b890f86f8442403.mp3",
+      "working_file": "station-transfer.destination.p2.mp3"
+    },
+    {
+      "id": "station-transfer.destination.p3",
+      "text": "どちらの駅までですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/station-transfer.destination.p3.mix.mp3",
+      "candidate_file": "95bcaf38ea91e44b9fb191ac24bb6f37f1bf24b8c88d999caa4e884e5a606c7d.mp3",
+      "working_file": "station-transfer.destination.p3.mp3"
+    },
+    {
+      "id": "station-transfer.destination.response",
+      "text": "みどり台駅です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.destination.response.mp3",
+      "candidate_file": "597ad249cd5d47b4deccbcc6e1dea2a7b17abe2371c2a5be99fd5c5872fd897c.mp3",
+      "working_file": "station-transfer.destination.response.mp3"
+    },
+    {
+      "id": "station-transfer.platform.p1",
+      "text": "青線は２番ホームです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.platform.p1.mp3",
+      "candidate_file": "1d24134d63c4b1d97c54fa2d76203a0cfdb8475f184f3840c83d08df48b1c4bc.mp3",
+      "working_file": "station-transfer.platform.p1.mp3"
+    },
+    {
+      "id": "station-transfer.platform.p2",
+      "text": "青線なら２番線からです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.platform.p2.mp3",
+      "candidate_file": "b9ed7139d3fabf209b7b2908059237a25a4a859c019f66c32f7256a46a8c1ace.mp3",
+      "working_file": "station-transfer.platform.p2.mp3"
+    },
+    {
+      "id": "station-transfer.platform.p3",
+      "text": "青線は２番線から出ます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/station-transfer.platform.p3.mix.mp3",
+      "candidate_file": "39f90290f22ceb8bd4fa464f93cfcf7ea2331ba236eef2d7ea5093268bd66c02.mp3",
+      "working_file": "station-transfer.platform.p3.mp3"
+    },
+    {
+      "id": "station-transfer.platform.response",
+      "text": "２番ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.platform.response.mp3",
+      "candidate_file": "f6a969fa6f0fb33cfcea7b8057eba51f139d85b7dadca6a31e071a7c5abcf34c.mp3",
+      "working_file": "station-transfer.platform.response.mp3"
+    },
+    {
+      "id": "station-transfer.stops-here.p1",
+      "text": "この電車は桜町に停まります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.stops-here.p1.mp3",
+      "candidate_file": "fd53960b3910a85a6b01a13cce3f0ac1f07b6b5393ac7ab97457d891b725cf0b.mp3",
+      "working_file": "station-transfer.stops-here.p1.mp3"
+    },
+    {
+      "id": "station-transfer.stops-here.p2",
+      "text": "桜町にはこの電車が停車します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.stops-here.p2.mp3",
+      "candidate_file": "ce2e690e2edc8eede2a161155ebfe5343eb647361e9e8b9f14f30d08fbe62230.mp3",
+      "working_file": "station-transfer.stops-here.p2.mp3"
+    },
+    {
+      "id": "station-transfer.stops-here.p3",
+      "text": "はい、この電車は桜町に停車します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/station-transfer.stops-here.p3.mix.mp3",
+      "candidate_file": "b230c85f22705906617e524f67b44ba587798181925eb430ab7efb3b098e2913.mp3",
+      "working_file": "station-transfer.stops-here.p3.mp3"
+    },
+    {
+      "id": "station-transfer.stops-here.response",
+      "text": "ありがとうございます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.stops-here.response.mp3",
+      "candidate_file": "7c07d56a6f0584b648b4fc62fd2868613048ce78c41511bb7b559cd9cca10c56.mp3",
+      "working_file": "station-transfer.stops-here.response.mp3"
+    },
+    {
+      "id": "station-transfer.transfer-station.p1",
+      "text": "桜町で緑線に乗り換えてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.transfer-station.p1.mp3",
+      "candidate_file": "d272ce5ad6f29c17da562eb35b4d9b87419418947860aea23c4cec2ce9187930.mp3",
+      "working_file": "station-transfer.transfer-station.p1.mp3"
+    },
+    {
+      "id": "station-transfer.transfer-station.p2",
+      "text": "緑線には桜町でお乗り換えください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.transfer-station.p2.mp3",
+      "candidate_file": "47de542f7941405f767c28afb68241fba1ce4e8cbd24a40202cf9a0c2e5bdee9.mp3",
+      "working_file": "station-transfer.transfer-station.p2.mp3"
+    },
+    {
+      "id": "station-transfer.transfer-station.p3",
+      "text": "桜町で緑線へ乗り換えです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/station-transfer.transfer-station.p3.mix.mp3",
+      "candidate_file": "9fe012b32f5e254a8386f3a72415291d0cf4d1cf0925e5b973ebb01e72867784.mp3",
+      "working_file": "station-transfer.transfer-station.p3.mp3"
+    },
+    {
+      "id": "station-transfer.transfer-station.response",
+      "text": "桜町で乗り換えですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.transfer-station.response.mp3",
+      "candidate_file": "140cc33d6089c14577c5486ad3bf3c583b6e48042b9ec9c2bbbf5685e80f07f7.mp3",
+      "working_file": "station-transfer.transfer-station.response.mp3"
+    },
+    {
+      "id": "station-transfer.gate.p1",
+      "text": "改札を出ずに乗り換えられます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.gate.p1.mp3",
+      "candidate_file": "c6c24f2037661832fb233b7706fd151949662cc7a0d071e18061d4c1de1be92b.mp3",
+      "working_file": "station-transfer.gate.p1.mp3"
+    },
+    {
+      "id": "station-transfer.gate.p2",
+      "text": "改札の外に出なくても乗り換えできます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.gate.p2.mp3",
+      "candidate_file": "f735653ede8d8b794e87226a32111f24bed6ccc12ffef9c676cfc4573fc83155.mp3",
+      "working_file": "station-transfer.gate.p2.mp3"
+    },
+    {
+      "id": "station-transfer.gate.p3",
+      "text": "改札内で乗り換えできます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/station-transfer.gate.p3.mix.mp3",
+      "candidate_file": "2dfe0a3b55b543a0fbea7d9969b7159424d08f844248d65ba8612454b13accf9.mp3",
+      "working_file": "station-transfer.gate.p3.mp3"
+    },
+    {
+      "id": "station-transfer.gate.response",
+      "text": "改札の中ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.gate.response.mp3",
+      "candidate_file": "a29c2c9efb0d28013802fb25dccfe84e7c868fc68bf4e150dbf6fbd940e91b85.mp3",
+      "working_file": "station-transfer.gate.response.mp3"
+    },
+    {
+      "id": "station-transfer.direction.p1",
+      "text": "２番ホームへは右の階段を上がってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.direction.p1.mp3",
+      "candidate_file": "1bf866e9d7fd4ab9dfae83a4ab3200ce07ec77ec20a935a3e7ba99f423d793de.mp3",
+      "working_file": "station-transfer.direction.p1.mp3"
+    },
+    {
+      "id": "station-transfer.direction.p2",
+      "text": "右の階段を上がると２番ホームです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.direction.p2.mp3",
+      "candidate_file": "40842d26fa2e7319cb29858cf42bfc1039699a78e7624e18667c42616e6cc9a1.mp3",
+      "working_file": "station-transfer.direction.p2.mp3"
+    },
+    {
+      "id": "station-transfer.direction.p3",
+      "text": "２番ホームへは右の階段をお上がりください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/station-transfer.direction.p3.mix.mp3",
+      "candidate_file": "f1e787fa29b9eb82e26bacfdd8d2fe39c818448df6944448b20834ddac33386d.mp3",
+      "working_file": "station-transfer.direction.p3.mp3"
+    },
+    {
+      "id": "station-transfer.direction.response",
+      "text": "右の階段ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/station-transfer.direction.response.mp3",
+      "candidate_file": "4619c8bd732a9ca4ef9edd6b3990e676a3e93201423227e242fd715112c12a41.mp3",
+      "working_file": "station-transfer.direction.response.mp3"
+    }
+  ]
+}

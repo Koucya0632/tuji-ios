@@ -1,0 +1,408 @@
+{
+  "before_scene_sha256": "4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11",
+  "after_scene_sha256": "53e449543aad91dbfd221d556a19f4dc17186887f86eacd8c302908233dc5398",
+  "before_sidecar_sha256": "543ab82784bc750292567094f8e777148aeebfcdf45b8cc31edb05e5b1adf6b4",
+  "sources": {
+    "student": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/media-v1/manifest.json",
+      "sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac"
+    },
+    "pronunciation": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/manifest.json",
+      "sha256": "ad26aaa82f1eae0ac6eaf261666099fd0dba7ab6a9b7daf270993f5688571636"
+    },
+    "followup": {
+      "path": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/source-followup-audio-v1/manifest.json",
+      "sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb"
+    },
+    "kore": {
+      "path": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+      "sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232"
+    },
+    "jobs": {
+      "path": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/jobs.json",
+      "sha256": "2a9bc423f0cd61b1ee207d379b5e9fda4f79b950d9a3aa4c32002edb743e1347"
+    },
+    "journal": {
+      "path": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/five-rewrite-tts-dry-prep-2026-12-20/results/journal.jsonl",
+      "sha256": "7659b11de7e89c08f4bc7a4d8275c8db30f46031bc891762d3acdee87f8501c1"
+    }
+  },
+  "production_code": {
+    "student_sha256": "62bca25d35060da9d01ee7b0d750b299b8b38f497ac4ce1329ef88a502082396",
+    "pronunciation_sha256": "c7c0e216b42b8fb07d5ce5df3e0e612ee7da0127912aa2bfcc1b533a67f8ce23",
+    "followup_sha256": "0ec9716a4be3ab3a8c0a46568285db19aac21e452f5afc76707542040e764e20",
+    "interpretation": "p1/p2 TTS 預設速度，無 p3 的加速與混音步驟；實際語速及音質未以 bytes 確認"
+  },
+  "purpose_receipt_sha256": "f27c2e10d7a8381d039dfc83eb093c4e66a15c639cb53d7d2fb2d91616188332",
+  "normal_rows": [
+    {
+      "question_id": "bank-account-opening.service",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.service.draft-p1",
+      "text": "本日はどのようなお手続きですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.service.draft-p1.mp3",
+      "audio_sha256": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+      "source": "student",
+      "source_record": {
+        "id": "bank-account-opening.service.p1",
+        "text": "本日はどのようなお手続きですか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/bank-account-opening.service.p1.mp3",
+        "raw_sha256": "e42ebb0c566a1d8c6a32a821bc0f64739d64070d2d1cf171f15b53ccda64ff7a",
+        "file": "audio/bank-account-opening.service.p1.mp3",
+        "sha256": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+        "samples": 140544,
+        "true_peak_dbtp": -6.4,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "bank-account-opening.service",
+      "index": 1,
+      "phrasing_id": "bank-account-opening.service.accepted-kore-p2",
+      "text": "今日はどんなお手続きでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio": "bank-account-opening.service.accepted-kore-p2.mp3",
+      "audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+      "source": "kore",
+      "source_record": {
+        "question_id": "bank-account-opening.service",
+        "phrasing_index": 1,
+        "source_label": "p2",
+        "text": "今日はどんなお手続きでしょうか。",
+        "voice": "ja-JP-Chirp3-HD-Kore",
+        "requested_rate": 1,
+        "first_voice": "ja-JP-Chirp3-HD-Aoede",
+        "file": "audio/bank-account-opening.service.p2.new-kore.mp3",
+        "bytes": 8256,
+        "sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+        "ambience": "none",
+        "acceptance": "unreviewed"
+      }
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.documents.draft-p1",
+      "text": "在留カードと学生証を見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.documents.draft-p1.mp3",
+      "audio_sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "bank-account-opening.documents",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "f1ffd4e7a4b4e1c217cc33d112313c92667859ad03ab65c73f3ce1176ad2a1fb",
+        "role": "p1",
+        "display_text": "在留カードと学生証を見せてください。",
+        "tts_input": "ざいりゅうカードと学生証を見せてください。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.p1.mp3",
+        "original_sha256": "96fee8907c4ce998e9d102c7bbb837f003f577610948c89f21a487c1d858c7ab",
+        "raw_path": "raw/bank-account-opening.documents.p1.mp3",
+        "raw_sha256": "2c179fddef72362d9578a0e85cce77cf0601883fa404d8116d4aab8ceba007d0",
+        "candidate_path": "audio/bank-account-opening.documents.p1.mp3",
+        "candidate_sha256": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+        "samples": 145152,
+        "true_peak_dbtp": -4.6
+      }
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "index": 1,
+      "phrasing_id": "bank-account-opening.documents.draft-p2",
+      "text": "在留カードと学生証をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.documents.draft-p2.mp3",
+      "audio_sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+      "source": "pronunciation",
+      "source_record": {
+        "question_id": "bank-account-opening.documents",
+        "batch": "scenes-jp-student-01",
+        "review_version_sha256": "f1ffd4e7a4b4e1c217cc33d112313c92667859ad03ab65c73f3ce1176ad2a1fb",
+        "role": "p2",
+        "display_text": "在留カードと学生証をお願いします。",
+        "tts_input": "ざいりゅうカードと学生証をお願いします。",
+        "requested_reading": "ざいりゅうカード",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "original_path": "scenes-jp-student-01/media-v1/audio/bank-account-opening.documents.p2.mp3",
+        "original_sha256": "d3c43aa2b7d2d63d4064a6b5f7e2ed6e80d1ea36eabae8607d77ae68651aa97f",
+        "raw_path": "raw/bank-account-opening.documents.p2.mp3",
+        "raw_sha256": "761a00670ff16738ab65dd47b998665bc61684e7e62d40045517368ac81a3b1c",
+        "candidate_path": "audio/bank-account-opening.documents.p2.mp3",
+        "candidate_sha256": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+        "samples": 152064,
+        "true_peak_dbtp": -7.2
+      }
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.seal-signature-guidance.draft-p1",
+      "text": "印鑑をお持ちください。サインについては確認いたします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.seal-signature-guidance.draft-p1.mp3",
+      "audio_sha256": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+      "source": "student",
+      "source_record": {
+        "id": "bank-account-opening.seal-signature-guidance.p1",
+        "text": "印鑑をお持ちください。サインについては確認いたします。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/bank-account-opening.seal-signature-guidance.p1.mp3",
+        "raw_sha256": "0c7917c6d7c52047a3d6ff903ce90c712d0e14099fd51b08dbfd865d5275c49a",
+        "file": "audio/bank-account-opening.seal-signature-guidance.p1.mp3",
+        "sha256": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+        "samples": 215424,
+        "true_peak_dbtp": -5.4,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "index": 1,
+      "phrasing_id": "bank-account-opening.seal-signature-guidance.accepted-kore-p2",
+      "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio": "bank-account-opening.seal-signature-guidance.accepted-kore-p2.mp3",
+      "audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+      "source": "kore",
+      "source_record": {
+        "question_id": "bank-account-opening.seal-signature-guidance",
+        "phrasing_index": 1,
+        "source_label": "p2",
+        "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+        "voice": "ja-JP-Chirp3-HD-Kore",
+        "requested_rate": 1,
+        "first_voice": "ja-JP-Chirp3-HD-Aoede",
+        "file": "audio/bank-account-opening.seal-signature-guidance.p2.new-kore.mp3",
+        "bytes": 14976,
+        "sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+        "ambience": "none",
+        "acceptance": "unreviewed"
+      }
+    },
+    {
+      "question_id": "bank-account-opening.address",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.address.p1",
+      "text": "こちらに住所と電話番号をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.address.p1.mp3",
+      "audio_sha256": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d",
+      "source": "student",
+      "source_record": {
+        "id": "bank-account-opening.address.p1",
+        "text": "こちらに住所と電話番号をご記入ください。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/bank-account-opening.address.p1.mp3",
+        "raw_sha256": "ba47db9f8c21c346ff07dad591ab90e0f91c599c1c8a41a3a579c9ee368c52c5",
+        "file": "audio/bank-account-opening.address.p1.mp3",
+        "sha256": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d",
+        "samples": 196992,
+        "true_peak_dbtp": -8.4,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "bank-account-opening.address",
+      "index": 1,
+      "phrasing_id": "bank-account-opening.address.p2",
+      "text": "ご住所と電話番号をここに書いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.address.p2.mp3",
+      "audio_sha256": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88",
+      "source": "student",
+      "source_record": {
+        "id": "bank-account-opening.address.p2",
+        "text": "ご住所と電話番号をここに書いてください。",
+        "role": "p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/bank-account-opening.address.p2.mp3",
+        "raw_sha256": "1adf633060030cd40f8f37db3d3389d3ed8b8a2b00f52b7edea1cfe05ba67367",
+        "file": "audio/bank-account-opening.address.p2.mp3",
+        "sha256": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88",
+        "samples": 183168,
+        "true_peak_dbtp": -8.0,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.purpose.p1",
+      "text": "口座は何にお使いになりますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.purpose.p1.mp3",
+      "audio_sha256": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+      "source": "student",
+      "source_record": {
+        "id": "bank-account-opening.purpose.p1",
+        "text": "口座は何にお使いになりますか。",
+        "role": "p1",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "raw_file": "raw/bank-account-opening.purpose.p1.mp3",
+        "raw_sha256": "b0305d66a65072237055b6db7dbef835b4f0bb99823ef41184d7417539b02175",
+        "file": "audio/bank-account-opening.purpose.p1.mp3",
+        "sha256": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+        "samples": 108288,
+        "true_peak_dbtp": -10.0,
+        "fully_decoded": true
+      }
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "index": 1,
+      "phrasing_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "text": "この口座をどのように使う予定ですか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "audio": "bank-account-opening.purpose.draft-new-0d07b7517296.mp3",
+      "audio_sha256": "c910f0f9658097ca91f531f98019e7cfee719f936fbef41426489dc881056d67",
+      "source": "jobs",
+      "source_record": {
+        "source_path": "scenes/drafts/bank-account-opening-authoring-work/scene-working.json",
+        "source_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55",
+        "scene_id": "bank-account-opening",
+        "question_id": "bank-account-opening.purpose",
+        "phrasing_index": 1,
+        "draft_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+        "text": "この口座をどのように使う予定ですか。",
+        "locale": "ja-JP",
+        "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+        "requested_rate": 1.0,
+        "requires_mix": false
+      }
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.card-delivery.draft-p1",
+      "text": "キャッシュカードはご住所に郵送します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.card-delivery.draft-p1.mp3",
+      "audio_sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+      "source": "followup",
+      "source_record": {
+        "id": "bank-account-opening.card-delivery.p1",
+        "text": "キャッシュカードはご住所に郵送します。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "file": "bank-account-opening.card-delivery.p1.mp3",
+        "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+        "true_peak_dbtp": -11.5,
+        "processing": "TTS then gain 0.35; synthetic voice; no listening"
+      }
+    },
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "index": 1,
+      "phrasing_id": "bank-account-opening.card-delivery.draft-p2",
+      "text": "カードはご登録の住所へお送りします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "bank-account-opening.card-delivery.draft-p2.mp3",
+      "audio_sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+      "source": "followup",
+      "source_record": {
+        "id": "bank-account-opening.card-delivery.p2",
+        "text": "カードはご登録の住所へお送りします。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "file": "bank-account-opening.card-delivery.p2.mp3",
+        "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+        "true_peak_dbtp": -14.2,
+        "processing": "TTS then gain 0.35; synthetic voice; no listening"
+      }
+    }
+  ],
+  "purpose_speaker_rows": [
+    {
+      "id": "bank-account-opening.purpose.p1",
+      "text": "口座は何にお使いになりますか。",
+      "audio": "bank-account-opening.purpose.p1.mp3",
+      "audio_sha256": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+      "role_basis": "題前明示銀行行員發話；內容提案非原始 enum 或用戶逐欄指定"
+    },
+    {
+      "id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "text": "この口座をどのように使う予定ですか。",
+      "audio": "bank-account-opening.purpose.draft-new-0d07b7517296.mp3",
+      "audio_sha256": "c910f0f9658097ca91f531f98019e7cfee719f936fbef41426489dc881056d67",
+      "role_basis": "題前明示銀行行員發話；內容提案非原始 enum 或用戶逐欄指定"
+    },
+    {
+      "id": "bank-account-opening.purpose.p3",
+      "text": "この口座のご利用目的は何ですか。",
+      "audio": "bank-account-opening.purpose.p3.mp3",
+      "audio_sha256": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52",
+      "role_basis": "題前明示銀行行員發話；內容提案非原始 enum 或用戶逐欄指定"
+    }
+  ],
+  "audio_sha256": {
+    "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02.mp3": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+    "088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7.mp3": "088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7",
+    "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d.mp3": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d",
+    "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f.mp3": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f",
+    "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0.mp3": "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0",
+    "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88.mp3": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88",
+    "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7.mp3": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+    "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f.mp3": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+    "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6.mp3": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+    "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7.mp3": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+    "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f.mp3": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f",
+    "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db.mp3": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+    "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd.mp3": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd",
+    "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d.mp3": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d",
+    "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc.mp3": "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc",
+    "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561.mp3": "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561",
+    "bank-account-opening.address.p1.mp3": "131780b048c74e41e4924eab4198531332c2834d0b0ffb9a3b7a9261c62d010d",
+    "bank-account-opening.address.p2.mp3": "31abaeddfab7b357119abb707b34bb862ff2682ae636b991016f08a40fbcdc88",
+    "bank-account-opening.address.p3.mp3": "1be47b11df7b4e40a2eee8ea3064df3e6805b1a5d8877212d120de9b114c19e0",
+    "bank-account-opening.card-delivery.draft-p1.mp3": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+    "bank-account-opening.card-delivery.draft-p2.mp3": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+    "bank-account-opening.card-delivery.p3.mp3": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+    "bank-account-opening.card-delivery.response.mp3": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+    "bank-account-opening.documents.draft-p1.mp3": "3f5f2fb04fd8f9905b7eff59cb87b9d5a83368bad17c7efd6797a4b56abdc84f",
+    "bank-account-opening.documents.draft-p2.mp3": "392e750d6ac978c74326f87625d01b2aa8ff883a161003eb4f376ee9ebdf98f7",
+    "bank-account-opening.documents.p3.mp3": "57456774df2c3cb36971b4da07a38534cae17af2dc66d37a9a077fc865b98af7",
+    "bank-account-opening.documents.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+    "bank-account-opening.purpose.draft-new-0d07b7517296.mp3": "c910f0f9658097ca91f531f98019e7cfee719f936fbef41426489dc881056d67",
+    "bank-account-opening.purpose.p1.mp3": "6adcb371466532142a7f01a2495986a45896a91e2b4a6c84f2dab93d0e4cc1db",
+    "bank-account-opening.purpose.p2.mp3": "088f244542a8db96ff0e4b17d594864d446b92d8defbbf7abe8adbee81723ce7",
+    "bank-account-opening.purpose.p3.mp3": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52",
+    "bank-account-opening.purpose.response.mp3": "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc",
+    "bank-account-opening.seal-signature-guidance.accepted-kore-p2.mp3": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+    "bank-account-opening.seal-signature-guidance.draft-p1.mp3": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+    "bank-account-opening.seal-signature-guidance.draft-p2.mp3": "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf",
+    "bank-account-opening.seal-signature-guidance.draft-p3.mp3": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f",
+    "bank-account-opening.seal-signature-guidance.response.mp3": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd",
+    "bank-account-opening.service.accepted-kore-p2.mp3": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+    "bank-account-opening.service.draft-p1.mp3": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+    "bank-account-opening.service.draft-p2.mp3": "ae352772c879d6cca0d4b1d328c5211d6b8ff8bc61a3322e0c8b97752bbf4561",
+    "bank-account-opening.service.draft-p3.mp3": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d",
+    "bank-account-opening.service.response.mp3": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f",
+    "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a.mp3": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+    "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52.mp3": "c71b33782f6dc8c6da559e5874b8d8a5e8123da138655d68675d8a8decc13a52",
+    "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196.mp3": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+    "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18.mp3": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+    "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864.mp3": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+    "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf.mp3": "eea73eeaa65ac3c8dcf686375af7c09cf92553e815954f3990e1a434042acabf"
+  },
+  "validator_sha256": "6a3dd864aaa92b2caefc850ae73fef67b2bd99b7c3e14d7bb29912428fd9dc94",
+  "validator_results": {
+    "before": {
+      "exit": 1,
+      "issues": 49,
+      "sha256": "d5f982cbf00c5627a6f2ba9a08daee36f9107c1b39d2a90f19b24b02f9ffe2e3"
+    },
+    "after": {
+      "exit": 1,
+      "issues": 22,
+      "sha256": "54a21be2954d40f707eb2c64e30f342bc880bc1619b1f52adfe0b0b02b3662ff"
+    }
+  },
+  "limitations": "速度為清冊/製作設定，非音訊聽審或相對速度實測；purpose staff 為內容提案非用戶逐欄指定。seal/address/card 角色不足證，仍保留空；歷史 p2 旁支不等同現行主稿；權利、UI、時序、盲測及進度相容待驗，不可發布。"
+}

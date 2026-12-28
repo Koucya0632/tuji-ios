@@ -1,0 +1,624 @@
+{
+  "status": "isolated_draft_not_published",
+  "records": [
+    {
+      "candidate_key": "work-break",
+      "status": "unpublished_text_candidate",
+      "headword": {
+        "en": "break",
+        "en_ipa": "/breɪk/",
+        "ja": "休憩",
+        "ja_reading": "きゅうけい",
+        "ja_reading_segments": [
+          {
+            "text": "休憩",
+            "reading": "きゅうけい"
+          }
+        ],
+        "zh-Hant": "休息",
+        "en_ipa_status": "逐詞可靠來源及母語發音尚未核對；此 IPA 僅工作估計。"
+      },
+      "definition": {
+        "en": "A period away from work or activity.",
+        "ja": "仕事などを一時的に休む時間。",
+        "zh-Hant": "暫時停止工作或活動的時間。"
+      },
+      "cefr": "A2（工作估計待審）",
+      "examples": [
+        {
+          "en": "I take a break at noon.",
+          "ja": "正午に休憩します。",
+          "zh-Hant": "我在正午休息。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "take a break",
+              "tappable": true,
+              "gloss": {
+                "en": "rest for a while",
+                "ja": "休憩する",
+                "zh-Hant": "休息一下"
+              }
+            },
+            {
+              "text": " at ",
+              "tappable": false
+            },
+            {
+              "text": "noon",
+              "tappable": true,
+              "gloss": {
+                "en": "noon",
+                "ja": "正午",
+                "zh-Hant": "中午"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "正午",
+              "tappable": true,
+              "gloss": {
+                "en": "noon",
+                "ja": "正午",
+                "zh-Hant": "正午"
+              },
+              "kana": "しょうご"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "休憩します",
+              "tappable": true,
+              "gloss": {
+                "en": "take a break",
+                "ja": "休む",
+                "zh-Hant": "休息"
+              },
+              "kana": "きゅうけいします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I take a break after this task.",
+          "ja": "この作業の後で休憩します。",
+          "zh-Hant": "這項工作後我會休息。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "take a break",
+              "tappable": true,
+              "gloss": {
+                "en": "take time to rest",
+                "ja": "休憩を取る",
+                "zh-Hant": "休息"
+              }
+            },
+            {
+              "text": " after ",
+              "tappable": false
+            },
+            {
+              "text": "this task",
+              "tappable": true,
+              "gloss": {
+                "en": "this task",
+                "ja": "この作業",
+                "zh-Hant": "這項工作"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "この",
+              "tappable": false
+            },
+            {
+              "text": "作業",
+              "tappable": true,
+              "gloss": {
+                "en": "task",
+                "ja": "仕事",
+                "zh-Hant": "工作"
+              },
+              "kana": "さぎょう"
+            },
+            {
+              "text": "の",
+              "tappable": false
+            },
+            {
+              "text": "後で",
+              "tappable": true,
+              "gloss": {
+                "en": "after",
+                "ja": "その後に",
+                "zh-Hant": "之後"
+              },
+              "kana": "あとで"
+            },
+            {
+              "text": "休憩します",
+              "tappable": true,
+              "gloss": {
+                "en": "take a break",
+                "ja": "休む",
+                "zh-Hant": "休息"
+              },
+              "kana": "きゅうけいします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "first-shift.break",
+        "scene_sha256": "fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36",
+        "phrasings": [
+          "休憩は三十分です。",
+          "休憩時間は三十分取ってください。",
+          "休憩は三十分取れます。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "limitations": [
+        "有限日文詞頭子字串查無命中，非完整語義去重",
+        "語義匹配、母語、CEFR、圖片音訊與權利待審",
+        "僅答後候選；不代表已完成實際操作或 App 支援"
+      ]
+    },
+    {
+      "candidate_key": "change-trains",
+      "status": "unpublished_text_candidate",
+      "headword": {
+        "en": "transfer",
+        "en_ipa": "/trænsˈfɜːr/",
+        "ja": "乗り換える",
+        "ja_reading": "のりかえる",
+        "ja_reading_segments": [
+          {
+            "text": "乗り",
+            "reading": "のり"
+          },
+          {
+            "text": "換える",
+            "reading": "かえる"
+          }
+        ],
+        "zh-Hant": "轉乘",
+        "en_ipa_status": "逐詞可靠來源及母語發音尚未核對；此 IPA 僅工作估計。"
+      },
+      "definition": {
+        "en": "To change from one train or service to another.",
+        "ja": "別の電車や交通機関に乗り換える。",
+        "zh-Hant": "改搭另一班列車或交通工具。"
+      },
+      "cefr": "A2（工作估計待審）",
+      "examples": [
+        {
+          "en": "I transfer here.",
+          "ja": "ここで乗り換えます。",
+          "zh-Hant": "我在這裡轉乘。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "transfer",
+              "tappable": true,
+              "gloss": {
+                "en": "change trains",
+                "ja": "乗り換える",
+                "zh-Hant": "轉乘"
+              }
+            },
+            {
+              "text": " ",
+              "tappable": false
+            },
+            {
+              "text": "here",
+              "tappable": true,
+              "gloss": {
+                "en": "here",
+                "ja": "ここで",
+                "zh-Hant": "這裡"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "ここ",
+              "tappable": true,
+              "gloss": {
+                "en": "here",
+                "ja": "この場所",
+                "zh-Hant": "這裡"
+              },
+              "kana": "ここ"
+            },
+            {
+              "text": "で",
+              "tappable": false
+            },
+            {
+              "text": "乗り換えます",
+              "tappable": true,
+              "gloss": {
+                "en": "transfer",
+                "ja": "別の便に移る",
+                "zh-Hant": "轉乘"
+              },
+              "kana": "のりかえます"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I transfer to the green line at Sakura-machi.",
+          "ja": "桜町で緑線に乗り換えます。",
+          "zh-Hant": "我在櫻町轉乘綠線。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "transfer",
+              "tappable": true,
+              "gloss": {
+                "en": "change trains",
+                "ja": "乗り換える",
+                "zh-Hant": "轉乘"
+              }
+            },
+            {
+              "text": " to the ",
+              "tappable": false
+            },
+            {
+              "text": "green line",
+              "tappable": true,
+              "gloss": {
+                "en": "fictional green line",
+                "ja": "架空の緑線",
+                "zh-Hant": "虛構綠線"
+              }
+            },
+            {
+              "text": " at ",
+              "tappable": false
+            },
+            {
+              "text": "Sakura-machi",
+              "tappable": true,
+              "gloss": {
+                "en": "fictional station",
+                "ja": "架空の駅",
+                "zh-Hant": "虛構車站"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "桜町",
+              "tappable": true,
+              "gloss": {
+                "en": "fictional station",
+                "ja": "架空の駅名",
+                "zh-Hant": "虛構車站"
+              },
+              "kana": "さくらまち"
+            },
+            {
+              "text": "で",
+              "tappable": false
+            },
+            {
+              "text": "緑線",
+              "tappable": true,
+              "gloss": {
+                "en": "fictional green line",
+                "ja": "架空の路線",
+                "zh-Hant": "虛構綠線"
+              },
+              "kana": "みどりせん"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "乗り換えます",
+              "tappable": true,
+              "gloss": {
+                "en": "transfer",
+                "ja": "別の便に移る",
+                "zh-Hant": "轉乘"
+              },
+              "kana": "のりかえます"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "station-transfer.transfer-station",
+        "scene_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422",
+        "phrasings": [
+          "桜町で緑線に乗り換えてください。",
+          "緑線には桜町でお乗り換えください。",
+          "桜町で緑線へ乗り換えです。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "limitations": [
+        "有限日文詞頭子字串查無命中，非完整語義去重",
+        "語義匹配、母語、CEFR、圖片音訊與權利待審",
+        "僅答後候選；不代表已完成實際操作或 App 支援",
+        "題目中「乗り換え」名詞與此動詞為相關形式；答後詞條關聯及詞性仍待內容複核。"
+      ],
+      "part_of_speech": "verb"
+    },
+    {
+      "candidate_key": "property-viewing",
+      "status": "unpublished_text_candidate",
+      "headword": {
+        "en": "property viewing",
+        "en_ipa": "/ˈprɑːpərti ˈvjuːɪŋ/",
+        "ja": "内見",
+        "ja_reading": "ないけん",
+        "ja_reading_segments": [
+          {
+            "text": "内見",
+            "reading": "ないけん"
+          }
+        ],
+        "zh-Hant": "看房",
+        "en_ipa_status": "逐詞可靠來源及母語發音尚未核對；此 IPA 僅工作估計。"
+      },
+      "definition": {
+        "en": "A visit to look at a property before deciding whether to rent or buy.",
+        "ja": "借りるか買うかを決める前に物件を見ること。",
+        "zh-Hant": "決定是否租買前到現場查看房屋。"
+      },
+      "cefr": "A2（工作估計待審）",
+      "examples": [
+        {
+          "en": "I will view the room.",
+          "ja": "部屋を内見します。",
+          "zh-Hant": "我會去看房間。",
+          "en_spans": [
+            {
+              "text": "I will ",
+              "tappable": false
+            },
+            {
+              "text": "view",
+              "tappable": true,
+              "gloss": {
+                "en": "visit and look at",
+                "ja": "内見する",
+                "zh-Hant": "看房"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "room",
+              "tappable": true,
+              "gloss": {
+                "en": "room",
+                "ja": "部屋",
+                "zh-Hant": "房間"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "部屋",
+              "tappable": true,
+              "gloss": {
+                "en": "room",
+                "ja": "住む部屋",
+                "zh-Hant": "房間"
+              },
+              "kana": "へや"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "内見します",
+              "tappable": true,
+              "gloss": {
+                "en": "view a property",
+                "ja": "物件を見に行く",
+                "zh-Hant": "看房"
+              },
+              "kana": "ないけんします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I booked a viewing before deciding whether to rent.",
+          "ja": "借りるか決める前に内見を予約しました。",
+          "zh-Hant": "決定是否租房前，我預約了看房。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "booked",
+              "tappable": true,
+              "gloss": {
+                "en": "made an appointment",
+                "ja": "予約した",
+                "zh-Hant": "預約了"
+              }
+            },
+            {
+              "text": " a ",
+              "tappable": false
+            },
+            {
+              "text": "viewing",
+              "tappable": true,
+              "gloss": {
+                "en": "property visit",
+                "ja": "内見",
+                "zh-Hant": "看房"
+              }
+            },
+            {
+              "text": " before ",
+              "tappable": false
+            },
+            {
+              "text": "deciding whether to rent",
+              "tappable": true,
+              "gloss": {
+                "en": "deciding whether to rent",
+                "ja": "借りるか決める",
+                "zh-Hant": "決定是否租房"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "借りる",
+              "tappable": true,
+              "gloss": {
+                "en": "rent",
+                "ja": "賃借する",
+                "zh-Hant": "租"
+              },
+              "kana": "かりる"
+            },
+            {
+              "text": "か",
+              "tappable": false
+            },
+            {
+              "text": "決める",
+              "tappable": true,
+              "gloss": {
+                "en": "decide",
+                "ja": "判断する",
+                "zh-Hant": "決定"
+              },
+              "kana": "きめる"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "内見",
+              "tappable": true,
+              "gloss": {
+                "en": "property viewing",
+                "ja": "物件を見に行くこと",
+                "zh-Hant": "看房"
+              },
+              "kana": "ないけん"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "予約しました",
+              "tappable": true,
+              "gloss": {
+                "en": "booked",
+                "ja": "事前に申し込んだ",
+                "zh-Hant": "預約了"
+              },
+              "kana": "よやくしました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "real-estate-agent.viewing",
+        "scene_sha256": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+        "phrasings": [
+          "内見に行きますか。",
+          "お部屋を見に行きますか。",
+          "内見をご希望ですか。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "limitations": [
+        "有限日文詞頭子字串查無命中，非完整語義去重",
+        "語義匹配、母語、CEFR、圖片音訊與權利待審",
+        "僅答後候選；不代表已完成實際操作或 App 支援"
+      ]
+    }
+  ]
+}

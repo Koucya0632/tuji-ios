@@ -1,0 +1,116 @@
+{
+  "before_sha256": "c21855962086113fd759fb11c8c51b8ebdfd32c17388a15e0877028a5b66a721",
+  "after_sha256": "262d43505945913f04b2875de9fc4e7a53adc732f43de9caa19836e779d50614",
+  "sidecar_before_sha256": "d08d7c7bad8e14cc85c60a09c9a145e9b8deee6011a68bd0da5ef96d30fc7f62",
+  "sidecar_after_sha256": "ec1119bb9122d96840e75dcfabe14c1778d6d8e25cc6d5b90cb14c1deca99e43",
+  "sources": {
+    "fixture.json": "ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b",
+    "mobile-page.html": "88916eeb0129efcfe4146560849d16756cadcc5c2069ba791693e774dc45ea18",
+    "scene-before.json": "c21855962086113fd759fb11c8c51b8ebdfd32c17388a15e0877028a5b66a721",
+    "ios.patch": "7e2abe4d1c6e7b5217c5e8cee798abfc76885410d109e9ce8541fb382f59395f",
+    "sidecar-before.json": "d08d7c7bad8e14cc85c60a09c9a145e9b8deee6011a68bd0da5ef96d30fc7f62",
+    "mobile-assets.json": "f72dacb60e05fbe6a79bea7743a78d46e652ab2a898443c96721890071f88ea0",
+    "validator.mjs": "7e6ca4fabc3755f9fea4e2da6260b2204a419981107de09a2b1079681050e805",
+    "payment-page.html": "a39ea31ae0caa50ab31de6c1e1b44e60ae0f9c2d1ee59fd2a2714c0a5d08364a",
+    "android.patch": "33fd7fd5e1bfafc9a9407c51f11fd3628f08c8726e7b5db246436e07fb79893a",
+    "contract.json": "c5c244a806dd905ad40e2e7c4007e4f724ef119ab525aab14e8ab2cb818343ae"
+  },
+  "original_receipt_sha256": "b17cb29f96b9daacec12135cebab4d6f6e3d43e651eea4974d33bd48d86f4576",
+  "mobile_decision_sha256": "bec3392345b168522a3a0da4fcec05948bd70eef6059634aa6b54f3a1f89d3f9",
+  "question_ids": [
+    "au-supermarket-self-checkout.loyalty",
+    "au-supermarket-self-checkout.bagging",
+    "au-supermarket-self-checkout.unexpected",
+    "au-supermarket-self-checkout.bags",
+    "au-supermarket-self-checkout.payment"
+  ],
+  "choice_orders": {
+    "au-supermarket-self-checkout.loyalty.1": [
+      "a",
+      "b",
+      "c"
+    ],
+    "au-supermarket-self-checkout.loyalty.2": [
+      "b",
+      "c",
+      "a"
+    ],
+    "au-supermarket-self-checkout.loyalty.3": [
+      "c",
+      "a",
+      "b"
+    ],
+    "au-supermarket-self-checkout.bagging.1": [
+      "b",
+      "c",
+      "a"
+    ],
+    "au-supermarket-self-checkout.bagging.2": [
+      "c",
+      "a",
+      "b"
+    ],
+    "au-supermarket-self-checkout.bagging.3": [
+      "a",
+      "b",
+      "c"
+    ],
+    "au-supermarket-self-checkout.unexpected.1": [
+      "c",
+      "a",
+      "b"
+    ],
+    "au-supermarket-self-checkout.unexpected.2": [
+      "a",
+      "b",
+      "c"
+    ],
+    "au-supermarket-self-checkout.unexpected.3": [
+      "b",
+      "c",
+      "a"
+    ],
+    "au-supermarket-self-checkout.bags.1": [
+      "a",
+      "b",
+      "c"
+    ],
+    "au-supermarket-self-checkout.bags.2": [
+      "b",
+      "c",
+      "a"
+    ],
+    "au-supermarket-self-checkout.bags.3": [
+      "c",
+      "a",
+      "b"
+    ],
+    "au-supermarket-self-checkout.payment.1": [
+      "b",
+      "c",
+      "a"
+    ],
+    "au-supermarket-self-checkout.payment.2": [
+      "c",
+      "a",
+      "b"
+    ],
+    "au-supermarket-self-checkout.payment.3": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "audio_sha256": {
+    "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816.mp3": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+    "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1.mp3": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+    "au-supermarket-self-checkout.help.p1.mp3": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+    "au-supermarket-self-checkout.help.p2.mp3": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+    "au-supermarket-self-checkout.help.p3.mp3": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+    "au-supermarket-self-checkout.help.response.mp3": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+    "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da.mp3": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da"
+  },
+  "screenshot_provenance": "original 88 PNG bytes rehashed against all 44 decisions in source workspace, not copied; independent offline image recheck unavailable",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

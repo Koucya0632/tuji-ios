@@ -1,0 +1,54 @@
+shift-requests.submit.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.submit.draft-p1: speed must be one of normal | fast, got undefined
+shift-requests.submit.draft-p1: ambience must be true or false
+shift-requests.submit.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.submit.draft-p2: speed must be one of normal | fast, got undefined
+shift-requests.submit.draft-p2: ambience must be true or false
+shift-requests.submit.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.submit: wordIds must be an array
+shift-requests.day.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.day.draft-p1: speed must be one of normal | fast, got undefined
+shift-requests.day.draft-p1: ambience must be true or false
+shift-requests.day.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.day.draft-p2: speed must be one of normal | fast, got undefined
+shift-requests.day.draft-p2: ambience must be true or false
+shift-requests.day.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.day: wordIds must be an array
+shift-requests.cover.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.cover.draft-p1: speed must be one of normal | fast, got undefined
+shift-requests.cover.draft-p1: ambience must be true or false
+shift-requests.cover.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.cover.draft-p2: speed must be one of normal | fast, got undefined
+shift-requests.cover.draft-p2: ambience must be true or false
+shift-requests.cover.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.cover: wordIds must be an array
+shift-requests.advance.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.advance.draft-p1: speed must be one of normal | fast, got undefined
+shift-requests.advance.draft-p1: ambience must be true or false
+shift-requests.advance.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.advance.draft-p2: speed must be one of normal | fast, got undefined
+shift-requests.advance.draft-p2: ambience must be true or false
+shift-requests.advance.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.advance: wordIds must be an array
+shift-requests.phone.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.phone.draft-p1: speed must be one of normal | fast, got undefined
+shift-requests.phone.draft-p1: ambience must be true or false
+shift-requests.phone.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.phone.draft-p2: speed must be one of normal | fast, got undefined
+shift-requests.phone.draft-p2: ambience must be true or false
+shift-requests.phone.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.phone: wordIds must be an array
+shift-requests.roster.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.roster.draft-p1: speed must be one of normal | fast, got undefined
+shift-requests.roster.draft-p1: ambience must be true or false
+shift-requests.roster.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.roster.draft-p2: speed must be one of normal | fast, got undefined
+shift-requests.roster.draft-p2: ambience must be true or false
+shift-requests.roster.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+shift-requests.roster: wordIds must be an array
+shift-requests.read-roster: needs at least 3 phrasings, has 0
+shift-requests.read-roster: needs exactly 1 first phrasing, has 0
+shift-requests.read-roster: needs at least 2 review phrasings, has 0
+shift-requests.read-roster: needs a review phrasing with speed fast and ambience true
+shift-requests.read-roster: response.text is empty
+shift-requests.read-roster: wordIds must be an array

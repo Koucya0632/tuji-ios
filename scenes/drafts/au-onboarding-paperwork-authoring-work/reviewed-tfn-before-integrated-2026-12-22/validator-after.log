@@ -1,0 +1,14 @@
+format-only: referenced audio files are not checked; not suitable for publication
+au-onboarding-paperwork.declaration: wordIds must be an array
+au-onboarding-paperwork.super.draft-new-228e92cf37b1: role must be one of first | review, got undefined
+au-onboarding-paperwork.super.draft-new-228e92cf37b1: speaker must be one of clerk | staff | register | screen | lifeguard | customer | manager | supervisor | guest | tutor | headTenant | coworker | stationStaff | driver | announcement | teacher | seniorColleague, got undefined
+au-onboarding-paperwork.super.draft-new-228e92cf37b1: speed must be one of normal | fast, got undefined
+au-onboarding-paperwork.super.draft-new-228e92cf37b1: ambience must be true or false
+au-onboarding-paperwork.super.draft-new-228e92cf37b1: text, voice and audio must be all set or all null
+au-onboarding-paperwork.super.draft-new-228e92cf37b1: a listening phrasing needs text, voice and audio
+au-onboarding-paperwork.super: needs at least 2 review phrasings, has 1
+au-onboarding-paperwork.super: needs a review phrasing with speed fast and ambience true
+au-onboarding-paperwork.super: wordIds must be an array
+au-onboarding-paperwork.bank-details: wordIds must be an array
+au-onboarding-paperwork.emergency: wordIds must be an array
+au-onboarding-paperwork.pay-cycle: wordIds must be an array

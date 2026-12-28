@@ -1,0 +1,48 @@
+{
+  "description": "Review-only candidates; kana input is a pronunciation cue, not proof of audible output. No subjective or native listening performed.",
+  "source_draft_sha256": "584079201e6bd31070d9c24b47fbab123a335d1e1000192e12d8901bbdd6e762",
+  "source_audio_manifest_sha256": "f24173736b06fba5f4e0a7c15a605fc981cffdf8a300a2a763fdc22ec973c2a1",
+  "jobs": [
+    {
+      "id": "move-02-p1",
+      "display_text": "在留カードを見せてください。",
+      "synthesis_text": "ざいりゅうカードを見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "requested_speaking_rate": 1.0,
+      "file": "move-02-p1-kana-dry.mp3",
+      "sha256": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+      "duration_seconds": 2.496,
+      "ambience": false
+    },
+    {
+      "id": "move-02-p2",
+      "display_text": "在留カードをお願いします。",
+      "synthesis_text": "ざいりゅうカードをお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "requested_speaking_rate": 1.0,
+      "file": "move-02-p2-kana-dry.mp3",
+      "sha256": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+      "duration_seconds": 1.728,
+      "ambience": false
+    },
+    {
+      "id": "move-02-p3",
+      "display_text": "在留カードをお預かりできますか。",
+      "synthesis_text": "ざいりゅうカードをお預かりできますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "requested_speaking_rate": 1.25,
+      "file": "move-02-p3-kana-dry.mp3",
+      "sha256": "c0aa3c7cfd6255bb9e02ec8ba3d76ef28b8e705071dbdd8ff219795936dcf5ac",
+      "duration_seconds": 2.448,
+      "ambience": false
+    }
+  ],
+  "p3_fast_comparison": {
+    "file": "move-02-p3-kana-fast.mp3",
+    "derived_from": "move-02-p3-kana-dry.mp3",
+    "filter": "atempo=1.25",
+    "sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7",
+    "duration_seconds": 1.958208,
+    "ambience": false
+  }
+}

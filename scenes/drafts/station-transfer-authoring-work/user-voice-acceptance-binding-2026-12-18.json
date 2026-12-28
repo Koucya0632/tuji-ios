@@ -1,0 +1,115 @@
+{
+  "status": "user_accepted_specified_dry_candidates_only",
+  "releaseable": false,
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "interactive_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "limitations": [
+    "p3 mix pending",
+    "native language review pending",
+    "rights pending",
+    "formal schema and integration pending",
+    "previous accepted original voice scope preserved; no replacement performed"
+  ],
+  "items": [
+    {
+      "id": "station-transfer.platform.p2",
+      "question_id": "station-transfer.platform",
+      "phrasing": "p2",
+      "audio": "review-voice-additional-2026-12-17/audio/station-transfer.platform.p2.new-kore.mp3",
+      "audio_sha256": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b",
+      "package_manifest": "review-voice-additional-2026-12-17/manifest.json",
+      "package_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "review_item_source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f"
+    },
+    {
+      "id": "station-transfer.platform.p3",
+      "question_id": "station-transfer.platform",
+      "phrasing": "p3",
+      "audio": "review-voice-additional-2026-12-17/audio/station-transfer.platform.p3.new-kore.mp3",
+      "audio_sha256": "27c9ca4c1a2a9d71f5dfc69c2e753b090694ef830c9eb6edf42ce9bf0382e272",
+      "package_manifest": "review-voice-additional-2026-12-17/manifest.json",
+      "package_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "review_item_source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f"
+    },
+    {
+      "id": "station-transfer.stops-here.p2",
+      "question_id": "station-transfer.stops-here",
+      "phrasing": "p2",
+      "audio": "review-voice-additional-2026-12-17/audio/station-transfer.stops-here.p2.new-kore.mp3",
+      "audio_sha256": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f",
+      "package_manifest": "review-voice-additional-2026-12-17/manifest.json",
+      "package_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "review_item_source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f"
+    },
+    {
+      "id": "station-transfer.stops-here.p3",
+      "question_id": "station-transfer.stops-here",
+      "phrasing": "p3",
+      "audio": "review-voice-additional-2026-12-17/audio/station-transfer.stops-here.p3.new-kore.mp3",
+      "audio_sha256": "443b061a6b0d73fbab31f1345139a008e0c7b4f3b26a0aa8e9f471de4df7ed9e",
+      "package_manifest": "review-voice-additional-2026-12-17/manifest.json",
+      "package_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "review_item_source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f"
+    },
+    {
+      "id": "station-transfer.transfer-station.p2",
+      "question_id": "station-transfer.transfer-station",
+      "phrasing": "p2",
+      "audio": "review-voice-additional-2026-12-17/audio/station-transfer.transfer-station.p2.new-kore.mp3",
+      "audio_sha256": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3",
+      "package_manifest": "review-voice-additional-2026-12-17/manifest.json",
+      "package_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "review_item_source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f"
+    },
+    {
+      "id": "station-transfer.transfer-station.p3",
+      "question_id": "station-transfer.transfer-station",
+      "phrasing": "p3",
+      "audio": "review-voice-additional-2026-12-17/audio/station-transfer.transfer-station.p3.new-kore.mp3",
+      "audio_sha256": "cc8f68c870355e33a57b8462defaa2cffad3df2bda3e96c192f8cdb6e4de2535",
+      "package_manifest": "review-voice-additional-2026-12-17/manifest.json",
+      "package_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+      "review_item_source_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f"
+    },
+    {
+      "id": "station-transfer.destination.p2",
+      "question_id": "station-transfer.destination",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/station-transfer.destination.p2.new-kore.mp3",
+      "audio_sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "review_item_source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36"
+    },
+    {
+      "id": "station-transfer.destination.p3",
+      "question_id": "station-transfer.destination",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/station-transfer.destination.p3.new-kore.mp3",
+      "audio_sha256": "d309dcda26b080b672966aea9317bbe05dcda0c2b4db0cc3113e22056f21071e",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "review_item_source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36"
+    },
+    {
+      "id": "station-transfer.gate.p2",
+      "question_id": "station-transfer.gate",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/station-transfer.gate.p2.new-kore.mp3",
+      "audio_sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "review_item_source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36"
+    },
+    {
+      "id": "station-transfer.gate.p3",
+      "question_id": "station-transfer.gate",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/station-transfer.gate.p3.new-kore.mp3",
+      "audio_sha256": "90405f4a393c8aa1f94f798236f0efe00d7e0e833dcc92f0e8a306b7ed29f068",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+      "review_item_source_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36"
+    }
+  ]
+}

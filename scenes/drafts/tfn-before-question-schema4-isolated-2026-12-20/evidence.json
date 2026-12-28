@@ -1,0 +1,46 @@
+{
+  "status": "isolated candidate; pending independent review; not releaseable",
+  "question_id": "au-onboarding-paperwork.tfn",
+  "source_scene": "../au-onboarding-paperwork-authoring-work/scene-working.json",
+  "source_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+  "accepted_candidate": "../au-onboarding-paperwork-authoring-work/tfn-started-work-proposal-2026-12-18/candidate.json",
+  "accepted_candidate_sha256": "8eb6d88cf974407a119134da22b6b548ad7d66b8cfe54e08d136ec5a54e029c8",
+  "acceptance_evidence": "../accepted-four-content-integration-2026-12-18/evidence.json",
+  "acceptance_evidence_sha256": "fd982af8729452b2744fb44c98bd6f9beada594ac6d6b6b5e1fc79981a53aea5",
+  "decision_overview": "../review-hub-current/index.html",
+  "decision_overview_sha256": "59ef7fc9a83b82c46fe455156b05ce65cbc26d23928d9966e93a799f2adc6469",
+  "original_review_page": "../health-tfn-review-2026-12-18/index.html",
+  "original_review_page_sha256": "cbe4051d8e717c674574291ed1d5380c1b9a9e179212e7f4a2a876d8e7f07fbc",
+  "source_copy_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+  "candidate_sha256": "a1e0759c6cdf23844312e62df57e8e4d717b96ab398388260e96cb774ed7eb68",
+  "validator_sha256": "4839d6f8a01676ebf9cc16e64a0219202224ac91803ab029c70df999c02673e9",
+  "validator_results": {
+    "before": {
+      "exit": 1,
+      "lines": 30
+    },
+    "after": {
+      "exit": 1,
+      "lines": 31
+    }
+  },
+  "changes": [
+    "schemaVersion: 3 -> 4",
+    "au-onboarding-paperwork.tfn.beforeQuestion = exact source goal"
+  ],
+  "reverse_json_equality": true,
+  "tfn_question_matches_accepted_candidate_exactly": true,
+  "phrasing_texts": [
+    "Could you provide your tax file number?",
+    "Can I have your TFN, please?",
+    "Please give us your tax file number."
+  ],
+  "correct_choice": {
+    "id": "a",
+    "correct": true,
+    "text": {
+      "zh-Hant": "提供稅務檔案號碼",
+      "zh-Hans": "提供税务档案号码"
+    }
+  }
+}

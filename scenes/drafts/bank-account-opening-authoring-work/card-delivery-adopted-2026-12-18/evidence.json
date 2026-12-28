@@ -1,0 +1,31 @@
+{
+  "decision": "使用者明確：銀行寄卡用語按你的建議處理",
+  "candidate_sha256": "a073d9d9c59915be9892b62152613f19114779227ffc9b9c0870a714dcd45b5d",
+  "p3_acceptance_sha256": "4c9150368516cd3bc183687c90b5c3c50ddeedf78185ad7afca446c7f93914f6",
+  "japanese_interface": {
+    "old_accepted": "カードは登録住所に郵送される",
+    "new_user_selected": "カードは登録住所に届けられる",
+    "new_feedback": "この例ではカードは登録住所に届けられます。実際は銀行の案内を確認してください。",
+    "status": "schema 無日文選項；保留原版及新決定，尚未接入 UI"
+  },
+  "role": "p1 first/p2p3 review 內容提案，非來源或用戶指定；p1 清晰度未逐段聽審，母語及權利待核",
+  "scope": "固定現居地址等於登記地址，p1明示郵寄，p2/p3僅送達；保留音檔與既有 p3 接受範圍，未擴 App",
+  "versions": [
+    {
+      "path": "scene-working.json",
+      "before_sha256": "84d79d3a1f9481c24f0c03300d65d32b36882c03d0d051742ab9bce14fcf9f82",
+      "after_sha256": "e833fc99a0916fdc9ba681022d90f6c2c852578c3792083a7dd54755051f5187",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "reversible": true
+    },
+    {
+      "path": "accepted-p2-isolated-2026-12-18/scene-working.json",
+      "before_sha256": "061e92a37308e8251a5d216aae69df518e32e7826954f64afa802792324fe749",
+      "after_sha256": "1534df6bcf0c8e5021dbd4001f3252a9ef21dcbeca31444a7c0326675856644d",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "reversible": true
+    }
+  ]
+}

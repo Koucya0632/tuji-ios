@@ -1,0 +1,63 @@
+{
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+  "before_scene_sha256": "bc7bc26c620d55be180ca2c2166696bb97c69b063bfa7c8ce6a2fa3c6a47c773",
+  "after_scene_sha256": "41dab73b7daef96e6e89262a87a1b03609173c22c98cc738705fb8f94380bb64",
+  "records": [
+    {
+      "question_id": "restaurant-waitlist.party-size",
+      "prior_phrasing": {
+        "id": "restaurant-waitlist.party-size.p2",
+        "role": "review",
+        "text": "お客様は何名様ですか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "speaker": "clerk",
+        "audio": "restaurant-waitlist.party-size.p2.mp3"
+      },
+      "prior_audio_sha256": "8b6510ac573e4b86b8343ebd33a63e893e2c5703f6cd6161e3086910c11001a7",
+      "new_id_proposal": "restaurant-waitlist.party-size.accepted-kore-p2",
+      "new_voice": "ja-JP-Chirp3-HD-Kore",
+      "new_audio_sha256": "7c3e77592c74ffef01f418f113080b3d1a2152384fec67f4a0b09ff61f59bf12"
+    },
+    {
+      "question_id": "restaurant-waitlist.reservation",
+      "prior_phrasing": {
+        "id": "restaurant-waitlist.reservation.p2",
+        "role": "review",
+        "text": "ご予約されていますか。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "speaker": "clerk",
+        "audio": "restaurant-waitlist.reservation.p2.mp3"
+      },
+      "prior_audio_sha256": "7e3d19370433a92b04c8ee5d6c86fe1a0293017bc39e9a6fb86d378bfb9c4a11",
+      "new_id_proposal": "restaurant-waitlist.reservation.accepted-kore-p2",
+      "new_voice": "ja-JP-Chirp3-HD-Kore",
+      "new_audio_sha256": "b1e84beab76b84b967fb665107db8bdc3db64b75c8d3268456dd82362c445044"
+    },
+    {
+      "question_id": "restaurant-waitlist.write-name",
+      "prior_phrasing": {
+        "id": "restaurant-waitlist.write-name.p2",
+        "role": "review",
+        "text": "お名前をこちらに書いてください。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "speaker": "clerk",
+        "audio": "restaurant-waitlist.write-name.p2.mp3"
+      },
+      "prior_audio_sha256": "ed7696bde9dffeb600644994dd1a32ed3ac19c6d5b7b3d75d32354948ac331b9",
+      "new_id_proposal": "restaurant-waitlist.write-name.accepted-kore-p2",
+      "new_voice": "ja-JP-Chirp3-HD-Kore",
+      "new_audio_sha256": "b0b0effcdba4b5b09276a6fa159af091f791d97b78dc22b9267745faa28223b4"
+    }
+  ],
+  "limitations": "新 ID 為提案；usedPhrasingIds 進度相容需驗。p3 未變，素材權利、母語、App 均未驗。"
+}

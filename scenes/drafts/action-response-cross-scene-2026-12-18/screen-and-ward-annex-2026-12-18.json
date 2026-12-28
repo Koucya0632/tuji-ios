@@ -1,0 +1,138 @@
+{
+  "status": "isolated handoff; independent review pending",
+  "scenes": [
+    {
+      "scene": "ic-card-top-up",
+      "scene_sha256": "8057591727bb14b4c6f93c2673cd28fc366b29ac0f7f2d4e9d9211d6b1f2d985",
+      "sidecar_sha256": "80b9f5aec54aae9f0c9093a5e5d0f85e46316d9fe4433cdad058e4079130d020",
+      "normalized_sha256": "fa22b264ea0dacfc0b9c3eb3f562d0d812823a244ab214f6b8f69ce5dec98178",
+      "questions": [
+        {
+          "question_id": "ic-card-top-up.topup-01",
+          "kind": "screen",
+          "correct_choice": "選畫面中的加值鍵"
+        },
+        {
+          "question_id": "ic-card-top-up.topup-02",
+          "kind": "screen",
+          "correct_choice": "選 1,000 円"
+        },
+        {
+          "question_id": "ic-card-top-up.topup-03",
+          "kind": "screen",
+          "correct_choice": "放入 1,000 円紙鈔"
+        },
+        {
+          "question_id": "ic-card-top-up.topup-04",
+          "kind": "screen",
+          "correct_choice": "取卡"
+        },
+        {
+          "question_id": "ic-card-top-up.topup-05",
+          "kind": "screen",
+          "correct_choice": "1,500 円"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 42,
+      "explicit_empty_errors": [
+        "ic-card-top-up.topup-01",
+        "ic-card-top-up.topup-02",
+        "ic-card-top-up.topup-03",
+        "ic-card-top-up.topup-04",
+        "ic-card-top-up.topup-05"
+      ]
+    },
+    {
+      "scene": "au-supermarket-self-checkout",
+      "scene_sha256": "c21855962086113fd759fb11c8c51b8ebdfd32c17388a15e0877028a5b66a721",
+      "sidecar_sha256": "d08d7c7bad8e14cc85c60a09c9a145e9b8deee6011a68bd0da5ef96d30fc7f62",
+      "normalized_sha256": "6b1864c6c8278a912a2aabd68144e82fb4e3a9e13c808449d500ab2fe98d978d",
+      "questions": [
+        {
+          "question_id": "au-supermarket-self-checkout.loyalty",
+          "kind": "screen",
+          "correct_choice": "掃描會員卡或略過"
+        },
+        {
+          "question_id": "au-supermarket-self-checkout.bagging",
+          "kind": "screen",
+          "correct_choice": "把商品放到裝袋區"
+        },
+        {
+          "question_id": "au-supermarket-self-checkout.unexpected",
+          "kind": "screen",
+          "correct_choice": "等待店員協助"
+        },
+        {
+          "question_id": "au-supermarket-self-checkout.bags",
+          "kind": "screen",
+          "correct_choice": "選擇已使用的袋子數量"
+        },
+        {
+          "question_id": "au-supermarket-self-checkout.payment",
+          "kind": "screen",
+          "correct_choice": "選擇付款方式"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 31,
+      "explicit_empty_errors": [
+        "au-supermarket-self-checkout.loyalty",
+        "au-supermarket-self-checkout.bagging",
+        "au-supermarket-self-checkout.unexpected",
+        "au-supermarket-self-checkout.bags",
+        "au-supermarket-self-checkout.payment"
+      ]
+    },
+    {
+      "scene": "shift-requests",
+      "scene_sha256": "c80fc83ed1506963eb37979d44429b868132ac0252e9cb5a21d8b17171a49cc6",
+      "sidecar_sha256": "e22ef5f8e90ac0010c558e8b88dcee50955099366961c50a1f0e3365314aab8a",
+      "normalized_sha256": "a628d448e19905790fc71fe10a889f857840cd489016556174a0db8094782b32",
+      "questions": [
+        {
+          "question_id": "shift-requests.read-roster",
+          "kind": "screen",
+          "correct_choice": "17:00"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 54,
+      "explicit_empty_errors": [
+        "shift-requests.read-roster"
+      ]
+    },
+    {
+      "scene": "ward-office-move-in",
+      "scene_sha256": "6e55d1de4793a1b4658e7a174c0cc142532a5972abe5d3bb3655f1ebb24f21d3",
+      "sidecar_sha256": "6b563edb14372b6a10b16f0add06d9b308beb24358da11de583e2f2ca87d83c7",
+      "normalized_sha256": "50b4b6bf96086fceec121cb9e0eb1a4a5f6640b34645c2479d542865666d67c0",
+      "questions": [
+        {
+          "question_id": "ward-office-move-in.move-03",
+          "kind": "listening",
+          "correct_choice": "填寫新住址"
+        }
+      ],
+      "validator_exit": 1,
+      "validator_lines": 65,
+      "explicit_empty_errors": [
+        "ward-office-move-in.move-03"
+      ]
+    }
+  ],
+  "classification": {
+    "ic-card-top-up.topup-01": "無聲畫面，選加值鍵；來源為靜態畫面及位置映射，不宣稱可操作",
+    "ic-card-top-up.topup-02": "無聲畫面，選 1000 円；虛構例",
+    "ic-card-top-up.topup-03": "無聲畫面，題意放入紙鈔；不發生真實交易",
+    "ic-card-top-up.topup-04": "無聲畫面，題意取卡；題前防洩答待驗",
+    "ic-card-top-up.topup-05": "無聲畫面，讀取餘額；非口頭回應或實際餘額",
+    "au-supermarket-self-checkout.*": "五題來源 response.presentation=none，畫面題意包括掃卡、放物、等協助、選袋數及付款；不能把 none 改稱動作回應。畫面、按鈕及實際 UI 仍待接線。",
+    "shift-requests.read-roster": "無聲畫面選擇 17:00；來源 short_response 是答案，不證口說或實際操作",
+    "ward-office-move-in.move-03": "題級已收之答後狀態為模擬填入虛構地址、無資料提交；spoken_response=null，非口語回應"
+  },
+  "receipt_scope": "各題來源及題版以固定 normalized 與側車為準；既有題級/畫面收件不擴為逐語、實際 UI、音訊或素材權利採用。",
+  "validator_log_sha256": "72ef836751ed6c0c6649d66fb20fd7951c995771c971c0022a85e268f3afc044",
+  "limitations": "保留 guard，不填虛構回應；未執行真交易、改 app、修改音訊，答後時序/防洩答與無障礙待驗。"
+}

@@ -1,0 +1,238 @@
+{
+  "clips": [
+    {
+      "id": "restaurant-waitlist.party-size.p1",
+      "text": "何名様ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.party-size.p1.mp3",
+      "candidate_file": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789.mp3",
+      "working_file": "restaurant-waitlist.party-size.p1.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.party-size.p2",
+      "text": "お客様は何名様ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "8b6510ac573e4b86b8343ebd33a63e893e2c5703f6cd6161e3086910c11001a7",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.party-size.p2.mp3",
+      "candidate_file": "8b6510ac573e4b86b8343ebd33a63e893e2c5703f6cd6161e3086910c11001a7.mp3",
+      "working_file": "restaurant-waitlist.party-size.p2.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.party-size.p3",
+      "text": "ご来店は何名様でしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "c8e3840c4bbe7a43e8cf9e5238956b1c62fe7a5edeb7a3e1d6326d350d688f19",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/restaurant-waitlist.party-size.p3.mix.mp3",
+      "candidate_file": "c8e3840c4bbe7a43e8cf9e5238956b1c62fe7a5edeb7a3e1d6326d350d688f19.mp3",
+      "working_file": "restaurant-waitlist.party-size.p3.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.party-size.response",
+      "text": "二人です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "fd64a986313212e04e1cfc393534352c2a52ee263e414afae9501d7f6b5e4d57",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.party-size.response.mp3",
+      "candidate_file": "fd64a986313212e04e1cfc393534352c2a52ee263e414afae9501d7f6b5e4d57.mp3",
+      "working_file": "restaurant-waitlist.party-size.response.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p1",
+      "text": "ご予約はありますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "48859fa2f482172de115be86536d5ba43395592b846396f704dedef794453534",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.reservation.p1.mp3",
+      "candidate_file": "48859fa2f482172de115be86536d5ba43395592b846396f704dedef794453534.mp3",
+      "working_file": "restaurant-waitlist.reservation.p1.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p2",
+      "text": "ご予約されていますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "7e3d19370433a92b04c8ee5d6c86fe1a0293017bc39e9a6fb86d378bfb9c4a11",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.reservation.p2.mp3",
+      "candidate_file": "7e3d19370433a92b04c8ee5d6c86fe1a0293017bc39e9a6fb86d378bfb9c4a11.mp3",
+      "working_file": "restaurant-waitlist.reservation.p2.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.p3",
+      "text": "ご予約のお客様でしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "f59531ee749f60bf5303bd9361c980bde7667635b08052a08b7f7ace48f49bed",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/restaurant-waitlist.reservation.p3.mix.mp3",
+      "candidate_file": "f59531ee749f60bf5303bd9361c980bde7667635b08052a08b7f7ace48f49bed.mp3",
+      "working_file": "restaurant-waitlist.reservation.p3.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.reservation.response",
+      "text": "予約していません。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "d1a8b8b16d7e78c061e56cf1d4d54f34e92882ac815d4b44fdb45ddd2ab34699",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.reservation.response.mp3",
+      "candidate_file": "d1a8b8b16d7e78c061e56cf1d4d54f34e92882ac815d4b44fdb45ddd2ab34699.mp3",
+      "working_file": "restaurant-waitlist.reservation.response.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p1",
+      "text": "こちらにお名前をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "603fdfec2f826649574f95a8f105976d0228a36b471ea701e912b56f8cae576d",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.write-name.p1.mp3",
+      "candidate_file": "603fdfec2f826649574f95a8f105976d0228a36b471ea701e912b56f8cae576d.mp3",
+      "working_file": "restaurant-waitlist.write-name.p1.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p2",
+      "text": "お名前をこちらに書いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "ed7696bde9dffeb600644994dd1a32ed3ac19c6d5b7b3d75d32354948ac331b9",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.write-name.p2.mp3",
+      "candidate_file": "ed7696bde9dffeb600644994dd1a32ed3ac19c6d5b7b3d75d32354948ac331b9.mp3",
+      "working_file": "restaurant-waitlist.write-name.p2.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.p3",
+      "text": "こちらの用紙にお名前をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "a5988e6ae6bead04823029fff494b88f66e2bb2e414003f7575cf6c1751b0fd0",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/restaurant-waitlist.write-name.p3.mix.mp3",
+      "candidate_file": "a5988e6ae6bead04823029fff494b88f66e2bb2e414003f7575cf6c1751b0fd0.mp3",
+      "working_file": "restaurant-waitlist.write-name.p3.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.write-name.response",
+      "text": "はい、書きます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "80d6b2f64132d2c4d53c97206b40d139e54d5278add76688856a37552df1de0f",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.write-name.response.mp3",
+      "candidate_file": "80d6b2f64132d2c4d53c97206b40d139e54d5278add76688856a37552df1de0f.mp3",
+      "working_file": "restaurant-waitlist.write-name.response.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.estimated-wait.p1",
+      "text": "２０分ほどお待ちいただきます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "003679be08a62f97a5b1e20de4f8b74d19838bd963c824d2e110b2fc38f83431",
+      "source": "scenes-three-audiences/twenty-minutes-review-2026-12-02/audio/p1-A.mp3",
+      "candidate_file": "003679be08a62f97a5b1e20de4f8b74d19838bd963c824d2e110b2fc38f83431.mp3",
+      "working_file": "restaurant-waitlist.estimated-wait.p1.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.estimated-wait.p2",
+      "text": "お待ち時間は２０分くらいです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "f8f698885461642cddfbc5a9a66850a5988aec17cbe1bd15af95c47a69782d60",
+      "source": "scenes-three-audiences/twenty-minutes-review-2026-12-02/audio/p2-A.mp3",
+      "candidate_file": "f8f698885461642cddfbc5a9a66850a5988aec17cbe1bd15af95c47a69782d60.mp3",
+      "working_file": "restaurant-waitlist.estimated-wait.p2.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.estimated-wait.p3",
+      "text": "２０分程度お待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "52391dd7e2e48bbb3508204d01fec5ebc5d1f8c951d5289b7e9f914ba6298ef3",
+      "source": "scenes-three-audiences/twenty-minutes-review-2026-12-02/audio/p3-A.mp3",
+      "candidate_file": "52391dd7e2e48bbb3508204d01fec5ebc5d1f8c951d5289b7e9f914ba6298ef3.mp3",
+      "working_file": "restaurant-waitlist.estimated-wait.p3.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.estimated-wait.response",
+      "text": "２０分くらいですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "1bcf2bf0dcaf380054738d8e138e2a24f2ff9d69230af834fdccae5061dbd530",
+      "source": "scenes-three-audiences/twenty-minutes-review-2026-12-02/audio/response-A.mp3",
+      "candidate_file": "1bcf2bf0dcaf380054738d8e138e2a24f2ff9d69230af834fdccae5061dbd530.mp3",
+      "working_file": "restaurant-waitlist.estimated-wait.response.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.stay-nearby.p1",
+      "text": "お呼びするまで、店の入口付近でお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "bc31d2f8a1d1f28063a4b1bd2b3092fbf67d36aa31b4a7b68c479fc29c9f3eec",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.stay-nearby.p1.mp3",
+      "candidate_file": "bc31d2f8a1d1f28063a4b1bd2b3092fbf67d36aa31b4a7b68c479fc29c9f3eec.mp3",
+      "working_file": "restaurant-waitlist.stay-nearby.p1.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.stay-nearby.p2",
+      "text": "番号をお呼びするまで、お店の入口の近くでお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "5391289484bcd85407e69e8af8885522f55db6f7e946300e9f495cd3b6ea283b",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.stay-nearby.p2.mp3",
+      "candidate_file": "5391289484bcd85407e69e8af8885522f55db6f7e946300e9f495cd3b6ea283b.mp3",
+      "working_file": "restaurant-waitlist.stay-nearby.p2.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.stay-nearby.p3",
+      "text": "店の入口のそばで、お呼びするまでお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "9ece9814f3022e5976874fd7b66438703c636976adb7bf682484eca129bf1e8d",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/restaurant-waitlist.stay-nearby.p3.mix.mp3",
+      "candidate_file": "9ece9814f3022e5976874fd7b66438703c636976adb7bf682484eca129bf1e8d.mp3",
+      "working_file": "restaurant-waitlist.stay-nearby.p3.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.stay-nearby.response",
+      "text": "ここで待ちます。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "790031e1d45fbec5f9909d0706cd07888ff9112ae4befc328a97fbfd55d6606a",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.stay-nearby.response.mp3",
+      "candidate_file": "790031e1d45fbec5f9909d0706cd07888ff9112ae4befc328a97fbfd55d6606a.mp3",
+      "working_file": "restaurant-waitlist.stay-nearby.response.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.counter-seat.p1",
+      "text": "カウンター席でもよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "1c74518be30f79aa3ab25ae174b7368271c863c33bd61982dd85305c57a2af72",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.counter-seat.p1.mp3",
+      "candidate_file": "1c74518be30f79aa3ab25ae174b7368271c863c33bd61982dd85305c57a2af72.mp3",
+      "working_file": "restaurant-waitlist.counter-seat.p1.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.counter-seat.p2",
+      "text": "カウンターのお席でも大丈夫ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "6cd462ba360b281ffaaff25eb6d29fc030dfd3c6e4cb846a815e2d7a2bf4ddd5",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.counter-seat.p2.mp3",
+      "candidate_file": "6cd462ba360b281ffaaff25eb6d29fc030dfd3c6e4cb846a815e2d7a2bf4ddd5.mp3",
+      "working_file": "restaurant-waitlist.counter-seat.p2.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.counter-seat.p3",
+      "text": "カウンター席でよろしいでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "8a91122589de73b172ff4382a09e496c4c72d7c140e33612d3c3804e2b31d929",
+      "source": "scenes-jp-travel-01/media-production-v1/audio/restaurant-waitlist.counter-seat.p3.mix.mp3",
+      "candidate_file": "8a91122589de73b172ff4382a09e496c4c72d7c140e33612d3c3804e2b31d929.mp3",
+      "working_file": "restaurant-waitlist.counter-seat.p3.mp3"
+    },
+    {
+      "id": "restaurant-waitlist.counter-seat.response",
+      "text": "カウンターで大丈夫です。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "8f007b864ac315f02d768b8f3308196a40ab7a7607fc6ee6b076dcadf469b1aa",
+      "source": "scenes-jp-travel-01/media-production-v1/normalized/restaurant-waitlist.counter-seat.response.mp3",
+      "candidate_file": "8f007b864ac315f02d768b8f3308196a40ab7a7607fc6ee6b076dcadf469b1aa.mp3",
+      "working_file": "restaurant-waitlist.counter-seat.response.mp3"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+  "versions": [
+    {
+      "working_file": "scene-working.json",
+      "prior_scene_sha256": "fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36",
+      "current_scene_sha256": "5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971",
+      "evidence": "response-audio-link-2026-12-18-evidence.json",
+      "evidence_sha256": "36d171353dedd63532b96008a7af930bb47da3607586ac7018d29c233beded18",
+      "reversal": "remove response.audio and response.voice only for listed question IDs; JSON serialize UTF-8, ensure_ascii=false, indent=2, trailing newline",
+      "question_ids": [
+        "first-shift.ask",
+        "first-shift.break",
+        "first-shift.clockin",
+        "first-shift.leaving",
+        "first-shift.locker",
+        "first-shift.observe",
+        "first-shift.uniform"
+      ],
+      "previous_sha256_verified_by_reversal": true
+    }
+  ],
+  "main_vs_p2_branch_differences": [],
+  "limitations": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+}

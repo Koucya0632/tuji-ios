@@ -1,0 +1,60 @@
+{
+  "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+  "versions": [
+    {
+      "working_file": "scene-working.json",
+      "prior_scene_sha256": "0d7d73f2ea5db302e22ebf0634b77f9c4566ef1aaa37d9fa6c6f6066ea8398fd",
+      "current_scene_sha256": "9a15631a971d5be9a65cf8be363eea1fc0b64ef1de9e13592c44b95b1c20d974",
+      "evidence": "response-audio-extra-2026-12-18-evidence.json",
+      "evidence_sha256": "b84d57b902a08750a7506ee3e5c8f86af812ac176849b00265e8de12ec614475",
+      "reversal": "remove response.audio and response.voice only for listed question IDs; JSON serialize UTF-8, ensure_ascii=false, indent=2, trailing newline",
+      "question_ids": [
+        "bank-account-opening.card-delivery"
+      ],
+      "previous_sha256_verified_by_reversal": true
+    },
+    {
+      "working_file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+      "prior_scene_sha256": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7",
+      "current_scene_sha256": "3e85b57b893518d3f6531df7d0dcb36ffda3965a11865413c5701839c050b013",
+      "evidence": "accepted-p2-isolated-2026-12-18/response-audio-extra-2026-12-18-evidence.json",
+      "evidence_sha256": "1ef6ac8b59cfe88153691df9b69db28e3de7cbc82b4550c2b19293152e49e9fc",
+      "reversal": "remove response.audio and response.voice only for listed question IDs; JSON serialize UTF-8, ensure_ascii=false, indent=2, trailing newline",
+      "question_ids": [
+        "bank-account-opening.card-delivery"
+      ],
+      "previous_sha256_verified_by_reversal": true
+    }
+  ],
+  "main_vs_p2_branch_differences": [
+    {
+      "question_id": "bank-account-opening.service",
+      "phrasing_index": 1,
+      "field": "audio",
+      "main": "bank-account-opening.service.accepted-kore-p2.mp3",
+      "p2_branch": "bank-account-opening.service.draft-p2.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.service",
+      "phrasing_index": 1,
+      "field": "id",
+      "main": "bank-account-opening.service.accepted-kore-p2",
+      "p2_branch": "bank-account-opening.service.draft-p2"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing_index": 1,
+      "field": "audio",
+      "main": "bank-account-opening.seal-signature-guidance.accepted-kore-p2.mp3",
+      "p2_branch": "bank-account-opening.seal-signature-guidance.draft-p2.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing_index": 1,
+      "field": "id",
+      "main": "bank-account-opening.seal-signature-guidance.accepted-kore-p2",
+      "p2_branch": "bank-account-opening.seal-signature-guidance.draft-p2"
+    }
+  ],
+  "limitations": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions. Bank card-delivery p3 remains pending."
+}

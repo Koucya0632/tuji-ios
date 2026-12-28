@@ -1,0 +1,138 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "before_sha256": "9f7b7e05f6e300582443db8c76672ed8ab28c1ec0fcd56477144e61c98749b31",
+  "after_sha256": "f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2",
+  "source_candidate_sha256": "069e19b60f52d980f54b1477b9ec77c04465512c97485b4e20f75406f3936d2b",
+  "sidecar_sha256": "505d9583b8686bf415af052712d79fd95a0416df143b2072929c9e0a3f7d7f6b",
+  "source_speaker": "lifeguard; formal schema mapping unresolved and not written",
+  "entries": [
+    {
+      "id": "au-beach-lifeguard.between-flags.p1",
+      "role": "first",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566"
+    },
+    {
+      "id": "au-beach-lifeguard.between-flags.p2",
+      "role": "review",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3"
+    },
+    {
+      "id": "au-beach-lifeguard.between-flags.p3",
+      "role": "review",
+      "speed": "fast",
+      "ambience": true,
+      "audio_sha256": "d166b7c7db6f0e09a9158ef1b77954fd89bce5f4e1a55db54dfbca83f477ccb2"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.p1",
+      "role": "first",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.p2",
+      "role": "review",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.p3",
+      "role": "review",
+      "speed": "fast",
+      "ambience": true,
+      "audio_sha256": "8f6091e71d348c51a45436670eedc5c30cab46e60828d5e0acc2af73928adc7d"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.p1",
+      "role": "first",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.p2",
+      "role": "review",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.p3",
+      "role": "review",
+      "speed": "fast",
+      "ambience": true,
+      "audio_sha256": "153bd6f099bda5d3060d63d168923ec5c55c6bfc433a6f866b8a298b91a5f787"
+    },
+    {
+      "id": "au-beach-lifeguard.help.p1",
+      "role": "first",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1"
+    },
+    {
+      "id": "au-beach-lifeguard.help.p2",
+      "role": "review",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c"
+    },
+    {
+      "id": "au-beach-lifeguard.help.p3",
+      "role": "review",
+      "speed": "fast",
+      "ambience": true,
+      "audio_sha256": "a5d26f1d9baa66b9c7b2be7e97022b87a58df6f7859954b86b1d1600e2c60e64"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.p1",
+      "role": "first",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.p2",
+      "role": "review",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.p3",
+      "role": "review",
+      "speed": "fast",
+      "ambience": true,
+      "audio_sha256": "5ea90cf2e40a64284d8d161f2653c8baab50ad2acaf33981256d0dc1d1641938"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.p1",
+      "role": "first",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.p2",
+      "role": "review",
+      "speed": "normal",
+      "ambience": false,
+      "audio_sha256": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.p3",
+      "role": "review",
+      "speed": "fast",
+      "ambience": true,
+      "audio_sha256": "7685a61d29fd83e3e4f2ac49a0915dbbf437e904dd11d3dc71d9015ce9d0a620"
+    }
+  ],
+  "limitations": "source is a not-releasable candidate; user safety requirement answer-correct/wrong/skip immediately remains sidecar-only and App not verified; no voice, audio, content or acceptance change; IDs/progress compatibility unresolved"
+}

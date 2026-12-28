@@ -1,0 +1,66 @@
+{
+  "snapshot-zh-en.json": {
+    "total": 1488,
+    "terms": [
+      "first visit",
+      "new patient form",
+      "sit and wait",
+      "初診",
+      "初次就診",
+      "新病人",
+      "座って待",
+      "form-filling-desk",
+      "dental-clinic"
+    ],
+    "hits": [
+      {
+        "id": "form-filling-desk",
+        "word": "form-filling desk",
+        "chinese": "填單台",
+        "matched": [
+          "form-filling-desk"
+        ]
+      },
+      {
+        "id": "dental-clinic",
+        "word": "dental clinic",
+        "chinese": "牙科診所",
+        "matched": [
+          "dental-clinic"
+        ]
+      }
+    ]
+  },
+  "snapshot-zh-ja.json": {
+    "total": 1469,
+    "terms": [
+      "first visit",
+      "new patient form",
+      "sit and wait",
+      "初診",
+      "初次就診",
+      "新病人",
+      "座って待",
+      "form-filling-desk",
+      "dental-clinic"
+    ],
+    "hits": [
+      {
+        "id": "form-filling-desk",
+        "word": "記入台",
+        "chinese": "填單台",
+        "matched": [
+          "form-filling-desk"
+        ]
+      },
+      {
+        "id": "dental-clinic",
+        "word": "歯科医院",
+        "chinese": "牙科診所",
+        "matched": [
+          "dental-clinic"
+        ]
+      }
+    ]
+  }
+}

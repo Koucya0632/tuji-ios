@@ -1,0 +1,634 @@
+{
+  "candidates": [
+    {
+      "candidate_key": "ready-to-order",
+      "headword_en": "ready to order",
+      "headword_ja": "注文する準備ができた",
+      "reading_ja": "ちゅうもんするじゅんびができた",
+      "reading_segments": [
+        {
+          "text": "注文",
+          "kana": "ちゅうもん"
+        },
+        {
+          "text": "する",
+          "kana": "する"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "できた",
+          "kana": "できた"
+        }
+      ],
+      "definition": {
+        "en": "In a restaurant, having decided enough to place a food or drink order.",
+        "ja": "飲食店で、料理や飲み物を注文できる状態になったこと。",
+        "zh-Hant": "在餐飲場所已準備好點餐或點飲料的狀態。"
+      },
+      "ipa_en": null,
+      "ipa_status": "待可靠詞典及澳洲口音核對",
+      "examples": [
+        {
+          "en": "We are ready to order.",
+          "ja": "注文する準備ができました。",
+          "zh-Hant": "我們準備好點餐了。",
+          "level_candidate": "A1-A2",
+          "spans": {
+            "en": [
+              {
+                "text": "We",
+                "gloss": {
+                  "en": "we",
+                  "ja": "私たち",
+                  "zh-Hant": "我們"
+                }
+              },
+              {
+                "text": " are "
+              },
+              {
+                "text": "ready to order",
+                "gloss": {
+                  "en": "ready to order",
+                  "ja": "注文する準備ができた",
+                  "zh-Hant": "準備好點餐"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "注文する",
+                "gloss": {
+                  "en": "order",
+                  "ja": "注文する",
+                  "zh-Hant": "點餐"
+                },
+                "kana": "ちゅうもんする"
+              },
+              {
+                "text": "準備",
+                "gloss": {
+                  "en": "preparation",
+                  "ja": "準備",
+                  "zh-Hant": "準備"
+                },
+                "kana": "じゅんび"
+              },
+              {
+                "text": "が"
+              },
+              {
+                "text": "できました",
+                "gloss": {
+                  "en": "is ready",
+                  "ja": "できました",
+                  "zh-Hant": "準備好了"
+                },
+                "kana": "できました"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        },
+        {
+          "en": "We will be ready to order after we check the menu.",
+          "ja": "メニューを確認したら、注文する準備ができます。",
+          "zh-Hant": "我們確認菜單後就會準備好點餐。",
+          "level_candidate": "B1-B2",
+          "spans": {
+            "en": [
+              {
+                "text": "We",
+                "gloss": {
+                  "en": "we",
+                  "ja": "私たち",
+                  "zh-Hant": "我們"
+                }
+              },
+              {
+                "text": " will be "
+              },
+              {
+                "text": "ready to order",
+                "gloss": {
+                  "en": "ready to order",
+                  "ja": "注文する準備ができた",
+                  "zh-Hant": "準備好點餐"
+                }
+              },
+              {
+                "text": " after "
+              },
+              {
+                "text": "we",
+                "gloss": {
+                  "en": "we",
+                  "ja": "私たち",
+                  "zh-Hant": "我們"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "check",
+                "gloss": {
+                  "en": "check",
+                  "ja": "確認する",
+                  "zh-Hant": "確認"
+                }
+              },
+              {
+                "text": " the "
+              },
+              {
+                "text": "menu",
+                "gloss": {
+                  "en": "menu",
+                  "ja": "メニュー",
+                  "zh-Hant": "菜單"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "メニュー",
+                "gloss": {
+                  "en": "menu",
+                  "ja": "メニュー",
+                  "zh-Hant": "菜單"
+                },
+                "kana": "めにゅー"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "確認したら",
+                "gloss": {
+                  "en": "after checking",
+                  "ja": "確認したら",
+                  "zh-Hant": "確認之後"
+                },
+                "kana": "かくにんしたら"
+              },
+              {
+                "text": "、"
+              },
+              {
+                "text": "注文する",
+                "gloss": {
+                  "en": "order",
+                  "ja": "注文する",
+                  "zh-Hant": "點餐"
+                },
+                "kana": "ちゅうもんする"
+              },
+              {
+                "text": "準備",
+                "gloss": {
+                  "en": "preparation",
+                  "ja": "準備",
+                  "zh-Hant": "準備"
+                },
+                "kana": "じゅんび"
+              },
+              {
+                "text": "が"
+              },
+              {
+                "text": "できます",
+                "gloss": {
+                  "en": "will be ready",
+                  "ja": "できます",
+                  "zh-Hant": "會準備好"
+                },
+                "kana": "できます"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        }
+      ],
+      "scene_links": [
+        {
+          "scene_sha256": "d279f50b352aeda7594e88b7f444f11018684673644907a068aa215cbae1830c",
+          "question_id": "au-restaurant-floor-shift.ready",
+          "goal": {
+            "zh-Hant": "客人坐在餐桌旁看菜單。",
+            "zh-Hans": "客人坐在餐桌旁看菜单。"
+          },
+          "phrasings": [
+            "We’re ready to order.",
+            "We’re ready to order now.",
+            "We’d like to order now, please."
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "correct": true,
+              "text": {
+                "zh-Hant": "客人準備點餐",
+                "zh-Hans": "客人准备点餐"
+              }
+            },
+            {
+              "id": "not-ready",
+              "correct": false,
+              "text": {
+                "zh-Hant": "客人還在看菜單，尚未準備點餐",
+                "zh-Hans": "客人还在看菜单，尚未准备点餐"
+              }
+            },
+            {
+              "id": "finished",
+              "correct": false,
+              "text": {
+                "zh-Hant": "客人已完成點餐，現在不再點餐",
+                "zh-Hans": "客人已完成点餐，现在不再点餐"
+              }
+            }
+          ],
+          "suggested_timing": "afterResolution; all preview paths unverified"
+        },
+        {
+          "scene_sha256": "d279f50b352aeda7594e88b7f444f11018684673644907a068aa215cbae1830c",
+          "question_id": "au-restaurant-floor-shift.table-ready",
+          "goal": {
+            "zh-Hant": "你在外場；四張桌子的桌號牌清楚可見。",
+            "zh-Hans": "你在外场；四张桌子的桌号牌清楚可见。"
+          },
+          "phrasings": [
+            "Table four is ready to order.",
+            "Table four is ready to place their order.",
+            "The guests at table four are ready to order."
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "correct": true,
+              "text": {
+                "zh-Hant": "四號桌準備點餐",
+                "zh-Hans": "四号桌准备点餐"
+              }
+            },
+            {
+              "id": "b",
+              "correct": false,
+              "text": {
+                "zh-Hant": "四號桌準備離開",
+                "zh-Hans": "四号桌准备离开"
+              }
+            },
+            {
+              "id": "c",
+              "correct": false,
+              "text": {
+                "zh-Hant": "五號桌準備點餐",
+                "zh-Hans": "五号桌准备点餐"
+              }
+            }
+          ],
+          "suggested_timing": "afterResolution; all preview paths unverified"
+        }
+      ],
+      "status": "草稿概念；無正式 ID，不得寫入 wordIds，素材/完整語義查重/IPA/UI 未通過"
+    },
+    {
+      "candidate_key": "gluten",
+      "headword_en": "gluten",
+      "headword_ja": "グルテン",
+      "reading_ja": "ぐるてん",
+      "reading_segments": [
+        {
+          "text": "グルテン",
+          "kana": "ぐるてん"
+        }
+      ],
+      "definition": {
+        "en": "A group of proteins associated with certain cereal grains, including wheat.",
+        "ja": "小麦などの穀物に含まれるたんぱく質の一群。",
+        "zh-Hant": "與小麥等穀物相關的一類蛋白質。"
+      },
+      "ipa_en": null,
+      "ipa_status": "待可靠詞典及澳洲口音核對",
+      "examples": [
+        {
+          "en": "Does this soup contain gluten?",
+          "ja": "このスープにグルテンは含まれていますか。",
+          "zh-Hant": "這份湯含有麩質嗎？",
+          "level_candidate": "A1-A2",
+          "spans": {
+            "en": [
+              {
+                "text": "Does "
+              },
+              {
+                "text": "this",
+                "gloss": {
+                  "en": "this",
+                  "ja": "この",
+                  "zh-Hant": "這份"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "soup",
+                "gloss": {
+                  "en": "soup",
+                  "ja": "スープ",
+                  "zh-Hant": "湯"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "contain",
+                "gloss": {
+                  "en": "contain",
+                  "ja": "含む",
+                  "zh-Hant": "含有"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "gluten",
+                "gloss": {
+                  "en": "gluten",
+                  "ja": "グルテン",
+                  "zh-Hant": "麩質"
+                }
+              },
+              {
+                "text": "?"
+              }
+            ],
+            "ja": [
+              {
+                "text": "この",
+                "gloss": {
+                  "en": "this",
+                  "ja": "この",
+                  "zh-Hant": "這份"
+                },
+                "kana": "この"
+              },
+              {
+                "text": "スープ",
+                "gloss": {
+                  "en": "soup",
+                  "ja": "スープ",
+                  "zh-Hant": "湯"
+                },
+                "kana": "すーぷ"
+              },
+              {
+                "text": "に"
+              },
+              {
+                "text": "グルテン",
+                "gloss": {
+                  "en": "gluten",
+                  "ja": "グルテン",
+                  "zh-Hant": "麩質"
+                },
+                "kana": "ぐるてん"
+              },
+              {
+                "text": "は"
+              },
+              {
+                "text": "含まれています",
+                "gloss": {
+                  "en": "is contained",
+                  "ja": "含まれています",
+                  "zh-Hant": "含有"
+                },
+                "kana": "ふくまれています"
+              },
+              {
+                "text": "か。"
+              }
+            ]
+          }
+        },
+        {
+          "en": "Please ask the kitchen whether this sauce contains gluten.",
+          "ja": "このソースにグルテンが含まれるか厨房に確認してください。",
+          "zh-Hant": "請向廚房確認這份醬汁是否含有麩質。",
+          "level_candidate": "B1-B2",
+          "spans": {
+            "en": [
+              {
+                "text": "Please "
+              },
+              {
+                "text": "ask",
+                "gloss": {
+                  "en": "ask",
+                  "ja": "確認する",
+                  "zh-Hant": "確認"
+                }
+              },
+              {
+                "text": " the "
+              },
+              {
+                "text": "kitchen",
+                "gloss": {
+                  "en": "kitchen",
+                  "ja": "厨房",
+                  "zh-Hant": "廚房"
+                }
+              },
+              {
+                "text": " whether "
+              },
+              {
+                "text": "this",
+                "gloss": {
+                  "en": "this",
+                  "ja": "この",
+                  "zh-Hant": "這份"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "sauce",
+                "gloss": {
+                  "en": "sauce",
+                  "ja": "ソース",
+                  "zh-Hant": "醬汁"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "contains",
+                "gloss": {
+                  "en": "contains",
+                  "ja": "含む",
+                  "zh-Hant": "含有"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "gluten",
+                "gloss": {
+                  "en": "gluten",
+                  "ja": "グルテン",
+                  "zh-Hant": "麩質"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "この",
+                "gloss": {
+                  "en": "this",
+                  "ja": "この",
+                  "zh-Hant": "這份"
+                },
+                "kana": "この"
+              },
+              {
+                "text": "ソース",
+                "gloss": {
+                  "en": "sauce",
+                  "ja": "ソース",
+                  "zh-Hant": "醬汁"
+                },
+                "kana": "そーす"
+              },
+              {
+                "text": "に"
+              },
+              {
+                "text": "グルテン",
+                "gloss": {
+                  "en": "gluten",
+                  "ja": "グルテン",
+                  "zh-Hant": "麩質"
+                },
+                "kana": "ぐるてん"
+              },
+              {
+                "text": "が"
+              },
+              {
+                "text": "含まれる",
+                "gloss": {
+                  "en": "contains",
+                  "ja": "含まれる",
+                  "zh-Hant": "含有"
+                },
+                "kana": "ふくまれる"
+              },
+              {
+                "text": "か"
+              },
+              {
+                "text": "厨房",
+                "gloss": {
+                  "en": "kitchen",
+                  "ja": "厨房",
+                  "zh-Hant": "廚房"
+                },
+                "kana": "ちゅうぼう"
+              },
+              {
+                "text": "に"
+              },
+              {
+                "text": "確認してください",
+                "gloss": {
+                  "en": "please check",
+                  "ja": "確認してください",
+                  "zh-Hant": "請確認"
+                },
+                "kana": "かくにんしてください"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        }
+      ],
+      "safety": "詢問或確認不保證無麩質、無交叉接觸或適合個人；由餐廳確認實際成分與製作。",
+      "scene_links": [
+        {
+          "scene_sha256": "d279f50b352aeda7594e88b7f444f11018684673644907a068aa215cbae1830c",
+          "question_id": "au-restaurant-floor-shift.gluten",
+          "goal": {
+            "zh-Hant": "客人指著菜單中的一道菜。",
+            "zh-Hans": "客人指着菜单中的一道菜。"
+          },
+          "phrasings": [
+            "Does this dish contain gluten?",
+            "Is there gluten in this dish?",
+            "Does this have any gluten in it?"
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "correct": true,
+              "text": {
+                "zh-Hant": "這道菜是否含麩質",
+                "zh-Hans": "这道菜是否含麸质"
+              }
+            },
+            {
+              "id": "b",
+              "correct": false,
+              "text": {
+                "zh-Hant": "這道菜是否有辣",
+                "zh-Hans": "这道菜是否有辣"
+              }
+            },
+            {
+              "id": "c",
+              "correct": false,
+              "text": {
+                "zh-Hant": "這道菜多少錢",
+                "zh-Hans": "这道菜多少钱"
+              }
+            }
+          ],
+          "suggested_timing": "afterResolution; all preview paths unverified"
+        }
+      ],
+      "status": "草稿概念；無正式 ID，不得寫入 wordIds，素材/完整語義查重/IPA/UI 未通過"
+    }
+  ]
+}

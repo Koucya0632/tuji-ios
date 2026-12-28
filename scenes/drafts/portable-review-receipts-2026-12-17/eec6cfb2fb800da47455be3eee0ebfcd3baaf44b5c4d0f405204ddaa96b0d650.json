@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-bank-account-realistic-review-v2",
+  "exported_at": "2026-12-07T04:57:26.932Z",
+  "entries": [
+    {
+      "question_id": "au-bank-account.id-documents",
+      "version_sha256": "826dfd09db9686f9b55e7e232b65dfcb0c55b491950ba245850b03a52b17267f",
+      "source_version": "7de8699ae1c24a1d24c63278a19fed6f33ef16052f052e4661c69649451c8f69",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:56:19.950Z"
+    },
+    {
+      "question_id": "au-bank-account.address",
+      "version_sha256": "dc5c1a4e1d0d3ad21559edd03d2b49d52c1604d0eae56e9e3ff3caa26999e58b",
+      "source_version": "c5b5e9f60703a3bafad656e3fafc65e2b86b65ebb98d517e75ee196550f3f253",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:56:47.799Z"
+    },
+    {
+      "question_id": "au-bank-account.account-type",
+      "version_sha256": "da6ba944b22579724c9571271a674b0b563a2917c35b06e22ccc7952c449a17f",
+      "source_version": "9773e6b96cdf68022616a752663c98b83a6a73033a370fb9922b1ce53492b19f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:56:54.382Z"
+    },
+    {
+      "question_id": "au-bank-account.tfn",
+      "version_sha256": "6540f07079718050d24cdc670546edf874e9ded4a3f1d157480580b8fbcd3761",
+      "source_version": "01cb266ca1a5b2562e8c0ea5d5f7a6d3ca1c69a090b62afeea74d997b31a3949",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:57:05.232Z"
+    },
+    {
+      "question_id": "au-bank-account.card-delivery",
+      "version_sha256": "82e56c536731179d1652cf72e98cc52236ba28dd2c7f087fef77c3075a7e7e55",
+      "source_version": "496a3ffc311e9b74b8a9f8a19e70faafa191fa72dbc80597c2d2074bc930968e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:57:15.015Z"
+    },
+    {
+      "question_id": "au-bank-account.app",
+      "version_sha256": "0acb2b6b99641229e0205b4b6f5fd125ac777b24007ec7d474aa62360f53695f",
+      "source_version": "ab33a0228508ba9d47a2d3f417c99bed3bc65d81a096dc61a10df2661d5fbf97",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:57:21.282Z"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "versions": [
+    {
+      "version": "bank-account-opening-authoring-work",
+      "scene_sha256": "128c758cf57448ec127620fab301b342ca01ed0a54859b59abe460f8e81ec393",
+      "previous_scene_sha256": "14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c",
+      "link_evidence_sha256": "ed121653a4e5e6924a4b42c601c4a1835abc0ea3fbc4c48347fdac685e107bae"
+    },
+    {
+      "version": "accepted-p2-isolated-2026-12-18",
+      "scene_sha256": "24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781",
+      "previous_scene_sha256": "3593efe9d5183267593ef4e80a763d8c6fb2e8aa34a95a6ec6fc78669e4da9e2",
+      "link_evidence_sha256": "eaa5f04eedf3efc75429df94e582a854be53329599c616791b328c8c4feff89b"
+    }
+  ],
+  "p2_only_differences": [
+    "bank-account-opening.service",
+    "bank-account-opening.seal-signature-guidance"
+  ],
+  "prior_rebind_sha256": "3d27becfd94a7b7b465219f5ed6e1aa2ea8d17cc2171e655435b9b37d9a96669",
+  "scope": "card-delivery p1/p2 檔案來源可證，不擴張音訊聽審；p3 仍待審。"
+}

@@ -1,0 +1,208 @@
+{
+  "kind": "isolated-source-not-schema4",
+  "scene_sha256": "262d43505945913f04b2875de9fc4e7a53adc732f43de9caa19836e779d50614",
+  "upstream_proposal_sha256": "f4a32a817dbff5b8258a6b9144f42c4e7f67542e3dd501970d61b1d5690d6a75",
+  "source_version": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+  "questions": [
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "correct_choice_id": "a",
+      "variants": [
+        {
+          "phrasing_id": "au-supermarket-self-checkout.bagging.screen1",
+          "choice_order": [
+            "b",
+            "c",
+            "a"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.bagging.screen2",
+          "choice_order": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.bagging.screen3",
+          "choice_order": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ],
+      "wrong_choice_feedback": {
+        "b": {
+          "zh-Hant": "注意畫面指的是哪個區域。",
+          "zh-Hans": "注意画面指的是哪个区域。"
+        },
+        "c": {
+          "zh-Hant": "再看畫面要求如何處理商品。",
+          "zh-Hans": "再看画面要求如何处理商品。"
+        }
+      }
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.bags",
+      "correct_choice_id": "a",
+      "variants": [
+        {
+          "phrasing_id": "au-supermarket-self-checkout.bags.screen1",
+          "choice_order": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.bags.screen2",
+          "choice_order": [
+            "b",
+            "c",
+            "a"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.bags.screen3",
+          "choice_order": [
+            "c",
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "wrong_choice_feedback": {
+        "b": {
+          "zh-Hant": "注意畫面詢問的是哪一種數量。",
+          "zh-Hans": "注意画面询问的是哪一种数量。"
+        },
+        "c": {
+          "zh-Hant": "注意畫面是在問數量還是價格。",
+          "zh-Hans": "注意画面是在问数量还是价格。"
+        }
+      }
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.loyalty",
+      "correct_choice_id": "a",
+      "variants": [
+        {
+          "phrasing_id": "au-supermarket-self-checkout.loyalty.screen1",
+          "choice_order": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.loyalty.screen2",
+          "choice_order": [
+            "b",
+            "c",
+            "a"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.loyalty.screen3",
+          "choice_order": [
+            "c",
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "wrong_choice_feedback": {
+        "b": {
+          "zh-Hant": "注意畫面是否提到付款之後。",
+          "zh-Hans": "注意画面是否提到付款之后。"
+        },
+        "c": {
+          "zh-Hant": "注意畫面要求對會員卡做什麼。",
+          "zh-Hans": "注意画面要求对会员卡做什么。"
+        }
+      }
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.payment",
+      "correct_choice_id": "a",
+      "variants": [
+        {
+          "phrasing_id": "au-supermarket-self-checkout.payment.screen1",
+          "choice_order": [
+            "b",
+            "c",
+            "a"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.payment.screen2",
+          "choice_order": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.payment.screen3",
+          "choice_order": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ],
+      "wrong_choice_feedback": {
+        "b": {
+          "zh-Hant": "注意畫面要求現在做什麼。",
+          "zh-Hans": "注意画面要求现在做什么。"
+        },
+        "c": {
+          "zh-Hant": "注意畫面是在選擇方式，還是輸入資料。",
+          "zh-Hans": "注意画面是在选择方式，还是输入资料。"
+        }
+      }
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.unexpected",
+      "correct_choice_id": "a",
+      "variants": [
+        {
+          "phrasing_id": "au-supermarket-self-checkout.unexpected.screen1",
+          "choice_order": [
+            "c",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.unexpected.screen2",
+          "choice_order": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "phrasing_id": "au-supermarket-self-checkout.unexpected.screen3",
+          "choice_order": [
+            "b",
+            "c",
+            "a"
+          ]
+        }
+      ],
+      "wrong_choice_feedback": {
+        "b": {
+          "zh-Hant": "注意畫面要求你先做什麼。",
+          "zh-Hans": "注意画面要求你先做什么。"
+        },
+        "c": {
+          "zh-Hant": "注意畫面要求你先做什麼。",
+          "zh-Hans": "注意画面要求你先做什么。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "before_scene_sha256": "4b3d1544ef72ffcd39ffb5c56ff0a45a9d2cf5e13b553304c2799337969ccb72",
+  "after_scene_sha256": "f5e102a200dbeedaca9e380b6fb83ac048d82ed6380685f7f20c4f52ccdf59b0",
+  "prior_sidecar_sha256": "157506c0db0fb7c8ce4abec844430070668517dccd4a84a349a625c14db2e4e1",
+  "merge_evidence_sha256": "66c03b0f3e1ead711a0bd772063556ca6a17d633571d65337c46a7e43c46a4c6",
+  "scope": "only listed p2 voice/audio; p3, text, choices, wordIds and prior decisions unchanged; filename violates current exact-name validator; App, rights and mixed p3 unverified"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "isolated_candidate_pending_independent_review",
+  "releaseable": false,
+  "question_id": "au-bank-account.tfn",
+  "word_id": "tax-file-number",
+  "english_headword": "tax file number",
+  "zh_hant": "稅務檔案號碼",
+  "source_public_api_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "original_scene_sha256": "dc93124a00a8214112ceea25e2c26602ec83af35f690090b2c40a3f84d157322",
+  "candidate_scene_sha256": "4f564278b2cfd52ab1f973a5bc3b6eb88cb020b5994624c7ee8aa073999ee0cd",
+  "display_timing": "after answer only; actual UI, accessibility and blind test unverified",
+  "limitations": [
+    "not full database",
+    "regional image rights unverified",
+    "not released",
+    "no statement about performing action or actual account status"
+  ]
+}

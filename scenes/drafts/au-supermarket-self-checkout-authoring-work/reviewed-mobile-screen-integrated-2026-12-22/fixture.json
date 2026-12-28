@@ -1,0 +1,547 @@
+{
+  "access": "lifetime",
+  "audience": {
+    "also": [],
+    "primary": "travel"
+  },
+  "destination": "australia",
+  "id": "au-supermarket-self-checkout",
+  "previewPolicy": "hidden",
+  "questions": [
+    {
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "扫描会员卡或跳过",
+            "zh-Hant": "掃描會員卡或略過"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "付款后扫描会员卡",
+            "zh-Hant": "付款後掃描會員卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "打印会员卡或跳过",
+            "zh-Hant": "列印會員卡或略過"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "扫描会员卡或跳过；想使用会员卡时可扫描。",
+        "zh-Hant": "掃描會員卡或略過；想使用會員卡時可掃描。"
+      },
+      "goal": {
+        "zh-Hans": "你正在自助结账。",
+        "zh-Hant": "你正在自助結帳。"
+      },
+      "id": "au-supermarket-self-checkout.loyalty",
+      "kind": "screen",
+      "phrasings": [
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.loyalty.screen1",
+          "role": "first",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Scan your loyalty card or select Skip",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.loyalty.screen2",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Scan loyalty card / Skip",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.loyalty.screen3",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Loyalty card: scan or skip",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        }
+      ],
+      "response": {
+        "audio": null,
+        "presentation": "none",
+        "text": "",
+        "voice": null
+      },
+      "reviewedContext": {
+        "before": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "after": {
+          "zh-Hant": "你有會員卡，想要使用。\n掃描會員卡",
+          "zh-Hans": "你有会员卡，想要使用。\n扫描会员卡"
+        }
+      },
+      "wordIds": []
+    },
+    {
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "把商品放到装袋区",
+            "zh-Hant": "把商品放到裝袋區"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "把商品放回货架",
+            "zh-Hant": "把商品放回貨架"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "直接离开",
+            "zh-Hant": "直接離開"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "把商品放到装袋区。",
+        "zh-Hant": "把商品放到裝袋區。"
+      },
+      "goal": {
+        "zh-Hans": "你正在自助结账。",
+        "zh-Hant": "你正在自助結帳。"
+      },
+      "id": "au-supermarket-self-checkout.bagging",
+      "kind": "screen",
+      "phrasings": [
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.bagging.screen1",
+          "role": "first",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Place item in bagging area",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.bagging.screen2",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Put the item in the bagging area",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.bagging.screen3",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Please place your item in the bagging area",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        }
+      ],
+      "response": {
+        "audio": null,
+        "presentation": "none",
+        "text": "",
+        "voice": null
+      },
+      "reviewedContext": {
+        "before": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "after": {
+          "zh-Hant": "你已掃描一件商品，畫面提示下一步。\n放入裝袋區",
+          "zh-Hans": "你已扫描一件商品，画面提示下一步。\n放入装袋区"
+        }
+      },
+      "wordIds": []
+    },
+    {
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "等待店员协助",
+            "zh-Hant": "等待店員協助"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "自行取消所有商品",
+            "zh-Hant": "自行取消所有商品"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "直接付款离开",
+            "zh-Hant": "直接付款離開"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "等待店员协助。",
+        "zh-Hant": "等待店員協助。"
+      },
+      "goal": {
+        "zh-Hans": "你正在自助结账。",
+        "zh-Hant": "你正在自助結帳。"
+      },
+      "id": "au-supermarket-self-checkout.unexpected",
+      "kind": "screen",
+      "phrasings": [
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.unexpected.screen1",
+          "role": "first",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Unexpected item in bagging area. Please wait for assistance.",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.unexpected.screen2",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Unexpected item. Please wait for a team member.",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.unexpected.screen3",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Please wait for staff: unexpected item in bagging area.",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        }
+      ],
+      "response": {
+        "audio": null,
+        "presentation": "none",
+        "text": "",
+        "voice": null
+      },
+      "reviewedContext": {
+        "before": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "after": {
+          "zh-Hant": "機器暫停，店員就在旁邊。\n等待店員處理",
+          "zh-Hans": "机器暂停，店员就在旁边。\n等待店员处理"
+        }
+      },
+      "wordIds": []
+    },
+    {
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "选择已使用的袋子数量",
+            "zh-Hant": "選擇已使用的袋子數量"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "选择要购买的商品数量",
+            "zh-Hant": "選擇要購買的商品數量"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "选择每个袋子的价格",
+            "zh-Hant": "選擇每個袋子的價格"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。",
+        "zh-Hant": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
+      },
+      "goal": {
+        "zh-Hans": "你正在自助结账。",
+        "zh-Hant": "你正在自助結帳。"
+      },
+      "id": "au-supermarket-self-checkout.bags",
+      "kind": "screen",
+      "phrasings": [
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.bags.screen1",
+          "role": "first",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "How many bags did you use?",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.bags.screen2",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Select number of bags used",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.bags.screen3",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Bags used: select quantity",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        }
+      ],
+      "response": {
+        "audio": null,
+        "presentation": "none",
+        "text": "",
+        "voice": null
+      },
+      "reviewedContext": {
+        "before": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "after": {
+          "zh-Hant": "你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子",
+          "zh-Hans": "你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"
+        }
+      },
+      "wordIds": []
+    },
+    {
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "选择付款方式",
+            "zh-Hant": "選擇付款方式"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "确认付款已完成",
+            "zh-Hant": "確認付款已完成"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "输入银行卡密码",
+            "zh-Hant": "輸入卡片密碼"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "画面要求选择付款方式；想用卡可选 Card。",
+        "zh-Hant": "畫面要求選擇付款方式；想用卡可選 Card。"
+      },
+      "goal": {
+        "zh-Hans": "你正在自助结账。",
+        "zh-Hant": "你正在自助結帳。"
+      },
+      "id": "au-supermarket-self-checkout.payment",
+      "kind": "screen",
+      "phrasings": [
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.payment.screen1",
+          "role": "first",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Choose a payment method",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.payment.screen2",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Select how you would like to pay",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        },
+        {
+          "ambience": false,
+          "audio": null,
+          "id": "au-supermarket-self-checkout.payment.screen3",
+          "role": "review",
+          "screen": {
+            "buttons": [],
+            "detail": null,
+            "heading": "Payment method: choose one",
+            "interaction": "read-only"
+          },
+          "speaker": "screen",
+          "speed": "normal",
+          "text": null,
+          "voice": null
+        }
+      ],
+      "response": {
+        "audio": null,
+        "presentation": "none",
+        "text": "",
+        "voice": null
+      },
+      "reviewedContext": {
+        "before": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "after": {
+          "zh-Hant": "商品已掃描，你想用卡付款。\n選擇卡片付款",
+          "zh-Hans": "商品已扫描，你想用卡付款。\n选择卡片付款"
+        }
+      },
+      "wordIds": []
+    }
+  ],
+  "revision": 1,
+  "schemaVersion": 5,
+  "summary": {
+    "zh-Hans": "待审候选",
+    "zh-Hant": "待審候選"
+  },
+  "title": {
+    "zh-Hans": "超市自助結帳",
+    "zh-Hant": "超市自助結帳"
+  }
+}

@@ -1,0 +1,1949 @@
+{
+  "candidate_sha256": "eb6b510575f042eee516786977f5c8944428d522be0c788754a3ef9c8eef7a17",
+  "source_evidence_sha256": "dcb64653ea6bf5c6415af51c1c95761b8a557cb507013cbe4114248d664e7b89",
+  "source_evidence": {
+    "blockers": [
+      "production_guard_unchanged",
+      "screen_ui_and_session_binding_not_wired",
+      "after_correct_examples_not_wired",
+      "actual_screen_images_not_wired",
+      "five_screen_actions_not_real_transactions",
+      "english_and_ja_screen_variants_not_reviewed",
+      "audio_rights_and_playback_unverified",
+      "atlas_access_progress_unverified"
+    ],
+    "help_evidence": {
+      "blockers": [
+        "production_guard_unchanged",
+        "not_full_scene",
+        "screen_variants_and_actions_not_wired",
+        "audio_version_and_playback_not_atomic"
+      ],
+      "may_render": false,
+      "questions": [
+        {
+          "audio_acceptance_scope": "same_version_question_accepted_asset_referenced_not_individual_hearing",
+          "blockers": [
+            "partial_scene_only_other_five_screen_questions_absent",
+            "no_runtime_subtitle_binding",
+            "visuals_accessibility_and_timing_unverified",
+            "speed_and_role_model_placeholders",
+            "response_ui_translation_not_filled",
+            "speaker_ui_unreviewed",
+            "audio_rights_and_individual_listening_unverified",
+            "atlas_and_progress_unverified"
+          ],
+          "question_id": "au-supermarket-self-checkout.help",
+          "source_review": {
+            "scope": "remaining_same_version_accept",
+            "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22"
+          },
+          "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+          "subtitle_tracks": [
+            {
+              "identity": {
+                "id": "tuji-track-sha256:0b97228bd64c69c04784686bd0ce5f04bd478a79c2be1231ab996830e1cdf446",
+                "identity": {
+                  "audio_sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+                  "domain": "tuji-au-subtitle-track-identity-v1",
+                  "kind": "phrasing",
+                  "question_id": "au-supermarket-self-checkout.help",
+                  "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+                  "text_en": "Do you need a hand?"
+                },
+                "text_ja": "お手伝いが必要ですか。"
+              }
+            },
+            {
+              "identity": {
+                "id": "tuji-track-sha256:29b45ec764b93337adae5b5faf35ea3b3896b02b006e84e187146dd264e1a68a",
+                "identity": {
+                  "audio_sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+                  "domain": "tuji-au-subtitle-track-identity-v1",
+                  "kind": "phrasing",
+                  "question_id": "au-supermarket-self-checkout.help",
+                  "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+                  "text_en": "Can I help you with that?"
+                },
+                "text_ja": "お手伝いしましょうか。"
+              }
+            },
+            {
+              "identity": {
+                "id": "tuji-track-sha256:4d97a2cf8483b3a5082b9820f3e05bca6388317e1861309cbbd2ede174d77752",
+                "identity": {
+                  "audio_sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+                  "domain": "tuji-au-subtitle-track-identity-v1",
+                  "kind": "phrasing",
+                  "question_id": "au-supermarket-self-checkout.help",
+                  "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+                  "text_en": "Would you like some help?"
+                },
+                "text_ja": "お手伝いしましょうか。"
+              }
+            },
+            {
+              "identity": {
+                "id": "tuji-track-sha256:83f03cb98d8853808f1f092d8e83be1f4520f141d20460b23eed305c8855eacb",
+                "identity": {
+                  "audio_sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+                  "domain": "tuji-au-subtitle-track-identity-v1",
+                  "kind": "response",
+                  "question_id": "au-supermarket-self-checkout.help",
+                  "source_version": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+                  "text_en": "Yes, please."
+                },
+                "text_ja": "はい、お願いします。"
+              }
+            }
+          ]
+        }
+      ],
+      "releaseable": false,
+      "source_pins": {
+        "manifest": [
+          "docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+          "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9"
+        ],
+        "snapshot": [
+          "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json",
+          "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+        ],
+        "stage": [
+          "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-supermarket-self-checkout.json",
+          "bc4409b11c16f4f81db9efeb44f5615f6da08eb00cd7827d528cc7a169cacef5"
+        ],
+        "tracks": [
+          "docs/content/scenes-three-audiences/native-au-ja-trusted-playback-2026-12-08/DO-NOT-SHIP-source-package.json",
+          "d5f6ca9c1cd87981934d9c23ce43b162500b3be3c376fc9a5385b3c551f268b2"
+        ],
+        "v11": [
+          "docs/content/scenes-three-audiences/native-au-ja-isolated-track-map-v11-2026-12-13/DO-NOT-SHIP-native-track-map.json",
+          "40f91dafa111be4a98fc6deb14cec7dc91bf468892afd32d3a809bc26648c967"
+        ]
+      }
+    },
+    "may_render": false,
+    "releaseable": false,
+    "review_source_version": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd",
+    "screen_images": {
+      "scenes-au-travel-01/visual-v4/bagging-screen1-zh-Hans.svg": "45bb37ceffde7818299f360ef126a124aa3c770b25eae75fe66fb1b2ccb5ea81",
+      "scenes-au-travel-01/visual-v4/bagging-screen1-zh-Hant.svg": "48640bd5aca729408ebec267cd413ea4affd4fb58823f33841f3e9a96a99229c",
+      "scenes-au-travel-01/visual-v4/bagging-screen2-zh-Hans.svg": "05901058c35faafddc92090ec374da81d141e7ba235e9e18d08087e3f2414016",
+      "scenes-au-travel-01/visual-v4/bagging-screen2-zh-Hant.svg": "776ad6eda6071e8e8d4181c72198938e673c656e229a9a5a0477c908c2e6a17f",
+      "scenes-au-travel-01/visual-v4/bagging-screen3-zh-Hans.svg": "0aa98676e1734da7960090d8e99f109c4c56a1683b4f0ef18ad4c923079b7f35",
+      "scenes-au-travel-01/visual-v4/bagging-screen3-zh-Hant.svg": "3361879697c6b4408c21e504014376ccd506d1fee13d27fc5294fdb66648f084",
+      "scenes-au-travel-01/visual-v4/bags-screen1-zh-Hans.svg": "a1723477469a1308000543e445c99c47b3268a89333d05a3ca49211f48d0a08d",
+      "scenes-au-travel-01/visual-v4/bags-screen1-zh-Hant.svg": "9cb0ff107b9dbb61758ea3d01c93a08939c1adf144971dae3d1a4c715c6a365b",
+      "scenes-au-travel-01/visual-v4/bags-screen2-zh-Hans.svg": "764956e0c8c921f9a38d98509e288dd2031af4345d287873a729fdc220717b3b",
+      "scenes-au-travel-01/visual-v4/bags-screen2-zh-Hant.svg": "97ac6313e34eb6849c50a85973af59d40cba50c82c853b1f1836c83b795c531d",
+      "scenes-au-travel-01/visual-v4/bags-screen3-zh-Hans.svg": "906ae438fd535dfb80f3982e2994f46e048cd246f5fef55a4162b448c03d547c",
+      "scenes-au-travel-01/visual-v4/bags-screen3-zh-Hant.svg": "b09e175fb1a6049917a7292945f5e2b8c1bc3f44a5731414dfeca40636f7926c",
+      "scenes-au-travel-01/visual-v4/loyalty-screen1-zh-Hans.svg": "f16278bd7f2018c62fbf34334b206259c6d98ca126f448c6de4a86937193cdda",
+      "scenes-au-travel-01/visual-v4/loyalty-screen1-zh-Hant.svg": "b90fdf5dec2bfbc7d37e5d0ffdd9dd507bb3bd2e0122b5ab38ace4fcaa79f92b",
+      "scenes-au-travel-01/visual-v4/loyalty-screen2-zh-Hans.svg": "42e574533c0be1b8e4d9b36858692242e3253ede536da6dba03a484ee9fd3b80",
+      "scenes-au-travel-01/visual-v4/loyalty-screen2-zh-Hant.svg": "785a46a146663803947cb64feacd0598303614ef59475684fc5e7bff7727d1fd",
+      "scenes-au-travel-01/visual-v4/loyalty-screen3-zh-Hans.svg": "c5e77f7134c82df7d597991c4f8a14436844ec8f885aa09a163a7cb95170a32f",
+      "scenes-au-travel-01/visual-v4/loyalty-screen3-zh-Hant.svg": "138ae18b80d2b53733a303210af13defe493bd97e6b13286c6045504516f2db7",
+      "scenes-au-travel-01/visual-v4/payment-screen1-zh-Hans.svg": "2357fba40cf1097d724c4cf517b0d1a630c4c4b0c698e560dec1240764ef95e2",
+      "scenes-au-travel-01/visual-v4/payment-screen1-zh-Hant.svg": "7114ef2586ed81bb58e3ab7ac58cc43be90b8422ffbc8b4a24c609d013b4a4bd",
+      "scenes-au-travel-01/visual-v4/payment-screen2-zh-Hans.svg": "c5528771b82148f621a90d4588167047cf72dc23b866efc6aa0065874c737c39",
+      "scenes-au-travel-01/visual-v4/payment-screen2-zh-Hant.svg": "ff4b85ead3818c333d39f31bd2e04891397768b66fbee03b450c21176772f9c4",
+      "scenes-au-travel-01/visual-v4/payment-screen3-zh-Hans.svg": "d7874becc47b8cac9403bdd8d2008fe6121e052f4c6f8da9ac6392645e984229",
+      "scenes-au-travel-01/visual-v4/payment-screen3-zh-Hant.svg": "7c9f09419458cbdb64761c4d5e45d5b8fa57805eaaa8a3cc366f070a37cb2507",
+      "scenes-au-travel-01/visual-v4/unexpected-screen1-zh-Hans.svg": "420f4b6c3ad88d5964bbe0976aba1b58aac48a1e89441450f126b1151647300d",
+      "scenes-au-travel-01/visual-v4/unexpected-screen1-zh-Hant.svg": "965281ce505f643aed4d00d350f09f5911f51fafe1d452c89a84fa6bb3756b42",
+      "scenes-au-travel-01/visual-v4/unexpected-screen2-zh-Hans.svg": "83f53a3fdb69f7d6cb75ba3acf400bea5eef40fa020fb46a9de5518aa62eaffb",
+      "scenes-au-travel-01/visual-v4/unexpected-screen2-zh-Hant.svg": "491d03161ed681fc1e62f4612481b595bdbd404c4640055bbba97e59e0c6902d",
+      "scenes-au-travel-01/visual-v4/unexpected-screen3-zh-Hans.svg": "e326297324e866a4c797497216249040580192da3990c8490d9b19a0910fbd45",
+      "scenes-au-travel-01/visual-v4/unexpected-screen3-zh-Hant.svg": "ca85c6f9b5b53b5c7e059d8054b33cea8dc9d5c5a8b0fb7dfa24eee161667ae0"
+    },
+    "screen_questions": [
+      {
+        "display_blockers": [
+          "source_image_not_wired",
+          "localized_variants_ja_en_not_reviewed",
+          "source_positions_not_runtime_controls",
+          "after_case_not_wired",
+          "screen_feedback_and_accessibility_unverified"
+        ],
+        "feedback_display": "blocked_pending_native_session_ui",
+        "feedback_source": {
+          "correct_choice_id_internal": "a",
+          "locales": {
+            "zh-Hans": {
+              "b": "注意画面是否提到付款之后。",
+              "c": "注意画面要求对会员卡做什么。",
+              "correct": "扫描会员卡或跳过；想使用会员卡时可扫描。"
+            },
+            "zh-Hant": {
+              "b": "注意畫面是否提到付款之後。",
+              "c": "注意畫面要求對會員卡做什麼。",
+              "correct": "掃描會員卡或略過；想使用會員卡時可掃描。"
+            }
+          },
+          "question_id": "au-supermarket-self-checkout.loyalty",
+          "variants": [
+            {
+              "position_to_stable_id": {
+                "A": "a",
+                "B": "b",
+                "C": "c"
+              },
+              "screen_id": "au-supermarket-self-checkout.loyalty.screen1",
+              "variant": 1
+            },
+            {
+              "position_to_stable_id": {
+                "A": "b",
+                "B": "c",
+                "C": "a"
+              },
+              "screen_id": "au-supermarket-self-checkout.loyalty.screen2",
+              "variant": 2
+            },
+            {
+              "position_to_stable_id": {
+                "A": "c",
+                "B": "a",
+                "C": "b"
+              },
+              "screen_id": "au-supermarket-self-checkout.loyalty.screen3",
+              "variant": 3
+            }
+          ]
+        },
+        "question_id": "au-supermarket-self-checkout.loyalty",
+        "variants": [
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你有會員卡，想要使用。",
+                "after_correct_example": "掃描會員卡",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.loyalty",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:12.055Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "b90fdf5dec2bfbc7d37e5d0ffdd9dd507bb3bd2e0122b5ab38ace4fcaa79f92b",
+                "source_image": "scenes-au-travel-01/visual-v4/loyalty-screen1-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你有会员卡，想要使用。",
+                "after_correct_example": "扫描会员卡",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.loyalty",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:29.988Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "f16278bd7f2018c62fbf34334b206259c6d98ca126f448c6de4a86937193cdda",
+                "source_image": "scenes-au-travel-01/visual-v4/loyalty-screen1-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.loyalty.screen1",
+            "variant": 1
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你有會員卡，想要使用。",
+                "after_correct_example": "掃描會員卡",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.loyalty",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:17.355Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "785a46a146663803947cb64feacd0598303614ef59475684fc5e7bff7727d1fd",
+                "source_image": "scenes-au-travel-01/visual-v4/loyalty-screen2-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你有会员卡，想要使用。",
+                "after_correct_example": "扫描会员卡",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.loyalty",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:27.305Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "42e574533c0be1b8e4d9b36858692242e3253ede536da6dba03a484ee9fd3b80",
+                "source_image": "scenes-au-travel-01/visual-v4/loyalty-screen2-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.loyalty.screen2",
+            "variant": 2
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你有會員卡，想要使用。",
+                "after_correct_example": "掃描會員卡",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.loyalty",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:20.705Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "138ae18b80d2b53733a303210af13defe493bd97e6b13286c6045504516f2db7",
+                "source_image": "scenes-au-travel-01/visual-v4/loyalty-screen3-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你有会员卡，想要使用。",
+                "after_correct_example": "扫描会员卡",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.loyalty",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:27.052Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "c5e77f7134c82df7d597991c4f8a14436844ec8f885aa09a163a7cb95170a32f",
+                "source_image": "scenes-au-travel-01/visual-v4/loyalty-screen3-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.loyalty.screen3",
+            "variant": 3
+          }
+        ]
+      },
+      {
+        "display_blockers": [
+          "source_image_not_wired",
+          "localized_variants_ja_en_not_reviewed",
+          "source_positions_not_runtime_controls",
+          "after_case_not_wired",
+          "screen_feedback_and_accessibility_unverified"
+        ],
+        "feedback_display": "blocked_pending_native_session_ui",
+        "feedback_source": {
+          "correct_choice_id_internal": "a",
+          "locales": {
+            "zh-Hans": {
+              "b": "注意画面指的是哪个区域。",
+              "c": "再看画面要求如何处理商品。",
+              "correct": "把商品放到装袋区。"
+            },
+            "zh-Hant": {
+              "b": "注意畫面指的是哪個區域。",
+              "c": "再看畫面要求如何處理商品。",
+              "correct": "把商品放到裝袋區。"
+            }
+          },
+          "question_id": "au-supermarket-self-checkout.bagging",
+          "variants": [
+            {
+              "position_to_stable_id": {
+                "A": "b",
+                "B": "c",
+                "C": "a"
+              },
+              "screen_id": "au-supermarket-self-checkout.bagging.screen1",
+              "variant": 1
+            },
+            {
+              "position_to_stable_id": {
+                "A": "c",
+                "B": "a",
+                "C": "b"
+              },
+              "screen_id": "au-supermarket-self-checkout.bagging.screen2",
+              "variant": 2
+            },
+            {
+              "position_to_stable_id": {
+                "A": "a",
+                "B": "b",
+                "C": "c"
+              },
+              "screen_id": "au-supermarket-self-checkout.bagging.screen3",
+              "variant": 3
+            }
+          ]
+        },
+        "question_id": "au-supermarket-self-checkout.bagging",
+        "variants": [
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你已掃描一件商品，畫面提示下一步。",
+                "after_correct_example": "放入裝袋區",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bagging",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:00:27.567Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "48640bd5aca729408ebec267cd413ea4affd4fb58823f33841f3e9a96a99229c",
+                "source_image": "scenes-au-travel-01/visual-v4/bagging-screen1-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你已扫描一件商品，画面提示下一步。",
+                "after_correct_example": "放入装袋区",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bagging",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:34.937Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "45bb37ceffde7818299f360ef126a124aa3c770b25eae75fe66fb1b2ccb5ea81",
+                "source_image": "scenes-au-travel-01/visual-v4/bagging-screen1-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.bagging.screen1",
+            "variant": 1
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你已掃描一件商品，畫面提示下一步。",
+                "after_correct_example": "放入裝袋區",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bagging",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:55.188Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "776ad6eda6071e8e8d4181c72198938e673c656e229a9a5a0477c908c2e6a17f",
+                "source_image": "scenes-au-travel-01/visual-v4/bagging-screen2-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你已扫描一件商品，画面提示下一步。",
+                "after_correct_example": "放入装袋区",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bagging",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:38.870Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "05901058c35faafddc92090ec374da81d141e7ba235e9e18d08087e3f2414016",
+                "source_image": "scenes-au-travel-01/visual-v4/bagging-screen2-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.bagging.screen2",
+            "variant": 2
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你已掃描一件商品，畫面提示下一步。",
+                "after_correct_example": "放入裝袋區",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bagging",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:44.387Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "3361879697c6b4408c21e504014376ccd506d1fee13d27fc5294fdb66648f084",
+                "source_image": "scenes-au-travel-01/visual-v4/bagging-screen3-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你已扫描一件商品，画面提示下一步。",
+                "after_correct_example": "放入装袋区",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bagging",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:42.904Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "0aa98676e1734da7960090d8e99f109c4c56a1683b4f0ef18ad4c923079b7f35",
+                "source_image": "scenes-au-travel-01/visual-v4/bagging-screen3-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.bagging.screen3",
+            "variant": 3
+          }
+        ]
+      },
+      {
+        "display_blockers": [
+          "source_image_not_wired",
+          "localized_variants_ja_en_not_reviewed",
+          "source_positions_not_runtime_controls",
+          "after_case_not_wired",
+          "screen_feedback_and_accessibility_unverified"
+        ],
+        "feedback_display": "blocked_pending_native_session_ui",
+        "feedback_source": {
+          "correct_choice_id_internal": "a",
+          "locales": {
+            "zh-Hans": {
+              "b": "注意画面要求你先做什么。",
+              "c": "注意画面要求你先做什么。",
+              "correct": "等待店员协助。"
+            },
+            "zh-Hant": {
+              "b": "注意畫面要求你先做什麼。",
+              "c": "注意畫面要求你先做什麼。",
+              "correct": "等待店員協助。"
+            }
+          },
+          "question_id": "au-supermarket-self-checkout.unexpected",
+          "variants": [
+            {
+              "position_to_stable_id": {
+                "A": "c",
+                "B": "a",
+                "C": "b"
+              },
+              "screen_id": "au-supermarket-self-checkout.unexpected.screen1",
+              "variant": 1
+            },
+            {
+              "position_to_stable_id": {
+                "A": "a",
+                "B": "b",
+                "C": "c"
+              },
+              "screen_id": "au-supermarket-self-checkout.unexpected.screen2",
+              "variant": 2
+            },
+            {
+              "position_to_stable_id": {
+                "A": "b",
+                "B": "c",
+                "C": "a"
+              },
+              "screen_id": "au-supermarket-self-checkout.unexpected.screen3",
+              "variant": 3
+            }
+          ]
+        },
+        "question_id": "au-supermarket-self-checkout.unexpected",
+        "variants": [
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "機器暫停，店員就在旁邊。",
+                "after_correct_example": "等待店員處理",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.unexpected",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:00:43.651Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "965281ce505f643aed4d00d350f09f5911f51fafe1d452c89a84fa6bb3756b42",
+                "source_image": "scenes-au-travel-01/visual-v4/unexpected-screen1-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "机器暂停，店员就在旁边。",
+                "after_correct_example": "等待店员处理",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.unexpected",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:01:18.568Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "420f4b6c3ad88d5964bbe0976aba1b58aac48a1e89441450f126b1151647300d",
+                "source_image": "scenes-au-travel-01/visual-v4/unexpected-screen1-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.unexpected.screen1",
+            "variant": 1
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "機器暫停，店員就在旁邊。",
+                "after_correct_example": "等待店員處理",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.unexpected",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:05:59.937Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "491d03161ed681fc1e62f4612481b595bdbd404c4640055bbba97e59e0c6902d",
+                "source_image": "scenes-au-travel-01/visual-v4/unexpected-screen2-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "机器暂停，店员就在旁边。",
+                "after_correct_example": "等待店员处理",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.unexpected",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:04.153Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "83f53a3fdb69f7d6cb75ba3acf400bea5eef40fa020fb46a9de5518aa62eaffb",
+                "source_image": "scenes-au-travel-01/visual-v4/unexpected-screen2-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.unexpected.screen2",
+            "variant": 2
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "機器暫停，店員就在旁邊。",
+                "after_correct_example": "等待店員處理",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.unexpected",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T12:50:46.111Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "ca85c6f9b5b53b5c7e059d8054b33cea8dc9d5c5a8b0fb7dfa24eee161667ae0",
+                "source_image": "scenes-au-travel-01/visual-v4/unexpected-screen3-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "机器暂停，店员就在旁边。",
+                "after_correct_example": "等待店员处理",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.unexpected",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T12:51:07.360Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "e326297324e866a4c797497216249040580192da3990c8490d9b19a0910fbd45",
+                "source_image": "scenes-au-travel-01/visual-v4/unexpected-screen3-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.unexpected.screen3",
+            "variant": 3
+          }
+        ]
+      },
+      {
+        "display_blockers": [
+          "source_image_not_wired",
+          "localized_variants_ja_en_not_reviewed",
+          "source_positions_not_runtime_controls",
+          "after_case_not_wired",
+          "screen_feedback_and_accessibility_unverified"
+        ],
+        "feedback_display": "blocked_pending_native_session_ui",
+        "feedback_source": {
+          "correct_choice_id_internal": "a",
+          "locales": {
+            "zh-Hans": {
+              "b": "注意画面询问的是哪一种数量。",
+              "c": "注意画面是在问数量还是价格。",
+              "correct": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。"
+            },
+            "zh-Hant": {
+              "b": "注意畫面詢問的是哪一種數量。",
+              "c": "注意畫面是在問數量還是價格。",
+              "correct": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
+            }
+          },
+          "question_id": "au-supermarket-self-checkout.bags",
+          "variants": [
+            {
+              "position_to_stable_id": {
+                "A": "a",
+                "B": "b",
+                "C": "c"
+              },
+              "screen_id": "au-supermarket-self-checkout.bags.screen1",
+              "variant": 1
+            },
+            {
+              "position_to_stable_id": {
+                "A": "b",
+                "B": "c",
+                "C": "a"
+              },
+              "screen_id": "au-supermarket-self-checkout.bags.screen2",
+              "variant": 2
+            },
+            {
+              "position_to_stable_id": {
+                "A": "c",
+                "B": "a",
+                "C": "b"
+              },
+              "screen_id": "au-supermarket-self-checkout.bags.screen3",
+              "variant": 3
+            }
+          ]
+        },
+        "question_id": "au-supermarket-self-checkout.bags",
+        "variants": [
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你正在自助結帳。",
+                "after_correct_example": "答後示例：若沒有使用袋子，選擇 0 個袋子",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bags",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:00:55.018Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "9cb0ff107b9dbb61758ea3d01c93a08939c1adf144971dae3d1a4c715c6a365b",
+                "source_image": "scenes-au-travel-01/visual-v4/bags-screen1-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你正在自助结账。",
+                "after_correct_example": "答后示例：若没有使用袋子，选择 0 个袋子",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bags",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:01:14.200Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "a1723477469a1308000543e445c99c47b3268a89333d05a3ca49211f48d0a08d",
+                "source_image": "scenes-au-travel-01/visual-v4/bags-screen1-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.bags.screen1",
+            "variant": 1
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你正在自助結帳。",
+                "after_correct_example": "答後示例：若沒有使用袋子，選擇 0 個袋子",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bags",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:14.953Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "97ac6313e34eb6849c50a85973af59d40cba50c82c853b1f1836c83b795c531d",
+                "source_image": "scenes-au-travel-01/visual-v4/bags-screen2-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你正在自助结账。",
+                "after_correct_example": "答后示例：若没有使用袋子，选择 0 个袋子",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bags",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:09.803Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "764956e0c8c921f9a38d98509e288dd2031af4345d287873a729fdc220717b3b",
+                "source_image": "scenes-au-travel-01/visual-v4/bags-screen2-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.bags.screen2",
+            "variant": 2
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "你正在自助結帳。",
+                "after_correct_example": "答後示例：若沒有使用袋子，選擇 0 個袋子",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bags",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T12:50:50.360Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "b09e175fb1a6049917a7292945f5e2b8c1bc3f44a5731414dfeca40636f7926c",
+                "source_image": "scenes-au-travel-01/visual-v4/bags-screen3-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "你正在自助结账。",
+                "after_correct_example": "答后示例：若没有使用袋子，选择 0 个袋子",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.bags",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T12:51:03.827Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "906ae438fd535dfb80f3982e2994f46e048cd246f5fef55a4162b448c03d547c",
+                "source_image": "scenes-au-travel-01/visual-v4/bags-screen3-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.bags.screen3",
+            "variant": 3
+          }
+        ]
+      },
+      {
+        "display_blockers": [
+          "source_image_not_wired",
+          "localized_variants_ja_en_not_reviewed",
+          "source_positions_not_runtime_controls",
+          "after_case_not_wired",
+          "screen_feedback_and_accessibility_unverified"
+        ],
+        "feedback_display": "blocked_pending_native_session_ui",
+        "feedback_source": {
+          "correct_choice_id_internal": "a",
+          "locales": {
+            "zh-Hans": {
+              "b": "注意画面要求现在做什么。",
+              "c": "注意画面是在选择方式，还是输入资料。",
+              "correct": "画面要求选择付款方式；想用卡可选 Card。"
+            },
+            "zh-Hant": {
+              "b": "注意畫面要求現在做什麼。",
+              "c": "注意畫面是在選擇方式，還是輸入資料。",
+              "correct": "畫面要求選擇付款方式；想用卡可選 Card。"
+            }
+          },
+          "question_id": "au-supermarket-self-checkout.payment",
+          "variants": [
+            {
+              "position_to_stable_id": {
+                "A": "b",
+                "B": "c",
+                "C": "a"
+              },
+              "screen_id": "au-supermarket-self-checkout.payment.screen1",
+              "variant": 1
+            },
+            {
+              "position_to_stable_id": {
+                "A": "c",
+                "B": "a",
+                "C": "b"
+              },
+              "screen_id": "au-supermarket-self-checkout.payment.screen2",
+              "variant": 2
+            },
+            {
+              "position_to_stable_id": {
+                "A": "a",
+                "B": "b",
+                "C": "c"
+              },
+              "screen_id": "au-supermarket-self-checkout.payment.screen3",
+              "variant": 3
+            }
+          ]
+        },
+        "question_id": "au-supermarket-self-checkout.payment",
+        "variants": [
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "商品已掃描，你想用卡付款。",
+                "after_correct_example": "選擇卡片付款",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.payment",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:01:06.518Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "7114ef2586ed81bb58e3ab7ac58cc43be90b8422ffbc8b4a24c609d013b4a4bd",
+                "source_image": "scenes-au-travel-01/visual-v4/payment-screen1-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "商品已扫描，你想用卡付款。",
+                "after_correct_example": "选择卡片付款",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "b",
+                  "B": "c",
+                  "C": "a"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.payment",
+                  "status": "accept",
+                  "updated_at": "2026-12-03T16:01:10.084Z",
+                  "variant": 1,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "2357fba40cf1097d724c4cf517b0d1a630c4c4b0c698e560dec1240764ef95e2",
+                "source_image": "scenes-au-travel-01/visual-v4/payment-screen1-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.payment.screen1",
+            "variant": 1
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "商品已掃描，你想用卡付款。",
+                "after_correct_example": "選擇卡片付款",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.payment",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:18.986Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "ff4b85ead3818c333d39f31bd2e04891397768b66fbee03b450c21176772f9c4",
+                "source_image": "scenes-au-travel-01/visual-v4/payment-screen2-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "商品已扫描，你想用卡付款。",
+                "after_correct_example": "选择卡片付款",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "c",
+                  "B": "a",
+                  "C": "b"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.payment",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:22.235Z",
+                  "variant": 2,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "c5528771b82148f621a90d4588167047cf72dc23b866efc6aa0065874c737c39",
+                "source_image": "scenes-au-travel-01/visual-v4/payment-screen2-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.payment.screen2",
+            "variant": 2
+          },
+          {
+            "after_timing": "blocked_pending_real_session_ui_binding",
+            "locales": [
+              {
+                "after_correct_case": "商品已掃描，你想用卡付款。",
+                "after_correct_example": "選擇卡片付款",
+                "locale": "zh-Hant",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hant",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.payment",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T12:50:54.794Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "7c9f09419458cbdb64761c4d5e45d5b8fa57805eaaa8a3cc366f070a37cb2507",
+                "source_image": "scenes-au-travel-01/visual-v4/payment-screen3-zh-Hant.svg"
+              },
+              {
+                "after_correct_case": "商品已扫描，你想用卡付款。",
+                "after_correct_example": "选择卡片付款",
+                "locale": "zh-Hans",
+                "position_to_choice_id": {
+                  "A": "a",
+                  "B": "b",
+                  "C": "c"
+                },
+                "receipt": {
+                  "locale": "zh-Hans",
+                  "notes": "",
+                  "question_id": "au-supermarket-self-checkout.payment",
+                  "status": "accept",
+                  "updated_at": "2026-12-07T15:06:24.619Z",
+                  "variant": 3,
+                  "version_sha256": "46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd"
+                },
+                "sha256": "d7874becc47b8cac9403bdd8d2008fe6121e052f4c6f8da9ac6392645e984229",
+                "source_image": "scenes-au-travel-01/visual-v4/payment-screen3-zh-Hans.svg"
+              }
+            ],
+            "runtime_interaction": "blocked",
+            "screen_id": "au-supermarket-self-checkout.payment.screen3",
+            "variant": 3
+          }
+        ]
+      }
+    ],
+    "source_pins": {
+      "fixture": [
+        "au-supermarket-payment-session-event-2026-12-08/UpstreamNativeReadingFixtureTest.kt",
+        "b8e8f32f64a7b39eb3881ecf29f6408eddec92243305f443cb7991d76022fd60"
+      ],
+      "help": [
+        "native-au-supermarket-help-candidate-2026-12-13/DO-NOT-SHIP-candidate/scene.json",
+        "5c129a20e7e3c890d263f71c0d4c02ea0496b1f25e8708ad57cc55398c861007"
+      ],
+      "help_evidence": [
+        "native-au-supermarket-help-candidate-2026-12-13/DO-NOT-SHIP-candidate/evidence.json",
+        "2e90c90ef85a766110542875e556febfcf5bb2227eb060d8dff791c82fc71a8e"
+      ],
+      "page": [
+        "au-supermarket-realistic-five-2026-12-04/data.js",
+        "7e438cf86e8050ef334e388ed6c77270b1a9e25cc12621fcc38d65b1e9a73cb6"
+      ],
+      "receipt": [
+        "au-supermarket-30-review-received-v2-2026-12-08/receipt.json",
+        "6e3026af05ccb92737a3e8a558c6490e31c99a64236c274070e3f34b5abcdc53"
+      ]
+    }
+  },
+  "normalized_working_sha256": "6b1864c6c8278a912a2aabd68144e82fb4e3a9e13c808449d500ab2fe98d978d",
+  "normalized_working_text": "# au-supermarket-self-checkout：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `eb6b510575f042eee516786977f5c8944428d522be0c788754a3ef9c8eef7a17`；題級證據 SHA `dcb64653ea6bf5c6415af51c1c95761b8a557cb507013cbe4114248d664e7b89`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n## 原版畫面採用範圍\n\n- 五題 × 三版 × 繁簡共 30 格，僅原版 `46d9ed44f7129235c8560d30fdf404488e4012a7ebfeb9580bdcfdbdb9338fbd` 由使用者採用；手機新版另審。六個題目中 help 為口語，不屬 30 格。\n- 逐格原提示、位置、圖像 SHA 與答後內容以下列 evidence 對照，不能把答後揭示放題前；映射 SHA `c5c244a806dd905ad40e2e7c4007e4f724ef119ab525aab14e8ab2cb818343ae`。\n\n## au-supermarket-self-checkout.loyalty\n\n- 說話者／角色：[\"screen\", \"screen\", \"screen\"]\n- 題前（候選）：{\"zh-Hans\": \"你正在自助结账。\", \"zh-Hant\": \"你正在自助結帳。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"zh-Hans\": \"扫描会员卡或跳过\", \"zh-Hant\": \"掃描會員卡或略過\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"zh-Hans\": \"付款后扫描会员卡\", \"zh-Hant\": \"付款後掃描會員卡\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"zh-Hans\": \"打印会员卡或跳过\", \"zh-Hant\": \"列印會員卡或略過\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": null, \"presentation\": \"none\", \"text\": \"\", \"voice\": null}\n- 答後解說：{\"zh-Hans\": \"扫描会员卡或跳过；想使用会员卡时可扫描。\", \"zh-Hant\": \"掃描會員卡或略過；想使用會員卡時可掃描。\"}\n- 問法／畫面 au-supermarket-self-checkout.loyalty.screen1：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Scan your loyalty card or select Skip\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.loyalty.screen2：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Scan loyalty card / Skip\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.loyalty.screen3：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Loyalty card: scan or skip\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 已採用的三版繁簡畫面、選項位置與圖像 SHA（答後欄只可答後）：[{\"after_correct_case\": \"你有会员卡，想要使用。\", \"after_correct_example\": \"扫描会员卡\", \"choices\": {\"a\": \"扫描会员卡或跳过\", \"b\": \"付款后扫描会员卡\", \"c\": \"打印会员卡或跳过\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面是否提到付款之后。\", \"c\": \"注意画面要求对会员卡做什么。\", \"correct\": \"扫描会员卡或跳过；想使用会员卡时可扫描。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Scan your loyalty card or select Skip\", \"question_id\": \"au-supermarket-self-checkout.loyalty\", \"screen_id\": \"au-supermarket-self-checkout.loyalty.screen1\", \"source_svg_sha256\": \"f16278bd7f2018c62fbf34334b206259c6d98ca126f448c6de4a86937193cdda\", \"variant\": 1}, {\"after_correct_case\": \"你有會員卡，想要使用。\", \"after_correct_example\": \"掃描會員卡\", \"choices\": {\"a\": \"掃描會員卡或略過\", \"b\": \"付款後掃描會員卡\", \"c\": \"列印會員卡或略過\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面是否提到付款之後。\", \"c\": \"注意畫面要求對會員卡做什麼。\", \"correct\": \"掃描會員卡或略過；想使用會員卡時可掃描。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Scan your loyalty card or select Skip\", \"question_id\": \"au-supermarket-self-checkout.loyalty\", \"screen_id\": \"au-supermarket-self-checkout.loyalty.screen1\", \"source_svg_sha256\": \"b90fdf5dec2bfbc7d37e5d0ffdd9dd507bb3bd2e0122b5ab38ace4fcaa79f92b\", \"variant\": 1}, {\"after_correct_case\": \"你有会员卡，想要使用。\", \"after_correct_example\": \"扫描会员卡\", \"choices\": {\"a\": \"扫描会员卡或跳过\", \"b\": \"付款后扫描会员卡\", \"c\": \"打印会员卡或跳过\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面是否提到付款之后。\", \"c\": \"注意画面要求对会员卡做什么。\", \"correct\": \"扫描会员卡或跳过；想使用会员卡时可扫描。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Scan loyalty card / Skip\", \"question_id\": \"au-supermarket-self-checkout.loyalty\", \"screen_id\": \"au-supermarket-self-checkout.loyalty.screen2\", \"source_svg_sha256\": \"42e574533c0be1b8e4d9b36858692242e3253ede536da6dba03a484ee9fd3b80\", \"variant\": 2}, {\"after_correct_case\": \"你有會員卡，想要使用。\", \"after_correct_example\": \"掃描會員卡\", \"choices\": {\"a\": \"掃描會員卡或略過\", \"b\": \"付款後掃描會員卡\", \"c\": \"列印會員卡或略過\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面是否提到付款之後。\", \"c\": \"注意畫面要求對會員卡做什麼。\", \"correct\": \"掃描會員卡或略過；想使用會員卡時可掃描。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Scan loyalty card / Skip\", \"question_id\": \"au-supermarket-self-checkout.loyalty\", \"screen_id\": \"au-supermarket-self-checkout.loyalty.screen2\", \"source_svg_sha256\": \"785a46a146663803947cb64feacd0598303614ef59475684fc5e7bff7727d1fd\", \"variant\": 2}, {\"after_correct_case\": \"你有会员卡，想要使用。\", \"after_correct_example\": \"扫描会员卡\", \"choices\": {\"a\": \"扫描会员卡或跳过\", \"b\": \"付款后扫描会员卡\", \"c\": \"打印会员卡或跳过\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面是否提到付款之后。\", \"c\": \"注意画面要求对会员卡做什么。\", \"correct\": \"扫描会员卡或跳过；想使用会员卡时可扫描。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Loyalty card: scan or skip\", \"question_id\": \"au-supermarket-self-checkout.loyalty\", \"screen_id\": \"au-supermarket-self-checkout.loyalty.screen3\", \"source_svg_sha256\": \"c5e77f7134c82df7d597991c4f8a14436844ec8f885aa09a163a7cb95170a32f\", \"variant\": 3}, {\"after_correct_case\": \"你有會員卡，想要使用。\", \"after_correct_example\": \"掃描會員卡\", \"choices\": {\"a\": \"掃描會員卡或略過\", \"b\": \"付款後掃描會員卡\", \"c\": \"列印會員卡或略過\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面是否提到付款之後。\", \"c\": \"注意畫面要求對會員卡做什麼。\", \"correct\": \"掃描會員卡或略過；想使用會員卡時可掃描。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Loyalty card: scan or skip\", \"question_id\": \"au-supermarket-self-checkout.loyalty\", \"screen_id\": \"au-supermarket-self-checkout.loyalty.screen3\", \"source_svg_sha256\": \"138ae18b80d2b53733a303210af13defe493bd97e6b13286c6045504516f2db7\", \"variant\": 3}]\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"会員カードをスキャンするか、「スキップ」を選んでください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 1}, {\"ja\": \"会員カードをスキャン／スキップ\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 2}, {\"ja\": \"会員カード：スキャンまたはスキップ\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"0a5fbcadb3085d813fad5878c639b0bd60dd31b08eee40e045f7333b7341c0ca\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 3}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-supermarket-self-checkout.bagging\n\n- 說話者／角色：[\"screen\", \"screen\", \"screen\"]\n- 題前（候選）：{\"zh-Hans\": \"你正在自助结账。\", \"zh-Hant\": \"你正在自助結帳。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"zh-Hans\": \"把商品放到装袋区\", \"zh-Hant\": \"把商品放到裝袋區\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"zh-Hans\": \"把商品放回货架\", \"zh-Hant\": \"把商品放回貨架\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"zh-Hans\": \"直接离开\", \"zh-Hant\": \"直接離開\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": null, \"presentation\": \"none\", \"text\": \"\", \"voice\": null}\n- 答後解說：{\"zh-Hans\": \"把商品放到装袋区。\", \"zh-Hant\": \"把商品放到裝袋區。\"}\n- 問法／畫面 au-supermarket-self-checkout.bagging.screen1：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Place item in bagging area\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.bagging.screen2：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Put the item in the bagging area\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.bagging.screen3：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Please place your item in the bagging area\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 已採用的三版繁簡畫面、選項位置與圖像 SHA（答後欄只可答後）：[{\"after_correct_case\": \"你已扫描一件商品，画面提示下一步。\", \"after_correct_example\": \"放入装袋区\", \"choices\": {\"a\": \"把商品放到装袋区\", \"b\": \"把商品放回货架\", \"c\": \"直接离开\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面指的是哪个区域。\", \"c\": \"再看画面要求如何处理商品。\", \"correct\": \"把商品放到装袋区。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Place item in bagging area\", \"question_id\": \"au-supermarket-self-checkout.bagging\", \"screen_id\": \"au-supermarket-self-checkout.bagging.screen1\", \"source_svg_sha256\": \"45bb37ceffde7818299f360ef126a124aa3c770b25eae75fe66fb1b2ccb5ea81\", \"variant\": 1}, {\"after_correct_case\": \"你已掃描一件商品，畫面提示下一步。\", \"after_correct_example\": \"放入裝袋區\", \"choices\": {\"a\": \"把商品放到裝袋區\", \"b\": \"把商品放回貨架\", \"c\": \"直接離開\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面指的是哪個區域。\", \"c\": \"再看畫面要求如何處理商品。\", \"correct\": \"把商品放到裝袋區。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Place item in bagging area\", \"question_id\": \"au-supermarket-self-checkout.bagging\", \"screen_id\": \"au-supermarket-self-checkout.bagging.screen1\", \"source_svg_sha256\": \"48640bd5aca729408ebec267cd413ea4affd4fb58823f33841f3e9a96a99229c\", \"variant\": 1}, {\"after_correct_case\": \"你已扫描一件商品，画面提示下一步。\", \"after_correct_example\": \"放入装袋区\", \"choices\": {\"a\": \"把商品放到装袋区\", \"b\": \"把商品放回货架\", \"c\": \"直接离开\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面指的是哪个区域。\", \"c\": \"再看画面要求如何处理商品。\", \"correct\": \"把商品放到装袋区。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Put the item in the bagging area\", \"question_id\": \"au-supermarket-self-checkout.bagging\", \"screen_id\": \"au-supermarket-self-checkout.bagging.screen2\", \"source_svg_sha256\": \"05901058c35faafddc92090ec374da81d141e7ba235e9e18d08087e3f2414016\", \"variant\": 2}, {\"after_correct_case\": \"你已掃描一件商品，畫面提示下一步。\", \"after_correct_example\": \"放入裝袋區\", \"choices\": {\"a\": \"把商品放到裝袋區\", \"b\": \"把商品放回貨架\", \"c\": \"直接離開\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面指的是哪個區域。\", \"c\": \"再看畫面要求如何處理商品。\", \"correct\": \"把商品放到裝袋區。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Put the item in the bagging area\", \"question_id\": \"au-supermarket-self-checkout.bagging\", \"screen_id\": \"au-supermarket-self-checkout.bagging.screen2\", \"source_svg_sha256\": \"776ad6eda6071e8e8d4181c72198938e673c656e229a9a5a0477c908c2e6a17f\", \"variant\": 2}, {\"after_correct_case\": \"你已扫描一件商品，画面提示下一步。\", \"after_correct_example\": \"放入装袋区\", \"choices\": {\"a\": \"把商品放到装袋区\", \"b\": \"把商品放回货架\", \"c\": \"直接离开\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面指的是哪个区域。\", \"c\": \"再看画面要求如何处理商品。\", \"correct\": \"把商品放到装袋区。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Please place your item in the bagging area\", \"question_id\": \"au-supermarket-self-checkout.bagging\", \"screen_id\": \"au-supermarket-self-checkout.bagging.screen3\", \"source_svg_sha256\": \"0aa98676e1734da7960090d8e99f109c4c56a1683b4f0ef18ad4c923079b7f35\", \"variant\": 3}, {\"after_correct_case\": \"你已掃描一件商品，畫面提示下一步。\", \"after_correct_example\": \"放入裝袋區\", \"choices\": {\"a\": \"把商品放到裝袋區\", \"b\": \"把商品放回貨架\", \"c\": \"直接離開\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面指的是哪個區域。\", \"c\": \"再看畫面要求如何處理商品。\", \"correct\": \"把商品放到裝袋區。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Please place your item in the bagging area\", \"question_id\": \"au-supermarket-self-checkout.bagging\", \"screen_id\": \"au-supermarket-self-checkout.bagging.screen3\", \"source_svg_sha256\": \"3361879697c6b4408c21e504014376ccd506d1fee13d27fc5294fdb66648f084\", \"variant\": 3}]\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"商品を袋詰めエリアに置いてください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 1}, {\"ja\": \"商品を袋詰めエリアに置いてください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 2}, {\"ja\": \"商品を袋詰めエリアに置いてください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"8a36ecc754e39740296483d91ef8d2ec71d2eb0984ca8880efec3045d0706c98\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 3}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-supermarket-self-checkout.unexpected\n\n- 說話者／角色：[\"screen\", \"screen\", \"screen\"]\n- 題前（候選）：{\"zh-Hans\": \"你正在自助结账。\", \"zh-Hant\": \"你正在自助結帳。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"zh-Hans\": \"等待店员协助\", \"zh-Hant\": \"等待店員協助\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"zh-Hans\": \"自行取消所有商品\", \"zh-Hant\": \"自行取消所有商品\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"zh-Hans\": \"直接付款离开\", \"zh-Hant\": \"直接付款離開\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": null, \"presentation\": \"none\", \"text\": \"\", \"voice\": null}\n- 答後解說：{\"zh-Hans\": \"等待店员协助。\", \"zh-Hant\": \"等待店員協助。\"}\n- 問法／畫面 au-supermarket-self-checkout.unexpected.screen1：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Unexpected item in bagging area. Please wait for assistance.\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.unexpected.screen2：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Unexpected item. Please wait for a team member.\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.unexpected.screen3：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Please wait for staff: unexpected item in bagging area.\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 已採用的三版繁簡畫面、選項位置與圖像 SHA（答後欄只可答後）：[{\"after_correct_case\": \"机器暂停，店员就在旁边。\", \"after_correct_example\": \"等待店员处理\", \"choices\": {\"a\": \"等待店员协助\", \"b\": \"自行取消所有商品\", \"c\": \"直接付款离开\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面要求你先做什么。\", \"c\": \"注意画面要求你先做什么。\", \"correct\": \"等待店员协助。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Unexpected item in bagging area. Please wait for assistance.\", \"question_id\": \"au-supermarket-self-checkout.unexpected\", \"screen_id\": \"au-supermarket-self-checkout.unexpected.screen1\", \"source_svg_sha256\": \"420f4b6c3ad88d5964bbe0976aba1b58aac48a1e89441450f126b1151647300d\", \"variant\": 1}, {\"after_correct_case\": \"機器暫停，店員就在旁邊。\", \"after_correct_example\": \"等待店員處理\", \"choices\": {\"a\": \"等待店員協助\", \"b\": \"自行取消所有商品\", \"c\": \"直接付款離開\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面要求你先做什麼。\", \"c\": \"注意畫面要求你先做什麼。\", \"correct\": \"等待店員協助。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Unexpected item in bagging area. Please wait for assistance.\", \"question_id\": \"au-supermarket-self-checkout.unexpected\", \"screen_id\": \"au-supermarket-self-checkout.unexpected.screen1\", \"source_svg_sha256\": \"965281ce505f643aed4d00d350f09f5911f51fafe1d452c89a84fa6bb3756b42\", \"variant\": 1}, {\"after_correct_case\": \"机器暂停，店员就在旁边。\", \"after_correct_example\": \"等待店员处理\", \"choices\": {\"a\": \"等待店员协助\", \"b\": \"自行取消所有商品\", \"c\": \"直接付款离开\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面要求你先做什么。\", \"c\": \"注意画面要求你先做什么。\", \"correct\": \"等待店员协助。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Unexpected item. Please wait for a team member.\", \"question_id\": \"au-supermarket-self-checkout.unexpected\", \"screen_id\": \"au-supermarket-self-checkout.unexpected.screen2\", \"source_svg_sha256\": \"83f53a3fdb69f7d6cb75ba3acf400bea5eef40fa020fb46a9de5518aa62eaffb\", \"variant\": 2}, {\"after_correct_case\": \"機器暫停，店員就在旁邊。\", \"after_correct_example\": \"等待店員處理\", \"choices\": {\"a\": \"等待店員協助\", \"b\": \"自行取消所有商品\", \"c\": \"直接付款離開\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面要求你先做什麼。\", \"c\": \"注意畫面要求你先做什麼。\", \"correct\": \"等待店員協助。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Unexpected item. Please wait for a team member.\", \"question_id\": \"au-supermarket-self-checkout.unexpected\", \"screen_id\": \"au-supermarket-self-checkout.unexpected.screen2\", \"source_svg_sha256\": \"491d03161ed681fc1e62f4612481b595bdbd404c4640055bbba97e59e0c6902d\", \"variant\": 2}, {\"after_correct_case\": \"机器暂停，店员就在旁边。\", \"after_correct_example\": \"等待店员处理\", \"choices\": {\"a\": \"等待店员协助\", \"b\": \"自行取消所有商品\", \"c\": \"直接付款离开\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面要求你先做什么。\", \"c\": \"注意画面要求你先做什么。\", \"correct\": \"等待店员协助。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Please wait for staff: unexpected item in bagging area.\", \"question_id\": \"au-supermarket-self-checkout.unexpected\", \"screen_id\": \"au-supermarket-self-checkout.unexpected.screen3\", \"source_svg_sha256\": \"e326297324e866a4c797497216249040580192da3990c8490d9b19a0910fbd45\", \"variant\": 3}, {\"after_correct_case\": \"機器暫停，店員就在旁邊。\", \"after_correct_example\": \"等待店員處理\", \"choices\": {\"a\": \"等待店員協助\", \"b\": \"自行取消所有商品\", \"c\": \"直接付款離開\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面要求你先做什麼。\", \"c\": \"注意畫面要求你先做什麼。\", \"correct\": \"等待店員協助。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Please wait for staff: unexpected item in bagging area.\", \"question_id\": \"au-supermarket-self-checkout.unexpected\", \"screen_id\": \"au-supermarket-self-checkout.unexpected.screen3\", \"source_svg_sha256\": \"ca85c6f9b5b53b5c7e059d8054b33cea8dc9d5c5a8b0fb7dfa24eee161667ae0\", \"variant\": 3}]\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"袋詰めエリアに予期しない商品があります。係員の対応をお待ちください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 1}, {\"ja\": \"予期しない商品があります。係員をお待ちください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 2}, {\"ja\": \"袋詰めエリアに予期しない商品があります。係員をお待ちください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"2d264be0c6a3415cf8b0a77850d5821a494f9a0beb694c5be1c5bec5c7b89c68\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 3}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-supermarket-self-checkout.bags\n\n- 說話者／角色：[\"screen\", \"screen\", \"screen\"]\n- 題前（候選）：{\"zh-Hans\": \"你正在自助结账。\", \"zh-Hant\": \"你正在自助結帳。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"zh-Hans\": \"选择已使用的袋子数量\", \"zh-Hant\": \"選擇已使用的袋子數量\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"zh-Hans\": \"选择要购买的商品数量\", \"zh-Hant\": \"選擇要購買的商品數量\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"zh-Hans\": \"选择每个袋子的价格\", \"zh-Hant\": \"選擇每個袋子的價格\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": null, \"presentation\": \"none\", \"text\": \"\", \"voice\": null}\n- 答後解說：{\"zh-Hans\": \"画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。\", \"zh-Hant\": \"畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。\"}\n- 問法／畫面 au-supermarket-self-checkout.bags.screen1：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"How many bags did you use?\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.bags.screen2：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Select number of bags used\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.bags.screen3：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Bags used: select quantity\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 已採用的三版繁簡畫面、選項位置與圖像 SHA（答後欄只可答後）：[{\"after_correct_case\": \"你正在自助结账。\", \"after_correct_example\": \"答后示例：若没有使用袋子，选择 0 个袋子\", \"choices\": {\"a\": \"选择已使用的袋子数量\", \"b\": \"选择要购买的商品数量\", \"c\": \"选择每个袋子的价格\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面询问的是哪一种数量。\", \"c\": \"注意画面是在问数量还是价格。\", \"correct\": \"画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"How many bags did you use?\", \"question_id\": \"au-supermarket-self-checkout.bags\", \"screen_id\": \"au-supermarket-self-checkout.bags.screen1\", \"source_svg_sha256\": \"a1723477469a1308000543e445c99c47b3268a89333d05a3ca49211f48d0a08d\", \"variant\": 1}, {\"after_correct_case\": \"你正在自助結帳。\", \"after_correct_example\": \"答後示例：若沒有使用袋子，選擇 0 個袋子\", \"choices\": {\"a\": \"選擇已使用的袋子數量\", \"b\": \"選擇要購買的商品數量\", \"c\": \"選擇每個袋子的價格\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面詢問的是哪一種數量。\", \"c\": \"注意畫面是在問數量還是價格。\", \"correct\": \"畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"How many bags did you use?\", \"question_id\": \"au-supermarket-self-checkout.bags\", \"screen_id\": \"au-supermarket-self-checkout.bags.screen1\", \"source_svg_sha256\": \"9cb0ff107b9dbb61758ea3d01c93a08939c1adf144971dae3d1a4c715c6a365b\", \"variant\": 1}, {\"after_correct_case\": \"你正在自助结账。\", \"after_correct_example\": \"答后示例：若没有使用袋子，选择 0 个袋子\", \"choices\": {\"a\": \"选择已使用的袋子数量\", \"b\": \"选择要购买的商品数量\", \"c\": \"选择每个袋子的价格\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面询问的是哪一种数量。\", \"c\": \"注意画面是在问数量还是价格。\", \"correct\": \"画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Select number of bags used\", \"question_id\": \"au-supermarket-self-checkout.bags\", \"screen_id\": \"au-supermarket-self-checkout.bags.screen2\", \"source_svg_sha256\": \"764956e0c8c921f9a38d98509e288dd2031af4345d287873a729fdc220717b3b\", \"variant\": 2}, {\"after_correct_case\": \"你正在自助結帳。\", \"after_correct_example\": \"答後示例：若沒有使用袋子，選擇 0 個袋子\", \"choices\": {\"a\": \"選擇已使用的袋子數量\", \"b\": \"選擇要購買的商品數量\", \"c\": \"選擇每個袋子的價格\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面詢問的是哪一種數量。\", \"c\": \"注意畫面是在問數量還是價格。\", \"correct\": \"畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Select number of bags used\", \"question_id\": \"au-supermarket-self-checkout.bags\", \"screen_id\": \"au-supermarket-self-checkout.bags.screen2\", \"source_svg_sha256\": \"97ac6313e34eb6849c50a85973af59d40cba50c82c853b1f1836c83b795c531d\", \"variant\": 2}, {\"after_correct_case\": \"你正在自助结账。\", \"after_correct_example\": \"答后示例：若没有使用袋子，选择 0 个袋子\", \"choices\": {\"a\": \"选择已使用的袋子数量\", \"b\": \"选择要购买的商品数量\", \"c\": \"选择每个袋子的价格\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面询问的是哪一种数量。\", \"c\": \"注意画面是在问数量还是价格。\", \"correct\": \"画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Bags used: select quantity\", \"question_id\": \"au-supermarket-self-checkout.bags\", \"screen_id\": \"au-supermarket-self-checkout.bags.screen3\", \"source_svg_sha256\": \"906ae438fd535dfb80f3982e2994f46e048cd246f5fef55a4162b448c03d547c\", \"variant\": 3}, {\"after_correct_case\": \"你正在自助結帳。\", \"after_correct_example\": \"答後示例：若沒有使用袋子，選擇 0 個袋子\", \"choices\": {\"a\": \"選擇已使用的袋子數量\", \"b\": \"選擇要購買的商品數量\", \"c\": \"選擇每個袋子的價格\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面詢問的是哪一種數量。\", \"c\": \"注意畫面是在問數量還是價格。\", \"correct\": \"畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Bags used: select quantity\", \"question_id\": \"au-supermarket-self-checkout.bags\", \"screen_id\": \"au-supermarket-self-checkout.bags.screen3\", \"source_svg_sha256\": \"b09e175fb1a6049917a7292945f5e2b8c1bc3f44a5731414dfeca40636f7926c\", \"variant\": 3}]\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"袋を何枚使いましたか。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 1}, {\"ja\": \"使用した袋の枚数を選んでください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 2}, {\"ja\": \"使用した袋：枚数を選択\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"c3111b70d0686796254f5736c11e7df82139bce9dcc67792c9de0671515f2a26\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 3}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-supermarket-self-checkout.payment\n\n- 說話者／角色：[\"screen\", \"screen\", \"screen\"]\n- 題前（候選）：{\"zh-Hans\": \"你正在自助结账。\", \"zh-Hant\": \"你正在自助結帳。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"zh-Hans\": \"选择付款方式\", \"zh-Hant\": \"選擇付款方式\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"zh-Hans\": \"确认付款已完成\", \"zh-Hant\": \"確認付款已完成\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"zh-Hans\": \"输入银行卡密码\", \"zh-Hant\": \"輸入卡片密碼\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": null, \"presentation\": \"none\", \"text\": \"\", \"voice\": null}\n- 答後解說：{\"zh-Hans\": \"画面要求选择付款方式；想用卡可选 Card。\", \"zh-Hant\": \"畫面要求選擇付款方式；想用卡可選 Card。\"}\n- 問法／畫面 au-supermarket-self-checkout.payment.screen1：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Choose a payment method\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.payment.screen2：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Select how you would like to pay\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 問法／畫面 au-supermarket-self-checkout.payment.screen3：{\"audio_sha_if_named\": null, \"screen\": {\"buttons\": [], \"detail\": null, \"heading\": \"Payment method: choose one\", \"interaction\": \"read-only\", \"variantState\": null}, \"text\": null}\n- 已採用的三版繁簡畫面、選項位置與圖像 SHA（答後欄只可答後）：[{\"after_correct_case\": \"商品已扫描，你想用卡付款。\", \"after_correct_example\": \"选择卡片付款\", \"choices\": {\"a\": \"选择付款方式\", \"b\": \"确认付款已完成\", \"c\": \"输入银行卡密码\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面要求现在做什么。\", \"c\": \"注意画面是在选择方式，还是输入资料。\", \"correct\": \"画面要求选择付款方式；想用卡可选 Card。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Choose a payment method\", \"question_id\": \"au-supermarket-self-checkout.payment\", \"screen_id\": \"au-supermarket-self-checkout.payment.screen1\", \"source_svg_sha256\": \"2357fba40cf1097d724c4cf517b0d1a630c4c4b0c698e560dec1240764ef95e2\", \"variant\": 1}, {\"after_correct_case\": \"商品已掃描，你想用卡付款。\", \"after_correct_example\": \"選擇卡片付款\", \"choices\": {\"a\": \"選擇付款方式\", \"b\": \"確認付款已完成\", \"c\": \"輸入卡片密碼\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面要求現在做什麼。\", \"c\": \"注意畫面是在選擇方式，還是輸入資料。\", \"correct\": \"畫面要求選擇付款方式；想用卡可選 Card。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"b\", \"B\": \"c\", \"C\": \"a\"}, \"prompt\": \"Choose a payment method\", \"question_id\": \"au-supermarket-self-checkout.payment\", \"screen_id\": \"au-supermarket-self-checkout.payment.screen1\", \"source_svg_sha256\": \"7114ef2586ed81bb58e3ab7ac58cc43be90b8422ffbc8b4a24c609d013b4a4bd\", \"variant\": 1}, {\"after_correct_case\": \"商品已扫描，你想用卡付款。\", \"after_correct_example\": \"选择卡片付款\", \"choices\": {\"a\": \"选择付款方式\", \"b\": \"确认付款已完成\", \"c\": \"输入银行卡密码\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面要求现在做什么。\", \"c\": \"注意画面是在选择方式，还是输入资料。\", \"correct\": \"画面要求选择付款方式；想用卡可选 Card。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Select how you would like to pay\", \"question_id\": \"au-supermarket-self-checkout.payment\", \"screen_id\": \"au-supermarket-self-checkout.payment.screen2\", \"source_svg_sha256\": \"c5528771b82148f621a90d4588167047cf72dc23b866efc6aa0065874c737c39\", \"variant\": 2}, {\"after_correct_case\": \"商品已掃描，你想用卡付款。\", \"after_correct_example\": \"選擇卡片付款\", \"choices\": {\"a\": \"選擇付款方式\", \"b\": \"確認付款已完成\", \"c\": \"輸入卡片密碼\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面要求現在做什麼。\", \"c\": \"注意畫面是在選擇方式，還是輸入資料。\", \"correct\": \"畫面要求選擇付款方式；想用卡可選 Card。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"c\", \"B\": \"a\", \"C\": \"b\"}, \"prompt\": \"Select how you would like to pay\", \"question_id\": \"au-supermarket-self-checkout.payment\", \"screen_id\": \"au-supermarket-self-checkout.payment.screen2\", \"source_svg_sha256\": \"ff4b85ead3818c333d39f31bd2e04891397768b66fbee03b450c21176772f9c4\", \"variant\": 2}, {\"after_correct_case\": \"商品已扫描，你想用卡付款。\", \"after_correct_example\": \"选择卡片付款\", \"choices\": {\"a\": \"选择付款方式\", \"b\": \"确认付款已完成\", \"c\": \"输入银行卡密码\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意画面要求现在做什么。\", \"c\": \"注意画面是在选择方式，还是输入资料。\", \"correct\": \"画面要求选择付款方式；想用卡可选 Card。\"}, \"locale\": \"zh-Hans\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Payment method: choose one\", \"question_id\": \"au-supermarket-self-checkout.payment\", \"screen_id\": \"au-supermarket-self-checkout.payment.screen3\", \"source_svg_sha256\": \"d7874becc47b8cac9403bdd8d2008fe6121e052f4c6f8da9ac6392645e984229\", \"variant\": 3}, {\"after_correct_case\": \"商品已掃描，你想用卡付款。\", \"after_correct_example\": \"選擇卡片付款\", \"choices\": {\"a\": \"選擇付款方式\", \"b\": \"確認付款已完成\", \"c\": \"輸入卡片密碼\"}, \"correct_internal\": \"a\", \"feedback\": {\"b\": \"注意畫面要求現在做什麼。\", \"c\": \"注意畫面是在選擇方式，還是輸入資料。\", \"correct\": \"畫面要求選擇付款方式；想用卡可選 Card。\"}, \"locale\": \"zh-Hant\", \"position_to_choice_id\": {\"A\": \"a\", \"B\": \"b\", \"C\": \"c\"}, \"prompt\": \"Payment method: choose one\", \"question_id\": \"au-supermarket-self-checkout.payment\", \"screen_id\": \"au-supermarket-self-checkout.payment.screen3\", \"source_svg_sha256\": \"7c9f09419458cbdb64761c4d5e45d5b8fa57805eaaa8a3cc366f070a37cb2507\", \"variant\": 3}]\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"支払い方法を選んでください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 1}, {\"ja\": \"支払い方法を選んでください。\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 2}, {\"ja\": \"支払い方法：一つ選択\", \"matches_current_audio_bytes\": null, \"source_audio_sha256\": null, \"source_sha256\": \"3eacaecc019474c26cb77fed4d8f5683035faaa99afbb35496684c1fe7a61c48\", \"source_version\": \"efe9d3afc06d85184db8561797b5384bff872d4fa2a0d0b68b6c1f75967f1f5f\", \"timing\": \"after_correct_only_candidate_not_wired\", \"type\": null, \"variant\": 3}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-supermarket-self-checkout.help\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"機械が停止し、店員が近づきます。\", \"zh-Hans\": \"机器暂停，店员走近。\", \"zh-Hant\": \"機器暫停，店員走近。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"手伝いが必要か聞く\", \"zh-Hans\": \"询问是否需要帮助\", \"zh-Hant\": \"詢問是否需要幫忙\"}}, {\"correct\": false, \"id\": \"cancel\", \"text\": {\"ja\": \"取引を取り消したいか聞く\", \"zh-Hans\": \"询问是否想取消交易\", \"zh-Hant\": \"詢問是否想取消交易\"}}, {\"correct\": false, \"id\": \"change-payment\", \"text\": {\"ja\": \"支払方法を変更したいか聞く\", \"zh-Hans\": \"询问是否想更改付款方式\", \"zh-Hant\": \"詢問是否想更改付款方式\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974.mp3\", \"text\": \"Yes, please.\", \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"手伝いが必要か聞いています。\", \"zh-Hans\": \"询问是否需要帮助。\", \"zh-Hant\": \"詢問是否需要幫忙。\"}\n- 問法／畫面 tuji-track-sha256:0b97228bd64c69c04784686bd0ce5f04bd478a79c2be1231ab996830e1cdf446：{\"audio_sha_if_named\": \"92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1\", \"screen\": null, \"text\": \"Do you need a hand?\"}\n- 問法／畫面 tuji-track-sha256:29b45ec764b93337adae5b5faf35ea3b3896b02b006e84e187146dd264e1a68a：{\"audio_sha_if_named\": \"cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da\", \"screen\": null, \"text\": \"Can I help you with that?\"}\n- 問法／畫面 tuji-track-sha256:4d97a2cf8483b3a5082b9820f3e05bca6388317e1861309cbbd2ede174d77752：{\"audio_sha_if_named\": \"38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816\", \"screen\": null, \"text\": \"Would you like some help?\"}\n- 本題為口語協助題，不屬五題畫面 30 格。\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"お手伝いが必要ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1\", \"source_sha256\": \"bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771\", \"source_version\": \"5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"お手伝いしましょうか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da\", \"source_sha256\": \"bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771\", \"source_version\": \"5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"お手伝いしましょうか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816\", \"source_sha256\": \"bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771\", \"source_version\": \"5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、お願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974\", \"source_sha256\": \"bfb8ccab1eb09f10b970f72bc1cf2f4f7ed9d5a4279844f0732d8569a2e56771\", \"source_version\": \"5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-supermarket-self-checkout.loyalty",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "扫描会员卡或跳过",
+              "zh-Hant": "掃描會員卡或略過"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "付款后扫描会员卡",
+              "zh-Hant": "付款後掃描會員卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "打印会员卡或跳过",
+              "zh-Hant": "列印會員卡或略過"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hans": "扫描会员卡或跳过；想使用会员卡时可扫描。",
+          "zh-Hant": "掃描會員卡或略過；想使用會員卡時可掃描。"
+        },
+        "goal": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "id": "au-supermarket-self-checkout.loyalty",
+        "kind": "screen",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.loyalty.screen1",
+            "role": "first",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Scan your loyalty card or select Skip",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.loyalty.screen2",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Scan loyalty card / Skip",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.loyalty.screen3",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Loyalty card: scan or skip",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "none",
+          "text": "",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "zh-Hans": "你正在自助结账。",
+            "zh-Hant": "你正在自助結帳。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [],
+      "cafe_manifest_binding": null
+    },
+    {
+      "id": "au-supermarket-self-checkout.bagging",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "把商品放到装袋区",
+              "zh-Hant": "把商品放到裝袋區"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "把商品放回货架",
+              "zh-Hant": "把商品放回貨架"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "直接离开",
+              "zh-Hant": "直接離開"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hans": "把商品放到装袋区。",
+          "zh-Hant": "把商品放到裝袋區。"
+        },
+        "goal": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "id": "au-supermarket-self-checkout.bagging",
+        "kind": "screen",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.bagging.screen1",
+            "role": "first",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Place item in bagging area",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.bagging.screen2",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Put the item in the bagging area",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.bagging.screen3",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Please place your item in the bagging area",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "none",
+          "text": "",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "zh-Hans": "你正在自助结账。",
+            "zh-Hant": "你正在自助結帳。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [],
+      "cafe_manifest_binding": null
+    },
+    {
+      "id": "au-supermarket-self-checkout.unexpected",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "等待店员协助",
+              "zh-Hant": "等待店員協助"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "自行取消所有商品",
+              "zh-Hant": "自行取消所有商品"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "直接付款离开",
+              "zh-Hant": "直接付款離開"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hans": "等待店员协助。",
+          "zh-Hant": "等待店員協助。"
+        },
+        "goal": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "id": "au-supermarket-self-checkout.unexpected",
+        "kind": "screen",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.unexpected.screen1",
+            "role": "first",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Unexpected item in bagging area. Please wait for assistance.",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.unexpected.screen2",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Unexpected item. Please wait for a team member.",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.unexpected.screen3",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Please wait for staff: unexpected item in bagging area.",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "none",
+          "text": "",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "zh-Hans": "你正在自助结账。",
+            "zh-Hant": "你正在自助結帳。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [],
+      "cafe_manifest_binding": null
+    },
+    {
+      "id": "au-supermarket-self-checkout.bags",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "选择已使用的袋子数量",
+              "zh-Hant": "選擇已使用的袋子數量"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "选择要购买的商品数量",
+              "zh-Hant": "選擇要購買的商品數量"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "选择每个袋子的价格",
+              "zh-Hant": "選擇每個袋子的價格"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hans": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。",
+          "zh-Hant": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
+        },
+        "goal": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "id": "au-supermarket-self-checkout.bags",
+        "kind": "screen",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.bags.screen1",
+            "role": "first",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "How many bags did you use?",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.bags.screen2",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Select number of bags used",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.bags.screen3",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Bags used: select quantity",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "none",
+          "text": "",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "zh-Hans": "你正在自助结账。",
+            "zh-Hant": "你正在自助結帳。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [],
+      "cafe_manifest_binding": null
+    },
+    {
+      "id": "au-supermarket-self-checkout.payment",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "选择付款方式",
+              "zh-Hant": "選擇付款方式"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "zh-Hans": "确认付款已完成",
+              "zh-Hant": "確認付款已完成"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "zh-Hans": "输入银行卡密码",
+              "zh-Hant": "輸入卡片密碼"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hans": "画面要求选择付款方式；想用卡可选 Card。",
+          "zh-Hant": "畫面要求選擇付款方式；想用卡可選 Card。"
+        },
+        "goal": {
+          "zh-Hans": "你正在自助结账。",
+          "zh-Hant": "你正在自助結帳。"
+        },
+        "id": "au-supermarket-self-checkout.payment",
+        "kind": "screen",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.payment.screen1",
+            "role": "first",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Choose a payment method",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.payment.screen2",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Select how you would like to pay",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          },
+          {
+            "ambience": false,
+            "audio": null,
+            "id": "au-supermarket-self-checkout.payment.screen3",
+            "role": "review",
+            "screen": {
+              "buttons": [],
+              "detail": null,
+              "heading": "Payment method: choose one",
+              "interaction": "read-only",
+              "variantState": null
+            },
+            "speaker": "screen",
+            "speed": "normal",
+            "text": null,
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "none",
+          "text": "",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "zh-Hans": "你正在自助结账。",
+            "zh-Hant": "你正在自助結帳。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [],
+      "cafe_manifest_binding": null
+    },
+    {
+      "id": "au-supermarket-self-checkout.help",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "手伝いが必要か聞く",
+              "zh-Hans": "询问是否需要帮助",
+              "zh-Hant": "詢問是否需要幫忙"
+            }
+          },
+          {
+            "correct": false,
+            "id": "cancel",
+            "text": {
+              "ja": "取引を取り消したいか聞く",
+              "zh-Hans": "询问是否想取消交易",
+              "zh-Hant": "詢問是否想取消交易"
+            }
+          },
+          {
+            "correct": false,
+            "id": "change-payment",
+            "text": {
+              "ja": "支払方法を変更したいか聞く",
+              "zh-Hans": "询问是否想更改付款方式",
+              "zh-Hant": "詢問是否想更改付款方式"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "手伝いが必要か聞いています。",
+          "zh-Hans": "询问是否需要帮助。",
+          "zh-Hant": "詢問是否需要幫忙。"
+        },
+        "goal": {
+          "ja": "機械が停止し、店員が近づきます。",
+          "zh-Hans": "机器暂停，店员走近。",
+          "zh-Hant": "機器暫停，店員走近。"
+        },
+        "id": "au-supermarket-self-checkout.help",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1.mp3",
+            "id": "tuji-track-sha256:0b97228bd64c69c04784686bd0ce5f04bd478a79c2be1231ab996830e1cdf446",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Do you need a hand?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da.mp3",
+            "id": "tuji-track-sha256:29b45ec764b93337adae5b5faf35ea3b3896b02b006e84e187146dd264e1a68a",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Can I help you with that?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816.mp3",
+            "id": "tuji-track-sha256:4d97a2cf8483b3a5082b9820f3e05bca6388317e1861309cbbd2ede174d77752",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "Would you like some help?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974.mp3",
+          "text": "Yes, please.",
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "機械が停止し、店員が近づきます。",
+            "zh-Hans": "机器暂停，店员走近。",
+            "zh-Hant": "機器暫停，店員走近。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [],
+      "cafe_manifest_binding": null
+    }
+  ],
+  "accepted_title_summary_leakage_constraints_2026_12_18": [
+    {
+      "question_id": "au-supermarket-self-checkout.bagging",
+      "accepted_summary": {
+        "zh-Hant": {
+          "title": "超市自助結帳",
+          "summary": "在雪梨以顧客身分，練習理解有關會員、裝袋與付款的對話與提示。"
+        },
+        "zh-Hans": {
+          "title": "超市自助结账",
+          "summary": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。"
+        },
+        "en": {
+          "title": "Supermarket self-checkout",
+          "summary": "As a customer in Sydney, practise understanding dialogue and prompts about membership, bagging and payment."
+        }
+      },
+      "matching_term_zh_hant": "裝袋",
+      "correct_choice": {
+        "id": "a",
+        "correct": true,
+        "text": {
+          "zh-Hant": "把商品放到裝袋區",
+          "zh-Hans": "把商品放到装袋区"
+        }
+      },
+      "other_choices": [
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "把商品放回貨架",
+            "zh-Hans": "把商品放回货架"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "直接離開",
+            "zh-Hans": "直接离开"
+          }
+        }
+      ],
+      "restriction": "已接受摘要的此線索直接指向本題唯一正選；本題答前不得展示該摘要，僅答後或經防洩答驗證的受控時點可展示。這是內容限制，不是使用者已決定的 App 時序。",
+      "source": "../titles-accepted-2026-12-18/options.json",
+      "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b"
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b",
+    "prior_sidecar_sha256": "875ab8b12bab20698c237baaff01c58ccb7ae81127556d9ae66532bbfc22387e",
+    "records": [
+      {
+        "question_id": "au-supermarket-self-checkout.bagging",
+        "language": "zh-Hans",
+        "matched_text": "装袋",
+        "accepted_title": "超市自助结账",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。",
+        "correct_choice": "把商品放到装袋区",
+        "distractors": [
+          "把商品放回货架",
+          "直接离开"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
+}

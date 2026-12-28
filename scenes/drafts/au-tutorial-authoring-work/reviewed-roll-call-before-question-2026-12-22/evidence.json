@@ -1,0 +1,95 @@
+{
+  "before_sha256": "31e6e109dcb81370b94e119303b63a0b23900fcba4c37899728e262d97358c2f",
+  "after_sha256": "00ae45a3fb7609ac9710aff2306f018d02532e37c67c8824a971ccd45c45460a",
+  "sidecar_before_sha256": "4291be4fc5499c4bb992687f5dd7ab8e67971c195810b856a31dea9968596022",
+  "sidecar_after_sha256": "3ed042ac6cf3d2db6ba16592f6fc28fe156dc0483dc7961ba609575fc6ecae16",
+  "readme_before_sha256": "539ded55dd9b4e81d53b9fb1cd9260f0f27065de365ec931b2818a231396c6e2",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "receipt_sha256": "40e57e89305d204bedc8c8fb1f86f730e2fc67fb3697f3b945dd2e9cba7a9f21",
+  "receipt_entry": {
+    "question_id": "au-tutorial.tutorial-06",
+    "version_sha256": "7c7630a84e129abe7e05eb3bb6becb18d4c792027a59f15ef08f05478cfa5940",
+    "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T04:03:12.524Z"
+  },
+  "question_id": "au-tutorial.tutorial-06",
+  "context": {
+    "zh-Hant": "你的虛構名字為 Lin",
+    "zh-Hans": "你的虚构名字是 Lin。"
+  },
+  "choices": [
+    {
+      "correct": true,
+      "id": "a",
+      "text": {
+        "zh-Hans": "Here.",
+        "zh-Hant": "Here."
+      }
+    },
+    {
+      "correct": false,
+      "id": "b",
+      "text": {
+        "zh-Hans": "I'm absent.",
+        "zh-Hant": "I'm absent."
+      }
+    },
+    {
+      "correct": false,
+      "id": "c",
+      "text": {
+        "zh-Hans": "Later.",
+        "zh-Hant": "Later."
+      }
+    }
+  ],
+  "phrasings": [
+    "Is Lin here?",
+    "Lin, are you here?",
+    "Is Lin present today?"
+  ],
+  "audio_sha256": {
+    "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341.mp3": "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341",
+    "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc.mp3": "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc",
+    "14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c.mp3": "14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c",
+    "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b.mp3": "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b",
+    "2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73.mp3": "2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73",
+    "41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d.mp3": "41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d",
+    "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099.mp3": "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099",
+    "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85.mp3": "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85",
+    "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c.mp3": "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c",
+    "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d.mp3": "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d",
+    "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6.mp3": "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6",
+    "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed.mp3": "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed",
+    "98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59.mp3": "98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59",
+    "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265.mp3": "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265",
+    "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878.mp3": "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878",
+    "au-tutorial.tutorial-01.p1.mp3": "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc",
+    "au-tutorial.tutorial-01.p2.mp3": "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878",
+    "au-tutorial.tutorial-01.p3.mp3": "98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59",
+    "au-tutorial.tutorial-02.p1.mp3": "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85",
+    "au-tutorial.tutorial-02.p2.mp3": "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d",
+    "au-tutorial.tutorial-02.p3.mp3": "e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af",
+    "au-tutorial.tutorial-03.p1.mp3": "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c",
+    "au-tutorial.tutorial-03.p2.mp3": "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6",
+    "au-tutorial.tutorial-03.p3.mp3": "41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d",
+    "au-tutorial.tutorial-04.p1.mp3": "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341",
+    "au-tutorial.tutorial-04.p2.mp3": "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed",
+    "au-tutorial.tutorial-04.p3.mp3": "14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c",
+    "au-tutorial.tutorial-04.response.mp3": "5c321bbeff0de7857b30029cde0fbf23348885e7c67a123c150eb89aeb49068c",
+    "au-tutorial.tutorial-05.p1.mp3": "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c",
+    "au-tutorial.tutorial-05.p2.mp3": "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099",
+    "au-tutorial.tutorial-05.p3.mp3": "2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73",
+    "au-tutorial.tutorial-06.p1.mp3": "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b",
+    "au-tutorial.tutorial-06.p2.mp3": "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265",
+    "au-tutorial.tutorial-06.p3.mp3": "d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40",
+    "au-tutorial.tutorial-06.response.mp3": "e696f086e573c6c652de6dc8ebf9e9f77e7171f0ba455a07b3f28845952a9b13",
+    "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c.mp3": "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c",
+    "d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40.mp3": "d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40",
+    "e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af.mp3": "e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af"
+  },
+  "validator_before_exit": 1,
+  "validator_after_exit": 1
+}

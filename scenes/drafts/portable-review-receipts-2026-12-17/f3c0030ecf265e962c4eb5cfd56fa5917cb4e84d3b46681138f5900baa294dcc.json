@@ -1,0 +1,114 @@
+{
+  "schema": "tuji-au-pub-realistic-review-v3",
+  "exported_at": "2026-12-07T12:56:00.352Z",
+  "entries": [
+    {
+      "question_id": "au-pub-order.surcharge-pending",
+      "version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+      "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:01.372Z"
+    },
+    {
+      "question_id": "au-pub-order.at-bar",
+      "version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+      "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:08.954Z"
+    },
+    {
+      "question_id": "au-pub-order.table-number",
+      "version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+      "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:15.921Z"
+    },
+    {
+      "question_id": "au-pub-order.tab",
+      "version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+      "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:19.689Z"
+    },
+    {
+      "question_id": "au-pub-order.id",
+      "version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+      "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:23.338Z"
+    },
+    {
+      "question_id": "au-pub-order.deliver",
+      "version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+      "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+      "locale": "zh-Hant",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:27.805Z"
+    },
+    {
+      "question_id": "au-pub-order.deliver",
+      "version_sha256": "dad5e0ef42ba2734d276353cbf02da769ab4e529cc1db22b6034be0faeb9c57f",
+      "source_version": "50916bd460f9671a1e9516e681d17bae41b5181258378fb84eaa2deb8df8e5ad",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:33.054Z"
+    },
+    {
+      "question_id": "au-pub-order.id",
+      "version_sha256": "a01d01e2ebc2a02937974627d861fba2eb91fdb7c88b2019624bdc1f41090246",
+      "source_version": "dbbde04e7da0ffdbd76303c0c6e6e2bc1c56910b82c0bf9ae6fe1d318a1c29a8",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:37.471Z"
+    },
+    {
+      "question_id": "au-pub-order.tab",
+      "version_sha256": "3b0e58b4411134fcb5809d671c808dc9ed1456acdbd47b3b6d452bb7258065e3",
+      "source_version": "ca8b2333e53ad76a1542cb0de85cc2869da1e109bda7b45f0eab6309e2e71f35",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:44.986Z"
+    },
+    {
+      "question_id": "au-pub-order.table-number",
+      "version_sha256": "65642f5be77489ccacaf33b3887dc85f110180d5dc776bd317484bcf6c815f08",
+      "source_version": "abcf514bfb75da0e45a767d9b7c8cb738a3e7e11ac7c9036ec4c65eab33b56f2",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:49.605Z"
+    },
+    {
+      "question_id": "au-pub-order.at-bar",
+      "version_sha256": "9e0ec729c93b8a892d81f3b5a464d9b24f66bb641e6f7d1c280f9b518009051f",
+      "source_version": "98b091ca223122f1a391ff2cf0b098b59da9727fcfb443e7fbfe5c0b40743784",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:55.304Z"
+    },
+    {
+      "question_id": "au-pub-order.surcharge-pending",
+      "version_sha256": "78c639c033a2aa8408fc3ffb578f8e2f8886d1332fbe3f63a858201d22dd88a4",
+      "source_version": "6fe4348c3cb8b9703a314d5e916355a78c921fc3c6769b002e68110b4b61b15a",
+      "locale": "zh-Hans",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:55:58.920Z"
+    }
+  ]
+}

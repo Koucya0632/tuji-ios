@@ -1,0 +1,178 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-en",
+  "response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "total": 1469,
+  "scope": "公開英語方向；個別澳洲版本、圖片與權利另核",
+  "rows": [
+    {
+      "id": "bed",
+      "word": "bed",
+      "chinese": "床",
+      "imageUrl": "https://img.nexflow.team/word-images/bed.webp",
+      "category": "bedroom",
+      "pronunciation": "/bed/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/bed/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/bed/en-GB.mp3"
+      }
+    },
+    {
+      "id": "point-card",
+      "word": "loyalty card",
+      "chinese": "集點卡",
+      "imageUrl": "https://img.nexflow.team/word-images/winter-checkout-2026-10/point-card-v1-966db51b2ea2.webp",
+      "category": "convenience-store",
+      "pronunciation": "/ˈlɔɪ.əl.ti kɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/point-card/en-US/b7f0180a06af53c9f87d.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/point-card/en-GB/187bda3821035278847a.mp3"
+      }
+    },
+    {
+      "id": "passport",
+      "word": "passport",
+      "chinese": "護照",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+      "category": "identity-documents",
+      "pronunciation": "/ˈpæs.pɔːrt/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/passport/en-US/d0ee4b36412569eb524b.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/passport/en-GB/23959e333fabefa9e881.mp3"
+      }
+    },
+    {
+      "id": "beach",
+      "word": "beach",
+      "chinese": "海邊覆蓋沙或小石的岸邊。",
+      "imageUrl": "https://img.nexflow.team/word-images/japan/travel-chugoku-01/beach/e33f114b9969d4526f3214cdd85f2ba4bf41e7da12a9870ee24cdaa3564d9f2c.webp",
+      "category": "nature-and-scenery",
+      "pronunciation": "/biːtʃ/",
+      "targetLanguage": "en"
+    },
+    {
+      "id": "access-card",
+      "word": "access card",
+      "chinese": "門禁卡",
+      "imageUrl": "https://img.nexflow.team/word-images/access-card.webp",
+      "category": "office",
+      "pronunciation": "/ˈæk.ses kɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/access-card/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/access-card/en-GB.mp3"
+      }
+    },
+    {
+      "id": "card-reader",
+      "word": "card reader",
+      "chinese": "讀卡機",
+      "imageUrl": "https://img.nexflow.team/word-images/phone-internet-2026-10/card-reader-v1-596cba3d4bdf.webp",
+      "category": "phone-internet",
+      "pronunciation": "/ˈkɑːrd ˌriː.dɚ/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/card-reader/en-US/744028327f1124e57101.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/card-reader/en-GB/6fc34d8a6c0e68ba3f2d.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/card-reader/en-AU/8fef38db7f4a08add4867e77557484339c4cf23525d9f85536c98036982b0152.mp3"
+      }
+    },
+    {
+      "id": "lifeguard",
+      "word": "lifeguard",
+      "chinese": "救生員",
+      "imageUrl": "https://img.nexflow.team/word-images/lifeguard-ai-4a6fcccf40ec.webp",
+      "category": "professions",
+      "pronunciation": "/ˈlaɪfˌɡɑːrd/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/lifeguard/en-US/4f1826c327385b9b4f4f.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/lifeguard/en-GB/b55792dbd33cf51a90f4.mp3"
+      }
+    },
+    {
+      "id": "payment-terminal",
+      "word": "payment terminal",
+      "chinese": "付款終端機",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/payment-terminal/dd3945dcaaea5c7bcf37ae7b3efc214d0a7f622cf3e910315f8b5aadccf68574.webp",
+      "category": "restaurant",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/payment-terminal/en-US/a9c73e0f9df3f78616954a429c621c63b128ad4723ea08f0e44d007bfc89c215.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/payment-terminal/en-GB/5b318c6395635cc750a4b5bd93f69fee4e16b3d562033dbf9f345f90b4f09554.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/payment-terminal/en-AU/f66f225788f9256b40a750bd39bd81220a167c7c70cb0ac34a508375830073ca.mp3"
+      }
+    },
+    {
+      "id": "transit-ic-card",
+      "word": "Opal card",
+      "chinese": "新南威爾斯州指定公共交通網路的儲值卡",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/transit-ic-card.png",
+      "textPromptOnly": true,
+      "category": "station-commuting",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/transit-ic-card/en-US/f1cc29fc6babbb0d8b3d2390f75d8914758a328045fc4771da0c42539c377edd.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/transit-ic-card/en-GB/f9af57661c1f601a23f8be9c2e81891b0aa37adf4c1789bd70d5f9c8ee93f4c7.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/transit-ic-card/en-AU/53d0a9fc5897a5d36c722007f8e605c6120d5fb0bad7cb40c6eee32ccb5c0d2f.mp3"
+      }
+    },
+    {
+      "id": "bag",
+      "word": "bag",
+      "chinese": "袋子",
+      "imageUrl": "https://img.nexflow.team/word-images/bag.webp",
+      "category": "supermarket",
+      "pronunciation": "/bæɡ/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/bag/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/bag/en-GB.mp3"
+      }
+    },
+    {
+      "id": "bagging-counter",
+      "word": "bagging counter",
+      "chinese": "裝袋台",
+      "imageUrl": "https://img.nexflow.team/word-images/bagging-counter.webp",
+      "category": "supermarket",
+      "pronunciation": "/ˈbæɡ.ɪŋ ˌkaʊn.tɚ/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/bagging-counter/en-US/fad7010eb81afbd35718.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/bagging-counter/en-GB/768cf9fe391d7f9c5384.mp3"
+      }
+    },
+    {
+      "id": "self-checkout-machine",
+      "word": "self-checkout machine",
+      "chinese": "自助結帳機",
+      "imageUrl": "https://img.nexflow.team/word-images/self-checkout-machine.webp",
+      "category": "supermarket",
+      "pronunciation": "/ˌself ˈtʃek.aʊt məˌʃiːn/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/self-checkout-machine/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/self-checkout-machine/en-GB.mp3"
+      }
+    },
+    {
+      "id": "ticket-gate",
+      "word": "ticket gate",
+      "chinese": "自動驗票閘門",
+      "imageUrl": "https://img.nexflow.team/word-images/ticket-gate.webp",
+      "category": "transportation",
+      "pronunciation": "/ˈtɪk.ɪt ˌɡeɪt/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/ticket-gate/en-US/aca89e455b4acdc3f4f1.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/ticket-gate/en-GB/0264a6d4d86880b4f463.mp3"
+      }
+    }
+  ]
+}

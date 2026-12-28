@@ -1,0 +1,694 @@
+{
+  "releaseable": false,
+  "scope": "text candidates only; no formal IDs/wordIds; not published; pronunciation and meaning pending review",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "public_snapshot_total": 1469,
+  "substring_matches": {
+    "visa": [],
+    "tap water": [],
+    "tap-water": [],
+    "delay": []
+  },
+  "items": [
+    {
+      "review_key": "visa",
+      "scene_question": "au-job-interview.work-rights",
+      "word_en": "visa",
+      "ipa": "/ˈviː.zə/",
+      "word_ja": "ビザ",
+      "reading_ja": "ビザ",
+      "reading_segments": [
+        {
+          "text": "ビザ",
+          "reading": "ビザ"
+        }
+      ],
+      "meaning_zh_Hant": "簽證：國家准許外國人依特定條件入境或停留的許可。",
+      "meaning_ja": "外国人が所定の条件で入国・滞在するための許可。",
+      "source": "https://dictionary.cambridge.org/dictionary/english/visa",
+      "regional_source": "https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions",
+      "caution": "簽證不自動等於工作權；個人條件應依官方資訊確認。題前詞卡可能洩題，顯示時序未核。",
+      "examples": [
+        {
+          "en": "Check your visa.",
+          "ja": "ビザを確認してください。",
+          "zh-Hant": "請確認你的簽證。",
+          "en_spans": [
+            {
+              "text": "Check",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              }
+            },
+            {
+              "text": " your ",
+              "clickable": false
+            },
+            {
+              "text": "visa",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "簽證",
+                "ja": "ビザ",
+                "en": "visa"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "ビザ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "簽證",
+                "ja": "ビザ",
+                "en": "visa"
+              },
+              "reading": "ビザ"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "確認",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              },
+              "reading": "かくにん"
+            },
+            {
+              "text": "してください。",
+              "clickable": false,
+              "reading": "してください。"
+            }
+          ]
+        },
+        {
+          "en": "Check your visa conditions before you start work.",
+          "ja": "仕事を始める前に、ビザの条件を確認してください。",
+          "zh-Hant": "開始工作前，請確認簽證條件。",
+          "en_spans": [
+            {
+              "text": "Check",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              }
+            },
+            {
+              "text": " your ",
+              "clickable": false
+            },
+            {
+              "text": "visa",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "簽證",
+                "ja": "ビザ",
+                "en": "visa"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "conditions",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "條件",
+                "ja": "条件",
+                "en": "conditions"
+              }
+            },
+            {
+              "text": " before you ",
+              "clickable": false
+            },
+            {
+              "text": "start",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "開始",
+                "ja": "始める",
+                "en": "start"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "work",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "工作",
+                "ja": "仕事",
+                "en": "work"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "仕事",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "工作",
+                "ja": "仕事",
+                "en": "work"
+              },
+              "reading": "しごと"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "始める",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "開始",
+                "ja": "始める",
+                "en": "start"
+              },
+              "reading": "はじめる"
+            },
+            {
+              "text": "前に、",
+              "clickable": false,
+              "reading": "まえに、"
+            },
+            {
+              "text": "ビザ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "簽證",
+                "ja": "ビザ",
+                "en": "visa"
+              },
+              "reading": "ビザ"
+            },
+            {
+              "text": "の",
+              "clickable": false,
+              "reading": "の"
+            },
+            {
+              "text": "条件",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "條件",
+                "ja": "条件",
+                "en": "conditions"
+              },
+              "reading": "じょうけん"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "確認",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              },
+              "reading": "かくにん"
+            },
+            {
+              "text": "してください。",
+              "clickable": false,
+              "reading": "してください。"
+            }
+          ]
+        }
+      ],
+      "source_scene_sha256": "9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81",
+      "source_phrasings": [
+        "What visa do you hold, and does it allow you to work?",
+        "Which visa are you on, and do you have work rights?",
+        "What kind of visa have you got, and can you work on it?"
+      ],
+      "cefr": "unreviewed",
+      "status": "candidate_revised_pending_independent_and_native_review",
+      "media": "not_produced",
+      "ipa_scope": "dictionary notation for comparison only; Australian pronunciation not certified"
+    },
+    {
+      "review_key": "tap-water",
+      "scene_question": "au-restaurant-floor-shift.tap-water",
+      "word_en": "tap water",
+      "ipa": "/ˈtæp ˌwɔː.tə/",
+      "word_ja": "水道水",
+      "reading_ja": "すいどうすい",
+      "reading_segments": [
+        {
+          "text": "水道水",
+          "reading": "すいどうすい"
+        }
+      ],
+      "meaning_zh_Hant": "自來水：透過供水系統由水龍頭流出的水。",
+      "meaning_ja": "水道の蛇口から出る水。",
+      "source": "https://dictionary.cambridge.org/dictionary/english/tap-water",
+      "caution": "不把飲用安全推廣到所有水源；題前呈現會洩答，需答後可見並驗證時序。",
+      "examples": [
+        {
+          "en": "Tap water is available.",
+          "ja": "水道水を利用できます。",
+          "zh-Hant": "可以使用自來水。",
+          "en_spans": [
+            {
+              "text": "Tap water",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "自來水",
+                "ja": "水道水",
+                "en": "tap water"
+              }
+            },
+            {
+              "text": " is ",
+              "clickable": false
+            },
+            {
+              "text": "available",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "可供使用",
+                "ja": "利用できる",
+                "en": "available"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "水道水",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "自來水",
+                "ja": "水道水",
+                "en": "tap water"
+              },
+              "reading": "すいどうすい"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "利用",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "使用",
+                "ja": "利用",
+                "en": "use"
+              },
+              "reading": "りよう"
+            },
+            {
+              "text": "できます。",
+              "clickable": false,
+              "reading": "できます。"
+            }
+          ]
+        },
+        {
+          "en": "Could we have tap water with our meal?",
+          "ja": "食事と一緒に水道水をいただけますか。",
+          "zh-Hant": "用餐時可以給我們自來水嗎？",
+          "en_spans": [
+            {
+              "text": "Could we ",
+              "clickable": false
+            },
+            {
+              "text": "have",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "要／取得",
+                "ja": "いただく",
+                "en": "have"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "tap water",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "自來水",
+                "ja": "水道水",
+                "en": "tap water"
+              }
+            },
+            {
+              "text": " with our ",
+              "clickable": false
+            },
+            {
+              "text": "meal",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "餐點",
+                "ja": "食事",
+                "en": "meal"
+              }
+            },
+            {
+              "text": "?",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "食事",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "餐點",
+                "ja": "食事",
+                "en": "meal"
+              },
+              "reading": "しょくじ"
+            },
+            {
+              "text": "と一緒に",
+              "clickable": false,
+              "reading": "といっしょに"
+            },
+            {
+              "text": "水道水",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "自來水",
+                "ja": "水道水",
+                "en": "tap water"
+              },
+              "reading": "すいどうすい"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "いただけます",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "可以給我",
+                "ja": "いただけます",
+                "en": "may we have"
+              },
+              "reading": "いただけます"
+            },
+            {
+              "text": "か。",
+              "clickable": false,
+              "reading": "か。"
+            }
+          ]
+        }
+      ],
+      "source_scene_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+      "source_phrasings": [
+        "Could we have some tap water, please?",
+        "Can we get tap water, please?",
+        "Some tap water, please."
+      ],
+      "cefr": "unreviewed",
+      "status": "candidate_revised_pending_independent_and_native_review",
+      "media": "not_produced",
+      "ipa_scope": "dictionary notation for comparison only; Australian pronunciation not certified"
+    },
+    {
+      "review_key": "delay",
+      "scene_question": "au-gp-reception.delay",
+      "word_en": "delay",
+      "ipa": "/dɪˈleɪ/",
+      "word_ja": "遅れ",
+      "reading_ja": "おくれ",
+      "reading_segments": [
+        {
+          "text": "遅",
+          "reading": "おく"
+        },
+        {
+          "text": "れ",
+          "reading": null
+        }
+      ],
+      "meaning_zh_Hant": "延誤：事情比預期或安排的時間晚。",
+      "meaning_ja": "予定より遅くなること。",
+      "source": "https://dictionary.cambridge.org/dictionary/english/delay",
+      "caution": "此處為名詞；題目前提示延誤會洩答，僅答後候選。",
+      "examples": [
+        {
+          "en": "The doctor is running late.",
+          "ja": "医師の診察が遅れています。",
+          "zh-Hant": "醫師看診延誤了。",
+          "en_spans": [
+            {
+              "text": "The ",
+              "clickable": false
+            },
+            {
+              "text": "doctor",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "醫師",
+                "ja": "医師",
+                "en": "doctor"
+              }
+            },
+            {
+              "text": " is ",
+              "clickable": false
+            },
+            {
+              "text": "running late",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "延誤",
+                "ja": "遅れている",
+                "en": "behind schedule"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "医師",
+              "clickable": true,
+              "reading": "いし",
+              "gloss": {
+                "zh-Hant": "醫師",
+                "ja": "医師",
+                "en": "doctor"
+              }
+            },
+            {
+              "text": "の",
+              "clickable": false,
+              "reading": "の"
+            },
+            {
+              "text": "診察",
+              "clickable": true,
+              "reading": "しんさつ",
+              "gloss": {
+                "zh-Hant": "看診",
+                "ja": "診察",
+                "en": "consultation"
+              }
+            },
+            {
+              "text": "が",
+              "clickable": false,
+              "reading": "が"
+            },
+            {
+              "text": "遅れ",
+              "clickable": true,
+              "reading": "おくれ",
+              "gloss": {
+                "zh-Hant": "延誤",
+                "ja": "遅れる",
+                "en": "be delayed"
+              }
+            },
+            {
+              "text": "ています。",
+              "clickable": false,
+              "reading": "ています。"
+            }
+          ]
+        },
+        {
+          "en": "There is a delay, so the doctor will see you later.",
+          "ja": "遅れがあるため、医師の診察は後になります。",
+          "zh-Hant": "因為有延誤，醫師會稍後看診。",
+          "en_spans": [
+            {
+              "text": "There is a ",
+              "clickable": false
+            },
+            {
+              "text": "delay",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "延誤",
+                "ja": "遅れ",
+                "en": "delay"
+              }
+            },
+            {
+              "text": ", so the ",
+              "clickable": false
+            },
+            {
+              "text": "doctor",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "醫師",
+                "ja": "医師",
+                "en": "doctor"
+              }
+            },
+            {
+              "text": " will ",
+              "clickable": false
+            },
+            {
+              "text": "see",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "看診",
+                "ja": "診察する",
+                "en": "see"
+              }
+            },
+            {
+              "text": " you ",
+              "clickable": false
+            },
+            {
+              "text": "later",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "稍後",
+                "ja": "後で",
+                "en": "later"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "遅れ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "延誤",
+                "ja": "遅れ",
+                "en": "delay"
+              },
+              "reading": "おくれ"
+            },
+            {
+              "text": "があるため、",
+              "clickable": false,
+              "reading": "があるため、"
+            },
+            {
+              "text": "医師",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "醫師",
+                "ja": "医師",
+                "en": "doctor"
+              },
+              "reading": "いし"
+            },
+            {
+              "text": "の",
+              "clickable": false,
+              "reading": "の"
+            },
+            {
+              "text": "診察",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "看診",
+                "ja": "診察",
+                "en": "consultation"
+              },
+              "reading": "しんさつ"
+            },
+            {
+              "text": "は",
+              "clickable": false,
+              "reading": "は"
+            },
+            {
+              "text": "後",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "稍後",
+                "ja": "後",
+                "en": "later"
+              },
+              "reading": "あと"
+            },
+            {
+              "text": "になります。",
+              "clickable": false,
+              "reading": "になります。"
+            }
+          ]
+        }
+      ],
+      "source_scene_sha256": "934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19",
+      "source_phrasings": [
+        "The doctor is running about twenty minutes late.",
+        "The doctor is about twenty minutes behind schedule.",
+        "There’s about a twenty-minute delay for the doctor."
+      ],
+      "cefr": "unreviewed",
+      "status": "candidate_revised_pending_independent_and_native_review",
+      "media": "not_produced",
+      "ipa_scope": "dictionary notation for comparison only; Australian pronunciation not certified"
+    }
+  ]
+}

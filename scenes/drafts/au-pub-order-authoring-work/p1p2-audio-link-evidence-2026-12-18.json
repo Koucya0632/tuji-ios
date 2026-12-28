@@ -1,0 +1,81 @@
+{
+  "releaseable": false,
+  "before_sha256": "79cc520dbda0becfb79e15eb9733be805290c020af7b6ee9011b3e65e34d62e1",
+  "after_sha256": "690acc627bbf1836122c304a9d1b24b17b7de54f93b54825df0e8b50e22b6362",
+  "source_audio_evidence_sha256": "b126f42f60c69b27e6d71a9987940694660d7c81e56d37b0f06d545707860f0e",
+  "entries": [
+    {
+      "id": "au-pub-order.surcharge-pending.p1",
+      "source_sha256": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925",
+      "source": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p1.mp3",
+      "working_original": "c8f2c92f4ebf614079eb3f62b4438d91abc07529ee22d72989e7cb9622084925.mp3"
+    },
+    {
+      "id": "au-pub-order.surcharge-pending.p2",
+      "source_sha256": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03",
+      "source": "scenes-au-travel-01/audio-fee-v1/dry/au-pub-order.surcharge-pending-p2.mp3",
+      "working_original": "d7da573dd27bde47c80b7beee0f46386be1dc05b7a90d1519f24b49cc7ea8c03.mp3"
+    },
+    {
+      "id": "au-pub-order.at-bar.p1",
+      "source_sha256": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p1.mp3",
+      "working_original": "8a5438b2360c39336b8794b90311cd6337173afde529f505c85135fba0687fe7.mp3"
+    },
+    {
+      "id": "au-pub-order.at-bar.p2",
+      "source_sha256": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.at-bar-p2.mp3",
+      "working_original": "692c60cb68ff119b9205bf02a654d883a227cc742f8a4bd5a60a39f399bde158.mp3"
+    },
+    {
+      "id": "au-pub-order.table-number.p1",
+      "source_sha256": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p1.mp3",
+      "working_original": "2086f13b5a79bff7cd016f9d219c2d344905c1d2dd55edbd360198d98bb6f2f5.mp3"
+    },
+    {
+      "id": "au-pub-order.table-number.p2",
+      "source_sha256": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.table-number-p2.mp3",
+      "working_original": "0a000003f498b549f5652caafa7170b2a9d36dcfb3ddab211abdcfda29dc1b36.mp3"
+    },
+    {
+      "id": "au-pub-order.tab.p1",
+      "source_sha256": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p1.mp3",
+      "working_original": "e5912933ec2de6667ef2e744a447d1c2fd3786f2bcdd18cd45ce339e433f2ba0.mp3"
+    },
+    {
+      "id": "au-pub-order.tab.p2",
+      "source_sha256": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.tab-p2.mp3",
+      "working_original": "d0034799ddc16a66fc45504287b2972865df625cc2ce9999423bd161d2c613bb.mp3"
+    },
+    {
+      "id": "au-pub-order.id.p1",
+      "source_sha256": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p1.mp3",
+      "working_original": "3643d3e21bdea2a85095beec48a2bb163302290c49a4cd6d27bc555d6cda0197.mp3"
+    },
+    {
+      "id": "au-pub-order.id.p2",
+      "source_sha256": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.id-p2.mp3",
+      "working_original": "6a0a422ee835370161e68d3f3562915ef915fbebaf0c7bd99d4fd43f04f3b785.mp3"
+    },
+    {
+      "id": "au-pub-order.deliver.p1",
+      "source_sha256": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p1.mp3",
+      "working_original": "e26b6bbb36828b4ec1a1e41f9317eaab7428cf750dd6985304f5cc89c5c386a2.mp3"
+    },
+    {
+      "id": "au-pub-order.deliver.p2",
+      "source_sha256": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-pub-order.deliver-p2.mp3",
+      "working_original": "14752d829dc4f22d622bf2562ada4f72c1e563d55512035f56fc61c37c059b9e.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source candidate is not automatically accepted; no p3, listening, decoding, rights or release approval implied"
+}

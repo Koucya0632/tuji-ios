@@ -1,0 +1,18 @@
+{
+  "status": "isolated_candidate_pending_independent_review",
+  "releaseable": false,
+  "question_id": "au-phone-sim.data",
+  "word_id": "mobile-data",
+  "english_headword": "mobile data",
+  "zh_hant": "行動數據",
+  "source_public_api_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "original_scene_sha256": "a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e",
+  "candidate_scene_sha256": "fde96cd34071ce0de3fc1930c3284688ccf16386f4c932f4430364861be9cbd1",
+  "display_timing": "after answer only; actual UI, accessibility and blind test unverified",
+  "limitations": [
+    "not full database",
+    "regional image rights unverified",
+    "not released",
+    "no statement about performing action or actual account status"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "releaseable": false,
+  "before_sha256": "85ea08173906baa5f9b7cf2e1285aac261665812ef275983cb2e7d2f8401741d",
+  "after_sha256": "6214ed6d3942604d3dd9a4cf78d30288933baafe1e4bd3cdfd08ab809de1271b",
+  "source_audio_evidence_sha256": "51523d614858460d7e4051070eab8ea466055262211677105e3219f3e7cef4a3",
+  "entries": [
+    {
+      "id": "au-gp-reception.first-visit.p1",
+      "source_sha256": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p1.mp3",
+      "working_original": "139fe448cb8fcf37fb7b74da6963a43e6ee5d8621b056c03c265d67a5f73792a.mp3"
+    },
+    {
+      "id": "au-gp-reception.first-visit.p2",
+      "source_sha256": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.first-visit.p2.mp3",
+      "working_original": "b574be470f3e11f23ccfd47d809d7dd9e8fe115014441b86dee75a584ef4add4.mp3"
+    },
+    {
+      "id": "au-gp-reception.insurance.p1",
+      "source_sha256": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p1.mp3",
+      "working_original": "d4cb1b6d26e00adcbab49498eb1ca5aabe5689d99d174e88b186df0949caba8c.mp3"
+    },
+    {
+      "id": "au-gp-reception.insurance.p2",
+      "source_sha256": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.insurance.p2.mp3",
+      "working_original": "d6924cf14e426f4273cc3d6070f76cd807b5faec8829911060d0647039e2d538.mp3"
+    },
+    {
+      "id": "au-gp-reception.new-patient-form.p1",
+      "source_sha256": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p1.mp3",
+      "working_original": "cb0adb212a3326891e6063723dbcc945002e2ecea8696ddd548ae88f564e85b7.mp3"
+    },
+    {
+      "id": "au-gp-reception.new-patient-form.p2",
+      "source_sha256": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.new-patient-form.p2.mp3",
+      "working_original": "28ae32b42d5b397e98e2b6c0be3175c3d5362b86717d70ef1a789060292c7ca2.mp3"
+    },
+    {
+      "id": "au-gp-reception.delay.p1",
+      "source_sha256": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p1.mp3",
+      "working_original": "39df5796c89c7fb17d34eaf6af8ef598b25dad3dd2169d92ddce67bbd558ca57.mp3"
+    },
+    {
+      "id": "au-gp-reception.delay.p2",
+      "source_sha256": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.delay.p2.mp3",
+      "working_original": "3e0ad840ab3b553e6d20ced9b61d586b7ef2521571cd9b6544395aa7079da78d.mp3"
+    },
+    {
+      "id": "au-gp-reception.fees.p1",
+      "source_sha256": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p1.mp3",
+      "working_original": "02849846396ea4c3a338b281721222bb9f5d66e30746a5673428fb265312408c.mp3"
+    },
+    {
+      "id": "au-gp-reception.fees.p2",
+      "source_sha256": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.fees.p2.mp3",
+      "working_original": "6ca811588ac9f7b1773f35622b120af28cb6fbc1cf7c51fb685f8c5471a83db1.mp3"
+    },
+    {
+      "id": "au-gp-reception.wait.p1",
+      "source_sha256": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p1.mp3",
+      "working_original": "873bc74dfbee57dcdee0364f1a0e13868ca72b44d2e08dcbcf32630f0f883293.mp3"
+    },
+    {
+      "id": "au-gp-reception.wait.p2",
+      "source_sha256": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-gp-reception.wait.p2.mp3",
+      "working_original": "108525bef5e9c9df47aa7a0ed27be6c57ce70281c6e15545c706f7a6671996be.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source candidate is not automatically accepted; no p3, listening, decoding, rights or release approval implied"
+}

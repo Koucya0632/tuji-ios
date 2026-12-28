@@ -1,0 +1,93 @@
+{
+  "releaseable": false,
+  "before_sha256": "1bc10fe8bdd529084ce5594918bb89e5843dd622ef17fc8b9e89bc3c12939c22",
+  "after_sha256": "d2e890b1f530d9cd43cfa36968a4adb1b96a23e875badb0c0708ac3aea17da8d",
+  "source_audio_evidence_sha256": "93d77f588aadcbb4733525d11583745eea8974b785f6c15e0293d460dbdb0157",
+  "entries": [
+    {
+      "id": "au-hotel-housekeeping-shift.checkout-first.p1",
+      "source_sha256": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p1.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.checkout-first.p2",
+      "source_sha256": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p2.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.stayover.p1",
+      "source_sha256": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p1.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.stayover.p2",
+      "source_sha256": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p2.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.dnd.p1",
+      "source_sha256": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p1.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.dnd.p2",
+      "source_sha256": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p2.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.broken.p1",
+      "source_sha256": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p1.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.broken.p2",
+      "source_sha256": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p2.mp3",
+      "source_speaker": "supervisor",
+      "working_original": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.towel.p1",
+      "source_sha256": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p1.mp3",
+      "source_speaker": "guest",
+      "working_original": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.towel.p2",
+      "source_sha256": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p2.mp3",
+      "source_speaker": "guest",
+      "working_original": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.later.p1",
+      "source_sha256": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p1.mp3",
+      "source_speaker": "guest",
+      "working_original": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a.mp3"
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.later.p2",
+      "source_sha256": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p2.mp3",
+      "source_speaker": "guest",
+      "working_original": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker preserved in evidence only, no formal mapping inferred; prior candidate not automatically accepted; no p3, playback, decoding, rights or release approval implied"
+}

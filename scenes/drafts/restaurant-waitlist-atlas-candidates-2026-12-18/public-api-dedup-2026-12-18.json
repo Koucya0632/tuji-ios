@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-18 Asia/Tokyo",
+  "scope": "公開 API 兩個方向完整列表的 id、word、chinese、reading、pronunciation 欄位；不含全資料庫、例句、別名與隱藏未發布項目",
+  "directions": {
+    "zh-ja": {
+      "url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+      "total": 1450,
+      "response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "matches": {
+        "party-size": [],
+        "reservation": [],
+        "write-name": [],
+        "estimated-wait": [],
+        "stay-nearby": []
+      }
+    },
+    "zh-en": {
+      "url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-en",
+      "total": 1469,
+      "response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+      "matches": {
+        "party-size": [],
+        "reservation": [],
+        "write-name": [
+          {
+            "id": "shachihoko",
+            "word": "shachihoko roof ornament",
+            "chinese": "鯱",
+            "reading": null
+          }
+        ],
+        "estimated-wait": [],
+        "stay-nearby": []
+      }
+    }
+  }
+}

@@ -1,0 +1,1410 @@
+{
+  "source_directory": "jp-university-class-realistic-v3-2026-12-04",
+  "source_data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "3bea6c6f1be6e47604ea039ca60429de3490a3361d590e31c02346238d84c885",
+      "handouts.png": "1444d8feefeb0e9c2c94e3a2972285d560501bbe08db41588b06bcbb7f2a62d0",
+      "index.html": "a22a359ed05aea16e1baccc893a0618104ced5062af9a0ea75ed85283e6278ff",
+      "app.js": "e6a049be4c8c06cd15a433bde58426f149504e63bf4afa75a6b17ed313d55811",
+      "data.json": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b"
+    },
+    "versions": {
+      "university-class.roll-call": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+      "university-class.handouts": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+      "university-class.page": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+      "university-class.pairs": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+      "university-class.submission": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+      "university-class.questions": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6"
+    }
+  },
+  "manifest_sha256": "e9cea344036a1b45b753a26123f77e2dacef8daa62c90c4dfc4cfae77c707f18",
+  "source_readme": "# jp-university-class-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../jp-university-class-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-university-class-realistic-v3-2026-12-04-v1`，正式匯出 `tuji-jp-university-class-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊，`node test-review.js` 執行隔離模擬審稿檢查。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-4-2026-12-04/verify-change.py` 及 `test-fixed.py`，核四頁精確變更，並在暫存 Chrome 逐題驗音訊來源、播放前進、播放器兩兩互斥及多題頁切題，逐題輸入合成意見後核實際 JSON 匯出及版本。靜音與自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-university-class-realistic-v3-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src=q.id==='university-class.handouts'?'handouts.png':'background.png';img.alt=q.id==='university-class.handouts'?'虛構日本大學教室，學生手持無字講義。':'虛構日本大學教室。';pic.append(img);\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let displayed=Object.fromEntries(Object.entries(q.review_text||{}).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-university-class-realistic-v3-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-university-class-realistic-v3-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-university-class-realistic-v3-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本大學課堂 v2｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本大學課堂 v2｜實景風格候選</h1><p>虛構日本大學課堂；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "dd27631e315ea82cf03b876469952eef18995a28e8e0eebf825d94fa65269fe5",
+  "normalized_working_text": "# university-class：逐題內容工作稿\n\n**不可發布、非盲測。** 本稿以使用者題級可採用的固定實景版本為基底，以下是題前、選項、問法、回應與答後的審閱整理；採用不推逐語逐段聽審、更新候選、聲音權利或 App。題前與答後分開，畫面不得從內部前提揭答案。\n\n來源 `jp-university-class-realistic-v3-2026-12-04/data.json` SHA `5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b`；使用者匯出 SHA `eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4`、題級收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`、素材清冊 SHA `e9cea344036a1b45b753a26123f77e2dacef8daa62c90c4dfc4cfae77c707f18`。內容原件及完整素材欄位見同場原稿；版本號逐題記錄。\n\n## university-class.roll-call\n\n- 已收題版 `5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c`；來源版 `871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"before\": \"Your name is Lin.\", \"correct_feedback\": \"Answer when your name is called.\", \"correct_feedback_after_incorrect\": \"Answer when your name is called.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你是林同学。\", \"correct_feedback\": \"听到自己名字时回应在。\", \"correct_feedback_after_incorrect\": \"听到自己名字时回应在。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你是林同學。\", \"correct_feedback\": \"聽到自己名字時回應在。\", \"correct_feedback_after_incorrect\": \"聽到自己名字時回應在。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"林さん、いますか。／林さん、出席していますか。／林さん、来ていますか。\"\n- 三語選項：[\"確認林是否在場 / 請林交作業 / 問林住哪裡\", \"确认林是否在场 / 请林交作业 / 问林住在哪里\", \"Check whether Lin is present / Ask Lin to submit homework / Ask where Lin lives\"]\n- 回應：\"はい、います。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"聽到自己名字時回應在。／听到自己名字时回应在。／Answer when your name is called.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 林さん、いますか。\", \"sha256\": \"71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb\", \"text\": \"林さん、いますか。\"}, {\"label\": \"p2 林さん、出席していますか。\", \"sha256\": \"e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8\", \"text\": \"林さん、出席していますか。\"}, {\"label\": \"p3 林さん、来ていますか。\", \"sha256\": \"50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc\", \"text\": \"林さん、来ていますか。\"}, {\"label\": \"response はい、います。\", \"sha256\": \"3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf\", \"text\": \"はい、います。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## university-class.handouts\n\n- 已收題版 `4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7`；來源版 `695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": \"You sit in the middle of a row, holding handouts.\", \"zh-Hans\": \"你坐在一排学生中间，手上拿着讲义。\", \"zh-Hant\": \"你坐在一排學生中間，手上拿著講義。\"}\n- 三語選項（來源未標穩定 ID）：[\"講義往後傳 / 講義交回前面 / 把講義收進包裡\", \"讲义往后传 / 讲义交回前面 / 把讲义收进包里\", \"Pass the handouts back / Return them to the front / Put them in your bag\"]\n- 答後三語個案／回應：{\"en\": {\"action\": \"Pass the handouts to the student behind you.\", \"after_example\": \"Pass the handouts to the student behind you.\", \"before\": \"You sit in the middle of a row, holding handouts.\", \"correct_feedback\": \"Pass the handouts to the people behind you.\", \"original_context\": \"You are at the front of a row, holding handouts.\", \"response\": \"\"}, \"zh-Hans\": {\"action\": \"把讲义传给后方的同学。\", \"after_example\": \"把讲义传给后方的同学。\", \"before\": \"你坐在一排学生中间，手上拿着讲义。\", \"correct_feedback\": \"讲义向后传。\", \"original_context\": \"你坐在一排学生的前方，拿着讲义。\", \"response\": \"\"}, \"zh-Hant\": {\"action\": \"把講義傳給後方的同學。\", \"after_example\": \"把講義傳給後方的同學。\", \"before\": \"你坐在一排學生中間，手上拿著講義。\", \"correct_feedback\": \"講義往後傳。\", \"original_context\": \"你坐在一排學生的前方，拿著講義。\", \"response\": \"\"}}\n- 答後解說：{\"en\": \"Pass the handouts to the people behind you.\", \"zh-Hans\": \"讲义向后传。\", \"zh-Hant\": \"講義往後傳。\"}\n- 來源內部正選穩定 ID：此受審欄本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 プリントを後ろに回してください。\", \"sha256\": \"93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c\", \"text\": \"プリントを後ろに回してください。\"}, {\"label\": \"p2 このプリントを後ろの人に回してください。\", \"sha256\": \"0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08\", \"text\": \"このプリントを後ろの人に回してください。\"}, {\"label\": \"p3 講義のプリントを後ろへ回してください。\", \"sha256\": \"1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446\", \"text\": \"講義のプリントを後ろへ回してください。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## university-class.page\n\n- 已收題版 `dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9`；來源版 `75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"before\": \"Your textbook is closed.\", \"correct_feedback\": \"Open to page twelve.\", \"correct_feedback_after_incorrect\": \"Open to page twelve.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你的课本合着。\", \"correct_feedback\": \"翻到第十二页。\", \"correct_feedback_after_incorrect\": \"翻到第十二页。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你的課本合著。\", \"correct_feedback\": \"翻到第十二頁。\", \"correct_feedback_after_incorrect\": \"翻到第十二頁。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"十二ページを開いてください。／十二ページを開けてください。／教科書の十二ページを開きましょう。\"\n- 三語選項：[\"翻開第十二頁 / 翻開第二頁 / 翻開第二十頁\", \"打开第十二页 / 打开第二页 / 打开第二十页\", \"Open page twelve / Open page two / Open page twenty\"]\n- 回應：\"打開第十二頁\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"翻到第十二頁。／翻到第十二页。／Open to page twelve.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 十二ページを開いてください。\", \"sha256\": \"b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c\", \"text\": \"十二ページを開いてください。\"}, {\"label\": \"p2 十二ページを開けてください。\", \"sha256\": \"91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67\", \"text\": \"十二ページを開けてください。\"}, {\"label\": \"p3 教科書の十二ページを開きましょう。\", \"sha256\": \"c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf\", \"text\": \"教科書の十二ページを開きましょう。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## university-class.pairs\n\n- 已收題版 `18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9`；來源版 `f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"before\": \"The teacher is about to arrange an activity.\", \"correct_feedback\": \"Work in pairs.\", \"correct_feedback_after_incorrect\": \"Work in pairs.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"老师准备安排课堂活动。\", \"correct_feedback\": \"两人一组。\", \"correct_feedback_after_incorrect\": \"两人一组。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"老師準備安排課堂活動。\", \"correct_feedback\": \"兩人一組。\", \"correct_feedback_after_incorrect\": \"兩人一組。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"二人一組になってください。／二人ずつ組んでください。／二人でペアを作ってください。\"\n- 三語選項：[\"兩人一組 / 三人一組 / 各自完成\", \"两人一组 / 三人一组 / 各自完成\", \"Work in pairs / Work in threes / Work alone\"]\n- 回應：\"兩人組隊\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"兩人一組。／两人一组。／Work in pairs.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 二人一組になってください。\", \"sha256\": \"9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493\", \"text\": \"二人一組になってください。\"}, {\"label\": \"p2 二人ずつ組んでください。\", \"sha256\": \"990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd\", \"text\": \"二人ずつ組んでください。\"}, {\"label\": \"p3 二人でペアを作ってください。\", \"sha256\": \"7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d\", \"text\": \"二人でペアを作ってください。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## university-class.submission\n\n- 已收題版 `ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9`；來源版 `de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"before\": \"You are preparing to submit a report; listen for the deadline and submission method.\", \"correct_feedback\": \"Submit the report through the portal by Friday at 5 p.m.\", \"correct_feedback_after_incorrect\": \"Submit the report through the portal by Friday at 5 p.m.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你准备提交报告；请听截止时间和渠道。\", \"correct_feedback\": \"在 portal 于周五下午五点前交报告。\", \"correct_feedback_after_incorrect\": \"在 portal 于周五下午五点前交报告。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你準備提交報告；請聽截止時間與管道。\", \"correct_feedback\": \"在 portal 於週五下午五點前交報告。\", \"correct_feedback_after_incorrect\": \"在 portal 於週五下午五點前交報告。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"レポートは金曜日の午後五時までにポータルに出してください。／金曜の午後五時までにポータルからレポートを提出してください。／レポートをポータルで金曜日の午後五時までに提出してください。\"\n- 三語選項：[\"週五下午五點前交到 portal / 週四下午五點前寄 email / 週五早上五點交紙本\", \"周五下午五点前交到 portal / 周四下午五点前发邮件 / 周五早上五点交纸本\", \"Submit through the portal by Friday 5 p.m. / Email by Thursday 5 p.m. / Hand in paper by Friday 5 a.m.\"]\n- 回應：\"金曜日の午後五時までにポータルですね。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"在 portal 於週五下午五點前交報告。／在 portal 于周五下午五点前交报告。／Submit the report through the portal by Friday at 5 p.m.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 レポートは金曜日の午後五時までにポータルに出してください。\", \"sha256\": \"99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789\", \"text\": \"レポートは金曜日の午後五時までにポータルに出してください。\"}, {\"label\": \"p2 金曜の午後五時までにポータルからレポートを提出してください。\", \"sha256\": \"23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18\", \"text\": \"金曜の午後五時までにポータルからレポートを提出してください。\"}, {\"label\": \"p3 レポートをポータルで金曜日の午後五時までに提出してください。\", \"sha256\": \"81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877\", \"text\": \"レポートをポータルで金曜日の午後五時までに提出してください。\"}, {\"label\": \"response 金曜日の午後五時までにポータルですね。\", \"sha256\": \"4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb\", \"text\": \"金曜日の午後五時までにポータルですね。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## university-class.questions\n\n- 已收題版 `b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6`；來源版 `f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431`；題級可採用，未記逐語審核。\n- 同題語氣與指涉仍需母語及情境審查；理解或回應不代表現實操作已完成。\n- 題前（歷史版本）：{\"en\": {\"before\": \"You have a question for the teacher.\", \"correct_feedback\": \"Ask questions after class.\", \"correct_feedback_after_incorrect\": \"Ask questions after class.\", \"incorrect_prefix\": \"Not quite.\", \"prompt\": \"Listen and select the meaning.\"}, \"zh-Hans\": {\"before\": \"你有一个想问老师的问题。\", \"correct_feedback\": \"有问题课后再问。\", \"correct_feedback_after_incorrect\": \"有问题课后再问。\", \"incorrect_prefix\": \"这次未答对。\", \"prompt\": \"听对方的话，选出意思。\"}, \"zh-Hant\": {\"before\": \"你有一個想問老師的問題。\", \"correct_feedback\": \"有問題課後再問。\", \"correct_feedback_after_incorrect\": \"有問題課後再問。\", \"incorrect_prefix\": \"這次未答對。\", \"prompt\": \"聽對方的話，選出意思。\"}}\n- 三種問法：\"質問は授業の後でお願いします。／質問は授業が終わってから聞いてください。／質問があれば、授業後にお願いします。\"\n- 三語選項：[\"課後提問 / 現在提問 / 不可提問\", \"课后提问 / 现在提问 / 不可提问\", \"Ask after class / Ask now / Do not ask questions\"]\n- 回應：\"わかりました。\"\n- 答後與解說（含回應前揭示依來源時序）：{\"解說\": \"有問題課後再問。／有问题课后再问。／Ask questions after class.\"}\n- 正選穩定 ID：此收件本身未明示；跨來源核對結果見下。\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"p1 質問は授業の後でお願いします。\", \"sha256\": \"dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066\", \"text\": \"質問は授業の後でお願いします。\"}, {\"label\": \"p2 質問は授業が終わってから聞いてください。\", \"sha256\": \"a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9\", \"text\": \"質問は授業が終わってから聞いてください。\"}, {\"label\": \"p3 質問があれば、授業後にお願いします。\", \"sha256\": \"e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096\", \"text\": \"質問があれば、授業後にお願いします。\"}, {\"label\": \"response わかりました。\", \"sha256\": \"37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f\", \"text\": \"わかりました。\"}]\n- **可證正選 ID（僅內部）：`a`。** 受審三語選項與固定選項原文逐字一致，並核同版真實收件；依據與版本詳見 `jp-student-correct-id-evidence-2026-12-17.json`。不得題前顯示。\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## 尚待整合\n\n- 素材 SHA 僅作來源證據，不代表圖片或聲音已複製、合法使用或正式可載入；不播放或重聽既有免重聽音。\n- 本場使用者題級收件及較新明確採用只限各自版本，不推定未匯出決定；題前、答後、UI、母語、權利及防洩答仍待獨立核對。\n- 現行 App schema 與本稿表示不等同，未更改正式 index 或 App。\n",
+  "staging_scene_sha256": "feda9dadb363d055b261070cc0f66068bad825965201125ae58a129d678ac91d",
+  "questions": [
+    {
+      "id": "university-class.roll-call",
+      "version_sha256": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+      "source_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+      "receipt": {
+        "question_id": "university-class.roll-call",
+        "version_sha256": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+        "source_version": "871878e8871c55f7f456c0d21c017c231a544701b9cc10166bf7091f708c2542",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:04:44.459Z"
+      },
+      "context": {
+        "en": {
+          "before": "Your name is Lin.",
+          "correct_feedback": "Answer when your name is called.",
+          "correct_feedback_after_incorrect": "Answer when your name is called.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你是林同学。",
+          "correct_feedback": "听到自己名字时回应在。",
+          "correct_feedback_after_incorrect": "听到自己名字时回应在。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你是林同學。",
+          "correct_feedback": "聽到自己名字時回應在。",
+          "correct_feedback_after_incorrect": "聽到自己名字時回應在。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "林さん、いますか。／林さん、出席していますか。／林さん、来ていますか。",
+        "回應": "はい、います。",
+        "解說": "聽到自己名字時回應在。／听到自己名字时回应在。／Answer when your name is called.",
+        "選項": [
+          "確認林是否在場 / 請林交作業 / 問林住哪裡",
+          "确认林是否在场 / 请林交作业 / 问林住在哪里",
+          "Check whether Lin is present / Ask Lin to submit homework / Ask where Lin lives"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Check whether Lin is present",
+              "zh-Hans": "确认林是否在场",
+              "zh-Hant": "確認林是否在場"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask Lin to submit homework",
+              "zh-Hans": "请林交作业",
+              "zh-Hant": "請林交作業"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask where Lin lives",
+              "zh-Hans": "问林住在哪里",
+              "zh-Hant": "問林住哪裡"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "Your name is Lin.",
+          "zh-Hans": "你是林同学。",
+          "zh-Hant": "你是林同學。"
+        },
+        "id": "university-class.roll-call",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "林さん、いますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "林さん、出席していますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "林さん、来ていますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "はい、います。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "Your name is Lin.",
+            "zh-Hans": "你是林同学。",
+            "zh-Hant": "你是林同學。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "university-class",
+          "join_question_id": "university-class.roll-call",
+          "join_scene": "university-class"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.roll-call.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.roll-call.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.roll-call.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.roll-call.response.mp3",
+              "audio_sha256": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "はい、います。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/0/audio/3",
+              "source_review_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4",
+              "speaker": null,
+              "speed": null,
+              "text": "はい、います。",
+              "visual_question_version_sha256": "5fb8cb80dd6f3f7e09b5762d14733da07ede174473a2459a51bfbc6ee9611c4c",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.roll-call.response.mp3",
+              "audio_pointer": "/0/scenes/2/questions/0/audio/3",
+              "audio_sha256": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/2/questions/0/review_text/回應",
+              "status": "evidence_linked",
+              "text": "はい、います。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "university-class.handouts",
+      "version_sha256": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+      "source_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+      "receipt": {
+        "question_id": "university-class.handouts",
+        "version_sha256": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+        "source_version": "695cfc3076c92cfb75a4cc6e3d31d9adcae5f09a3d919e9255bd6f4e4aa75713",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:04:59.007Z"
+      },
+      "context": {
+        "en": "You sit in the middle of a row, holding handouts.",
+        "zh-Hans": "你坐在一排学生中间，手上拿着讲义。",
+        "zh-Hant": "你坐在一排學生中間，手上拿著講義。"
+      },
+      "review_text": {
+        "三種問法": [
+          "プリントを後ろに回してください。",
+          "このプリントを後ろの人に回してください。",
+          "講義のプリントを後ろへ回してください。"
+        ],
+        "原題資料": {
+          "三種問法": "プリントを後ろに回してください。／このプリントを後ろの人に回してください。／講義のプリントを後ろへ回してください。",
+          "回應": "將講義傳給後方",
+          "解說": "講義往後傳。／讲义向后传。／Pass the handouts to the people behind you.",
+          "選項": [
+            "講義往後傳 / 講義交回前面 / 把講義收進包裡",
+            "讲义往后传 / 讲义交回前面 / 把讲义收进包里",
+            "Pass the handouts back / Return them to the front / Put them in your bag"
+          ]
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Pass the handouts to the student behind you.",
+            "after_example": "Pass the handouts to the student behind you.",
+            "before": "You sit in the middle of a row, holding handouts.",
+            "correct_feedback": "Pass the handouts to the people behind you.",
+            "original_context": "You are at the front of a row, holding handouts.",
+            "response": ""
+          },
+          "zh-Hans": {
+            "action": "把讲义传给后方的同学。",
+            "after_example": "把讲义传给后方的同学。",
+            "before": "你坐在一排学生中间，手上拿着讲义。",
+            "correct_feedback": "讲义向后传。",
+            "original_context": "你坐在一排学生的前方，拿着讲义。",
+            "response": ""
+          },
+          "zh-Hant": {
+            "action": "把講義傳給後方的同學。",
+            "after_example": "把講義傳給後方的同學。",
+            "before": "你坐在一排學生中間，手上拿著講義。",
+            "correct_feedback": "講義往後傳。",
+            "original_context": "你坐在一排學生的前方，拿著講義。",
+            "response": ""
+          }
+        },
+        "解說": {
+          "en": "Pass the handouts to the people behind you.",
+          "zh-Hans": "讲义向后传。",
+          "zh-Hant": "講義往後傳。"
+        },
+        "選項": [
+          "講義往後傳 / 講義交回前面 / 把講義收進包裡",
+          "讲义往后传 / 讲义交回前面 / 把讲义收进包里",
+          "Pass the handouts back / Return them to the front / Put them in your bag"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Pass the handouts back",
+              "zh-Hans": "讲义往后传",
+              "zh-Hant": "講義往後傳"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Return them to the front",
+              "zh-Hans": "讲义交回前面",
+              "zh-Hant": "講義交回前面"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Put them in your bag",
+              "zh-Hans": "把讲义收进包里",
+              "zh-Hant": "把講義收進包裡"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Pass the handouts to the people behind you.",
+          "zh-Hans": "讲义向后传。",
+          "zh-Hant": "講義往後傳。"
+        },
+        "goal": {
+          "en": "You sit in the middle of a row, holding handouts.",
+          "zh-Hans": "你坐在一排学生中间，手上拿着讲义。",
+          "zh-Hant": "你坐在一排學生中間，手上拿著講義。"
+        },
+        "id": "university-class.handouts",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "university-class.handouts.p1",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "プリントを後ろに回してください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "university-class.handouts.p2",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "このプリントを後ろの人に回してください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": "university-class.handouts.p3",
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "講義のプリントを後ろへ回してください。",
+            "voice": "ja-JP-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": {
+            "en": "Pass the handouts to the student behind you.",
+            "zh-Hans": "把讲义传给后方的同学。",
+            "zh-Hant": "把講義傳給後方的同學。"
+          },
+          "before": {
+            "en": "You sit in the middle of a row, holding handouts.",
+            "zh-Hans": "你坐在一排学生中间，手上拿着讲义。",
+            "zh-Hant": "你坐在一排學生中間，手上拿著講義。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "university-class.handouts",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7",
+          "visual_source": "docs/content/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "university-class",
+          "join_question_id": "university-class.handouts",
+          "join_scene": "university-class"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.handouts.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.handouts.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.handouts.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": []
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/data.json",
+          "data_sha256": "5bd1c8d079137347ab52b9ba4de3861770301a1e884be928996722e7100b7b0b",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/manifest.json",
+          "manifest_sha256": "e9cea344036a1b45b753a26123f77e2dacef8daa62c90c4dfc4cfae77c707f18",
+          "question_id": "university-class.handouts",
+          "question_version_sha256": "4443c8656605b86c8d4852359146edee2e2d9300c868391a02f348b83df756f7"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "university-class.page",
+      "version_sha256": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+      "source_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+      "receipt": {
+        "question_id": "university-class.page",
+        "version_sha256": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+        "source_version": "75de1dbac65a08c2819c9c405ad194cb205154bcfd735fec7a222c9b541915eb",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:09.241Z"
+      },
+      "context": {
+        "en": {
+          "before": "Your textbook is closed.",
+          "correct_feedback": "Open to page twelve.",
+          "correct_feedback_after_incorrect": "Open to page twelve.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你的课本合着。",
+          "correct_feedback": "翻到第十二页。",
+          "correct_feedback_after_incorrect": "翻到第十二页。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你的課本合著。",
+          "correct_feedback": "翻到第十二頁。",
+          "correct_feedback_after_incorrect": "翻到第十二頁。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "十二ページを開いてください。／十二ページを開けてください。／教科書の十二ページを開きましょう。",
+        "回應": "打開第十二頁",
+        "解說": "翻到第十二頁。／翻到第十二页。／Open to page twelve.",
+        "選項": [
+          "翻開第十二頁 / 翻開第二頁 / 翻開第二十頁",
+          "打开第十二页 / 打开第二页 / 打开第二十页",
+          "Open page twelve / Open page two / Open page twenty"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Open page twelve",
+              "zh-Hans": "打开第十二页",
+              "zh-Hant": "翻開第十二頁"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Open page two",
+              "zh-Hans": "打开第二页",
+              "zh-Hant": "翻開第二頁"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Open page twenty",
+              "zh-Hans": "打开第二十页",
+              "zh-Hant": "翻開第二十頁"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "Your textbook is closed.",
+          "zh-Hans": "你的课本合着。",
+          "zh-Hant": "你的課本合著。"
+        },
+        "id": "university-class.page",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "十二ページを開いてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "十二ページを開けてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "教科書の十二ページを開きましょう。",
+            "voice": null
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "Your textbook is closed.",
+            "zh-Hans": "你的课本合着。",
+            "zh-Hant": "你的課本合著。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "university-class",
+          "join_question_id": "university-class.page",
+          "join_scene": "university-class"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.page.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.page.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.page.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": null,
+              "audio_pointer": null,
+              "audio_sha256": null,
+              "blockers": [
+                "response_native_id_role_speed_unresolved",
+                "audio_text_not_uniquely_linked_or_missing"
+              ],
+              "evidence_method": null,
+              "native_complete": false,
+              "source_pointer": "/0/scenes/2/questions/2/review_text/回應",
+              "status": "blocked",
+              "text": "打開第十二頁",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "university-class.pairs",
+      "version_sha256": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+      "source_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+      "receipt": {
+        "question_id": "university-class.pairs",
+        "version_sha256": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+        "source_version": "f4f727ebec09b0c664a227088c4aeb7d97d9cbc0a0fc98b29b9a00d5014c2902",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:17.925Z"
+      },
+      "context": {
+        "en": {
+          "before": "The teacher is about to arrange an activity.",
+          "correct_feedback": "Work in pairs.",
+          "correct_feedback_after_incorrect": "Work in pairs.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "老师准备安排课堂活动。",
+          "correct_feedback": "两人一组。",
+          "correct_feedback_after_incorrect": "两人一组。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "老師準備安排課堂活動。",
+          "correct_feedback": "兩人一組。",
+          "correct_feedback_after_incorrect": "兩人一組。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "二人一組になってください。／二人ずつ組んでください。／二人でペアを作ってください。",
+        "回應": "兩人組隊",
+        "解說": "兩人一組。／两人一组。／Work in pairs.",
+        "選項": [
+          "兩人一組 / 三人一組 / 各自完成",
+          "两人一组 / 三人一组 / 各自完成",
+          "Work in pairs / Work in threes / Work alone"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Work in pairs",
+              "zh-Hans": "两人一组",
+              "zh-Hant": "兩人一組"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Work in threes",
+              "zh-Hans": "三人一组",
+              "zh-Hant": "三人一組"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Work alone",
+              "zh-Hans": "各自完成",
+              "zh-Hant": "各自完成"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "The teacher is about to arrange an activity.",
+          "zh-Hans": "老师准备安排课堂活动。",
+          "zh-Hant": "老師準備安排課堂活動。"
+        },
+        "id": "university-class.pairs",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "二人一組になってください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "二人ずつ組んでください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "二人でペアを作ってください。",
+            "voice": null
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "The teacher is about to arrange an activity.",
+            "zh-Hans": "老师准备安排课堂活动。",
+            "zh-Hant": "老師準備安排課堂活動。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "university-class",
+          "join_question_id": "university-class.pairs",
+          "join_scene": "university-class"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.pairs.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.pairs.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.pairs.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": null,
+              "audio_pointer": null,
+              "audio_sha256": null,
+              "blockers": [
+                "response_native_id_role_speed_unresolved",
+                "audio_text_not_uniquely_linked_or_missing"
+              ],
+              "evidence_method": null,
+              "native_complete": false,
+              "source_pointer": "/0/scenes/2/questions/3/review_text/回應",
+              "status": "blocked",
+              "text": "兩人組隊",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "university-class.submission",
+      "version_sha256": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+      "source_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+      "receipt": {
+        "question_id": "university-class.submission",
+        "version_sha256": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+        "source_version": "de4a13f1e87fe0f4976d97d1686490b4ac8d9315d73a749fcf720ac2cc24539f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:34.191Z"
+      },
+      "context": {
+        "en": {
+          "before": "You are preparing to submit a report; listen for the deadline and submission method.",
+          "correct_feedback": "Submit the report through the portal by Friday at 5 p.m.",
+          "correct_feedback_after_incorrect": "Submit the report through the portal by Friday at 5 p.m.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你准备提交报告；请听截止时间和渠道。",
+          "correct_feedback": "在 portal 于周五下午五点前交报告。",
+          "correct_feedback_after_incorrect": "在 portal 于周五下午五点前交报告。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你準備提交報告；請聽截止時間與管道。",
+          "correct_feedback": "在 portal 於週五下午五點前交報告。",
+          "correct_feedback_after_incorrect": "在 portal 於週五下午五點前交報告。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "レポートは金曜日の午後五時までにポータルに出してください。／金曜の午後五時までにポータルからレポートを提出してください。／レポートをポータルで金曜日の午後五時までに提出してください。",
+        "回應": "金曜日の午後五時までにポータルですね。",
+        "解說": "在 portal 於週五下午五點前交報告。／在 portal 于周五下午五点前交报告。／Submit the report through the portal by Friday at 5 p.m.",
+        "選項": [
+          "週五下午五點前交到 portal / 週四下午五點前寄 email / 週五早上五點交紙本",
+          "周五下午五点前交到 portal / 周四下午五点前发邮件 / 周五早上五点交纸本",
+          "Submit through the portal by Friday 5 p.m. / Email by Thursday 5 p.m. / Hand in paper by Friday 5 a.m."
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Submit through the portal by Friday 5 p.m.",
+              "zh-Hans": "周五下午五点前交到 portal",
+              "zh-Hant": "週五下午五點前交到 portal"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Email by Thursday 5 p.m.",
+              "zh-Hans": "周四下午五点前发邮件",
+              "zh-Hant": "週四下午五點前寄 email"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Hand in paper by Friday 5 a.m.",
+              "zh-Hans": "周五早上五点交纸本",
+              "zh-Hant": "週五早上五點交紙本"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are preparing to submit a report; listen for the deadline and submission method.",
+          "zh-Hans": "你准备提交报告；请听截止时间和渠道。",
+          "zh-Hant": "你準備提交報告；請聽截止時間與管道。"
+        },
+        "id": "university-class.submission",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "レポートは金曜日の午後五時までにポータルに出してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "金曜の午後五時までにポータルからレポートを提出してください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "金曜日の午後五時までにポータルですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are preparing to submit a report; listen for the deadline and submission method.",
+            "zh-Hans": "你准备提交报告；请听截止时间和渠道。",
+            "zh-Hant": "你準備提交報告；請聽截止時間與管道。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "university-class",
+          "join_question_id": "university-class.submission",
+          "join_scene": "university-class"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.submission.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.submission.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.submission.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.submission.response.mp3",
+              "audio_sha256": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "金曜日の午後五時までにポータルですね。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/4/audio/3",
+              "source_review_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4",
+              "speaker": null,
+              "speed": null,
+              "text": "金曜日の午後五時までにポータルですね。",
+              "visual_question_version_sha256": "ed7be1045e8cd0e2a1c7d1815216dba6b2e5057195adeac8d4764894c575f0b9",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.submission.response.mp3",
+              "audio_pointer": "/0/scenes/2/questions/4/audio/3",
+              "audio_sha256": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/2/questions/4/review_text/回應",
+              "status": "evidence_linked",
+              "text": "金曜日の午後五時までにポータルですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "university-class.questions",
+      "version_sha256": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+      "source_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+      "receipt": {
+        "question_id": "university-class.questions",
+        "version_sha256": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+        "source_version": "f7fd43c7aaefcb4859f4ed114f723ee0247d83515af8c4bf5bcf83c194d63431",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:05:39.142Z"
+      },
+      "context": {
+        "en": {
+          "before": "You have a question for the teacher.",
+          "correct_feedback": "Ask questions after class.",
+          "correct_feedback_after_incorrect": "Ask questions after class.",
+          "incorrect_prefix": "Not quite.",
+          "prompt": "Listen and select the meaning."
+        },
+        "zh-Hans": {
+          "before": "你有一个想问老师的问题。",
+          "correct_feedback": "有问题课后再问。",
+          "correct_feedback_after_incorrect": "有问题课后再问。",
+          "incorrect_prefix": "这次未答对。",
+          "prompt": "听对方的话，选出意思。"
+        },
+        "zh-Hant": {
+          "before": "你有一個想問老師的問題。",
+          "correct_feedback": "有問題課後再問。",
+          "correct_feedback_after_incorrect": "有問題課後再問。",
+          "incorrect_prefix": "這次未答對。",
+          "prompt": "聽對方的話，選出意思。"
+        }
+      },
+      "review_text": {
+        "三種問法": "質問は授業の後でお願いします。／質問は授業が終わってから聞いてください。／質問があれば、授業後にお願いします。",
+        "回應": "わかりました。",
+        "解說": "有問題課後再問。／有问题课后再问。／Ask questions after class.",
+        "選項": [
+          "課後提問 / 現在提問 / 不可提問",
+          "课后提问 / 现在提问 / 不可提问",
+          "Ask after class / Ask now / Do not ask questions"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask after class",
+              "zh-Hans": "课后提问",
+              "zh-Hant": "課後提問"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask now",
+              "zh-Hans": "现在提问",
+              "zh-Hant": "現在提問"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Do not ask questions",
+              "zh-Hans": "不可提问",
+              "zh-Hant": "不可提問"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You have a question for the teacher.",
+          "zh-Hans": "你有一个想问老师的问题。",
+          "zh-Hant": "你有一個想問老師的問題。"
+        },
+        "id": "university-class.questions",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "質問は授業の後でお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "質問は授業が終わってから聞いてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "質問があれば、授業後にお願いします。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "わかりました。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You have a question for the teacher.",
+            "zh-Hans": "你有一个想问老师的问题。",
+            "zh-Hant": "你有一個想問老師的問題。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "university-class",
+          "join_question_id": "university-class.questions",
+          "join_scene": "university-class"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.questions.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.questions.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "production_id_role_speed_speaker_voice_not_verified",
+              "native_contract",
+              "audio_packaging"
+            ],
+            "sha256": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+            "source_group": "additional_verified_phrasings",
+            "source_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.questions.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.questions.response.mp3",
+              "audio_sha256": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+              "blockers": [
+                "production_id_role_speed_speaker_voice_not_verified"
+              ],
+              "exact_original_response_match": true,
+              "original_response_text": "わかりました。",
+              "production_phrasing_id": null,
+              "role": null,
+              "source_file": "docs/content/scenes-three-audiences/jp-university-class-realistic-v3-2026-12-04/data.json",
+              "source_label": "response",
+              "source_pointer": "/questions/5/audio/3",
+              "source_review_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4",
+              "speaker": null,
+              "speed": null,
+              "text": "わかりました。",
+              "visual_question_version_sha256": "b9acfa3d936421e7352ebce3f0b19863c10c1406d868cc9a9076409bee8a31c6",
+              "voice": null
+            }
+          ],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-student-01/media-v1/audio/university-class.questions.response.mp3",
+              "audio_pointer": "/0/scenes/2/questions/5/audio/3",
+              "audio_sha256": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/0/scenes/2/questions/5/review_text/回應",
+              "status": "evidence_linked",
+              "text": "わかりました。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    }
+  ],
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "eb0a347a9bb17382a0a2c48b04ff4773b090d3bffedb0eef8e897b86d2a42356",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "17b5b8a9fdb907042900e1794f8350b05771c1e1748ce30c383cbab41befdf05",
+        "current_scene_sha256": "781ea7ba4da1f04fdacab47a6b5b4cd13dd7f2c521d762ef90b19d7a6739cb55"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  },
+  "role_proposal_2026_12_18": {
+    "evidence": "role-proposal-evidence-2026-12-18.json",
+    "evidence_sha256": "084606875375db283f532c2ebbd0755bc65897f96c2fb241facacead04f9baf6",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "781ea7ba4da1f04fdacab47a6b5b4cd13dd7f2c521d762ef90b19d7a6739cb55",
+        "after_sha256": "7afe6e78deaf508037a426aa4e4fd171f8d01da8cf28498d0b5ec2925a8ae1cd"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "university-class.page：p3 邀請語氣；roll-call 的在場與出席語用待核",
+    "p1_audio_limitation": "p1 音檔實際清晰度及是否適合首練尚未逐段聽審，非原始採用事實；語用與母語仍待核。"
+  },
+  "reviewed_handouts_action_2026_12_21": {
+    "scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
+    "evidence_sha256": "fd1ae5c7f8feae8600bdec074812e989b92417ac46432acec1774986425b4aae"
+  },
+  "reviewed_normal_audio_2026_12_21": {
+    "evidence_path": "reviewed-normal-audio-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "01d2dff149d0fe1d05393b008fd409ee1f1a6e040664ee9e49c535250277eed9",
+    "prior_scene_sha256": "5f73eee47917d57ee32ad47cd4d5626f5b877da7947c4058b53518efba1c6227",
+    "current_scene_sha256": "28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e",
+    "scope": "source production metadata is a proposal; historical receipts remain scoped to prior question versions"
+  },
+  "reviewed_teacher_integrated_2026_12_21": {
+    "evidence_path": "reviewed-teacher-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "5d99d8a5036bb55d8038b030cbf338adad3a0af56cc2fe8360e4aa7eb1f3e9ad",
+    "prior_scene_sha256": "28f20ab323bbf958a3bf2e0847a0f982bdb53ecf330cab635d38cf4107a1492e",
+    "current_scene_sha256": "55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53",
+    "scope": "六題18句授課老師來源角色，題級收件不擴為角色/音權/UI 驗收。"
+  }
+}

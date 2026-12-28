@@ -1,0 +1,81 @@
+{
+  "releaseable": false,
+  "before_sha256": "512376f71a1899a90d1d1d1123a2e7a1ce05bc278aa01e3e2790efc91b34d8fb",
+  "after_sha256": "7081293ad3fdd411539e61f2fa1707d116de8212cd6471bd5b293f865edd3595",
+  "source_audio_evidence_sha256": "3865f8ec3fe2a865153307084a16f5c15f26caa9a5d48eaf36e65a79c9bf9965",
+  "entries": [
+    {
+      "id": "au-hostel-check-in.passport.p1",
+      "source_sha256": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p1.mp3",
+      "working_original": "e2bcb0b9a87b50a3354d5c50ac5247e87d8584ba8b65fb28839e57f884ce0b49.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.passport.p2",
+      "source_sha256": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.passport-p2.mp3",
+      "working_original": "92654f527f9feed49cccc72bf977d726dd401253cfebbe463626f2c3e99a3e99.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.key-deposit.p1",
+      "source_sha256": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p1.mp3",
+      "working_original": "69b6b512764d4d21254754b7cf47464194225f94ffe6592d75c22c8f57e61915.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.key-deposit.p2",
+      "source_sha256": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.key-deposit-p2.mp3",
+      "working_original": "59842b1e771fe1de9c164deef19db819db55e14e93254131355cf78dd6d3c174.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.checkout.p1",
+      "source_sha256": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p1.mp3",
+      "working_original": "c50e10c817c48d0abc65b05ea33fe8899610fea0378aa6f4fe5f38beb4f29b65.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.checkout.p2",
+      "source_sha256": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.checkout-p2.mp3",
+      "working_original": "c81566652e82802de6988f0c0e54ff151c0ebf2f6401c671c78a1b57377fdc7e.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.bed.p1",
+      "source_sha256": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p1.mp3",
+      "working_original": "eed04dd87ed625e9794d15493394cce6e3d7f5855592ebda74cd0de651f58ca8.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.bed.p2",
+      "source_sha256": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.bed-p2.mp3",
+      "working_original": "ea5efe7f5f10a18538481dbb84c698f45745acacfa21e11c915105da5f900c6f.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.wifi.p1",
+      "source_sha256": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p1.mp3",
+      "working_original": "afc4c70f4d7f9d59c6ad6b935e81e012bc778aa5d8b136c985f78b129d68df10.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.wifi.p2",
+      "source_sha256": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.wifi-p2.mp3",
+      "working_original": "abf79ae4bba78d56bdcd6b4c598040a6e4056a20a01f91522ee5213f10a515d1.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.kitchen.p1",
+      "source_sha256": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p1.mp3",
+      "working_original": "81738387f877e1b79ca0ddf1f636131895a7106931b427fa4b7840c33c0f1f82.mp3"
+    },
+    {
+      "id": "au-hostel-check-in.kitchen.p2",
+      "source_sha256": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7",
+      "source": "scenes-au-travel-01/audio-v2/dry/au-hostel-check-in.kitchen-p2.mp3",
+      "working_original": "b7cb4e5adfeb88403204e56c44cc135d1811e3f644115e347fef10991ede27f7.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source candidate is not automatically accepted; no p3, listening, decoding, rights or release approval implied"
+}

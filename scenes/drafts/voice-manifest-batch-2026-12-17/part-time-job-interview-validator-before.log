@@ -1,0 +1,44 @@
+part-time-job-interview.json: title must be { zh-Hant, zh-Hans, en }
+part-time-job-interview.json: summary must be { zh-Hant, zh-Hans, en }
+part-time-job-interview.start.phrasings[?]: phrasing id missing
+part-time-job-interview.start.phrasings[?]: phrasing id missing
+part-time-job-interview.start.phrasings[?]: phrasing id missing
+part-time-job-interview.start: needs exactly 1 first phrasing, has 0
+part-time-job-interview.start: needs at least 2 review phrasings, has 0
+part-time-job-interview.start: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.start: wordIds must be an array
+part-time-job-interview.availability.phrasings[?]: phrasing id missing
+part-time-job-interview.availability.phrasings[?]: phrasing id missing
+part-time-job-interview.availability.phrasings[?]: phrasing id missing
+part-time-job-interview.availability: needs exactly 1 first phrasing, has 0
+part-time-job-interview.availability: needs at least 2 review phrasings, has 0
+part-time-job-interview.availability: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.availability: wordIds must be an array
+part-time-job-interview.japanese.phrasings[?]: phrasing id missing
+part-time-job-interview.japanese.phrasings[?]: phrasing id missing
+part-time-job-interview.japanese.phrasings[?]: phrasing id missing
+part-time-job-interview.japanese: needs exactly 1 first phrasing, has 0
+part-time-job-interview.japanese: needs at least 2 review phrasings, has 0
+part-time-job-interview.japanese: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.japanese: wordIds must be an array
+part-time-job-interview.experience.phrasings[?]: phrasing id missing
+part-time-job-interview.experience.phrasings[?]: phrasing id missing
+part-time-job-interview.experience.phrasings[?]: phrasing id missing
+part-time-job-interview.experience: needs exactly 1 first phrasing, has 0
+part-time-job-interview.experience: needs at least 2 review phrasings, has 0
+part-time-job-interview.experience: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.experience: wordIds must be an array
+part-time-job-interview.residence.phrasings[?]: phrasing id missing
+part-time-job-interview.residence.phrasings[?]: phrasing id missing
+part-time-job-interview.residence.phrasings[?]: phrasing id missing
+part-time-job-interview.residence: needs exactly 1 first phrasing, has 0
+part-time-job-interview.residence: needs at least 2 review phrasings, has 0
+part-time-job-interview.residence: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.residence: wordIds must be an array
+part-time-job-interview.commute.phrasings[?]: phrasing id missing
+part-time-job-interview.commute.phrasings[?]: phrasing id missing
+part-time-job-interview.commute.phrasings[?]: phrasing id missing
+part-time-job-interview.commute: needs exactly 1 first phrasing, has 0
+part-time-job-interview.commute: needs at least 2 review phrasings, has 0
+part-time-job-interview.commute: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.commute: wordIds must be an array

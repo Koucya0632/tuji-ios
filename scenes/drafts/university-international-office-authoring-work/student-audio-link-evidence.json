@@ -1,0 +1,70 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "normalized_sha256": "e110fbf25ffde2ea2004997875754f2d82144bf8159182a5ffcaa4fa02c7c97b",
+  "audio_evidence_sha256": "e7b023d5d1539183b950fe3f12cd85e74b55987b260c0b5b3e50915c7ee083ac",
+  "before_scene_sha256": "ac960feae5fea12a7ab015d435a52d3242481ef54fb3b3e64dd3ed4b16be234c",
+  "scene_sha256": "25db15382f0711f906a66ded26f7cfd96933895fce845ce711e6188a0dc9cabe",
+  "records": [
+    {
+      "question_id": "university-international-office.photo",
+      "index": 0,
+      "phrasing_id": "university-international-office.photo.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "学生証用の写真を提出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+      "source_file": "scenes/drafts/university-international-office-authoring-work/audio/e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa.mp3"
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "index": 1,
+      "phrasing_id": "university-international-office.photo.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "学生証に使う写真を出してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+      "source_file": "scenes/drafts/university-international-office-authoring-work/audio/c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4.mp3"
+    },
+    {
+      "question_id": "university-international-office.photo",
+      "index": 2,
+      "phrasing_id": "university-international-office.photo.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "学生証に使う写真をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14",
+      "source_file": "scenes/drafts/university-international-office-authoring-work/audio/a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14.mp3"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "index": 0,
+      "phrasing_id": "university-international-office.orientation.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "オリエンテーションは月曜日の午前十時です。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+      "source_file": "scenes/drafts/university-international-office-authoring-work/audio/12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d.mp3"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "index": 1,
+      "phrasing_id": "university-international-office.orientation.draft-p2",
+      "id_status": "new_draft_proposal",
+      "text": "説明会は月曜の午前十時に始まります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+      "source_file": "scenes/drafts/university-international-office-authoring-work/audio/4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536.mp3"
+    },
+    {
+      "question_id": "university-international-office.orientation",
+      "index": 2,
+      "phrasing_id": "university-international-office.orientation.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "月曜日の午前十時から説明会があります。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86",
+      "source_file": "scenes/drafts/university-international-office-authoring-work/audio/f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86.mp3"
+    }
+  ],
+  "limitations": "role/speaker 不猜；提案 ID 不代表歷史已發布；bytes 不等同聽審、權利或 App 驗收。"
+}

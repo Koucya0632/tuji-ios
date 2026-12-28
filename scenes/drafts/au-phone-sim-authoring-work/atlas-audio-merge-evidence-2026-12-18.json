@@ -1,0 +1,13 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "prior_working_sha256": "1c32a30cd98a3d59e50ddd19fceb4c08397fccb9b39fbe31091e80bd64f39073",
+  "merged_working_sha256": "a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68cdb4dd619f8f",
+  "prior_atlas_candidate_sha256": "fde96cd34071ce0de3fc1930c3284688ccf16386f4c932f4430364861be9cbd1",
+  "prior_atlas_evidence_sha256": "78d17be813422cade5a5042cf7a2c2b8e21646982b29f44e9cbc858e3c618598",
+  "audio_link_evidence_sha256": "7b3f7bd1d6eb8a22a825ed6f1054b790db625635dc49732e236f000bebacaf26",
+  "question_id": "au-phone-sim.data",
+  "word_id": "mobile-data",
+  "audio_files_verified": 12,
+  "display_timing": "after answer only; actual UI unverified"
+}

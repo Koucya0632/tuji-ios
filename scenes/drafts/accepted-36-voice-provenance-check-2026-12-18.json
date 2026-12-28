@@ -1,0 +1,478 @@
+{
+  "status": "independent review pending; not releaseable",
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "receipt_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "scope": "36 accepted specified dry candidates; 18 p2 integrated with byte/text/voice match; 18 p3 dry not claimed mixed or bound",
+  "provider_evidence": "Six candidate manifests across five scenes declare Google Cloud Text-to-Speech, ja-JP-Chirp3-HD-Kore, MP3 and no background; six corresponding scripts contain Google Cloud synthesize endpoint and same voice. Each item pins its own package manifest and script. Scripts and declarations do not independently prove request execution, account, contract or rights.",
+  "calibration_difference": "Distinct 12/17 five-package Japanese dry candidate review, not original calibration 113-audio source manifest; common provider evidence does not establish same account, contract or authorization.",
+  "limitations": "User acceptance applies only specified candidate recordings; not native, legal, app, rights or p3 mix approval. Not listened/decoded/generated during this check.",
+  "scenes": [
+    {
+      "scene_id": "airport-bus",
+      "scene_sha256": "6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f",
+      "binding_sha256": "29cf675eaad45c53b7f8c37828e4c69e5dde8e972a3dd75d389b911b1a762044",
+      "items": [
+        {
+          "id": "airport-bus.destination.p2",
+          "text": "行き先はどちらですか。",
+          "audio_sha256": "ee1987dd16dde8dda31446626769879671bee92db84075753ed85a39213a7963",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.destination.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "airport-bus.destination.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.destination.p3",
+          "text": "どちらへ行かれますか。",
+          "audio_sha256": "3e68f9d6375cd09e68f3987326acdacfc0520748f4ecff7978e130ab2ee31f1b",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.destination.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.departure-time.p2",
+          "text": "ご希望の便は何時ですか。",
+          "audio_sha256": "23f6510b5f428967ba9d14113aed26dd17f1eeef3fd10bba0b196c1f6a93833a",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.departure-time.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "airport-bus.departure-time.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.departure-time.p3",
+          "text": "何時の便をご利用ですか。",
+          "audio_sha256": "006f1cdd89a8e62d9fd16d6526d81e977b7e897bdce5cfa8a6eec7aa2a07c3d5",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.departure-time.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.party-size.p2",
+          "text": "ご乗車は何名様ですか。",
+          "audio_sha256": "08ccc730dbbd80f3b427fa445b14b59a06130f68c8c0eef2d7cfa85ed4c0af4f",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.party-size.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "airport-bus.party-size.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.party-size.p3",
+          "text": "お客様は何名様でしょうか。",
+          "audio_sha256": "25b0a1794fee4738fb4ba23d8830d6b641ee1287d951d6b3e30c9b08f5b5da27",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.party-size.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.one-way.p2",
+          "text": "片道と往復、どちらになさいますか。",
+          "audio_sha256": "c5c5e7a7cfd2354e554def2a7507f8e0674c2f613a886467d1f6b37db1396ac0",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.one-way.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "airport-bus.one-way.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.one-way.p3",
+          "text": "片道か往復か、どちらですか。",
+          "audio_sha256": "1a4f41288a3d18bc422f4cf6498441d3fa521c6865bda78343ab89240bac1e83",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.one-way.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.boarding-point.p2",
+          "text": "乗り場は３番です。",
+          "audio_sha256": "8a1a7a1a0af5dace6ff1f21b5a8c5eef15a9903dd9c1c608782d76d397c9f5fb",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.boarding-point.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "airport-bus.boarding-point.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.boarding-point.p3",
+          "text": "３番乗り場からご乗車ください。",
+          "audio_sha256": "526d9672ebcb26fe0f85c787745f1a2de8e2794d21a8f3e3d8bf907ec3314b6f",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.boarding-point.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.luggage.p2",
+          "text": "大きい荷物はトランクへお願いします。",
+          "audio_sha256": "5d3eb5d683b16f25b33d4306067ed5e8c717ac7116b94863617111033ce7d669",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.luggage.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "airport-bus.luggage.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        },
+        {
+          "id": "airport-bus.luggage.p3",
+          "text": "大きなお荷物はこちらのトランクにお預けください。",
+          "audio_sha256": "5532c64dff368ea5868081350835bf2905fa490e3c6c694324aea0b9012ac37b",
+          "source_manifest_sha256": "07a968053dc19e8b9cf91e8191e17018986cf5f9bdc566545243ddbd35b22fad",
+          "candidate_file": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/audio/airport-bus.luggage.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/airport-bus-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "9108ec7b0a7563d6101352053a83353ab9ecf5fbc0ec1df28354d6be0dc90c9b"
+        }
+      ]
+    },
+    {
+      "scene_id": "bank-account-opening",
+      "scene_sha256": "83e9a78aa98ab436295d8238707fd1755c88cc45371b20e6f2aeb88e715388a4",
+      "binding_sha256": "bfbf4596ed03c458fcaaaa34ac376a50390bc5c35ce3eae5dafc1a97211e4d3e",
+      "items": [
+        {
+          "id": "bank-account-opening.service.p2",
+          "text": "今日はどんなお手続きでしょうか。",
+          "audio_sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+          "source_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+          "candidate_file": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/audio/bank-account-opening.service.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "bank-account-opening.service.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "e0c3872a180d0c42c484beb2ab1c05decc77fc6748ad3fc55fb9cc76f4bad4ce"
+        },
+        {
+          "id": "bank-account-opening.service.p3",
+          "text": "本日のお手続きをお伺いできますか。",
+          "audio_sha256": "c2325756cca23e3017ee8e645ca828daf0e7277a0f40f53d8a7bb44aa98d003e",
+          "source_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+          "candidate_file": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/audio/bank-account-opening.service.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "e0c3872a180d0c42c484beb2ab1c05decc77fc6748ad3fc55fb9cc76f4bad4ce"
+        },
+        {
+          "id": "bank-account-opening.seal-signature-guidance.p2",
+          "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+          "audio_sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+          "source_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+          "candidate_file": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/audio/bank-account-opening.seal-signature-guidance.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "bank-account-opening.seal-signature-guidance.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "e0c3872a180d0c42c484beb2ab1c05decc77fc6748ad3fc55fb9cc76f4bad4ce"
+        },
+        {
+          "id": "bank-account-opening.seal-signature-guidance.p3",
+          "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+          "audio_sha256": "d2c1c0ac0c7f8774cb20620031202b3b9322509270573d9dbe3c2515fa5b10b5",
+          "source_manifest_sha256": "14c68b6208c8f4107cf064f176b192bd370419c2a6e6ffe82db1d4bc0d323232",
+          "candidate_file": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/audio/bank-account-opening.seal-signature-guidance.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/bank-account-opening-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "e0c3872a180d0c42c484beb2ab1c05decc77fc6748ad3fc55fb9cc76f4bad4ce"
+        }
+      ]
+    },
+    {
+      "scene_id": "clinic-reception",
+      "scene_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "binding_sha256": "4d74393016b53e3cdd69e5c470bf36e0650dae670c584fd27032c3208bd0b29b",
+      "items": [
+        {
+          "id": "clinic-reception.first-visit.p2",
+          "text": "こちらのクリニックは初めてですか。",
+          "audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+          "source_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+          "candidate_file": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/audio/clinic-reception.first-visit.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "clinic-reception.first-visit.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "dfe414d86cf607946266c3c1d0730f6b0d5732f2ed5eb840f9fb5506f83bf4fa"
+        },
+        {
+          "id": "clinic-reception.first-visit.p3",
+          "text": "当院の受診は初めてでしょうか。",
+          "audio_sha256": "0bddcb2b6d9e3ad3a399aa45d9c21429f51061bee4b5f3711fb6e6a963ef903e",
+          "source_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+          "candidate_file": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/audio/clinic-reception.first-visit.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "dfe414d86cf607946266c3c1d0730f6b0d5732f2ed5eb840f9fb5506f83bf4fa"
+        },
+        {
+          "id": "clinic-reception.form.p2",
+          "text": "問診票に記入をお願いします。",
+          "audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+          "source_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+          "candidate_file": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/audio/clinic-reception.form.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "clinic-reception.form.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "dfe414d86cf607946266c3c1d0730f6b0d5732f2ed5eb840f9fb5506f83bf4fa"
+        },
+        {
+          "id": "clinic-reception.form.p3",
+          "text": "この問診票をお書きください。",
+          "audio_sha256": "3b9f848aa05fc3b11c6a051103cd40611833d7219c3c42a655c5f1100e6e2a54",
+          "source_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+          "candidate_file": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/audio/clinic-reception.form.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/clinic-reception-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "dfe414d86cf607946266c3c1d0730f6b0d5732f2ed5eb840f9fb5506f83bf4fa"
+        }
+      ]
+    },
+    {
+      "scene_id": "restaurant-waitlist",
+      "scene_sha256": "41dab73b7daef96e6e89262a87a1b03609173c22c98cc738705fb8f94380bb64",
+      "binding_sha256": "540f8151ecd9facb516c67709fa9e608594e8803c34dc74620babb9628e43f59",
+      "items": [
+        {
+          "id": "restaurant-waitlist.party-size.p2",
+          "text": "お客様は何名様ですか。",
+          "audio_sha256": "7c3e77592c74ffef01f418f113080b3d1a2152384fec67f4a0b09ff61f59bf12",
+          "source_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+          "candidate_file": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/audio/restaurant-waitlist.party-size.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "restaurant-waitlist.party-size.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "f61e36d641f378b63027bc121dbe6e63479ace69d86b2b862fd437410af7cc9a"
+        },
+        {
+          "id": "restaurant-waitlist.party-size.p3",
+          "text": "ご来店は何名様でしょうか。",
+          "audio_sha256": "8c3dafc9c516aedfa1b10e2b53b081cdefa6d9aa12883527da64507a15b438a1",
+          "source_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+          "candidate_file": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/audio/restaurant-waitlist.party-size.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "f61e36d641f378b63027bc121dbe6e63479ace69d86b2b862fd437410af7cc9a"
+        },
+        {
+          "id": "restaurant-waitlist.reservation.p2",
+          "text": "ご予約されていますか。",
+          "audio_sha256": "b1e84beab76b84b967fb665107db8bdc3db64b75c8d3268456dd82362c445044",
+          "source_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+          "candidate_file": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/audio/restaurant-waitlist.reservation.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "restaurant-waitlist.reservation.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "f61e36d641f378b63027bc121dbe6e63479ace69d86b2b862fd437410af7cc9a"
+        },
+        {
+          "id": "restaurant-waitlist.reservation.p3",
+          "text": "ご予約のお客様でしょうか。",
+          "audio_sha256": "d8c92c4bbfd8fbb44ead9e03fe029059ed6489d790777be42e4b4ea5ce8964cf",
+          "source_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+          "candidate_file": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/audio/restaurant-waitlist.reservation.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "f61e36d641f378b63027bc121dbe6e63479ace69d86b2b862fd437410af7cc9a"
+        },
+        {
+          "id": "restaurant-waitlist.write-name.p2",
+          "text": "お名前をこちらに書いてください。",
+          "audio_sha256": "b0b0effcdba4b5b09276a6fa159af091f791d97b78dc22b9267745faa28223b4",
+          "source_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+          "candidate_file": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/audio/restaurant-waitlist.write-name.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "restaurant-waitlist.write-name.accepted-kore-p2"
+          ],
+          "source_manifest_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "f61e36d641f378b63027bc121dbe6e63479ace69d86b2b862fd437410af7cc9a"
+        },
+        {
+          "id": "restaurant-waitlist.write-name.p3",
+          "text": "こちらの用紙にお名前をお願いします。",
+          "audio_sha256": "a5c96cf973f269744f4eb8bccecca0d3ce4712227f5e79fbd1538ce30b0dd603",
+          "source_manifest_sha256": "ba6fd3ee2e485012c767bef8f1240a08ddccd93297c2785d8a9f839a67e265b6",
+          "candidate_file": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/audio/restaurant-waitlist.write-name.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/restaurant-waitlist-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "f61e36d641f378b63027bc121dbe6e63479ace69d86b2b862fd437410af7cc9a"
+        }
+      ]
+    },
+    {
+      "scene_id": "station-transfer",
+      "scene_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422",
+      "binding_sha256": "769180b1e75a2b83aae5ba6827bc9dc8fe74d5a55a83c58cce6b66d32c37d56e",
+      "items": [
+        {
+          "id": "station-transfer.platform.p2",
+          "text": "青線なら２番線からです。",
+          "audio_sha256": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b",
+          "source_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/audio/station-transfer.platform.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "station-transfer.platform.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/generate.mjs",
+          "generation_script_sha256": "affe2c0d520b52b9d2305cf2d575b6910930619e5eae4661ad97b71f97913e26"
+        },
+        {
+          "id": "station-transfer.platform.p3",
+          "text": "青線は２番線から出ます。",
+          "audio_sha256": "27c9ca4c1a2a9d71f5dfc69c2e753b090694ef830c9eb6edf42ce9bf0382e272",
+          "source_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/audio/station-transfer.platform.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/generate.mjs",
+          "generation_script_sha256": "affe2c0d520b52b9d2305cf2d575b6910930619e5eae4661ad97b71f97913e26"
+        },
+        {
+          "id": "station-transfer.stops-here.p2",
+          "text": "桜町にはこの電車が停車します。",
+          "audio_sha256": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f",
+          "source_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/audio/station-transfer.stops-here.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "station-transfer.stops-here.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/generate.mjs",
+          "generation_script_sha256": "affe2c0d520b52b9d2305cf2d575b6910930619e5eae4661ad97b71f97913e26"
+        },
+        {
+          "id": "station-transfer.stops-here.p3",
+          "text": "はい、この電車は桜町に停車します。",
+          "audio_sha256": "443b061a6b0d73fbab31f1345139a008e0c7b4f3b26a0aa8e9f471de4df7ed9e",
+          "source_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/audio/station-transfer.stops-here.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/generate.mjs",
+          "generation_script_sha256": "affe2c0d520b52b9d2305cf2d575b6910930619e5eae4661ad97b71f97913e26"
+        },
+        {
+          "id": "station-transfer.transfer-station.p2",
+          "text": "緑線には桜町でお乗り換えください。",
+          "audio_sha256": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3",
+          "source_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/audio/station-transfer.transfer-station.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "station-transfer.transfer-station.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/generate.mjs",
+          "generation_script_sha256": "affe2c0d520b52b9d2305cf2d575b6910930619e5eae4661ad97b71f97913e26"
+        },
+        {
+          "id": "station-transfer.transfer-station.p3",
+          "text": "桜町で緑線へ乗り換えです。",
+          "audio_sha256": "cc8f68c870355e33a57b8462defaa2cffad3df2bda3e96c192f8cdb6e4de2535",
+          "source_manifest_sha256": "7a99099c384eefb2b7bb873865090228e336ae8d1d3ebd06fa1e2d82c48e331f",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/audio/station-transfer.transfer-station.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-additional-2026-12-17/generate.mjs",
+          "generation_script_sha256": "affe2c0d520b52b9d2305cf2d575b6910930619e5eae4661ad97b71f97913e26"
+        },
+        {
+          "id": "station-transfer.destination.p2",
+          "text": "行き先の駅はどちらですか。",
+          "audio_sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a",
+          "source_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/audio/station-transfer.destination.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "station-transfer.destination.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "086ea1ff429b94041841e48ed41b681f4aaaf76b0eb64978ce61c0340f60d575"
+        },
+        {
+          "id": "station-transfer.destination.p3",
+          "text": "どちらの駅までですか。",
+          "audio_sha256": "d309dcda26b080b672966aea9317bbe05dcda0c2b4db0cc3113e22056f21071e",
+          "source_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/audio/station-transfer.destination.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "086ea1ff429b94041841e48ed41b681f4aaaf76b0eb64978ce61c0340f60d575"
+        },
+        {
+          "id": "station-transfer.gate.p2",
+          "text": "改札の外に出なくても乗り換えできます。",
+          "audio_sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62",
+          "source_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/audio/station-transfer.gate.p2.new-kore.mp3",
+          "current_scene_same_bytes_refs": [
+            "station-transfer.gate.p2.accepted-kore"
+          ],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "086ea1ff429b94041841e48ed41b681f4aaaf76b0eb64978ce61c0340f60d575"
+        },
+        {
+          "id": "station-transfer.gate.p3",
+          "text": "改札内で乗り換えできます。",
+          "audio_sha256": "90405f4a393c8aa1f94f798236f0efe00d7e0e833dcc92f0e8a306b7ed29f068",
+          "source_manifest_sha256": "5fc9a81873b7478e72e24d3d1ba78efe2c8296608ccab390aa99598e27333e36",
+          "candidate_file": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/audio/station-transfer.gate.p3.new-kore.mp3",
+          "current_scene_same_bytes_refs": [],
+          "source_manifest_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/manifest.json",
+          "generation_script_path": "scenes/drafts/station-transfer-authoring-work/review-voice-candidates-2026-12-17/generate.mjs",
+          "generation_script_sha256": "086ea1ff429b94041841e48ed41b681f4aaaf76b0eb64978ce61c0340f60d575"
+        }
+      ]
+    }
+  ]
+}

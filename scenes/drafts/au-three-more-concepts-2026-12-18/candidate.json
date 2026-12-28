@@ -1,0 +1,593 @@
+{
+  "releaseable": false,
+  "scope": "working text only, no formal IDs or wordIds",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "snapshot_total": 1469,
+  "method": "casefold substring matching of id, word, chinese; bounded terms, no synonym/database completeness claim",
+  "matches": {
+    "check-out": [],
+    "checkout": [
+      {
+        "id": "checkout-counter",
+        "word": "checkout counter",
+        "chinese": "收銀台"
+      },
+      {
+        "id": "self-checkout-machine",
+        "word": "self-checkout machine",
+        "chinese": "自助結帳機"
+      }
+    ],
+    "check out": [],
+    "recharge": [],
+    "top up": [],
+    "top-up": [],
+    "fortnight": [],
+    "two weeks": [],
+    "退房": [],
+    "儲值": [
+      {
+        "id": "transit-ic-card",
+        "word": "Opal card",
+        "chinese": "新南威爾斯州指定公共交通網路的儲值卡"
+      }
+    ],
+    "加值": [],
+    "雙週": []
+  },
+  "items": [
+    {
+      "key": "check-out-hotel",
+      "question_id": "au-hostel-check-in.checkout",
+      "english": "check out",
+      "ipa": null,
+      "japanese": "チェックアウトする",
+      "reading": "チェックアウトする",
+      "reading_segments": [
+        {
+          "text": "チェックアウト",
+          "reading": "チェックアウト"
+        },
+        {
+          "text": "する",
+          "reading": null
+        }
+      ],
+      "meaning_zh_Hant": "辦理退房：結束住宿並離開旅館的手續。",
+      "meaning_ja": "宿泊を終えて宿を出る手続きをする。",
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/check-out"
+      ],
+      "examples": [
+        {
+          "en": "We check out today.",
+          "ja": "今日はチェックアウトします。",
+          "zh-Hant": "我們今天退房。",
+          "en_spans": [
+            {
+              "text": "We ",
+              "clickable": false
+            },
+            {
+              "text": "check out",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退房",
+                "ja": "チェックアウトする",
+                "en": "leave accommodation"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "today",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "今天",
+                "ja": "今日",
+                "en": "today"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "今日",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "今天",
+                "ja": "今日",
+                "en": "today"
+              },
+              "reading": "きょう"
+            },
+            {
+              "text": "は",
+              "clickable": false,
+              "reading": "は"
+            },
+            {
+              "text": "チェックアウト",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退房",
+                "ja": "チェックアウト",
+                "en": "check out"
+              },
+              "reading": "チェックアウト"
+            },
+            {
+              "text": "します。",
+              "clickable": false,
+              "reading": "します。"
+            }
+          ]
+        },
+        {
+          "en": "Please check out before ten.",
+          "ja": "十時前にチェックアウトしてください。",
+          "zh-Hant": "請在十點前退房。",
+          "en_spans": [
+            {
+              "text": "Please ",
+              "clickable": false
+            },
+            {
+              "text": "check out",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退房",
+                "ja": "チェックアウトする",
+                "en": "leave accommodation"
+              }
+            },
+            {
+              "text": " before ",
+              "clickable": false
+            },
+            {
+              "text": "ten",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "十點",
+                "ja": "十時",
+                "en": "ten o’clock"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "十時",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "十點",
+                "ja": "十時",
+                "en": "ten o’clock"
+              },
+              "reading": "じゅうじ"
+            },
+            {
+              "text": "前に",
+              "clickable": false,
+              "reading": "まえに"
+            },
+            {
+              "text": "チェックアウト",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退房",
+                "ja": "チェックアウト",
+                "en": "check out"
+              },
+              "reading": "チェックアウト"
+            },
+            {
+              "text": "してください。",
+              "clickable": false,
+              "reading": "してください。"
+            }
+          ]
+        }
+      ],
+      "scene_sha256": "0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc",
+      "phrasings": [
+        "Check-out is at ten a.m.",
+        "You need to check out by ten in the morning.",
+        "Check-out time is ten a.m."
+      ],
+      "cefr": "unreviewed",
+      "ipa_scope": "片語動詞 IPA 未驗，待詞典及母語審核；不可借用名詞讀音",
+      "status": "revised_candidate_pending_independent_and_native_review",
+      "timing": "post-answer candidate; actual UI/skip timing not verified",
+      "part_of_speech": "phrasal verb",
+      "question_relation": "題目 p1/p3 為名詞 check-out（退房時間），p2 為動詞 check out（辦理退房）；相關但詞性不同，並非三句逐字同詞。",
+      "examples_scope": "兩例均為動詞 check out，不等同名詞發音或標點用法。"
+    },
+    {
+      "key": "top-up-mobile",
+      "question_id": "au-phone-sim.recharge",
+      "english": "top up",
+      "ipa": null,
+      "japanese": "チャージする",
+      "reading": "チャージする",
+      "reading_segments": [
+        {
+          "text": "チャージ",
+          "reading": "チャージ"
+        },
+        {
+          "text": "する",
+          "reading": null
+        }
+      ],
+      "meaning_zh_Hant": "加值：向預付服務增加可用餘額或額度。",
+      "meaning_ja": "プリペイドサービスの残高や利用枠を追加する。",
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/top-up"
+      ],
+      "examples": [
+        {
+          "en": "Top up your phone.",
+          "ja": "携帯電話にチャージしてください。",
+          "zh-Hant": "請為手機加值。",
+          "en_spans": [
+            {
+              "text": "Top up",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "加值",
+                "ja": "チャージする",
+                "en": "add credit"
+              }
+            },
+            {
+              "text": " your ",
+              "clickable": false
+            },
+            {
+              "text": "phone",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "手機",
+                "ja": "携帯電話",
+                "en": "phone"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "携帯電話",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "手機",
+                "ja": "携帯電話",
+                "en": "phone"
+              },
+              "reading": "けいたいでんわ"
+            },
+            {
+              "text": "に",
+              "clickable": false,
+              "reading": "に"
+            },
+            {
+              "text": "チャージ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "加值",
+                "ja": "チャージ",
+                "en": "top up"
+              },
+              "reading": "チャージ"
+            },
+            {
+              "text": "してください。",
+              "clickable": false,
+              "reading": "してください。"
+            }
+          ]
+        },
+        {
+          "en": "You can top up using the app.",
+          "ja": "アプリを使ってチャージできます。",
+          "zh-Hant": "你可以用應用程式加值。",
+          "en_spans": [
+            {
+              "text": "You can ",
+              "clickable": false
+            },
+            {
+              "text": "top up",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "加值",
+                "ja": "チャージする",
+                "en": "add credit"
+              }
+            },
+            {
+              "text": " using the ",
+              "clickable": false
+            },
+            {
+              "text": "app",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "應用程式",
+                "ja": "アプリ",
+                "en": "app"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "アプリ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "應用程式",
+                "ja": "アプリ",
+                "en": "app"
+              },
+              "reading": "アプリ"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "使って",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "使用",
+                "ja": "使う",
+                "en": "using"
+              },
+              "reading": "つかって"
+            },
+            {
+              "text": "チャージ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "加值",
+                "ja": "チャージ",
+                "en": "top up"
+              },
+              "reading": "チャージ"
+            },
+            {
+              "text": "できます。",
+              "clickable": false,
+              "reading": "できます。"
+            }
+          ]
+        }
+      ],
+      "scene_sha256": "0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa",
+      "phrasings": [
+        "You can recharge through our app.",
+        "You can top up using our app.",
+        "You can use our app to recharge."
+      ],
+      "cefr": "unreviewed",
+      "ipa_scope": "片語動詞 IPA 未驗，待詞典及母語審核；不可借用名詞讀音",
+      "status": "revised_candidate_pending_independent_and_native_review",
+      "timing": "post-answer candidate; actual UI/skip timing not verified",
+      "part_of_speech": "phrasal verb",
+      "question_relation": "p2 字面為 top up，p1/p3 為 recharge；在此預付手機情境可作加值近義候選，但並非逐字同詞，具體額度與服務條款另核。",
+      "examples_scope": "兩例均為動詞 top up；不把交通卡或付款成功混為相同事件。"
+    },
+    {
+      "key": "fortnightly",
+      "question_id": "au-onboarding-paperwork.pay-cycle",
+      "english": "fortnightly",
+      "ipa": "/ˈfɔːt.naɪt.li/",
+      "japanese": "二週間ごとに",
+      "reading": "にしゅうかんごとに",
+      "reading_segments": [
+        {
+          "text": "二週間",
+          "reading": "にしゅうかん"
+        },
+        {
+          "text": "ごとに",
+          "reading": null
+        }
+      ],
+      "meaning_zh_Hant": "每兩週一次；表示事情發生的頻率。",
+      "meaning_ja": "二週間に一度の頻度で。",
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/fortnightly"
+      ],
+      "examples": [
+        {
+          "en": "We meet fortnightly.",
+          "ja": "私たちは二週間ごとに会います。",
+          "zh-Hant": "我們每兩週見面一次。",
+          "en_spans": [
+            {
+              "text": "We ",
+              "clickable": false
+            },
+            {
+              "text": "meet",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "見面",
+                "ja": "会う",
+                "en": "meet"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "fortnightly",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "每兩週一次",
+                "ja": "二週間ごとに",
+                "en": "every two weeks"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "私たちは",
+              "clickable": false,
+              "reading": "わたしたちは"
+            },
+            {
+              "text": "二週間ごと",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "每兩週一次",
+                "ja": "二週間ごと",
+                "en": "every two weeks"
+              },
+              "reading": "にしゅうかんごと"
+            },
+            {
+              "text": "に",
+              "clickable": false,
+              "reading": "に"
+            },
+            {
+              "text": "会い",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "見面",
+                "ja": "会う",
+                "en": "meet"
+              },
+              "reading": "あい"
+            },
+            {
+              "text": "ます。",
+              "clickable": false,
+              "reading": "ます。"
+            }
+          ]
+        },
+        {
+          "en": "We are paid fortnightly.",
+          "ja": "給料は二週間ごとに支払われます。",
+          "zh-Hant": "我們每兩週領薪一次。",
+          "en_spans": [
+            {
+              "text": "We are ",
+              "clickable": false
+            },
+            {
+              "text": "paid",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "領薪",
+                "ja": "支払われる",
+                "en": "paid"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "fortnightly",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "每兩週一次",
+                "ja": "二週間ごとに",
+                "en": "every two weeks"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "給料",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "薪水",
+                "ja": "給料",
+                "en": "pay"
+              },
+              "reading": "きゅうりょう"
+            },
+            {
+              "text": "は",
+              "clickable": false,
+              "reading": "は"
+            },
+            {
+              "text": "二週間ごと",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "每兩週一次",
+                "ja": "二週間ごと",
+                "en": "every two weeks"
+              },
+              "reading": "にしゅうかんごと"
+            },
+            {
+              "text": "に",
+              "clickable": false,
+              "reading": "に"
+            },
+            {
+              "text": "支払われ",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "支付",
+                "ja": "支払われる",
+                "en": "paid"
+              },
+              "reading": "しはらわれ"
+            },
+            {
+              "text": "ます。",
+              "clickable": false,
+              "reading": "ます。"
+            }
+          ]
+        }
+      ],
+      "scene_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+      "phrasings": [
+        "You’ll be paid fortnightly.",
+        "We pay every two weeks.",
+        "Your pay is fortnightly, every two weeks."
+      ],
+      "cefr": "unreviewed",
+      "ipa_scope": "dictionary notation; Australian pronunciation not certified",
+      "status": "revised_candidate_pending_independent_and_native_review",
+      "timing": "post-answer candidate; actual UI/skip timing not verified",
+      "part_of_speech": "adverb / adjective",
+      "question_relation": "p1/p3 為 fortnightly，p2 為 every two weeks；本例頻率相同但並非逐字同詞。"
+    }
+  ]
+}

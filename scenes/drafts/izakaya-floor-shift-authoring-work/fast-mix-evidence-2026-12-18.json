@@ -1,0 +1,72 @@
+{
+  "mix_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+  "voice_manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "prior_scene_sha256": "bdf02d0c478a22e05a874e58fadc87b116d12beafdf01746764305b43a03e68c",
+  "scene_sha256": "9b543d554a54b1cc3015458022d2741ac0102c868a37b7b7fba87305bd2c6ae5",
+  "records": [
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "mix_job_id": "izakaya-floor-shift.drink.p3",
+      "text": "生ビールを一つお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "844f67717005527bbf015601ce1de4a08288786dfde23f5822f7dbaf29197bd2"
+    },
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "mix_job_id": "izakaya-floor-shift.extra.p3",
+      "text": "枝豆、もう一皿お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "242a367a1f4cad7eea3f312fab7c210cb3034257a818e15aadd4169c5e775a25"
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "mix_job_id": "izakaya-floor-shift.plates.p3",
+      "text": "取り皿をもらえますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "8c63e759fc90a07513e175f81e0bb0207e92ba1f468db1dbbff8ef0bf80b2486"
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "mix_job_id": "izakaya-floor-shift.water.p3",
+      "text": "氷を入れたお水をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "599162cd9263b7d736da52f866a085fc18501e028fd315cac37f6c26e5b0c318"
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "mix_job_id": "izakaya-floor-shift.wrong.p3",
+      "text": "こちらは頼んでいないんですが。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "0bf2d3873e5f6122b4c97cf16de7d83ecee0388229ab7cc392d4b1efb0ec4a9b"
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "mix_job_id": "izakaya-floor-shift.bill.p3",
+      "text": "すみません、お会計をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "2af009c2015f2e58a3f08f7aab80735de0e042117dc0cb718c339be0db5c6d77"
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "mix_job_id": "izakaya-floor-shift.deliver.p3",
+      "text": "この料理、三番へ持っていってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+      "bed_sha256": "1aa5d38650dbeaa79ff0c8a0c2e29abff4eb97f62dfb2d171eb437591c77f7b3",
+      "v4_source_sha256": "330ecb41c244d844019b7f79af089f9fa92a85b98f9948dc5653e62a7a48bf80"
+    }
+  ],
+  "limitations": "來源記錄及 bytes 只證可追溯混音與參數，不證聽審、實際語速、權利、聲線多樣性或 App。"
+}

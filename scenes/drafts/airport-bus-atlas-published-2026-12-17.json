@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bus-stop",
+    "status": "published",
+    "deleted_at": null,
+    "category": "street",
+    "image_url": "https://img.nexflow.team/word-images/bus-stop.webp",
+    "image_source_url": "https://loremflickr.com/600/450/bus,stop?lock=1214084702",
+    "image_license": "local-upload",
+    "image_credit": null,
+    "ja_term": "バス停",
+    "zh_definition": "公車站",
+    "ja_definition": "「バス停」とは、乗客が乗降するためにバスが停車する指定された場所です。"
+  },
+  {
+    "id": "suitcase",
+    "status": "published",
+    "deleted_at": null,
+    "category": "airport",
+    "image_url": "https://img.nexflow.team/word-images/airport-2026-10/suitcase-v1-8f1e065aa10a.webp",
+    "image_source_url": null,
+    "image_license": "AI-generated for Tuji",
+    "image_credit": "Tuji",
+    "ja_term": "スーツケース",
+    "zh_definition": "行李箱",
+    "ja_definition": "旅行のときに衣類や持ち物を入れて運ぶ箱型のかばん。車輪や伸縮する持ち手が付いたものが多い。"
+  }
+]

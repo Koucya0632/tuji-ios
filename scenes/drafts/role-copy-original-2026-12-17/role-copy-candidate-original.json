@@ -1,0 +1,26 @@
+[
+  {
+    "title": "新增角色與中性提示",
+    "source": "native-au-speaker-extensions-2026-12-11/使用者待確認.md",
+    "sha256": "426510e3ea21e9ee14bbfbfab104177fb09c414aa77e04d35750f58993a6a383",
+    "text": "# 澳洲場面新增角色文字\n\n這兩組是新加的介面文字，請由使用者確認；不是正式場面資料，也不代表內容已經上線。\n\n| 原稿角色 | 繁體中文 | 簡體中文 | 英文 | 日文 |\n| --- | --- | --- | --- | --- |\n| 合租主租客 | 主租客 | 主租客 | Head tenant | 主たる借り手 |\n| 餐廳經理 | 餐廳經理 | 餐厅经理 | Restaurant manager | レストランのマネージャー |\n\n兩種角色的 iOS 聽辨提示採「對方說了什麼？」（简中：对方说了什么？；英文：What did they say?；日文：何と言いましたか？），可涵蓋提問與陳述。餐廳其餘六題沿用已存在的「客人」角色。既有「店長」文字及既有審稿保留。\n"
+  },
+  {
+    "title": "客人聽辨提示",
+    "source": "native-customer-prompt-fix-2026-12-11/README.md",
+    "sha256": "5040d05014c1c2a43ac898430a641f0a1a99ee3428e5e77c5092685e45a24244",
+    "text": "iOS 非 staged `customer` 的提示改為中性的「客人說了什麼？」；四語新文案為繁中「客人說了什麼？」、簡中「顾客说了什么？」、英文 “What did the customer say?”、日文「お客さんは何と言いましたか？」。這是待使用者確認的新增文案；舊字串保留，既有角色未改。"
+  },
+  {
+    "title": "救生員角色標籤與提示",
+    "source": "native-au-lifeguard-words-draft-2026-12-11/review.html",
+    "sha256": "5c972b428fdd704141c42264eeef1caabe6885356c9c2b34e0d1a80cad1b96cb",
+    "text": "{\n  \"label_zh-Hant\": \"救生員\",\n  \"label_zh-Hans\": \"救生员\",\n  \"label_en\": \"Lifeguard\",\n  \"label_ja\": \"ライフセーバー\",\n  \"prompt_zh-Hant\": \"救生員說了什麼？\",\n  \"prompt_zh-Hans\": \"救生员说了什么？\",\n  \"prompt_en\": \"What did the lifeguard say?\",\n  \"prompt_ja\": \"ライフセーバーは何と言いましたか？\"\n}"
+  },
+  {
+    "title": "雪梨合租看房開場",
+    "source": "native-au-share-house-intro-draft-2026-12-11/DO-NOT-SHIP-intro-draft.json",
+    "sha256": "e59317fda1eda5affc854551ac3d9e98442cd33b65857714de728b6e0ca85fe3",
+    "text": "{\n  \"zh-Hant\": \"在這個虛構的雪梨合租看房場面，你會和主租客討論入住與費用。在新南威爾斯州（NSW），不同合租安排的適用規則可能不同；本例不判定你的租賃身分。\",\n  \"zh-Hans\": \"在这个虚构的悉尼合租看房场景中，你会和主租客讨论入住与费用。在新南威尔士州（NSW），不同合租安排的适用规则可能不同；本例不判定你的租赁身份。\",\n  \"ja\": \"この架空のシドニーのシェアハウス内見場面では、入居や費用についてヘッドテナント（主たる借主）と話します。ニューサウスウェールズ州（NSW）では、シェアの形態によって適用されるルールが異なる場合があります。この例では、あなたの賃貸上の立場を判断しません。\",\n  \"en\": \"In this fictional Sydney share-house viewing, you discuss moving in and costs with the head tenant. In New South Wales (NSW), the applicable rules may differ depending on the sharing arrangement. This example does not determine your tenancy status.\"\n}"
+  }
+]

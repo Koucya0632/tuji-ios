@@ -1,0 +1,126 @@
+{
+  "status": "pending_independent_review_not_published",
+  "scope": "兩題同版三語外層選項與內層 stable ID 逐字映射；不推其他版",
+  "questions": [
+    {
+      "id": "izakaya-floor-shift.bill",
+      "source_version": "70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91",
+      "review_version": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+      "review_data_sha256": "cadb06fb15a6665cc9d7abe4e43c6ed43405fdf7af0475b8dd62eee4da767073",
+      "receipt_sha256": "d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083",
+      "original_export_sha256": "d810ee63f0e7d6e0c75296365962a1718c3a208733449e76d8a150409bd8827d",
+      "reviewed_outer_choices": [
+        "客人要求結帳 / 客人要求換座位 / 客人要求菜單",
+        "客人要求结帐 / 客人要求换座位 / 客人要求菜单",
+        "The customer asks for the bill / The customer asks to change seats / The customer asks for the menu"
+      ],
+      "source_stable_choices": {
+        "zh-Hant": [
+          {
+            "id": "a",
+            "text": "客人要求結帳"
+          },
+          {
+            "id": "b",
+            "text": "客人要求換座位"
+          },
+          {
+            "id": "c",
+            "text": "客人要求菜單"
+          }
+        ],
+        "zh-Hans": [
+          {
+            "id": "a",
+            "text": "客人要求结帐"
+          },
+          {
+            "id": "b",
+            "text": "客人要求换座位"
+          },
+          {
+            "id": "c",
+            "text": "客人要求菜单"
+          }
+        ],
+        "en": [
+          {
+            "id": "a",
+            "text": "The customer asks for the bill"
+          },
+          {
+            "id": "b",
+            "text": "The customer asks to change seats"
+          },
+          {
+            "id": "c",
+            "text": "The customer asks for the menu"
+          }
+        ]
+      },
+      "correct_choice_id": "a",
+      "correct_source": "review_text.原題資料.evaluation_internal.correct_choice_id",
+      "meaning": "三語外層與內層同 ID 清單逐字一致；僅此受審版本可證，不按位置新造 ID"
+    },
+    {
+      "id": "resort-housekeeping-shift.bath",
+      "source_version": "5f509d3e579b5ff99a91c2cf8618700885a1cc18fd1fcb2c89660436c41fae95",
+      "review_version": "6b578aad139128179eb1c9126a085c0f1fae4eb8453a4e66c4b69f5ea4496526",
+      "review_data_sha256": "65bedaa3a91d893473c46d99f1d075de2970d3741150831b25f729523b4e6a10",
+      "receipt_sha256": "d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083",
+      "original_export_sha256": "27e6c9c0054258b43c0bfd6d419272550914d591e71ad0ab72e351c308b4cc45",
+      "reviewed_outer_choices": [
+        "房客詢問大浴場開放到何時 / 房客詢問大浴場在哪裡 / 房客詢問早餐何時開始",
+        "房客询问大浴场开放到何时 / 房客询问大浴场在哪里 / 房客询问早餐何时开始",
+        "The guest asks when the communal bath closes / The guest asks where the communal bath is / The guest asks when breakfast starts"
+      ],
+      "source_stable_choices": {
+        "zh-Hant": [
+          {
+            "id": "a",
+            "text": "房客詢問大浴場開放到何時"
+          },
+          {
+            "id": "b",
+            "text": "房客詢問大浴場在哪裡"
+          },
+          {
+            "id": "c",
+            "text": "房客詢問早餐何時開始"
+          }
+        ],
+        "zh-Hans": [
+          {
+            "id": "a",
+            "text": "房客询问大浴场开放到何时"
+          },
+          {
+            "id": "b",
+            "text": "房客询问大浴场在哪里"
+          },
+          {
+            "id": "c",
+            "text": "房客询问早餐何时开始"
+          }
+        ],
+        "en": [
+          {
+            "id": "a",
+            "text": "The guest asks when the communal bath closes"
+          },
+          {
+            "id": "b",
+            "text": "The guest asks where the communal bath is"
+          },
+          {
+            "id": "c",
+            "text": "The guest asks when breakfast starts"
+          }
+        ]
+      },
+      "correct_choice_id": "a",
+      "correct_source": "review_text.原題資料.evaluation_internal.correct_choice_id",
+      "meaning": "三語外層與內層同 ID 清單逐字一致；僅此受審版本可證，不按位置新造 ID"
+    }
+  ]
+}

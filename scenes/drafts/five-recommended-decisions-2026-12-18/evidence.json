@@ -1,0 +1,81 @@
+{
+  "user_decision": "使用者：審稿總覽文字與問法11題都按你的建議；此處只處理5題",
+  "candidate_files": [
+    {
+      "path": "jp-student-three-phrasing-alignment-candidate-2026-12-18.md",
+      "sha256": "7a354c1d0c68a79ba0c5a59c0714e984d537029d1a94a674ec3cd71a012ed2ec"
+    },
+    {
+      "path": "jp-ward-clinic-phrasing-alignment-candidate-2026-12-18.md",
+      "sha256": "752c57cdf10be4b655214c02c5d4785372fc003c23c9d2cce9ffbf3b1de5e421"
+    }
+  ],
+  "status": "隔離候選；未發布、母語/音訊/權利/UI/工程仍待核",
+  "bank_japanese_interface": "新候選正選 口座の利用目的を尋ねている；舊已採用口座開設の目的を尋ねている保留於原版，不跨版",
+  "new_audio": "bank purpose p2 及 clinic wait p3 新音未製，後者須快速混音；不沿用舊音，問法 ID 與進度相容待核",
+  "records": [
+    {
+      "id": "real-estate-agent.budget",
+      "source": "real-estate-agent-authoring-work/scene-working.json",
+      "source_sha256": "1af1a0aa6c483d78b979091a2fe048f58c20608b6eca81c43aa88e9940d99382",
+      "output": "real-estate-agent.json",
+      "output_sha256": "dd991e544dd0a9483e90ee6927bfd1e7451eb96420d70050217995bee8e61701",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    },
+    {
+      "id": "university-international-office.photo",
+      "source": "university-international-office-authoring-work/scene-working.json",
+      "source_sha256": "a2e5be38fe3170218d2a857894d7ad9484370508c860dda56e2b6ae5c8258ae7",
+      "output": "university-international-office.json",
+      "output_sha256": "24552744dcd5b53b6e5697419036ac87572cf398e923455850ccaec59d8af041",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "source": "bank-account-opening-authoring-work/scene-working.json",
+      "source_sha256": "e1c43c61ab3093048d2a3332391b96c16fd79cde9ccadb6a96711621d53dcea4",
+      "output": "bank-account-opening.json",
+      "output_sha256": "84d79d3a1f9481c24f0c03300d65d32b36882c03d0d051742ab9bce14fcf9f82",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "source": "bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "source_sha256": "85c497d690748833d30518333efad004017464828600c7ca13b5751c0fc4bca4",
+      "output": "bank-account-opening-p2-branch.json",
+      "output_sha256": "061e92a37308e8251a5d216aae69df518e32e7826954f64afa802792324fe749",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    },
+    {
+      "id": "ward-office-move-in.move-01",
+      "source": "ward-office-move-in-authoring-work/scene-working.json",
+      "source_sha256": "6e55d1de4793a1b4658e7a174c0cc142532a5972abe5d3bb3655f1ebb24f21d3",
+      "output": "ward-office-move-in.json",
+      "output_sha256": "3cf0fbb8f2a601a709db28a0214c6501164762970e7c257274f7180816bdcfa4",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    },
+    {
+      "id": "clinic-reception.wait",
+      "source": "clinic-reception-authoring-work/scene-working.json",
+      "source_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "output": "clinic-reception.json",
+      "output_sha256": "88c3d80a87bc53f4b5912e8435f557b68c718228fb2c942847c566fb9c38d1ba",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    },
+    {
+      "id": "clinic-reception.wait",
+      "source": "clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "source_sha256": "9f7dd38b3204a58feddeb73fc671f4d0678b9868b912622b6e669fd12d9912cf",
+      "output": "clinic-reception-p2-branch.json",
+      "output_sha256": "ee3a125fa381c81bca6e7d42c981acd12d1b874d7d2f4219e4e6ca080a0a645b",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1
+    }
+  ]
+}

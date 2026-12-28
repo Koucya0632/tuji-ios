@@ -1,0 +1,13 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "prior_working_sha256": "bc51b9d66f0d1531fc8652beddaca3e08b8573ceda56ad0241c3c41ecf6f8ae8",
+  "merged_working_sha256": "cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351",
+  "prior_atlas_candidate_sha256": "4f564278b2cfd52ab1f973a5bc3b6eb88cb020b5994624c7ee8aa073999ee0cd",
+  "prior_atlas_evidence_sha256": "bbbbd4ee659101800ea2707fee32c10e8f20e925cf34c3b0ca7bedd717ce57c1",
+  "audio_link_evidence_sha256": "986bb0dabeb370dd26c8823954eefc9b59dc05aa4ee624292d99d4a6d3e55df7",
+  "question_id": "au-bank-account.tfn",
+  "word_id": "tax-file-number",
+  "audio_files_verified": 12,
+  "display_timing": "after answer only; actual UI unverified"
+}

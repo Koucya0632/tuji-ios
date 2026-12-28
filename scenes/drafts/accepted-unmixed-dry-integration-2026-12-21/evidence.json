@@ -1,0 +1,80 @@
+{
+  "status": "isolated_not_publishable_pending_independent_review",
+  "receipt_sha256": "dbbf765fe6eaef3a6ee6dac341169ef8daf178ea8ee8073676e3bc080a7ff5ad",
+  "validator_sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+  "validator_commit": "e2272e667de709630357116e78407212999c54a3",
+  "scenes": [
+    {
+      "label": "bank",
+      "source_path": "scenes/drafts/bank-account-opening-authoring-work/scene-working.json",
+      "source_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55",
+      "candidate_sha256": "4611c0c0673f6777f7abdd86733ccc537c07b268a814ac42bfa0274613ee8c11",
+      "question_id": "bank-account-opening.purpose",
+      "entries": [
+        {
+          "id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+          "field": "phrasing",
+          "phrasing_index": 1,
+          "text": "この口座をどのように使う予定ですか。",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "audio_sha256": "c910f0f9658097ca91f531f98019e7cfee719f936fbef41426489dc881056d67",
+          "audio_bytes": 10944,
+          "source_field_id": "bank-account-opening.purpose.draft-new-0d07b7517296"
+        }
+      ],
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "validator_before_log_sha256": "fcbdb2a3f7564885dcf41e4e7a0cc69364bb37f732b3909ee4af05eb61281019",
+      "validator_after_log_sha256": "38287d0d010897f9e55ab68ec66a97c8559efec87b18269f788077fc92be7ca2"
+    },
+    {
+      "label": "interview",
+      "source_path": "scenes/drafts/part-time-job-interview-authoring-work/residence-oral-scene-isolated-2026-12-20/scene-candidate.json",
+      "source_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+      "candidate_sha256": "bfa45c43045d4b5fd1365800771d5ab701df89f96211e302aef30eb3377cfe69",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "entries": [
+        {
+          "id": "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d",
+          "field": "phrasing",
+          "phrasing_index": 0,
+          "text": "在留資格と、必要な就労の許可について口頭で確認してもよろしいですか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio_sha256": "687ec4405c03eba2231d097445eb9fb2c094698f2a13e64156c358608b854f8f",
+          "audio_bytes": 24672,
+          "source_field_id": null
+        },
+        {
+          "id": "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188",
+          "field": "phrasing",
+          "phrasing_index": 1,
+          "text": "在留資格や就労に必要な許可について、口頭でお伺いできますか。",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "audio_sha256": "14ab9b3d884d1be680abcaf23dc24b5c24781701001ba4ece02f8b8d47fe30a9",
+          "audio_bytes": 19104,
+          "source_field_id": null
+        },
+        {
+          "id": "part-time-job-interview.residence-oral-confirmation.response",
+          "field": "response",
+          "phrasing_index": null,
+          "text": "はい、必要な情報をお伝えします。",
+          "voice": "ja-JP-Chirp3-HD-Orus",
+          "audio_sha256": "88f1f269de01cd502f5eec5a7b1e1d1ef92f47e0ca2a9822aa92544333a0ec1b",
+          "audio_bytes": 11232,
+          "source_field_id": null
+        }
+      ],
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "validator_before_log_sha256": "12feee0deb442bf6902b80ca988ba7ae16c7ec6d081c95ab9ca6d39d9b46bb11",
+      "validator_after_log_sha256": "b929f9870663b984581f8aeb7e0ffa347ad5d1af2e2214b6204722aba11d21bc"
+    }
+  ],
+  "limitations": [
+    "user decision covers exact dry bytes only",
+    "no final mix or publication approval",
+    "p3 requiring mix untouched",
+    "no app, progress compatibility, rights or final asset review asserted"
+  ]
+}

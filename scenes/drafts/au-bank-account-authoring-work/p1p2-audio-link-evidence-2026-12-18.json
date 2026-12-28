@@ -1,0 +1,81 @@
+{
+  "releaseable": false,
+  "before_sha256": "dc93124a00a8214112ceea25e2c26602ec83af35f690090b2c40a3f84d157322",
+  "after_sha256": "bc51b9d66f0d1531fc8652beddaca3e08b8573ceda56ad0241c3c41ecf6f8ae8",
+  "source_audio_evidence_sha256": "814cdf7421122276b6435e23079be2101c075134e25bd65c1f7f60661bd3fb2a",
+  "entries": [
+    {
+      "id": "au-bank-account.id-documents.p1",
+      "source_sha256": "363892b873c1c5fbefaa0e71c29a8d17968c9063a9ccf3bdeb70387bb874cc68",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.id-documents.p1.mp3",
+      "working_original": "363892b873c1c5fbefaa0e71c29a8d17968c9063a9ccf3bdeb70387bb874cc68.mp3"
+    },
+    {
+      "id": "au-bank-account.id-documents.p2",
+      "source_sha256": "1244900e54050ed4733ef329f2bfa1d458d68672d160b6183fcb8f0d18a5f8d8",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.id-documents.p2.mp3",
+      "working_original": "1244900e54050ed4733ef329f2bfa1d458d68672d160b6183fcb8f0d18a5f8d8.mp3"
+    },
+    {
+      "id": "au-bank-account.address.p1",
+      "source_sha256": "aaee3bc00a4e8fe26dc4c0a36f801839bf337b1960adb47b8715cc6b48989dfe",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.address.p1.mp3",
+      "working_original": "aaee3bc00a4e8fe26dc4c0a36f801839bf337b1960adb47b8715cc6b48989dfe.mp3"
+    },
+    {
+      "id": "au-bank-account.address.p2",
+      "source_sha256": "17e79de3fdc2fe426cf8f13ce1539117cd1d54b677e61b27f85d60fe28036bdf",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.address.p2.mp3",
+      "working_original": "17e79de3fdc2fe426cf8f13ce1539117cd1d54b677e61b27f85d60fe28036bdf.mp3"
+    },
+    {
+      "id": "au-bank-account.account-type.p1",
+      "source_sha256": "18bc5004342671b46d10539ccb0e929506e2a169a3c46db895fdaa87fcfe7323",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.account-type.p1.mp3",
+      "working_original": "18bc5004342671b46d10539ccb0e929506e2a169a3c46db895fdaa87fcfe7323.mp3"
+    },
+    {
+      "id": "au-bank-account.account-type.p2",
+      "source_sha256": "8e3c398f991d88173e8650e932762fc27b1e2cad5f98a7d64ab97a69ab2f3b49",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.account-type.p2.mp3",
+      "working_original": "8e3c398f991d88173e8650e932762fc27b1e2cad5f98a7d64ab97a69ab2f3b49.mp3"
+    },
+    {
+      "id": "au-bank-account.tfn.p1",
+      "source_sha256": "eaf0f4ca81fbf1d54a2d45830047a79105711ceb4e96988f25b190f3641c916a",
+      "source": "scenes-au-student-01/source-followup-audio-v1/au-bank-account.tfn.p1.mp3",
+      "working_original": "eaf0f4ca81fbf1d54a2d45830047a79105711ceb4e96988f25b190f3641c916a.mp3"
+    },
+    {
+      "id": "au-bank-account.tfn.p2",
+      "source_sha256": "8dd416b4f8c9697e42b9918819bf725fe8249fbac9c7df26735c5aa6d518747d",
+      "source": "scenes-au-student-01/source-followup-audio-v1/au-bank-account.tfn.p2.mp3",
+      "working_original": "8dd416b4f8c9697e42b9918819bf725fe8249fbac9c7df26735c5aa6d518747d.mp3"
+    },
+    {
+      "id": "au-bank-account.card-delivery.p1",
+      "source_sha256": "ec826097faf80a5a31bd41e65822ca05029c5a1a89f51103b3976d21e6532ff7",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.card-delivery.p1.mp3",
+      "working_original": "ec826097faf80a5a31bd41e65822ca05029c5a1a89f51103b3976d21e6532ff7.mp3"
+    },
+    {
+      "id": "au-bank-account.card-delivery.p2",
+      "source_sha256": "26ced1ff25e67e2a89ede90db565eed76960f3a247361ed97f7e0639609f1aaa",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.card-delivery.p2.mp3",
+      "working_original": "26ced1ff25e67e2a89ede90db565eed76960f3a247361ed97f7e0639609f1aaa.mp3"
+    },
+    {
+      "id": "au-bank-account.app.p1",
+      "source_sha256": "1302b118f1088cac1c9a216bc199824050a10967697a4c084a39d0e8a5aa79b6",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.app.p1.mp3",
+      "working_original": "1302b118f1088cac1c9a216bc199824050a10967697a4c084a39d0e8a5aa79b6.mp3"
+    },
+    {
+      "id": "au-bank-account.app.p2",
+      "source_sha256": "4fc872317d28150d8f774c53eb5c99fe722f3c703c29776f34029971bc3ea1df",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-bank-account.app.p2.mp3",
+      "working_original": "4fc872317d28150d8f774c53eb5c99fe722f3c703c29776f34029971bc3ea1df.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source candidate is not automatically accepted; no p3, listening, decoding, rights or release approval implied"
+}

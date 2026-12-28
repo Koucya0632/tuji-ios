@@ -1,0 +1,840 @@
+{
+  "scene": {
+    "file": "scene-working.json",
+    "sha256": "6b32b233db02b793320ddd00d7e7b761edb06e4cc2a563e75c112c14cb16be1f",
+    "schemaVersion": 3,
+    "revision": 1
+  },
+  "sidecar": "bd071ba24f9feb9e267f308fbc63fb53fd01272049d19513e5077adbac3ed9b3",
+  "receipt": "b3238df6cc7958a72d5bd425f2f2ce6001da5725ebf409c7e15614ca2443b013",
+  "audio_evidence": "c81ad0dd1881138a15102e200ee1d84ea6942b3329892cf9039d833fa3d8fab5",
+  "snapshot_sha256": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+  "questions": [
+    {
+      "id": "airport-bus.destination",
+      "goal": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "phrasings": [
+        "どちらまでですか。",
+        "行き先はどちらですか。",
+        "どちらへ行かれますか。"
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks where you are going",
+            "zh-Hans": "问要去哪里",
+            "zh-Hant": "問要去哪裡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks how many bags you have",
+            "zh-Hans": "问有几件行李",
+            "zh-Hant": "問有幾件行李"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks where you will pay",
+            "zh-Hans": "问在哪里付款",
+            "zh-Hant": "問在哪裡付款"
+          }
+        }
+      ],
+      "response": "中央駅までです。"
+    },
+    {
+      "id": "airport-bus.departure-time",
+      "goal": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "phrasings": [
+        "何時のバスになさいますか。",
+        "ご希望の便は何時ですか。",
+        "何時の便をご利用ですか。"
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks which departure time you want",
+            "zh-Hans": "询问想搭几点的车",
+            "zh-Hant": "詢問想搭幾點的車"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks which platform you want",
+            "zh-Hans": "询问想去几号月台",
+            "zh-Hant": "詢問想去幾號月台"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks how long the trip takes",
+            "zh-Hans": "询问车程要多久",
+            "zh-Hant": "詢問車程要多久"
+          }
+        }
+      ],
+      "response": "10時の便をお願いします。"
+    },
+    {
+      "id": "airport-bus.party-size",
+      "goal": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "phrasings": [
+        "何名様ですか。",
+        "ご乗車は何名様ですか。",
+        "お客様は何名様でしょうか。"
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks how many people are travelling",
+            "zh-Hans": "询问乘车人数",
+            "zh-Hant": "詢問乘車人數"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks the departure time",
+            "zh-Hans": "询问班次时间",
+            "zh-Hant": "詢問班次時間"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks the number of bags",
+            "zh-Hans": "询问行李数量",
+            "zh-Hant": "詢問行李數量"
+          }
+        }
+      ],
+      "response": "大人二人です。"
+    },
+    {
+      "id": "airport-bus.one-way",
+      "goal": {
+        "en": "You are at the airport bus ticket counter. The clerk speaks.",
+        "zh-Hans": "你在机场巴士售票柜台，售票员开始说话。",
+        "zh-Hant": "你在機場巴士售票櫃台，售票員開始說話。"
+      },
+      "phrasings": [
+        "片道ですか、往復ですか。",
+        "片道と往復、どちらになさいますか。",
+        "片道か往復か、どちらですか。"
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Asks one-way or return",
+            "zh-Hans": "问单程还是往返",
+            "zh-Hant": "問單程還是來回"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Asks cash or card",
+            "zh-Hans": "问现金还是刷卡",
+            "zh-Hant": "問現金還是刷卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Asks adult or child",
+            "zh-Hans": "问成人还是儿童",
+            "zh-Hant": "問成人還是兒童"
+          }
+        }
+      ],
+      "response": "片道でお願いします。"
+    },
+    {
+      "id": "airport-bus.boarding-point",
+      "goal": {
+        "en": "You have your ticket; the clerk points out where to board.",
+        "zh-Hans": "已取票，售票员指着标识牌，告知乘车位置。",
+        "zh-Hant": "已取票，售票員指向標示牌，告知乘車位置。"
+      },
+      "phrasings": [
+        "バスは３番乗り場から出ます。",
+        "乗り場は３番です。",
+        "３番乗り場からご乗車ください。"
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Board at stop 3",
+            "zh-Hans": "从三号乘车处乘车",
+            "zh-Hant": "從三號乘車處搭車"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Board at stop 2",
+            "zh-Hans": "从二号乘车处乘车",
+            "zh-Hant": "從二號乘車處搭車"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Depart at 3:00",
+            "zh-Hans": "三点出发",
+            "zh-Hant": "三點出發"
+          }
+        }
+      ],
+      "response": "３番ですね。"
+    },
+    {
+      "id": "airport-bus.luggage",
+      "goal": {
+        "en": "With one large suitcase, you are speaking with staff beside the bus.",
+        "zh-Hans": "你带着一件大行李，在巴士旁与工作人员对话。",
+        "zh-Hant": "你帶著一件大行李，在巴士旁與工作人員對話。"
+      },
+      "phrasings": [
+        "大きなお荷物はトランクにお預けください。",
+        "大きい荷物はトランクへお願いします。",
+        "大きなお荷物はこちらのトランクにお預けください。"
+      ],
+      "choices": [
+        {
+          "correct": true,
+          "id": "experiment-8b2f1506d7d84e76f80e4eefd8255f7217b54053d4073e99a0672bb18dcbee2d",
+          "text": {
+            "en": "Give the large bag to staff for the luggage compartment",
+            "zh-Hans": "大行李交给工作人员放进行李舱",
+            "zh-Hant": "大行李交給工作人員放進行李艙"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-40316c2be38f47b6c51cfdd5f942f89e022d222bea6334293665a2eee4f4bf9f",
+          "text": {
+            "en": "Retrieve the large bag from the luggage compartment",
+            "zh-Hans": "从行李舱取出已寄放的大行李",
+            "zh-Hant": "從行李艙取出已寄放的大行李"
+          }
+        },
+        {
+          "correct": false,
+          "id": "experiment-a946b2d66674ca1d327cfb4af62698707eba8de0a4fb55e77ffa29f2e36e4c0b",
+          "text": {
+            "en": "Give a small carry-on item to staff for the luggage compartment",
+            "zh-Hans": "把小型随身物品交给工作人员放进行李舱",
+            "zh-Hant": "把小型隨身物品交給工作人員放進行李艙"
+          }
+        }
+      ],
+      "response": "お願いします。"
+    }
+  ],
+  "referenced_audio_sha256": {
+    "airport-bus.destination.p1.mp3": "07e25e4d2d0ef33256c6e0f05d1ec6fc2707b4a54926995695a82b145f2b349f",
+    "airport-bus.destination.p2.accepted-kore.mp3": "ee1987dd16dde8dda31446626769879671bee92db84075753ed85a39213a7963",
+    "airport-bus.destination.p3.mp3": "391514c082eb40dd01f5e1274b1b49f91ec6b3ec81d5bf4b805924538937225f",
+    "airport-bus.destination.response.mp3": "9dca2c36b6f5a3e5de1ed68474da796b7f58c13d08f7211519e8f3e6637c69c0",
+    "airport-bus.departure-time.p1.mp3": "86a08ebe89f45a0199ec6448160b98d64c3a277819d9770635d703c2440ecb35",
+    "airport-bus.departure-time.p2.accepted-kore.mp3": "23f6510b5f428967ba9d14113aed26dd17f1eeef3fd10bba0b196c1f6a93833a",
+    "airport-bus.departure-time.p3.mp3": "ac84294439c0656506d957f6d28452f9aadb54fb8e4d124dda35f2eba8c032e7",
+    "airport-bus.departure-time.response.mp3": "f063a80430a96cf24a92043aeb88eb07561f580ab1a0f410de9fce1765911814",
+    "airport-bus.party-size.p1.mp3": "cfe69697d5c4e36837ec6b22370d054c5da14cbd08172cdc2e4f3bb11a4d3789",
+    "airport-bus.party-size.p2.accepted-kore.mp3": "08ccc730dbbd80f3b427fa445b14b59a06130f68c8c0eef2d7cfa85ed4c0af4f",
+    "airport-bus.party-size.p3.mp3": "9c812fdb587b9f6dfcf705ebfefa239096803caf1e8446b64b33f0c09abd0054",
+    "airport-bus.party-size.response.mp3": "83cb5a625d4f0da65f6809e848f12c6907c31efedf3dfa7484a375ad2f4881e2",
+    "airport-bus.one-way.p1.mp3": "851ea40bdd7e95f915b4718c708a7379dc7f5f374721422ee0aa10b9f72bbb41",
+    "airport-bus.one-way.p2.accepted-kore.mp3": "c5c5e7a7cfd2354e554def2a7507f8e0674c2f613a886467d1f6b37db1396ac0",
+    "airport-bus.one-way.p3.mp3": "161d1b71d1f9f27c63de01828e63c3731c59bfe6da6218efbc11eeb6e1b1be82",
+    "airport-bus.one-way.response.mp3": "9be532aa40b85a7797c8cbf14b19d535522dca9cf31cc886d441e3d2e9fadf9c",
+    "airport-bus.boarding-point.p1.mp3": "5fa7dffef5ea0c4314a77e562c64293d212458aac2179c4b955588e6c3db26bb",
+    "airport-bus.boarding-point.p2.accepted-kore.mp3": "8a1a7a1a0af5dace6ff1f21b5a8c5eef15a9903dd9c1c608782d76d397c9f5fb",
+    "airport-bus.boarding-point.p3.mp3": "33b8d3861eb189e2ce1ac735cd0c00703f93db84653384a48204b9ade99a714c",
+    "airport-bus.boarding-point.response.mp3": "b6e9497823d43b4b0660de401cf17f253bfd16c54c2aab8cae6b18e1d80159b4",
+    "airport-bus.luggage.p1.mp3": "c9f6921aaaa711bbcd10d106f9670f369bdf4280d4cbc61ba8457dc0a568940c",
+    "airport-bus.luggage.p2.accepted-kore.mp3": "5d3eb5d683b16f25b33d4306067ed5e8c717ac7116b94863617111033ce7d669",
+    "airport-bus.luggage.p3.mp3": "855ca716d283f7e4b37963bc7c838f20d80d8d3660d65d01cf187437621bc766",
+    "airport-bus.luggage.response.mp3": "859e95d7bc75c071e13b042e9248b66e8d5dadadcad4332867d81d1fb6dba7e7"
+  },
+  "search_results": {
+    "destination": {
+      "行き先": [],
+      "目的地": [],
+      "destination": [],
+      "bus": [
+        {
+          "id": "airport-shuttle-bus",
+          "word": "空港シャトルバス",
+          "chinese": "機場接駁巴士"
+        },
+        {
+          "id": "business-card",
+          "word": "名刺",
+          "chinese": "名片"
+        },
+        {
+          "id": "bus-driver",
+          "word": "バス運転手",
+          "chinese": "公車司機"
+        },
+        {
+          "id": "bus-stop",
+          "word": "バス停",
+          "chinese": "公車站"
+        },
+        {
+          "id": "bus-stop-shelter",
+          "word": "バス停の上屋",
+          "chinese": "公車候車亭"
+        },
+        {
+          "id": "bus",
+          "word": "バス",
+          "chinese": "公車"
+        },
+        {
+          "id": "bus-stop-button",
+          "word": "降車ボタン",
+          "chinese": "公車下車鈴"
+        },
+        {
+          "id": "minibus",
+          "word": "マイクロバス",
+          "chinese": "小巴"
+        },
+        {
+          "id": "school-bus",
+          "word": "スクールバス",
+          "chinese": "校車"
+        }
+      ],
+      "バス": [
+        {
+          "id": "airport-shuttle-bus",
+          "word": "空港シャトルバス",
+          "chinese": "機場接駁巴士"
+        },
+        {
+          "id": "basketball-arcade-machine",
+          "word": "バスケットボールゲーム機",
+          "chinese": "投籃遊戲機"
+        },
+        {
+          "id": "bath-mat",
+          "word": "バスマット",
+          "chinese": "地墊"
+        },
+        {
+          "id": "bath-salts",
+          "word": "バスソルト",
+          "chinese": "浴鹽"
+        },
+        {
+          "id": "bath-sponge",
+          "word": "バススポンジ",
+          "chinese": "洗澡海綿"
+        },
+        {
+          "id": "bath-towel",
+          "word": "バスタオル",
+          "chinese": "浴巾"
+        },
+        {
+          "id": "bathrobe",
+          "word": "バスローブ",
+          "chinese": "浴袍"
+        },
+        {
+          "id": "bathtub",
+          "word": "バスタブ",
+          "chinese": "浴缸"
+        },
+        {
+          "id": "laundry-basket",
+          "word": "ランドリーバスケット",
+          "chinese": "洗衣籃"
+        },
+        {
+          "id": "bus-driver",
+          "word": "バス運転手",
+          "chinese": "公車司機"
+        },
+        {
+          "id": "bus-stop",
+          "word": "バス停",
+          "chinese": "公車站"
+        },
+        {
+          "id": "bus-stop-shelter",
+          "word": "バス停の上屋",
+          "chinese": "公車候車亭"
+        },
+        {
+          "id": "bus",
+          "word": "バス",
+          "chinese": "公車"
+        },
+        {
+          "id": "coach",
+          "word": "観光バス",
+          "chinese": "遊覽車"
+        },
+        {
+          "id": "minibus",
+          "word": "マイクロバス",
+          "chinese": "小巴"
+        },
+        {
+          "id": "school-bus",
+          "word": "スクールバス",
+          "chinese": "校車"
+        }
+      ]
+    },
+    "departure-time": {
+      "出発": [],
+      "時刻": [
+        {
+          "id": "sunset",
+          "word": "夕日",
+          "chinese": "夕陽指傍晚西沉的太陽；英語 sunset 指日落的時刻或景象。"
+        }
+      ],
+      "時間": [
+        {
+          "id": "class-timetable",
+          "word": "時間割",
+          "chinese": "課表"
+        }
+      ],
+      "時計": [
+        {
+          "id": "alarm-clock",
+          "word": "目覚まし時計",
+          "chinese": "鬧鐘"
+        },
+        {
+          "id": "wristwatch",
+          "word": "腕時計",
+          "chinese": "手錶"
+        },
+        {
+          "id": "clock",
+          "word": "時計",
+          "chinese": "時鐘"
+        }
+      ],
+      "departure": [
+        {
+          "id": "departure-board",
+          "word": "発車案内板",
+          "chinese": "發車資訊看板"
+        }
+      ],
+      "time": [
+        {
+          "id": "class-timetable",
+          "word": "時間割",
+          "chinese": "課表"
+        },
+        {
+          "id": "multimedia-kiosk",
+          "word": "マルチメディア端末",
+          "chinese": "多媒體服務機"
+        },
+        {
+          "id": "kitchen-timer",
+          "word": "キッチンタイマー",
+          "chinese": "廚房計時器"
+        }
+      ],
+      "bus": [
+        {
+          "id": "airport-shuttle-bus",
+          "word": "空港シャトルバス",
+          "chinese": "機場接駁巴士"
+        },
+        {
+          "id": "business-card",
+          "word": "名刺",
+          "chinese": "名片"
+        },
+        {
+          "id": "bus-driver",
+          "word": "バス運転手",
+          "chinese": "公車司機"
+        },
+        {
+          "id": "bus-stop",
+          "word": "バス停",
+          "chinese": "公車站"
+        },
+        {
+          "id": "bus-stop-shelter",
+          "word": "バス停の上屋",
+          "chinese": "公車候車亭"
+        },
+        {
+          "id": "bus",
+          "word": "バス",
+          "chinese": "公車"
+        },
+        {
+          "id": "bus-stop-button",
+          "word": "降車ボタン",
+          "chinese": "公車下車鈴"
+        },
+        {
+          "id": "minibus",
+          "word": "マイクロバス",
+          "chinese": "小巴"
+        },
+        {
+          "id": "school-bus",
+          "word": "スクールバス",
+          "chinese": "校車"
+        }
+      ],
+      "バス": [
+        {
+          "id": "airport-shuttle-bus",
+          "word": "空港シャトルバス",
+          "chinese": "機場接駁巴士"
+        },
+        {
+          "id": "basketball-arcade-machine",
+          "word": "バスケットボールゲーム機",
+          "chinese": "投籃遊戲機"
+        },
+        {
+          "id": "bath-mat",
+          "word": "バスマット",
+          "chinese": "地墊"
+        },
+        {
+          "id": "bath-salts",
+          "word": "バスソルト",
+          "chinese": "浴鹽"
+        },
+        {
+          "id": "bath-sponge",
+          "word": "バススポンジ",
+          "chinese": "洗澡海綿"
+        },
+        {
+          "id": "bath-towel",
+          "word": "バスタオル",
+          "chinese": "浴巾"
+        },
+        {
+          "id": "bathrobe",
+          "word": "バスローブ",
+          "chinese": "浴袍"
+        },
+        {
+          "id": "bathtub",
+          "word": "バスタブ",
+          "chinese": "浴缸"
+        },
+        {
+          "id": "laundry-basket",
+          "word": "ランドリーバスケット",
+          "chinese": "洗衣籃"
+        },
+        {
+          "id": "bus-driver",
+          "word": "バス運転手",
+          "chinese": "公車司機"
+        },
+        {
+          "id": "bus-stop",
+          "word": "バス停",
+          "chinese": "公車站"
+        },
+        {
+          "id": "bus-stop-shelter",
+          "word": "バス停の上屋",
+          "chinese": "公車候車亭"
+        },
+        {
+          "id": "bus",
+          "word": "バス",
+          "chinese": "公車"
+        },
+        {
+          "id": "coach",
+          "word": "観光バス",
+          "chinese": "遊覽車"
+        },
+        {
+          "id": "minibus",
+          "word": "マイクロバス",
+          "chinese": "小巴"
+        },
+        {
+          "id": "school-bus",
+          "word": "スクールバス",
+          "chinese": "校車"
+        }
+      ]
+    },
+    "party-size": {
+      "人数": [],
+      "何名": [],
+      "乗客": [],
+      "乘客": [],
+      "passenger": [],
+      "party": [],
+      "二人": []
+    },
+    "one-way": {
+      "片道": [],
+      "往復": [],
+      "單程": [],
+      "来回": [],
+      "one-way": [],
+      "round-trip": [],
+      "ticket": [
+        {
+          "id": "queue-ticket",
+          "word": "番号札",
+          "chinese": "號碼牌"
+        },
+        {
+          "id": "queue-ticket-dispenser",
+          "word": "番号札発券機",
+          "chinese": "取號機"
+        },
+        {
+          "id": "concert-ticket",
+          "word": "コンサートチケット",
+          "chinese": "演唱會門票"
+        },
+        {
+          "id": "ticket-holder",
+          "word": "チケットホルダー",
+          "chinese": "票券收納套"
+        },
+        {
+          "id": "train-ticket",
+          "word": "乗車券",
+          "chinese": "火車票"
+        },
+        {
+          "id": "ticket-gate",
+          "word": "自動改札機",
+          "chinese": "自動驗票閘門"
+        },
+        {
+          "id": "ticket-machine",
+          "word": "券売機",
+          "chinese": "自動售票機"
+        }
+      ],
+      "乗車券": [
+        {
+          "id": "train-ticket",
+          "word": "乗車券",
+          "chinese": "火車票"
+        }
+      ]
+    },
+    "boarding-point": {
+      "乗り場": [
+        {
+          "id": "taxi-stand",
+          "word": "タクシー乗り場",
+          "chinese": "計程車站"
+        }
+      ],
+      "乘車處": [],
+      "boarding": [
+        {
+          "id": "boarding-gate",
+          "word": "搭乗口",
+          "chinese": "登機口"
+        },
+        {
+          "id": "boarding-pass",
+          "word": "搭乗券",
+          "chinese": "登機證"
+        }
+      ],
+      "platform": [
+        {
+          "id": "platform-bench",
+          "word": "ホームのベンチ",
+          "chinese": "月台長椅"
+        },
+        {
+          "id": "station-platform",
+          "word": "ホーム",
+          "chinese": "月台"
+        },
+        {
+          "id": "platform-screen-door",
+          "word": "ホームドア",
+          "chinese": "月台閘門"
+        }
+      ],
+      "バス停": [
+        {
+          "id": "bus-stop",
+          "word": "バス停",
+          "chinese": "公車站"
+        },
+        {
+          "id": "bus-stop-shelter",
+          "word": "バス停の上屋",
+          "chinese": "公車候車亭"
+        }
+      ],
+      "bus-stop": [
+        {
+          "id": "bus-stop",
+          "word": "バス停",
+          "chinese": "公車站"
+        },
+        {
+          "id": "bus-stop-shelter",
+          "word": "バス停の上屋",
+          "chinese": "公車候車亭"
+        },
+        {
+          "id": "bus-stop-button",
+          "word": "降車ボタン",
+          "chinese": "公車下車鈴"
+        }
+      ]
+    },
+    "luggage": {
+      "荷物": [
+        {
+          "id": "baggage-cart",
+          "word": "手荷物カート",
+          "chinese": "行李推車"
+        },
+        {
+          "id": "baggage-claim-tag",
+          "word": "手荷物引換証",
+          "chinese": "行李領取憑證"
+        },
+        {
+          "id": "self-service-bag-drop",
+          "word": "自動手荷物預け機",
+          "chinese": "自助行李託運機"
+        }
+      ],
+      "行李": [
+        {
+          "id": "baggage-carousel",
+          "word": "ターンテーブル",
+          "chinese": "行李轉盤"
+        },
+        {
+          "id": "baggage-cart",
+          "word": "手荷物カート",
+          "chinese": "行李推車"
+        },
+        {
+          "id": "baggage-claim-tag",
+          "word": "手荷物引換証",
+          "chinese": "行李領取憑證"
+        },
+        {
+          "id": "self-service-bag-drop",
+          "word": "自動手荷物預け機",
+          "chinese": "自助行李託運機"
+        },
+        {
+          "id": "suitcase",
+          "word": "スーツケース",
+          "chinese": "行李箱"
+        },
+        {
+          "id": "train-luggage-rack",
+          "word": "網棚",
+          "chinese": "車廂行李架"
+        }
+      ],
+      "luggage": [
+        {
+          "id": "train-luggage-rack",
+          "word": "網棚",
+          "chinese": "車廂行李架"
+        }
+      ],
+      "suitcase": [
+        {
+          "id": "suitcase",
+          "word": "スーツケース",
+          "chinese": "行李箱"
+        }
+      ],
+      "スーツケース": [
+        {
+          "id": "suitcase",
+          "word": "スーツケース",
+          "chinese": "行李箱"
+        }
+      ],
+      "trunk": [],
+      "baggage": [
+        {
+          "id": "baggage-carousel",
+          "word": "ターンテーブル",
+          "chinese": "行李轉盤"
+        },
+        {
+          "id": "baggage-cart",
+          "word": "手荷物カート",
+          "chinese": "行李推車"
+        },
+        {
+          "id": "baggage-claim-tag",
+          "word": "手荷物引換証",
+          "chinese": "行李領取憑證"
+        }
+      ]
+    }
+  }
+}

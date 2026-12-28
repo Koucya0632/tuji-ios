@@ -1,0 +1,19 @@
+exit 1
+au-pub-order.surcharge-pending.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.surcharge-pending.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.surcharge-pending: wordIds must be an array
+au-pub-order.at-bar.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.at-bar.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.at-bar: wordIds must be an array
+au-pub-order.table-number.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.table-number.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.table-number: wordIds must be an array
+au-pub-order.tab.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.tab.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.tab: wordIds must be an array
+au-pub-order.id.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.id.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.id: wordIds must be an array
+au-pub-order.deliver.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.deliver.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.deliver: wordIds must be an array

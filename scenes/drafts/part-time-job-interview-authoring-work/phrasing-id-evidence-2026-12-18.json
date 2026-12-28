@@ -1,0 +1,101 @@
+{
+  "releaseable": false,
+  "before_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3",
+  "after_sha256": "3c7f5c4bd8af19b599ea2d1e443d0a4fc58ec8bd9eed3591db8fa53189b9372a",
+  "audio_evidence_sha256": "a9ae6bb3c8eafd65d14e89ef2a332d2bb0ab4cf01033ba9bc8c170a4972d1385",
+  "changes": [
+    {
+      "id": "part-time-job-interview.start.p1",
+      "text": "いつから働けますか。",
+      "audio_sha256": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41"
+    },
+    {
+      "id": "part-time-job-interview.start.p2",
+      "text": "お仕事はいつから始められますか。",
+      "audio_sha256": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b"
+    },
+    {
+      "id": "part-time-job-interview.start.p3",
+      "text": "勤務開始はいつから可能ですか。",
+      "audio_sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877"
+    },
+    {
+      "id": "part-time-job-interview.availability.p1",
+      "text": "週に何日、何曜日に働けますか。",
+      "audio_sha256": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78"
+    },
+    {
+      "id": "part-time-job-interview.availability.p2",
+      "text": "一週間で何日、何曜日に入れますか。",
+      "audio_sha256": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e"
+    },
+    {
+      "id": "part-time-job-interview.availability.p3",
+      "text": "週何日で、入れる曜日はいつですか。",
+      "audio_sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e"
+    },
+    {
+      "id": "part-time-job-interview.japanese.p1",
+      "text": "日本語はどのくらい話せますか。",
+      "audio_sha256": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748"
+    },
+    {
+      "id": "part-time-job-interview.japanese.p2",
+      "text": "日本語での会話はどの程度できますか。",
+      "audio_sha256": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c"
+    },
+    {
+      "id": "part-time-job-interview.japanese.p3",
+      "text": "日本語での会話はどのくらいできますか。",
+      "audio_sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79"
+    },
+    {
+      "id": "part-time-job-interview.experience.p1",
+      "text": "飲食店で働いた経験はありますか。",
+      "audio_sha256": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6"
+    },
+    {
+      "id": "part-time-job-interview.experience.p2",
+      "text": "飲食店での勤務経験はありますか。",
+      "audio_sha256": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840"
+    },
+    {
+      "id": "part-time-job-interview.experience.p3",
+      "text": "飲食店のお仕事は経験がありますか。",
+      "audio_sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d"
+    },
+    {
+      "id": "part-time-job-interview.residence.p1",
+      "text": "在留カードを見せていただけますか。",
+      "audio_sha256": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8"
+    },
+    {
+      "id": "part-time-job-interview.residence.p2",
+      "text": "在留カードを確認してもよろしいですか。",
+      "audio_sha256": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b"
+    },
+    {
+      "id": "part-time-job-interview.residence.p3",
+      "text": "在留カードを拝見できますか。",
+      "audio_sha256": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69"
+    },
+    {
+      "id": "part-time-job-interview.commute.p1",
+      "text": "ここまでは何で来ますか。",
+      "audio_sha256": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654"
+    },
+    {
+      "id": "part-time-job-interview.commute.p2",
+      "text": "通勤には何を使いますか。",
+      "audio_sha256": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216"
+    },
+    {
+      "id": "part-time-job-interview.commute.p3",
+      "text": "お店まではどうやって通いますか。",
+      "audio_sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18"
+    }
+  ],
+  "limits": "logical identifiers only; voice, role, speaker, audio schema and timing unverified; no audio played",
+  "id_scope": "新工作稿邏輯 ID 提案；未證原有穩定 ID 或跨版本進度相容。",
+  "residence_scope": "面試 residence 為舊示卡題；不得視為新口頭確認題或其使用者採用。"
+}

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "source_path": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-ja-2026-12-18.json",
+  "word_id": "health-insurance-eligibility-certificate",
+  "headword": "資格確認書",
+  "question_id": "clinic-reception.insurance",
+  "before_scene_sha256": "2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc",
+  "after_scene_sha256": "7ed5921d2ceec6008e214ee2bb3e9351ec0ce305cbde2f8987a5ace999f1ef3f",
+  "limitations": "只指資格確認書，非資格判定或已出示；僅答後候選，顯示時序與防洩答待驗。",
+  "before_exit": 1,
+  "after_exit": 1
+}

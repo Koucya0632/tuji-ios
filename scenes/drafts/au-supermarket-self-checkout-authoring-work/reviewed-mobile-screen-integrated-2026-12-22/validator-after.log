@@ -1,0 +1,6 @@
+au-supermarket-self-checkout.bagging: wordIds must be an array
+au-supermarket-self-checkout.unexpected: wordIds must be an array
+au-supermarket-self-checkout.payment: wordIds must be an array
+au-supermarket-self-checkout.help.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-supermarket-self-checkout.help.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-supermarket-self-checkout.help: wordIds must be an array

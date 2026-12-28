@@ -1,0 +1,72 @@
+{
+  "mix_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+  "voice_manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "prior_scene_sha256": "2d3e537e3ee9696e77007e8f29bbd30c9498d4dc77cc253b2652ff961979c25d",
+  "scene_sha256": "fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36",
+  "records": [
+    {
+      "question_id": "first-shift.clockin",
+      "mix_job_id": "first-shift.clockin.p3",
+      "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "0789fc4b38a42bebf1b0aadf558ef0360a6ea762cbf3df2a7a736dd9ce25f7eb",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "e8b49a101cfffefa8f8dea577e93813fb543532a4c12260dd97774e769f440e8"
+    },
+    {
+      "question_id": "first-shift.uniform",
+      "mix_job_id": "first-shift.uniform.p3",
+      "text": "まず更衣室で制服に着替えましょう。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "8b8f0eb7bab8eadef31531dbeed0fade73cfc506272476bc5e1a04ca25046aa4",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "748876ca0a7441e18b759741ee7aeefbff0e762b8497327b77eb06e9ef30ea51"
+    },
+    {
+      "question_id": "first-shift.locker",
+      "mix_job_id": "first-shift.locker.p3",
+      "text": "荷物はこちらのロッカーへお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "48584e875f1c58aaec46ac711fe41fc1d2e009afd17992d3de38ba8150ee9560",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "586cb51143322916b9700bee8f4860deb21c73cd21afa906c772a543d58264a5"
+    },
+    {
+      "question_id": "first-shift.break",
+      "mix_job_id": "first-shift.break.p3",
+      "text": "休憩は三十分取れます。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "8ee0388de4505f0591e008ccd9781daa096ec7028760a53377bf38eaeb05db13",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "41dd75b57e3fd67b1b2ccd4a74e12894615a7e4395c498b0d7d0f2b73600849d"
+    },
+    {
+      "question_id": "first-shift.observe",
+      "mix_job_id": "first-shift.observe.p3",
+      "text": "最初はそばで見ていてね。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "3ead901320a7e5b5b5a0c32c5ddcdb2a9031bdc6d236629659df3830fe0c6324",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "3a527d1269e19938574f75ddb76f82ceb7860ea5de02570ec51ff4f06025bd15"
+    },
+    {
+      "question_id": "first-shift.ask",
+      "mix_job_id": "first-shift.ask.p3",
+      "text": "分からなければ田中さんに確認してください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "f28482c219599fbb451e2446d9763746936ae1cdc72a6a8427e3c36eabfb0876",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "69a8cf45a3a33c7ae06c2791e91922352771557665383e68fdcf6e9366cc55a9"
+    },
+    {
+      "question_id": "first-shift.leaving",
+      "mix_job_id": "first-shift.leaving.p3",
+      "text": "今日の勤務はこれで終わりです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "76f4ac3c0f0be47eed3108cb52f4d73fb95c8b9cc3e923f4d3c4822d6440bcf7",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "4a38fa4ff92e339ee5a647d60e7de1cfda7df5d1424ed9774c3eb5a0711884ee"
+    }
+  ],
+  "limitations": "來源記錄及 bytes 只證可追溯混音與參數，不證聽審、實際語速、權利、聲線多樣性或 App。"
+}

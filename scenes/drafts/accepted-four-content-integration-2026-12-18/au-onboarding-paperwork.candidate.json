@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 3,
+  "id": "au-onboarding-paperwork",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student"
+    ],
+    "primary": "working-holiday"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-onboarding-paperwork.tfn",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已開始工作，也已準備好可安全提供的個人入職資料。",
+        "zh-Hans": "你已开始工作，也已准备好可安全提供的个人入职资料。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "提供稅務檔案號碼",
+            "zh-Hans": "提供税务档案号码"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供銀行卡密碼",
+            "zh-Hans": "提供银行卡密码"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供護照照片",
+            "zh-Hans": "提供护照照片"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "提供稅務檔案號碼。",
+        "zh-Hans": "提供税务档案号码。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could you provide your tax file number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.tfn.p1",
+          "audio": "au-onboarding-paperwork.tfn.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I have your TFN, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.tfn.p2",
+          "audio": "au-onboarding-paperwork.tfn.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Please give us your tax file number.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-onboarding-paperwork.tfn.p3",
+          "audio": "au-onboarding-paperwork.tfn.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I can provide it securely.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-onboarding-paperwork.tfn.response.mp3"
+      },
+      "wordIds": [
+        "tax-file-number"
+      ]
+    },
+    {
+      "id": "au-onboarding-paperwork.declaration",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在辦理入職，經理遞來一張虛構的空白資料表。",
+        "zh-Hans": "你正在办理入职，经理递来一张虚构的空白资料表。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "填寫稅號申報表",
+            "zh-Hans": "填写税号申报表"
+          }
+        },
+        {
+          "id": "super-form",
+          "correct": false,
+          "text": {
+            "zh-Hant": "填寫退休金帳戶選擇表",
+            "zh-Hans": "填写养老金账户选择表"
+          }
+        },
+        {
+          "id": "contact-form",
+          "correct": false,
+          "text": {
+            "zh-Hant": "填寫員工聯絡資料表",
+            "zh-Hans": "填写员工联系资料表"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "填寫稅號申報表。",
+        "zh-Hans": "填写税号申报表。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please complete the TFN declaration.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.declaration.p1",
+          "audio": "au-onboarding-paperwork.declaration.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you fill in the tax file number declaration?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.declaration.p2",
+          "audio": "au-onboarding-paperwork.declaration.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you complete this TFN declaration form?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-onboarding-paperwork.declaration.p3",
+          "audio": "au-onboarding-paperwork.declaration.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I’ll fill it in.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-onboarding-paperwork.declaration.response.mp3"
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.super",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已準備好個人入職資料。",
+        "zh-Hans": "你已准备好个人入职资料。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "是否已有退休金基金",
+            "zh-Hans": "是否已有退休金基金"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否已有銀行貸款",
+            "zh-Hans": "是否已有银行贷款"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "是否要加班",
+            "zh-Hans": "是否要加班"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "是否已有退休金基金。",
+        "zh-Hans": "是否已有退休金基金。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Do you have a super fund?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.p1",
+          "audio": "au-onboarding-paperwork.super.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Have you got a superannuation fund?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.p2",
+          "audio": "au-onboarding-paperwork.super.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Do you already have a super account?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-onboarding-paperwork.super.p3",
+          "audio": "au-onboarding-paperwork.super.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Yes, I have a super fund.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-onboarding-paperwork.super.response.mp3"
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.bank-details",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構餐廳辦理入職。",
+        "zh-Hans": "你在虚构餐厅办理入职。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "提供 BSB 與帳號",
+            "zh-Hans": "提供 BSB 与账号"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供銀行登入密碼",
+            "zh-Hans": "提供银行登录密码"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供信用卡安全碼",
+            "zh-Hans": "提供信用卡安全码"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "提供 BSB 與帳號。",
+        "zh-Hans": "提供 BSB 与账号。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could you provide your BSB and account number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.bank-details.p1",
+          "audio": "au-onboarding-paperwork.bank-details.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I have your BSB and bank account number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.bank-details.p2",
+          "audio": "au-onboarding-paperwork.bank-details.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Please give us your bank BSB and account number.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-onboarding-paperwork.bank-details.p3",
+          "audio": "au-onboarding-paperwork.bank-details.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I’ll provide them securely.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-onboarding-paperwork.bank-details.response.mp3"
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.emergency",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構餐廳辦理入職。",
+        "zh-Hans": "你在虚构餐厅办理入职。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "提供緊急聯絡人",
+            "zh-Hans": "提供紧急联系人"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供主管姓名",
+            "zh-Hans": "提供主管姓名"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "提供上班地址",
+            "zh-Hans": "提供上班地址"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "提供緊急聯絡人。",
+        "zh-Hans": "提供紧急联系人。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Who is your emergency contact?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.emergency.p1",
+          "audio": "au-onboarding-paperwork.emergency.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you give us an emergency contact?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.emergency.p2",
+          "audio": "au-onboarding-paperwork.emergency.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Please provide the name of your emergency contact.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-onboarding-paperwork.emergency.p3",
+          "audio": "au-onboarding-paperwork.emergency.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I’ll provide their details.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-onboarding-paperwork.emergency.response.mp3"
+      }
+    },
+    {
+      "id": "au-onboarding-paperwork.pay-cycle",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構餐廳辦理入職。",
+        "zh-Hans": "你在虚构餐厅办理入职。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "每兩週發薪一次",
+            "zh-Hans": "每两周发薪一次"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "每週發薪一次",
+            "zh-Hans": "每周发薪一次"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "每月發薪一次",
+            "zh-Hans": "每月发薪一次"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "每兩週發薪一次。",
+        "zh-Hans": "每两周发薪一次。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "You’ll be paid fortnightly.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.pay-cycle.p1",
+          "audio": "au-onboarding-paperwork.pay-cycle.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We pay every two weeks.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "id": "au-onboarding-paperwork.pay-cycle.p2",
+          "audio": "au-onboarding-paperwork.pay-cycle.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Your pay is fortnightly, every two weeks.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "id": "au-onboarding-paperwork.pay-cycle.p3",
+          "audio": "au-onboarding-paperwork.pay-cycle.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Every two weeks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-onboarding-paperwork.pay-cycle.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "入職文件",
+    "zh-Hans": "入职文件"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以新員工身分，練習理解有關入職資料、薪資與聯絡人的對話與提示。",
+    "zh-Hans": "在悉尼以新员工身份，练习理解有关入职资料、薪资与联系人的对话和提示。"
+  }
+}

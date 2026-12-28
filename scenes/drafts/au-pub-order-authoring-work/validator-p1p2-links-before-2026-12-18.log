@@ -1,0 +1,37 @@
+exit 1
+au-pub-order.surcharge-pending.phrasings[?]: phrasing id missing
+au-pub-order.surcharge-pending.phrasings[?]: phrasing id missing
+au-pub-order.surcharge-pending.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.surcharge-pending: wordIds must be an array
+au-pub-order.at-bar.phrasings[?]: phrasing id missing
+au-pub-order.at-bar.phrasings[?]: phrasing id missing
+au-pub-order.at-bar.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.at-bar: wordIds must be an array
+au-pub-order.table-number.phrasings[?]: phrasing id missing
+au-pub-order.table-number.phrasings[?]: phrasing id missing
+au-pub-order.table-number.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.table-number: wordIds must be an array
+au-pub-order.tab.phrasings[?]: phrasing id missing
+au-pub-order.tab.phrasings[?]: phrasing id missing
+au-pub-order.tab.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.tab: wordIds must be an array
+au-pub-order.id.phrasings[?]: phrasing id missing
+au-pub-order.id.phrasings[?]: phrasing id missing
+au-pub-order.id.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.id: wordIds must be an array
+au-pub-order.deliver.phrasings[?]: phrasing id missing
+au-pub-order.deliver.phrasings[?]: phrasing id missing
+au-pub-order.deliver.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-pub-order.deliver: wordIds must be an array

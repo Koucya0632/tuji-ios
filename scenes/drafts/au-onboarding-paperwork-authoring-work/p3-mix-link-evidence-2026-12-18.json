@@ -1,0 +1,43 @@
+{
+  "releaseable": false,
+  "before_sha256": "48f3a95920b3b3048dd7df9400947594f1ed765c1ca3d96173dea28be84d9ced",
+  "after_sha256": "6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112",
+  "normalized_sha256": "d882b242f959949e14fc61363f4a8b21b707a4d16f10e52ccb7a9a99599303f5",
+  "audio_evidence_sha256": "594d8d0e002ec34fb5d59f5608bfa659225ad805196a9e060a36b66332aa0868",
+  "entries": [
+    {
+      "id": "au-onboarding-paperwork.bank-details.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "4e00d5d6f35fccc046cd89b438ffba9777e55c4a9adf3001a33bca5ca287724b",
+      "fast_sha256": "d396d012e641b4b710177b0c578923b87a0008104647522a130608f38cc5fc06",
+      "bed_sha256": "714c463ea93bf09bf94dbd4d4246bed43f235968c281f73c4b6d3276d2562bd9",
+      "mix_sha256": "4edf3fb1e18d97647097d9047cab86f81e72588cb276229a37d88377a31732ff"
+    },
+    {
+      "id": "au-onboarding-paperwork.emergency.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "39b5d95f1a15bd55f8addd5a8c93e2a259ac74e4f8cfd7b2a4aa9ea0ef3e8723",
+      "fast_sha256": "c7e1f06bd60e05e4ffc95c1dd0a61f4446aec120403937140d9919e6aa4b3485",
+      "bed_sha256": "714c463ea93bf09bf94dbd4d4246bed43f235968c281f73c4b6d3276d2562bd9",
+      "mix_sha256": "1ed28e148eae4600947712788f6ed292c6e8c61ab49eca46093aca50f82c0551"
+    },
+    {
+      "id": "au-onboarding-paperwork.pay-cycle.p3",
+      "mix_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/ambient-mix-nine-v1/manifest.json",
+      "mix_manifest_sha256": "2d1f629a8869eed5e4ce8fa3b52c87207977d6c9462b196418d3bdbbfe90d02e",
+      "dry_manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-wh-01/audio-nine-v1/manifest.json",
+      "dry_manifest_sha256": "9fab4755613c7a50c985fc62f0d64433fc4b723700c4dd11df3345ee48faa80c",
+      "dry_sha256": "b7897286bc2e4639fff3e46164dd3709ba4030462ef1e4a39180a551636d8540",
+      "fast_sha256": "58db3706bc6ffeee5df76ac46d5d1ff0e0abef8ace2949cc36efe28b3e988773",
+      "bed_sha256": "714c463ea93bf09bf94dbd4d4246bed43f235968c281f73c4b6d3276d2562bd9",
+      "mix_sha256": "8db2238bca537c7f974050bd170e3dbd26730dc53538840fbd62ddbc2b6e5086"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

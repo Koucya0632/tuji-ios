@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 3,
+  "id": "university-international-office",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": null,
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "university-international-office.residence-copy",
+      "goal": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Submit a copy of the residence card",
+            "zh-Hans": "提交在留卡复印件",
+            "zh-Hant": "提交在留卡影本"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Submit a phone number",
+            "zh-Hans": "提交手机号码",
+            "zh-Hant": "提交手機號碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Collect a student ID",
+            "zh-Hans": "领取学生证",
+            "zh-Hant": "領取學生證"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "在留カードのコピーを提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.residence-copy.draft-p1",
+          "audio": "university-international-office.residence-copy.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "在留カードの写しを出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.residence-copy.draft-p2",
+          "audio": "university-international-office.residence-copy.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "在留カードのコピーをお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.residence-copy.p3",
+          "audio": "university-international-office.residence-copy.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Submit a copy of the residence card.",
+        "zh-Hans": "提交在留卡复印件。",
+        "zh-Hant": "提交在留卡影本。"
+      },
+      "response": {
+        "text": "こちらです。",
+        "audio": "university-international-office.residence-copy.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening",
+      "wordIds": [
+        "residence-card"
+      ]
+    },
+    {
+      "id": "university-international-office.photo",
+      "goal": {
+        "en": "You are checking in at the international office.",
+        "zh-Hans": "你正在国际事务窗口办理报到。",
+        "zh-Hant": "你正在國際事務窗口辦理報到。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hant": "提交製作學生證用的照片",
+            "zh-Hans": "提交制作学生证用的照片",
+            "en": "Submit a photo for a student ID"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Submit a passport copy",
+            "zh-Hans": "提交护照复印件",
+            "zh-Hant": "提交護照影本"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Pay tuition",
+            "zh-Hans": "缴学费",
+            "zh-Hant": "繳學費"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "学生証用の写真を提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.photo.draft-p1",
+          "audio": "university-international-office.photo.draft-p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "学生証に使う写真を出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.photo.draft-p2",
+          "audio": "university-international-office.photo.draft-p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "学生証に使う写真をお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.photo.draft-p3",
+          "audio": "university-international-office.photo.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "response": {
+        "text": "こちらです。",
+        "audio": "university-international-office.photo.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "交學生證用照片。",
+        "zh-Hans": "交学生证用照片。",
+        "en": "Submit the photo for the student ID."
+      },
+      "kind": "listening",
+      "wordIds": [
+        "student-id-card"
+      ]
+    },
+    {
+      "id": "university-international-office.address",
+      "goal": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Register your address in Japan",
+            "zh-Hans": "登记在日地址",
+            "zh-Hant": "登記在日住址"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Register course grades",
+            "zh-Hans": "登记课程成绩",
+            "zh-Hant": "登記課程成績"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Register a flight home",
+            "zh-Hans": "登记回国航班",
+            "zh-Hant": "登記返國班機"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "日本での住所を登録してください。",
+          "id": "university-international-office.address.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.address.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "日本の住所を登録してください。",
+          "id": "university-international-office.address.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.address.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "日本で住んでいる住所を登録してください。",
+          "id": "university-international-office.address.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.address.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Register the address in Japan.",
+        "zh-Hans": "登记在日地址。",
+        "zh-Hant": "登記在日住址。"
+      },
+      "response": {
+        "text": ""
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-international-office.health-insurance",
+      "goal": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether you have joined national health insurance",
+            "zh-Hans": "问是否已加入国保",
+            "zh-Hant": "問是否已加入國保"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you have paid rent",
+            "zh-Hans": "问是否已缴房租",
+            "zh-Hant": "問是否已繳房租"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether you have collected textbooks",
+            "zh-Hans": "问是否已领课本",
+            "zh-Hant": "問是否已領課本"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "国民健康保険には加入していますか。",
+          "id": "university-international-office.health-insurance.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.health-insurance.p1.mp3"
+        },
+        {
+          "text": "国保にはもう入りましたか。",
+          "id": "university-international-office.health-insurance.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.health-insurance.p2.mp3"
+        },
+        {
+          "text": "国民健康保険への加入はお済みですか。",
+          "id": "university-international-office.health-insurance.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.health-insurance.p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "explanation": {
+        "en": "Say that you have joined in this example; confirm eligibility with the appropriate office.",
+        "zh-Hans": "告知本例已加入；实际资格向窗口确认。",
+        "zh-Hant": "告知本例已加入；實際資格向窗口確認。"
+      },
+      "response": {
+        "text": "加入しています。",
+        "audio": "university-international-office.health-insurance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-international-office.student-insurance",
+      "goal": {
+        "en": "You are at a fictional university international office. A staff member speaks.",
+        "zh-Hans": "你在虚构大学的留学生服务窗口，职员开始说话。",
+        "zh-Hant": "你在虛構大學的留學生窗口，職員開始說話。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask whether you want information about student insurance",
+            "zh-Hans": "问要不要听学生保险介绍",
+            "zh-Hant": "問要不要聽學生保險介紹"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether to enrol in a class",
+            "zh-Hans": "问是否报名课程",
+            "zh-Hant": "問是否報名課程"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether to make copies",
+            "zh-Hans": "问是否要复印",
+            "zh-Hant": "問是否要影印"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "学生向け保険の説明を聞きますか。",
+          "id": "university-international-office.student-insurance.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.student-insurance.p1.mp3",
+          "role": "first"
+        },
+        {
+          "text": "学生保険について説明を聞きたいですか。",
+          "id": "university-international-office.student-insurance.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.student-insurance.p2.mp3",
+          "role": "review"
+        },
+        {
+          "text": "学生保険の案内をお聞きになりますか。",
+          "id": "university-international-office.student-insurance.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-international-office.student-insurance.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review"
+        }
+      ],
+      "explanation": {
+        "en": "Ask for information; this does not mean enrolment is mandatory.",
+        "zh-Hans": "要听学生保险说明，不表示必须加入。",
+        "zh-Hant": "要聽學生保險說明，不表示必須加入。"
+      },
+      "response": {
+        "text": "お願いします。",
+        "audio": "university-international-office.student-insurance.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-international-office.orientation",
+      "goal": {
+        "en": "You are checking in at the international office.",
+        "zh-Hans": "你正在留学生窗口报到。",
+        "zh-Hant": "你正在留學生窗口報到。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Orientation is Monday at 10 a.m.",
+            "zh-Hans": "周一上午十点说明会",
+            "zh-Hant": "週一上午十點說明會"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Tuesday at 10 a.m.",
+            "zh-Hans": "周二上午十点",
+            "zh-Hant": "週二上午十點"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Monday at 10 p.m.",
+            "zh-Hans": "周一晚上十点",
+            "zh-Hant": "週一晚上十點"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "オリエンテーションは月曜日の午前十時です。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.orientation.draft-p1",
+          "audio": "university-international-office.orientation.draft-p1.mp3"
+        },
+        {
+          "text": "説明会は月曜の午前十時に始まります。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.orientation.draft-p2",
+          "audio": "university-international-office.orientation.draft-p2.mp3"
+        },
+        {
+          "text": "月曜日の午前十時から説明会があります。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-international-office.orientation.draft-p3",
+          "audio": "university-international-office.orientation.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true
+        }
+      ],
+      "response": {
+        "text": "月曜日の午前十時ですね。",
+        "audio": "university-international-office.orientation.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "說明會週一上午十點。",
+        "zh-Hans": "说明会周一上午十点。",
+        "en": "Orientation is Monday at 10 a.m."
+      },
+      "kind": "listening"
+    }
+  ],
+  "title": {
+    "zh-Hant": "大學留學生窗口",
+    "zh-Hans": "大学留学生窗口",
+    "en": "At the university international office"
+  },
+  "summary": {
+    "zh-Hant": "在日本以學生身分，練習理解有關報到文件與迎新安排的對話與提示。",
+    "zh-Hans": "在日本以学生身份，练习理解有关报到文件与迎新安排的对话和提示。",
+    "en": "As a student in Japan, practise understanding dialogue and prompts about enrolment documents and orientation."
+  }
+}

@@ -1,0 +1,1539 @@
+{
+  "source_data_sha256": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "69e197c5ddc999c710e798ddb722f11daf30f50f4e0618aefa72ba44ee581b04",
+      "index.html": "ecca66c99e94e6ab5fda4e74dd290eca54d81ed89fb4113ec4dd5abe2ee938d4",
+      "app.js": "545ad3258d54386b0f3e27f77e02c1b7f627744d11b1731665d22663b933d5bd",
+      "data.json": "ff8e7c45b4a88edceeed145cf26cc145d3a2f1b0d44e74e98acf145796e1b82f"
+    },
+    "versions": {
+      "au-phone-sim.plan": "3149fdfe44f6ec85ae0312a21f3f978069ee90560dab488abf4a6f45d80dfb21",
+      "au-phone-sim.data": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776",
+      "au-phone-sim.identity": "18cb1b66f3b2e61c372590e3a93b4a5973f72a19f1569cb6e9c9a985f610b7a2",
+      "au-phone-sim.number": "b8e3ee77536f21a8bc0e25c4132469b95b39bd067266e4e404f68f9e15807cc3",
+      "au-phone-sim.recharge": "4211eb0b2ab37a239494371d443f42a0a5bbf45ba4b9def085c79fc3f278ff9b",
+      "au-phone-sim.activation": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f"
+    }
+  },
+  "source_readme": "# au-phone-sim｜獨立音訊互斥 v2\n\n保留 [v1](../au-phone-sim-realistic-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式變更後逐題候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-phone-sim-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-phone-sim-realistic-2026-12-04-v2`，正式匯出 `tuji-au-phone-sim-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py` 核 v1 清冊、圖像、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核原欄位及全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-2-2026-12-04/test-fixed.py`，以暫存 Chrome 驗四個新版的逐題播放器來源及前進、同題播放器兩兩互斥、切題停止和合成意見正式 JSON 下載與版本。測試使用靜音與自動播放允許旗標，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-phone-sim-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構澳洲電信門市服務櫃台。';pic.append(img);\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const rt=q.review_text||{};function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',rt.phrasings||[]);lines('選項',(rt.choices||[]).map(c=>c.id+'：'+c['zh-Hant']+' / '+c['zh-Hans']));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.after_feedback?.['zh-Hant'],rt.after_feedback?.['zh-Hans']]);lines('答後個案',[rt.after_correct_case?.['zh-Hant'],rt.after_correct_case?.['zh-Hans']]);lines('回應',[rt.response?.spoken_en_AU,rt.response?.['zh-Hant'],rt.response?.['zh-Hans']]);lines('註記',[rt.note]);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-phone-sim-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-phone-sim-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-phone-sim-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲電信門市｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲電信門市｜實景風格候選</h1><p>虛構澳洲電信門市；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">本例為虛構電信門市；選項與答後內容僅供審稿，圖像及答案不代表交易或手續已完成。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "8b92bf847b4e87d1d84979a2c49df333a3d9dfd9693a7f835dc4214a62de0981",
+  "candidate_sha256": "8fa9bbb0dfeba5812246b9b158d4d46e9b45314f8faeb59b665f9d462ab39d37",
+  "normalized_working_sha256": "4a2e4030e87f795c377e3ada7befcd2811c1dd0e0b8763951979c6231a7e629a",
+  "normalized_working_text": "# au-phone-sim：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `8fa9bbb0dfeba5812246b9b158d4d46e9b45314f8faeb59b665f9d462ab39d37`；題級證據 SHA `495a67ec5d0cffb1fb5dda098c62341dc42cae42b8ac6628901ceffdf1ea1564`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- 證件題的出示示意不證實際核驗或啟用；無聲動作版本與時序需另審。\n\n## au-phone-sim.plan\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"架空の携帯電話店で店員と話しています。\", \"zh-Hans\": \"你在虚构电信门店与店员对话。\", \"zh-Hant\": \"你在虛構電信門市與店員對話。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"プリペイドか月額プランか聞く\", \"zh-Hans\": \"询问预付或月租\", \"zh-Hant\": \"詢問預付或月租\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"物理カードかクレジットカードか聞く\", \"zh-Hans\": \"询问实体卡或信用卡\", \"zh-Hant\": \"詢問實體卡或信用卡\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"営業日を聞く\", \"zh-Hans\": \"询问门店营业日\", \"zh-Hant\": \"詢問門市營業日\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788.mp3\", \"text\": \"Prepaid, please.\", \"translation\": {\"ja\": \"プリペイドをお願いします。\", \"zh-Hans\": \"请给我预付方案。\", \"zh-Hant\": \"請給我預付方案。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"プリペイドか月額プランかを聞いています。\", \"zh-Hans\": \"询问预付或月租。\", \"zh-Hant\": \"詢問預付或月租。\"}\n- 問法／畫面 tuji-track-sha256:c274beaf57d422f7f9ca6532640ce543c2820679ae16f9c461c50b9c30b524bb：{\"audio_sha_if_named\": \"a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b\", \"screen\": null, \"text\": \"Would you like prepaid or a monthly plan?\"}\n- 問法／畫面 tuji-track-sha256:88cf9573c94349723fb3c288c20b3ce0a763ba75a5ff847c540232789be3331f：{\"audio_sha_if_named\": \"f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581\", \"screen\": null, \"text\": \"Are you after prepaid or a monthly plan?\"}\n- 問法／畫面 tuji-track-sha256:4c422f905deefe53e1cf6b93ac6c6b71d9a009a3332f9a4e7036daf33f409b2b：{\"audio_sha_if_named\": \"aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a\", \"screen\": null, \"text\": \"Do you want a prepaid plan or a monthly plan?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01\"}, \"source_version\": \"cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"プリペイドと月額プランのどちらになさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"プリペイドと月額プランのどちらをお探しですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"プリペイドと月額プランのどちらになさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"プリペイドをお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-phone-sim.data\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"架空の携帯電話店で店員と話しています。\", \"zh-Hans\": \"你在虚构电信门店与店员对话。\", \"zh-Hant\": \"你在虛構電信門市與店員對話。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"必要なデータ容量を聞く\", \"zh-Hans\": \"询问需要多少流量\", \"zh-Hant\": \"詢問需要多少數據\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"通話相手を聞く\", \"zh-Hans\": \"询问通话对象\", \"zh-Hant\": \"詢問通話對象\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"携帯電話のブランドを聞く\", \"zh-Hans\": \"询问手机品牌\", \"zh-Hant\": \"詢問手機品牌\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af.mp3\", \"text\": \"Twenty gigabytes, please.\", \"translation\": {\"ja\": \"20ギガバイトをお願いします。\", \"zh-Hans\": \"请给我二十 GB。\", \"zh-Hant\": \"請給我二十 GB。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"必要なデータ容量を聞いています。\", \"zh-Hans\": \"询问需要多少流量。\", \"zh-Hant\": \"詢問需要多少數據。\"}\n- 問法／畫面 tuji-track-sha256:d4cbfa33e001d3a2f2179d20a597f06dc4fb315f1321161e10ec409d430bcfa8：{\"audio_sha_if_named\": \"6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570\", \"screen\": null, \"text\": \"How much data do you need?\"}\n- 問法／畫面 tuji-track-sha256:017f49d8d4fcefd1e11212aa82656562cdb744b07043f5845babde817f688a96：{\"audio_sha_if_named\": \"4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867\", \"screen\": null, \"text\": \"How much mobile data would you like?\"}\n- 問法／畫面 tuji-track-sha256:13a63707ceb24987ab359b6097027a8287b48512ab4aa699de1b8651f0df8237：{\"audio_sha_if_named\": \"fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062\", \"screen\": null, \"text\": \"What amount of data are you after?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62\"}, \"source_version\": \"42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"データ容量はどのくらい必要ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"モバイルデータ容量はどのくらいご希望ですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"データ容量はどのくらいお探しですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"20ギガバイトをお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-phone-sim.identity\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"架空の携帯電話店で店員と話しています。\", \"zh-Hans\": \"你在虚构电信门店与店员对话。\", \"zh-Hant\": \"你在虛構電信門市與店員對話。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"本人確認書類を提示する\", \"zh-Hans\": \"出示身份证明\", \"zh-Hant\": \"出示身分證明\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"家賃の領収書を提示する\", \"zh-Hans\": \"出示租金收据\", \"zh-Hant\": \"出示租金收據\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"医師の処方箋を提示する\", \"zh-Hans\": \"出示医生处方\", \"zh-Hant\": \"出示醫師處方\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee.mp3\", \"text\": \"Here’s my passport.\", \"translation\": {\"ja\": \"パスポートです。\", \"zh-Hans\": \"这是我的护照。\", \"zh-Hant\": \"這是我的護照。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"本人確認書類を提示します。\", \"zh-Hans\": \"出示身份证明。\", \"zh-Hant\": \"出示身分證明。\"}\n- 問法／畫面 tuji-track-sha256:db75be29dad5a1d2297eeecdc693a41c9952f35c138f38c746f29161c7b9c937：{\"audio_sha_if_named\": \"8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514\", \"screen\": null, \"text\": \"May I see your ID, please?\"}\n- 問法／畫面 tuji-track-sha256:5f61686e711b0d9e71c532daed68e26e9b38b1a147f6c7be46a2a372ea9e32ef：{\"audio_sha_if_named\": \"147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085\", \"screen\": null, \"text\": \"Could you show me some ID?\"}\n- 問法／畫面 tuji-track-sha256:da19e50b4e16049cfda20d23eee041935307821ec4a7376ed5427951ef02be9e：{\"audio_sha_if_named\": \"56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396\", \"screen\": null, \"text\": \"Can I check your identification?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6\"}, \"source_version\": \"722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": {\"ja\": \"架空のパスポートを提示する\", \"zh-Hans\": \"出示虚构护照\", \"zh-Hant\": \"出示虛構護照\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"身分証明書を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"身分証明書を見せていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"身分証明書を確認してもよろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"パスポートです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-phone-sim.number\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"架空の携帯電話店で店員と話しています。\", \"zh-Hans\": \"你在虚构电信门店与店员对话。\", \"zh-Hant\": \"你在虛構電信門市與店員對話。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"現在の番号を引き継ぐか聞く\", \"zh-Hans\": \"询问是否沿用现有号码\", \"zh-Hant\": \"詢問是否沿用現有號碼\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"住所を変更するか聞く\", \"zh-Hans\": \"询问是否更改住址\", \"zh-Hant\": \"詢問是否更改住址\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"現金を使うか聞く\", \"zh-Hans\": \"询问是否使用现金\", \"zh-Hant\": \"詢問是否使用現金\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b.mp3\", \"text\": \"I’d like a new number.\", \"translation\": {\"ja\": \"新しい番号をお願いします。\", \"zh-Hans\": \"我想要新号码。\", \"zh-Hant\": \"我想要新號碼。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"現在の番号を引き継ぐかを聞いています。番号移行には通信会社の求める本人確認が必要です。\", \"zh-Hans\": \"对方问你要不要沿用现有号码；转号需要依运营商要求进行身份验证。\", \"zh-Hant\": \"對方問你要不要沿用既有號碼；轉號需要依業者要求進行身分驗證。\"}\n- 問法／畫面 tuji-track-sha256:94ffc42bfc7eb88269e0bd3429322fe3a717569ae3147470f58420d47271b03d：{\"audio_sha_if_named\": \"77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16\", \"screen\": null, \"text\": \"Would you like to keep your current number?\"}\n- 問法／畫面 tuji-track-sha256:5e1ccb6f769f6322f11fd6b073f0b42746f72aa8f8f8613d370d38721a6e32f8：{\"audio_sha_if_named\": \"efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46\", \"screen\": null, \"text\": \"Do you want to keep your existing number?\"}\n- 問法／畫面 tuji-track-sha256:f8036fc50d7e682a08683564bc8daf8963366aac82ca054b0cfeee207f757dd9：{\"audio_sha_if_named\": \"4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6\", \"screen\": null, \"text\": \"Would you like to bring your current number across?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f\"}, \"source_version\": \"957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"今の番号を引き続き使いますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"現在の番号を引き続き使いますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"現在の番号を引き継ぎますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"新しい番号をお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-phone-sim.recharge\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"店員が架空の通信会社のプリペイドサービスを説明しています。\", \"zh-Hans\": \"店员正在说明这家虚构运营商的预付服务。\", \"zh-Hant\": \"店員正說明這家虛構業者的預付服務。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"アプリでチャージできる\", \"zh-Hans\": \"可用 app 充值\", \"zh-Hant\": \"可用 app 儲值\"}}, {\"correct\": false, \"id\": \"store-only\", \"text\": {\"ja\": \"店舗でしかチャージできない\", \"zh-Hans\": \"只能到门店充值\", \"zh-Hant\": \"只能到門市儲值\"}}, {\"correct\": false, \"id\": \"phone-only\", \"text\": {\"ja\": \"電話でしかチャージできない\", \"zh-Hans\": \"只能打电话充值\", \"zh-Hant\": \"只能打電話儲值\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214.mp3\", \"text\": \"Okay, thanks.\", \"translation\": {\"ja\": \"分かりました。ありがとうございます。\", \"zh-Hans\": \"好的，谢谢。\", \"zh-Hant\": \"好的，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"アプリでチャージできます。\", \"zh-Hans\": \"可用 app 充值。\", \"zh-Hant\": \"可用 app 儲值。\"}\n- 問法／畫面 tuji-track-sha256:fbd086377b8c156c320759a0ea37c171d80d26966f97188275432d42171e274c：{\"audio_sha_if_named\": \"1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac\", \"screen\": null, \"text\": \"You can recharge through our app.\"}\n- 問法／畫面 tuji-track-sha256:73363c89bfbcd35654318d4e36a990a3ac58b867223d22cb9ef02e5540ebad75：{\"audio_sha_if_named\": \"0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd\", \"screen\": null, \"text\": \"You can top up using our app.\"}\n- 問法／畫面 tuji-track-sha256:97567e0aee173f407f85c716f98ca086405067673d57ec4de5515747a24d9b55：{\"audio_sha_if_named\": \"e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e\", \"screen\": null, \"text\": \"You can use our app to recharge.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7\"}, \"source_version\": \"ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"アプリからチャージできます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"アプリを使ってチャージできます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"アプリを使ってチャージできます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"分かりました。ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-phone-sim.activation\n\n- 說話者／角色：[\"clerk\", \"clerk\", \"clerk\"]\n- 題前（候選）：{\"ja\": \"この例では必要な本人確認が済んでおり、店員が説明を続けます。\", \"zh-Hans\": \"本例已完成必要身份核验；店员接着说明。\", \"zh-Hant\": \"本例已完成必要核身；店員接著說明。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"店員が今 SIM の開通を手伝う\", \"zh-Hans\": \"店员现在协助开通 SIM\", \"zh-Hant\": \"店員現在協助開通 SIM\"}}, {\"correct\": false, \"id\": \"tomorrow\", \"text\": {\"ja\": \"明日になってから手伝う\", \"zh-Hans\": \"店员明天才协助开通 SIM\", \"zh-Hant\": \"店員明天才協助開通 SIM\"}}, {\"correct\": false, \"id\": \"self-activate\", \"text\": {\"ja\": \"自分で開通する必要がある\", \"zh-Hans\": \"需要自己开通 SIM\", \"zh-Hant\": \"需要自己開通 SIM\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac.mp3\", \"text\": \"Thanks.\", \"translation\": {\"ja\": \"ありがとうございます。\", \"zh-Hans\": \"谢谢。\", \"zh-Hant\": \"謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"店員が今 SIM の開通を手伝います。\", \"zh-Hans\": \"店员现在协助开通 SIM。\", \"zh-Hant\": \"店員現在協助開通 SIM。\"}\n- 問法／畫面 tuji-track-sha256:fa307e2a55639434be3a54f602486833c755b3cebd8ca6e5a813242cbeff9074：{\"audio_sha_if_named\": \"04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053\", \"screen\": null, \"text\": \"I’ll activate the SIM for you now.\"}\n- 問法／畫面 tuji-track-sha256:c3755a0d86522a2e27e5870e700afd671272d7c8a4cf34eac947b6404455aac7：{\"audio_sha_if_named\": \"30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab\", \"screen\": null, \"text\": \"I’ll activate your SIM now.\"}\n- 問法／畫面 tuji-track-sha256:4e3fd0cc2fec9b30387625d46899769fa99904be869dca656c4e79efc165d59f：{\"audio_sha_if_named\": \"b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b\", \"screen\": null, \"text\": \"I’m going to activate your SIM now.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372\"}, \"source_version\": \"66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"今、SIM を有効化します。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"今、SIM を有効化します。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"これから SIM を有効化します。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ありがとうございます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac\", \"source_sha256\": \"360f85fb27ca7d60bd5c7263f627681e095b6a333e3491ac40a1e91e1502858d\", \"source_version\": \"66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-phone-sim.plan",
+      "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+      "version_sha256": "3149fdfe44f6ec85ae0312a21f3f978069ee90560dab488abf4a6f45d80dfb21",
+      "receipt": {
+        "question_id": "au-phone-sim.plan",
+        "version_sha256": "3149fdfe44f6ec85ae0312a21f3f978069ee90560dab488abf4a6f45d80dfb21",
+        "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:37:36.565Z"
+      },
+      "source_question": {
+        "id": "au-phone-sim.plan",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p1.mp3",
+            "sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+            "transcript_verified": "Would you like prepaid or a monthly plan?",
+            "url": "/media/a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p2.mp3",
+            "sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+            "transcript_verified": "Are you after prepaid or a monthly plan?",
+            "url": "/media/f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p3-fast-mix.mp3",
+            "sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+            "transcript_verified": "Do you want a prepaid plan or a monthly plan?",
+            "url": "/media/aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.response.mp3",
+            "sha256": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+            "transcript_verified": "Prepaid, please.",
+            "url": "/media/73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你来到虚构电信门店，决定要预付套餐。",
+            "zh-Hant": "你來到虛構電信門市，決定要預付方案。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问预付或月租。",
+            "zh-Hant": "詢問預付或月租。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "sim-card",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/phone-internet-2026-10/sim-card-v1-10c0e1c0da70.webp",
+                "word": "SIM card"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问预付或月租",
+              "zh-Hant": "詢問預付或月租"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问实体卡或信用卡",
+              "zh-Hant": "詢問實體卡或信用卡"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问门店营业日",
+              "zh-Hant": "詢問門市營業日"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-phone-sim.plan",
+          "internal_situation": {
+            "zh-Hans": "店员先询问你想选择的付费方式；本例选预付。",
+            "zh-Hant": "店員先詢問你想選擇的付費方式；本例選預付。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问预付或月租",
+          "meaning_zh-Hant": "詢問預付或月租",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-phone-sim.plan.p1.mp3",
+            "p2": "au-phone-sim.plan.p2.mp3",
+            "p3": "au-phone-sim.plan.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-phone-sim.plan.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.plan.before.svg",
+              "sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+              "url": "/media/46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.plan.after.svg",
+              "sha256": "9bc3a083f8a6e3e5f55214cedbb8eb40883340823d0df946ba85f32993014850",
+              "url": "/media/9bc3a083f8a6e3e5f55214cedbb8eb40883340823d0df946ba85f32993014850"
+            }
+          ],
+          "phrasings": [
+            "Would you like prepaid or a monthly plan?",
+            "Are you after prepaid or a monthly plan?",
+            "Do you want a prepaid plan or a monthly plan?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Prepaid, please.",
+            "zh-Hans": "请给我预付方案。",
+            "zh-Hant": "請給我預付方案。"
+          },
+          "speaker": "telco shop assistant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+        "version_sha256": "3149fdfe44f6ec85ae0312a21f3f978069ee90560dab488abf4a6f45d80dfb21"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "プリペイドか月額プランか聞く",
+              "zh-Hans": "询问预付或月租",
+              "zh-Hant": "詢問預付或月租"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "物理カードかクレジットカードか聞く",
+              "zh-Hans": "询问实体卡或信用卡",
+              "zh-Hant": "詢問實體卡或信用卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "営業日を聞く",
+              "zh-Hans": "询问门店营业日",
+              "zh-Hant": "詢問門市營業日"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "プリペイドか月額プランかを聞いています。",
+          "zh-Hans": "询问预付或月租。",
+          "zh-Hant": "詢問預付或月租。"
+        },
+        "goal": {
+          "ja": "架空の携帯電話店で店員と話しています。",
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "id": "au-phone-sim.plan",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b.mp3",
+            "id": "tuji-track-sha256:c274beaf57d422f7f9ca6532640ce543c2820679ae16f9c461c50b9c30b524bb",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Would you like prepaid or a monthly plan?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581.mp3",
+            "id": "tuji-track-sha256:88cf9573c94349723fb3c288c20b3ce0a763ba75a5ff847c540232789be3331f",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Are you after prepaid or a monthly plan?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a.mp3",
+            "id": "tuji-track-sha256:4c422f905deefe53e1cf6b93ac6c6b71d9a009a3332f9a4e7036daf33f409b2b",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "Do you want a prepaid plan or a monthly plan?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788.mp3",
+          "text": "Prepaid, please.",
+          "translation": {
+            "ja": "プリペイドをお願いします。",
+            "zh-Hans": "请给我预付方案。",
+            "zh-Hant": "請給我預付方案。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空の携帯電話店に来て、プリペイドプランに決めています。",
+            "zh-Hans": "你来到虚构电信门店，决定要预付套餐。",
+            "zh-Hant": "你來到虛構電信門市，決定要預付方案。"
+          },
+          "before": {
+            "ja": "架空の携帯電話店で店員と話しています。",
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-phone-sim.data",
+      "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+      "version_sha256": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776",
+      "receipt": {
+        "question_id": "au-phone-sim.data",
+        "version_sha256": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776",
+        "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:37:59.926Z"
+      },
+      "source_question": {
+        "id": "au-phone-sim.data",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p1.mp3",
+            "sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+            "transcript_verified": "How much data do you need?",
+            "url": "/media/6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p2.mp3",
+            "sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+            "transcript_verified": "How much mobile data would you like?",
+            "url": "/media/4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p3-fast-mix.mp3",
+            "sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+            "transcript_verified": "What amount of data are you after?",
+            "url": "/media/fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.response.mp3",
+            "sha256": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+            "transcript_verified": "Twenty gigabytes, please.",
+            "url": "/media/761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你在虚构门店办 SIM，打算选 20 GB 流量。",
+            "zh-Hant": "你在虛構門市辦 SIM，打算選 20 GB 數據。"
+          },
+          "after_feedback": {
+            "zh-Hans": "询问需要多少流量。",
+            "zh-Hant": "詢問需要多少數據。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问需要多少流量",
+              "zh-Hant": "詢問需要多少數據"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问通话对象",
+              "zh-Hant": "詢問通話對象"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问手机品牌",
+              "zh-Hant": "詢問手機品牌"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-phone-sim.data",
+          "internal_situation": {
+            "zh-Hans": "你选的虚构套餐可选 20 GB 流量。",
+            "zh-Hant": "你選的虛構方案可選 20 GB 數據。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问需要多少流量",
+          "meaning_zh-Hant": "詢問需要多少數據",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-phone-sim.data.p1.mp3",
+            "p2": "au-phone-sim.data.p2.mp3",
+            "p3": "au-phone-sim.data.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-phone-sim.data.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.data.before.svg",
+              "sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+              "url": "/media/46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.data.after.svg",
+              "sha256": "1734e1724c39787c9d5719e724bbdbb71d8f34e7ff48b054fb21ee200493d0ab",
+              "url": "/media/1734e1724c39787c9d5719e724bbdbb71d8f34e7ff48b054fb21ee200493d0ab"
+            }
+          ],
+          "phrasings": [
+            "How much data do you need?",
+            "How much mobile data would you like?",
+            "What amount of data are you after?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Twenty gigabytes, please.",
+            "zh-Hans": "请给我二十 GB。",
+            "zh-Hant": "請給我二十 GB。"
+          },
+          "speaker": "telco shop assistant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+        "version_sha256": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "必要なデータ容量を聞く",
+              "zh-Hans": "询问需要多少流量",
+              "zh-Hant": "詢問需要多少數據"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "通話相手を聞く",
+              "zh-Hans": "询问通话对象",
+              "zh-Hant": "詢問通話對象"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "携帯電話のブランドを聞く",
+              "zh-Hans": "询问手机品牌",
+              "zh-Hant": "詢問手機品牌"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "必要なデータ容量を聞いています。",
+          "zh-Hans": "询问需要多少流量。",
+          "zh-Hant": "詢問需要多少數據。"
+        },
+        "goal": {
+          "ja": "架空の携帯電話店で店員と話しています。",
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "id": "au-phone-sim.data",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570.mp3",
+            "id": "tuji-track-sha256:d4cbfa33e001d3a2f2179d20a597f06dc4fb315f1321161e10ec409d430bcfa8",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "How much data do you need?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867.mp3",
+            "id": "tuji-track-sha256:017f49d8d4fcefd1e11212aa82656562cdb744b07043f5845babde817f688a96",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "How much mobile data would you like?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062.mp3",
+            "id": "tuji-track-sha256:13a63707ceb24987ab359b6097027a8287b48512ab4aa699de1b8651f0df8237",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "What amount of data are you after?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af.mp3",
+          "text": "Twenty gigabytes, please.",
+          "translation": {
+            "ja": "20ギガバイトをお願いします。",
+            "zh-Hans": "请给我二十 GB。",
+            "zh-Hant": "請給我二十 GB。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "架空の店舗で SIM を申し込み、20 GB のデータ容量を選ぶつもりです。",
+            "zh-Hans": "你在虚构门店办 SIM，打算选 20 GB 流量。",
+            "zh-Hant": "你在虛構門市辦 SIM，打算選 20 GB 數據。"
+          },
+          "before": {
+            "ja": "架空の携帯電話店で店員と話しています。",
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-phone-sim.identity",
+      "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+      "version_sha256": "18cb1b66f3b2e61c372590e3a93b4a5973f72a19f1569cb6e9c9a985f610b7a2",
+      "receipt": {
+        "question_id": "au-phone-sim.identity",
+        "version_sha256": "18cb1b66f3b2e61c372590e3a93b4a5973f72a19f1569cb6e9c9a985f610b7a2",
+        "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:38:13.325Z"
+      },
+      "source_question": {
+        "id": "au-phone-sim.identity",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p1.mp3",
+            "sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+            "transcript_verified": "May I see your ID, please?",
+            "url": "/media/8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p2.mp3",
+            "sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+            "transcript_verified": "Could you show me some ID?",
+            "url": "/media/147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p3-fast-mix.mp3",
+            "sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+            "transcript_verified": "Can I check your identification?",
+            "url": "/media/56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.response.mp3",
+            "sha256": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+            "transcript_verified": "Here’s my passport.",
+            "url": "/media/a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你办理预付 SIM，手边有护照。",
+            "zh-Hant": "你辦理預付 SIM，手邊有護照。"
+          },
+          "after_feedback": {
+            "zh-Hans": "出示身份证明。",
+            "zh-Hant": "出示身分證明。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "passport",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+                "word": "passport"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "出示身份证明",
+              "zh-Hant": "出示身分證明"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "出示租金收据",
+              "zh-Hant": "出示租金收據"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "出示医生处方",
+              "zh-Hant": "出示醫師處方"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-phone-sim.identity",
+          "internal_situation": {
+            "zh-Hans": "开通预付服务前，店员要核对身份；你带了护照。",
+            "zh-Hant": "開通預付服務前，店員要核對身分；你帶了護照。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": "出示虚构护照",
+            "zh-Hant": "出示虛構護照"
+          },
+          "meaning_zh-Hans": "出示身份证明",
+          "meaning_zh-Hant": "出示身分證明",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-phone-sim.identity.p1.mp3",
+            "p2": "au-phone-sim.identity.p2.mp3",
+            "p3": "au-phone-sim.identity.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-phone-sim.identity.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.identity.before.svg",
+              "sha256": "d87c70b1b68f0813247390fa1724c208e37204f12e0d81f691ddb6ce187b0fc8",
+              "url": "/media/d87c70b1b68f0813247390fa1724c208e37204f12e0d81f691ddb6ce187b0fc8"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.identity.after.svg",
+              "sha256": "bab5a8dcd85c4d51a562e4b16f87d9865adc71ea16d6dda63666848b108bde56",
+              "url": "/media/bab5a8dcd85c4d51a562e4b16f87d9865adc71ea16d6dda63666848b108bde56"
+            }
+          ],
+          "phrasings": [
+            "May I see your ID, please?",
+            "Could you show me some ID?",
+            "Can I check your identification?"
+          ],
+          "response": {
+            "action": "出示虛構護照",
+            "spoken_en_AU": "Here’s my passport.",
+            "zh-Hans": "这是我的护照。",
+            "zh-Hant": "這是我的護照。"
+          },
+          "speaker": "telco shop assistant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+        "version_sha256": "18cb1b66f3b2e61c372590e3a93b4a5973f72a19f1569cb6e9c9a985f610b7a2"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "本人確認書類を提示する",
+              "zh-Hans": "出示身份证明",
+              "zh-Hant": "出示身分證明"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "家賃の領収書を提示する",
+              "zh-Hans": "出示租金收据",
+              "zh-Hant": "出示租金收據"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "医師の処方箋を提示する",
+              "zh-Hans": "出示医生处方",
+              "zh-Hant": "出示醫師處方"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "本人確認書類を提示します。",
+          "zh-Hans": "出示身份证明。",
+          "zh-Hant": "出示身分證明。"
+        },
+        "goal": {
+          "ja": "架空の携帯電話店で店員と話しています。",
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "id": "au-phone-sim.identity",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514.mp3",
+            "id": "tuji-track-sha256:db75be29dad5a1d2297eeecdc693a41c9952f35c138f38c746f29161c7b9c937",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "May I see your ID, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085.mp3",
+            "id": "tuji-track-sha256:5f61686e711b0d9e71c532daed68e26e9b38b1a147f6c7be46a2a372ea9e32ef",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Could you show me some ID?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396.mp3",
+            "id": "tuji-track-sha256:da19e50b4e16049cfda20d23eee041935307821ec4a7376ed5427951ef02be9e",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "Can I check your identification?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee.mp3",
+          "text": "Here’s my passport.",
+          "translation": {
+            "ja": "パスポートです。",
+            "zh-Hans": "这是我的护照。",
+            "zh-Hant": "這是我的護照。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "プリペイド SIM を申し込んでいて、手元にパスポートがあります。",
+            "zh-Hans": "你办理预付 SIM，手边有护照。",
+            "zh-Hant": "你辦理預付 SIM，手邊有護照。"
+          },
+          "before": {
+            "ja": "架空の携帯電話店で店員と話しています。",
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-phone-sim.number",
+      "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+      "version_sha256": "b8e3ee77536f21a8bc0e25c4132469b95b39bd067266e4e404f68f9e15807cc3",
+      "receipt": {
+        "question_id": "au-phone-sim.number",
+        "version_sha256": "b8e3ee77536f21a8bc0e25c4132469b95b39bd067266e4e404f68f9e15807cc3",
+        "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:38:26.708Z"
+      },
+      "source_question": {
+        "id": "au-phone-sim.number",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p1.mp3",
+            "sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+            "transcript_verified": "Would you like to keep your current number?",
+            "url": "/media/77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p2.mp3",
+            "sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+            "transcript_verified": "Do you want to keep your existing number?",
+            "url": "/media/efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p3-fast-mix.mp3",
+            "sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+            "transcript_verified": "Would you like to bring your current number across?",
+            "url": "/media/4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.response.mp3",
+            "sha256": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+            "transcript_verified": "I’d like a new number.",
+            "url": "/media/2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b"
+          }
+        ],
+        "review_text": {
+          "after_correct_case": {
+            "zh-Hans": "你在申办手机号码，想使用新号码。",
+            "zh-Hant": "你在申辦手機門號，想使用新號碼。"
+          },
+          "after_feedback": {
+            "zh-Hans": "对方问你要不要沿用现有号码；转号需要依运营商要求进行身份验证。",
+            "zh-Hant": "對方問你要不要沿用既有號碼；轉號需要依業者要求進行身分驗證。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "询问是否沿用现有号码",
+              "zh-Hant": "詢問是否沿用現有號碼"
+            },
+            {
+              "id": "b",
+              "zh-Hans": "询问是否更改住址",
+              "zh-Hant": "詢問是否更改住址"
+            },
+            {
+              "id": "c",
+              "zh-Hans": "询问是否使用现金",
+              "zh-Hant": "詢問是否使用現金"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-phone-sim.number",
+          "internal_situation": {
+            "zh-Hans": "你没有需要转入的旧澳洲号码。",
+            "zh-Hant": "你沒有需要轉入的舊澳洲門號。"
+          },
+          "localized_action_candidate": {
+            "zh-Hans": null,
+            "zh-Hant": null
+          },
+          "meaning_zh-Hans": "询问是否沿用现有号码",
+          "meaning_zh-Hant": "詢問是否沿用現有號碼",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-phone-sim.number.p1.mp3",
+            "p2": "au-phone-sim.number.p2.mp3",
+            "p3": "au-phone-sim.number.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-phone-sim.number.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "轉號需依提供者的身分驗證及程序，不保證即時成功。",
+          "original_visuals_for_reference": [
+            {
+              "label": "before",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.number.before.svg",
+              "sha256": "46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5",
+              "url": "/media/46ba1678c594fb7bafc26db5a0fae15f1feb62b304e8128459468e61564384c5"
+            },
+            {
+              "label": "after",
+              "path": "scenes-au-student-01/visual-candidate-v3/au-phone-sim.number.after.svg",
+              "sha256": "9bc3a083f8a6e3e5f55214cedbb8eb40883340823d0df946ba85f32993014850",
+              "url": "/media/9bc3a083f8a6e3e5f55214cedbb8eb40883340823d0df946ba85f32993014850"
+            }
+          ],
+          "phrasings": [
+            "Would you like to keep your current number?",
+            "Do you want to keep your existing number?",
+            "Would you like to bring your current number across?"
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "I’d like a new number.",
+            "zh-Hans": "我想要新号码。",
+            "zh-Hant": "我想要新號碼。"
+          },
+          "speaker": "telco shop assistant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+        "version_sha256": "b8e3ee77536f21a8bc0e25c4132469b95b39bd067266e4e404f68f9e15807cc3"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "現在の番号を引き継ぐか聞く",
+              "zh-Hans": "询问是否沿用现有号码",
+              "zh-Hant": "詢問是否沿用現有號碼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "住所を変更するか聞く",
+              "zh-Hans": "询问是否更改住址",
+              "zh-Hant": "詢問是否更改住址"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "現金を使うか聞く",
+              "zh-Hans": "询问是否使用现金",
+              "zh-Hant": "詢問是否使用現金"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "現在の番号を引き継ぐかを聞いています。番号移行には通信会社の求める本人確認が必要です。",
+          "zh-Hans": "对方问你要不要沿用现有号码；转号需要依运营商要求进行身份验证。",
+          "zh-Hant": "對方問你要不要沿用既有號碼；轉號需要依業者要求進行身分驗證。"
+        },
+        "goal": {
+          "ja": "架空の携帯電話店で店員と話しています。",
+          "zh-Hans": "你在虚构电信门店与店员对话。",
+          "zh-Hant": "你在虛構電信門市與店員對話。"
+        },
+        "id": "au-phone-sim.number",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16.mp3",
+            "id": "tuji-track-sha256:94ffc42bfc7eb88269e0bd3429322fe3a717569ae3147470f58420d47271b03d",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Would you like to keep your current number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46.mp3",
+            "id": "tuji-track-sha256:5e1ccb6f769f6322f11fd6b073f0b42746f72aa8f8f8613d370d38721a6e32f8",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "Do you want to keep your existing number?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6.mp3",
+            "id": "tuji-track-sha256:f8036fc50d7e682a08683564bc8daf8963366aac82ca054b0cfeee207f757dd9",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "Would you like to bring your current number across?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b.mp3",
+          "text": "I’d like a new number.",
+          "translation": {
+            "ja": "新しい番号をお願いします。",
+            "zh-Hans": "我想要新号码。",
+            "zh-Hant": "我想要新號碼。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "携帯電話番号を申し込み、新しい番号を使いたいと考えています。",
+            "zh-Hans": "你在申办手机号码，想使用新号码。",
+            "zh-Hant": "你在申辦手機門號，想使用新號碼。"
+          },
+          "before": {
+            "ja": "架空の携帯電話店で店員と話しています。",
+            "zh-Hans": "你在虚构电信门店与店员对话。",
+            "zh-Hant": "你在虛構電信門市與店員對話。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-phone-sim.recharge",
+      "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+      "version_sha256": "4211eb0b2ab37a239494371d443f42a0a5bbf45ba4b9def085c79fc3f278ff9b",
+      "receipt": {
+        "question_id": "au-phone-sim.recharge",
+        "version_sha256": "4211eb0b2ab37a239494371d443f42a0a5bbf45ba4b9def085c79fc3f278ff9b",
+        "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:38:32.525Z"
+      },
+      "source_question": {
+        "id": "au-phone-sim.recharge",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "店员正在说明这家虚构运营商的预付服务。",
+          "zh-Hant": "店員正說明這家虛構業者的預付服務。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p1.mp3",
+            "sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+            "transcript_verified": "You can recharge through our app.",
+            "url": "/media/1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p2.mp3",
+            "sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+            "transcript_verified": "You can top up using our app.",
+            "url": "/media/0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p3-fast-mix.mp3",
+            "sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+            "transcript_verified": "You can use our app to recharge.",
+            "url": "/media/e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.response.mp3",
+            "sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+            "transcript_verified": "Okay, thanks.",
+            "url": "/media/6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "可用 app 充值。",
+            "zh-Hant": "可用 app 儲值。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "店员正在说明这家虚构运营商的预付服务。",
+            "zh-Hant": "店員正說明這家虛構業者的預付服務。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "可用 app 充值",
+              "zh-Hant": "可用 app 儲值"
+            },
+            {
+              "id": "store-only",
+              "zh-Hans": "只能到门店充值",
+              "zh-Hant": "只能到門市儲值"
+            },
+            {
+              "id": "phone-only",
+              "zh-Hans": "只能打电话充值",
+              "zh-Hant": "只能打電話儲值"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-phone-sim.recharge",
+          "internal_situation": {
+            "zh-Hans": "店员说明虚构运营商 app 的充值方式。",
+            "zh-Hant": "店員說明虛構業者 app 的儲值方式。"
+          },
+          "meaning_zh-Hans": "可用 app 充值",
+          "meaning_zh-Hant": "可用 app 儲值",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-phone-sim.recharge.p1.mp3",
+            "p2": "au-phone-sim.recharge.p2.mp3",
+            "p3": "au-phone-sim.recharge.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-phone-sim.recharge.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "此為虛構業者操作，付款不在本題進行。",
+          "phrasings": [
+            "You can recharge through our app.",
+            "You can top up using our app.",
+            "You can use our app to recharge."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Okay, thanks.",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "speaker": "telco shop assistant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+        "version_sha256": "4211eb0b2ab37a239494371d443f42a0a5bbf45ba4b9def085c79fc3f278ff9b"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "アプリでチャージできる",
+              "zh-Hans": "可用 app 充值",
+              "zh-Hant": "可用 app 儲值"
+            }
+          },
+          {
+            "correct": false,
+            "id": "store-only",
+            "text": {
+              "ja": "店舗でしかチャージできない",
+              "zh-Hans": "只能到门店充值",
+              "zh-Hant": "只能到門市儲值"
+            }
+          },
+          {
+            "correct": false,
+            "id": "phone-only",
+            "text": {
+              "ja": "電話でしかチャージできない",
+              "zh-Hans": "只能打电话充值",
+              "zh-Hant": "只能打電話儲值"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "アプリでチャージできます。",
+          "zh-Hans": "可用 app 充值。",
+          "zh-Hant": "可用 app 儲值。"
+        },
+        "goal": {
+          "ja": "店員が架空の通信会社のプリペイドサービスを説明しています。",
+          "zh-Hans": "店员正在说明这家虚构运营商的预付服务。",
+          "zh-Hant": "店員正說明這家虛構業者的預付服務。"
+        },
+        "id": "au-phone-sim.recharge",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac.mp3",
+            "id": "tuji-track-sha256:fbd086377b8c156c320759a0ea37c171d80d26966f97188275432d42171e274c",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "You can recharge through our app.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd.mp3",
+            "id": "tuji-track-sha256:73363c89bfbcd35654318d4e36a990a3ac58b867223d22cb9ef02e5540ebad75",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "You can top up using our app.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e.mp3",
+            "id": "tuji-track-sha256:97567e0aee173f407f85c716f98ca086405067673d57ec4de5515747a24d9b55",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "You can use our app to recharge.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214.mp3",
+          "text": "Okay, thanks.",
+          "translation": {
+            "ja": "分かりました。ありがとうございます。",
+            "zh-Hans": "好的，谢谢。",
+            "zh-Hant": "好的，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "店員が架空の通信会社のプリペイドサービスを説明しています。",
+            "zh-Hans": "店员正在说明这家虚构运营商的预付服务。",
+            "zh-Hant": "店員正說明這家虛構業者的預付服務。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-phone-sim.activation",
+      "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+      "version_sha256": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f",
+      "receipt": {
+        "question_id": "au-phone-sim.activation",
+        "version_sha256": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f",
+        "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T12:38:40.208Z"
+      },
+      "source_question": {
+        "id": "au-phone-sim.activation",
+        "batch": "scenes-au-student-01",
+        "context": {
+          "zh-Hans": "本例已完成必要身份核验；店员接着说明。",
+          "zh-Hant": "本例已完成必要核身；店員接著說明。"
+        },
+        "audio": [
+          {
+            "label": "p1",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p1.mp3",
+            "sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+            "transcript_verified": "I’ll activate the SIM for you now.",
+            "url": "/media/04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053"
+          },
+          {
+            "label": "p2",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p2.mp3",
+            "sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+            "transcript_verified": "I’ll activate your SIM now.",
+            "url": "/media/30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab"
+          },
+          {
+            "label": "fast_mix",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p3-fast-mix.mp3",
+            "sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+            "transcript_verified": "I’m going to activate your SIM now.",
+            "url": "/media/b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.response.mp3",
+            "sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+            "transcript_verified": "Thanks.",
+            "url": "/media/c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac"
+          }
+        ],
+        "review_text": {
+          "after_feedback": {
+            "zh-Hans": "店员现在协助开通 SIM。",
+            "zh-Hant": "店員現在協助開通 SIM。"
+          },
+          "atlas": {
+            "learning": "zh-en",
+            "presentation_policy": {
+              "after_answer_only": true,
+              "before_answer": false,
+              "condition": "候選非正式綁定；須完成正式來源、顯示畫面和授權驗證，答後方可展示。"
+            },
+            "recommended_candidates": [
+              {
+                "id": "sim-card",
+                "image_regional_verdict": "未逐張目視、遠端未核；澳洲外觀與正式來源待查",
+                "image_url": "https://img.nexflow.team/word-images/phone-internet-2026-10/sim-card-v1-10c0e1c0da70.webp",
+                "word": "SIM card"
+              }
+            ],
+            "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+            "unresolved": "無確切建議時保留空列並交圖鑑查重／產品確認；候選非正式綁定"
+          },
+          "before": {
+            "zh-Hans": "本例已完成必要身份核验；店员接着说明。",
+            "zh-Hant": "本例已完成必要核身；店員接著說明。"
+          },
+          "before_source": "v2 display text; original is internal and may include answer",
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "店员现在协助开通 SIM",
+              "zh-Hant": "店員現在協助開通 SIM"
+            },
+            {
+              "id": "tomorrow",
+              "zh-Hans": "店员明天才协助开通 SIM",
+              "zh-Hant": "店員明天才協助開通 SIM"
+            },
+            {
+              "id": "self-activate",
+              "zh-Hans": "需要自己开通 SIM",
+              "zh-Hant": "需要自己開通 SIM"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "id": "au-phone-sim.activation",
+          "internal_situation": {
+            "zh-Hans": "完成该运营商所需验证，店员开始为这张卡开通。",
+            "zh-Hant": "完成該業者所需驗證，店員開始為這張卡開通。"
+          },
+          "meaning_zh-Hans": "店员现在协助开通 SIM",
+          "meaning_zh-Hant": "店員現在協助開通 SIM",
+          "media": {
+            "actual_files": "未生成，hash 未有",
+            "ambience": "依場景製作、授權與實聽待完成",
+            "p1": "au-phone-sim.activation.p1.mp3",
+            "p2": "au-phone-sim.activation.p2.mp3",
+            "p3": "au-phone-sim.activation.p3.mp3",
+            "p3_rate": "待生成：先 TTS 再可測加速並疊環境音",
+            "response": "au-phone-sim.activation.response.mp3",
+            "voice_candidate": "en-AU-Chirp3-HD-Aoede（供應商候選；實際生成與澳洲口音聽審待完成）",
+            "voice_locale": "en-AU"
+          },
+          "note": "",
+          "phrasings": [
+            "I’ll activate the SIM for you now.",
+            "I’ll activate your SIM now.",
+            "I’m going to activate your SIM now."
+          ],
+          "response": {
+            "action": null,
+            "spoken_en_AU": "Thanks.",
+            "zh-Hans": "谢谢。",
+            "zh-Hant": "謝謝。"
+          },
+          "speaker": "telco shop assistant",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "未進行"
+          }
+        },
+        "warning": null,
+        "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+        "version_sha256": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "店員が今 SIM の開通を手伝う",
+              "zh-Hans": "店员现在协助开通 SIM",
+              "zh-Hant": "店員現在協助開通 SIM"
+            }
+          },
+          {
+            "correct": false,
+            "id": "tomorrow",
+            "text": {
+              "ja": "明日になってから手伝う",
+              "zh-Hans": "店员明天才协助开通 SIM",
+              "zh-Hant": "店員明天才協助開通 SIM"
+            }
+          },
+          {
+            "correct": false,
+            "id": "self-activate",
+            "text": {
+              "ja": "自分で開通する必要がある",
+              "zh-Hans": "需要自己开通 SIM",
+              "zh-Hant": "需要自己開通 SIM"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "店員が今 SIM の開通を手伝います。",
+          "zh-Hans": "店员现在协助开通 SIM。",
+          "zh-Hant": "店員現在協助開通 SIM。"
+        },
+        "goal": {
+          "ja": "この例では必要な本人確認が済んでおり、店員が説明を続けます。",
+          "zh-Hans": "本例已完成必要身份核验；店员接着说明。",
+          "zh-Hant": "本例已完成必要核身；店員接著說明。"
+        },
+        "id": "au-phone-sim.activation",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053.mp3",
+            "id": "tuji-track-sha256:fa307e2a55639434be3a54f602486833c755b3cebd8ca6e5a813242cbeff9074",
+            "role": "first",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "I’ll activate the SIM for you now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab.mp3",
+            "id": "tuji-track-sha256:c3755a0d86522a2e27e5870e700afd671272d7c8a4cf34eac947b6404455aac7",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "normal",
+            "text": "I’ll activate your SIM now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b.mp3",
+            "id": "tuji-track-sha256:4e3fd0cc2fec9b30387625d46899769fa99904be869dca656c4e79efc165d59f",
+            "role": "review",
+            "screen": null,
+            "speaker": "clerk",
+            "speed": "fast",
+            "text": "I’m going to activate your SIM now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac.mp3",
+          "text": "Thanks.",
+          "translation": {
+            "ja": "ありがとうございます。",
+            "zh-Hans": "谢谢。",
+            "zh-Hant": "謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "この例では必要な本人確認が済んでおり、店員が説明を続けます。",
+            "zh-Hans": "本例已完成必要身份核验；店员接着说明。",
+            "zh-Hant": "本例已完成必要核身；店員接著說明。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e",
+    "prior_sidecar_sha256": "73760e8edd8aa555a1673193b26213c1bbb5a5f192498666ee458bd988701320",
+    "records": [
+      {
+        "question_id": "au-phone-sim.data",
+        "language": "zh-Hans",
+        "matched_text": "流量",
+        "accepted_title": "电信营业厅",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关套餐、流量与启用的对话和提示。",
+        "correct_choice": "询问需要多少流量",
+        "distractors": [
+          "询问通话对象",
+          "询问手机品牌"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
+}

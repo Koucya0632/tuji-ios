@@ -1,0 +1,19 @@
+station-transfer.json: title must be { zh-Hant, zh-Hans, en }
+station-transfer.json: summary must be { zh-Hant, zh-Hans, en }
+station-transfer.destination.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.destination.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.destination: wordIds must be an array
+station-transfer.platform.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.platform.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.stops-here.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.stops-here.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.stops-here: wordIds must be an array
+station-transfer.transfer-station.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.transfer-station.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.transfer-station: wordIds must be an array
+station-transfer.gate.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.gate.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.gate: wordIds must be an array
+station-transfer.direction.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.direction.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+station-transfer.direction: wordIds must be an array

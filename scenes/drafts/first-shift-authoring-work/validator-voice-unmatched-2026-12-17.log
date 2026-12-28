@@ -1,0 +1,51 @@
+first-shift.json: title must be { zh-Hant, zh-Hans, en }
+first-shift.json: summary must be { zh-Hant, zh-Hans, en }
+first-shift.clockin.phrasings[?]: phrasing id missing
+first-shift.clockin.phrasings[?]: phrasing id missing
+first-shift.clockin.phrasings[?]: phrasing id missing
+first-shift.clockin: needs exactly 1 first phrasing, has 0
+first-shift.clockin: needs at least 2 review phrasings, has 0
+first-shift.clockin: needs a review phrasing with speed fast and ambience true
+first-shift.clockin: wordIds must be an array
+first-shift.uniform.phrasings[?]: phrasing id missing
+first-shift.uniform.phrasings[?]: phrasing id missing
+first-shift.uniform.phrasings[?]: phrasing id missing
+first-shift.uniform: needs exactly 1 first phrasing, has 0
+first-shift.uniform: needs at least 2 review phrasings, has 0
+first-shift.uniform: needs a review phrasing with speed fast and ambience true
+first-shift.uniform: wordIds must be an array
+first-shift.locker.phrasings[?]: phrasing id missing
+first-shift.locker.phrasings[?]: phrasing id missing
+first-shift.locker.phrasings[?]: phrasing id missing
+first-shift.locker: needs exactly 1 first phrasing, has 0
+first-shift.locker: needs at least 2 review phrasings, has 0
+first-shift.locker: needs a review phrasing with speed fast and ambience true
+first-shift.locker: wordIds must be an array
+first-shift.break.phrasings[?]: phrasing id missing
+first-shift.break.phrasings[?]: phrasing id missing
+first-shift.break.phrasings[?]: phrasing id missing
+first-shift.break: needs exactly 1 first phrasing, has 0
+first-shift.break: needs at least 2 review phrasings, has 0
+first-shift.break: needs a review phrasing with speed fast and ambience true
+first-shift.break: wordIds must be an array
+first-shift.observe.phrasings[?]: phrasing id missing
+first-shift.observe.phrasings[?]: phrasing id missing
+first-shift.observe.phrasings[?]: phrasing id missing
+first-shift.observe: needs exactly 1 first phrasing, has 0
+first-shift.observe: needs at least 2 review phrasings, has 0
+first-shift.observe: needs a review phrasing with speed fast and ambience true
+first-shift.observe: wordIds must be an array
+first-shift.ask.phrasings[?]: phrasing id missing
+first-shift.ask.phrasings[?]: phrasing id missing
+first-shift.ask.phrasings[?]: phrasing id missing
+first-shift.ask: needs exactly 1 first phrasing, has 0
+first-shift.ask: needs at least 2 review phrasings, has 0
+first-shift.ask: needs a review phrasing with speed fast and ambience true
+first-shift.ask: wordIds must be an array
+first-shift.leaving.phrasings[?]: phrasing id missing
+first-shift.leaving.phrasings[?]: phrasing id missing
+first-shift.leaving.phrasings[?]: phrasing id missing
+first-shift.leaving: needs exactly 1 first phrasing, has 0
+first-shift.leaving: needs at least 2 review phrasings, has 0
+first-shift.leaving: needs a review phrasing with speed fast and ambience true
+first-shift.leaving: wordIds must be an array

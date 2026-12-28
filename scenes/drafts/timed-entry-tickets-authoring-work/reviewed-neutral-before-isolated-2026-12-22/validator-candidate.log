@@ -1,0 +1,19 @@
+timed-entry-tickets.json: schemaVersion must be 3, got 4
+timed-entry-tickets.time-slot.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.time-slot.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.time-slot: wordIds must be an array
+timed-entry-tickets.ticket-count.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.ticket-count.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.ticket-count: wordIds must be an array
+timed-entry-tickets.ticket-type.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.ticket-type.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.ticket-type: wordIds must be an array
+timed-entry-tickets.show-qr.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.show-qr.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.show-qr: wordIds must be an array
+timed-entry-tickets.no-reentry.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.no-reentry.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.no-reentry: wordIds must be an array
+timed-entry-tickets.large-luggage.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.large-luggage.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+timed-entry-tickets.large-luggage: wordIds must be an array

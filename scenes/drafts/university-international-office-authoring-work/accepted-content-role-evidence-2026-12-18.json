@@ -1,0 +1,26 @@
+{
+  "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "24552744dcd5b53b6e5697419036ac87572cf398e923455850ccaec59d8af041",
+      "after_sha256": "d607cfa745c1982f77c2bb5e976952da2a2048b4a229ca51fb4eedcafcdeeaa1",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "university-international-office.photo",
+          "phrases": [
+            "学生証用の写真を提出してください。",
+            "学生証に使う写真を出してください。",
+            "学生証に使う写真をお願いします。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    }
+  ],
+  "excluded": "本次僅評估已採新版此題",
+  "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
+}

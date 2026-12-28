@@ -1,0 +1,187 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-en",
+  "response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "total": 1469,
+  "scope": "公開英語方向，非所有詞自動為澳洲版本，非 DB 圖像或權利驗收",
+  "rows": [
+    {
+      "id": "superannuation",
+      "word": "superannuation",
+      "chinese": "退休金",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/superannuation.png",
+      "textPromptOnly": true,
+      "category": "bank",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/superannuation/en-US/4297c15beabf4964caf39dc64727ee922cc361fa5ac93f7bb817359261d423de.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/superannuation/en-GB/ce0d2c6ce73b1a39ed36b62a5a7c19fe664f069358268346088f96619a9ef9e0.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/superannuation/en-AU/24feb20b159d9fb5bb61b3d062746d98e266f28969ef3043b89aae4927eb17bb.mp3"
+      }
+    },
+    {
+      "id": "towel",
+      "word": "towel",
+      "chinese": "毛巾",
+      "imageUrl": "https://img.nexflow.team/word-images/towel.webp",
+      "category": "bathroom",
+      "pronunciation": "/ˈtaʊ.əl/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/towel/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/towel/en-GB.mp3"
+      }
+    },
+    {
+      "id": "cash-register",
+      "word": "cash register",
+      "chinese": "收銀機",
+      "imageUrl": "https://img.nexflow.team/word-images/cash-register-ai-4a9464246913.webp",
+      "category": "convenience-store",
+      "pronunciation": "/ˈkæʃ ˌredʒ.ɪ.stɚ/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/cash-register/en-US/03d06f065929da35cfdc.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/cash-register/en-GB/f8f38c07e4a96f0c8c5f.mp3"
+      }
+    },
+    {
+      "id": "allergy-medicine",
+      "word": "allergy medicine",
+      "chinese": "過敏藥",
+      "imageUrl": "https://img.nexflow.team/word-images/allergy-medicine-ai-2f073871f0ad.webp",
+      "category": "drugstore",
+      "pronunciation": "/ˈæl.ɚ.dʒi ˌmed.ə.sɪn/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/allergy-medicine/en-US/786569e1af3bbd7f059f.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/allergy-medicine/en-GB/5e71effde873a75cc0cb.mp3"
+      }
+    },
+    {
+      "id": "passport",
+      "word": "passport",
+      "chinese": "護照",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/passport-v1-f57fc8ad485f.webp",
+      "category": "identity-documents",
+      "pronunciation": "/ˈpæs.pɔːrt/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/passport/en-US/d0ee4b36412569eb524b.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/passport/en-GB/23959e333fabefa9e881.mp3"
+      }
+    },
+    {
+      "id": "tax-file-number",
+      "word": "tax file number",
+      "chinese": "稅務檔案號碼",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/tax-file-number.png",
+      "textPromptOnly": true,
+      "category": "identity-documents",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/tax-file-number/en-US/f77f8a590a49cee1e2272b15018742235332364d1879d8d661d0d0f160ddfcc1.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/tax-file-number/en-GB/7bd71005e89aa2fcbb93675ec2808f507eb15231b2bf6f600dfd1956fc9530aa.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/tax-file-number/en-AU/79fc5d4c3ac8e34a4c5dabe6c7cc452f016b5128c1034b14823f5903d273727a.mp3"
+      }
+    },
+    {
+      "id": "coffee-machine",
+      "word": "coffee machine",
+      "chinese": "咖啡機",
+      "imageUrl": "https://img.nexflow.team/word-images/coffee-machine.webp",
+      "category": "office",
+      "pronunciation": "/ˈkɔː.fi məˌʃiːn/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/coffee-machine/en-US.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/coffee-machine/en-GB.mp3"
+      }
+    },
+    {
+      "id": "roster",
+      "word": "roster",
+      "chinese": "班表",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/roster/83facbaa0d3008be755bfe86f30b7150ad30a5de414a5b2f7406c37ebadd8171.webp",
+      "category": "office",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/roster/en-US/3dd47b6d001e2bc5bd508533f29ec59b334384fa7fc0c39268f9648e57c1050e.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/roster/en-GB/b325068182d5dd9f6aa426eb55ced1eda9147e576ebcb2a3c2054f97709712a8.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/roster/en-AU/b15aa992d25f3b6ff3787a753d37ca9b0584f8c16d6a0c1adcedbdb944f4ef64.mp3"
+      }
+    },
+    {
+      "id": "shift-handover",
+      "word": "shift handover",
+      "chinese": "交班",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/shift-handover/c01bb4d5cc888ffad8696a492b58e688f196af723b953b2a68cfad9e52f810c1.webp",
+      "category": "office",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/shift-handover/en-US/2f24bf9d45f3ec57d45debc221f38a643881bec662e8ab8f129c1e878e50fa42.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/shift-handover/en-GB/5c70572598e2e7d2effe9395af778225355e1665e3e2839e5554c87d4fc27277.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/shift-handover/en-AU/7d1b0ba9b7498dca95e1bedb913b913a3bd75a53b526132b40c830d6f77981ed.mp3"
+      }
+    },
+    {
+      "id": "trial-shift",
+      "word": "trial shift",
+      "chinese": "試工班次",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/trial-shift/76cdd0c6a1793fb9e133706daa42dbd36c9cf3710e872c032cb19186d4230120.webp",
+      "category": "office",
+      "pronunciation": "",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/australia/audio/trial-shift/en-US/1ccd72c09ee69b590cdece25bd861a3767d980b7509d393eeb3cbfd05f480989.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/australia/audio/trial-shift/en-GB/0071d8b8afba6bca55647b4ad2452c099ca6c650fc85067d57b4424b93679e58.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/trial-shift/en-AU/943cef37387659577e60c4eb4bc6911bd1f41fb7417302511b484cf39cdd05f4.mp3"
+      }
+    },
+    {
+      "id": "hotel-housekeeper",
+      "word": "hotel housekeeper",
+      "chinese": "飯店房務員",
+      "imageUrl": "https://img.nexflow.team/word-images/hotel-housekeeper-ai-5756e6092ca7.webp",
+      "category": "professions",
+      "pronunciation": "/hoʊˈtel ˈhaʊsˌkiː.pɚ/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/hotel-housekeeper/en-US/22c994304db875324966.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/hotel-housekeeper/en-GB/c5f238715d59fafc0338.mp3"
+      }
+    },
+    {
+      "id": "restaurant-bill",
+      "word": "bill",
+      "chinese": "帳單",
+      "imageUrl": "https://tuji.nexflow.team/practice-cues/p0-v1/zh-Hant/restaurant-bill.png",
+      "textPromptOnly": true,
+      "category": "restaurant",
+      "pronunciation": "/bɪl/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/restaurant-bill/en-US/4feb21eb2559bcc73e24.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/restaurant-bill/en-GB/8e2687833fae8bf454b8.mp3"
+      }
+    },
+    {
+      "id": "menu",
+      "word": "menu",
+      "chinese": "菜單",
+      "imageUrl": "https://img.nexflow.team/word-images/australia/words/menu-au/df30ade4a3b80fa8dd2154bc4e50a592a70f40777335983e0719a9a7d165bd67.webp",
+      "category": "restaurant",
+      "pronunciation": "/ˈmen.juː/",
+      "targetLanguage": "en",
+      "audioUrls": {
+        "en-US": "https://img.nexflow.team/word-audio/menu/en-US/652fbe874d74f638729a.mp3",
+        "en-GB": "https://img.nexflow.team/word-audio/menu/en-GB/971a16bc457043f4147a.mp3",
+        "en-AU": "https://img.nexflow.team/word-audio/australia/audio/menu/en-AU/6efc0bca12eb2501010afa2734ff138b077af9e1d2c95e7d5669201a2086840a.mp3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:89c4ec9f0bde842be6feda3761add66a06d472b93f8a717c70c6f729d9093a2c",
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "text": "Two people, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "f1932a8daf4900801e2fa4aa5ce78a8de7454023c486bd3aae6e5dade8317c35",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.party-size.p1.mp3",
+      "working_file": "f1932a8daf4900801e2fa4aa5ce78a8de7454023c486bd3aae6e5dade8317c35.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:c44ca9baba0e6b6423dc84e402a113191fa1b8b6e7820d555110880d66a2f2e1",
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "text": "There are two of us.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "bce3c3b1465650f9dd4cd4f6005147a7d8b6df57656ad554cea3f7a7f2645e14",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.party-size.p2.mp3",
+      "working_file": "bce3c3b1465650f9dd4cd4f6005147a7d8b6df57656ad554cea3f7a7f2645e14.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:a700ce8668d6177d6bda79ec79558feb89483b49844fce69b072eb6b30e595e9",
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "text": "A table for two, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "52e2949fd944b6bd8ab2eae946b6b5605734b82d7dcfac6ebcc000f2092fd51b",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.party-size.p3.mix.mp3",
+      "working_file": "52e2949fd944b6bd8ab2eae946b6b5605734b82d7dcfac6ebcc000f2092fd51b.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "text": "Two people, sure.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "421b7cd9848e24429131c987be414e5f338189a843f68a0842ac6e1943e379fa",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.party-size.response.mp3",
+      "working_file": "au-restaurant-floor-shift.party-size.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:3b171129a70f2839e10be742c96661f82e4335b85fb0dd789f0fc1a76fe7b84d",
+      "question_id": "au-restaurant-floor-shift.menu",
+      "text": "Could we have the menu, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "f2e2d816218efaa85a181d4a9215c0cedc05d8869c76a41a22cd9ad4b6f97b7d",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.menu.p1.mp3",
+      "working_file": "f2e2d816218efaa85a181d4a9215c0cedc05d8869c76a41a22cd9ad4b6f97b7d.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:80fb72172d46d2148ba4652318c7914c20740f82360506da74e2da09ea4fe1e3",
+      "question_id": "au-restaurant-floor-shift.menu",
+      "text": "Can we get a menu?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "4fb65c46b15ad9ce162cf99e805b0305108afeb5685964c49f238b3339c4dde3",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.menu.p2.mp3",
+      "working_file": "4fb65c46b15ad9ce162cf99e805b0305108afeb5685964c49f238b3339c4dde3.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5d3697d77150236bcdd9a759d20cd888ddd66d15b95640d1121058ff3677d0bc",
+      "question_id": "au-restaurant-floor-shift.menu",
+      "text": "May we have a menu, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "58793a2304c95a6fef23a1a9a47c65b064eb0069fa64cbe311c2b8e5439e93b6",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.menu.p3.mix.mp3",
+      "working_file": "58793a2304c95a6fef23a1a9a47c65b064eb0069fa64cbe311c2b8e5439e93b6.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.menu",
+      "text": "Sure, here you are.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "07b2edecaa9b69da875ed0db76461e19ed994fa52b879dadf3982a67971b1416",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.menu.response.mp3",
+      "working_file": "au-restaurant-floor-shift.menu.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:d43777cfb9affb27795dd4d695c86d39495aaf53103d76ff20f11563b33d556d",
+      "question_id": "au-restaurant-floor-shift.ready",
+      "text": "We’re ready to order.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "28a07149b27507279d5523923e279ce5b436434bf520f16a328a924cb3f8327d",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.ready.p1.mp3",
+      "working_file": "28a07149b27507279d5523923e279ce5b436434bf520f16a328a924cb3f8327d.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:91c779c088611b4b981689eb63fddda062bbe1356ebae175efcd60f6778fd88d",
+      "question_id": "au-restaurant-floor-shift.ready",
+      "text": "We’re ready to order now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "8a3bbe7f7edaa3458fd693e9a502e7f5ce578b9e628253fda780c0904677ee8c",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.ready.p2.mp3",
+      "working_file": "8a3bbe7f7edaa3458fd693e9a502e7f5ce578b9e628253fda780c0904677ee8c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:2341c130ba51bc5f342e9aa394ecafd927ac6ffb4c2c5de01bde786f4805387b",
+      "question_id": "au-restaurant-floor-shift.ready",
+      "text": "We’d like to order now, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "f987ceba1027283bcaa2dbf53fc67f18a3eb7fc8ef60f91861847325e1334d3d",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.ready.p3.mix.mp3",
+      "working_file": "f987ceba1027283bcaa2dbf53fc67f18a3eb7fc8ef60f91861847325e1334d3d.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.ready",
+      "text": "Sure, what would you like?",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "c7cda0b7dbc95b4b9c71b2f9df56ad51fec50330741df9b38d1a525d41349da2",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.ready.response.mp3",
+      "working_file": "au-restaurant-floor-shift.ready.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7e95da57cb1cd52f7b1175d2acbc03be9c64a6477dbd519eaf9c91fc79ca5319",
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "text": "Could we have some tap water, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "0f217127f3ec41c5d96791343d0e9d89e39944ebce69a134e1e0cbd1879c393f",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.tap-water.p1.mp3",
+      "working_file": "0f217127f3ec41c5d96791343d0e9d89e39944ebce69a134e1e0cbd1879c393f.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:0c8e24416c50c461bb10cdff6821d3b242b9f6318f8d44a84a83cd6c1f8de74b",
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "text": "Can we get tap water, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "95190a554f72e797d4e6973c19c8dc2132e2ff83690dc77b81214b82e92c3397",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.tap-water.p2.mp3",
+      "working_file": "95190a554f72e797d4e6973c19c8dc2132e2ff83690dc77b81214b82e92c3397.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:cd85ca11a5581e3734c056a63db9dda8e1815dfc083b5851398d9da940de88e6",
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "text": "Some tap water, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "4e08626dc04f55bbe97a7cf459f3c5bfb91931c8296c184b1ab24c10d8f7075e",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.tap-water.p3.mix.mp3",
+      "working_file": "4e08626dc04f55bbe97a7cf459f3c5bfb91931c8296c184b1ab24c10d8f7075e.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "text": "Certainly.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "fc9dc3386594bc2b4ccf200f01c57da74a2f42d6a521927401722ba29a764713",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.tap-water.response.mp3",
+      "working_file": "au-restaurant-floor-shift.tap-water.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:2ee24cb288f35551fc341f6a1c360172b5d07eba175f4d365ab174e558c0bbd4",
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "text": "Can we pay separately?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "8f2091c5630fc1dc873adea299c63b464f91e381a2aab960161d70edb0164ac8",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.split-bill.p1.mp3",
+      "working_file": "8f2091c5630fc1dc873adea299c63b464f91e381a2aab960161d70edb0164ac8.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:273b1acf9a5359517a4556cd282b5ded751ef061de3191128ad449595d96d77a",
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "text": "Could we split the bill, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "1c9d8d3740b8815d4c2686379885234bd4063abb67a30027aa481dc84b3fb7d6",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.split-bill.p2.mp3",
+      "working_file": "1c9d8d3740b8815d4c2686379885234bd4063abb67a30027aa481dc84b3fb7d6.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:e383e1d02fd4c0509fa80bb75413ade01617806c9d50fe7010c220545c2219c9",
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "text": "Can we each pay separately?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "d786d22aab98a3bd914d5049bd82b5b326e054aadab89b9613fc8eaad94437b5",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.split-bill.p3.mix.mp3",
+      "working_file": "d786d22aab98a3bd914d5049bd82b5b326e054aadab89b9613fc8eaad94437b5.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "text": "Sure, I’ll help you with that.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "dde0e8ee838563ab2f7d0acda49a3c1d5e028d1e8ce094699fc183aa6964e3fb",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.split-bill.response.mp3",
+      "working_file": "au-restaurant-floor-shift.split-bill.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:c2d768e79392a2f54464e9add566e43f56df0049daeca34fd2e7843cd28d2f0f",
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "text": "Does this dish contain gluten?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "123304249fe399969e6e6f0dbfbebaaaa58b69b5828fbfabed872c5b671c2fd8",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.gluten.p1.mp3",
+      "working_file": "123304249fe399969e6e6f0dbfbebaaaa58b69b5828fbfabed872c5b671c2fd8.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:855b1bf7ba66da301c2167eacbdc633020e6c1ea47c3150b5d7adf85bf8f931c",
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "text": "Is there gluten in this dish?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "ff35802345a2010dbf7c1664c166f191ef79aef49c80cfe606ce32c7bd2e2f2c",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.gluten.p2.mp3",
+      "working_file": "ff35802345a2010dbf7c1664c166f191ef79aef49c80cfe606ce32c7bd2e2f2c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:01c965c794893524c184e9cd9416fd386e03aa14f8de1943feda0f49910c7e1d",
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "text": "Does this have any gluten in it?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "sha256": "9f9ca5d6de2833e27f17bc9d6d2d75ba81c32123f8283f4353690b67348faca7",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.gluten.p3.mix.mp3",
+      "working_file": "9f9ca5d6de2833e27f17bc9d6d2d75ba81c32123f8283f4353690b67348faca7.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "text": "I’ll check with the kitchen.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "c0a22cffa4b9de9fe77ae9c4fd02c9ca42ed40cb5c5861f7b7852622e875f3b9",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.gluten.response.mp3",
+      "working_file": "au-restaurant-floor-shift.gluten.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7cb3e0206241d6c308b1785204348a9fac9cc4c449c03788b6f671020ca763e3",
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "text": "Table four is ready to order.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "restaurant-manager",
+      "sha256": "505a581e074366fd8c04087765900c60e85671bc1a7d20cb536bb4203de4767a",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.table-ready.p1.mp3",
+      "working_file": "505a581e074366fd8c04087765900c60e85671bc1a7d20cb536bb4203de4767a.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:9a498d91a42556d7d9b5e8b8f48c95afbd5cbdf8d90594144bd2b2be46642c55",
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "text": "Table four is ready to place their order.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "restaurant-manager",
+      "sha256": "18eb8abbfddcdedf40927c194befae25426cc1bbf45414596c2685351a32ab1b",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.table-ready.p2.mp3",
+      "working_file": "18eb8abbfddcdedf40927c194befae25426cc1bbf45414596c2685351a32ab1b.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:8d86c799a277e9d7d10dbf72aa55074d29f2dd98ef04dcdaa90158b92546126a",
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "text": "The guests at table four are ready to order.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "restaurant-manager",
+      "sha256": "20f7bb3df8fac48638909fe0ae3c38638de5b948fc74dc741d017ef807197b5c",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-restaurant-floor-shift.table-ready.p3.mix.mp3",
+      "working_file": "20f7bb3df8fac48638909fe0ae3c38638de5b948fc74dc741d017ef807197b5c.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "text": "I’ll go to table four.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "573c5f19297c77b2614ceed779de2082aaa5a093ef1e39ad6f6666c5a23e664b",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-restaurant-floor-shift.table-ready.response.mp3",
+      "working_file": "au-restaurant-floor-shift.table-ready.response.mp3"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.move-in",
+      "text": "いつごろ入居したいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d932386dcbc2deddc534b77c2b3ce440818e8cc9ad029337a69abf3b90a942d5",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.move-in.p1.mp3",
+      "working_file": "d932386dcbc2deddc534b77c2b3ce440818e8cc9ad029337a69abf3b90a942d5.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.move-in",
+      "text": "ご入居はいつごろをご希望ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "5e74e0f7a4dfcc7cfe75a74716e9a4aca55b02307667d466441648ddc8ff2f5f",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.move-in.p2.mp3",
+      "working_file": "5e74e0f7a4dfcc7cfe75a74716e9a4aca55b02307667d466441648ddc8ff2f5f.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.move-in",
+      "text": "ご入居の時期はいつごろをお考えですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "5e5109ffdd850d8fbc69b694058284d27f7799ddcdc6325bbf04ee6c82cc0333",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.move-in.p3.mp3",
+      "working_file": "5e5109ffdd850d8fbc69b694058284d27f7799ddcdc6325bbf04ee6c82cc0333.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.move-in",
+      "type": "response",
+      "text": "四月ごろです。",
+      "voice": null,
+      "sha256": "b2156ba8a53a69a9a8ebd863abb52b26613fda66484a41dfd8a86589b37842b3",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.move-in.response.mp3",
+      "working_file": "b2156ba8a53a69a9a8ebd863abb52b26613fda66484a41dfd8a86589b37842b3.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.budget",
+      "text": "家賃のご予算はいくらですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "916b3ae0d2dd3baf1ede72344d36cc4f3902a63e0c052b26b5d8b8a6fab0da3a",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.budget.p1.mp3",
+      "working_file": "916b3ae0d2dd3baf1ede72344d36cc4f3902a63e0c052b26b5d8b8a6fab0da3a.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.budget",
+      "text": "月々の家賃はおいくらぐらいをお考えですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e78bc4c09e5b87a72d9ab809c3ef7129bac1e5dd3c4d8239ca02f9d8edd7815e",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.budget.p2.mp3",
+      "working_file": "e78bc4c09e5b87a72d9ab809c3ef7129bac1e5dd3c4d8239ca02f9d8edd7815e.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.budget",
+      "text": "家賃の予算を教えてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "40102e0a6dbdbcfd023c60d9444dc63bc587cc74368e082f3e7cc110e2628dc7",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.budget.p3.mp3",
+      "working_file": "40102e0a6dbdbcfd023c60d9444dc63bc587cc74368e082f3e7cc110e2628dc7.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.budget",
+      "type": "response",
+      "text": "月七万円です。",
+      "voice": null,
+      "sha256": "d599ad1f56a2286cfb4cc60c1515dbd7f13509e069ea0aeb924404ac6a13eeb3",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.budget.response.mp3",
+      "working_file": "d599ad1f56a2286cfb4cc60c1515dbd7f13509e069ea0aeb924404ac6a13eeb3.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.station",
+      "text": "どちらの駅の近くがよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "81955be9a644815bde020c663e61a1501b9c66aa7b39f6db764651fb5e19bf8c",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.station.p1.mp3",
+      "working_file": "81955be9a644815bde020c663e61a1501b9c66aa7b39f6db764651fb5e19bf8c.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.station",
+      "text": "ご希望の駅はありますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d04d564bea215a87f7018350b79a88e85f827016674dd35a82557f8a00248dcf",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.station.p2.mp3",
+      "working_file": "d04d564bea215a87f7018350b79a88e85f827016674dd35a82557f8a00248dcf.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.station",
+      "text": "何駅の近くでお探しですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d02eb5f8a0a486c794064bc0d983c424270b0f76c1ee2fd7dded8507e0c11e91",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.station.p3.mp3",
+      "working_file": "d02eb5f8a0a486c794064bc0d983c424270b0f76c1ee2fd7dded8507e0c11e91.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.station",
+      "type": "response",
+      "text": "青葉駅の近くです。",
+      "voice": null,
+      "sha256": "ba40e0784eee17fb80f5c071f07f553f8345b1f277e0f89128fed2e5dfec9fef",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.station.response.mp3",
+      "working_file": "ba40e0784eee17fb80f5c071f07f553f8345b1f277e0f89128fed2e5dfec9fef.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.layout",
+      "text": "間取りはどのようなものをご希望ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "bd8add06cc5be5fa265db63c64ee9769aa708e8f588ba152cd3f678435e77fdf",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.layout.p1.mp3",
+      "working_file": "bd8add06cc5be5fa265db63c64ee9769aa708e8f588ba152cd3f678435e77fdf.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.layout",
+      "text": "ご希望の間取りはありますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "a0ec6ae51ec1838348232d3443c4f9bada74fbd6af95887b4c3b367484921b4d",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.layout.p2.mp3",
+      "working_file": "a0ec6ae51ec1838348232d3443c4f9bada74fbd6af95887b4c3b367484921b4d.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.layout",
+      "text": "どんな間取りのお部屋をお探しですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "0fdc859d7973f2bab097fd6765f6756feac24c3db35574b14531f36da1c2d993",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.layout.p3.mp3",
+      "working_file": "0fdc859d7973f2bab097fd6765f6756feac24c3db35574b14531f36da1c2d993.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.layout",
+      "type": "response",
+      "text": "1LDKがいいです。",
+      "voice": null,
+      "sha256": "d33b1416ea0afd5a7c13584c7e2c2fd2c6041d33b3c4d8754ff4726a19f75209",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.layout.response.mp3",
+      "working_file": "d33b1416ea0afd5a7c13584c7e2c2fd2c6041d33b3c4d8754ff4726a19f75209.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.guarantor",
+      "text": "連帯保証人と保証会社、どちらを利用しますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "00ad3d884c765985e7eee9ba870f235f939c940c6bc9945c3b52df200aaaf75d",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.guarantor.p1.mp3",
+      "working_file": "00ad3d884c765985e7eee9ba870f235f939c940c6bc9945c3b52df200aaaf75d.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.guarantor",
+      "text": "連帯保証人を立てますか、それとも保証会社を使いますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d8413c474b07d925567f2e4135b33c83552bd906a6029b86993275eac881a1eb",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.guarantor.p2.mp3",
+      "working_file": "d8413c474b07d925567f2e4135b33c83552bd906a6029b86993275eac881a1eb.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.guarantor",
+      "text": "連帯保証人と保証会社のどちらをお考えですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "378d5e630e6ba07845f1bd472c5f2021458313fdadf039e747bed2328e09e648",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.guarantor.p3.mp3",
+      "working_file": "378d5e630e6ba07845f1bd472c5f2021458313fdadf039e747bed2328e09e648.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.guarantor",
+      "type": "response",
+      "text": "保証会社を利用します。",
+      "voice": null,
+      "sha256": "d48711331b1d6c4b6e1948b0e228f6533a3abadce88e7e7eb7fa6c3457578c82",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.guarantor.response.mp3",
+      "working_file": "d48711331b1d6c4b6e1948b0e228f6533a3abadce88e7e7eb7fa6c3457578c82.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.viewing",
+      "text": "内見に行きますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "f9e48e0d0458b74a9128e7b78d24db9ef18df822d378ec057fbe89a78e3e7ea6",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.viewing.p1.mp3",
+      "working_file": "f9e48e0d0458b74a9128e7b78d24db9ef18df822d378ec057fbe89a78e3e7ea6.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.viewing",
+      "text": "お部屋を見に行きますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "c47be7864071e6e5bf4662e05b58bad01f93d33cf4dd8cc71db596074526e1ec",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.viewing.p2.mp3",
+      "working_file": "c47be7864071e6e5bf4662e05b58bad01f93d33cf4dd8cc71db596074526e1ec.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.viewing",
+      "text": "内見をご希望ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "15bcca9ebd277a1e2bb074a91fc91d01efa0ea811618e8bb4500b4ac52e6054d",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.viewing.p3.mp3",
+      "working_file": "15bcca9ebd277a1e2bb074a91fc91d01efa0ea811618e8bb4500b4ac52e6054d.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.viewing",
+      "type": "response",
+      "text": "お願いします。",
+      "voice": null,
+      "sha256": "ca1e7fb1bc4e7a056f785203dc772496dbde1b7fe9c2db738f29507049b31b8e",
+      "source": "scenes-jp-student-01/media-v1/audio/real-estate-agent.viewing.response.mp3",
+      "working_file": "ca1e7fb1bc4e7a056f785203dc772496dbde1b7fe9c2db738f29507049b31b8e.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "real-estate-agent.initial-cost-names",
+      "text": "敷金、礼金、仲介手数料についてご説明します。",
+      "voice": null,
+      "sha256": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e",
+      "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/p1.mp3",
+      "working_file": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "real-estate-agent.initial-cost-names",
+      "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
+      "voice": null,
+      "sha256": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c",
+      "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/p2.mp3",
+      "working_file": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "real-estate-agent.initial-cost-names",
+      "text": "敷金と礼金、それから仲介手数料についてご案内します。",
+      "voice": null,
+      "sha256": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52",
+      "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/p3.mp3",
+      "working_file": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52.mp3"
+    },
+    {
+      "question_id": "real-estate-agent.initial-cost-names",
+      "type": "response",
+      "text": "はい、お願いします。",
+      "voice": null,
+      "sha256": "3f5d674af5185a102004597e9365746d6b93bf27dd0989666fade382f865e8a1",
+      "source": "scenes-jp-student-01/rent-fees-candidate-2026-12-02/audio/response.mp3",
+      "working_file": "3f5d674af5185a102004597e9365746d6b93bf27dd0989666fade382f865e8a1.mp3"
+    }
+  ]
+}

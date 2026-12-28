@@ -1,0 +1,166 @@
+{
+  "status": "draft_pending_independent_review_not_published",
+  "source_data_sha256": "d868a49d09462e05fbbb817fbffddd818ba9113a2f91513997c5de5a8666c9a0",
+  "receipt_sha256": "d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083",
+  "original_export_sha256": "96eedce7cea5adb8946e9338c43387149f8cab52f08f3c79a24bfa87c7c1e324",
+  "source_manifest_sha256": "3d307d7ac3b9113e08fa69410fb4ab22819fe194034a717b5f87a437efea0bed",
+  "scope": "外層三語選項與同版三問法／答後；新賦 ID 非歷史值，未採用或正式判分",
+  "questions": [
+    {
+      "question_id": "shift-requests.submit",
+      "source_version": "3d2349cb97fbd5b1c15b8d13bb11406dc8a730313481fa84a20f833a0fa3d671",
+      "review_version": "ee0b5d688a5c294ce035609ff0ea40080f32302b81e86374c0e6c59cc5e18080",
+      "receipt_status": "可採用（題級，未記逐語）",
+      "prompts": [
+        "来週のシフト希望を出してください。",
+        "来週の希望シフトを提出してください。",
+        "来週のシフト希望、出してね。"
+      ],
+      "after_explanations": {
+        "en": "Submit next week’s shift preferences",
+        "zh-Hans": "交出下周希望班表",
+        "zh-Hant": "交出下週希望班表"
+      },
+      "reviewed_options_raw": [
+        "交出下週希望班表 / 交出本週希望班表 / 交出下下週希望班表",
+        "提交下周希望班表 / 提交本周希望班表 / 提交下下周希望班表",
+        "Submit your preferred shifts for next week / Submit your preferred shifts for this week / Submit your preferred shifts for the week after next"
+      ],
+      "new_id_proposals": [
+        {
+          "new_id": "submit-next-week",
+          "text": {
+            "zh-Hant": "交出下週希望班表",
+            "zh-Hans": "提交下周希望班表",
+            "en": "Submit your preferred shifts for next week"
+          },
+          "proposed_correct": true
+        },
+        {
+          "new_id": "submit-this-week",
+          "text": {
+            "zh-Hant": "交出本週希望班表",
+            "zh-Hans": "提交本周希望班表",
+            "en": "Submit your preferred shifts for this week"
+          },
+          "proposed_correct": false
+        },
+        {
+          "new_id": "submit-week-after-next",
+          "text": {
+            "zh-Hant": "交出下下週希望班表",
+            "zh-Hans": "提交下下周希望班表",
+            "en": "Submit your preferred shifts for the week after next"
+          },
+          "proposed_correct": false
+        }
+      ],
+      "reason": "三句及三語解說均指下週的希望班次；本週與下下週為不同期間。",
+      "provenance": "人工新賦 ID，不是歷史 ID、用戶審過 ID 或正式判分"
+    },
+    {
+      "question_id": "shift-requests.cover",
+      "source_version": "7f085a2497f21b340710f06de9061d4509c5d630f808d99b00b82b5d0c9634a0",
+      "review_version": "2c7abf1869f97bc2fd2137d9febc71b09475637fc45a1b4ef8f01f5bb66d730b",
+      "receipt_status": "可採用（題級，未記逐語）",
+      "prompts": [
+        "水曜日、代わりに入れますか。",
+        "水曜のシフト、代わってもらえますか。",
+        "水曜日に代わりに勤務できますか。"
+      ],
+      "after_explanations": {
+        "en": "Ask whether you can cover Wednesday",
+        "zh-Hans": "询问周三能否代班",
+        "zh-Hant": "詢問週三能否代班"
+      },
+      "reviewed_options_raw": [
+        "詢問週三能否代班 / 詢問週二能否代班 / 詢問週四能否代班",
+        "询问周三能否代班 / 询问周二能否代班 / 询问周四能否代班",
+        "Ask whether you can cover Wednesday / Ask whether you can cover Tuesday / Ask whether you can cover Thursday"
+      ],
+      "new_id_proposals": [
+        {
+          "new_id": "cover-wednesday",
+          "text": {
+            "zh-Hant": "詢問週三能否代班",
+            "zh-Hans": "询问周三能否代班",
+            "en": "Ask whether you can cover Wednesday"
+          },
+          "proposed_correct": true
+        },
+        {
+          "new_id": "cover-tuesday",
+          "text": {
+            "zh-Hant": "詢問週二能否代班",
+            "zh-Hans": "询问周二能否代班",
+            "en": "Ask whether you can cover Tuesday"
+          },
+          "proposed_correct": false
+        },
+        {
+          "new_id": "cover-thursday",
+          "text": {
+            "zh-Hant": "詢問週四能否代班",
+            "zh-Hans": "询问周四能否代班",
+            "en": "Ask whether you can cover Thursday"
+          },
+          "proposed_correct": false
+        }
+      ],
+      "reason": "三句及三語解說均問週三能否代班；週二與週四為不同日期。",
+      "provenance": "人工新賦 ID，不是歷史 ID、用戶審過 ID 或正式判分"
+    },
+    {
+      "question_id": "shift-requests.phone",
+      "source_version": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa",
+      "review_version": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+      "receipt_status": "可採用（題級，未記逐語）",
+      "prompts": [
+        "遅刻や欠勤のときは電話してください。",
+        "遅れるか休むときは電話で連絡してください。",
+        "遅刻や欠勤は電話で知らせてね。"
+      ],
+      "after_explanations": {
+        "en": "Call if late or absent",
+        "zh-Hans": "迟到或缺勤时打电话联络",
+        "zh-Hant": "遲到或缺勤時打電話聯絡"
+      },
+      "reviewed_options_raw": [
+        "遲到或缺勤時打電話聯絡 / 遲到或缺勤時以 app 傳訊主管 / 遲到或缺勤時以電子郵件通知主管",
+        "迟到或缺勤时打电话联系 / 迟到或缺勤时以 app 传讯给主管 / 迟到或缺勤时以电子邮件通知主管",
+        "Call when late or absent / Message the supervisor in the app when late or absent / Email the supervisor when late or absent"
+      ],
+      "new_id_proposals": [
+        {
+          "new_id": "call-when-late-or-absent",
+          "text": {
+            "zh-Hant": "遲到或缺勤時打電話聯絡",
+            "zh-Hans": "迟到或缺勤时打电话联系",
+            "en": "Call when late or absent"
+          },
+          "proposed_correct": true
+        },
+        {
+          "new_id": "app-message-when-late-or-absent",
+          "text": {
+            "zh-Hant": "遲到或缺勤時以 app 傳訊主管",
+            "zh-Hans": "迟到或缺勤时以 app 传讯给主管",
+            "en": "Message the supervisor in the app when late or absent"
+          },
+          "proposed_correct": false
+        },
+        {
+          "new_id": "email-when-late-or-absent",
+          "text": {
+            "zh-Hant": "遲到或缺勤時以電子郵件通知主管",
+            "zh-Hans": "迟到或缺勤时以电子邮件通知主管",
+            "en": "Email the supervisor when late or absent"
+          },
+          "proposed_correct": false
+        }
+      ],
+      "reason": "三句及三語解說均要求遲到或缺勤時電話聯絡；app 和電子郵件是不同聯絡方式。",
+      "provenance": "人工新賦 ID，不是歷史 ID、用戶審過 ID 或正式判分"
+    }
+  ]
+}

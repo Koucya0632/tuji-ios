@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "scope": "Only rebind existing sidecar scope after proving old to new differences consist solely of specified p1/p2 identifiers and same bytes links; does not expand prior decisions or establish app, listening, timing or rights.",
+  "sidecar_sha256": "d08d7c7bad8e14cc85c60a09c9a145e9b8deee6011a68bd0da5ef96d30fc7f62",
+  "old_scene_sha256": "fa73dfe44fd5d86ff9cb7516151317676da1276871facb16535bf076d3bc998b",
+  "new_scene_sha256": "5628d2bcd2cf336c5e248a858cf0b472640d59d4720508ccfce6231895b21e8d",
+  "link_evidence_sha256": "56a76bc970aace21584a61b90e885ed9b4c8dd7fcc450df18fb3b292b005e5e0",
+  "question_ids": [
+    "au-supermarket-self-checkout.loyalty",
+    "au-supermarket-self-checkout.bagging",
+    "au-supermarket-self-checkout.unexpected",
+    "au-supermarket-self-checkout.bags",
+    "au-supermarket-self-checkout.payment",
+    "au-supermarket-self-checkout.help"
+  ],
+  "unchanged_fields": "all fields except identified phrasing id/audio links",
+  "mobile_44_receipt_sha256": "bec3392345b168522a3a0da4fcec05948bd70eef6059634aa6b54f3a1f89d3f9",
+  "mobile_scope": "44 specific page/platform/version/language items only; not a whole-scene or audio approval"
+}

@@ -1,0 +1,840 @@
+{
+  "scope": "filename search by exact question phrasing ID in scenes-jp-travel-01 and scenes-three-audiences JSON only; parsed exact id/audio_id/job_id and voice, no claim about other naming",
+  "manifest": {
+    "path": "docs/content/scenes-jp-travel-01/media-production-v1/manifest-v2.json",
+    "sha256": "c3ee18b4c2231f74b4acb5030a96be1e4b005981ca9750b347482ae588244beb"
+  },
+  "searched_json_count": 159,
+  "searched_files": [
+    {
+      "path": "docs/content/scenes-jp-travel-01/draft-v2.json",
+      "sha256": "4bd6a55c73fc97d1d599e1cc6ba516557090f4d6ef54cc82c624094223a00c7d"
+    },
+    {
+      "path": "docs/content/scenes-jp-travel-01/draft-v3.json",
+      "sha256": "e921026e2a16ac09e41bcd1ea904ce3e02ba737ee73cf5eb2a6f1760bf9c1658"
+    },
+    {
+      "path": "docs/content/scenes-jp-travel-01/media-production-v1/manifest-v2.json",
+      "sha256": "c3ee18b4c2231f74b4acb5030a96be1e4b005981ca9750b347482ae588244beb"
+    },
+    {
+      "path": "docs/content/scenes-jp-travel-01/draft-v1.json",
+      "sha256": "36e65488ac6037b06902297261866e24c906ab116c5d158b922744bf3f4ba2c7"
+    },
+    {
+      "path": "docs/content/scenes-jp-travel-01/media-production-v1/manifest.json",
+      "sha256": "1cd377107cd53f170aa82fa7410784823e60bd2e58f130788f7585500bbca254"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-titles-leakage-audit-2026-12-16/DO-NOT-SHIP-evidence.json",
+      "sha256": "007e57b547a8d022cb6398ee6623527821ad596af9e685b137924383ac62271f"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v7-2026-12-03/inventory.json",
+      "sha256": "1771fbb932567a0bc1cb2a55c4ef6034f395d84b1705cf37f75204caf83b5911"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v7-2026-12-03/snapshot.json",
+      "sha256": "147bf02231e2fe7fe542cba8e32cee7b0c4570afea843815f16959ea848f9893"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-two-post-jp-patch-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/audio-review-snapshot-2026-12-15/audio-inventory.json",
+      "sha256": "9cf3ada6a29b09402ab7992fd25a351406c9454e9f3abce483a350f2c546f769"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-review/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reveal-live-patch-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-work-2026-12-02/engineering-binding-inventory.json",
+      "sha256": "0cd2c34cac6787573b05b97f46c94f15d0345f533c98ebf83fe9088a95100da8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-two-post-jp-patch-2026-12-03/live-snapshot.json",
+      "sha256": "458692c667e3f5600e12a7001b1fc0c68d2d71c1e50ae913ac2d165fce25a63f"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reveal-live-patch-2026-12-03/live-baseline.json",
+      "sha256": "4dcad2be2c043b38951ba5e53ad3f6d20009a1db38569dff5d401d4a1044adf2"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-222-media-evidence-2026-12-04/DO-NOT-SHIP-evidence.json",
+      "sha256": "4c35efa80952d8829c469e19b53fe20d642278536682a37874a9d5173201abbe"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-work-2026-12-02/review-data-snapshot.json",
+      "sha256": "6443ed5004a7316bf76c27a6bd81760cc689ebf0839585fdf73f04d46fcfed44"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-airport-entry-semantics-audit-2026-12-16/text-snapshot.json",
+      "sha256": "f19897fe46103401ca1cead183bd83e264427d4bc78d05ebc2679be667cc5c81"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/free-offline-size-2026-12-02/snapshot.json",
+      "sha256": "af4bcdd59971c8870cfc1b1dd251cf1def31f81223c6313c468ab197332cd8ae"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-v4-2026-12-02/handoff.json",
+      "sha256": "a2fc19e13a94490b3ba2875ecdb8b847611fc165508c7e2acb8031524d7eee02"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-response-annotations-2026-12-10/DO-NOT-SHIP-airport-bus-test.json",
+      "sha256": "6a842eb3454f8dbe6bd7994ae3fec871d4c47ab7b6464d15af7b85143589e6a1"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v10-2026-12-03/inventory.json",
+      "sha256": "94fc4e7e418b31d4a36de941b8280784a7ea3e4e887676fe84145d3a284e1a53"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v10-2026-12-03/snapshot.json",
+      "sha256": "f8e2c3ad5a7974349e689f81ab2a55ee00f5196e20ff581830022d8ab9f127e8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-partial-scene-2026-12-08/DO-NOT-SHIP-partial-scene.json",
+      "sha256": "dc3b3dd573508b352f1b010c60371ead6a0626253544039d27c6da05a8f2691c"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-field-evidence-v2-2026-12-08/DO-NOT-SHIP-field-evidence.json",
+      "sha256": "49b22000c959d9eb4e527594c9750fecd4c3bcf5bbf588690b7c96a8157a2cba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-field-evidence-v2-2026-12-08/DO-NOT-SHIP-field-evidence-v2.json",
+      "sha256": "1ed1f9fb7ff3edf383c833215132dbf891a7190b31e65ab53be354f401793903"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-titles-summary-working-2026-12-16/working-copy.json",
+      "sha256": "0636d26f2bc696e49aa091a177cf2273114587c32dbf8db0c5d468e3a7a5552b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-titles-summary-working-2026-12-16/source-8766-snapshot.json",
+      "sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-screen-five-wiring-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-02/intake-check.json",
+      "sha256": "3a1a36a5e2d7269906230299f8d43cdbfa0072866bbcbbb5f875857c52347d50"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-screen-five-wiring-2026-12-03/live-snapshot.json",
+      "sha256": "d818e8cdaef233025cb3313774f5cbcd7e98d97b8a096b9f1fc07b38c4698579"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-02/current-api-snapshot.json",
+      "sha256": "d442c2b312f3202a51edd426cc297b8b88dbd4ddffb6cf227d8d7fe08799a829"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-02/original.json",
+      "sha256": "5f04a3098fdfddf5bb6d78b4aad3ed3536e2220c94e39c273166442d8f13e6b2"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-screen-five-wiring-2026-12-03/data.json",
+      "sha256": "afe292c4ba5baf46f42f978766dba9fa078372260f3061c2a36113553dd9fa82"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-review-version-ui-candidate-2026-12-15/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v2-2026-12-02/inventory.json",
+      "sha256": "a3afe96f73ca03c0222d76189bfa9af56cdcb62be7b81a9c01d832d1e481ff2a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v2-2026-12-02/snapshot.json",
+      "sha256": "48a211ec04c7257b663b5ca271c42878c38d0e7fd0a5053236d20703f156e7e4"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/preanswer-unclassified-odd-2026-12-03/inventory.json",
+      "sha256": "ce1ca388603b63b4760b19ac0c996d48dd365103673e792e9c7d4e776881e885"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v8-2026-12-03/inventory.json",
+      "sha256": "82c03c300346e076f72aef7295313800eaac16a8a0f4a2dff991656f66be33ae"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v8-2026-12-03/snapshot.json",
+      "sha256": "68d119405cabd03b2bffcefbe77c35a1ea43d3642972c75d860f54b4c3e61421"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v5-2026-12-02/inventory.json",
+      "sha256": "9864d87b92760d2890ae282153abe9cf5b9b83dbd04682dd9cd1e6907eeceea8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v5-2026-12-02/snapshot.json",
+      "sha256": "839267d1617692361becb0050df649d298f4dd94d7103056c59af220f4cf666a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/engineering-ready-2026-12-02/preview-snapshot.json",
+      "sha256": "1a4588572fd0ed293373f0216e3b543b79d1c913405cdcfd72e0dc7c0a61bc2a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-atlas-expanded-even-2026-12-03/scene-snapshot.json",
+      "sha256": "55f7178994bb2addff49d01c15c3e660cd4a1456be4839d156668dafed75a05b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json",
+      "sha256": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-reviewed-audio-package-v2-2026-12-10/DO-NOT-SHIP-source-audio-manifest.json",
+      "sha256": "ec1bbfc0fdda09d8328f43f7ded8447db63db788feb19f1969d2b13415ce5e7a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v12-2026-12-03/inventory.json",
+      "sha256": "31d2808af66f31af174c0a5180e7b6a68d860c0bd7e9b2a123ecb9a19cee0d46"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v12-2026-12-03/snapshot.json",
+      "sha256": "abfdf964c657edb63ebdb4bbde4bfba5aee65bc3e027d973bffeb8763ff6eea2"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-partial-scene-v2-2026-12-08/DO-NOT-SHIP-partial-scene.json",
+      "sha256": "dc3b3dd573508b352f1b010c60371ead6a0626253544039d27c6da05a8f2691c"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-partial-scene-v2-2026-12-08/DO-NOT-SHIP-partial-scene-v2.json",
+      "sha256": "978d844b2523dcfa5eec3b9115c7ee4dd53a0c415f2b10484793b9b23cf88469"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/nonreview-work-2026-12-02/inventory.json",
+      "sha256": "c51f22bced3f81f90f70f1c265c0a82513f4ec6933991dbdad666b66a7142e33"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/nonreview-work-2026-12-02/snapshot.json",
+      "sha256": "60c1ebe138726be2d2056ed98ec396ae7323cfe658f1b6c07a053c01b535af3a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/preanswer-leak-audit-2026-12-03/inventory.json",
+      "sha256": "8ea93c2835034776f4c412c7b632a767f8afcd90ba4fb5c083e158625c5c84b3"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-screen-five-wiring-v2-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2-2026-12-02/intake-check.json",
+      "sha256": "d96988cfcc1ab305cf627f7dac6f37f1a7cf016421492866d0318e497a6ef782"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/preanswer-leak-audit-2026-12-03/snapshot.json",
+      "sha256": "f3dc4df61d3596d6f4dd714f49a4c3795ab7f67aecc9bf9dd359bbd1c78c17d6"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-v5-candidate-2026-12-10/DO-NOT-SHIP-candidate/DO-NOT-SHIP-airport-bus.json",
+      "sha256": "b3d013009fb37891780b5eadad6a6b27ebf2d812d9a4f7c7d08dde9dc361b519"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-screen-five-wiring-v2-2026-12-03/live-snapshot.json",
+      "sha256": "d818e8cdaef233025cb3313774f5cbcd7e98d97b8a096b9f1fc07b38c4698579"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-screen-five-wiring-v2-2026-12-03/data.json",
+      "sha256": "f0c3605ceada35752afb164ccc40c82dc562e470f2e124e6d8629399a740c1d0"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2-2026-12-02/current-api-snapshot.json",
+      "sha256": "11024e458fa5018127730bab91e54d9e982eab881ad8a2223b9e92822ea8256b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2-2026-12-02/original.json",
+      "sha256": "a1cb6d785bb9428390420421a8e4412363ed886559d289e251043a4ae8f6f3e1"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/visual-36-inventory-2026-12-04/source/18-data.json",
+      "sha256": "5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/audio-selected-provenance-2026-12-04/inventory.json",
+      "sha256": "d2d50dfa76bb8e87921edba94a8a3636a917a2eca689cba7347af6a6aba1bab4"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/remaining-audio-rights-provenance-2026-12-16/provenance.json",
+      "sha256": "b2f1eecf763c391660228eeca2c012bcf8a68507bea004a4675622e0033e4e07"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-partial-scene-v3-2026-12-08/DO-NOT-SHIP-partial-scene.json",
+      "sha256": "dc3b3dd573508b352f1b010c60371ead6a0626253544039d27c6da05a8f2691c"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-atlas-expanded-odd-2026-12-03/inventory.json",
+      "sha256": "63a15a3a692dec0d9018aa93b6323eb1e2546455764e9f50d858036ff426165e"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-partial-scene-v3-2026-12-08/DO-NOT-SHIP-partial-scene-v3.json",
+      "sha256": "bc6c7f4c3bea5fdf1d6ce6e5877995f3854ee34392b19090488bc36ced7be67b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-partial-scene-v3-2026-12-08/DO-NOT-SHIP-partial-scene-v2.json",
+      "sha256": "978d844b2523dcfa5eec3b9115c7ee4dd53a0c415f2b10484793b9b23cf88469"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-atlas-expanded-odd-2026-12-03/snapshot.json",
+      "sha256": "55f7178994bb2addff49d01c15c3e660cd4a1456be4839d156668dafed75a05b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/final-nonreview-2026-12-02/preview-snapshot.json",
+      "sha256": "1d21b9244f8c610fb24a79a793790ff556c3f02c8e2c62be8b8165a5af119032"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-remaining-decisions-2026-12-03/decisions.json",
+      "sha256": "6e10100489709d3e2adf2000d364f02bea64e31e3013c346aa325d2145eceef0"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-reviewed-audio-package-2026-12-10/DO-NOT-SHIP-source-audio-manifest.json",
+      "sha256": "6f70eb0e2543313709e7e47ab638f6dd88017ee7ba193da87a8f2c51b5b09539"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/final-nonreview-2026-12-02/inventory.json",
+      "sha256": "45152b513357f5924105533528441a618a5a44ac2c271eb5d209be69439c6c54"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-reveal-isolated-wiring-2026-12-03/live-snapshot.json",
+      "sha256": "972b820a5b20fb7f485edd77b01a84eeb9c9e2a991e4db92d278799f92e885eb"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/final-nonreview-2026-12-02/snapshot.json",
+      "sha256": "1d21b9244f8c610fb24a79a793790ff556c3f02c8e2c62be8b8165a5af119032"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/final-nonreview-2026-12-02/handoff.json",
+      "sha256": "b6a8ce7c295b460556f926a4ff9737cf3b7d6826d69d840db99cb40bb697c81f"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-reveal-isolated-wiring-2026-12-03/data.json",
+      "sha256": "725a7283c5b0c3007a04fed9037ef1b2b35a976427803a8fbe5db5c85ebce3ea"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/scene-duration-assessment-2026-12-03/snapshot.json",
+      "sha256": "55f7178994bb2addff49d01c15c3e660cd4a1456be4839d156668dafed75a05b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-v3-2026-12-02/handoff.json",
+      "sha256": "a2c044633e3f30314083f1280f3f2cfbc774fce1683dd78d88aa43aa5f7c270b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-four-live-patch-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-four-live-patch-2026-12-03/isolated-data.json",
+      "sha256": "de552d1e6f80fcb3c2b3961c301ed1d0bad813d211f4d25e6a018ea58b92ab9c"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-four-live-patch-2026-12-03/live-baseline.json",
+      "sha256": "f8e2c3ad5a7974349e689f81ab2a55ee00f5196e20ff581830022d8ab9f127e8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-reveal-two-isolated-2026-12-03/live-snapshot.json",
+      "sha256": "4dcad2be2c043b38951ba5e53ad3f6d20009a1db38569dff5d401d4a1044adf2"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-reveal-two-isolated-2026-12-03/data.json",
+      "sha256": "6bd4ec84e9b82b2374c55783ae0cad19f3fc10de63ed6ed0e1a6b82b41d7a0a5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-reveal-two-isolated-v2-2026-12-03/live-snapshot.json",
+      "sha256": "4dcad2be2c043b38951ba5e53ad3f6d20009a1db38569dff5d401d4a1044adf2"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/au-reveal-two-isolated-v2-2026-12-03/data.json",
+      "sha256": "6bd4ec84e9b82b2374c55783ae0cad19f3fc10de63ed6ed0e1a6b82b41d7a0a5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-airport-bus-realistic-v3-2026-12-04/data.json",
+      "sha256": "5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/free-offline-size-v2-2026-12-02/snapshot.json",
+      "sha256": "8519802bad553536bee0239c2fb7f9a7c6809df61b64c33dcc91cc098a65bcc3"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/fast-audio-coverage-2026-12-03/inventory.json",
+      "sha256": "e01e4b7dce5471bb0199bdf4e222a624280f2661bf1490fc7144bee545de0103"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/fast-audio-coverage-2026-12-03/snapshot.json",
+      "sha256": "55f7178994bb2addff49d01c15c3e660cd4a1456be4839d156668dafed75a05b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reviewed-wiring-isolated-v2-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-bus-sign-referents-2026-12-03/candidates.json",
+      "sha256": "3d8e900cfb471990aa65d4d09c6c00132110349167c52113fa5ba49326328b13"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reviewed-wiring-isolated-v2-2026-12-03/isolated-data.json",
+      "sha256": "426257512215d519e07040f27e1531296108cd01f11f09897c28c45e98508b40"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-response-annotations-v2-2026-12-10/DO-NOT-SHIP-airport-bus-test.json",
+      "sha256": "6a842eb3454f8dbe6bd7994ae3fec871d4c47ab7b6464d15af7b85143589e6a1"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-demonstrative-visual-2026-12-03/candidates.json",
+      "sha256": "197f3650f18f76fbc91c4e4ef0268c545fb46c729ce727fa3603d73b03616847"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/ato-direct-search-2026-12-02/interface-before.json",
+      "sha256": "60c1ebe138726be2d2056ed98ec396ae7323cfe658f1b6c07a053c01b535af3a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/ato-direct-search-2026-12-02/interface-after.json",
+      "sha256": "1a4588572fd0ed293373f0216e3b543b79d1c913405cdcfd72e0dc7c0a61bc2a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-source-drafts-2026-12-05/DO-NOT-SHIP-source-drafts.json",
+      "sha256": "10382729b9ada3a205fa606854b9f902afc717a678f79ff5c6a2500251722f03"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-source-drafts-2026-12-05/DO-NOT-SHIP-source-drafts-first.json",
+      "sha256": "ea94d8306897e65353e898102e2e0e2c0a2f2a2fd48e5950e169b193401cf005"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-source-drafts-2026-12-05/DO-NOT-SHIP-source-drafts-second.json",
+      "sha256": "1242c503f032d41cd62b26286a3629aa2355e2acdf17fc25327270cee92e52ab"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/inventory.json",
+      "sha256": "1302b0db422d44aa110a88f02f8a1e6db78c2d0981f4c60217fd65a7b55da9a6"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json",
+      "sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-reviewed-join-2026-12-08/DO-NOT-SHIP-reviewed-join.json",
+      "sha256": "9202c32091986208e8933d1d394581c80721f68ef88c20362dfe08671d42feb7"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-v5-candidate-v2-2026-12-10/DO-NOT-SHIP-candidate/DO-NOT-SHIP-airport-bus.json",
+      "sha256": "55be47a29d117d2c526b221d5918d8a2bf530a11c419dbad6e37cc3bf9253f76"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/original.json",
+      "sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-reviewed-join-2026-12-08/DO-NOT-SHIP-reviewed-join-pre-jp-visual.json",
+      "sha256": "9114f724cf4f5e53977ba5b2ec8bc6b123beb940bab428128f830bc5d1ef64ae"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-222-audio-mapping-2026-12-04/DO-NOT-SHIP-audio-associations.json",
+      "sha256": "ffca54002db94d2bef4550d0a9cde46e00d7212971e1ba393ebb4c7d7434d5ea"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-reviewed-join-2026-12-08/DO-NOT-SHIP-reviewed-join-initial.json",
+      "sha256": "5f23ab220eeb2b5c2b954b37e6078126c1d86edb6142ca73aa8a15fd3a81473a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/airport-bus.json",
+      "sha256": "f0ad1688f70c3512d8bde6ca2ce69fd87d38336c73c2ec1fd4dc14830da0e345"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/atlas-handoff-v3-2026-12-02/handoff.json",
+      "sha256": "356db9c91c743bc5ee229a01eb347de9d00d954143b68a12864c064cb25316ed"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/audio-provenance-followup-2026-12-02/remaining-snapshot.json",
+      "sha256": "af4bcdd59971c8870cfc1b1dd251cf1def31f81223c6313c468ab197332cd8ae"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/audio-provenance-followup-2026-12-02/inventory.json",
+      "sha256": "28ea7980fa6f71ed7ef099352722e1ab83c5fafc10f5abfedf0df77a81597801"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/audio-provenance-followup-2026-12-02/previous-review-v1/inventory.json",
+      "sha256": "c53a9d262bf26f137d8a8c59e88f2b2309d728c3a75dc1e37a579715cb397273"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/audio-provenance-followup-2026-12-02/previous-review-v1/remaining-snapshot.json",
+      "sha256": "af4bcdd59971c8870cfc1b1dd251cf1def31f81223c6313c468ab197332cd8ae"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-bus-source-candidate-2026-12-08/DO-NOT-SHIP-airport-bus-source.json",
+      "sha256": "9a833222d9ba6e5ed325d1e54ddfcbd575e5c6ff2e566d3c0a79e0257d4ffded"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-four-live-backup-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-2026-12-02/inventory.json",
+      "sha256": "de4b28dfafd31a5a429c85e8fc819f9f665f7353272d7c3a3f6b2487389a3e1e"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/request-coverage-2026-12-02/snapshot.json",
+      "sha256": "48a211ec04c7257b663b5ca271c42878c38d0e7fd0a5053236d20703f156e7e4"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v3-2026-12-02/inventory.json",
+      "sha256": "858352979b24ea75d68fd4464758588588344a7780ccba39b9b9743e7b230e76"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-2026-12-02/snapshot.json",
+      "sha256": "11dfc0556646ddfd74f794da145bbaddef02797858b892a495cacf8814caaa27"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v3-2026-12-02/snapshot.json",
+      "sha256": "7325f38babb0e38933ee0008aa643f059a684c64dcea7fec919c72481bc63a41"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v6-2026-12-03/inventory.json",
+      "sha256": "d5514a5ad3c88ff253031053d317a31f2393de8b6d0155dc5edddabe16a533da"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v6-2026-12-03/snapshot.json",
+      "sha256": "a796b317817f0205d2080d1f7717aa0889379867c035046807486d69621b0780"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v11-2026-12-03/inventory.json",
+      "sha256": "9deee9242e83317e53d84976487780f53d76fb8fac66a29f8be06b177949d4b8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-v8-2026-12-03/sidecar.json",
+      "sha256": "aa2ff5a079e9bfb9bf6a93ca3ab956f903dc88dc4ecd30dd535b8fa44806c676"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-03-latest/inventory.json",
+      "sha256": "6c566afc5df7f5835ad77f1e94d08185a4f93f83109efb5a6eb2ebb0cb19332f"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v11-2026-12-03/snapshot.json",
+      "sha256": "de552d1e6f80fcb3c2b3961c301ed1d0bad813d211f4d25e6a018ea58b92ab9c"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-v5-2026-12-02/handoff.json",
+      "sha256": "2aed1c7cee0a16d0c7b5ba88b12693a647f015f585b01e8a1d2c3ce379dfb8c7"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-reviewed-join-v2-2026-12-08/DO-NOT-SHIP-reviewed-join.json",
+      "sha256": "df829d38870c93d058c598ca06cd27c481a953383bf81218f4ad1db61e49d1e9"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-36-field-evidence-2026-12-08/DO-NOT-SHIP-field-evidence.json",
+      "sha256": "49b22000c959d9eb4e527594c9750fecd4c3bcf5bbf588690b7c96a8157a2cba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-03-latest/snapshot.json",
+      "sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-2026-12-02/snapshot.json",
+      "sha256": "1a4588572fd0ed293373f0216e3b543b79d1c913405cdcfd72e0dc7c0a61bc2a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-03-latest/original.json",
+      "sha256": "a712c6d8bfa5a8ce15126dc15db92fc8657193b2a502d2c41eb5cf0d824101c5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/realistic-candidate-handoff-2026-12-04/source/13-data.json",
+      "sha256": "5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-v2-2026-12-02/live-snapshot.json",
+      "sha256": "8519802bad553536bee0239c2fb7f9a7c6809df61b64c33dcc91cc098a65bcc3"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-v2-2026-12-02/handoff.json",
+      "sha256": "a6ab307085b7ab2e3e6c9e200e95c706d6acad4217d12701a8aad0a1e0355468"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/realistic-candidate-handoff-2026-12-04/source/baseline-snapshot.json",
+      "sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-2026-12-02/handoff.json",
+      "sha256": "83170eb0d3709454c8aa79336d4fb56bb8702b07e3bf38adbc5ee2e7bba73e1f"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/product-content-handoff-2026-12-02/live-snapshot.json",
+      "sha256": "af4bcdd59971c8870cfc1b1dd251cf1def31f81223c6313c468ab197332cd8ae"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/accepted-twenty-minutes-2026-12-02/after.json",
+      "sha256": "1d21b9244f8c610fb24a79a793790ff556c3f02c8e2c62be8b8165a5af119032"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-airport-response-fixture-2026-12-10/DO-NOT-SHIP-response-fixture.json",
+      "sha256": "7a35ca70a3390f0ebac8a2e15f824499f889e3fb99ae1e5e21ddb5edfc1ec2d8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/accepted-twenty-minutes-2026-12-02/before.json",
+      "sha256": "11024e458fa5018127730bab91e54d9e982eab881ad8a2223b9e92822ea8256b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/accepted-residence-belongings-2026-12-02/after.json",
+      "sha256": "11024e458fa5018127730bab91e54d9e982eab881ad8a2223b9e92822ea8256b"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/accepted-residence-belongings-2026-12-02/before.json",
+      "sha256": "1a4588572fd0ed293373f0216e3b543b79d1c913405cdcfd72e0dc7c0a61bc2a"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/preanswer-visual-jp-2026-12-03/inventory.json",
+      "sha256": "7f8b6fff35c2fc52c563e767ece00ac1c16dee6191f1bce5481625fb6532aed8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v9-2026-12-03/inventory.json",
+      "sha256": "1389e635b252a76aa0061a483e619c5d07b36572d3b5ebf863d8998b730986ac"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-airport-bus-realistic-v2-2026-12-04/data.json",
+      "sha256": "5cb5921b6ae4e543136537da7436ef44b36676618903b5ae40dceb41e892c648"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/current-34-handoff-2026-12-04/source/32-data.json",
+      "sha256": "5c3ae39033b66ff546c41163c592d8bb8e71d5e073ad7efad1d47941bde0be13"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v9-2026-12-03/snapshot.json",
+      "sha256": "59437a8c0e518bee0c04d9147cfb519848ce54f1eb67b5ef269bf3e22c88687d"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/current-34-handoff-2026-12-04/source/review.json",
+      "sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/realistic-candidate-handoff-2026-12-04/source/baseline-review.json",
+      "sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reveal-travel-counters-2026-12-03/candidates.json",
+      "sha256": "c0b0ee2c17bb1e35019427c6c18a090634ac13ceeee5c8980e101e94d41aba9f"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v4-2026-12-02/inventory.json",
+      "sha256": "60f99670adbf1bab1581f693bef54c727435372f4f0f79c20d6da39aa06984e8"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reviewed-wiring-isolated-2026-12-03/manifest.json",
+      "sha256": "1dcbfc408ba4b5408ceaf24f24d99a282493d9a134d914ef7e2575baaea603ba"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/current-34-handoff-2026-12-04/source/baseline.json",
+      "sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-reviewed-wiring-isolated-2026-12-03/isolated-data.json",
+      "sha256": "426257512215d519e07040f27e1531296108cd01f11f09897c28c45e98508b40"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/user-confirmation-current-v4-2026-12-02/snapshot.json",
+      "sha256": "b0936921da41a5e9821b188c41697be52ea645b6aa5b72795d0a4bfb4e90ca20"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/native-audio-selected-bindings-2026-12-10/DO-NOT-SHIP-audio-selection-bindings.json",
+      "sha256": "1381724fffb32f2ebf6b6b382e661e3fa3b183d1ab81b1c7fe72aa62f96cafce"
+    },
+    {
+      "path": "docs/content/scenes-three-audiences/jp-airport-bus-realistic-2026-12-04/data.json",
+      "sha256": "7d4883efe7dc160d03b8dd79a81e7e26e05ed6ee17c656e3dd62a00bfd0820e4"
+    }
+  ],
+  "items": [
+    {
+      "id": "airport-bus.destination.p2",
+      "text": "行き先はどちらですか。",
+      "tts_input": "行き先はどちらですか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "natural",
+      "bed_file": null,
+      "bed_sha256": null,
+      "selected_sha256": "d631d2b235d595050f1077999b9bf88e4bd3a6a85eedbeb80b4f194f8dcbd186",
+      "manifest_pointer": "/jobs/1",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 17
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.destination.p3",
+      "text": "どちらへ行かれますか。",
+      "tts_input": "どちらへ行かれますか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "1.25x via atempo",
+      "bed_file": "beds/airport-bus.wav",
+      "bed_sha256": "9c99acaac5a707b06141c1d43e38b0d771e7d7cb6d46f11c80ef2b0f35118bdf",
+      "selected_sha256": "391514c082eb40dd01f5e1274b1b49f91ec6b3ec81d5bf4b805924538937225f",
+      "manifest_pointer": "/jobs/2",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 22
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.departure-time.p2",
+      "text": "ご希望の便は何時ですか。",
+      "tts_input": "ご希望の便は何時ですか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "natural",
+      "bed_file": null,
+      "bed_sha256": null,
+      "selected_sha256": "7ffab774fbea3420ce82600f0bc7a3f8b09cc55e9b815fd726ac26b026466b8f",
+      "manifest_pointer": "/jobs/5",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 17
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.departure-time.p3",
+      "text": "何時の便をご利用ですか。",
+      "tts_input": "何時の便をご利用ですか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "1.25x via atempo",
+      "bed_file": "beds/airport-bus.wav",
+      "bed_sha256": "9c99acaac5a707b06141c1d43e38b0d771e7d7cb6d46f11c80ef2b0f35118bdf",
+      "selected_sha256": "ac84294439c0656506d957f6d28452f9aadb54fb8e4d124dda35f2eba8c032e7",
+      "manifest_pointer": "/jobs/6",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 22
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.party-size.p2",
+      "text": "ご乗車は何名様ですか。",
+      "tts_input": "ご乗車は何名様ですか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "natural",
+      "bed_file": null,
+      "bed_sha256": null,
+      "selected_sha256": "bc40d55929c39d6c89355da5f739c3e5bb61118d021797b9458cc9b17cca90ba",
+      "manifest_pointer": "/jobs/9",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 17
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.party-size.p3",
+      "text": "お客様は何名様でしょうか。",
+      "tts_input": "お客様は何名様でしょうか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "1.25x via atempo",
+      "bed_file": "beds/airport-bus.wav",
+      "bed_sha256": "9c99acaac5a707b06141c1d43e38b0d771e7d7cb6d46f11c80ef2b0f35118bdf",
+      "selected_sha256": "9c812fdb587b9f6dfcf705ebfefa239096803caf1e8446b64b33f0c09abd0054",
+      "manifest_pointer": "/jobs/10",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 22
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.one-way.p2",
+      "text": "片道と往復、どちらになさいますか。",
+      "tts_input": "片道と往復、どちらになさいますか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "natural",
+      "bed_file": null,
+      "bed_sha256": null,
+      "selected_sha256": "5eaa64118deefd25bad577817c8dabf870210b0f030308f78f32dd723f4c0a5e",
+      "manifest_pointer": "/jobs/13",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 17
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.one-way.p3",
+      "text": "片道か往復か、どちらですか。",
+      "tts_input": "片道か往復か、どちらですか。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "1.25x via atempo",
+      "bed_file": "beds/airport-bus.wav",
+      "bed_sha256": "9c99acaac5a707b06141c1d43e38b0d771e7d7cb6d46f11c80ef2b0f35118bdf",
+      "selected_sha256": "161d1b71d1f9f27c63de01828e63c3731c59bfe6da6218efbc11eeb6e1b1be82",
+      "manifest_pointer": "/jobs/14",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 22
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.boarding-point.p2",
+      "text": "乗り場は３番です。",
+      "tts_input": "乗り場はさんばんです。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "natural",
+      "bed_file": null,
+      "bed_sha256": null,
+      "selected_sha256": "04247b3b6fb19441499e152694117fbc9f254979230de5725c2a50b758209abc",
+      "manifest_pointer": "/jobs/17",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 17
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.boarding-point.p3",
+      "text": "３番乗り場からご乗車ください。",
+      "tts_input": "さんばん乗り場からご乗車ください。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "1.25x via atempo",
+      "bed_file": "beds/airport-bus.wav",
+      "bed_sha256": "9c99acaac5a707b06141c1d43e38b0d771e7d7cb6d46f11c80ef2b0f35118bdf",
+      "selected_sha256": "33b8d3861eb189e2ce1ac735cd0c00703f93db84653384a48204b9ade99a714c",
+      "manifest_pointer": "/jobs/18",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 22
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.luggage.p2",
+      "text": "大きい荷物はトランクへお願いします。",
+      "tts_input": "大きい荷物はトランクへお願いします。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "natural",
+      "bed_file": null,
+      "bed_sha256": null,
+      "selected_sha256": "06943ed69ea9db33f8ac7ee554d0403f524561449756a98909ca03e169de6db6",
+      "manifest_pointer": "/jobs/21",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 17
+      },
+      "different_voice_accepted_found": false
+    },
+    {
+      "id": "airport-bus.luggage.p3",
+      "text": "大きなお荷物はこちらのトランクにお預けください。",
+      "tts_input": "大きなお荷物はこちらのトランクにお預けください。",
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "review_voice": "ja-JP-Chirp3-HD-Aoede",
+      "speed_target": "1.25x via atempo",
+      "bed_file": "beds/airport-bus.wav",
+      "bed_sha256": "9c99acaac5a707b06141c1d43e38b0d771e7d7cb6d46f11c80ef2b0f35118bdf",
+      "selected_sha256": "855ca716d283f7e4b37963bc7c838f20d80d8d3660d65d01cf187437621bc766",
+      "manifest_pointer": "/jobs/22",
+      "explicit_voice_observations": {
+        "ja-JP-Chirp3-HD-Aoede": 22
+      },
+      "different_voice_accepted_found": false
+    }
+  ]
+}

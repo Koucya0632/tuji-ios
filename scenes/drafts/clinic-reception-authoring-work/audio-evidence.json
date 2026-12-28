@@ -1,0 +1,247 @@
+{
+  "clips": [
+    {
+      "index": 0,
+      "question_id": "clinic-reception.first-visit",
+      "text": "当院は初めてですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.p1.mp3",
+      "working_file": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.first-visit",
+      "text": "こちらのクリニックは初めてですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.p2.mp3",
+      "working_file": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.first-visit",
+      "text": "当院の受診は初めてでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.p3.mp3",
+      "working_file": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd.mp3"
+    },
+    {
+      "question_id": "clinic-reception.first-visit",
+      "type": "response",
+      "text": "初めてです。",
+      "voice": null,
+      "sha256": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.first-visit.response.mp3",
+      "working_file": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "clinic-reception.insurance",
+      "text": "資格確認書を見せてください。",
+      "voice": null,
+      "sha256": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.p1.mp3",
+      "working_file": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.insurance",
+      "text": "資格確認書をお願いします。",
+      "voice": null,
+      "sha256": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.p2.mp3",
+      "working_file": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.insurance",
+      "text": "資格確認書をご提示ください。",
+      "voice": null,
+      "sha256": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.p3.mp3",
+      "working_file": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa.mp3"
+    },
+    {
+      "question_id": "clinic-reception.insurance",
+      "type": "response",
+      "text": "こちらです。",
+      "voice": null,
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.insurance.response.mp3",
+      "working_file": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "clinic-reception.form",
+      "text": "こちらの問診票をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.form.p1.mp3",
+      "working_file": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.form",
+      "text": "問診票に記入をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.form.p2.mp3",
+      "working_file": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.form",
+      "text": "この問診票をお書きください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.form.p3.mp3",
+      "working_file": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2.mp3"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "type": "response",
+      "text": "わかりました。",
+      "voice": null,
+      "sha256": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.form.response.mp3",
+      "working_file": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "clinic-reception.temperature",
+      "text": "体温を測ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.temperature.p1.mp3",
+      "working_file": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.temperature",
+      "text": "こちらで熱を測ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.temperature.p2.mp3",
+      "working_file": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.temperature",
+      "text": "体温測定をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.temperature.p3.mp3",
+      "working_file": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "clinic-reception.wait",
+      "text": "お名前をお呼びするまでお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.wait.p1.mp3",
+      "working_file": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.wait",
+      "text": "名前を呼ばれるまでお待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.wait.p2.mp3",
+      "working_file": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.wait",
+      "text": "お名前をお呼びしますので、お待ちください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.wait.p3.mp3",
+      "working_file": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e.mp3"
+    },
+    {
+      "question_id": "clinic-reception.wait",
+      "type": "response",
+      "text": "わかりました。",
+      "voice": null,
+      "sha256": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.wait.response.mp3",
+      "working_file": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "clinic-reception.payment",
+      "text": "お会計は千円です。",
+      "voice": null,
+      "sha256": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.payment.p1.mp3",
+      "working_file": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.payment",
+      "text": "お支払いは千円になります。",
+      "voice": null,
+      "sha256": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.payment.p2.mp3",
+      "working_file": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.payment",
+      "text": "お会計、千円をお願いします。",
+      "voice": null,
+      "sha256": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.payment.p3.mp3",
+      "working_file": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574.mp3"
+    },
+    {
+      "question_id": "clinic-reception.payment",
+      "type": "response",
+      "text": "千円ですね。",
+      "voice": null,
+      "sha256": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.payment.response.mp3",
+      "working_file": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2.mp3"
+    },
+    {
+      "index": 0,
+      "question_id": "clinic-reception.next",
+      "text": "次回の予約は取りますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.next.p1.mp3",
+      "working_file": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b.mp3"
+    },
+    {
+      "index": 1,
+      "question_id": "clinic-reception.next",
+      "text": "次のご予約をお取りしますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.next.p2.mp3",
+      "working_file": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a.mp3"
+    },
+    {
+      "index": 2,
+      "question_id": "clinic-reception.next",
+      "text": "次回のご予約をなさいますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.next.p3.mp3",
+      "working_file": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8.mp3"
+    },
+    {
+      "question_id": "clinic-reception.next",
+      "type": "response",
+      "text": "お願いします。",
+      "voice": null,
+      "sha256": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+      "source": "scenes-jp-student-01/media-v1/audio/clinic-reception.next.response.mp3",
+      "working_file": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d.mp3"
+    }
+  ]
+}

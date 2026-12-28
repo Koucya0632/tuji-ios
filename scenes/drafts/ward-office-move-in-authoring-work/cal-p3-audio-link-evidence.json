@@ -1,0 +1,51 @@
+{
+  "before_scene_sha256": "491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52",
+  "scene_sha256": "82b2b1c90d8dc55d24f2d42fe3e530af9dad4738acea11bd6541fb6a041285da",
+  "audio_evidence_sha256": "f5727b43f09f270bcd985274a755233b149408a259aedc63f3a28c2add0799a4",
+  "fast_evidence_sha256": "8db6664c4b9ed14ecd136a16714d9e8365c9c0e0c13342caa440c5e09666055b",
+  "entries": [
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "candidate_phrasing_id": "ward-office-move-in.move-01.draft-p3",
+      "text": "転入の届け出でよろしいですか。",
+      "audio_sha256": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+      "source_file": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "candidate_phrasing_id": "ward-office-move-in.move-02.draft-p3",
+      "text": "在留カードをお預かりできますか。",
+      "audio_sha256": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+      "source_file": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "candidate_phrasing_id": "ward-office-move-in.move-03.draft-p3",
+      "text": "新しいご住所をここにお願いします。",
+      "audio_sha256": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+      "source_file": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "candidate_phrasing_id": "ward-office-move-in.move-04.draft-p3",
+      "text": "ご本人が世帯主でよろしいですか。",
+      "audio_sha256": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+      "source_file": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "candidate_phrasing_id": "ward-office-move-in.move-05.draft-p3",
+      "text": "国民健康保険については、あちらでお手続きください。",
+      "audio_sha256": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+      "source_file": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f.mp3"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "candidate_phrasing_id": "ward-office-move-in.move-06.draft-p3",
+      "text": "マイナンバーカードの申請の説明は必要ですか。",
+      "audio_sha256": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+      "source_file": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b.mp3"
+    }
+  ],
+  "limitations": "draft-p3 為未發布 ID 提案；role/speaker 不猜；音檔 bytes 複製不代表 App、權利或進度相容。"
+}

@@ -1,0 +1,27 @@
+{
+  "selection_sha256": "43a0cdb2e5d1d83d006d377bafaa0bdb44dd5a699feddc7ddb339d633e9e4c21",
+  "audio_evidence_sha256": "fe2c58e5e12a4ff8651e42b8ab25fa75b71993d60aa5c2ed1ec82d5ccc045328",
+  "before_scene_sha256": "3c7994bef5add3c3a156c6473ac2db9519fb834ce0163b3b9e126915e4ebc82d",
+  "after_scene_sha256": "b65e4991fdaf4f80382e8dedf159af9c379bb568a3a857eea5a08485b4b10d3d",
+  "records": [
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "index": 0,
+      "candidate_id": "ic-card-top-up.topup-06.draft-p1",
+      "text": "チャージは隣の機械でお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "c45621b7b8d320ce2efd09637b4dd63317fb95085357a13c61ef15bdc0bf1173",
+      "selection_media_id": "ic-card-top-up.topup-06.p1.mp3"
+    },
+    {
+      "question_id": "ic-card-top-up.topup-06",
+      "index": 1,
+      "candidate_id": "ic-card-top-up.topup-06.draft-p2",
+      "text": "入金は隣の機械をご利用ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_sha256": "3d00f2c51ee85bee763fdc5608f524e3c0385bea86594385754407c7708e63d6",
+      "selection_media_id": "ic-card-top-up.topup-06.p2.mp3"
+    }
+  ],
+  "limitations": "ID 為新稿提案，role／speaker 不由檔名推定；原音保留，權利／母語／App 及進度相容未驗。"
+}

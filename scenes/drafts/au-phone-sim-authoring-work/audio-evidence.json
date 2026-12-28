@@ -1,0 +1,244 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:c274beaf57d422f7f9ca6532640ce543c2820679ae16f9c461c50b9c30b524bb",
+      "question_id": "au-phone-sim.plan",
+      "text": "Would you like prepaid or a monthly plan?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p1.mp3",
+      "working_file": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:88cf9573c94349723fb3c288c20b3ce0a763ba75a5ff847c540232789be3331f",
+      "question_id": "au-phone-sim.plan",
+      "text": "Are you after prepaid or a monthly plan?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p2.mp3",
+      "working_file": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:4c422f905deefe53e1cf6b93ac6c6b71d9a009a3332f9a4e7036daf33f409b2b",
+      "question_id": "au-phone-sim.plan",
+      "text": "Do you want a prepaid plan or a monthly plan?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p3-fast-mix.mp3",
+      "working_file": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-phone-sim.plan",
+      "text": "Prepaid, please.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.response.mp3",
+      "working_file": "73158d4e51be560b30bbac5bec199453950d441680b74d32a03428566f249788.mp3",
+      "schema_alias": "au-phone-sim.plan.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:d4cbfa33e001d3a2f2179d20a597f06dc4fb315f1321161e10ec409d430bcfa8",
+      "question_id": "au-phone-sim.data",
+      "text": "How much data do you need?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p1.mp3",
+      "working_file": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:017f49d8d4fcefd1e11212aa82656562cdb744b07043f5845babde817f688a96",
+      "question_id": "au-phone-sim.data",
+      "text": "How much mobile data would you like?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p2.mp3",
+      "working_file": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:13a63707ceb24987ab359b6097027a8287b48512ab4aa699de1b8651f0df8237",
+      "question_id": "au-phone-sim.data",
+      "text": "What amount of data are you after?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p3-fast-mix.mp3",
+      "working_file": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-phone-sim.data",
+      "text": "Twenty gigabytes, please.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.response.mp3",
+      "working_file": "761c7f2ff111cb8c457108087141644de8f6e59a63bb593ceced5c1559bce8af.mp3",
+      "schema_alias": "au-phone-sim.data.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:db75be29dad5a1d2297eeecdc693a41c9952f35c138f38c746f29161c7b9c937",
+      "question_id": "au-phone-sim.identity",
+      "text": "May I see your ID, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p1.mp3",
+      "working_file": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5f61686e711b0d9e71c532daed68e26e9b38b1a147f6c7be46a2a372ea9e32ef",
+      "question_id": "au-phone-sim.identity",
+      "text": "Could you show me some ID?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p2.mp3",
+      "working_file": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:da19e50b4e16049cfda20d23eee041935307821ec4a7376ed5427951ef02be9e",
+      "question_id": "au-phone-sim.identity",
+      "text": "Can I check your identification?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p3-fast-mix.mp3",
+      "working_file": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-phone-sim.identity",
+      "text": "Here’s my passport.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.response.mp3",
+      "working_file": "a8ccb3a188505c11002e0dc27a5c979a3ac1794a9beb92d604c6d172b9e330ee.mp3",
+      "schema_alias": "au-phone-sim.identity.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:94ffc42bfc7eb88269e0bd3429322fe3a717569ae3147470f58420d47271b03d",
+      "question_id": "au-phone-sim.number",
+      "text": "Would you like to keep your current number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p1.mp3",
+      "working_file": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:5e1ccb6f769f6322f11fd6b073f0b42746f72aa8f8f8613d370d38721a6e32f8",
+      "question_id": "au-phone-sim.number",
+      "text": "Do you want to keep your existing number?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p2.mp3",
+      "working_file": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:f8036fc50d7e682a08683564bc8daf8963366aac82ca054b0cfeee207f757dd9",
+      "question_id": "au-phone-sim.number",
+      "text": "Would you like to bring your current number across?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p3-fast-mix.mp3",
+      "working_file": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-phone-sim.number",
+      "text": "I’d like a new number.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.response.mp3",
+      "working_file": "2c280d80a33f5e5fd06a4aa496d565d728bc45b885f88bb69288b59d6e69a59b.mp3",
+      "schema_alias": "au-phone-sim.number.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fbd086377b8c156c320759a0ea37c171d80d26966f97188275432d42171e274c",
+      "question_id": "au-phone-sim.recharge",
+      "text": "You can recharge through our app.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p1.mp3",
+      "working_file": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:73363c89bfbcd35654318d4e36a990a3ac58b867223d22cb9ef02e5540ebad75",
+      "question_id": "au-phone-sim.recharge",
+      "text": "You can top up using our app.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p2.mp3",
+      "working_file": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:97567e0aee173f407f85c716f98ca086405067673d57ec4de5515747a24d9b55",
+      "question_id": "au-phone-sim.recharge",
+      "text": "You can use our app to recharge.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p3-fast-mix.mp3",
+      "working_file": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-phone-sim.recharge",
+      "text": "Okay, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.response.mp3",
+      "working_file": "6240bb89bb7da873f59d73a3d4aabf4d2229685568b0429bddc06402b4ce8214.mp3",
+      "schema_alias": "au-phone-sim.recharge.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:fa307e2a55639434be3a54f602486833c755b3cebd8ca6e5a813242cbeff9074",
+      "question_id": "au-phone-sim.activation",
+      "text": "I’ll activate the SIM for you now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p1.mp3",
+      "working_file": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:c3755a0d86522a2e27e5870e700afd671272d7c8a4cf34eac947b6404455aac7",
+      "question_id": "au-phone-sim.activation",
+      "text": "I’ll activate your SIM now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p2.mp3",
+      "working_file": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:4e3fd0cc2fec9b30387625d46899769fa99904be869dca656c4e79efc165d59f",
+      "question_id": "au-phone-sim.activation",
+      "text": "I’m going to activate your SIM now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p3-fast-mix.mp3",
+      "working_file": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-phone-sim.activation",
+      "text": "Thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.response.mp3",
+      "working_file": "c3fa91479ac5f491b7a6afc2fefa694b065ded9259bc83c54838a51e9692eeac.mp3",
+      "schema_alias": "au-phone-sim.activation.response.mp3"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "user_accepted_specified_dry_candidates_only",
+  "releaseable": false,
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "interactive_manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "limitations": [
+    "p3 mix pending",
+    "native language review pending",
+    "rights pending",
+    "formal schema and integration pending",
+    "previous accepted original voice scope preserved; no replacement performed"
+  ],
+  "items": [
+    {
+      "id": "clinic-reception.first-visit.p2",
+      "question_id": "clinic-reception.first-visit",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/clinic-reception.first-visit.p2.new-kore.mp3",
+      "audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "review_item_source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47"
+    },
+    {
+      "id": "clinic-reception.first-visit.p3",
+      "question_id": "clinic-reception.first-visit",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/clinic-reception.first-visit.p3.new-kore.mp3",
+      "audio_sha256": "0bddcb2b6d9e3ad3a399aa45d9c21429f51061bee4b5f3711fb6e6a963ef903e",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "review_item_source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47"
+    },
+    {
+      "id": "clinic-reception.form.p2",
+      "question_id": "clinic-reception.form",
+      "phrasing": "p2",
+      "audio": "review-voice-candidates-2026-12-17/audio/clinic-reception.form.p2.new-kore.mp3",
+      "audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "review_item_source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47"
+    },
+    {
+      "id": "clinic-reception.form.p3",
+      "question_id": "clinic-reception.form",
+      "phrasing": "p3",
+      "audio": "review-voice-candidates-2026-12-17/audio/clinic-reception.form.p3.new-kore.mp3",
+      "audio_sha256": "3b9f848aa05fc3b11c6a051103cd40611833d7219c3c42a655c5f1100e6e2a54",
+      "package_manifest": "review-voice-candidates-2026-12-17/manifest.json",
+      "package_manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+      "review_item_source_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47"
+    }
+  ]
+}

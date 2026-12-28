@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跳過題目後的進度</title><style>body{font:16px/1.7 system-ui,sans-serif;background:#f2f7f5;color:#183b31;margin:0}main{max-width:820px;margin:auto;padding:1.2rem}section{background:#fff;border-radius:12px;padding:1.2rem;margin:1rem 0}label{display:block;margin:.7rem 0}textarea{width:100%;box-sizing:border-box;font:inherit}button{font:inherit;padding:.65rem 1rem}small{color:#38584f}</style></head><body><main>
+<h1>跳過題目後如何繼續</h1><section><p>這是新的產品流程選擇，不需要重新審查已採用的文案或母語結果。海灘安全題的既定要求不變：跳過後立即顯示安全提示、不把跳過當作答對，也不洩露正答。</p><p>選擇僅作規劃，尚未在 App 實作；具體畫面、跨裝置及資料保存仍需驗證。</p></section>
+<section><h2>選擇方案</h2><fieldset><legend>跳過後的安排</legend>
+<label><input type="radio" name="choice" value="later"> <strong>建議：先完成其他題，下次再練略過的題</strong><br>本次可繼續其他題；略過題不計完成，本次不標整場完成。若最後一題被略過，先顯示安全提示，再結束本次，略過題留待下次。</label>
+<label><input type="radio" name="choice" value="repeat"> <strong>本次其他題之後，再回到略過的題</strong><br>先完成其他題，然後回到略過題；若最後一題被略過，先顯示安全提示，之後回到該題。可以結束本次而不完成，避免被困住；尚未完成的題留待下次。</label>
+<label><input type="radio" name="choice" value="other"> <strong>其他安排</strong>（請在下方說明）</label>
+</fieldset><p>不論選哪一案，都不把略過算答對，也不為此扣除既有權益。若顯示提示後中斷：在進度尚未確實保存時，重新進入仍須能安全回到未完成題目；具體跨裝置與儲存失敗的呈現由工程驗證。</p>
+<label for="note">意見或其他方案</label><textarea id="note" rows="5"></textarea><p><button type="button" id="save">儲存本頁選擇</button> <button type="button" id="export">匯出 JSON</button></p><p id="status" role="status" aria-live="polite"></p><small>選擇儲存在此瀏覽器的本頁專用空間；匯出檔需自行交回，不會自動傳送。清除瀏覽器資料可能刪除本頁選擇。</small></section>
+</main><script>
+'use strict';
+const KEY='tuji.skip-progress-review.2026-12-20.v1';const LOCK=KEY+'.save';const note=document.getElementById('note');const status=document.getElementById('status');let snapshot=null;let saveBlocked=false;let dirty=false;
+function current(){return {schema:1,page:'skip-progress-review-2026-12-20-v1',choice:document.querySelector('input[name="choice"]:checked')?.value||null,note:note.value};}
+function validate(value){if(!value.choice){status.textContent='請先選擇方案。';return false}if(value.choice==='other'&&!value.note.trim()){status.textContent='請填寫其他安排後再儲存或匯出。';note.focus();return false}return true}
+function validStored(v){return v&&typeof v==='object'&&!Array.isArray(v)&&v.schema===1&&v.page==='skip-progress-review-2026-12-20-v1'&&['later','repeat','other'].includes(v.choice)&&typeof v.note==='string'&&(v.choice!=='other'||v.note.trim().length>0)&&Object.keys(v).every(k=>['schema','page','choice','note'].includes(k));}
+try {snapshot=localStorage.getItem(KEY);if(snapshot!==null){const saved=JSON.parse(snapshot);if(!validStored(saved))throw Error('invalid stored data');document.querySelector('input[value="'+saved.choice+'"]').checked=true;note.value=saved.note;status.textContent='已載入本頁先前儲存的選擇。'}} catch(e){saveBlocked=true;status.textContent='本頁原有資料無法讀取或格式不符；為保護資料，暫停覆寫，仍可匯出。'}
+document.querySelectorAll('input[name="choice"],textarea').forEach(el=>el.addEventListener('input',()=>{dirty=true}));
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+document.getElementById('save').addEventListener('click',async()=>{if(saveBlocked){status.textContent='原有資料無法確認，已禁止覆寫；仍可匯出。';return}if(!navigator.locks?.request){status.textContent='此瀏覽器不支援安全防衝突儲存；未覆寫，請匯出。';return}try{await navigator.locks.request(LOCK,async()=>{const latest=localStorage.getItem(KEY);if(latest!==snapshot){saveBlocked=true;status.textContent='本頁資料已由其他分頁變更；未覆寫，請先匯出目前選擇。';return}const v=current();if(!validate(v))return;const encoded=JSON.stringify(v);localStorage.setItem(KEY,encoded);snapshot=encoded;dirty=JSON.stringify(current())!==encoded;status.textContent=dirty?'已儲存先前內容，畫面仍有未儲存修改。':'已儲存在本瀏覽器；尚未傳送。'})}catch(e){saveBlocked=true;status.textContent='無法安全儲存，未繼續覆寫；請匯出 JSON。'}});
+document.getElementById('export').addEventListener('click',()=>{const v=current();if(!validate(v))return;const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='skip-progress-review-2026-12-20.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='已建立匯出檔；請自行交回，沒有自動傳送。'});
+</script></body></html>

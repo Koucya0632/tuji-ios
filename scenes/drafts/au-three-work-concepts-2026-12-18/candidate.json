@@ -1,0 +1,679 @@
+{
+  "releaseable": false,
+  "scope": "text candidates only, no formal IDs/wordIds; not published",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "snapshot_total": 1469,
+  "method": "casefold substring of id,word,chinese; bounded terms; not full synonym or database coverage",
+  "matches": {
+    "do not disturb": [],
+    "disturb": [],
+    "superannuation fund": [],
+    "super fund": [],
+    "superannuation": [
+      {
+        "id": "superannuation",
+        "word": "superannuation",
+        "chinese": "退休金"
+      }
+    ],
+    "activate": [],
+    "activation": [],
+    "請勿打擾": [],
+    "退休金": [
+      {
+        "id": "superannuation",
+        "word": "superannuation",
+        "chinese": "退休金"
+      }
+    ],
+    "啟用": []
+  },
+  "items": [
+    {
+      "key": "do-not-disturb-sign",
+      "scene_question": "au-hotel-housekeeping-shift.dnd",
+      "english": "do not disturb sign",
+      "part_of_speech": "noun phrase",
+      "japanese": "お休み中の札",
+      "reading": "おやすみちゅうのふだ",
+      "reading_segments": [
+        {
+          "text": "お休み中",
+          "reading": "おやすみちゅう"
+        },
+        {
+          "text": "の",
+          "reading": null
+        },
+        {
+          "text": "札",
+          "reading": "ふだ"
+        }
+      ],
+      "meaning_zh_Hant": "旅客用來表示暫時不希望被打擾的標示。",
+      "meaning_ja": "宿泊者が今は邪魔されたくないことを示す札。",
+      "sources": [
+        "https://www.collinsdictionary.com/dictionary/english/do-not-disturb-sign"
+      ],
+      "note": "標示內容和位置依旅館不同；不推定房內有人或一定可進房。",
+      "examples": [
+        {
+          "en": "The sign is on the door.",
+          "ja": "札はドアにあります。",
+          "zh-Hant": "標示在門上。",
+          "en_spans": [
+            {
+              "text": "The ",
+              "clickable": false
+            },
+            {
+              "text": "sign",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "標示",
+                "ja": "札",
+                "en": "sign"
+              }
+            },
+            {
+              "text": " is on the ",
+              "clickable": false
+            },
+            {
+              "text": "door",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "門",
+                "ja": "ドア",
+                "en": "door"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "札",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "標示",
+                "ja": "札",
+                "en": "sign"
+              },
+              "reading": "ふだ"
+            },
+            {
+              "text": "は",
+              "clickable": false,
+              "reading": "は"
+            },
+            {
+              "text": "ドア",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "門",
+                "ja": "ドア",
+                "en": "door"
+              },
+              "reading": "ドア"
+            },
+            {
+              "text": "にあります。",
+              "clickable": false,
+              "reading": "にあります。"
+            }
+          ]
+        },
+        {
+          "en": "Please check the do not disturb sign before entering.",
+          "ja": "入る前にお休み中の札を確認してください。",
+          "zh-Hant": "進入前請確認請勿打擾標示。",
+          "en_spans": [
+            {
+              "text": "Please ",
+              "clickable": false
+            },
+            {
+              "text": "check",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              }
+            },
+            {
+              "text": " the ",
+              "clickable": false
+            },
+            {
+              "text": "do not disturb sign",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "請勿打擾標示",
+                "ja": "お休み中の札",
+                "en": "do not disturb sign"
+              }
+            },
+            {
+              "text": " before ",
+              "clickable": false
+            },
+            {
+              "text": "entering",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "進入",
+                "ja": "入る",
+                "en": "entering"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "入る",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "進入",
+                "ja": "入る",
+                "en": "enter"
+              },
+              "reading": "はいる"
+            },
+            {
+              "text": "前に",
+              "clickable": false,
+              "reading": "まえに"
+            },
+            {
+              "text": "お休み中",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "請勿打擾中",
+                "ja": "お休み中",
+                "en": "do not disturb"
+              },
+              "reading": "おやすみちゅう"
+            },
+            {
+              "text": "の",
+              "clickable": false,
+              "reading": "の"
+            },
+            {
+              "text": "札",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "標示",
+                "ja": "札",
+                "en": "sign"
+              },
+              "reading": "ふだ"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "確認",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              },
+              "reading": "かくにん"
+            },
+            {
+              "text": "してください。",
+              "clickable": false,
+              "reading": "してください。"
+            }
+          ]
+        }
+      ],
+      "scene_sha256": "7da5e9c4d0f4f3788cad5edae1a9e5143e74e795ef88ad650346e5982f48e888",
+      "source_phrasings": [
+        "Skip any room with a Do not disturb sign.",
+        "Leave rooms with a Do not disturb sign for now.",
+        "If the Do not disturb sign is up, skip that room."
+      ],
+      "ipa": null,
+      "ipa_scope": "not verified; Australian pronunciation not certified",
+      "cefr": "unreviewed",
+      "status": "draft_pending_independent_native_review",
+      "timing": "post-answer only candidate; actual UI and skip timing unverified"
+    },
+    {
+      "key": "superannuation-fund",
+      "scene_question": "au-onboarding-paperwork.super",
+      "english": "superannuation fund",
+      "part_of_speech": "noun phrase",
+      "japanese": "退職年金基金",
+      "reading": "たいしょくねんきんききん",
+      "reading_segments": [
+        {
+          "text": "退職年金基金",
+          "reading": "たいしょくねんきんききん"
+        }
+      ],
+      "meaning_zh_Hant": "澳洲 super 制度中持有並投資退休儲蓄的基金。",
+      "meaning_ja": "オーストラリアの退職年金制度で積立金を管理・運用する基金。",
+      "sources": [
+        "https://moneysmart.gov.au/how-super-works/superannuation-explained"
+      ],
+      "note": "基金與制度、個別帳戶並非完全相同；題目的 fund/account 問法同義性待母語及內容審查。",
+      "examples": [
+        {
+          "en": "Check your super fund.",
+          "ja": "退職年金基金を確認してください。",
+          "zh-Hant": "請確認你的退休金基金。",
+          "en_spans": [
+            {
+              "text": "Check",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              }
+            },
+            {
+              "text": " your ",
+              "clickable": false
+            },
+            {
+              "text": "super fund",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退休金基金",
+                "ja": "退職年金基金",
+                "en": "super fund"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "退職年金基金",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退休金基金",
+                "ja": "退職年金基金",
+                "en": "super fund"
+              },
+              "reading": "たいしょくねんきんききん"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "確認",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "確認",
+                "ja": "確認する",
+                "en": "check"
+              },
+              "reading": "かくにん"
+            },
+            {
+              "text": "してください。",
+              "clickable": false,
+              "reading": "してください。"
+            }
+          ]
+        },
+        {
+          "en": "My super fund invests my savings.",
+          "ja": "私の退職年金基金は私の積立金を運用します。",
+          "zh-Hant": "我的退休金基金會投資我的積蓄。",
+          "en_spans": [
+            {
+              "text": "My ",
+              "clickable": false
+            },
+            {
+              "text": "super fund",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "退休金基金",
+                "ja": "退職年金基金",
+                "en": "super fund"
+              }
+            },
+            {
+              "text": " ",
+              "clickable": false
+            },
+            {
+              "text": "invests",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "投資",
+                "ja": "運用する",
+                "en": "invests"
+              }
+            },
+            {
+              "text": " my ",
+              "clickable": false
+            },
+            {
+              "text": "savings",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "積蓄",
+                "ja": "積立金",
+                "en": "savings"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "私",
+              "clickable": true,
+              "reading": "わたし",
+              "gloss": {
+                "zh-Hant": "我",
+                "ja": "私",
+                "en": "I / me"
+              }
+            },
+            {
+              "text": "の",
+              "clickable": false,
+              "reading": "の"
+            },
+            {
+              "text": "退職年金基金",
+              "clickable": true,
+              "reading": "たいしょくねんきんききん",
+              "gloss": {
+                "zh-Hant": "退休金基金",
+                "ja": "退職年金基金",
+                "en": "super fund"
+              }
+            },
+            {
+              "text": "は",
+              "clickable": false,
+              "reading": "は"
+            },
+            {
+              "text": "私",
+              "clickable": true,
+              "reading": "わたし",
+              "gloss": {
+                "zh-Hant": "我",
+                "ja": "私",
+                "en": "I / me"
+              }
+            },
+            {
+              "text": "の",
+              "clickable": false,
+              "reading": "の"
+            },
+            {
+              "text": "積立金",
+              "clickable": true,
+              "reading": "つみたてきん",
+              "gloss": {
+                "zh-Hant": "積蓄",
+                "ja": "積立金",
+                "en": "savings"
+              }
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "運用",
+              "clickable": true,
+              "reading": "うんよう",
+              "gloss": {
+                "zh-Hant": "投資運用",
+                "ja": "運用する",
+                "en": "invest"
+              }
+            },
+            {
+              "text": "します。",
+              "clickable": false,
+              "reading": "します。"
+            }
+          ]
+        }
+      ],
+      "scene_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+      "source_phrasings": [
+        "Do you have a super fund?",
+        "Have you got a superannuation fund?",
+        "Do you already have a super account?"
+      ],
+      "ipa": null,
+      "ipa_scope": "not verified; Australian pronunciation not certified",
+      "cefr": "unreviewed",
+      "status": "draft_pending_independent_native_review",
+      "timing": "post-answer only candidate; actual UI and skip timing unverified"
+    },
+    {
+      "key": "activate",
+      "scene_question": "au-phone-sim.activation",
+      "english": "activate",
+      "part_of_speech": "verb",
+      "japanese": "有効にする",
+      "reading": "ゆうこうにする",
+      "reading_segments": [
+        {
+          "text": "有効",
+          "reading": "ゆうこう"
+        },
+        {
+          "text": "にする",
+          "reading": null
+        }
+      ],
+      "meaning_zh_Hant": "啟用：使設備、服務或功能開始運作。",
+      "meaning_ja": "機器やサービス、機能を使える状態にする。",
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/activate"
+      ],
+      "note": "員工說將啟用不證服務已啟用；顯示狀態需另驗。",
+      "examples": [
+        {
+          "en": "Activate the card.",
+          "ja": "カードを有効にしてください。",
+          "zh-Hant": "請啟用卡片。",
+          "en_spans": [
+            {
+              "text": "Activate",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "啟用",
+                "ja": "有効にする",
+                "en": "activate"
+              }
+            },
+            {
+              "text": " the ",
+              "clickable": false
+            },
+            {
+              "text": "card",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "卡片",
+                "ja": "カード",
+                "en": "card"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "カード",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "卡片",
+                "ja": "カード",
+                "en": "card"
+              },
+              "reading": "カード"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "有効",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "啟用",
+                "ja": "有効",
+                "en": "active"
+              },
+              "reading": "ゆうこう"
+            },
+            {
+              "text": "にしてください。",
+              "clickable": false,
+              "reading": "にしてください。"
+            }
+          ]
+        },
+        {
+          "en": "The staff will activate your SIM.",
+          "ja": "店員がSIMを有効にします。",
+          "zh-Hant": "店員會啟用你的 SIM 卡。",
+          "en_spans": [
+            {
+              "text": "The ",
+              "clickable": false
+            },
+            {
+              "text": "staff",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "店員",
+                "ja": "店員",
+                "en": "staff"
+              }
+            },
+            {
+              "text": " will ",
+              "clickable": false
+            },
+            {
+              "text": "activate",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "啟用",
+                "ja": "有効にする",
+                "en": "activate"
+              }
+            },
+            {
+              "text": " your ",
+              "clickable": false
+            },
+            {
+              "text": "SIM",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "SIM 卡",
+                "ja": "SIM",
+                "en": "SIM"
+              }
+            },
+            {
+              "text": ".",
+              "clickable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "店員",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "店員",
+                "ja": "店員",
+                "en": "staff"
+              },
+              "reading": "てんいん"
+            },
+            {
+              "text": "が",
+              "clickable": false,
+              "reading": "が"
+            },
+            {
+              "text": "SIM",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "SIM 卡",
+                "ja": "SIM",
+                "en": "SIM"
+              },
+              "reading": "シム"
+            },
+            {
+              "text": "を",
+              "clickable": false,
+              "reading": "を"
+            },
+            {
+              "text": "有効",
+              "clickable": true,
+              "gloss": {
+                "zh-Hant": "啟用",
+                "ja": "有効",
+                "en": "active"
+              },
+              "reading": "ゆうこう"
+            },
+            {
+              "text": "にします。",
+              "clickable": false,
+              "reading": "にします。"
+            }
+          ]
+        }
+      ],
+      "scene_sha256": "0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa",
+      "source_phrasings": [
+        "I’ll activate the SIM for you now.",
+        "I’ll activate your SIM now.",
+        "I’m going to activate your SIM now."
+      ],
+      "ipa": null,
+      "ipa_scope": "not verified; Australian pronunciation not certified",
+      "cefr": "unreviewed",
+      "status": "draft_pending_independent_native_review",
+      "timing": "post-answer only candidate; actual UI and skip timing unverified"
+    }
+  ]
+}

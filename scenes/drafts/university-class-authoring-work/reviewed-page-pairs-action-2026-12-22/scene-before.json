@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 4,
+  "id": "university-class",
+  "revision": 1,
+  "destination": "japan",
+  "audience": {
+    "also": null,
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "university-class.roll-call",
+      "goal": {
+        "en": "Your name is Lin.",
+        "zh-Hans": "你是林同学。",
+        "zh-Hant": "你是林同學。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Check whether Lin is present",
+            "zh-Hans": "确认林是否在场",
+            "zh-Hant": "確認林是否在場"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask Lin to submit homework",
+            "zh-Hans": "请林交作业",
+            "zh-Hant": "請林交作業"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask where Lin lives",
+            "zh-Hans": "问林住在哪里",
+            "zh-Hant": "問林住哪裡"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "林さん、いますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.roll-call.draft-p1",
+          "audio": "university-class.roll-call.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "林さん、出席していますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.roll-call.draft-p2",
+          "audio": "university-class.roll-call.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "林さん、来ていますか。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.roll-call.draft-p3",
+          "audio": "university-class.roll-call.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "teacher"
+        }
+      ],
+      "response": {
+        "text": "はい、います。",
+        "audio": "university-class.roll-call.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "聽到自己名字時回應在。",
+        "zh-Hans": "听到自己名字时回应在。",
+        "en": "Answer when your name is called."
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-class.handouts",
+      "goal": {
+        "en": "You sit in the middle of a row, holding handouts.",
+        "zh-Hans": "你坐在一排学生中间，手上拿着讲义。",
+        "zh-Hant": "你坐在一排學生中間，手上拿著講義。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Pass the handouts back",
+            "zh-Hans": "讲义往后传",
+            "zh-Hant": "講義往後傳"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Return them to the front",
+            "zh-Hans": "讲义交回前面",
+            "zh-Hant": "講義交回前面"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Put them in your bag",
+            "zh-Hans": "把讲义收进包里",
+            "zh-Hant": "把講義收進包裡"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "プリントを後ろに回してください。",
+          "id": "university-class.handouts.p1",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-class.handouts.p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "このプリントを後ろの人に回してください。",
+          "id": "university-class.handouts.p2",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-class.handouts.p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "講義のプリントを後ろへ回してください。",
+          "id": "university-class.handouts.p3",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "audio": "university-class.handouts.p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "teacher"
+        }
+      ],
+      "explanation": {
+        "en": "Pass the handouts to the people behind you.",
+        "zh-Hans": "讲义向后传。",
+        "zh-Hant": "講義往後傳。"
+      },
+      "response": {
+        "action": {
+          "en": "Pass the handouts to the student behind you.",
+          "zh-Hans": "把讲义传给后方的同学。",
+          "zh-Hant": "把講義傳給後方的同學。"
+        }
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-class.page",
+      "goal": {
+        "en": "Your textbook is closed.",
+        "zh-Hans": "你的课本合着。",
+        "zh-Hant": "你的課本合著。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Open page twelve",
+            "zh-Hans": "打开第十二页",
+            "zh-Hant": "翻開第十二頁"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Open page two",
+            "zh-Hans": "打开第二页",
+            "zh-Hant": "翻開第二頁"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Open page twenty",
+            "zh-Hans": "打开第二十页",
+            "zh-Hant": "翻開第二十頁"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "十二ページを開いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.page.draft-p1",
+          "audio": "university-class.page.draft-p1.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "十二ページを開けてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.page.draft-p2",
+          "audio": "university-class.page.draft-p2.mp3",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "教科書の十二ページを開きましょう。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.page.draft-p3",
+          "audio": "university-class.page.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "speaker": "teacher"
+        }
+      ],
+      "response": {
+        "text": ""
+      },
+      "explanation": {
+        "zh-Hant": "翻到第十二頁。",
+        "zh-Hans": "翻到第十二页。",
+        "en": "Open to page twelve."
+      },
+      "kind": "listening",
+      "wordIds": [
+        "textbook"
+      ]
+    },
+    {
+      "id": "university-class.pairs",
+      "goal": {
+        "en": "The teacher is about to arrange an activity.",
+        "zh-Hans": "老师准备安排课堂活动。",
+        "zh-Hant": "老師準備安排課堂活動。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Work in pairs",
+            "zh-Hans": "两人一组",
+            "zh-Hant": "兩人一組"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Work in threes",
+            "zh-Hans": "三人一组",
+            "zh-Hant": "三人一組"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Work alone",
+            "zh-Hans": "各自完成",
+            "zh-Hant": "各自完成"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "二人一組になってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.pairs.draft-p1",
+          "audio": "university-class.pairs.draft-p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "二人ずつ組んでください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.pairs.draft-p2",
+          "audio": "university-class.pairs.draft-p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "二人でペアを作ってください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.pairs.draft-p3",
+          "audio": "university-class.pairs.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "teacher"
+        }
+      ],
+      "response": {
+        "text": ""
+      },
+      "explanation": {
+        "zh-Hant": "兩人一組。",
+        "zh-Hans": "两人一组。",
+        "en": "Work in pairs."
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-class.submission",
+      "goal": {
+        "en": "You are preparing to submit a report; listen for the deadline and submission method.",
+        "zh-Hans": "你准备提交报告；请听截止时间和渠道。",
+        "zh-Hant": "你準備提交報告；請聽截止時間與管道。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Submit through the portal by Friday 5 p.m.",
+            "zh-Hans": "周五下午五点前交到 portal",
+            "zh-Hant": "週五下午五點前交到 portal"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Email by Thursday 5 p.m.",
+            "zh-Hans": "周四下午五点前发邮件",
+            "zh-Hant": "週四下午五點前寄 email"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Hand in paper by Friday 5 a.m.",
+            "zh-Hans": "周五早上五点交纸本",
+            "zh-Hant": "週五早上五點交紙本"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "レポートは金曜日の午後五時までにポータルに出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.submission.draft-p1",
+          "audio": "university-class.submission.draft-p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "金曜の午後五時までにポータルからレポートを提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.submission.draft-p2",
+          "audio": "university-class.submission.draft-p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "レポートをポータルで金曜日の午後五時までに提出してください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.submission.draft-p3",
+          "audio": "university-class.submission.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "teacher"
+        }
+      ],
+      "response": {
+        "text": "金曜日の午後五時までにポータルですね。",
+        "audio": "university-class.submission.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "在 portal 於週五下午五點前交報告。",
+        "zh-Hans": "在 portal 于周五下午五点前交报告。",
+        "en": "Submit the report through the portal by Friday at 5 p.m."
+      },
+      "kind": "listening"
+    },
+    {
+      "id": "university-class.questions",
+      "goal": {
+        "en": "You have a question for the teacher.",
+        "zh-Hans": "你有一个想问老师的问题。",
+        "zh-Hant": "你有一個想問老師的問題。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "en": "Ask after class",
+            "zh-Hans": "课后提问",
+            "zh-Hant": "課後提問"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask now",
+            "zh-Hans": "现在提问",
+            "zh-Hant": "現在提問"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Do not ask questions",
+            "zh-Hans": "不可提问",
+            "zh-Hant": "不可提問"
+          }
+        }
+      ],
+      "phrasings": [
+        {
+          "text": "質問は授業の後でお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.questions.draft-p1",
+          "audio": "university-class.questions.draft-p1.mp3",
+          "role": "first",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "質問は授業が終わってから聞いてください。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.questions.draft-p2",
+          "audio": "university-class.questions.draft-p2.mp3",
+          "role": "review",
+          "speed": "normal",
+          "ambience": false,
+          "speaker": "teacher"
+        },
+        {
+          "text": "質問があれば、授業後にお願いします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "id": "university-class.questions.draft-p3",
+          "audio": "university-class.questions.draft-p3.mp3",
+          "speed": "fast",
+          "ambience": true,
+          "role": "review",
+          "speaker": "teacher"
+        }
+      ],
+      "response": {
+        "text": "わかりました。",
+        "audio": "university-class.questions.response.mp3",
+        "voice": "ja-JP-Chirp3-HD-Kore"
+      },
+      "explanation": {
+        "zh-Hant": "有問題課後再問。",
+        "zh-Hans": "有问题课后再问。",
+        "en": "Ask questions after class."
+      },
+      "kind": "listening"
+    }
+  ],
+  "title": {
+    "zh-Hant": "大學課堂",
+    "zh-Hans": "大学课堂",
+    "en": "At a university class"
+  },
+  "summary": {
+    "zh-Hant": "在日本以學生身分，練習理解有關教材與課堂活動的對話與提示。",
+    "zh-Hans": "在日本以学生身份，练习理解有关教材与课堂活动的对话和提示。",
+    "en": "As a student in Japan, practise understanding dialogue and prompts about classroom materials and activities."
+  }
+}

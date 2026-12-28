@@ -1,0 +1,176 @@
+{
+  "status": "draft_only_pending_independent_review_not_publishable",
+  "before_scene_sha256": "6c8b88928963191cc75f74bcc998963e9550fdb70a1458ade1739e99fb898c8a",
+  "after_scene_sha256": "dbfb7682f46c4267f53bcf184ea3fc292b84123c91081f8c606fd9810b1ee05e",
+  "sidecar_sha256": "ffacf9998c9401c344bf6fd4b174750cb2fc58a2cc116287375b3dc826624158",
+  "receipt_sha256": "d810ee63f0e7d6e0c75296365962a1718c3a208733449e76d8a150409bd8827d",
+  "source_receipt": "scenes/drafts/portable-review-receipts-2026-12-17/d810ee63f0e7d6e0c75296365962a1718c3a208733449e76d8a150409bd8827d.json",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "rows": [
+    {
+      "question_id": "izakaya-floor-shift.extra",
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer places an order.",
+        "zh-Hans": "你是外场店员，客人向你点餐。",
+        "zh-Hant": "你是外場店員，客人向你點餐。"
+      },
+      "receipt": {
+        "question_id": "izakaya-floor-shift.extra",
+        "version_sha256": "7d2e66cd6f5761f78f436c9bd98a3eb784c1a59baf211cd7bf60aeec0b6244e1",
+        "source_version": "9246285af2f90f9b9952c3117ebc1d1f9cb1c17d08aad7d345b83fd55780d21d",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:37.542Z"
+      }
+    },
+    {
+      "question_id": "izakaya-floor-shift.plates",
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer asks for an item.",
+        "zh-Hans": "你是外场店员，客人向你提出用品需求。",
+        "zh-Hant": "你是外場店員，客人向你提出用品需求。"
+      },
+      "receipt": {
+        "question_id": "izakaya-floor-shift.plates",
+        "version_sha256": "b031d60923c375b5ce14d17dcaf9c22d5071019032a58088dce0da63aab7c5e2",
+        "source_version": "657dc0bd0e92cf75245c482215ab75befb44ee148bd4e529b7318afcd26bb4b3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:48.076Z"
+      }
+    },
+    {
+      "question_id": "izakaya-floor-shift.water",
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer requests a drink.",
+        "zh-Hans": "你是外场店员，客人向你提出饮料需求。",
+        "zh-Hant": "你是外場店員，客人向你提出飲料需求。"
+      },
+      "receipt": {
+        "question_id": "izakaya-floor-shift.water",
+        "version_sha256": "d967e93c17cc758a6bfe35e9aa82d891fc95b75acf8b559f1452a60da8025f51",
+        "source_version": "cca8daf54cbf4413cf4e7e075eaeaebd9569cb607d44d0dcce18d6286e284c5b",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:18:53.109Z"
+      }
+    },
+    {
+      "question_id": "izakaya-floor-shift.wrong",
+      "beforeQuestion": {
+        "en": "You deliver a dish and the customer responds.",
+        "zh-Hans": "你送上一道菜，客人向你反映。",
+        "zh-Hant": "你送上一道菜，客人向你反映。"
+      },
+      "receipt": {
+        "question_id": "izakaya-floor-shift.wrong",
+        "version_sha256": "093e096e405ea7762cb6e9846d178b00be7266d4bc6f1727c72ef0d0e8499890",
+        "source_version": "f4f7e553395e28486348ee81ad4e33d998279abc376b25731c2b469120bef58c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:19:04.192Z"
+      }
+    },
+    {
+      "question_id": "izakaya-floor-shift.bill",
+      "beforeQuestion": {
+        "en": "You are serving tables; a customer speaks to you.",
+        "zh-Hans": "你是外场店员，客人向你说话。",
+        "zh-Hant": "你是外場店員，客人向你說話。"
+      },
+      "receipt": {
+        "question_id": "izakaya-floor-shift.bill",
+        "version_sha256": "f3046c53c103e906a77ee648e9916d365b29ba12a221102e064f20b7e8be5b57",
+        "source_version": "70a054c86cb872bf0191f93d0409e1fb349c9c529e05bb36cf03b1f626d17c91",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:19:10.991Z"
+      }
+    },
+    {
+      "question_id": "izakaya-floor-shift.deliver",
+      "beforeQuestion": {
+        "en": "The manager hands you a checked dish.",
+        "zh-Hans": "店长把一盘已确认的菜交给你。",
+        "zh-Hant": "店長把一盤已確認的菜交給你。"
+      },
+      "receipt": {
+        "question_id": "izakaya-floor-shift.deliver",
+        "version_sha256": "bee3d4908006444bf408adf0975fae5dee0fd260223fea08da97a79062ee2cd5",
+        "source_version": "aa17c3a51c914dc700da5c9d107bbf8994eae32fb009f98a5e7724254f19f40c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:19:19.592Z"
+      }
+    }
+  ],
+  "audio_files": {
+    "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9.mp3": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+    "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94.mp3": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+    "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd.mp3": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+    "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d.mp3": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+    "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94.mp3": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+    "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b.mp3": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+    "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8.mp3": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8",
+    "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c.mp3": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+    "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584.mp3": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+    "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f.mp3": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+    "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959.mp3": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+    "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803.mp3": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+    "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b.mp3": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+    "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc.mp3": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+    "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc.mp3": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+    "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df.mp3": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+    "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d.mp3": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+    "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed.mp3": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+    "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0.mp3": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+    "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d.mp3": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+    "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd.mp3": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+    "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d.mp3": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+    "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad.mp3": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+    "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17.mp3": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+    "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b.mp3": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+    "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391.mp3": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+    "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983.mp3": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+    "izakaya-floor-shift.bill.draft-p1.mp3": "c4b4241a7500580e00b707fd5612170d18d8acc01a4bee80ceaf70d45935acfd",
+    "izakaya-floor-shift.bill.draft-p2.mp3": "14dbc19d9b03f8718df13b7dcffb9336a05d9ff737c37800b6b484dd1ab39acd",
+    "izakaya-floor-shift.bill.draft-p3.mp3": "a30a24268a63d9a36fa59f032fb77a9f619da5e59375eda8e94bb746560ec6ed",
+    "izakaya-floor-shift.bill.response.mp3": "24325c5649f5004c3bd0d7ed2111f1e306a198e96ad44459038bf7887d078c5b",
+    "izakaya-floor-shift.deliver.draft-p1.mp3": "e3eaa43eed9aadcd7dc4453eea9172e9bf64c37608941e8b6070ba9c468e0c17",
+    "izakaya-floor-shift.deliver.draft-p2.mp3": "7c301a8f4f127f670b65b118d960307ac50f883add7f491704505a90c3aef5df",
+    "izakaya-floor-shift.deliver.draft-p3.mp3": "d20fc57090321badf419fd018f1c3cca821063d6f010e47694280050a886f8ad",
+    "izakaya-floor-shift.deliver.response.mp3": "3d225d6ae9b99579b1760d962436d366dce0cb1faa5a2e619a45bb0f4ca83584",
+    "izakaya-floor-shift.drink.draft-p1.mp3": "1b9cfabe22930dc470310128799c12976202582275226f931c25186a16694a94",
+    "izakaya-floor-shift.drink.draft-p2.mp3": "314b412db033754d62d9386caf8de64b5d9ddc029f6615b3690bda04e848e49c",
+    "izakaya-floor-shift.drink.draft-p3.mp3": "1ae8ddd7dbe76748324a5547ac839a472f7a03ec214459dc57ec6592bd44368d",
+    "izakaya-floor-shift.drink.response.mp3": "f326d1459f8ac69ca679c615a3d37927c1f7850b91887b172fdaaa066aae6b1b",
+    "izakaya-floor-shift.extra.draft-p1.mp3": "460f2d6e379b8383ac3659ac564ec4e055cdb63fd6a1106990668f6554da4803",
+    "izakaya-floor-shift.extra.draft-p2.mp3": "03ad25bba0bbe9f7f0fad1c039617c8a222aec4747ce1e1bcbaf72a9e6f60bf9",
+    "izakaya-floor-shift.extra.draft-p3.mp3": "f379d6161c6dfc1e87c3a773a2d35248ea2e3214f5038eb7730e0ba980ffe391",
+    "izakaya-floor-shift.extra.response.mp3": "524c335da0b52e07b2a3a27e0ffff022d24ada46fa4dde7e2bfe6920b527f9fc",
+    "izakaya-floor-shift.plates.draft-p1.mp3": "8d1ee22ccb087134ecf30b97550d4ce502d5a2a6550a4b544e7bd622e2b5904d",
+    "izakaya-floor-shift.plates.draft-p2.mp3": "ce6542f830bbae8ea66fbcbf81b2ae33041fbab3b746438e34d4e3c3c48f2a0d",
+    "izakaya-floor-shift.plates.draft-p3.mp3": "f50033ab936628ae89368a300c8340f45b13439d232a80d7d05e4f91683ee983",
+    "izakaya-floor-shift.plates.response.mp3": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+    "izakaya-floor-shift.water.draft-p1.mp3": "b3000117568dfae770704ed01fb2af6c8a530ef141fab15c9433f8497c1a9d4d",
+    "izakaya-floor-shift.water.draft-p2.mp3": "422592f6885a4137990f6c4c6a704b12ddedb4b047c8c502c2caf3c6595dd959",
+    "izakaya-floor-shift.water.draft-p3.mp3": "03cceec6ec36d78ca89c4b6ca1ee2399e9977c396a4d0e5a7024bd06d8c9fa94",
+    "izakaya-floor-shift.water.response.mp3": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc",
+    "izakaya-floor-shift.wrong.draft-p1.mp3": "4125c877c87ed17f5b9659065a7dcb34f065a5e530f4c4f1d3771ef2162bf87f",
+    "izakaya-floor-shift.wrong.draft-p2.mp3": "4e2ff51075b2d3aabc6b4f2a38b1092606a703d797f1e1c09ea9f0347a9d947b",
+    "izakaya-floor-shift.wrong.draft-p3.mp3": "a9efa81f8448f4dccd23d4f03b91db644a6808a6460d49ffb741b6727416b0c0",
+    "izakaya-floor-shift.wrong.response.mp3": "29ab3f6fa07776d93537dc656bcb5d7c1491c02e8389ead3da4dc144af0ec6e8"
+  },
+  "validator": {
+    "before": {
+      "exit": 1,
+      "sha256": "5e1b724ac0017fa5828cfa817195904d933a0a4d260bffa1f027a6db343fd45a",
+      "lines": 7
+    },
+    "after": {
+      "exit": 1,
+      "sha256": "5e1b724ac0017fa5828cfa817195904d933a0a4d260bffa1f027a6db343fd45a",
+      "lines": 7
+    }
+  }
+}

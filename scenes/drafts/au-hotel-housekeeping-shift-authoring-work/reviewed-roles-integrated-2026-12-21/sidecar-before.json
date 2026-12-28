@@ -1,0 +1,2701 @@
+{
+  "source_data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+  "source_manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "e432b5c03c998264d920f44c30597946387530145473d170fc6aa0797b3e2f3f",
+      "guest-cart.png": "fe7ebbd8876c7a11fb9818854dc381353786c1d02086a5740c718cc80398b68c",
+      "guest-door.png": "514576af7da9a045e97e24dfa5cc0de23418fa5a919c6a234110e97bcba910ba",
+      "index.html": "5176c8cc27b6fabebae439644918479f991096155a986d58afeb6f6a80ffc36a",
+      "app.js": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+      "data.json": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370"
+    },
+    "versions": {
+      "au-hotel-housekeeping-shift.checkout-first": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447",
+      "au-hotel-housekeeping-shift.stayover": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac",
+      "au-hotel-housekeeping-shift.dnd": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25",
+      "au-hotel-housekeeping-shift.broken": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713",
+      "au-hotel-housekeeping-shift.towel": "8745999fa54fd45e565dbe0ec8d2ea1925d0021124cee85c2028cb64343abcaa",
+      "au-hotel-housekeeping-shift.later": "393c78b267b5ebea0444f9c25423286683d1b1621a8ada9f0b5bfaaae6a94676"
+    }
+  },
+  "source_readme": "# au-hotel-housekeeping-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../au-hotel-housekeeping-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/au-hotel-housekeeping-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-au-hotel-housekeeping-realistic-v3-2026-12-04-v1`，正式匯出 `tuji-au-hotel-housekeeping-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-3-2026-12-04/verify-change.py` 及 `test-fixed.py`，檢查四頁精確變更，並在暫存 Chrome 驗逐題音訊來源、播放前進、播放器兩兩互斥、切題和合成意見實際 JSON 下載。靜音及自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認，不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-hotel-housekeeping-realistic-v3-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';let type=q.id.split('.').pop();img.src=type==='towel'?'guest-cart.png':type==='later'?'guest-door.png':'background.png';img.alt=type==='towel'?'虛構飯店走廊，房客與備品車。':type==='later'?'虛構飯店房門口，房客在房內。':'虛構澳洲飯店走廊與主管。';pic.append(img);if(type==='dnd'){let sign=make('div');sign.className='dnd';sign.setAttribute('aria-label','門上勿擾牌：Do not disturb');sign.append(make('div','DO NOT DISTURB'),make('div','勿擾 / 勿扰'));pic.append(sign)}\nlet panel=make('div');const rt=q.review_text||{};panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh_hant','zh_hans'])panel.append(make('p',lang+'：'+(rt['pre_'+lang]||'')));panel.append(make('h3','問法、選項與答後資料（供審稿）'));function lines(label,values){panel.append(make('h4',label)); values.filter(x=>x!=null&&x!=='').forEach(x=>panel.append(make('p',x)))} lines('三種問法',(rt.phrasings||[]).map(x=>x.text));lines('選項',(rt.choices||[]).map(c=>c.id+'：'+(c.zh_hant||c['zh-Hant'])+' / '+(c.zh_hans||c['zh-Hans'])));lines('正確答案（審稿用）',[rt.correct_choice_id_internal]);lines('答後解說',[rt.feedback_zh_hant,rt.feedback_zh_hans]);lines('答後個案',[rt.response_context?.zh_hant,rt.response_context?.zh_hans]);lines('回應',[rt.response,rt.response_zh_hant,rt.response_zh_hans]);grid.append(pic,panel);s.append(h,grid);if(type==='towel'){let after=make('section');after.className='after-cart';after.setAttribute('aria-label','答後虛構示例：備品車上有毛巾');after.append(make('h3','答後示例：備品車上有毛巾'));let stack=make('div');stack.className='towel-stack';stack.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)stack.append(make('span'));after.append(stack,make('p','虛構示意 / 虚构示意'));s.append(after)}v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-hotel-housekeeping-realistic-v3-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-hotel-housekeeping-realistic-v3-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-hotel-housekeeping-realistic-v3-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>澳洲飯店房務｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.dnd{position:absolute;left:57%;top:68%;background:#fff;color:#172e2e;border:2px solid #245c54;border-radius:5px;padding:.3rem .45rem;font-size:clamp(12px,1.5vw,16px);font-weight:700;line-height:1.3;max-width:45%}.dnd::before{content:\"\";position:absolute;left:50%;top:-.75rem;height:.75rem;border-left:2px solid #245c54}.after-cart{padding:1rem;border:1px solid #627773;border-radius:8px;background:#eef2ef}.towel-stack{position:relative;box-sizing:border-box;width:9rem;max-width:100%;padding:.25rem;background:#bdc9c2;border:3px solid #526961;border-radius:4px;margin-bottom:.6rem}.towel-stack::after{content:\"\";position:absolute;left:1rem;bottom:-.65rem;width:.55rem;height:.55rem;border-radius:50%;background:#526961;box-shadow:6rem 0 #526961}.towel-stack span{display:block;background:#fff;border:1px solid #93a39a;border-radius:4px;height:1.2rem;margin:.1rem 0}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>澳洲飯店房務｜實景風格候選 v2</h1><p>虛構澳洲飯店房務；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">本例為虛構飯店房務；選項與答後內容僅供審稿，圖像及答案不代表交易或手續已完成。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "original_receipt_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+  "candidate_sha256": "fe9cc15154d1c8f7d5349695f07b55a430b3e47721217d2e7f33535d90f10439",
+  "normalized_working_sha256": "133814216c0ef7f400c5d0c39f7d7e6caf78c84af107b7eecbb8c0ba180e7a88",
+  "normalized_working_text": "# au-hotel-housekeeping-shift：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `fe9cc15154d1c8f7d5349695f07b55a430b3e47721217d2e7f33535d90f10439`；題級證據 SHA `917730f819a1c113448b85523959361949bb47149249bf0770d00b5c94817201`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- for now 與 skip 的時間語義待母語審查；尊重住客同意，不把指示當完成。\n\n## au-hotel-housekeeping-shift.checkout-first\n\n- 說話者／角色：[\"supervisor\", \"supervisor\", \"supervisor\"]\n- 題前（候選）：{\"ja\": \"架空のホテルで客室清掃員として働いています。\", \"zh-Hans\": \"你在虚构酒店担任客房服务员。\", \"zh-Hant\": \"你在虛構飯店擔任房務員。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"3階のチェックアウト済みの部屋を先に清掃する\", \"zh-Hans\": \"先打扫三楼退房房间\", \"zh-Hant\": \"先打掃三樓退房房間\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"3階の連泊中の部屋を先に清掃する\", \"zh-Hans\": \"先打扫三楼续住房间\", \"zh-Hant\": \"先打掃三樓續住房間\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"4階のチェックアウト済みの部屋を先に清掃する\", \"zh-Hans\": \"先打扫四楼退房房间\", \"zh-Hant\": \"先打掃四樓退房房間\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4.mp3\", \"text\": \"I’ll start on level three.\", \"translation\": {\"ja\": \"3階から始めます。\", \"zh-Hans\": \"我先去三楼。\", \"zh-Hant\": \"我先去三樓。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"3階のチェックアウト済みの部屋を先に清掃します。\", \"zh-Hans\": \"先打扫三楼退房房间。\", \"zh-Hant\": \"先打掃三樓退房房間。\"}\n- 問法／畫面 tuji-track-sha256:1cb4663567f8ffa17cbd33ccdc87f81c002b19249cbd6e48542f5bd8ed3b499d：{\"audio_sha_if_named\": \"2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137\", \"screen\": null, \"text\": \"Please clean the check-out rooms on level three first.\"}\n- 問法／畫面 tuji-track-sha256:1210edff58dfec4e187178643d8328501011345c7d4ccfc311e6c42b64c86ae0：{\"audio_sha_if_named\": \"ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54\", \"screen\": null, \"text\": \"Start with the check-out rooms on level three.\"}\n- 問法／畫面 tuji-track-sha256:29f92592537c0d6ded8830020796cf500402642ae4902aa5a6c93b8c7ff37cb8：{\"audio_sha_if_named\": \"6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50\", \"screen\": null, \"text\": \"Do the level-three check-out rooms first, please.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93\"}, \"source_version\": \"1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"今日のシフトで責任者が一部の部屋を先に清掃するよう指示します。部屋番号の一覧には優先順は表示されていません。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"今天本班主管安排先做部分房间；房号清单不标示优先顺序。\", \"zh-Hant\": \"今日本班主管安排先做部分房間；房號清單不標示優先順序。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"3階のチェックアウト済みの部屋から先に清掃してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"3階のチェックアウト済みの部屋から始めてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"3階のチェックアウト済みの部屋を先にお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"3階から始めます。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hotel-housekeeping-shift.stayover\n\n- 說話者／角色：[\"supervisor\", \"supervisor\", \"supervisor\"]\n- 題前（候選）：{\"ja\": \"架空のホテルで客室清掃員として働いています。\", \"zh-Hans\": \"你在虚构酒店担任客房服务员。\", \"zh-Hant\": \"你在虛構飯店擔任房務員。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"連泊中の部屋を簡単に整える\", \"zh-Hans\": \"续住房简单整理\", \"zh-Hant\": \"續住房簡單整理\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"チェックアウト済みの部屋を簡単に整える\", \"zh-Hans\": \"退房房间简单整理\", \"zh-Hant\": \"退房房間簡單整理\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"連泊中の部屋は一切整えない\", \"zh-Hans\": \"续住房完全不整理\", \"zh-Hant\": \"續住房完全不整理\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412.mp3\", \"text\": \"I’ll do a light clean.\", \"translation\": {\"ja\": \"簡単に清掃します。\", \"zh-Hans\": \"我会简单整理。\", \"zh-Hant\": \"我會簡單整理。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"連泊中の部屋を簡単に整えます。\", \"zh-Hans\": \"续住房简单整理。\", \"zh-Hant\": \"續住房簡單整理。\"}\n- 問法／畫面 tuji-track-sha256:40d24a342d94c85d4a7c0f9cf7f2874cb9ba1b157101280b4e92b7151ded443b：{\"audio_sha_if_named\": \"4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c\", \"screen\": null, \"text\": \"Give the stayover rooms a light clean.\"}\n- 問法／畫面 tuji-track-sha256:7a4963293fa934eeb859aac718ccbb4d1c1aea1d284b057119371616fc76a86e：{\"audio_sha_if_named\": \"f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781\", \"screen\": null, \"text\": \"Please give the stayover rooms a light clean.\"}\n- 問法／畫面 tuji-track-sha256:702fde5b2737e6d60852f8dac5c109e6ae613ce0391f5a65e753319a36fc0b0b：{\"audio_sha_if_named\": \"d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad\", \"screen\": null, \"text\": \"For the stayover rooms, just do a light clean.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae\"}, \"source_version\": \"4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"責任者が連泊中の客室について説明します。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"主管说明仍住客房的安排。\", \"zh-Hant\": \"主管說明仍住客房的安排。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"連泊中の部屋は簡単に清掃してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"連泊中の部屋は簡単に清掃してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"連泊中の部屋は簡単な清掃だけにしてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"簡単に清掃します。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hotel-housekeeping-shift.dnd\n\n- 說話者／角色：[\"supervisor\", \"supervisor\", \"supervisor\"]\n- 題前（候選）：{\"ja\": \"廊下の部屋のドアに Do Not Disturb の札が掛かっています。\", \"zh-Hans\": \"走廊房门上挂着请勿打扰牌。\", \"zh-Hant\": \"走廊房門上掛著勿擾牌。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"札のある部屋は飛ばす\", \"zh-Hans\": \"跳过挂请勿打扰牌的房间\", \"zh-Hant\": \"跳過掛勿擾牌的房間\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"全ての部屋をノックして入る\", \"zh-Hans\": \"敲门进入所有房间\", \"zh-Hant\": \"敲門進入所有房間\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"札を外す\", \"zh-Hans\": \"把请勿打扰牌拿走\", \"zh-Hant\": \"把勿擾牌拿走\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722.mp3\", \"text\": \"I’ll skip those rooms.\", \"translation\": {\"ja\": \"その部屋は飛ばします。\", \"zh-Hans\": \"我会跳过那些房间。\", \"zh-Hant\": \"我會跳過那些房間。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"Do Not Disturb の札が掛かった部屋は飛ばします。\", \"zh-Hans\": \"跳过挂请勿打扰牌的房间。\", \"zh-Hant\": \"跳過掛勿擾牌的房間。\"}\n- 問法／畫面 tuji-track-sha256:6989248e92cfea1b511551101fbf89cf4cd18df1b7b33d39de05f3f55ae5dff9：{\"audio_sha_if_named\": \"c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd\", \"screen\": null, \"text\": \"Skip any room with a Do not disturb sign.\"}\n- 問法／畫面 tuji-track-sha256:cc1d96508960bccb41965e0a2b6ef435e03a55985eab0e6e7c9a7e343b129397：{\"audio_sha_if_named\": \"cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105\", \"screen\": null, \"text\": \"Leave rooms with a Do not disturb sign for now.\"}\n- 問法／畫面 tuji-track-sha256:efb2ee806d56e8bbd6150554c88325f5856e0cee8531d06da553b5573b4e2a2d：{\"audio_sha_if_named\": \"79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652\", \"screen\": null, \"text\": \"If the Do not disturb sign is up, skip that room.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c\"}, \"source_version\": \"b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"部屋のドアに「Do not disturb」の札があり、責任者が対応方法を説明します。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"房门有「Do not disturb」挂牌，主管说明处理方式。\", \"zh-Hant\": \"房門有「Do not disturb」掛牌，主管說明處理方式。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"「邪魔しないでください」の札がある部屋は飛ばしてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"「邪魔しないでください」の札がある部屋は今はそのままにしてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"「邪魔しないでください」の札が出ている部屋は飛ばしてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"その部屋は飛ばします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hotel-housekeeping-shift.broken\n\n- 說話者／角色：[\"supervisor\", \"supervisor\", \"supervisor\"]\n- 題前（候選）：{\"ja\": \"架空のホテルで客室清掃員として働いています。\", \"zh-Hans\": \"你在虚构酒店担任客房服务员。\", \"zh-Hant\": \"你在虛構飯店擔任房務員。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"壊れたものを見つけたら報告する\", \"zh-Hans\": \"发现损坏物品要汇报\", \"zh-Hant\": \"發現損壞物品要回報\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"自分で捨てる\", \"zh-Hans\": \"损坏物品要自行丢弃\", \"zh-Hant\": \"損壞物品要自行丟棄\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"何もしなくてよい\", \"zh-Hans\": \"损坏物品不用处理\", \"zh-Hant\": \"損壞物品不用處理\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485.mp3\", \"text\": \"I’ll report it.\", \"translation\": {\"ja\": \"報告します。\", \"zh-Hans\": \"我会汇报。\", \"zh-Hant\": \"我會回報。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"壊れたものを見つけたら報告します。\", \"zh-Hans\": \"发现损坏物品要汇报。\", \"zh-Hant\": \"發現損壞物品要回報。\"}\n- 問法／畫面 tuji-track-sha256:59d9f2cc16ac52169f879c5e6f24d2d7df1aa37cf8e7ce8aa0a8885bfcaa3617：{\"audio_sha_if_named\": \"5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5\", \"screen\": null, \"text\": \"Please report anything that’s broken.\"}\n- 問法／畫面 tuji-track-sha256:bf73ee6d6bb929e2d91640304c42dae989deb37d0d1b60c50f6267fd74b73f27：{\"audio_sha_if_named\": \"da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007\", \"screen\": null, \"text\": \"Let me know if you find anything broken.\"}\n- 問法／畫面 tuji-track-sha256:ca1cfe458b131a06e49e0221e70eeff0a3dc8f4c425680b87449543a4dd628bb：{\"audio_sha_if_named\": \"3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457\", \"screen\": null, \"text\": \"Report any broken items you find.\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697\"}, \"source_version\": \"ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"引き継ぎ時に責任者が破損物を見つけた場合の手順を説明します。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"交班时主管说明遇到损坏物品的程序。\", \"zh-Hant\": \"交班時主管說明遇到損壞物件的程序。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"壊れているものがあれば報告してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"壊れているものを見つけたら知らせてください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"壊れているものを見つけたら報告してください。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"報告します。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hotel-housekeeping-shift.towel\n\n- 說話者／角色：[\"guest\", \"guest\", \"guest\"]\n- 題前（候選）：{\"ja\": \"客が廊下で話しかけ、備品カートがそばにあります。\", \"zh-Hans\": \"房客在走廊与你说话，备品车在一旁。\", \"zh-Hant\": \"房客在走廊與你說話，備品車在一旁。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"客がタオルをもう1枚欲しがっている\", \"zh-Hans\": \"房客再要一条毛巾\", \"zh-Hant\": \"房客再要一條毛巾\"}}, {\"correct\": false, \"id\": \"two-towels\", \"text\": {\"ja\": \"もう2枚欲しがっている\", \"zh-Hans\": \"房客再要两条毛巾\", \"zh-Hant\": \"房客再要兩條毛巾\"}}, {\"correct\": false, \"id\": \"no-towel\", \"text\": {\"ja\": \"追加のタオルは不要\", \"zh-Hans\": \"房客不需要额外毛巾\", \"zh-Hant\": \"房客不需要額外毛巾\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4.mp3\", \"text\": \"Certainly, here you are.\", \"translation\": {\"ja\": \"かしこまりました。どうぞ。\", \"zh-Hans\": \"好的，给您。\", \"zh-Hant\": \"好的，給您。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客はタオルをもう1枚欲しがっています。\", \"zh-Hans\": \"房客再要一条毛巾。\", \"zh-Hant\": \"房客再要一條毛巾。\"}\n- 問法／畫面 tuji-track-sha256:178934a27c170c08c397f60e63c19b48c237cd0ae8aefed2f92201e60b913a6e：{\"audio_sha_if_named\": \"f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8\", \"screen\": null, \"text\": \"Could I have another towel, please?\"}\n- 問法／畫面 tuji-track-sha256:da0f4f44950208297d9e54b6225082f7dc7244c491dd36ed3a8c7f1af69d5c56：{\"audio_sha_if_named\": \"7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034\", \"screen\": null, \"text\": \"Can I get one more towel?\"}\n- 問法／畫面 tuji-track-sha256:76f14197de672b381df0bca9997772346254a225ba81f5f5c3acbf294b9e2d97：{\"audio_sha_if_named\": \"7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c\", \"screen\": null, \"text\": \"May I have an extra towel, please?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26\"}, \"source_version\": \"b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"客が廊下で呼び止め、備品カートにはタオルがあります。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"房客在走廊拦住你，备品车上有毛巾。\", \"zh-Hant\": \"房客在走廊攔住你，備品車上有毛巾。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"タオルをもう1枚いただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"タオルをもう1枚もらえますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"追加のタオルをいただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"かしこまりました。どうぞ。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-hotel-housekeeping-shift.later\n\n- 說話者／角色：[\"guest\", \"guest\", \"guest\"]\n- 題前（候選）：{\"ja\": \"部屋の前で清掃のために入室してよいか聞いています。客は部屋の中です。\", \"zh-Hans\": \"你在房门口询问能否进房整理，房客在房内。\", \"zh-Hant\": \"你在房門口詢問能否進房整理，房客在房內。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"客は後で来てほしいと言う\", \"zh-Hans\": \"房客请稍后再来\", \"zh-Hant\": \"房客請稍後再來\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"今入ってほしいと言う\", \"zh-Hans\": \"房客请现在进房\", \"zh-Hant\": \"房客請現在進房\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"予約を取り消してほしいと言う\", \"zh-Hans\": \"房客请取消预约\", \"zh-Hant\": \"房客請取消預約\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4.mp3\", \"text\": \"Certainly, I’ll come back later.\", \"translation\": {\"ja\": \"かしこまりました。後ほど戻ります。\", \"zh-Hans\": \"好的，我稍后再来。\", \"zh-Hant\": \"好的，我稍後再來。\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\"}\n- 答後解說：{\"ja\": \"客は後で来てほしいと言っています。\", \"zh-Hans\": \"房客请稍后再来。\", \"zh-Hant\": \"房客請稍後再來。\"}\n- 問法／畫面 tuji-track-sha256:94e32545ab4f923d49c71fe5bdaaad06cbc3131863458dd0b6da01a363fab72f：{\"audio_sha_if_named\": \"2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a\", \"screen\": null, \"text\": \"Could you come back later?\"}\n- 問法／畫面 tuji-track-sha256:3d6e447f151f22b11d67c4c303df08354909f562fcfb5fab7419fdbbbf6eb224：{\"audio_sha_if_named\": \"21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618\", \"screen\": null, \"text\": \"Can you come back a bit later, please?\"}\n- 問法／畫面 tuji-track-sha256:7f6e0f9666b955afc4e67c23011b95e36e03c2a1e873782a27613c6c2f48e557：{\"audio_sha_if_named\": \"c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0\", \"screen\": null, \"text\": \"Would you mind coming back later?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7\"}, \"source_version\": \"3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"reviewed_followup_action\": null, \"reviewed_response_context\": {\"ja\": \"部屋の前で清掃のために入ってよいか聞いています。客は部屋の中です。\", \"source_timing\": \"after_final_answer_and_explanation_only\", \"zh-Hans\": \"你正在门口询问是否能进房整理；房客在房间内。\", \"zh-Hant\": \"你正在門口詢問是否能進房整理；房客在房間內。\"}}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"後でもう一度来ていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"少し後でもう一度来てもらえますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"後でもう一度来ていただけますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"かしこまりました。後ほど戻ります。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4\", \"source_sha256\": \"3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533\", \"source_version\": \"3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-hotel-housekeeping-shift.checkout-first",
+      "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+      "version_sha256": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447",
+      "receipt": {
+        "question_id": "au-hotel-housekeeping-shift.checkout-first",
+        "version_sha256": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447",
+        "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:12:33.206Z"
+      },
+      "source_question": {
+        "id": "au-hotel-housekeeping-shift.checkout-first",
+        "batch": "scenes-au-wh-01",
+        "context": "你在虛構飯店擔任房務員。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p1.mp3",
+            "sha256": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137",
+            "transcript_verified": "Please clean the check-out rooms on level three first.",
+            "url": "/media/2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p2.mp3",
+            "sha256": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54",
+            "transcript_verified": "Start with the check-out rooms on level three.",
+            "url": "/media/ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.checkout-first.p3.mix.mp3",
+            "sha256": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50",
+            "transcript_verified": "Do the level-three check-out rooms first, please.",
+            "url": "/media/6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.response.mp3",
+            "sha256": "7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4",
+            "transcript_verified": "I’ll start on level three.",
+            "url": "/media/7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "checkout room 和樓層概念待圖鑑查重。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "先打扫三楼退房房间",
+              "zh_hant": "先打掃三樓退房房間"
+            },
+            {
+              "id": "b",
+              "zh_hans": "先打扫三楼续住房间",
+              "zh_hant": "先打掃三樓續住房間"
+            },
+            {
+              "id": "c",
+              "zh_hans": "先打扫四楼退房房间",
+              "zh_hant": "先打掃四樓退房房間"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "先打扫三楼退房房间。",
+          "feedback_zh_hant": "先打掃三樓退房房間。",
+          "id": "au-hotel-housekeeping-shift.checkout-first",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "題前房號清單不顯示優先類型與樓層的正解組合；答後才顯示。"
+          },
+          "meaning_zh_hant": "先打掃三樓退房房間",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.checkout-first.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Please clean the check-out rooms on level three first.",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.checkout-first.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Start with the check-out rooms on level three.",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.checkout-first.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Do the level-three check-out rooms first, please.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在虚构酒店担任客房服务员。",
+          "pre_zh_hant": "你在虛構飯店擔任房務員。",
+          "response": "I’ll start on level three.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "今天本班主管安排先做部分房间；房号清单不标示优先顺序。",
+            "zh_hant": "今日本班主管安排先做部分房間；房號清單不標示優先順序。"
+          },
+          "response_zh_hans": "我先去三楼。",
+          "response_zh_hant": "我先去三樓。",
+          "speaker": "主管",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+        "version_sha256": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "3階のチェックアウト済みの部屋を先に清掃する",
+              "zh-Hans": "先打扫三楼退房房间",
+              "zh-Hant": "先打掃三樓退房房間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "3階の連泊中の部屋を先に清掃する",
+              "zh-Hans": "先打扫三楼续住房间",
+              "zh-Hant": "先打掃三樓續住房間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "4階のチェックアウト済みの部屋を先に清掃する",
+              "zh-Hans": "先打扫四楼退房房间",
+              "zh-Hant": "先打掃四樓退房房間"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "3階のチェックアウト済みの部屋を先に清掃します。",
+          "zh-Hans": "先打扫三楼退房房间。",
+          "zh-Hant": "先打掃三樓退房房間。"
+        },
+        "goal": {
+          "ja": "架空のホテルで客室清掃員として働いています。",
+          "zh-Hans": "你在虚构酒店担任客房服务员。",
+          "zh-Hant": "你在虛構飯店擔任房務員。"
+        },
+        "id": "au-hotel-housekeeping-shift.checkout-first",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137.mp3",
+            "id": "tuji-track-sha256:1cb4663567f8ffa17cbd33ccdc87f81c002b19249cbd6e48542f5bd8ed3b499d",
+            "role": "first",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Please clean the check-out rooms on level three first.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54.mp3",
+            "id": "tuji-track-sha256:1210edff58dfec4e187178643d8328501011345c7d4ccfc311e6c42b64c86ae0",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Start with the check-out rooms on level three.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50.mp3",
+            "id": "tuji-track-sha256:29f92592537c0d6ded8830020796cf500402642ae4902aa5a6c93b8c7ff37cb8",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "fast",
+            "text": "Do the level-three check-out rooms first, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4.mp3",
+          "text": "I’ll start on level three.",
+          "translation": {
+            "ja": "3階から始めます。",
+            "zh-Hans": "我先去三楼。",
+            "zh-Hant": "我先去三樓。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のホテルで客室清掃員として働いています。",
+            "zh-Hans": "你在虚构酒店担任客房服务员。",
+            "zh-Hant": "你在虛構飯店擔任房務員。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.stayover",
+      "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+      "version_sha256": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac",
+      "receipt": {
+        "question_id": "au-hotel-housekeeping-shift.stayover",
+        "version_sha256": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac",
+        "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:12:40.989Z"
+      },
+      "source_question": {
+        "id": "au-hotel-housekeeping-shift.stayover",
+        "batch": "scenes-au-wh-01",
+        "context": "你在虛構飯店擔任房務員。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p1.mp3",
+            "sha256": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c",
+            "transcript_verified": "Give the stayover rooms a light clean.",
+            "url": "/media/4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p2.mp3",
+            "sha256": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781",
+            "transcript_verified": "Please give the stayover rooms a light clean.",
+            "url": "/media/f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.stayover.p3.mix.mp3",
+            "sha256": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad",
+            "transcript_verified": "For the stayover rooms, just do a light clean.",
+            "url": "/media/d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.response.mp3",
+            "sha256": "b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412",
+            "transcript_verified": "I’ll do a light clean.",
+            "url": "/media/b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "stayover room 圖鑑待查重。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "续住房简单整理",
+              "zh_hant": "續住房簡單整理"
+            },
+            {
+              "id": "b",
+              "zh_hans": "退房房间简单整理",
+              "zh_hant": "退房房間簡單整理"
+            },
+            {
+              "id": "c",
+              "zh_hans": "续住房完全不整理",
+              "zh_hant": "續住房完全不整理"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "续住房简单整理。",
+          "feedback_zh_hant": "續住房簡單整理。",
+          "id": "au-hotel-housekeeping-shift.stayover",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "續住房只需簡單整理",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.stayover.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Give the stayover rooms a light clean.",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.stayover.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Please give the stayover rooms a light clean.",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.stayover.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "For the stayover rooms, just do a light clean.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在虚构酒店担任客房服务员。",
+          "pre_zh_hant": "你在虛構飯店擔任房務員。",
+          "response": "I’ll do a light clean.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "主管说明仍住客房的安排。",
+            "zh_hant": "主管說明仍住客房的安排。"
+          },
+          "response_zh_hans": "我会简单整理。",
+          "response_zh_hant": "我會簡單整理。",
+          "speaker": "主管",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+        "version_sha256": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "連泊中の部屋を簡単に整える",
+              "zh-Hans": "续住房简单整理",
+              "zh-Hant": "續住房簡單整理"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "チェックアウト済みの部屋を簡単に整える",
+              "zh-Hans": "退房房间简单整理",
+              "zh-Hant": "退房房間簡單整理"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "連泊中の部屋は一切整えない",
+              "zh-Hans": "续住房完全不整理",
+              "zh-Hant": "續住房完全不整理"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "連泊中の部屋を簡単に整えます。",
+          "zh-Hans": "续住房简单整理。",
+          "zh-Hant": "續住房簡單整理。"
+        },
+        "goal": {
+          "ja": "架空のホテルで客室清掃員として働いています。",
+          "zh-Hans": "你在虚构酒店担任客房服务员。",
+          "zh-Hant": "你在虛構飯店擔任房務員。"
+        },
+        "id": "au-hotel-housekeeping-shift.stayover",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c.mp3",
+            "id": "tuji-track-sha256:40d24a342d94c85d4a7c0f9cf7f2874cb9ba1b157101280b4e92b7151ded443b",
+            "role": "first",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Give the stayover rooms a light clean.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781.mp3",
+            "id": "tuji-track-sha256:7a4963293fa934eeb859aac718ccbb4d1c1aea1d284b057119371616fc76a86e",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Please give the stayover rooms a light clean.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad.mp3",
+            "id": "tuji-track-sha256:702fde5b2737e6d60852f8dac5c109e6ae613ce0391f5a65e753319a36fc0b0b",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "fast",
+            "text": "For the stayover rooms, just do a light clean.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412.mp3",
+          "text": "I’ll do a light clean.",
+          "translation": {
+            "ja": "簡単に清掃します。",
+            "zh-Hans": "我会简单整理。",
+            "zh-Hant": "我會簡單整理。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のホテルで客室清掃員として働いています。",
+            "zh-Hans": "你在虚构酒店担任客房服务员。",
+            "zh-Hant": "你在虛構飯店擔任房務員。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.dnd",
+      "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+      "version_sha256": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25",
+      "receipt": {
+        "question_id": "au-hotel-housekeeping-shift.dnd",
+        "version_sha256": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25",
+        "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:12:51.188Z"
+      },
+      "source_question": {
+        "id": "au-hotel-housekeeping-shift.dnd",
+        "batch": "scenes-au-wh-01",
+        "context": "走廊房門上掛著勿擾牌。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p1.mp3",
+            "sha256": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd",
+            "transcript_verified": "Skip any room with a Do not disturb sign.",
+            "url": "/media/c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p2.mp3",
+            "sha256": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105",
+            "transcript_verified": "Leave rooms with a Do not disturb sign for now.",
+            "url": "/media/cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.dnd.p3.mix.mp3",
+            "sha256": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652",
+            "transcript_verified": "If the Do not disturb sign is up, skip that room.",
+            "url": "/media/79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.response.mp3",
+            "sha256": "bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722",
+            "transcript_verified": "I’ll skip those rooms.",
+            "url": "/media/bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "請勿打擾掛牌圖片／詞條待查澳洲版本。",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "跳过挂请勿打扰牌的房间",
+              "zh_hant": "跳過掛勿擾牌的房間"
+            },
+            {
+              "id": "b",
+              "zh_hans": "敲门进入所有房间",
+              "zh_hant": "敲門進入所有房間"
+            },
+            {
+              "id": "c",
+              "zh_hans": "把请勿打扰牌拿走",
+              "zh_hant": "把勿擾牌拿走"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "跳过挂请勿打扰牌的房间。",
+          "feedback_zh_hant": "跳過掛勿擾牌的房間。",
+          "id": "au-hotel-housekeeping-shift.dnd",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "題前可以顯示勿擾掛牌，但不可顯示要跳過的操作；答後顯示暫時跳過。"
+          },
+          "meaning_zh_hant": "跳過掛勿擾牌的房間",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.dnd.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Skip any room with a Do not disturb sign.",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.dnd.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Leave rooms with a Do not disturb sign for now.",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.dnd.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "If the Do not disturb sign is up, skip that room.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "走廊房门上挂着请勿打扰牌。",
+          "pre_zh_hant": "走廊房門上掛著勿擾牌。",
+          "response": "I’ll skip those rooms.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "房门有「Do not disturb」挂牌，主管说明处理方式。",
+            "zh_hant": "房門有「Do not disturb」掛牌，主管說明處理方式。"
+          },
+          "response_zh_hans": "我会跳过那些房间。",
+          "response_zh_hant": "我會跳過那些房間。",
+          "speaker": "主管",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+        "version_sha256": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "札のある部屋は飛ばす",
+              "zh-Hans": "跳过挂请勿打扰牌的房间",
+              "zh-Hant": "跳過掛勿擾牌的房間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "全ての部屋をノックして入る",
+              "zh-Hans": "敲门进入所有房间",
+              "zh-Hant": "敲門進入所有房間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "札を外す",
+              "zh-Hans": "把请勿打扰牌拿走",
+              "zh-Hant": "把勿擾牌拿走"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "Do Not Disturb の札が掛かった部屋は飛ばします。",
+          "zh-Hans": "跳过挂请勿打扰牌的房间。",
+          "zh-Hant": "跳過掛勿擾牌的房間。"
+        },
+        "goal": {
+          "ja": "廊下の部屋のドアに Do Not Disturb の札が掛かっています。",
+          "zh-Hans": "走廊房门上挂着请勿打扰牌。",
+          "zh-Hant": "走廊房門上掛著勿擾牌。"
+        },
+        "id": "au-hotel-housekeeping-shift.dnd",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd.mp3",
+            "id": "tuji-track-sha256:6989248e92cfea1b511551101fbf89cf4cd18df1b7b33d39de05f3f55ae5dff9",
+            "role": "first",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Skip any room with a Do not disturb sign.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105.mp3",
+            "id": "tuji-track-sha256:cc1d96508960bccb41965e0a2b6ef435e03a55985eab0e6e7c9a7e343b129397",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Leave rooms with a Do not disturb sign for now.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652.mp3",
+            "id": "tuji-track-sha256:efb2ee806d56e8bbd6150554c88325f5856e0cee8531d06da553b5573b4e2a2d",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "fast",
+            "text": "If the Do not disturb sign is up, skip that room.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722.mp3",
+          "text": "I’ll skip those rooms.",
+          "translation": {
+            "ja": "その部屋は飛ばします。",
+            "zh-Hans": "我会跳过那些房间。",
+            "zh-Hant": "我會跳過那些房間。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "廊下の部屋のドアに Do Not Disturb の札が掛かっています。",
+            "zh-Hans": "走廊房门上挂着请勿打扰牌。",
+            "zh-Hant": "走廊房門上掛著勿擾牌。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.broken",
+      "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+      "version_sha256": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713",
+      "receipt": {
+        "question_id": "au-hotel-housekeeping-shift.broken",
+        "version_sha256": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713",
+        "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:12:57.438Z"
+      },
+      "source_question": {
+        "id": "au-hotel-housekeeping-shift.broken",
+        "batch": "scenes-au-wh-01",
+        "context": "你在虛構飯店擔任房務員。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p1.mp3",
+            "sha256": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5",
+            "transcript_verified": "Please report anything that’s broken.",
+            "url": "/media/5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p2.mp3",
+            "sha256": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007",
+            "transcript_verified": "Let me know if you find anything broken.",
+            "url": "/media/da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.broken.p3.mix.mp3",
+            "sha256": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457",
+            "transcript_verified": "Report any broken items you find.",
+            "url": "/media/3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.response.mp3",
+            "sha256": "07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485",
+            "transcript_verified": "I’ll report it.",
+            "url": "/media/07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "发现损坏物品要汇报",
+              "zh_hant": "發現損壞物品要回報"
+            },
+            {
+              "id": "b",
+              "zh_hans": "损坏物品要自行丢弃",
+              "zh_hant": "損壞物品要自行丟棄"
+            },
+            {
+              "id": "c",
+              "zh_hans": "损坏物品不用处理",
+              "zh_hant": "損壞物品不用處理"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "发现损坏物品要汇报。",
+          "feedback_zh_hant": "發現損壞物品要回報。",
+          "id": "au-hotel-housekeeping-shift.broken",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "損壞要回報",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.broken.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Please report anything that’s broken.",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.broken.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Let me know if you find anything broken.",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.broken.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Report any broken items you find.",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在虚构酒店担任客房服务员。",
+          "pre_zh_hant": "你在虛構飯店擔任房務員。",
+          "response": "I’ll report it.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "交班时主管说明遇到损坏物品的程序。",
+            "zh_hant": "交班時主管說明遇到損壞物件的程序。"
+          },
+          "response_zh_hans": "我会汇报。",
+          "response_zh_hant": "我會回報。",
+          "speaker": "主管",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+        "version_sha256": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "壊れたものを見つけたら報告する",
+              "zh-Hans": "发现损坏物品要汇报",
+              "zh-Hant": "發現損壞物品要回報"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "自分で捨てる",
+              "zh-Hans": "损坏物品要自行丢弃",
+              "zh-Hant": "損壞物品要自行丟棄"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "何もしなくてよい",
+              "zh-Hans": "损坏物品不用处理",
+              "zh-Hant": "損壞物品不用處理"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "壊れたものを見つけたら報告します。",
+          "zh-Hans": "发现损坏物品要汇报。",
+          "zh-Hant": "發現損壞物品要回報。"
+        },
+        "goal": {
+          "ja": "架空のホテルで客室清掃員として働いています。",
+          "zh-Hans": "你在虚构酒店担任客房服务员。",
+          "zh-Hant": "你在虛構飯店擔任房務員。"
+        },
+        "id": "au-hotel-housekeeping-shift.broken",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5.mp3",
+            "id": "tuji-track-sha256:59d9f2cc16ac52169f879c5e6f24d2d7df1aa37cf8e7ce8aa0a8885bfcaa3617",
+            "role": "first",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Please report anything that’s broken.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007.mp3",
+            "id": "tuji-track-sha256:bf73ee6d6bb929e2d91640304c42dae989deb37d0d1b60c50f6267fd74b73f27",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "normal",
+            "text": "Let me know if you find anything broken.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457.mp3",
+            "id": "tuji-track-sha256:ca1cfe458b131a06e49e0221e70eeff0a3dc8f4c425680b87449543a4dd628bb",
+            "role": "review",
+            "screen": null,
+            "speaker": "supervisor",
+            "speed": "fast",
+            "text": "Report any broken items you find.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485.mp3",
+          "text": "I’ll report it.",
+          "translation": {
+            "ja": "報告します。",
+            "zh-Hans": "我会汇报。",
+            "zh-Hant": "我會回報。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "架空のホテルで客室清掃員として働いています。",
+            "zh-Hans": "你在虚构酒店担任客房服务员。",
+            "zh-Hant": "你在虛構飯店擔任房務員。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.towel",
+      "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+      "version_sha256": "8745999fa54fd45e565dbe0ec8d2ea1925d0021124cee85c2028cb64343abcaa",
+      "receipt": {
+        "question_id": "au-hotel-housekeeping-shift.towel",
+        "version_sha256": "8745999fa54fd45e565dbe0ec8d2ea1925d0021124cee85c2028cb64343abcaa",
+        "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:13:04.655Z"
+      },
+      "source_question": {
+        "id": "au-hotel-housekeeping-shift.towel",
+        "batch": "scenes-au-wh-01",
+        "context": "房客在走廊與你說話，備品車在一旁。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p1.mp3",
+            "sha256": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8",
+            "transcript_verified": "Could I have another towel, please?",
+            "url": "/media/f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p2.mp3",
+            "sha256": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034",
+            "transcript_verified": "Can I get one more towel?",
+            "url": "/media/7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.towel.p3.mix.mp3",
+            "sha256": "7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c",
+            "transcript_verified": "May I have an extra towel, please?",
+            "url": "/media/7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.response.mp3",
+            "sha256": "0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4",
+            "transcript_verified": "Certainly, here you are.",
+            "url": "/media/0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "towel：無可認證本機圖，是否日式、澳洲／雪梨適用性及正式圖均未查。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": [
+              "towel"
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh-Hans": "房客再要一条毛巾",
+              "zh-Hant": "房客再要一條毛巾"
+            },
+            {
+              "id": "two-towels",
+              "zh-Hans": "房客再要两条毛巾",
+              "zh-Hant": "房客再要兩條毛巾"
+            },
+            {
+              "id": "no-towel",
+              "zh-Hans": "房客不需要额外毛巾",
+              "zh-Hant": "房客不需要額外毛巾"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "房客再要一条毛巾。",
+          "feedback_zh_hant": "房客再要一條毛巾。",
+          "id": "au-hotel-housekeeping-shift.towel",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "towel 無可認證本機圖，澳洲地區外觀尚未核實。"
+          },
+          "meaning_zh_hant": "房客要一條額外毛巾",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.towel.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Could I have another towel, please?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.towel.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Can I get one more towel?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.towel.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "May I have an extra towel, please?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "房客在走廊与你说话，备品车在一旁。",
+          "pre_zh_hant": "房客在走廊與你說話，備品車在一旁。",
+          "response": "Certainly, here you are.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "房客在走廊拦住你，备品车上有毛巾。",
+            "zh_hant": "房客在走廊攔住你，備品車上有毛巾。"
+          },
+          "response_zh_hans": "好的，给您。",
+          "response_zh_hant": "好的，給您。",
+          "speaker": "房客",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+        "version_sha256": "8745999fa54fd45e565dbe0ec8d2ea1925d0021124cee85c2028cb64343abcaa"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "客がタオルをもう1枚欲しがっている",
+              "zh-Hans": "房客再要一条毛巾",
+              "zh-Hant": "房客再要一條毛巾"
+            }
+          },
+          {
+            "correct": false,
+            "id": "two-towels",
+            "text": {
+              "ja": "もう2枚欲しがっている",
+              "zh-Hans": "房客再要两条毛巾",
+              "zh-Hant": "房客再要兩條毛巾"
+            }
+          },
+          {
+            "correct": false,
+            "id": "no-towel",
+            "text": {
+              "ja": "追加のタオルは不要",
+              "zh-Hans": "房客不需要额外毛巾",
+              "zh-Hant": "房客不需要額外毛巾"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客はタオルをもう1枚欲しがっています。",
+          "zh-Hans": "房客再要一条毛巾。",
+          "zh-Hant": "房客再要一條毛巾。"
+        },
+        "goal": {
+          "ja": "客が廊下で話しかけ、備品カートがそばにあります。",
+          "zh-Hans": "房客在走廊与你说话，备品车在一旁。",
+          "zh-Hant": "房客在走廊與你說話，備品車在一旁。"
+        },
+        "id": "au-hotel-housekeeping-shift.towel",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8.mp3",
+            "id": "tuji-track-sha256:178934a27c170c08c397f60e63c19b48c237cd0ae8aefed2f92201e60b913a6e",
+            "role": "first",
+            "screen": null,
+            "speaker": "guest",
+            "speed": "normal",
+            "text": "Could I have another towel, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034.mp3",
+            "id": "tuji-track-sha256:da0f4f44950208297d9e54b6225082f7dc7244c491dd36ed3a8c7f1af69d5c56",
+            "role": "review",
+            "screen": null,
+            "speaker": "guest",
+            "speed": "normal",
+            "text": "Can I get one more towel?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c.mp3",
+            "id": "tuji-track-sha256:76f14197de672b381df0bca9997772346254a225ba81f5f5c3acbf294b9e2d97",
+            "role": "review",
+            "screen": null,
+            "speaker": "guest",
+            "speed": "fast",
+            "text": "May I have an extra towel, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4.mp3",
+          "text": "Certainly, here you are.",
+          "translation": {
+            "ja": "かしこまりました。どうぞ。",
+            "zh-Hans": "好的，给您。",
+            "zh-Hant": "好的，給您。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "客が廊下で話しかけ、備品カートがそばにあります。",
+            "zh-Hans": "房客在走廊与你说话，备品车在一旁。",
+            "zh-Hant": "房客在走廊與你說話，備品車在一旁。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-hotel-housekeeping-shift.later",
+      "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+      "version_sha256": "393c78b267b5ebea0444f9c25423286683d1b1621a8ada9f0b5bfaaae6a94676",
+      "receipt": {
+        "question_id": "au-hotel-housekeeping-shift.later",
+        "version_sha256": "393c78b267b5ebea0444f9c25423286683d1b1621a8ada9f0b5bfaaae6a94676",
+        "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:13:11.737Z"
+      },
+      "source_question": {
+        "id": "au-hotel-housekeeping-shift.later",
+        "batch": "scenes-au-wh-01",
+        "context": "你在房門口詢問能否進房整理，房客在房內。",
+        "audio": [
+          {
+            "label": "1",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p1.mp3",
+            "sha256": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a",
+            "transcript_verified": "Could you come back later?",
+            "url": "/media/2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a"
+          },
+          {
+            "label": "2",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p2.mp3",
+            "sha256": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618",
+            "transcript_verified": "Can you come back a bit later, please?",
+            "url": "/media/21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618"
+          },
+          {
+            "label": "p3_mix",
+            "path": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.later.p3.mix.mp3",
+            "sha256": "c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0",
+            "transcript_verified": "Would you mind coming back later?",
+            "url": "/media/c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0"
+          },
+          {
+            "label": "response",
+            "path": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.response.mp3",
+            "sha256": "921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4",
+            "transcript_verified": "Certainly, I’ll come back later.",
+            "url": "/media/921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4"
+          }
+        ],
+        "review_text": {
+          "atlas": {
+            "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+            "learning": "zh-en",
+            "missing_or_conditional": "",
+            "recommended_candidates": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "zh_hans": "房客请稍后再来",
+              "zh_hant": "房客請稍後再來"
+            },
+            {
+              "id": "b",
+              "zh_hans": "房客请现在进房",
+              "zh_hant": "房客請現在進房"
+            },
+            {
+              "id": "c",
+              "zh_hans": "房客请取消预约",
+              "zh_hant": "房客請取消預約"
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback_zh_hans": "房客请稍后再来。",
+          "feedback_zh_hant": "房客請稍後再來。",
+          "id": "au-hotel-housekeeping-shift.later",
+          "image_timing": {
+            "after": "圖鑑僅候選，待核地區及適配後可有條件展示；相關圖不得冒充題目中的同一物件。 標籤與替代文字須準確交代示意或相關詞卡，並通過適用性審查。",
+            "before": "不得顯示洩露正解、與虛構前提矛盾或未核准的圖鑑圖；場面圖另製並審查。 圖片標籤、替代文字、畫面文字和操作狀態也不得洩答或矛盾；均待實畫及無障礙測試。",
+            "specific": "不得洩答或與題目設定衝突；畫面待製作、審查與實測。"
+          },
+          "meaning_zh_hant": "房客請稍後再來",
+          "media": {
+            "app_test": "未進行",
+            "human_listening": "未進行",
+            "p1_p2_p3": "TTS 尚未產生；p3 需實際加速並疊合法情境音",
+            "response": "待生成，動作不配音",
+            "visual": "逐題狀態及圖鑑條件見 image_timing；場面圖尚未製作與實測"
+          },
+          "on_correct_internal": "聽辨完成後顯示正解與解說，再顯示 response_context，然後才要求或示範回應；繼續。",
+          "on_wrong_internal": "聽辨完成後顯示正解與解說，不重試；再顯示 response_context，然後才要求或示範回應；繼續。",
+          "phrasings": [
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.later.p1",
+              "locale": "en-AU",
+              "role": "first",
+              "speed": "normal",
+              "text": "Could you come back later?",
+              "voice": null
+            },
+            {
+              "ambience_required": false,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.later.p2",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "normal",
+              "text": "Can you come back a bit later, please?",
+              "voice": null
+            },
+            {
+              "ambience_required": true,
+              "audio_file": null,
+              "id": "au-hotel-housekeeping-shift.later.p3",
+              "locale": "en-AU",
+              "role": "review",
+              "speed": "fast",
+              "text": "Would you mind coming back later?",
+              "voice": null
+            }
+          ],
+          "pre_zh_hans": "你在房门口询问能否进房整理，房客在房内。",
+          "pre_zh_hant": "你在房門口詢問能否進房整理，房客在房內。",
+          "response": "Certainly, I’ll come back later.",
+          "response_context": {
+            "timing": "聽辨選擇作答完成後、不論正誤，先顯示虛構個人或場面設定，再要求口語回應或顯示／播放示範；聽辨作答前不可顯示。",
+            "zh_hans": "你正在门口询问是否能进房整理；房客在房间内。",
+            "zh_hant": "你正在門口詢問是否能進房整理；房客在房間內。"
+          },
+          "response_zh_hans": "好的，我稍后再来。",
+          "response_zh_hant": "好的，我稍後再來。",
+          "speaker": "房客",
+          "work_time": {
+            "review": "v6 題前防洩與畫面待獨立複審",
+            "rework": "未逐題計時",
+            "writing": "未逐題計時"
+          }
+        },
+        "warning": null,
+        "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+        "version_sha256": "393c78b267b5ebea0444f9c25423286683d1b1621a8ada9f0b5bfaaae6a94676"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "客は後で来てほしいと言う",
+              "zh-Hans": "房客请稍后再来",
+              "zh-Hant": "房客請稍後再來"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "今入ってほしいと言う",
+              "zh-Hans": "房客请现在进房",
+              "zh-Hant": "房客請現在進房"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "予約を取り消してほしいと言う",
+              "zh-Hans": "房客请取消预约",
+              "zh-Hant": "房客請取消預約"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "客は後で来てほしいと言っています。",
+          "zh-Hans": "房客请稍后再来。",
+          "zh-Hant": "房客請稍後再來。"
+        },
+        "goal": {
+          "ja": "部屋の前で清掃のために入室してよいか聞いています。客は部屋の中です。",
+          "zh-Hans": "你在房门口询问能否进房整理，房客在房内。",
+          "zh-Hant": "你在房門口詢問能否進房整理，房客在房內。"
+        },
+        "id": "au-hotel-housekeeping-shift.later",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a.mp3",
+            "id": "tuji-track-sha256:94e32545ab4f923d49c71fe5bdaaad06cbc3131863458dd0b6da01a363fab72f",
+            "role": "first",
+            "screen": null,
+            "speaker": "guest",
+            "speed": "normal",
+            "text": "Could you come back later?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618.mp3",
+            "id": "tuji-track-sha256:3d6e447f151f22b11d67c4c303df08354909f562fcfb5fab7419fdbbbf6eb224",
+            "role": "review",
+            "screen": null,
+            "speaker": "guest",
+            "speed": "normal",
+            "text": "Can you come back a bit later, please?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0.mp3",
+            "id": "tuji-track-sha256:7f6e0f9666b955afc4e67c23011b95e36e03c2a1e873782a27613c6c2f48e557",
+            "role": "review",
+            "screen": null,
+            "speaker": "guest",
+            "speed": "fast",
+            "text": "Would you mind coming back later?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4.mp3",
+          "text": "Certainly, I’ll come back later.",
+          "translation": {
+            "ja": "かしこまりました。後ほど戻ります。",
+            "zh-Hans": "好的，我稍后再来。",
+            "zh-Hant": "好的，我稍後再來。"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "部屋の前で清掃のために入室してよいか聞いています。客は部屋の中です。",
+            "zh-Hans": "你在房门口询问能否进房整理，房客在房内。",
+            "zh-Hant": "你在房門口詢問能否進房整理，房客在房內。"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "candidate_evidence": {
+    "english_goal_choice_explanation": "not provided; do not fabricate",
+    "not_added_to_catalog": true,
+    "questions": [
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "checkout room 和樓層概念待圖鑑查重。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "supervisor",
+        "question_id": "au-hotel-housekeeping-shift.checkout-first",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "今日のシフトで責任者が一部の部屋を先に清掃するよう指示します。部屋番号の一覧には優先順は表示されていません。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "今天本班主管安排先做部分房间；房号清单不标示优先顺序。",
+          "zh-Hant": "今日本班主管安排先做部分房間；房號清單不標示優先順序。"
+        },
+        "source_speaker": "主管",
+        "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p1.mp3",
+              "audio_pointer": "/4/scenes/4/questions/0/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1cb4663567f8ffa17cbd33ccdc87f81c002b19249cbd6e48542f5bd8ed3b499d",
+              "identity": {
+                "audio_sha256": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.checkout-first",
+                "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+                "text_en": "Please clean the check-out rooms on level three first."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.checkout-first.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "3階のチェックアウト済みの部屋から先に清掃してください。",
+              "text_pointer": "/4/scenes/4/questions/0/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p2.mp3",
+              "audio_pointer": "/4/scenes/4/questions/0/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:1210edff58dfec4e187178643d8328501011345c7d4ccfc311e6c42b64c86ae0",
+              "identity": {
+                "audio_sha256": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.checkout-first",
+                "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+                "text_en": "Start with the check-out rooms on level three."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.checkout-first.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "3階のチェックアウト済みの部屋から始めてください。",
+              "text_pointer": "/4/scenes/4/questions/0/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.checkout-first.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/4/questions/0/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:29f92592537c0d6ded8830020796cf500402642ae4902aa5a6c93b8c7ff37cb8",
+              "identity": {
+                "audio_sha256": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.checkout-first",
+                "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+                "text_en": "Do the level-three check-out rooms first, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.checkout-first.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "3階のチェックアウト済みの部屋を先にお願いします。",
+              "text_pointer": "/4/scenes/4/questions/0/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.response.mp3",
+              "audio_pointer": "/4/scenes/4/questions/0/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:bc87bd1835534f8989653251c4669e57d14d2b54383a906cc672381e46585082",
+              "identity": {
+                "audio_sha256": "7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hotel-housekeeping-shift.checkout-first",
+                "source_version": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+                "text_en": "I’ll start on level three."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "3階から始めます。",
+              "text_pointer": "/4/scenes/4/questions/0/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "4f7795a8f3e110689eb8de9290437cf5e5ccaa3fc708a9aad5a5417303343226",
+            "data_sha256": "42ebdb3ee019a925e670a77da4092cf846abcbf0930fda0fa00fc3f5ef7593e0",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "121da3f1dfd66f52b88ebde4e515be27f16212872e1d1ecacecca8e8e1a25790",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v2-review.json",
+            "review_sha256": "b96429f400b8dde71362f756a5ad546b6de73d33ae0853fb7eb22896830adb44",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+            "data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "c77311803d538f51d1ceed21a7e741f6392b6ff333c36edab612a4fe7b2df447",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v3-review.json",
+            "review_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "1c9a2f71db54be440658450764c41fad7dae0753fbbdfe41c63df36b7cdefa93",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "stayover room 圖鑑待查重。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "supervisor",
+        "question_id": "au-hotel-housekeeping-shift.stayover",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "責任者が連泊中の客室について説明します。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "主管说明仍住客房的安排。",
+          "zh-Hant": "主管說明仍住客房的安排。"
+        },
+        "source_speaker": "主管",
+        "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p1.mp3",
+              "audio_pointer": "/4/scenes/4/questions/1/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:40d24a342d94c85d4a7c0f9cf7f2874cb9ba1b157101280b4e92b7151ded443b",
+              "identity": {
+                "audio_sha256": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.stayover",
+                "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+                "text_en": "Give the stayover rooms a light clean."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.stayover.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "連泊中の部屋は簡単に清掃してください。",
+              "text_pointer": "/4/scenes/4/questions/1/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p2.mp3",
+              "audio_pointer": "/4/scenes/4/questions/1/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7a4963293fa934eeb859aac718ccbb4d1c1aea1d284b057119371616fc76a86e",
+              "identity": {
+                "audio_sha256": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.stayover",
+                "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+                "text_en": "Please give the stayover rooms a light clean."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.stayover.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "連泊中の部屋は簡単に清掃してください。",
+              "text_pointer": "/4/scenes/4/questions/1/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.stayover.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/4/questions/1/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:702fde5b2737e6d60852f8dac5c109e6ae613ce0391f5a65e753319a36fc0b0b",
+              "identity": {
+                "audio_sha256": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.stayover",
+                "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+                "text_en": "For the stayover rooms, just do a light clean."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.stayover.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "連泊中の部屋は簡単な清掃だけにしてください。",
+              "text_pointer": "/4/scenes/4/questions/1/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.response.mp3",
+              "audio_pointer": "/4/scenes/4/questions/1/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:ab244a220a61d27cc5f250682ba39fb367ae290424d074c93cf1b836465d653a",
+              "identity": {
+                "audio_sha256": "b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hotel-housekeeping-shift.stayover",
+                "source_version": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+                "text_en": "I’ll do a light clean."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "簡単に清掃します。",
+              "text_pointer": "/4/scenes/4/questions/1/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "4f7795a8f3e110689eb8de9290437cf5e5ccaa3fc708a9aad5a5417303343226",
+            "data_sha256": "42ebdb3ee019a925e670a77da4092cf846abcbf0930fda0fa00fc3f5ef7593e0",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "20c041cc7c0d1f9c23075d5d154d9ac81cc2a920f04ad45e0cc7fab341bb7cdb",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v2-review.json",
+            "review_sha256": "b96429f400b8dde71362f756a5ad546b6de73d33ae0853fb7eb22896830adb44",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+            "data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "523d2c595134157bcd83e7ba9f5580ebe527227ed6cd4f583f6c4407eb46b1ac",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v3-review.json",
+            "review_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "4a5e555ba2d06148d8cac5b965234440f008cb10fc5a78f57b9c6f942aaf8aae",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "請勿打擾掛牌圖片／詞條待查澳洲版本。",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "supervisor",
+        "question_id": "au-hotel-housekeeping-shift.dnd",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "部屋のドアに「Do not disturb」の札があり、責任者が対応方法を説明します。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "房门有「Do not disturb」挂牌，主管说明处理方式。",
+          "zh-Hant": "房門有「Do not disturb」掛牌，主管說明處理方式。"
+        },
+        "source_speaker": "主管",
+        "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p1.mp3",
+              "audio_pointer": "/4/scenes/4/questions/2/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:6989248e92cfea1b511551101fbf89cf4cd18df1b7b33d39de05f3f55ae5dff9",
+              "identity": {
+                "audio_sha256": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.dnd",
+                "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+                "text_en": "Skip any room with a Do not disturb sign."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.dnd.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "「邪魔しないでください」の札がある部屋は飛ばしてください。",
+              "text_pointer": "/4/scenes/4/questions/2/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p2.mp3",
+              "audio_pointer": "/4/scenes/4/questions/2/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:cc1d96508960bccb41965e0a2b6ef435e03a55985eab0e6e7c9a7e343b129397",
+              "identity": {
+                "audio_sha256": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.dnd",
+                "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+                "text_en": "Leave rooms with a Do not disturb sign for now."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.dnd.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "「邪魔しないでください」の札がある部屋は今はそのままにしてください。",
+              "text_pointer": "/4/scenes/4/questions/2/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.dnd.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/4/questions/2/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:efb2ee806d56e8bbd6150554c88325f5856e0cee8531d06da553b5573b4e2a2d",
+              "identity": {
+                "audio_sha256": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.dnd",
+                "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+                "text_en": "If the Do not disturb sign is up, skip that room."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.dnd.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "「邪魔しないでください」の札が出ている部屋は飛ばしてください。",
+              "text_pointer": "/4/scenes/4/questions/2/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.response.mp3",
+              "audio_pointer": "/4/scenes/4/questions/2/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:89bb65c6d1acdbde9a71a19dd7ffb6a077974be695d0b1d3d945c0d621cd223b",
+              "identity": {
+                "audio_sha256": "bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hotel-housekeeping-shift.dnd",
+                "source_version": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+                "text_en": "I’ll skip those rooms."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "その部屋は飛ばします。",
+              "text_pointer": "/4/scenes/4/questions/2/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "4f7795a8f3e110689eb8de9290437cf5e5ccaa3fc708a9aad5a5417303343226",
+            "data_sha256": "42ebdb3ee019a925e670a77da4092cf846abcbf0930fda0fa00fc3f5ef7593e0",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "c8c1ac813336393797b8660d600c9be9a2710ce4d83a63f195088a87459d3519",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v2-review.json",
+            "review_sha256": "b96429f400b8dde71362f756a5ad546b6de73d33ae0853fb7eb22896830adb44",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+            "data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "4e45237dbcbbe9d707155482840cb16845eff9b17092cbacfc7d60cc439a6f25",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v3-review.json",
+            "review_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "b6534082c130e786f25f1512a9de708d7108f994a266937c2fed197de46efe5c",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "supervisor",
+        "question_id": "au-hotel-housekeeping-shift.broken",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "引き継ぎ時に責任者が破損物を見つけた場合の手順を説明します。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "交班时主管说明遇到损坏物品的程序。",
+          "zh-Hant": "交班時主管說明遇到損壞物件的程序。"
+        },
+        "source_speaker": "主管",
+        "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p1.mp3",
+              "audio_pointer": "/4/scenes/4/questions/3/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:59d9f2cc16ac52169f879c5e6f24d2d7df1aa37cf8e7ce8aa0a8885bfcaa3617",
+              "identity": {
+                "audio_sha256": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.broken",
+                "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+                "text_en": "Please report anything that’s broken."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.broken.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "壊れているものがあれば報告してください。",
+              "text_pointer": "/4/scenes/4/questions/3/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p2.mp3",
+              "audio_pointer": "/4/scenes/4/questions/3/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:bf73ee6d6bb929e2d91640304c42dae989deb37d0d1b60c50f6267fd74b73f27",
+              "identity": {
+                "audio_sha256": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.broken",
+                "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+                "text_en": "Let me know if you find anything broken."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.broken.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "壊れているものを見つけたら知らせてください。",
+              "text_pointer": "/4/scenes/4/questions/3/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.broken.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/4/questions/3/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ca1cfe458b131a06e49e0221e70eeff0a3dc8f4c425680b87449543a4dd628bb",
+              "identity": {
+                "audio_sha256": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.broken",
+                "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+                "text_en": "Report any broken items you find."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.broken.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "壊れているものを見つけたら報告してください。",
+              "text_pointer": "/4/scenes/4/questions/3/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.response.mp3",
+              "audio_pointer": "/4/scenes/4/questions/3/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:9a212c1dbad6541946219b174d1890d6d68d8289501528e557837361e2cd73be",
+              "identity": {
+                "audio_sha256": "07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hotel-housekeeping-shift.broken",
+                "source_version": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+                "text_en": "I’ll report it."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "報告します。",
+              "text_pointer": "/4/scenes/4/questions/3/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "4f7795a8f3e110689eb8de9290437cf5e5ccaa3fc708a9aad5a5417303343226",
+            "data_sha256": "42ebdb3ee019a925e670a77da4092cf846abcbf0930fda0fa00fc3f5ef7593e0",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "4c9c9dbc9f186b4d80c5ee099af6f8d6277a4ddd177612123c5b751b13abbb12",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v2-review.json",
+            "review_sha256": "b96429f400b8dde71362f756a5ad546b6de73d33ae0853fb7eb22896830adb44",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+            "data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "2e2bce8c555a96dd360b3d85ffb136b4301f2d956c3a98840897c99c1496c713",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v3-review.json",
+            "review_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "ad58ec94398b7b6b649378a4fcbeec6ffd1e4ee5e99af6a0246cc49a21848697",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "towel：無可認證本機圖，是否日式、澳洲／雪梨適用性及正式圖均未查。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": [
+            "towel"
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "guest",
+        "question_id": "au-hotel-housekeeping-shift.towel",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "客が廊下で呼び止め、備品カートにはタオルがあります。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "房客在走廊拦住你，备品车上有毛巾。",
+          "zh-Hant": "房客在走廊攔住你，備品車上有毛巾。"
+        },
+        "source_speaker": "房客",
+        "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p1.mp3",
+              "audio_pointer": "/4/scenes/4/questions/4/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:178934a27c170c08c397f60e63c19b48c237cd0ae8aefed2f92201e60b913a6e",
+              "identity": {
+                "audio_sha256": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.towel",
+                "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+                "text_en": "Could I have another towel, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.towel.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "タオルをもう1枚いただけますか。",
+              "text_pointer": "/4/scenes/4/questions/4/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p2.mp3",
+              "audio_pointer": "/4/scenes/4/questions/4/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:da0f4f44950208297d9e54b6225082f7dc7244c491dd36ed3a8c7f1af69d5c56",
+              "identity": {
+                "audio_sha256": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.towel",
+                "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+                "text_en": "Can I get one more towel?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.towel.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "タオルをもう1枚もらえますか。",
+              "text_pointer": "/4/scenes/4/questions/4/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.towel.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/4/questions/4/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:76f14197de672b381df0bca9997772346254a225ba81f5f5c3acbf294b9e2d97",
+              "identity": {
+                "audio_sha256": "7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.towel",
+                "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+                "text_en": "May I have an extra towel, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.towel.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "追加のタオルをいただけますか。",
+              "text_pointer": "/4/scenes/4/questions/4/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.response.mp3",
+              "audio_pointer": "/4/scenes/4/questions/4/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:39fd8e5e60ec3441515ed4ad969e24802e1598d9131490a01e1145dab7c5c0f3",
+              "identity": {
+                "audio_sha256": "0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hotel-housekeeping-shift.towel",
+                "source_version": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+                "text_en": "Certainly, here you are."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "かしこまりました。どうぞ。",
+              "text_pointer": "/4/scenes/4/questions/4/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "4f7795a8f3e110689eb8de9290437cf5e5ccaa3fc708a9aad5a5417303343226",
+            "data_sha256": "42ebdb3ee019a925e670a77da4092cf846abcbf0930fda0fa00fc3f5ef7593e0",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "a8b7ee7a522ee0fd92b8c7a517d22b88b29ea41427cc862050da4f75d4d72c73",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v2-review.json",
+            "review_sha256": "b96429f400b8dde71362f756a5ad546b6de73d33ae0853fb7eb22896830adb44",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+            "data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "8745999fa54fd45e565dbe0ec8d2ea1925d0021124cee85c2028cb64343abcaa",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v3-review.json",
+            "review_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "b219a4c07d872743541ff57966dccd825cf7112292ff3be850cbb18f0c983d26",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "image_locality": "本題無已核實候選圖片；澳洲／雪梨適用性及是否誤用日本外觀待取得實圖後確認，缺詞由圖鑑流程查重。",
+          "learning": "zh-en",
+          "missing_or_conditional": "",
+          "recommended_candidates": []
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "response_context_after_final_answer_and_explanation_timing_not_wired",
+          "english_interface_not_present_in_review_source"
+        ],
+        "native_speaker": "guest",
+        "question_id": "au-hotel-housekeeping-shift.later",
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7"
+        },
+        "reviewed_followup_action": null,
+        "reviewed_response_context": {
+          "ja": "部屋の前で清掃のために入ってよいか聞いています。客は部屋の中です。",
+          "source_timing": "after_final_answer_and_explanation_only",
+          "zh-Hans": "你正在门口询问是否能进房整理；房客在房间内。",
+          "zh-Hant": "你正在門口詢問是否能進房整理；房客在房間內。"
+        },
+        "source_speaker": "房客",
+        "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p1.mp3",
+              "audio_pointer": "/4/scenes/4/questions/5/audio/0",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:94e32545ab4f923d49c71fe5bdaaad06cbc3131863458dd0b6da01a363fab72f",
+              "identity": {
+                "audio_sha256": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.later",
+                "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+                "text_en": "Could you come back later?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.later.p1",
+              "source_language": "en-AU",
+              "source_role": "first",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "後でもう一度来ていただけますか。",
+              "text_pointer": "/4/scenes/4/questions/5/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p2.mp3",
+              "audio_pointer": "/4/scenes/4/questions/5/audio/1",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:3d6e447f151f22b11d67c4c303df08354909f562fcfb5fab7419fdbbbf6eb224",
+              "identity": {
+                "audio_sha256": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.later",
+                "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+                "text_en": "Can you come back a bit later, please?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.later.p2",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "normal",
+              "source_voice": null,
+              "text_ja": "少し後でもう一度来てもらえますか。",
+              "text_pointer": "/4/scenes/4/questions/5/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.later.p3.mix.mp3",
+              "audio_pointer": "/4/scenes/4/questions/5/audio/2",
+              "blockers": [
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7f6e0f9666b955afc4e67c23011b95e36e03c2a1e873782a27613c6c2f48e557",
+              "identity": {
+                "audio_sha256": "c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-hotel-housekeeping-shift.later",
+                "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+                "text_en": "Would you mind coming back later?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": "au-hotel-housekeeping-shift.later.p3",
+              "source_language": "en-AU",
+              "source_role": "review",
+              "source_speaker": null,
+              "source_speed": "fast",
+              "source_voice": null,
+              "text_ja": "後でもう一度来ていただけますか。",
+              "text_pointer": "/4/scenes/4/questions/5/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.response.mp3",
+              "audio_pointer": "/4/scenes/4/questions/5/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "3713e5e91feb0f324c07761105c77cac758bb9db5cfc2bf7b77423a7a2295533",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:24175fb77dcb342e15b0f6bb48653bd0e360968ac77334c434ac7ff6ae3e4300",
+              "identity": {
+                "audio_sha256": "921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-hotel-housekeeping-shift.later",
+                "source_version": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+                "text_en": "Certainly, I’ll come back later."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "e718b2fa28d2580c3fef2f3d134251d221f92037bc24844c945f7648637f1f22",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "かしこまりました。後ほど戻ります。",
+              "text_pointer": "/4/scenes/4/questions/5/review_text/response"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": "4f7795a8f3e110689eb8de9290437cf5e5ccaa3fc708a9aad5a5417303343226",
+            "data_sha256": "42ebdb3ee019a925e670a77da4092cf846abcbf0930fda0fa00fc3f5ef7593e0",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v2-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "7aeeea412d7d216748cfe1881a162b5a4c462f7bb6b35b90df70553ddf8cb1de",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v2-review.json",
+            "review_sha256": "b96429f400b8dde71362f756a5ad546b6de73d33ae0853fb7eb22896830adb44",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+            "status": "same_version_accepted"
+          },
+          {
+            "app_sha256": "f0a842ad92d41467dc11c39d42bac03a77277227d92ff472ce9464e87dbb48e7",
+            "data_sha256": "8ffe1067d9abb7e143ee9442e8490f166cec64bedabaeea79cf8f71111ce0370",
+            "locale_recorded": null,
+            "page": "au-hotel-housekeeping-realistic-v3-2026-12-04",
+            "page_manifest_sha256": null,
+            "question_version_sha256": "393c78b267b5ebea0444f9c25423286683d1b1621a8ada9f0b5bfaaae6a94676",
+            "receipt": "au-realistic-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-hotel-housekeeping-realistic-v3-review.json",
+            "review_sha256": "5eb93af5be81edf5a6776734cdab82a2628017acfb334f0a1ec4db4f7ec3987e",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": null,
+            "source_version_recorded": "3b5e760dcb5ae1416df10804ff7d4e1b2a19fa9ea2e056e04f593d8924e9ccf7",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "source_pins": {
+      "docs/content/scenes-au-wh-01/ambient-mix-v1/manifest.json": "fec2519bd52f12bac5b1ffd6aeaabd47178d2b6fa1a92199bbba18e8fe3988ef",
+      "docs/content/scenes-au-wh-01/audio-dry-v1/manifest.json": "3ac88607a1b62249ebbd160b97a3b20cb5c9713036aadaf8089e600204850aa7",
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-hotel-housekeeping-shift.json": "287439cf19416e38de95411ec0eed57fe31528fd44424cba80dd5571f33a6b80",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833",
+      "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "summary": "new editorial, Japanese missing and pending review"
+  },
+  "candidate_evidence_sha256": "917730f819a1c113448b85523959361949bb47149249bf0770d00b5c94817201"
+}

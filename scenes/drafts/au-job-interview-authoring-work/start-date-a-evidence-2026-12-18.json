@@ -1,0 +1,29 @@
+{
+  "releaseable": false,
+  "user_decision": "a",
+  "decision_receipt_sha256": "35d522a9507907ba8177c657eeff954194440e90db9f790674eee272540175e8",
+  "manifest_sha256": "af6502c7b41b0d8df9af73567f3d7a8cd2f1e4fc25271bf008b31ebb13a60070",
+  "review_page_sha256": "d30f49d331639d3c25a0d3ed4a755162a9a2642d88890c5c3520063a78dac1fe",
+  "before_sha256": "0a8482d2c539f7bdf7473e20870012f8ed7038c5e34d386b9f0ea2a5d14e21b1",
+  "after_sha256": "d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6",
+  "audio_evidence_sha256": "2b1b6412b2a2a9c7d10c46c7beb668d533f4d46bfe7453fd218079b44145802e",
+  "audio_unchanged_verified": [
+    {
+      "sha256": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082",
+      "working_file": "90ad45f286e078f4d88ce95f643f59f4f3f7fa0947aff4acc9f48c4dfd568082.mp3"
+    },
+    {
+      "sha256": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7",
+      "working_file": "22995a1e90dbd9846d07dca05932e5cc0a217a8c2bc186cc8a81b772a52a5dc7.mp3"
+    },
+    {
+      "sha256": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102",
+      "working_file": "6d02001175ae0139972a693c5202d1c9eb0b8e4f71a1689c2dd5d14ece298102.mp3"
+    },
+    {
+      "sha256": "6c4d0b8114739c9efbc37558edd6b69ececde6dbd8c85bd1218609d5b915033a",
+      "working_file": "au-job-interview.start-date.response.mp3"
+    }
+  ],
+  "scope": "繁簡正選與答後四欄僅依 A 修改；原問法與例答不變；p2 earliest、p3 how soon 不等同 p1 一般問何時，三問法完整等義尚未證，待母語/內容審核。日文界面不受現行 schema 支援，未寫入。"
+}

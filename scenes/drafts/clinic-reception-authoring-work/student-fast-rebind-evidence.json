@@ -1,0 +1,19 @@
+{
+  "scene_sha256": "e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb",
+  "previous_scene_sha256": "61519c2229ad5e487e13b861eba7c353f7a6c7475809c51d1094dd83a87ba3c6",
+  "fast_evidence_sha256": "0bd7e64b2161ce84a6880e73d85f1c146f3d1b132e93eb53ef4f2c7ead72fe31",
+  "prior_evidence": [
+    {
+      "file": "student-audio-link-evidence.json",
+      "sha256": "cc2827f34c7bd73321f1918cd110746a7d02ee38a85c94a31b0fad4f5a974706",
+      "status": "historical fixed evidence; scope unchanged"
+    },
+    {
+      "file": "wordids-eligibility-evidence-2026-12-18.json",
+      "sha256": "4e1402b56e8ede3ded0bd3a0be811248efad92df783fd6d804d60acebaa0761e",
+      "status": "historical fixed evidence; scope unchanged"
+    }
+  ],
+  "reverse_proof": "移除該清冊記錄的 p3 speed/ambience，可逐 bytes 還原前版；因此其他題文、用戶決議、詞條、p2、ID 與音軌引用不變。",
+  "limitations": "p2 僅限各自已接受副本；混音 bytes 非新聽審、權利、母語或 App 驗收。"
+}

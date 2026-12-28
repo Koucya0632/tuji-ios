@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 3,
+  "id": "au-bank-account",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "au-bank-account.id-documents",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構銀行窗口辦理日常交易帳戶，帶著身分文件。",
+        "zh-Hans": "你在虚构银行柜台办理日常交易账户，带着身份证件。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "出示护照及签证资料",
+            "zh-Hant": "出示護照及簽證資料"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "出示学生证和租约",
+            "zh-Hant": "出示學生證和租約"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "出示驾照和收据",
+            "zh-Hant": "出示駕照和收據"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "出示护照及签证资料。",
+        "zh-Hant": "出示護照及簽證資料。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could I see your passport and visa details?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.id-documents.p1",
+          "audio": "au-bank-account.id-documents.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you show me your passport and visa details?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.id-documents.p2",
+          "audio": "au-bank-account.id-documents.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "May I check your passport and visa information?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.id-documents.p3",
+          "audio": "au-bank-account.id-documents.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Here they are.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-bank-account.id-documents.response.mp3"
+      },
+      "wordIds": [
+        "passport"
+      ]
+    },
+    {
+      "id": "au-bank-account.address",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構銀行窗口辦理手續。",
+        "zh-Hans": "你在虚构银行柜台办理手续。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问澳洲地址",
+            "zh-Hant": "詢問澳洲地址"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问出生日期",
+            "zh-Hant": "詢問出生日期"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问海外汇款金额",
+            "zh-Hant": "詢問海外匯款金額"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问澳洲地址。",
+        "zh-Hant": "詢問澳洲地址。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What’s your Australian address?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.address.p1",
+          "audio": "au-bank-account.address.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you give me your address in Australia?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.address.p2",
+          "audio": "au-bank-account.address.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can you tell me your current Australian address?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.address.p3",
+          "audio": "au-bank-account.address.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "It’s on this form.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-bank-account.address.response.mp3"
+      }
+    },
+    {
+      "id": "au-bank-account.account-type",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構銀行窗口辦理手續。",
+        "zh-Hans": "你在虚构银行柜台办理手续。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问想开哪类账户",
+            "zh-Hant": "詢問想開哪類帳戶"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问提款卡颜色",
+            "zh-Hant": "詢問提款卡顏色"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问现金金额",
+            "zh-Hant": "詢問現金金額"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问想开哪类账户。",
+        "zh-Hant": "詢問想開哪類帳戶。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What type of account would you like?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.account-type.p1",
+          "audio": "au-bank-account.account-type.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Which kind of account would you like to open?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.account-type.p2",
+          "audio": "au-bank-account.account-type.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What sort of account are you after?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.account-type.p3",
+          "audio": "au-bank-account.account-type.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "An everyday account, please.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-bank-account.account-type.response.mp3"
+      }
+    },
+    {
+      "id": "au-bank-account.tfn",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你正在虛構銀行窗口辦理開戶。",
+        "zh-Hans": "你正在虚构银行柜台办理开户。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问是否已有税务档案号码",
+            "zh-Hant": "詢問是否已有稅務檔案號碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问是否已有学生证",
+            "zh-Hant": "詢問是否已有學生證"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问是否已有澳洲手机",
+            "zh-Hant": "詢問是否已有澳洲手機"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "TFN 是税务档案号码。没有提供不必然无法开户；银行可能就利息扣税，适用方式依税务身份及条件不同，请向银行或 ATO 确认。",
+        "zh-Hant": "TFN 是稅務檔案號碼。沒有提供不必然無法開戶；銀行可能就利息扣稅，適用方式依稅務身分及條件不同，請向銀行或 ATO 確認。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Do you have a tax file number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.tfn.p1",
+          "audio": "au-bank-account.tfn.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Have you got a TFN?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.tfn.p2",
+          "audio": "au-bank-account.tfn.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Do you have a TFN yet?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.tfn.p3",
+          "audio": "au-bank-account.tfn.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Not yet.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-bank-account.tfn.response.mp3"
+      },
+      "wordIds": [
+        "tax-file-number"
+      ]
+    },
+    {
+      "id": "au-bank-account.card-delivery",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構銀行窗口辦理手續。",
+        "zh-Hans": "你在虚构银行柜台办理手续。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "金融卡会寄到地址",
+            "zh-Hant": "金融卡會寄到地址"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "金融卡要在机场领取",
+            "zh-Hant": "金融卡要在機場領取"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "金融卡要自己打印",
+            "zh-Hant": "金融卡要自己列印"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "金融卡会寄到地址。",
+        "zh-Hant": "金融卡會寄到地址。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Your debit card will be posted to your address.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.card-delivery.p1",
+          "audio": "au-bank-account.card-delivery.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We’ll send your debit card to your address by post.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.card-delivery.p2",
+          "audio": "au-bank-account.card-delivery.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Your card will be mailed to your address.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.card-delivery.p3",
+          "audio": "au-bank-account.card-delivery.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-bank-account.card-delivery.response.mp3"
+      }
+    },
+    {
+      "id": "au-bank-account.app",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "行員正在介紹虛構銀行的服務。",
+        "zh-Hans": "银行工作人员正在介绍虚构银行的服务。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "可以在手机设置银行 app",
+            "zh-Hant": "可以在手機設定銀行 app"
+          }
+        },
+        {
+          "correct": false,
+          "id": "app-balance",
+          "text": {
+            "zh-Hans": "可以在手机的银行 app 查看账户余额",
+            "zh-Hant": "可以在手機的銀行 app 查看帳戶餘額"
+          }
+        },
+        {
+          "correct": false,
+          "id": "app-card",
+          "text": {
+            "zh-Hans": "可以在手机的银行 app 申请新卡",
+            "zh-Hant": "可以在手機的銀行 app 申請新卡"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "可以在手机设置银行 app。",
+        "zh-Hant": "可以在手機設定銀行 app。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "You can set up the banking app on your phone.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.app.p1",
+          "audio": "au-bank-account.app.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You can set up our app on your mobile.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.app.p2",
+          "audio": "au-bank-account.app.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You’re able to set up the bank app on your phone.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-bank-account.app.p3",
+          "audio": "au-bank-account.app.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-bank-account.app.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "銀行窗口",
+    "zh-Hans": "银行柜台"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以辦事者身分，練習理解有關身分文件、帳戶與寄卡的對話與提示。",
+    "zh-Hans": "在悉尼以办事者身份，练习理解有关身份证明、账户与寄卡的对话和提示。"
+  }
+}

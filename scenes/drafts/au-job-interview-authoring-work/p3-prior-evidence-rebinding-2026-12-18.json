@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "d48928cb58112182f37384c967ed60be1a0a0aabf6834096bfdff9eb0e57e5a6",
+  "new_scene_sha256": "d28f3dede4fd87e81f35089c9a853f1ecc18f1c7a20f80b6346ffcce31dcf417",
+  "prior_evidence": "start-date-a-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "832bd48434eff52e0862c13e01fe8e2b004c8359ab38d6b3ef4031d6911d9d18",
+  "p3_evidence_sha256": "bb20d37822cb8a345cf54f37db33edfc5b3a2ca5780c5f60c7af879de76608de",
+  "question_ids": [
+    "au-job-interview.availability",
+    "au-job-interview.weekend",
+    "au-job-interview.experience",
+    "au-job-interview.work-rights",
+    "au-job-interview.start-date",
+    "au-job-interview.trial"
+  ],
+  "comparison": "remove specified p3 id/audio to recover exact old scene; mixed bytes verified",
+  "scope": "does not expand prior user decision, individual listening, rights, App or timing approval",
+  "start_date_decision": "A confirmed by original receipt; p2 earliest/p3 how soon equivalence remains unverified"
+}

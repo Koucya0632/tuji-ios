@@ -1,0 +1,431 @@
+{
+  "status": "not_adopted_no_binding",
+  "snapshot_sha256": "72d288baeed0575f0d4918cec41009c9b97a54b4cab5e04200c22b4919185319",
+  "fields": [
+    "id",
+    "word",
+    "chinese",
+    "reading",
+    "pronunciation"
+  ],
+  "hits": {
+    "予約": [],
+    "よやく": [],
+    "appointment": [],
+    "チケット": [
+      "concert-ticket",
+      "ticket-holder"
+    ],
+    "ticket": [
+      "queue-ticket",
+      "queue-ticket-dispenser",
+      "concert-ticket",
+      "ticket-holder",
+      "train-ticket",
+      "ticket-gate",
+      "ticket-machine"
+    ],
+    "通勤": [
+      "commuter-pass"
+    ],
+    "つうきん": [],
+    "commute": [
+      "commuter-pass"
+    ]
+  },
+  "items": [
+    {
+      "scene": "clinic-reception",
+      "scene_sha256": "975f09c13cb58ea5026886fe2a10a267d9b1a0e406407c961bff9632b4718a5f",
+      "question": {
+        "id": "clinic-reception.next",
+        "goal": {
+          "en": "At the administrative desk after the consultation, a staff member speaks.",
+          "zh-Hans": "看诊后的行政前台片段；工作人员开始说话。",
+          "zh-Hant": "診後的行政櫃台片段；職員開始說話。"
+        },
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask whether to make the next appointment",
+              "zh-Hans": "问是否预约下次",
+              "zh-Hant": "問是否預約下次"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask whether this is your first visit",
+              "zh-Hans": "问是否第一次来",
+              "zh-Hant": "問是否第一次來"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask whether you want a receipt",
+              "zh-Hans": "问是否要收据",
+              "zh-Hant": "問是否要收據"
+            }
+          }
+        ],
+        "phrasings": [
+          {
+            "text": "次回の予約は取りますか。",
+            "id": "clinic-reception.next.p1",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "audio": "clinic-reception.next.p1.mp3",
+            "role": "first",
+            "speed": "normal",
+            "ambience": false,
+            "speaker": "staff"
+          },
+          {
+            "text": "次のご予約をお取りしますか。",
+            "id": "clinic-reception.next.p2",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "audio": "clinic-reception.next.p2.mp3",
+            "role": "review",
+            "speed": "normal",
+            "ambience": false,
+            "speaker": "staff"
+          },
+          {
+            "text": "次回のご予約をなさいますか。",
+            "id": "clinic-reception.next.p3",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "audio": "clinic-reception.next.p3.mp3",
+            "speed": "fast",
+            "ambience": true,
+            "role": "review",
+            "speaker": "staff"
+          }
+        ],
+        "explanation": {
+          "en": "Ask to make the next appointment; medical decisions are out of scope.",
+          "zh-Hans": "回应要预约，诊疗决定不在练习范围。",
+          "zh-Hant": "回應要預約，診療決定不在練習範圍。"
+        },
+        "response": {
+          "text": "お願いします。",
+          "audio": "clinic-reception.next.response.mp3",
+          "voice": "ja-JP-Chirp3-HD-Kore"
+        },
+        "kind": "listening"
+      },
+      "audio_sha256": {
+        "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8.mp3": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+        "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a.mp3": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+        "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b.mp3": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+        "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2.mp3": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+        "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574.mp3": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+        "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384.mp3": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+        "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd.mp3": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+        "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71.mp3": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+        "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd.mp3": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+        "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b.mp3": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+        "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a.mp3": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+        "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+        "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6.mp3": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+        "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce.mp3": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+        "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb.mp3": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+        "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76.mp3": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+        "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac.mp3": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+        "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369.mp3": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+        "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d.mp3": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+        "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2.mp3": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+        "clinic-reception.first-visit.accepted-kore-p2.mp3": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+        "clinic-reception.first-visit.p1.mp3": "b8bf6b96b254dd8391a47a3f10dc1f2633b55463aa752d8ca8952ffcba1e8369",
+        "clinic-reception.first-visit.p2.mp3": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+        "clinic-reception.first-visit.p3.mp3": "4db854b2bad6b8c4702ee1c3a864d7ac36994fac3b797ec52a530d729e9a0bdd",
+        "clinic-reception.first-visit.response.mp3": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca",
+        "clinic-reception.form.accepted-kore-p2.mp3": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+        "clinic-reception.form.p1.mp3": "80f60d185b131d95848cdefea28beaacf237494053fb7cab513b025eebf855ce",
+        "clinic-reception.form.p2.mp3": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+        "clinic-reception.form.p3.mp3": "cf2e3ec190ebba6f5556aaf0739c0fc3724c3da6b73c617e7ca2c043012fc2b2",
+        "clinic-reception.form.response.mp3": "80d367cb79e53619c0fb7bb8743e87237d79bae4a12c60fc45c84382a43fa4a6",
+        "clinic-reception.insurance.draft-p1.mp3": "86a8aa6d6c193bdbfa67e7629a5931e144f2b4be54b89e17a4a298961e0271eb",
+        "clinic-reception.insurance.draft-p2.mp3": "3f1846ac73a985db25b6d58c53522ec3fa033f4ec11a1a88501803c32ad5a79a",
+        "clinic-reception.insurance.draft-p3.mp3": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+        "clinic-reception.insurance.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+        "clinic-reception.next.p1.mp3": "3f5472aea1021ab1c5e965b89eedc52365378928aa6e71afd9e40ba11144e17b",
+        "clinic-reception.next.p2.mp3": "7c6e4b041a15b158a4b26a1efce9d35d087a6c33791bb4fab9107d1d1704f04a",
+        "clinic-reception.next.p3.mp3": "1c28c994c66a492698269327888836f580cc18fed9598ea2c1269932d004d3b8",
+        "clinic-reception.next.response.mp3": "ca1a76070762ec537a5db90a9cb5a4d421dc4667fc019e0860f738e5cb21469d",
+        "clinic-reception.payment.draft-p1.mp3": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+        "clinic-reception.payment.draft-p2.mp3": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+        "clinic-reception.payment.draft-p3.mp3": "4227c19dc57e8c5f902cfe9471b7a389c9c21b1015c417d1b6e0994fd5c3c574",
+        "clinic-reception.payment.response.mp3": "3fbe36420d572be3f737ecd248c358e060f834333ecb042032aeff77076bd2e2",
+        "clinic-reception.temperature.p1.mp3": "9cb901661c80fa12344dce744ae626e902eee4230b6ba9aaa10e3e354c719d76",
+        "clinic-reception.temperature.p2.mp3": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+        "clinic-reception.temperature.p3.mp3": "4923d9316b18a0d0b3d182ce71aba5f8bab138bcc0f2f848044fbf063b824384",
+        "clinic-reception.wait.p1.mp3": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+        "clinic-reception.wait.p2.mp3": "aaed2a666761cf2dfee7368949aedcbc079b282bc06d3f7a9cf5775d621095ac",
+        "clinic-reception.wait.p3.mp3": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+        "clinic-reception.wait.response.mp3": "66871c8d109ec934133c40715fc80e89de10cfda4795b3aa11992b3110b93a9b",
+        "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87.mp3": "d10dc14d32fbc4ab2960dddb0836ceb9ae7ef0304b370068573d89e5ec9b8f87",
+        "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa.mp3": "d4f9a49e49e6299293b0ca977f0381a7800a8786be88461a72d1ab46bcaf27aa",
+        "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21.mp3": "d5679fc7d3685d586a55e0ddcaf008b65b5df55ae7b9f6d90223306340bddc21",
+        "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd.mp3": "dd34ed2e330891d01e64bde84f4aa79237d90a1923daab0922bc9af2f818bebd",
+        "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc.mp3": "e66aac066f1b1ea938483588b3980be1f96c9f5e67520679a8b7f0f00c6adccc",
+        "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e.mp3": "e93bd819bc6fd1463eb189e8bf324e9bba99870a55119fe86ed4eab373a1206e",
+        "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca.mp3": "f2046c04167a163b2ed28d233abab464df65c0e5a58f01a1930e75295272d2ca"
+      }
+    },
+    {
+      "scene": "timed-entry-tickets",
+      "scene_sha256": "dd7c854237524978966e280a3b95c6f45f3382986953a9831469998bd512e053",
+      "question": {
+        "id": "timed-entry-tickets.ticket-count",
+        "kind": "listening",
+        "goal": {
+          "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+          "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+          "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+        },
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Asks how many tickets",
+              "zh-Hans": "询问票券张数",
+              "zh-Hant": "詢問票券張數"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Asks the entry time",
+              "zh-Hans": "询问入场时段",
+              "zh-Hant": "詢問入場時段"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Asks the amount to pay",
+              "zh-Hans": "询问付款金额",
+              "zh-Hant": "詢問付款金額"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Use 枚 to count tickets.",
+          "zh-Hans": "票券张数使用枚。",
+          "zh-Hant": "票券張數使用枚。"
+        },
+        "phrasings": [
+          {
+            "id": "timed-entry-tickets.ticket-count.p1",
+            "role": "first",
+            "speaker": "staff",
+            "text": "チケットは何枚ですか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "speed": "normal",
+            "ambience": false,
+            "screen": null,
+            "audio": "timed-entry-tickets.ticket-count.p1.mp3"
+          },
+          {
+            "id": "timed-entry-tickets.ticket-count.p2",
+            "role": "review",
+            "speaker": "staff",
+            "text": "何枚お求めですか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "speed": "normal",
+            "ambience": false,
+            "screen": null,
+            "audio": "timed-entry-tickets.ticket-count.p2.mp3"
+          },
+          {
+            "id": "timed-entry-tickets.ticket-count.p3",
+            "role": "review",
+            "speaker": "staff",
+            "text": "チケットは何枚ご入用ですか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "speed": "fast",
+            "ambience": true,
+            "screen": null,
+            "audio": "timed-entry-tickets.ticket-count.p3.mp3"
+          }
+        ],
+        "response": {
+          "text": "二枚お願いします。",
+          "voice": "ja-JP-Chirp3-HD-Orus",
+          "audio": "timed-entry-tickets.ticket-count.response.mp3"
+        }
+      },
+      "audio_sha256": {
+        "timed-entry-tickets.large-luggage.p1.mp3": "f0b309ac99dd2f089c1acc02dff8dd0f224553dabab84eb580166f54cbeb235c",
+        "timed-entry-tickets.large-luggage.p2.mp3": "29c74488e0300e31ae4da4955d354da7e592ac3c22d1114d89c3c774df3e92c9",
+        "timed-entry-tickets.large-luggage.p3.mp3": "5d0e0bb0287e971125e206724d9a6ef17be1b9cfeffcf7329f80d6d6ffe91d03",
+        "timed-entry-tickets.large-luggage.response.mp3": "6592396a4b4a0a1c1c169aa518cc8fd41bc2bbdc740414bae57e7fe739d69163",
+        "timed-entry-tickets.no-reentry.p1.mp3": "14d6b6eefe3bd256b56161d351c7af825ed20e36f99b004200d5e2c966e6eea9",
+        "timed-entry-tickets.no-reentry.p2.mp3": "25732cbf52f605f4a5814a50bc25ce88930f718d853a5f4a3dee7ebbb9a37bd2",
+        "timed-entry-tickets.no-reentry.p3.mp3": "6f9ca206e16e3bf0b9041c7e01bcf13d2a456f203664a0f3866575b042968aa9",
+        "timed-entry-tickets.no-reentry.response.mp3": "2210028b22088eefe0a8a95e6b171de53194ca97fd4056142fda78da2eb81488",
+        "timed-entry-tickets.show-qr.p1.mp3": "6f04cf6dc885a29fb51e01641822338df2c4233e28d0a31f7444bcceefab9dad",
+        "timed-entry-tickets.show-qr.p2.mp3": "e480646008245caee3bb119ff3bdbb6623277671bc8a44b7e6720f3641753e36",
+        "timed-entry-tickets.show-qr.p3.mp3": "53feec9c3e119e9855275deafd296e508483a732141b8867577c282b81b9eb42",
+        "timed-entry-tickets.show-qr.response.mp3": "1f987c5f03dae8c57dfe496f781b1f2c52a124e8fa4a5e28b28d5c024cbfcf4c",
+        "timed-entry-tickets.ticket-count.p1.mp3": "2a5a529635e3cf75adb03a056ec6a4c8fd11bbc2aa66822e2f5b700fe4a8fcd9",
+        "timed-entry-tickets.ticket-count.p2.mp3": "a011a707edb3c49cb172f24ad22710b4a1916409a5ed74ccc0640f90ad36da00",
+        "timed-entry-tickets.ticket-count.p3.mp3": "59d4363bbd08bf2004a6d244421b13498c834d3bc4461e8a5193ee5c336956c3",
+        "timed-entry-tickets.ticket-count.response.mp3": "94819bad29941eb0a9b9538f338310c31ff51021a3dcc43cd979fa61c73a62a7",
+        "timed-entry-tickets.ticket-type.p1.mp3": "f78bd5b46427d5f85be94bc369b9363897cacf1e220477d19967f32711aed192",
+        "timed-entry-tickets.ticket-type.p2.mp3": "86779d36e6c70d889103042e81018d37701ae1921e29133d44339cb124b7f270",
+        "timed-entry-tickets.ticket-type.p3.mp3": "58b367cbaab687e6bdb27762c399bc7c874f3c3c86d8576fd2c5287d5a906b90",
+        "timed-entry-tickets.ticket-type.response.mp3": "f295ea98657ec78eabb42d674ad91011fae1d9fc27222b50eb6ce05145093fb9",
+        "timed-entry-tickets.time-slot.p1.mp3": "8a2da9b811b0638c3b007758228220a6a0977a96ec3553f9d193270ecbc5ed31",
+        "timed-entry-tickets.time-slot.p2.mp3": "21dc23af12d08293352615e8057b4ab134bcd195fcf4dd40a77979392ae4ffab",
+        "timed-entry-tickets.time-slot.p3.mp3": "c78285cbde79de96424ff28af84aa498b84cf58e6a216e6d2944b84bbb2481a8",
+        "timed-entry-tickets.time-slot.response.mp3": "0e2b7ebac98435aa7ba5fb9417bf4d6b25a073d7214d2b333852c04272399072"
+      }
+    },
+    {
+      "scene": "part-time-job-interview",
+      "scene_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+      "question": {
+        "id": "part-time-job-interview.commute",
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask how you will commute",
+              "zh-Hans": "询问如何通勤",
+              "zh-Hant": "詢問如何通勤"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask your shift time",
+              "zh-Hans": "询问上班时间",
+              "zh-Hant": "詢問上班時間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask about Japanese ability",
+              "zh-Hans": "询问日文程度",
+              "zh-Hant": "詢問日文程度"
+            }
+          }
+        ],
+        "phrasings": [
+          {
+            "text": "ここまでは何で来ますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "id": "part-time-job-interview.commute.p1",
+            "role": "first",
+            "audio": "part-time-job-interview.commute.p1.mp3",
+            "speaker": "manager",
+            "speed": "normal",
+            "ambience": false
+          },
+          {
+            "text": "通勤には何を使いますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "id": "part-time-job-interview.commute.p2",
+            "role": "review",
+            "audio": "part-time-job-interview.commute.p2.mp3",
+            "speaker": "manager",
+            "speed": "normal",
+            "ambience": false
+          },
+          {
+            "text": "お店まではどうやって通いますか。",
+            "voice": "ja-JP-Chirp3-HD-Aoede",
+            "id": "part-time-job-interview.commute.p3",
+            "role": "review",
+            "audio": "part-time-job-interview.commute.p3.mp3",
+            "speed": "fast",
+            "ambience": true,
+            "speaker": "manager"
+          }
+        ],
+        "explanation": {
+          "en": "Ask how you will commute",
+          "zh-Hans": "询问如何通勤",
+          "zh-Hant": "詢問如何通勤"
+        },
+        "response": {
+          "text": "電車で来ます。",
+          "audio": "part-time-job-interview.commute.response.mp3",
+          "voice": "ja-JP-Chirp3-HD-Orus"
+        },
+        "kind": "listening",
+        "beforeQuestion": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        }
+      },
+      "audio_sha256": {
+        "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748.mp3": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+        "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa.mp3": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+        "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e.mp3": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+        "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b.mp3": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b",
+        "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e.mp3": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+        "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18.mp3": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+        "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69.mp3": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69",
+        "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840.mp3": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+        "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78.mp3": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+        "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d.mp3": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+        "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76.mp3": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76",
+        "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8.mp3": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8",
+        "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c.mp3": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+        "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6.mp3": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+        "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41.mp3": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+        "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7.mp3": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+        "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b.mp3": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+        "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c.mp3": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+        "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654.mp3": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+        "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79.mp3": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+        "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1.mp3": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+        "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877.mp3": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+        "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216.mp3": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+        "f4eb3b3cb9cf7c2e6ac66109e286a4341ffff3bcf9add459e1272f8776501d68.mp3": "f4eb3b3cb9cf7c2e6ac66109e286a4341ffff3bcf9add459e1272f8776501d68",
+        "part-time-job-interview.availability.p1.mp3": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+        "part-time-job-interview.availability.p2.mp3": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+        "part-time-job-interview.availability.p3.mp3": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+        "part-time-job-interview.availability.response.mp3": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+        "part-time-job-interview.commute.p1.mp3": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+        "part-time-job-interview.commute.p2.mp3": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+        "part-time-job-interview.commute.p3.mp3": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+        "part-time-job-interview.commute.response.mp3": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+        "part-time-job-interview.experience.p1.mp3": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+        "part-time-job-interview.experience.p2.mp3": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+        "part-time-job-interview.experience.p3.mp3": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+        "part-time-job-interview.experience.response.mp3": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+        "part-time-job-interview.japanese.p1.mp3": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+        "part-time-job-interview.japanese.p2.mp3": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+        "part-time-job-interview.japanese.p3.mp3": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+        "part-time-job-interview.japanese.response.mp3": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+        "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d.mp3": "687ec4405c03eba2231d097445eb9fb2c094698f2a13e64156c358608b854f8f",
+        "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188.mp3": "14ab9b3d884d1be680abcaf23dc24b5c24781701001ba4ece02f8b8d47fe30a9",
+        "part-time-job-interview.residence-oral-confirmation.response.mp3": "88f1f269de01cd502f5eec5a7b1e1d1ef92f47e0ca2a9822aa92544333a0ec1b",
+        "part-time-job-interview.start.p1.mp3": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+        "part-time-job-interview.start.p2.mp3": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+        "part-time-job-interview.start.p3.mp3": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+        "part-time-job-interview.start.response.mp3": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76"
+      }
+    }
+  ]
+}

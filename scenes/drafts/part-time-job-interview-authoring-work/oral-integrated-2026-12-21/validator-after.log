@@ -1,0 +1,12 @@
+exit 1
+part-time-job-interview.start: wordIds must be an array
+part-time-job-interview.availability: wordIds must be an array
+part-time-job-interview.japanese: wordIds must be an array
+part-time-job-interview.experience: wordIds must be an array
+part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95: speed must be one of normal | fast, got undefined
+part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95: ambience must be true or false
+part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95: text, voice and audio must be all set or all null
+part-time-job-interview.residence-oral-confirmation.draft-new-638b5417ba95: a listening phrasing needs text, voice and audio
+part-time-job-interview.residence-oral-confirmation: needs a review phrasing with speed fast and ambience true
+part-time-job-interview.residence-oral-confirmation: wordIds must be an array
+part-time-job-interview.commute: wordIds must be an array

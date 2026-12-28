@@ -1,0 +1,179 @@
+{
+  "calibration_original_sha256": "9c6e9d66f4f295a287f3b2a4f341e279bf0eb2a8ed57b2ce940d40da24585abb",
+  "supplement_original_sha256": "7853297b8e0da24f3c7e0932f3545eae4e811c38cb115da414387c704f8ddf28",
+  "konbini_receipt_sha256": "831b8f1c50341441b8a741e626aa73d7e7aa5608b77f422c8f4ddfb0c6aa8408",
+  "airport_receipt_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+  "baseline_delivery_v6_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+  "current_integrated_v2_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+  "records": [
+    {
+      "question_id": "konbini-cashier-shift.konbini-01",
+      "calibration_original_key": "konbini-01",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "konbini-cashier-shift.konbini-01",
+        "source_version": "dce97fd73ab3ebe1aef007ef3c40bc2587ce401285b96a105832f9b6aaf85629",
+        "version_sha256": "6d3ef2da52b825999506e0e1b17ad9ec200e6964ab2d6d5a2c932409e1c1da2a",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/1/questions/0",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-02",
+      "calibration_original_key": "konbini-02",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "konbini-cashier-shift.konbini-02",
+        "source_version": "cde4945cac5e5e7a1e569f95ead90a5d6c88486bd09ec4d37469d8e524458d77",
+        "version_sha256": "19d693c31ce2e89a00fc8eddcef9d00409fa3eecc17c1f1e1a719194917376f8",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/1/questions/1",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-03",
+      "calibration_original_key": "konbini-03",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "konbini-cashier-shift.konbini-03",
+        "source_version": "dd123cad162f81662cb7cea63a201456489cbe12a2439651c72baaaac8add340",
+        "version_sha256": "28dd732456c23648123b49705aa645d7360981f6322b96966865a2e9ab681eb6",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/1/questions/2",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-04",
+      "calibration_original_key": "konbini-04",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "konbini-cashier-shift.konbini-04",
+        "source_version": "482766b7ee7c2e8bb61f6b4112c06aa2e9b7f5f34a7defd7cfaff47eac0d9200",
+        "version_sha256": "68896e3c6ebcee9bf6830c7ad710ffa61c4ba84239ecc4b20abdd2b141fc164b",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/1/questions/3",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-05",
+      "calibration_original_key": "konbini-05",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "konbini-cashier-shift.konbini-05",
+        "source_version": "5a35edef1745a1a4cd83eb04d5ba428d98540b4e25919f364012843a1dd06693",
+        "version_sha256": "863a82a74508af053a30cfd8f08a2f9133b11e4ab9b4430c6d4e0eea0ab1c804",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/1/questions/4",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-06",
+      "calibration_original_key": "konbini-06",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "konbini-cashier-shift.konbini-06",
+        "source_version": "bdb8c4996ed219fcc4ab797a08e888db1e2e3ef759f1a5663b235fdb1723482a",
+        "version_sha256": "9dbac59416ef711db2cae3532e814729e07a4afa80a6c569f8c9179bc66eef9e",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/1/questions/5",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "au-airport-train.airport-01",
+      "calibration_original_key": "airport-01",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "au-airport-train.airport-01",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "version_sha256": "95cbd12a3ff8f879539efa310f642d42e185c223ab7e39ce339db35443085fc1",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/5/questions/0",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "au-airport-train.airport-02",
+      "calibration_original_key": "airport-02",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "au-airport-train.airport-02",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "version_sha256": "5f565a715f8a552aeddfde5af469e5f00683937f54b7740a1ad25894cc57a96f",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/5/questions/1",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。此題前後續已採繁簡同一張成人非接觸卡本週首次在機場站進出閘；舊版不可覆蓋，日文候選待審。"
+    },
+    {
+      "question_id": "au-airport-train.airport-03",
+      "calibration_original_key": "airport-03",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "au-airport-train.airport-03",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "version_sha256": "6df2085376c6903898088d5c31790a254844cfa78c9e6755b8ea1f8334d83f14",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/5/questions/2",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "au-airport-train.airport-04",
+      "calibration_original_key": "airport-04",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "au-airport-train.airport-04",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "version_sha256": "6860d6cb7aa306e56ecd7b0c0a2137d6bd832f097692dce6156978b8ea80b35b",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/5/questions/3",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "au-airport-train.airport-05",
+      "calibration_original_key": "airport-05",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "au-airport-train.airport-05",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "version_sha256": "4b1addfd72f632ab2533f8cdc2db1e9d720cc048b28a562a75af21a64f055482",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/5/questions/4",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    },
+    {
+      "question_id": "au-airport-train.airport-06",
+      "calibration_original_key": "airport-06",
+      "calibration_done": true,
+      "supplement_decision": "採用",
+      "later_receipt": {
+        "question_id": "au-airport-train.airport-06",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "version_sha256": "6925106333ab19385db7e6cd48b9da5aceb6e94f5aa93d480a6354a431e2503f",
+        "status": "可採用"
+      },
+      "integrated_pointer": "/scenes/5/questions/5",
+      "interpretation": "收件版本僅其原版題級；整合稿為後續結構，不能推定較新畫面、音訊或 App 已採用。"
+    }
+  ],
+  "limitations": "保留原決定之時間與範圍；校準原件依既有交接及本機保存檔，最初下載不可得，本輪不能單獨證明最初下載／非測試。12/15 補充與目前 Downloads 附件逐 bytes 相符。"
+}

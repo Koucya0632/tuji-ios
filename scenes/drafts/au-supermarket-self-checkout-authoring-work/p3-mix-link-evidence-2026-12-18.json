@@ -1,0 +1,19 @@
+{
+  "releaseable": false,
+  "before_sha256": "5628d2bcd2cf336c5e248a858cf0b472640d59d4720508ccfce6231895b21e8d",
+  "after_sha256": "c21855962086113fd759fb11c8c51b8ebdfd32c17388a15e0877028a5b66a721",
+  "normalized_sha256": "6b1864c6c8278a912a2aabd68144e82fb4e3a9e13c808449d500ab2fe98d978d",
+  "audio_evidence_sha256": "34d8a8a37c7a05bce8f1701c0cb6aebb1ca7f70b47a056d07e2c6ba80f87f67c",
+  "entries": [
+    {
+      "id": "au-supermarket-self-checkout.help.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "d341fdee10d69298e020f65256de5d7b949d5c15c2a318066ef31d768b62d5ed",
+      "fast_sha256": "c6213d4830a1b0287fd5f811e4fdf7a9f48751dfe3d85eb93985a9386ba07089",
+      "bed_sha256": "c68aca1b2557a67370d02a9ad7089bf092d1acdad1303c285a8e684388caf2d5",
+      "mix_sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

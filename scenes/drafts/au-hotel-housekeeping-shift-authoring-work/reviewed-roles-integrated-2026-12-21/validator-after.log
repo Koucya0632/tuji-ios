@@ -1,0 +1,6 @@
+exit 1
+au-hotel-housekeeping-shift.checkout-first: wordIds must be an array
+au-hotel-housekeeping-shift.stayover: wordIds must be an array
+au-hotel-housekeeping-shift.dnd: wordIds must be an array
+au-hotel-housekeeping-shift.broken: wordIds must be an array
+au-hotel-housekeeping-shift.later: wordIds must be an array

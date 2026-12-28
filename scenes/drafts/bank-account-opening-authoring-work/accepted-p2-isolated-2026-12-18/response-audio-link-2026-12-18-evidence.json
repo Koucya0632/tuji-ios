@@ -1,0 +1,50 @@
+{
+  "scene": "bank-account-opening",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "24f371c63c63e794e87142ae8c9a20ee91be9a16c3326dfbcce330a21dda1781",
+  "scene_sha256_after": "0e7d990ed7fa755240fe35b7de73490e02d944151b97037280e1779bcb6934f7",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-student-01/media-v1/manifest.json",
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "selected_evidence_sha256": "6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "bank-account-opening.service",
+      "text": "口座を開きたいです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "61ec5b84ee47e3d9d3b4511eb8ea1086f8b5c30d72a43df7c99d1ffb178dd68f",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/18",
+      "audio": "bank-account-opening.service.response.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.documents",
+      "text": "こちらです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/6",
+      "audio": "bank-account-opening.documents.response.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "text": "はい、印鑑を持っています。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "7bf8d9492bf19b1748019228855d63da86d7fb19917c046e0447587f1edea8dd",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/14",
+      "audio": "bank-account-opening.seal-signature-guidance.response.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.purpose",
+      "text": "生活費のためです。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "sha256": "a4eda47078783fbc09fbea8515a80bfd1ba4d1215b94da605b0f7ff492a697dc",
+      "selection_pointer": "/clips/18",
+      "manifest_pointer": "/jobs/10",
+      "audio": "bank-account-opening.purpose.response.mp3"
+    }
+  ]
+}

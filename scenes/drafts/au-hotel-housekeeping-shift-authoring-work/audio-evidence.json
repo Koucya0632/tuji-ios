@@ -1,0 +1,238 @@
+{
+  "clips": [
+    {
+      "candidate_track_id": "tuji-track-sha256:1cb4663567f8ffa17cbd33ccdc87f81c002b19249cbd6e48542f5bd8ed3b499d",
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "text": "Please clean the check-out rooms on level three first.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p1.mp3",
+      "working_file": "2e48c12283dd569cd61ec291fab495f471b60f921090c6f7ea4985797c3e7137.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:1210edff58dfec4e187178643d8328501011345c7d4ccfc311e6c42b64c86ae0",
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "text": "Start with the check-out rooms on level three.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.p2.mp3",
+      "working_file": "ab83e3edff0df6e7d83487f8f17179fdd7f4a141f706eac6ab133c15b8cefe54.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:29f92592537c0d6ded8830020796cf500402642ae4902aa5a6c93b8c7ff37cb8",
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "text": "Do the level-three check-out rooms first, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.checkout-first.p3.mix.mp3",
+      "working_file": "6743094eb0c8be986d7973e6c3c5a983b958474e36003cc80ddad2996bab3f50.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hotel-housekeeping-shift.checkout-first",
+      "text": "I’ll start on level three.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "7f4294dfe1d08379bf76df2cdf3e78eac39022d5b8c5f13206feb1cbbf3409e4",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.checkout-first.response.mp3",
+      "working_file": "au-hotel-housekeeping-shift.checkout-first.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:40d24a342d94c85d4a7c0f9cf7f2874cb9ba1b157101280b4e92b7151ded443b",
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "text": "Give the stayover rooms a light clean.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p1.mp3",
+      "working_file": "4b5d5a26f3ee97c4b105786a28e3baac328a4645090bddb52cfdd0c6ff1b2e7c.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7a4963293fa934eeb859aac718ccbb4d1c1aea1d284b057119371616fc76a86e",
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "text": "Please give the stayover rooms a light clean.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.p2.mp3",
+      "working_file": "f142a96b04d62d51abce2b8523f63678a96adc4a1e983402d2d5404c600a4781.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:702fde5b2737e6d60852f8dac5c109e6ae613ce0391f5a65e753319a36fc0b0b",
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "text": "For the stayover rooms, just do a light clean.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.stayover.p3.mix.mp3",
+      "working_file": "d02253e453d3f04195f058ba06a16bc7b5580ffa82dcdc1e55318c2bf21387ad.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hotel-housekeeping-shift.stayover",
+      "text": "I’ll do a light clean.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "b64ea1dde3cd9ccf6fa2649dbb86272992839fa74c5937300044b90cffe1c412",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.stayover.response.mp3",
+      "working_file": "au-hotel-housekeeping-shift.stayover.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:6989248e92cfea1b511551101fbf89cf4cd18df1b7b33d39de05f3f55ae5dff9",
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "text": "Skip any room with a Do not disturb sign.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p1.mp3",
+      "working_file": "c514ab0eb0f72b0ed98672085813b296268bc59733cff5af7d4ead688ac0e3cd.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:cc1d96508960bccb41965e0a2b6ef435e03a55985eab0e6e7c9a7e343b129397",
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "text": "Leave rooms with a Do not disturb sign for now.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.p2.mp3",
+      "working_file": "cd5f71d4b26d35d1f64d862952b9594a59fdba6608654b94f5b87c94bcd60105.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:efb2ee806d56e8bbd6150554c88325f5856e0cee8531d06da553b5573b4e2a2d",
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "text": "If the Do not disturb sign is up, skip that room.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.dnd.p3.mix.mp3",
+      "working_file": "79eb8efe24300fa2b63df642d44a00bbb0672e942ef94bf8fe172f8230be4652.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hotel-housekeeping-shift.dnd",
+      "text": "I’ll skip those rooms.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "bfcf00a326e26154438865ebe7f153da89ac9cbfb85363caca025f4d15b11722",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.dnd.response.mp3",
+      "working_file": "au-hotel-housekeeping-shift.dnd.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:59d9f2cc16ac52169f879c5e6f24d2d7df1aa37cf8e7ce8aa0a8885bfcaa3617",
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "text": "Please report anything that’s broken.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p1.mp3",
+      "working_file": "5de35cd3f7addf91cdee5fce8568b07edc08ca4bb616d441fc68a9318d868fb5.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:bf73ee6d6bb929e2d91640304c42dae989deb37d0d1b60c50f6267fd74b73f27",
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "text": "Let me know if you find anything broken.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.p2.mp3",
+      "working_file": "da94ba6b9466f1b0151a952492b10b8ee2a59e88afc1d5b1adce44ee24b10007.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:ca1cfe458b131a06e49e0221e70eeff0a3dc8f4c425680b87449543a4dd628bb",
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "text": "Report any broken items you find.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "supervisor",
+      "sha256": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.broken.p3.mix.mp3",
+      "working_file": "3faa7aa066edf951ffd28d16bffb690ee8675938fbaf5ea992355adfc26c0457.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hotel-housekeeping-shift.broken",
+      "text": "I’ll report it.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "07e63e2cfb1f3ddba0ad039da1913911da352ff18cf293a50862b7db1be2f485",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.broken.response.mp3",
+      "working_file": "au-hotel-housekeeping-shift.broken.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:178934a27c170c08c397f60e63c19b48c237cd0ae8aefed2f92201e60b913a6e",
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "text": "Could I have another towel, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "guest",
+      "sha256": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p1.mp3",
+      "working_file": "f6cedc5373ce010fc8153e92c5d642e2760df8b753a3c75ea4a072a5d80f3cf8.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:da0f4f44950208297d9e54b6225082f7dc7244c491dd36ed3a8c7f1af69d5c56",
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "text": "Can I get one more towel?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "guest",
+      "sha256": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.p2.mp3",
+      "working_file": "7d260fc5c99ed2cbcb08b412b78f842ccdd215582cea95cd6a198fe0552d3034.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:76f14197de672b381df0bca9997772346254a225ba81f5f5c3acbf294b9e2d97",
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "text": "May I have an extra towel, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "guest",
+      "sha256": "7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.towel.p3.mix.mp3",
+      "working_file": "7ecee9d782c0f57e8464984e710e512dcf6c8797dd85da3dad272260401a0d2c.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "text": "Certainly, here you are.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "0bf328a0f8060bab5e2b42922a8a51c508a91cc59c537f0e79dbab88b79426f4",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.towel.response.mp3",
+      "working_file": "au-hotel-housekeeping-shift.towel.response.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:94e32545ab4f923d49c71fe5bdaaad06cbc3131863458dd0b6da01a363fab72f",
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "text": "Could you come back later?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "guest",
+      "sha256": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p1.mp3",
+      "working_file": "2e6290ff1b3adcdb3b576813cced82ce35477b5bfdff2a618bc72978ecec971a.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:3d6e447f151f22b11d67c4c303df08354909f562fcfb5fab7419fdbbbf6eb224",
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "text": "Can you come back a bit later, please?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "guest",
+      "sha256": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.p2.mp3",
+      "working_file": "21ba4f2d1eafdeda85d2f2b5fe7ff7053287ab60dcd1908e36dd2cb796137618.mp3"
+    },
+    {
+      "candidate_track_id": "tuji-track-sha256:7f6e0f9666b955afc4e67c23011b95e36e03c2a1e873782a27613c6c2f48e557",
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "text": "Would you mind coming back later?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "guest",
+      "sha256": "c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0",
+      "source": "scenes-au-wh-01/ambient-mix-v1/au-hotel-housekeeping-shift.later.p3.mix.mp3",
+      "working_file": "c1091dadcfe139c0f6fc159409f19c6565544930fa67973c6c284d6f5b09d7c0.mp3"
+    },
+    {
+      "type": "response",
+      "question_id": "au-hotel-housekeeping-shift.later",
+      "text": "Certainly, I’ll come back later.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "sha256": "921b995f63017dcfecf752acdc9116e9f0d7c2018f2a7727d7f411fc0dee64b4",
+      "source": "scenes-au-wh-01/audio-dry-v1/au-hotel-housekeeping-shift.later.response.mp3",
+      "working_file": "au-hotel-housekeeping-shift.later.response.mp3"
+    }
+  ]
+}

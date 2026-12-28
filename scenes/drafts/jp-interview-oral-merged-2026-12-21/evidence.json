@@ -1,0 +1,188 @@
+{
+  "status": "isolated_unreviewed_not_publishable",
+  "source_scene": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/part-time-job-interview.json",
+  "source_scene_sha256": "bfa45c43045d4b5fd1365800771d5ab701df89f96211e302aef30eb3377cfe69",
+  "main_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964",
+  "candidate_scene_sha256": "d474050248eb2fb63a0fc1ce2c33b06f80b57214189b664d455403dfd9e2e278",
+  "source_jobs_sha256": "84718b5d5af0d852f05b9a15b08c7a5a7644e375f60c2449467ca8a3f833e33d",
+  "source_receipt_sha256": "dbbf765fe6eaef3a6ee6dac341169ef8daf178ea8ee8073676e3bc080a7ff5ad",
+  "source_candidate_sha256": "418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f",
+  "validator_sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+  "changes": [
+    "schemaVersion 3→4 to represent manager and beforeQuestion; isolated, shelf closed",
+    "oral beforeQuestion is byte-exact goal and candidate context",
+    "oral p1 first, p2/p3 review: content proposal, not historical IDs or user audio review",
+    "oral speaker manager from fictional restaurant manager in source context",
+    "p1/p2 normal and ambience false from TTS dry request rate 1 and un-mixed output; actual playback speed not independently measured",
+    "p3 proposed ID only; no audio, speed, ambience or voice attached because mix is pending"
+  ],
+  "assets": [
+    {
+      "file": "part-time-job-interview.start.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.p1.mp3",
+      "sha256": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+      "question_id": "part-time-job-interview.start",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.start.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.p2.mp3",
+      "sha256": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+      "question_id": "part-time-job-interview.start",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.start.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.p3.mp3",
+      "sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+      "question_id": "part-time-job-interview.start",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.start.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.start.response.mp3",
+      "sha256": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76",
+      "question_id": "part-time-job-interview.start",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.availability.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.p1.mp3",
+      "sha256": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+      "question_id": "part-time-job-interview.availability",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.availability.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.p2.mp3",
+      "sha256": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+      "question_id": "part-time-job-interview.availability",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.availability.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.p3.mp3",
+      "sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+      "question_id": "part-time-job-interview.availability",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.availability.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.availability.response.mp3",
+      "sha256": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+      "question_id": "part-time-job-interview.availability",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.japanese.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.p1.mp3",
+      "sha256": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.japanese.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.p2.mp3",
+      "sha256": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.japanese.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.p3.mp3",
+      "sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.japanese.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.japanese.response.mp3",
+      "sha256": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+      "question_id": "part-time-job-interview.japanese",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.experience.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.p1.mp3",
+      "sha256": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+      "question_id": "part-time-job-interview.experience",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.experience.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.p2.mp3",
+      "sha256": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+      "question_id": "part-time-job-interview.experience",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.experience.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.p3.mp3",
+      "sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+      "question_id": "part-time-job-interview.experience",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.experience.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.experience.response.mp3",
+      "sha256": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+      "question_id": "part-time-job-interview.experience",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d.mp3",
+      "source": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/audio/part-time-job-interview.residence-oral-confirmation.draft-new-64a1fa03d28d.mp3",
+      "sha256": "687ec4405c03eba2231d097445eb9fb2c094698f2a13e64156c358608b854f8f",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188.mp3",
+      "source": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/audio/part-time-job-interview.residence-oral-confirmation.draft-new-88b4cb210188.mp3",
+      "sha256": "14ab9b3d884d1be680abcaf23dc24b5c24781701001ba4ece02f8b8d47fe30a9",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.residence-oral-confirmation.response.mp3",
+      "source": "scenes/drafts/accepted-unmixed-dry-integration-2026-12-21/interview/audio/part-time-job-interview.residence-oral-confirmation.response.mp3",
+      "sha256": "88f1f269de01cd502f5eec5a7b1e1d1ef92f47e0ca2a9822aa92544333a0ec1b",
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "role": "response"
+    },
+    {
+      "file": "part-time-job-interview.commute.p1.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.p1.mp3",
+      "sha256": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+      "question_id": "part-time-job-interview.commute",
+      "role": "p1"
+    },
+    {
+      "file": "part-time-job-interview.commute.p2.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.p2.mp3",
+      "sha256": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+      "question_id": "part-time-job-interview.commute",
+      "role": "p2"
+    },
+    {
+      "file": "part-time-job-interview.commute.p3.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.p3.mp3",
+      "sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+      "question_id": "part-time-job-interview.commute",
+      "role": "p3"
+    },
+    {
+      "file": "part-time-job-interview.commute.response.mp3",
+      "source": "scenes/drafts/part-time-job-interview-authoring-work/audio/part-time-job-interview.commute.response.mp3",
+      "sha256": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+      "question_id": "part-time-job-interview.commute",
+      "role": "response"
+    }
+  ],
+  "limits": [
+    "p3 dry passed only; mix absent, no mix or final-audio approval",
+    "source IDs are proposals; release and progress compatibility not established",
+    "other five questions speaker/speed/ambience and atlas IDs incomplete",
+    "localized oral response is held outside schema; UI, rights, professional and deployment review still needed"
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "clips": [
+    {
+      "question_id": "au-cafe-barista-shift.cafe-01",
+      "candidate_track_id": "tuji-track-sha256:e62cab8fa6ac3967e1d152fd99cf44e00dec5586b50018e12b2fc29961b27c13",
+      "source": {
+        "path": "assets/audio-v3/cafe-01-p1.mp3",
+        "sha256": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e"
+      },
+      "text": "Can I get a large flat white?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "f678cf4bd80cc3e2a1c557a074b173dde6486b1e68a210ea069d80f06181f13e.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-01",
+      "candidate_track_id": "tuji-track-sha256:168722d836489ce76ec0d2b0d7eaec6e29c5acbbb0fcad8a5aee96b99ebbfe4b",
+      "source": {
+        "path": "assets/audio-v3/cafe-01-p2.mp3",
+        "sha256": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c"
+      },
+      "text": "A large flat white, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "765f4f1d66835e3784a77292bccad5a659eb2af6bff3a8a7191ae7e258c28a5c.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-01",
+      "candidate_track_id": "tuji-track-sha256:94a13db8f7f0b63dfc0025c883c8a72849ae7baf26abcba2a7e1b7e75c9351ec",
+      "source": {
+        "path": "final-mix-v1/mix/cafe-01-p3.mp3",
+        "sha256": "b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454"
+      },
+      "text": "Could I have a large flat white?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "b0362bb94c2a4f6a42a0f08093f5beddeffa44d44ef4722f47ec26758a96c454.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-01",
+      "id": "au-cafe-barista-shift.cafe-01.response",
+      "source": {
+        "path": "assets/audio-v3/cafe-01-reply.mp3",
+        "sha256": "71318209660c9494ab844889300a01e8aed9c350cb9cae5e2f22696ab2f0ec15"
+      },
+      "text": "A large flat white.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "working_file": "au-cafe-barista-shift.cafe-01.response.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-02",
+      "candidate_track_id": "tuji-track-sha256:9ad74973cc7518ccff0a14df5c33ba322d14283af5d21327e5c7dba57350575b",
+      "source": {
+        "path": "assets/audio-v3/cafe-02-p1.mp3",
+        "sha256": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb"
+      },
+      "text": "Oat milk, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "e9ba0d85c3d4e91f7183a5668a66ee2a5e5f3a220edb4120b62d99286b988feb.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-02",
+      "candidate_track_id": "tuji-track-sha256:b1f27614f0f525476a4f9383416776404bc4974996ab39435b5f023499fea6f9",
+      "source": {
+        "path": "assets/audio-v3/cafe-02-p2.mp3",
+        "sha256": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5"
+      },
+      "text": "Could I have that with oat milk?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "a465e1063cec18b469e6ee453f523880902a0555a8d45f90195197566a75b9c5.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-02",
+      "candidate_track_id": "tuji-track-sha256:7960ac6ac55f7b7916896107ebd1278c5ffac53b1116e41090b5e6ccb0612297",
+      "source": {
+        "path": "final-mix-v1/mix/cafe-02-p3.mp3",
+        "sha256": "ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed"
+      },
+      "text": "Make that with oat milk, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "ea260a501fbd445d3604993def206c21f7cf70375788e26d844679bddaeed7ed.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-02",
+      "id": "au-cafe-barista-shift.cafe-02.response",
+      "source": {
+        "path": "assets/audio-v3/cafe-02-reply.mp3",
+        "sha256": "727421445591c76d10148b5b0348a3c3ce3eed601d0d84b4b0cd1a273e6effd1"
+      },
+      "text": "With oat milk.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "working_file": "au-cafe-barista-shift.cafe-02.response.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-03",
+      "candidate_track_id": "tuji-track-sha256:4580abd370def9cbae91e6954a0a5f4a418aa065024db3631e95b6d2a13b6836",
+      "source": {
+        "path": "assets/audio-v3/cafe-03-p1.mp3",
+        "sha256": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd"
+      },
+      "text": "Extra hot, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "1ebbde3fd7b9080c8a581e21c57f1c6c025f9c69dadf8a6779a247ee3a4118cd.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-03",
+      "candidate_track_id": "tuji-track-sha256:df97dcbd98a916fc9cf565496f96e6b868fb0cf9c48cb6b70326a0066034bb38",
+      "source": {
+        "path": "assets/audio-v3/cafe-03-p2.mp3",
+        "sha256": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8"
+      },
+      "text": "Could you make it extra hot?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "ae41be0b79f5719adc726ee0011adbcdc202ce3a1a5ea4dc1a8190e5225b09d8.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-03",
+      "candidate_track_id": "tuji-track-sha256:a01032907d8c936b4edcf855ff26031e0461f8bc390f67ad4516e61e8fd68661",
+      "source": {
+        "path": "final-mix-v1/mix/cafe-03-p3.mp3",
+        "sha256": "0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9"
+      },
+      "text": "Can I have that extra hot?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "0d030b1cd456d4f1a363eed9d36aaa83724742398f0317459e274e85786f10a9.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-03",
+      "id": "au-cafe-barista-shift.cafe-03.response",
+      "source": {
+        "path": "assets/audio-v3/cafe-03-reply.mp3",
+        "sha256": "417191db036bceeed325406a0c36aee0fb4e38c0adc158e31d62ef16f760937b"
+      },
+      "text": "Extra hot.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "working_file": "au-cafe-barista-shift.cafe-03.response.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-04",
+      "candidate_track_id": "tuji-track-sha256:379c611766a75e16044b25b4e1ab338f835c1fa26e0e946605b1f39a94818dee",
+      "source": {
+        "path": "assets/audio-v3/cafe-04-p1.mp3",
+        "sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd"
+      },
+      "text": "Takeaway, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-04",
+      "candidate_track_id": "tuji-track-sha256:2eee1a44b950c603da1f6f6e50f8a3002907a2429a08b430b7dffe8875dcb662",
+      "source": {
+        "path": "assets/audio-v3/cafe-04-p2.mp3",
+        "sha256": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657"
+      },
+      "text": "I'll take it away.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "8ba6237a4a817a95421275e5404fbeed4fb680fc940d59d0b4affc8cdd583657.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-04",
+      "candidate_track_id": "tuji-track-sha256:033deb20c44394fb71cde1c4a3dec6a752e5a27ae4bbfb151ee153ef4417cbce",
+      "source": {
+        "path": "final-mix-v1/mix/cafe-04-p3.mp3",
+        "sha256": "f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f"
+      },
+      "text": "Can I get that to take away?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "f4751c40f32bc30a8d70c1dfffb00d74f989853913adaff8a3e2e8ca7d89f48f.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-04",
+      "id": "au-cafe-barista-shift.cafe-04.response",
+      "source": {
+        "path": "assets/audio-v3/cafe-04-reply.mp3",
+        "sha256": "8863f4e470b5fe65c3a8c6c19cd8b92eb8a75a20d1095d28091f16f44ff1a7d2"
+      },
+      "text": "Takeaway.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "working_file": "au-cafe-barista-shift.cafe-04.response.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-05",
+      "candidate_track_id": "tuji-track-sha256:eeb29324d5fe51d4343030dbdb9973b9dad1b93ef452b2eab9488155bf570ab0",
+      "source": {
+        "path": "assets/audio-v3/cafe-05-p1.mp3",
+        "sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96"
+      },
+      "text": "Sam.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-05",
+      "candidate_track_id": "tuji-track-sha256:868583d9b773685ba2978f135fe296add990ae22e6196465678a176521af7774",
+      "source": {
+        "path": "assets/audio-v3/cafe-05-p2.mp3",
+        "sha256": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6"
+      },
+      "text": "It's Sam.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "954e210a800d26ea49e23c280ed235bff1d4efe1bbe88f6fea4a1308fe463ba6.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-05",
+      "candidate_track_id": "tuji-track-sha256:4e15ad5ce309a6ea816b8d7689025caf644239c4202f5113169a56bcfc7b7651",
+      "source": {
+        "path": "final-mix-v1/mix/cafe-05-p3.mp3",
+        "sha256": "b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4"
+      },
+      "text": "The name's Sam.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "b0f82d450cb0b5b279309cf74b32746c196845ef2b4e65ed3c672a737ae279f4.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-05",
+      "id": "au-cafe-barista-shift.cafe-05.response",
+      "source": {
+        "path": "assets/audio-v3/cafe-05-reply.mp3",
+        "sha256": "4bb3dd68c7912af4f53600f0e2ba60a6e3ed5ad7ca259de2dcc08f8262e380cc"
+      },
+      "text": "Sam, thanks.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "working_file": "au-cafe-barista-shift.cafe-05.response.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-06",
+      "candidate_track_id": "tuji-track-sha256:df00cf325f6922826d754ade4d69c465a8e625b0393cc9f0fa9d7ced5e61849d",
+      "source": {
+        "path": "assets/audio-v3/cafe-06-p1.mp3",
+        "sha256": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1"
+      },
+      "text": "I'll pay by card.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "035a70e921556746c96e0715f07b4d8e11d8a1beea9cd767fe95a031c30889f1.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-06",
+      "candidate_track_id": "tuji-track-sha256:7dcedce9483ca1bbdca15032036a1ab1dfd97c959eee68c2850b352ca08cefbb",
+      "source": {
+        "path": "assets/audio-v3/cafe-06-p2.mp3",
+        "sha256": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92"
+      },
+      "text": "Card, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "792fb49df5a06fcf3a9c5cd1d1ec2ce20dddc51d06ef122973c1f96d2e60de92.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-06",
+      "candidate_track_id": "tuji-track-sha256:7c0786234673c977573f14f75cd601ef9ad01fc6630e45b989d93945ab999f25",
+      "source": {
+        "path": "final-mix-v1/mix/cafe-06-p3.mp3",
+        "sha256": "8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec"
+      },
+      "text": "Can I pay with card?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "8cd32ac75add2b7395535f0c15e202753a3018796057c2e109c192bda777f1ec.mp3"
+    },
+    {
+      "question_id": "au-cafe-barista-shift.cafe-06",
+      "id": "au-cafe-barista-shift.cafe-06.response",
+      "source": {
+        "path": "assets/audio-v3/cafe-06-reply.mp3",
+        "sha256": "d7ea6006b525e3e92d5ab1f1102ecd3c616f4637c07f90cba265365f7404ce51"
+      },
+      "text": "Sure.",
+      "voice": "en-AU-Chirp3-HD-Orus",
+      "working_file": "au-cafe-barista-shift.cafe-06.response.mp3"
+    }
+  ]
+}

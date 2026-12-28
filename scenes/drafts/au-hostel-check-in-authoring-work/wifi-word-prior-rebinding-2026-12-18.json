@@ -1,0 +1,7 @@
+{
+  "releaseable": false,
+  "before_sha256": "35ff8b2ba033f2a5405dd6ec359c87a727a1b21f7266852c9f4136925a0183ea",
+  "after_sha256": "0227469c1ddb3c93a7c28a909bd8ca13c6a40c3d78a516fe4bc1991151f4f7cc",
+  "prior_p3_evidence_sha256": "09bb0123c83dd54a32992fc9d0a32994621ba164949ca804743eaee125e6a3bf",
+  "scope": "only adds password to wifi question; prior decisions and audio unchanged; timing and rights remain pending"
+}

@@ -1,0 +1,55 @@
+{
+  "releaseable": false,
+  "before_sha256": "a08888c7fc5c82ff97ce52b1a3722ea313f615da4a1c16cb3a68cdb4dd619f8f",
+  "after_sha256": "0894f339d5724bc1f700641a0bdb98823111f80c96aa8383b54599dc372a78fa",
+  "normalized_sha256": "4a2e4030e87f795c377e3ada7befcd2811c1dd0e0b8763951979c6231a7e629a",
+  "audio_evidence_sha256": "faae29ee35cedd4ade51f0f45f4498994a3ac656440ffe87567cfccc61dfaf1b",
+  "manifest_sha256": "f817dfad94f0253b2fe9c6766111c5641c45a37fa44f37c6abd455dee1bdc0e4",
+  "verification_sha256": "386a92692ec4d504b9f108686cf58907776c7c09f3de52cdb80945fcca261aa3",
+  "build_script_sha256": "b06739276ade0b9294fb9d355ff950b8ea7c22f20754c4109e081a40607aa7f4",
+  "entries": [
+    {
+      "id": "au-phone-sim.plan.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "ef99f380d51fd47368dd96ed1b72e4533de47203cdb2f4419721f2332864ed48",
+      "mix_sha256": "aa565321860c130ebfadc16e8521eb33a4cab956eb1e2de29eed134bdc1dec4a",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-phone-sim.data.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "4dbb5a052ca3aeb35ac40e45d93cceb2d79db17f2d9f9db6fdac2bb80187e1bb",
+      "mix_sha256": "fbfd53ceff45c6e1a3fc9364510c35f58b2d13f6677d02ebb9f37e2ebb085062",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-phone-sim.identity.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "12b09382bac83e641c679813943a6ad4cbf71e41ec792657d839ed8106d75f44",
+      "mix_sha256": "56624266c1afcedcba5071384b4fb7a979bab7d2fe109f10da45049b03bb4396",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-phone-sim.number.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "e06cefc5b84ce335afbbf09191d38661ff2b55a3b63002e1e8ed835348ccde63",
+      "mix_sha256": "4371727f3698492d4089b12d0e5cfb9b425d469688bbc076dd5f7eb329f03dd6",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-phone-sim.recharge.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "e57e9edd70e45960c1ab4a5f34e0fdb1b7b985ac66355e73d6687adba6567815",
+      "mix_sha256": "e74095f3ce40280235d074af9e21602e755a2c7f61a98cb297af1a1ee77a7e5e",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-phone-sim.activation.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "15d61558fd418afb637cffb69471841fb5e8f48520ec7f2c26951a40e9fd769b",
+      "mix_sha256": "b52d6b1e97e99527269e08040ded8021542619f8d3a9cb90998ff12a0a47f04b",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    }
+  ],
+  "scope": "candidate manifest binds same job text voice dry and final mix; verification pins manifest; build script describes one-pass filtergraph but is not pinned as executed by manifest. No separately saved fast/bed hashes, no new generation, listening, decoding, rights, historical ID, or runtime validation."
+}

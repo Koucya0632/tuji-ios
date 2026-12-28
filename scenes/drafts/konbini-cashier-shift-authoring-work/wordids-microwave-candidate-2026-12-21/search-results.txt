@@ -1,0 +1,58 @@
+
+01 terms=レンジ,電子レンジ,温め,微波,加熱,microwave,お弁当,弁当
+cleansing-oil | クレンジングオイル | 卸妝油 | レンジ
+micellar-water | クレンジングウォーター | 卸妝水 | レンジ
+hanami-bento | 花見弁当 | 賞櫻便當 | 弁当
+bento-shelf | 弁当棚 | 便當陳列架 | 弁当
+microwave-station | 電子レンジコーナー | 微波加熱區 | レンジ,電子レンジ,微波,加熱,microwave
+makeup-remover-wipes | クレンジングシート | 卸妝濕巾 | レンジ
+orange | オレンジ | 柳橙 | レンジ
+microwave | 電子レンジ | 微波爐 | レンジ,電子レンジ,微波,microwave
+range-hood | レンジフード | 抽油煙機 | レンジ
+
+03 terms=タバコ,たばこ,煙草,香菸,香烟,cigarette,tobacco
+school-shoe-locker | 下駄箱 | 學校鞋櫃 | たばこ
+tobacco-display | たばこ什器 | 菸品展示櫃 | たばこ,tobacco
+
+04 terms=宅配,荷物,発送,送る,包裹,寄件,郵寄,parcel,delivery,shipping
+baggage-cart | 手荷物カート | 行李推車 | 荷物
+baggage-claim-tag | 手荷物引換証 | 行李領取憑證 | 荷物
+self-service-bag-drop | 自動手荷物預け機 | 自助行李託運機 | 荷物
+parcel-counter | 宅配便受付 | 包裹寄送櫃台 | 宅配,包裹,parcel
+delivery-notice | 不在票 | 不在通知單 | delivery
+parcel | 小包 | 包裹 | 包裹,parcel
+shipping-label | 送り状 | 寄件標籤 | 寄件,shipping
+delivery-driver | 宅配ドライバー | 宅配司機 | 宅配,delivery
+delivery-truck | 配送トラック | 送貨卡車 | delivery
+
+06 terms=カード,クレジット,信用卡,刷卡,card,cashless
+amusement-ic-card | アミューズメントICカード | 街機遊戲資料卡 | カード,card
+cash-card | キャッシュカード | 提款卡 | カード,card
+report-card | 通知表 | 成績單 | card
+cardigan | カーディガン | 開襟毛衣 | card
+card-playmat | プレイマット | 卡牌對戰墊 | card
+trading-card | トレーディングカード | 集換式卡牌 | カード,card
+photo-card | フォトカード | 偶像小卡 | カード,card
+photo-card-album | フォトカードアルバム | 小卡收藏冊 | カード,card
+photo-card-holder | トレカケース | 小卡硬殼保護套 | card
+trading-card-sleeve | トレカスリーブ | 收藏卡卡套 | card
+point-card | ポイントカード | 集點卡 | カード,card
+prepaid-card-rack | POSAカード売り場 | 預付卡陳列架 | カード,card
+emergency-contact-card | 緊急連絡カード | 緊急聯絡卡 | カード,card
+my-number-card | マイナンバーカード | 個人編號卡 | カード,card
+residence-card | 在留カード | 在留卡 | カード,card
+seal-registration-card | 印鑑登録証 | 印鑑登錄卡 | card
+student-id-card | 学生証 | 學生證 | card
+access-card | 入館カード | 門禁卡 | カード,card
+business-card | 名刺 | 名片 | card
+employee-id-card | 社員証 | 員工證 | card
+card-reader | カードリーダー | 讀卡機 | カード,card
+microsd-card | microSDカード | microSD記憶卡 | カード,card
+sim-card | SIMカード | SIM卡 | カード,card
+cardboard-box | 段ボール箱 | 紙箱 | card
+mourning-postcard | 喪中はがき | 服喪明信片 | card
+new-years-postcard | 年賀はがき | 賀年明信片 | card
+postcard | はがき | 明信片 | card
+cardamom | カルダモン | 豆蔻 | card
+transit-ic-card | 交通系ICカード | 交通IC卡 | カード,card
+membership-card | 会員カード | 會員卡 | カード,card

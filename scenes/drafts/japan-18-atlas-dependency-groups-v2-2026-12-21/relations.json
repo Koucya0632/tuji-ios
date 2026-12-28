@@ -1,0 +1,11 @@
+[
+ {"topic":"住所的基礎詞義","status":"共享概念查重入口；全題不合併","members":["ward-office-move-in.move-03","bank-account-opening.address","university-international-office.address"],"reason":"三題均有住所；分別是新住址填寫、地址與電話填寫、在日地址登記，動作及附帶內容不同。"},
+ {"topic":"会計詞義","status":"共享詞頭查重入口；全題不合併","members":["clinic-reception.payment","izakaya-floor-shift.bill"],"reason":"兩題均有会計；診所是告知本例金額，居酒屋是客人請求結帳。"},
+ {"topic":"等待","status":"相關待核；不合併","members":["clinic-reception.wait","restaurant-waitlist.estimated-wait","restaurant-waitlist.stay-nearby"],"reason":"等叫名、預估時長與在入口附近等叫號，對象、時長與地點不同，不能假定一張詞卡涵蓋。"},
+ {"topic":"時間相關詞","status":"相關待核；不合併","members":["part-time-job-interview.start","shift-requests.roster","shift-requests.read-roster","airport-bus.departure-time","timed-entry-tickets.time-slot"],"reason":"可開始工作的時期／日期與每天班次時刻、巴士發車時刻和入場時段不同；不能因開始時間而合併。"},
+ {"topic":"休息與請假","status":"相關待核；不合併","members":["first-shift.break","shift-requests.advance"],"reason":"休憩時長與請假提前通知不同，休み字面相似不等義。"},
+ {"topic":"荷物","status":"共享詞頭查重入口；全題不合併","members":["airport-bus.luggage","konbini-cashier-shift.konbini-04","timed-entry-tickets.large-luggage"],"reason":"同涉荷物，但交付巴士行李艙、寄包裹及放置物櫃的動作和對象不同；圖卡是否能共用尚未判定。"},
+ {"topic":"卡片相關","status":"相關待核；不合併","members":["first-shift.clockin","ic-card-top-up.topup-02","ic-card-top-up.topup-03","ic-card-top-up.topup-05","ic-card-top-up.topup-06","konbini-cashier-shift.konbini-06"],"reason":"員工卡打卡、交通卡加值及泛卡付款的卡種和動作不同；IC 三道固定稿未帶結構化畫面。"},
+ {"topic":"填寫","status":"相關待核；不合併","members":["clinic-reception.form","bank-account-opening.address","ward-office-move-in.move-03"],"reason":"都涉記入，但分別為問診表、地址與電話、新住址；紙張、欄位與語用不可混同。"},
+ {"topic":"複合概念限制","status":"待多詞拆分；不等於已核可新增詞","members":["bank-account-opening.address","university-class.submission","real-estate-agent.guarantor","real-estate-agent.initial-cost-names","part-time-job-interview.residence-oral-confirmation","airport-bus.boarding-point","timed-entry-tickets.ticket-type","timed-entry-tickets.show-qr","timed-entry-tickets.large-luggage"],"reason":"住所加電話、提交時間與渠道、兩類保證、三項費用、在留與許可、乘車位置與數字、成人／學生票數、QR與票券、行李與置物動作均可能有多個詞義或限制；原有每題單一研究入口非完整相依。"}
+]

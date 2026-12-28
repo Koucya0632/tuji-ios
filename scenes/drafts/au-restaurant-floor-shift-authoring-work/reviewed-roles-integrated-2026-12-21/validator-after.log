@@ -1,0 +1,7 @@
+exit 1
+au-restaurant-floor-shift.party-size: wordIds must be an array
+au-restaurant-floor-shift.ready: wordIds must be an array
+au-restaurant-floor-shift.tap-water: wordIds must be an array
+au-restaurant-floor-shift.split-bill: wordIds must be an array
+au-restaurant-floor-shift.gluten: wordIds must be an array
+au-restaurant-floor-shift.table-ready: wordIds must be an array

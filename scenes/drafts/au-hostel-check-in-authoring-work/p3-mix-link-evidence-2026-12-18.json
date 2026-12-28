@@ -1,0 +1,64 @@
+{
+  "releaseable": false,
+  "before_sha256": "7081293ad3fdd411539e61f2fa1707d116de8212cd6471bd5b293f865edd3595",
+  "after_sha256": "35ff8b2ba033f2a5405dd6ec359c87a727a1b21f7266852c9f4136925a0183ea",
+  "normalized_sha256": "54df2e3f7d26bfa5672af5fb7f7d5be6bbf2117119c347205c007a848232cc4d",
+  "audio_evidence_sha256": "3865f8ec3fe2a865153307084a16f5c15f26caa9a5d48eaf36e65a79c9bf9965",
+  "entries": [
+    {
+      "id": "au-hostel-check-in.passport.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "8ffcd655708e9c0f7c7248c0e83341dd6f14dd6936066dfe0f38f067b5ba7ce0",
+      "fast_sha256": "0a352f326d03c5140f5e7c75bf417dd0de1963485b9a21126f449ade8a06bf7f",
+      "bed_sha256": "ee2223f9ea1f0e42a291b484062bf2295d9016655cadce5fd5fca86defbf771f",
+      "mix_sha256": "ea80fe45a040f4560cc2a7aa9e67b9d0818542d7691e38d215543c60286b9965"
+    },
+    {
+      "id": "au-hostel-check-in.key-deposit.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "cd7c933b06e055f935221d820658a756a7da84f703941aaea064eca5a8a45be7",
+      "fast_sha256": "de2e6b4cec9bb118715a11521e42f6ab4adeb1880a608c7a8e2a1da30175eaa4",
+      "bed_sha256": "ee2223f9ea1f0e42a291b484062bf2295d9016655cadce5fd5fca86defbf771f",
+      "mix_sha256": "47ee8f8c3da96c679a0062ef34a1fc86e05d860ce34ba1a5beb129573336833e"
+    },
+    {
+      "id": "au-hostel-check-in.checkout.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "eba1128972242ee6f68e840883aa54058d3124d830cd597ca2b208c978e25232",
+      "fast_sha256": "acd19e2e6fba9fc463e39aec1c09a376e84bed5fd0802c2d1637ef31e40bd964",
+      "bed_sha256": "ee2223f9ea1f0e42a291b484062bf2295d9016655cadce5fd5fca86defbf771f",
+      "mix_sha256": "766732998c57d7a6a1585c98d350d622dd55c7b36979b9450c8d86ee73500fad"
+    },
+    {
+      "id": "au-hostel-check-in.bed.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "26805a516d4d7fbd0e8599abc48806e1d13784e2180f99175619cb89ef394f0e",
+      "fast_sha256": "2ab0713ec89475d4cf3368b51da5e3e4785f147b0de99741b2a26044cf04b900",
+      "bed_sha256": "ee2223f9ea1f0e42a291b484062bf2295d9016655cadce5fd5fca86defbf771f",
+      "mix_sha256": "b0e95cd5ef130b94d1f5c3b33e3dad006bbed1192f99806a7eb7bc8f27204e5f"
+    },
+    {
+      "id": "au-hostel-check-in.wifi.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "14f8e813c95c624478101f675e1c212e8abe376e3680e5571238262e2aa22f5c",
+      "fast_sha256": "f4608b107bea46fed0c5a48c340b000fe25a8e46691acfab051e29e0af6c406e",
+      "bed_sha256": "ee2223f9ea1f0e42a291b484062bf2295d9016655cadce5fd5fca86defbf771f",
+      "mix_sha256": "24518b65d6979f3c8e3e2a9f623abb8f0401cf131d84b2a9c998dbd29b0af083"
+    },
+    {
+      "id": "au-hostel-check-in.kitchen.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "13e8f1d0f26b539395c8fc3d96b8bd91627f65928af12df69ce315954735f36d",
+      "fast_sha256": "c7b6df75aaa070374be5945400ce0ebb911845ae90d39af5290175907890d2b4",
+      "bed_sha256": "ee2223f9ea1f0e42a291b484062bf2295d9016655cadce5fd5fca86defbf771f",
+      "mix_sha256": "25a3b7042af7e4666f5cb01edda27f5305bf4280986b6f0fde76377b8c36ebf2"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

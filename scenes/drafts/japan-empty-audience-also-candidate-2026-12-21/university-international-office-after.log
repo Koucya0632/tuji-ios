@@ -1,0 +1,31 @@
+exit 1
+university-international-office.residence-copy.draft-p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+university-international-office.residence-copy.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+university-international-office.photo.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.photo.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.photo.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.address.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+university-international-office.address.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+university-international-office.address: response.text is empty
+university-international-office.address: wordIds must be an array
+university-international-office.health-insurance.p1: role must be one of first | review, got undefined
+university-international-office.health-insurance.p2: role must be one of first | review, got undefined
+university-international-office.health-insurance.p3: role must be one of first | review, got undefined
+university-international-office.health-insurance: needs exactly 1 first phrasing, has 0
+university-international-office.health-insurance: needs at least 2 review phrasings, has 0
+university-international-office.health-insurance: needs a review phrasing with speed fast and ambience true
+university-international-office.health-insurance: wordIds must be an array
+university-international-office.student-insurance.p2: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+university-international-office.student-insurance.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+university-international-office.student-insurance: wordIds must be an array
+university-international-office.orientation.draft-p1: role must be one of first | review, got undefined
+university-international-office.orientation.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.orientation.draft-p2: role must be one of first | review, got undefined
+university-international-office.orientation.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.orientation.draft-p3: role must be one of first | review, got undefined
+university-international-office.orientation.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+university-international-office.orientation: needs exactly 1 first phrasing, has 0
+university-international-office.orientation: needs at least 2 review phrasings, has 0
+university-international-office.orientation: needs a review phrasing with speed fast and ambience true
+university-international-office.orientation: wordIds must be an array
+format-only: referenced audio files are not checked; not suitable for publication

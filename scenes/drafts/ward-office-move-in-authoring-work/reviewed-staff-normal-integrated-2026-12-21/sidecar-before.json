@@ -1,0 +1,1820 @@
+{
+  "source_directory": "jp-ward-realistic-v3-2026-12-04",
+  "source_data_sha256": "9f7ed3338951a0bb50ac4b67657c0a2d4dc732428491228477c3c6498aee5f09",
+  "manifest": {
+    "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "files": {
+      "background.png": "077ad3019dc8bb9479f8bb55b448f625af124efc2e5345fbb735864281dd0ca5",
+      "index.html": "5fe4ad9defd28192db7af6e8f17d496429138a276dcca62eb00d52817df97e5a",
+      "app.js": "d411572eab5f91cc155d3132f8f6d95a07e6a7e8131aa7f1888ee0ab4bd7894e",
+      "data.json": "9f7ed3338951a0bb50ac4b67657c0a2d4dc732428491228477c3c6498aee5f09"
+    },
+    "versions": {
+      "ward-office-move-in.move-01": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+      "ward-office-move-in.move-02": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+      "ward-office-move-in.move-03": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+      "ward-office-move-in.move-04": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+      "ward-office-move-in.move-05": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+      "ward-office-move-in.move-06": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e"
+    }
+  },
+  "manifest_sha256": "242989dd89d84df04da03b57a70eda021dfa7e54b96edd9d9823873e47e1e46e",
+  "source_readme": "# jp-ward-realistic-v3-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../jp-ward-realistic-v2-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題或切換語言前停止舊題。原題、圖片、狀態與音訊保留；介面改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-ward-realistic-v3-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-ward-realistic-2026-12-04-v3`，正式匯出 `tuji-jp-ward-realistic-v3-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片及固定來源；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-5-2026-12-04/verify-change.py`、`test-fixed.py` 及 `test-states.py`，核四頁精確變更、暫存 Chrome 逐題音訊來源／互斥／切題、逐題合成意見 JSON 匯出，並回歸 Pub 決定和海灘圖層／跳過狀態。靜音與自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-ward-realistic-2026-12-04-v3';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),grid=make('div'),pic=make('div'),img=make('img'),panel=make('div');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構日本區役所窗口與候位區，非實際窗口。';pic.append(img);\nif(q.short_id==='move-02'||q.short_id==='move-03'){let t=make('div');t.className='prop';t.setAttribute('role','img');t.setAttribute('aria-label',q.short_id==='move-02'?'窗口檯面上的虛構空白文件與筆，沒有真實個資。':'窗口檯面上的虛構空白表單與筆，沒有真實個資。');t.innerHTML='<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"10\" y=\"8\" width=\"150\" height=\"120\" rx=\"3\" fill=\"#fff\" stroke=\"#555\" stroke-width=\"3\"/><path d=\"M25 35h105 M25 57h110 M25 79h105 M25 101h110\" stroke=\"#a2aab0\" stroke-width=\"3\"/><path d=\"M150 115L190 24\" stroke=\"#283b4c\" stroke-width=\"8\"/></svg>';pic.append(t);panel.append(make('p',q.short_id==='move-02'?'窗口檯面的空白文件與筆為位置示意；沒有真實個資。':'窗口檯面的空白表單與筆為位置示意；沒有真實個資。'))}\nif(q.short_id==='move-05'){let cue=make('p','→ 與問句同時顯示的虛構方向示意；不代表真實樓層、窗口或人物手勢。');cue.className='cue';panel.append(cue)}\npanel.append(make('h3','題前情境（三語）'));for(let lang of ['zh-Hant','zh-Hans','en'])panel.append(make('p',lang+'：'+q.languages[lang].before));panel.append(make('h3','選項與答後文字（供審稿）'));for(let lang of ['zh-Hant','zh-Hans','en']){let x=q.languages[lang];panel.append(make('h4',lang));if(x.prompt)panel.append(make('p',x.prompt));let ul=make('ul');x.choices.forEach(c=>ul.append(make('li',c.text)));panel.append(ul);if(x.after_example)panel.append(make('p','答後個案：'+x.after_example));panel.append(make('p','答後：'+x.after_feedback))}grid.append(pic,panel);s.append(make('h2',q.id),grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.text),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='../'+x.path.split('/').map(encodeURIComponent).join('/');el.setAttribute('aria-label',x.text);a.append(p,el)});a.append(make('p','已確認讀音及校準批最終混音免再聽範圍維持原紀錄。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_sha256:q.source_sha256,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},val=JSON.stringify(n);localStorage.setItem(key,val);raw=val;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-ward-realistic-review-v3',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-ward-realistic-v3-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-ward-realistic-v3-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>區役所轉入登記｜實景候選</title><style>body{font:16px system-ui;line-height:1.6;background:#f3f5f3;color:#182a30;margin:0}main{max-width:1000px;margin:auto;padding:1rem}section{background:white;border:1px solid #ccd6d3;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.prop{position:absolute;top:45%;right:19%;width:25%;height:auto;transform:scaleY(.42);transform-origin:top center}.cue{padding:.6rem;background:#fff5d7}label{display:block;margin:.7rem 0}select,button,textarea{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;width:100%;min-height:6em;box-sizing:border-box}audio{max-width:100%}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本區役所轉入登記｜實景風格候選 v2</h1><p>虛構新宿區窗口與對話；題前和答後並列僅供審稿。具體窗口、資格及服務安排請向當地確認。原審稿與已確認音檔保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "50b4b6bf96086fceec121cb9e0eb1a4a5f6640b34645c2479d542865666d67c0",
+  "normalized_working_text": "# ward-office-move-in：逐題內容工作稿\n\n**不可發布、非盲測。** 本稿以使用者題級可採用的固定實景版本為基底，以下是題前、選項、問法、回應與答後的審閱整理；採用不推逐語逐段聽審、更新候選、聲音權利或 App。題前與答後分開，畫面不得從內部前提揭答案。\n\n來源 `jp-ward-realistic-v3-2026-12-04/data.json` SHA `9f7ed3338951a0bb50ac4b67657c0a2d4dc732428491228477c3c6498aee5f09`；使用者匯出 SHA `1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6`、題級收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`、素材清冊 SHA `242989dd89d84df04da03b57a70eda021dfa7e54b96edd9d9823873e47e1e46e`。內容原件及完整素材欄位見同場原稿；版本號逐題記錄。\n\n## ward-office-move-in.move-01\n\n- 已收題版 `e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12`；來源版 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`；題級可採用，未記逐語審核。\n\n### zh-Hant 題前／選項／答後\n- 題前：你在區役所窗口。聽窗口人員說話，選擇要辦理的事。\n- 選項：[{\"id\": \"a\", \"text\": \"辦轉入登記\"}, {\"id\": \"b\", \"text\": \"辦護照\"}, {\"id\": \"c\", \"text\": \"買車票\"}]\n- 答後：你要辦理轉入登記。回應：転入の届け出です。\n\n### zh-Hans 題前／選項／答後\n- 題前：你在区政府窗口。听窗口人员说话，选择要办理的事。\n- 選項：[{\"id\": \"a\", \"text\": \"办理迁入登记\"}, {\"id\": \"b\", \"text\": \"办护照\"}, {\"id\": \"c\", \"text\": \"买车票\"}]\n- 答後：办理迁入登记。回应：転入の届け出です。\n\n### en 題前／選項／答後\n- 題前：You are at the ward office counter. Listen to the clerk and choose the procedure.\n- 選項：[{\"id\": \"a\", \"text\": \"Register your move\"}, {\"id\": \"b\", \"text\": \"Apply for a passport\"}, {\"id\": \"c\", \"text\": \"Buy a train ticket\"}]\n- 答後：You are registering your move. Response: 転入の届け出です。\n- 來源內部正選 ID：`a`；不得題前顯示。\n- 回應／答後狀態：{\"after_state_transition\": \"顯示「転入の届け出です。」\", \"spoken_response\": {\"audio\": {\"path\": \"assets/audio-v3/move-01-reply.mp3\", \"sha256\": \"cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d\"}, \"language\": \"ja-JP\", \"text\": \"転入の届け出です。\", \"voice\": \"ja-JP-Chirp3-HD-Orus\"}}\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": null, \"sha256\": \"2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a\", \"text\": \"転入のお手続きですか。\"}, {\"label\": null, \"sha256\": \"104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763\", \"text\": \"新宿区への転入届ですか。\"}, {\"label\": null, \"sha256\": \"66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84\", \"text\": \"転入の届け出でよろしいですか。\"}, {\"label\": null, \"sha256\": \"cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d\", \"text\": \"転入の届け出です。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## ward-office-move-in.move-02\n\n- 已收題版 `5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328`；來源版 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`；題級可採用，未記逐語審核。\n\n### zh-Hant 題前／選項／答後\n- 題前：你在區役所窗口，桌上有文件。\n- 選項：[{\"id\": \"a\", \"text\": \"出示在留卡\"}, {\"id\": \"b\", \"text\": \"交學生證\"}, {\"id\": \"c\", \"text\": \"出示車票\"}]\n- 答後：請出示在留卡。回應：こちらです。\n\n### zh-Hans 題前／選項／答後\n- 題前：你在区政府窗口，桌上有文件。\n- 選項：[{\"id\": \"a\", \"text\": \"出示在留卡\"}, {\"id\": \"b\", \"text\": \"交学生证\"}, {\"id\": \"c\", \"text\": \"出示车票\"}]\n- 答後：出示在留卡。回应：こちらです。\n\n### en 題前／選項／答後\n- 題前：You are at a ward office counter with documents on the desk.\n- 選項：[{\"id\": \"a\", \"text\": \"Show your residence card\"}, {\"id\": \"b\", \"text\": \"Hand over your student card\"}, {\"id\": \"c\", \"text\": \"Show a train ticket\"}]\n- 答後：Show your residence card. Response: こちらです。\n- 來源內部正選 ID：`a`；不得題前顯示。\n- 回應／答後狀態：{\"after_state_transition\": \"卡片示意遞出；「こちらです。」\", \"spoken_response\": {\"audio\": {\"path\": \"assets/audio-v3/move-02-reply.mp3\", \"sha256\": \"e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7\"}, \"language\": \"ja-JP\", \"text\": \"こちらです。\", \"voice\": \"ja-JP-Chirp3-HD-Orus\"}}\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": null, \"sha256\": \"40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf\", \"text\": \"在留カードを見せてください。\"}, {\"label\": null, \"sha256\": \"4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8\", \"text\": \"在留カードをお願いします。\"}, {\"label\": null, \"sha256\": \"83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c\", \"text\": \"在留カードをお預かりできますか。\"}, {\"label\": null, \"sha256\": \"e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7\", \"text\": \"こちらです。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## ward-office-move-in.move-03\n\n- 已收題版 `bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795`；來源版 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`；題級可採用，未記逐語審核。\n\n### zh-Hant 題前／選項／答後\n- 題前：窗口檯面有虛構空白表單與筆。\n- 選項：[{\"id\": \"a\", \"text\": \"填寫新住址\"}, {\"id\": \"b\", \"text\": \"填學校成績\"}, {\"id\": \"c\", \"text\": \"選付款方式\"}]\n- 答後：請填寫新住址。\n\n### zh-Hans 題前／選項／答後\n- 題前：窗口台面有虚构空白表单和笔。\n- 選項：[{\"id\": \"a\", \"text\": \"填写新住址\"}, {\"id\": \"b\", \"text\": \"填写学校成绩\"}, {\"id\": \"c\", \"text\": \"选择付款方式\"}]\n- 答後：在示意表格填写新住址，不会提交资料。\n\n### en 題前／選項／答後\n- 題前：A fictional blank form and pen are on the counter.\n- 選項：[{\"id\": \"a\", \"text\": \"Write your new address\"}, {\"id\": \"b\", \"text\": \"Enter your grades\"}, {\"id\": \"c\", \"text\": \"Choose a payment method\"}]\n- 答後：Fill in the fictional address; no information is submitted.\n- 來源內部正選 ID：`a`；不得題前顯示。\n- 回應／答後狀態：{\"after_state_transition\": \"模擬填入虛構地址；無資料提交\", \"spoken_response\": null}\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": null, \"sha256\": \"83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465\", \"text\": \"新しい住所をこちらに書いてください。\"}, {\"label\": null, \"sha256\": \"332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1\", \"text\": \"こちらに新住所をご記入ください。\"}, {\"label\": null, \"sha256\": \"65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd\", \"text\": \"新しいご住所をここにお願いします。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## ward-office-move-in.move-04\n\n- 已收題版 `4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693`；來源版 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`；題級可採用，未記逐語審核。\n\n### zh-Hant 題前／選項／答後\n- 題前：你獨居，已知自己是戶長\n- 選項：[{\"id\": \"a\", \"text\": \"回答自己是戶長\"}, {\"id\": \"b\", \"text\": \"說戶長是同住室友\"}, {\"id\": \"c\", \"text\": \"說不知道\"}]\n- 答後：此例中，你是戶長。回應：私が世帯主です。\n\n### zh-Hans 題前／選項／答後\n- 題前：你独居，且已知自己是户主。\n- 選項：[{\"id\": \"a\", \"text\": \"回答自己是户主\"}, {\"id\": \"b\", \"text\": \"说户主是同住室友\"}, {\"id\": \"c\", \"text\": \"说不知道\"}]\n- 答後：回答自己是户主：私が世帯主です。\n\n### en 題前／選項／答後\n- 題前：You live alone and know you are the head of household.\n- 選項：[{\"id\": \"a\", \"text\": \"Say you are the head of household\"}, {\"id\": \"b\", \"text\": \"Say your housemate is\"}, {\"id\": \"c\", \"text\": \"Say you don't know\"}]\n- 答後：Say you are the head of household: 私が世帯主です。\n- 來源內部正選 ID：`a`；不得題前顯示。\n- 回應／答後狀態：{\"after_state_transition\": \"「私が世帯主です。」\", \"spoken_response\": {\"audio\": {\"path\": \"assets/audio-v3/move-04-reply.mp3\", \"sha256\": \"d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2\"}, \"language\": \"ja-JP\", \"text\": \"私が世帯主です。\", \"voice\": \"ja-JP-Chirp3-HD-Orus\"}}\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": null, \"sha256\": \"3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3\", \"text\": \"世帯主はご本人ですか。\"}, {\"label\": null, \"sha256\": \"2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c\", \"text\": \"世帯主はあなたご自身ですか。\"}, {\"label\": null, \"sha256\": \"5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f\", \"text\": \"ご本人が世帯主でよろしいですか。\"}, {\"label\": null, \"sha256\": \"d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2\", \"text\": \"私が世帯主です。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## ward-office-move-in.move-05\n\n- 已收題版 `9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570`；來源版 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`；題級可採用，未記逐語審核。\n- **用語待決**：國保辦理／加入的三語對齊候選待審；下方既有答後為歷史版，不推資格或已加入。\n\n### zh-Hant 題前／選項／答後\n- 題前：無雇主保險；窗口人員準備說明下一步。\n- 選項：[{\"id\": \"a\", \"text\": \"前往指定的國保窗口\"}, {\"id\": \"b\", \"text\": \"到售票機\"}, {\"id\": \"c\", \"text\": \"離開不理會\"}]\n- 答後：請到指定窗口辦理國民健康保險；資格由窗口確認。回應：あちらですね。\n\n### zh-Hans 題前／選項／答後\n- 題前：你没有雇主保险；窗口人员准备说明下一步。\n- 選項：[{\"id\": \"a\", \"text\": \"前往指定的国保窗口\"}, {\"id\": \"b\", \"text\": \"到售票机\"}, {\"id\": \"c\", \"text\": \"离开不理会\"}]\n- 答後：前往指定窗口询问国保；这不表示已经加入。回应：あちらですね。\n\n### en 題前／選項／答後\n- 題前：You have no employer-provided insurance; the clerk is about to explain the next step.\n- 選項：[{\"id\": \"a\", \"text\": \"Go to the indicated National Health Insurance counter\"}, {\"id\": \"b\", \"text\": \"Go to a ticket machine\"}, {\"id\": \"c\", \"text\": \"Leave without responding\"}]\n- 答後：Go to the indicated counter about National Health Insurance; this does not enrol you. Response: あちらですね。\n- 來源內部正選 ID：`a`；不得題前顯示。\n- 回應／答後狀態：{\"after_state_transition\": \"顯示「あちらですね。」並標示指定窗口；不表示已加入\", \"spoken_response\": {\"audio\": {\"path\": \"assets/audio-v3/move-05-reply.mp3\", \"sha256\": \"310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88\"}, \"language\": \"ja-JP\", \"text\": \"あちらですね。\", \"voice\": \"ja-JP-Chirp3-HD-Orus\"}}\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": null, \"sha256\": \"07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0\", \"text\": \"国民健康保険のお手続きは、あちらの窓口でお願いします。\"}, {\"label\": null, \"sha256\": \"7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d\", \"text\": \"国保の手続きは、あちらの窓口へどうぞ。\"}, {\"label\": null, \"sha256\": \"5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f\", \"text\": \"国民健康保険については、あちらでお手続きください。\"}, {\"label\": null, \"sha256\": \"310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88\", \"text\": \"あちらですね。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## ward-office-move-in.move-06\n\n- 已收題版 `0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e`；來源版 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`；題級可採用，未記逐語審核。\n\n### zh-Hant 題前／選項／答後\n- 題前：本例尚未申請卡，想了解申請\n- 選項：[{\"id\": \"a\", \"text\": \"請對方說明申請\"}, {\"id\": \"b\", \"text\": \"要求立即領卡\"}, {\"id\": \"c\", \"text\": \"取消轉入\"}]\n- 答後：你要聽個人編號卡申請說明。回應：お願いします。\n\n### zh-Hans 題前／選項／答後\n- 題前：本例尚未申请个人编号卡，你想了解申请。\n- 選項：[{\"id\": \"a\", \"text\": \"请对方说明申请\"}, {\"id\": \"b\", \"text\": \"要求立即领卡\"}, {\"id\": \"c\", \"text\": \"取消迁入登记\"}]\n- 答後：请对方说明申请，并非要求当场领卡。回应：お願いします。\n\n### en 題前／選項／答後\n- 題前：You have not applied for a My Number card and want to learn how.\n- 選項：[{\"id\": \"a\", \"text\": \"Ask for application information\"}, {\"id\": \"b\", \"text\": \"Demand the card immediately\"}, {\"id\": \"c\", \"text\": \"Cancel the move registration\"}]\n- 答後：Ask for application information; you are not asking to receive a card immediately. Response: お願いします。\n- 來源內部正選 ID：`a`；不得題前顯示。\n- 回應／答後狀態：{\"after_state_transition\": \"「お願いします。」\", \"spoken_response\": {\"audio\": {\"path\": \"assets/audio-v3/move-06-reply.mp3\", \"sha256\": \"2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1\"}, \"language\": \"ja-JP\", \"text\": \"お願いします。\", \"voice\": \"ja-JP-Chirp3-HD-Orus\"}}\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": null, \"sha256\": \"a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd\", \"text\": \"マイナンバーカードの申請について説明をお聞きになりますか。\"}, {\"label\": null, \"sha256\": \"779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00\", \"text\": \"マイナンバーカードの申請方法をご案内しましょうか。\"}, {\"label\": null, \"sha256\": \"eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b\", \"text\": \"マイナンバーカードの申請の説明は必要ですか。\"}, {\"label\": null, \"sha256\": \"2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1\", \"text\": \"お願いします。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## 尚待整合\n\n- 素材 SHA 僅作來源證據，不代表圖片或聲音已複製、合法使用或正式可載入；不播放或重聽既有免重聽音。\n- 本場使用者題級收件及較新明確採用只限各自版本，不推定未匯出決定；題前、答後、UI、母語、權利及防洩答仍待獨立核對。\n- 現行 App schema 與本稿表示不等同，未更改正式 index 或 App。\n",
+  "staging_scene_sha256": "906d589403cdca5470241659524712319e70dda7f7af4b5880b1e6c14a900865",
+  "questions": [
+    {
+      "id": "ward-office-move-in.move-01",
+      "version_sha256": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+      "source_version": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt": {
+        "question_id": "ward-office-move-in.move-01",
+        "version_sha256": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:36.907Z"
+      },
+      "context": {
+        "zh-Hant": {
+          "before": "你在區役所窗口。聽窗口人員說話，選擇要辦理的事。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "辦轉入登記"
+            },
+            {
+              "id": "b",
+              "text": "辦護照"
+            },
+            {
+              "id": "c",
+              "text": "買車票"
+            }
+          ],
+          "after_feedback": "你要辦理轉入登記。回應：転入の届け出です。"
+        },
+        "zh-Hans": {
+          "before": "你在区政府窗口。听窗口人员说话，选择要办理的事。",
+          "prompt": "听窗口人员说话，选择你要办理的事。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "办理迁入登记"
+            },
+            {
+              "id": "b",
+              "text": "办护照"
+            },
+            {
+              "id": "c",
+              "text": "买车票"
+            }
+          ],
+          "after_feedback": "办理迁入登记。回应：転入の届け出です。"
+        },
+        "en": {
+          "before": "You are at the ward office counter. Listen to the clerk and choose the procedure.",
+          "prompt": "Listen and choose the procedure.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Register your move"
+            },
+            {
+              "id": "b",
+              "text": "Apply for a passport"
+            },
+            {
+              "id": "c",
+              "text": "Buy a train ticket"
+            }
+          ],
+          "after_feedback": "You are registering your move. Response: 転入の届け出です。"
+        }
+      },
+      "review_text": {
+        "zh-Hant": {
+          "before": "你在區役所窗口。聽窗口人員說話，選擇要辦理的事。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "辦轉入登記"
+            },
+            {
+              "id": "b",
+              "text": "辦護照"
+            },
+            {
+              "id": "c",
+              "text": "買車票"
+            }
+          ],
+          "after_feedback": "你要辦理轉入登記。回應：転入の届け出です。"
+        },
+        "zh-Hans": {
+          "before": "你在区政府窗口。听窗口人员说话，选择要办理的事。",
+          "prompt": "听窗口人员说话，选择你要办理的事。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "办理迁入登记"
+            },
+            {
+              "id": "b",
+              "text": "办护照"
+            },
+            {
+              "id": "c",
+              "text": "买车票"
+            }
+          ],
+          "after_feedback": "办理迁入登记。回应：転入の届け出です。"
+        },
+        "en": {
+          "before": "You are at the ward office counter. Listen to the clerk and choose the procedure.",
+          "prompt": "Listen and choose the procedure.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Register your move"
+            },
+            {
+              "id": "b",
+              "text": "Apply for a passport"
+            },
+            {
+              "id": "c",
+              "text": "Buy a train ticket"
+            }
+          ],
+          "after_feedback": "You are registering your move. Response: 転入の届け出です。"
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Register your move",
+              "zh-Hans": "办理迁入登记",
+              "zh-Hant": "辦轉入登記"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Apply for a passport",
+              "zh-Hans": "办护照",
+              "zh-Hant": "辦護照"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Buy a train ticket",
+              "zh-Hans": "买车票",
+              "zh-Hant": "買車票"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You are at the ward office counter. Listen to the clerk and choose the procedure.",
+          "zh-Hans": "你在区政府窗口。听窗口人员说话，选择要办理的事。",
+          "zh-Hant": "你在區役所窗口。聽窗口人員說話，選擇要辦理的事。"
+        },
+        "id": "ward-office-move-in.move-01",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "転入のお手続きですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "新宿区への転入届ですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "転入の届け出でよろしいですか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "転入の届け出です。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You are at the ward office counter. Listen to the clerk and choose the procedure.",
+            "zh-Hans": "你在区政府窗口。听窗口人员说话，选择要办理的事。",
+            "zh-Hant": "你在區役所窗口。聽窗口人員說話，選擇要辦理的事。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "ward-office-move-in",
+          "join_question_id": "ward-office-move-in.move-01",
+          "join_scene": "ward-office-move-in"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-01-p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-01-p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/move-01-p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-01-reply.mp3",
+              "audio_pointer": "/scenes/0/questions/0/spoken_response/audio",
+              "audio_sha256": "cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "embedded_audio",
+              "native_complete": false,
+              "source_pointer": "/scenes/0/questions/0/spoken_response/text",
+              "status": "evidence_linked",
+              "text": "転入の届け出です。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "ward-office-move-in.move-02",
+      "version_sha256": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+      "source_version": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt": {
+        "question_id": "ward-office-move-in.move-02",
+        "version_sha256": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:58.323Z"
+      },
+      "context": {
+        "zh-Hant": {
+          "before": "你在區役所窗口，桌上有文件。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "出示在留卡"
+            },
+            {
+              "id": "b",
+              "text": "交學生證"
+            },
+            {
+              "id": "c",
+              "text": "出示車票"
+            }
+          ],
+          "after_feedback": "請出示在留卡。回應：こちらです。",
+          "after_example": "在留卡及旅券放在桌上"
+        },
+        "zh-Hans": {
+          "before": "你在区政府窗口，桌上有文件。",
+          "prompt": "听对方要求，选择要出示的证件。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "出示在留卡"
+            },
+            {
+              "id": "b",
+              "text": "交学生证"
+            },
+            {
+              "id": "c",
+              "text": "出示车票"
+            }
+          ],
+          "after_feedback": "出示在留卡。回应：こちらです。",
+          "after_example": "在留卡和护照放在桌上。"
+        },
+        "en": {
+          "before": "You are at a ward office counter with documents on the desk.",
+          "prompt": "Listen and choose which document to show.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Show your residence card"
+            },
+            {
+              "id": "b",
+              "text": "Hand over your student card"
+            },
+            {
+              "id": "c",
+              "text": "Show a train ticket"
+            }
+          ],
+          "after_feedback": "Show your residence card. Response: こちらです。",
+          "after_example": "Your residence card and passport are on the desk."
+        }
+      },
+      "review_text": {
+        "zh-Hant": {
+          "before": "你在區役所窗口，桌上有文件。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "出示在留卡"
+            },
+            {
+              "id": "b",
+              "text": "交學生證"
+            },
+            {
+              "id": "c",
+              "text": "出示車票"
+            }
+          ],
+          "after_feedback": "請出示在留卡。回應：こちらです。",
+          "after_example": "在留卡及旅券放在桌上"
+        },
+        "zh-Hans": {
+          "before": "你在区政府窗口，桌上有文件。",
+          "prompt": "听对方要求，选择要出示的证件。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "出示在留卡"
+            },
+            {
+              "id": "b",
+              "text": "交学生证"
+            },
+            {
+              "id": "c",
+              "text": "出示车票"
+            }
+          ],
+          "after_feedback": "出示在留卡。回应：こちらです。",
+          "after_example": "在留卡和护照放在桌上。"
+        },
+        "en": {
+          "before": "You are at a ward office counter with documents on the desk.",
+          "prompt": "Listen and choose which document to show.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Show your residence card"
+            },
+            {
+              "id": "b",
+              "text": "Hand over your student card"
+            },
+            {
+              "id": "c",
+              "text": "Show a train ticket"
+            }
+          ],
+          "after_feedback": "Show your residence card. Response: こちらです。",
+          "after_example": "Your residence card and passport are on the desk."
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Show your residence card",
+              "zh-Hans": "出示在留卡",
+              "zh-Hant": "出示在留卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Hand over your student card",
+              "zh-Hans": "交学生证",
+              "zh-Hant": "交學生證"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Show a train ticket",
+              "zh-Hans": "出示车票",
+              "zh-Hant": "出示車票"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "Your residence card and passport are on the desk.",
+          "zh-Hans": "在留卡和护照放在桌上。",
+          "zh-Hant": "在留卡及旅券放在桌上"
+        },
+        "id": "ward-office-move-in.move-02",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードを見せてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードをお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードをお預かりできますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "こちらです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "Your residence card and passport are on the desk.",
+            "zh-Hans": "在留卡和护照放在桌上。",
+            "zh-Hant": "在留卡及旅券放在桌上"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "ward-office-move-in",
+          "join_question_id": "ward-office-move-in.move-02",
+          "join_scene": "ward-office-move-in"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/move-02-reading-revision/move-02-p1-kana-dry.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/move-02-reading-revision/move-02-p2-kana-dry.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/move-02-p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-02-reply.mp3",
+              "audio_pointer": "/scenes/0/questions/1/spoken_response/audio",
+              "audio_sha256": "e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "embedded_audio",
+              "native_complete": false,
+              "source_pointer": "/scenes/0/questions/1/spoken_response/text",
+              "status": "evidence_linked",
+              "text": "こちらです。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "ward-office-move-in.move-03",
+      "version_sha256": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+      "source_version": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt": {
+        "question_id": "ward-office-move-in.move-03",
+        "version_sha256": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:10.889Z"
+      },
+      "context": {
+        "zh-Hant": {
+          "before": "窗口檯面有虛構空白表單與筆。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "填寫新住址"
+            },
+            {
+              "id": "b",
+              "text": "填學校成績"
+            },
+            {
+              "id": "c",
+              "text": "選付款方式"
+            }
+          ],
+          "after_feedback": "請填寫新住址。",
+          "after_example": "桌上空白住址欄、虛構地址提示虛構地址例：東京都新宿區架空町 1-2-3。"
+        },
+        "zh-Hans": {
+          "before": "窗口台面有虚构空白表单和笔。",
+          "prompt": "听指示，选择要填写的内容。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "填写新住址"
+            },
+            {
+              "id": "b",
+              "text": "填写学校成绩"
+            },
+            {
+              "id": "c",
+              "text": "选择付款方式"
+            }
+          ],
+          "after_feedback": "在示意表格填写新住址，不会提交资料。",
+          "after_example": "表格上有空白住址栏，画面显示虚构地址。虚构地址例：东京都新宿区架空町 1-2-3。"
+        },
+        "en": {
+          "before": "A fictional blank form and pen are on the counter.",
+          "prompt": "Listen and choose what to enter.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Write your new address"
+            },
+            {
+              "id": "b",
+              "text": "Enter your grades"
+            },
+            {
+              "id": "c",
+              "text": "Choose a payment method"
+            }
+          ],
+          "after_feedback": "Fill in the fictional address; no information is submitted.",
+          "after_example": "An address field and a fictional address are shown.Fictional address example: Kakucho 1-2-3, Shinjuku, Tokyo."
+        }
+      },
+      "review_text": {
+        "zh-Hant": {
+          "before": "窗口檯面有虛構空白表單與筆。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "填寫新住址"
+            },
+            {
+              "id": "b",
+              "text": "填學校成績"
+            },
+            {
+              "id": "c",
+              "text": "選付款方式"
+            }
+          ],
+          "after_feedback": "請填寫新住址。",
+          "after_example": "桌上空白住址欄、虛構地址提示虛構地址例：東京都新宿區架空町 1-2-3。"
+        },
+        "zh-Hans": {
+          "before": "窗口台面有虚构空白表单和笔。",
+          "prompt": "听指示，选择要填写的内容。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "填写新住址"
+            },
+            {
+              "id": "b",
+              "text": "填写学校成绩"
+            },
+            {
+              "id": "c",
+              "text": "选择付款方式"
+            }
+          ],
+          "after_feedback": "在示意表格填写新住址，不会提交资料。",
+          "after_example": "表格上有空白住址栏，画面显示虚构地址。虚构地址例：东京都新宿区架空町 1-2-3。"
+        },
+        "en": {
+          "before": "A fictional blank form and pen are on the counter.",
+          "prompt": "Listen and choose what to enter.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Write your new address"
+            },
+            {
+              "id": "b",
+              "text": "Enter your grades"
+            },
+            {
+              "id": "c",
+              "text": "Choose a payment method"
+            }
+          ],
+          "after_feedback": "Fill in the fictional address; no information is submitted.",
+          "after_example": "An address field and a fictional address are shown.Fictional address example: Kakucho 1-2-3, Shinjuku, Tokyo."
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Write your new address",
+              "zh-Hans": "填写新住址",
+              "zh-Hant": "填寫新住址"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Enter your grades",
+              "zh-Hans": "填写学校成绩",
+              "zh-Hant": "填學校成績"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Choose a payment method",
+              "zh-Hans": "选择付款方式",
+              "zh-Hant": "選付款方式"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "An address field and a fictional address are shown.",
+          "zh-Hans": "表格上有空白住址栏，画面显示虚构地址。",
+          "zh-Hant": "桌上空白住址欄、虛構地址提示"
+        },
+        "id": "ward-office-move-in.move-03",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "新しい住所をこちらに書いてください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "こちらに新住所をご記入ください。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "新しいご住所をここにお願いします。",
+            "voice": null
+          }
+        ],
+        "response": null,
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "An address field and a fictional address are shown.",
+            "zh-Hans": "表格上有空白住址栏，画面显示虚构地址。",
+            "zh-Hant": "桌上空白住址欄、虛構地址提示"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "ward-office-move-in",
+          "join_question_id": "ward-office-move-in.move-03",
+          "join_scene": "ward-office-move-in"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-03-p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-03-p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/move-03-p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": []
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "ward-office-move-in.move-04",
+      "version_sha256": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+      "source_version": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt": {
+        "question_id": "ward-office-move-in.move-04",
+        "version_sha256": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:15.957Z"
+      },
+      "context": {
+        "zh-Hant": {
+          "before": "你獨居，已知自己是戶長",
+          "choices": [
+            {
+              "id": "a",
+              "text": "回答自己是戶長"
+            },
+            {
+              "id": "b",
+              "text": "說戶長是同住室友"
+            },
+            {
+              "id": "c",
+              "text": "說不知道"
+            }
+          ],
+          "after_feedback": "此例中，你是戶長。回應：私が世帯主です。"
+        },
+        "zh-Hans": {
+          "before": "你独居，且已知自己是户主。",
+          "prompt": "听问题，选择符合情境的回答。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "回答自己是户主"
+            },
+            {
+              "id": "b",
+              "text": "说户主是同住室友"
+            },
+            {
+              "id": "c",
+              "text": "说不知道"
+            }
+          ],
+          "after_feedback": "回答自己是户主：私が世帯主です。"
+        },
+        "en": {
+          "before": "You live alone and know you are the head of household.",
+          "prompt": "Listen and choose the answer that matches the situation.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Say you are the head of household"
+            },
+            {
+              "id": "b",
+              "text": "Say your housemate is"
+            },
+            {
+              "id": "c",
+              "text": "Say you don't know"
+            }
+          ],
+          "after_feedback": "Say you are the head of household: 私が世帯主です。"
+        }
+      },
+      "review_text": {
+        "zh-Hant": {
+          "before": "你獨居，已知自己是戶長",
+          "choices": [
+            {
+              "id": "a",
+              "text": "回答自己是戶長"
+            },
+            {
+              "id": "b",
+              "text": "說戶長是同住室友"
+            },
+            {
+              "id": "c",
+              "text": "說不知道"
+            }
+          ],
+          "after_feedback": "此例中，你是戶長。回應：私が世帯主です。"
+        },
+        "zh-Hans": {
+          "before": "你独居，且已知自己是户主。",
+          "prompt": "听问题，选择符合情境的回答。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "回答自己是户主"
+            },
+            {
+              "id": "b",
+              "text": "说户主是同住室友"
+            },
+            {
+              "id": "c",
+              "text": "说不知道"
+            }
+          ],
+          "after_feedback": "回答自己是户主：私が世帯主です。"
+        },
+        "en": {
+          "before": "You live alone and know you are the head of household.",
+          "prompt": "Listen and choose the answer that matches the situation.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Say you are the head of household"
+            },
+            {
+              "id": "b",
+              "text": "Say your housemate is"
+            },
+            {
+              "id": "c",
+              "text": "Say you don't know"
+            }
+          ],
+          "after_feedback": "Say you are the head of household: 私が世帯主です。"
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Say you are the head of household",
+              "zh-Hans": "回答自己是户主",
+              "zh-Hant": "回答自己是戶長"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Say your housemate is",
+              "zh-Hans": "说户主是同住室友",
+              "zh-Hant": "說戶長是同住室友"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Say you don't know",
+              "zh-Hans": "说不知道",
+              "zh-Hant": "說不知道"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You live alone and know you are the head of household.",
+          "zh-Hans": "你独居，且已知自己是户主。",
+          "zh-Hant": "你獨居，已知自己是戶長"
+        },
+        "id": "ward-office-move-in.move-04",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "世帯主はご本人ですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "世帯主はあなたご自身ですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "ご本人が世帯主でよろしいですか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "私が世帯主です。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You live alone and know you are the head of household.",
+            "zh-Hans": "你独居，且已知自己是户主。",
+            "zh-Hant": "你獨居，已知自己是戶長"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "ward-office-move-in",
+          "join_question_id": "ward-office-move-in.move-04",
+          "join_scene": "ward-office-move-in"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-04-p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-04-p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/move-04-p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-04-reply.mp3",
+              "audio_pointer": "/scenes/0/questions/3/spoken_response/audio",
+              "audio_sha256": "d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "embedded_audio",
+              "native_complete": false,
+              "source_pointer": "/scenes/0/questions/3/spoken_response/text",
+              "status": "evidence_linked",
+              "text": "私が世帯主です。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "ward-office-move-in.move-05",
+      "version_sha256": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+      "source_version": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt": {
+        "question_id": "ward-office-move-in.move-05",
+        "version_sha256": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:26.023Z"
+      },
+      "context": {
+        "zh-Hant": {
+          "before": "無雇主保險；窗口人員準備說明下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "前往指定的國保窗口"
+            },
+            {
+              "id": "b",
+              "text": "到售票機"
+            },
+            {
+              "id": "c",
+              "text": "離開不理會"
+            }
+          ],
+          "after_feedback": "請到指定窗口辦理國民健康保險；資格由窗口確認。回應：あちらですね。"
+        },
+        "zh-Hans": {
+          "before": "你没有雇主保险；窗口人员准备说明下一步。",
+          "prompt": "听指示，选择下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "前往指定的国保窗口"
+            },
+            {
+              "id": "b",
+              "text": "到售票机"
+            },
+            {
+              "id": "c",
+              "text": "离开不理会"
+            }
+          ],
+          "after_feedback": "前往指定窗口询问国保；这不表示已经加入。回应：あちらですね。"
+        },
+        "en": {
+          "before": "You have no employer-provided insurance; the clerk is about to explain the next step.",
+          "prompt": "Listen and choose what to do next.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Go to the indicated National Health Insurance counter"
+            },
+            {
+              "id": "b",
+              "text": "Go to a ticket machine"
+            },
+            {
+              "id": "c",
+              "text": "Leave without responding"
+            }
+          ],
+          "after_feedback": "Go to the indicated counter about National Health Insurance; this does not enrol you. Response: あちらですね。"
+        }
+      },
+      "review_text": {
+        "zh-Hant": {
+          "before": "無雇主保險；窗口人員準備說明下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "前往指定的國保窗口"
+            },
+            {
+              "id": "b",
+              "text": "到售票機"
+            },
+            {
+              "id": "c",
+              "text": "離開不理會"
+            }
+          ],
+          "after_feedback": "請到指定窗口辦理國民健康保險；資格由窗口確認。回應：あちらですね。"
+        },
+        "zh-Hans": {
+          "before": "你没有雇主保险；窗口人员准备说明下一步。",
+          "prompt": "听指示，选择下一步。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "前往指定的国保窗口"
+            },
+            {
+              "id": "b",
+              "text": "到售票机"
+            },
+            {
+              "id": "c",
+              "text": "离开不理会"
+            }
+          ],
+          "after_feedback": "前往指定窗口询问国保；这不表示已经加入。回应：あちらですね。"
+        },
+        "en": {
+          "before": "You have no employer-provided insurance; the clerk is about to explain the next step.",
+          "prompt": "Listen and choose what to do next.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Go to the indicated National Health Insurance counter"
+            },
+            {
+              "id": "b",
+              "text": "Go to a ticket machine"
+            },
+            {
+              "id": "c",
+              "text": "Leave without responding"
+            }
+          ],
+          "after_feedback": "Go to the indicated counter about National Health Insurance; this does not enrol you. Response: あちらですね。"
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Go to the indicated National Health Insurance counter",
+              "zh-Hans": "前往指定的国保窗口",
+              "zh-Hant": "前往指定的國保窗口"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Go to a ticket machine",
+              "zh-Hans": "到售票机",
+              "zh-Hant": "到售票機"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Leave without responding",
+              "zh-Hans": "离开不理会",
+              "zh-Hant": "離開不理會"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You have no employer-provided insurance; the clerk is about to explain the next step.",
+          "zh-Hans": "你没有雇主保险；窗口人员准备说明下一步。",
+          "zh-Hant": "無雇主保險；窗口人員準備說明下一步。"
+        },
+        "id": "ward-office-move-in.move-05",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "国保の手続きは、あちらの窓口へどうぞ。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "国民健康保険については、あちらでお手続きください。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "あちらですね。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You have no employer-provided insurance; the clerk is about to explain the next step.",
+            "zh-Hans": "你没有雇主保险；窗口人员准备说明下一步。",
+            "zh-Hant": "無雇主保險；窗口人員準備說明下一步。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "ward-office-move-in",
+          "join_question_id": "ward-office-move-in.move-05",
+          "join_scene": "ward-office-move-in"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-05-p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-05-p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/move-05-p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-05-reply.mp3",
+              "audio_pointer": "/scenes/0/questions/4/spoken_response/audio",
+              "audio_sha256": "310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "embedded_audio",
+              "native_complete": false,
+              "source_pointer": "/scenes/0/questions/4/spoken_response/text",
+              "status": "evidence_linked",
+              "text": "あちらですね。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "ward-office-move-in.move-06",
+      "version_sha256": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e",
+      "source_version": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+      "receipt": {
+        "question_id": "ward-office-move-in.move-06",
+        "version_sha256": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:32.406Z"
+      },
+      "context": {
+        "zh-Hant": {
+          "before": "本例尚未申請卡，想了解申請",
+          "choices": [
+            {
+              "id": "a",
+              "text": "請對方說明申請"
+            },
+            {
+              "id": "b",
+              "text": "要求立即領卡"
+            },
+            {
+              "id": "c",
+              "text": "取消轉入"
+            }
+          ],
+          "after_feedback": "你要聽個人編號卡申請說明。回應：お願いします。"
+        },
+        "zh-Hans": {
+          "before": "本例尚未申请个人编号卡，你想了解申请。",
+          "prompt": "听问题，选择你的回应。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "请对方说明申请"
+            },
+            {
+              "id": "b",
+              "text": "要求立即领卡"
+            },
+            {
+              "id": "c",
+              "text": "取消迁入登记"
+            }
+          ],
+          "after_feedback": "请对方说明申请，并非要求当场领卡。回应：お願いします。"
+        },
+        "en": {
+          "before": "You have not applied for a My Number card and want to learn how.",
+          "prompt": "Listen and choose your response.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Ask for application information"
+            },
+            {
+              "id": "b",
+              "text": "Demand the card immediately"
+            },
+            {
+              "id": "c",
+              "text": "Cancel the move registration"
+            }
+          ],
+          "after_feedback": "Ask for application information; you are not asking to receive a card immediately. Response: お願いします。"
+        }
+      },
+      "review_text": {
+        "zh-Hant": {
+          "before": "本例尚未申請卡，想了解申請",
+          "choices": [
+            {
+              "id": "a",
+              "text": "請對方說明申請"
+            },
+            {
+              "id": "b",
+              "text": "要求立即領卡"
+            },
+            {
+              "id": "c",
+              "text": "取消轉入"
+            }
+          ],
+          "after_feedback": "你要聽個人編號卡申請說明。回應：お願いします。"
+        },
+        "zh-Hans": {
+          "before": "本例尚未申请个人编号卡，你想了解申请。",
+          "prompt": "听问题，选择你的回应。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "请对方说明申请"
+            },
+            {
+              "id": "b",
+              "text": "要求立即领卡"
+            },
+            {
+              "id": "c",
+              "text": "取消迁入登记"
+            }
+          ],
+          "after_feedback": "请对方说明申请，并非要求当场领卡。回应：お願いします。"
+        },
+        "en": {
+          "before": "You have not applied for a My Number card and want to learn how.",
+          "prompt": "Listen and choose your response.",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Ask for application information"
+            },
+            {
+              "id": "b",
+              "text": "Demand the card immediately"
+            },
+            {
+              "id": "c",
+              "text": "Cancel the move registration"
+            }
+          ],
+          "after_feedback": "Ask for application information; you are not asking to receive a card immediately. Response: お願いします。"
+        }
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask for application information",
+              "zh-Hans": "请对方说明申请",
+              "zh-Hant": "請對方說明申請"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Demand the card immediately",
+              "zh-Hans": "要求立即领卡",
+              "zh-Hant": "要求立即領卡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Cancel the move registration",
+              "zh-Hans": "取消迁入登记",
+              "zh-Hant": "取消轉入"
+            }
+          }
+        ],
+        "explanation": null,
+        "goal": {
+          "en": "You have not applied for a My Number card and want to learn how.",
+          "zh-Hans": "本例尚未申请个人编号卡，你想了解申请。",
+          "zh-Hant": "本例尚未申請卡，想了解申請"
+        },
+        "id": "ward-office-move-in.move-06",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "マイナンバーカードの申請方法をご案内しましょうか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "マイナンバーカードの申請の説明は必要ですか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "お願いします。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "en": "You have not applied for a My Number card and want to learn how.",
+            "zh-Hans": "本例尚未申请个人编号卡，你想了解申请。",
+            "zh-Hant": "本例尚未申請卡，想了解申請"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "after_explanation_unmapped",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "ward-office-move-in",
+          "join_question_id": "ward-office-move-in.move-06",
+          "join_scene": "ward-office-move-in"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-06-p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-06-p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/move-06-p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-three-audiences/assets/audio-v3/move-06-reply.mp3",
+              "audio_pointer": "/scenes/0/questions/5/spoken_response/audio",
+              "audio_sha256": "2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "embedded_audio",
+              "native_complete": false,
+              "source_pointer": "/scenes/0/questions/5/spoken_response/text",
+              "status": "evidence_linked",
+              "text": "お願いします。",
+              "type": "response"
+            }
+          ]
+        }
+      },
+      "clinic_new_id_evidence": null
+    }
+  ],
+  "role_proposal_2026_12_18": {
+    "evidence": "role-proposal-evidence-2026-12-18.json",
+    "evidence_sha256": "a76eeb29f9acc3dbecf65c5cb06f991e19412c64548a8e4b8431042076924e17",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "f28aa17c1fd364cee287d71d794815f12dbd3d5d22c40c5224a122af2ecc52c2",
+        "after_sha256": "6e55d1de4793a1b4658e7a174c0cc142532a5972abe5d3bb3655f1ebb24f21d3"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "move-01 地點限定、move-02 出示與暫收、move-05 國保文案待核",
+    "p1_audio_limitation": "p1 清晰度與首練適用性未逐段聽審；安排非原始採用事實，語用與母語待核。"
+  },
+  "eleven_decisions_2026_12_18": {
+    "evidence": "../eleven-decisions-main-integration-2026-12-18/evidence.json",
+    "evidence_sha256": "fee2453dd1f499e7c069e459e178252722de29dea8c13bdbf768e110835bc3c8",
+    "scope": "用戶按建議決定；歷史題版與收件保留，不代表音訊、母語、權利或 UI 通過"
+  },
+  "accepted_content_role_2026_12_18": {
+    "evidence": "accepted-content-role-evidence-2026-12-18.json",
+    "evidence_sha256": "96fa5087a411bdd2eebff032dbbc788711e0fd647d3708fea903e36fbf86b2b3",
+    "versions": [
+      {
+        "file": "scene-working.json",
+        "before_sha256": "3cf0fbb8f2a601a709db28a0214c6501164762970e7c257274f7180816bdcfa4",
+        "after_sha256": "2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd"
+      }
+    ],
+    "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+    "excluded": "本次僅評估已採新版此題",
+    "limitations": "題前已指定新宿，三句均指轉入；p2 明說新宿而其他兩句未重述，語用待母語核。 p1 實際清晰度與首練適用性未逐段聽審；非用戶指定排序，母語及權利/App待核。"
+  }
+}

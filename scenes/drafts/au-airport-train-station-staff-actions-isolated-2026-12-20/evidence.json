@@ -1,0 +1,54 @@
+{
+  "status": "isolated content proposal not releaseable; not adopted UI",
+  "source_station_staff": "../au-airport-train-station-staff-schema4-isolated-2026-12-20/candidate-schema4.json",
+  "source_station_staff_sha256": "3089efd8de5e114b4f28898af4efb21ee1d941ead385af04bed17f29336aa3ad",
+  "source_station_staff_evidence_sha256": "56aac58e59e526c3bf7a18d4220c0ed9c78fa4838fc8ae8652815bdca4452dfb",
+  "review_sidecar": "../au-airport-train-authoring-work/review-sidecar.json",
+  "review_sidecar_sha256": "bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d",
+  "older_receipt": "../calibration-original-receipts-2026-12-17/airport-realistic-v2-original.json",
+  "older_receipt_sha256": "9b4f81989e6172beb5802b16c6beca5a74ec0d069961ed5b48b1f467f1923e44",
+  "candidate_sha256": "59860ce9f929207711f72fa851c8a74e4e9e36d3117731dd7d08643f3e8810e0",
+  "validator": "iOS branch scripts/scenes/validate-scenes.mjs --allow-schema4",
+  "validator_sha256": "e7b8094a0a75e68046aef8a2f9848a0baf93e341ed13ba2f0663b8cc17fd314f",
+  "before_log_sha256": "340458e1e74bf99b0cef7e6b8d0bec8dae5822aa4dbd0e64c5720a047640c208",
+  "after_log_sha256": "734844710299bf43b526ee2f8d76038cfdcade8e0be2c6188ea6086704dcf8cd",
+  "reverse_equals_station_staff_source": true,
+  "entries": [
+    {
+      "question_id": "au-airport-train.airport-01",
+      "choice_id": "a",
+      "action": {
+        "zh-Hant": "卡碰讀卡機進站",
+        "zh-Hans": "卡碰读卡器进站"
+      },
+      "source_pointer": "/questions/0/accepted_integrated_question/learner_facing",
+      "older_receipt": {
+        "question_id": "au-airport-train.airport-01",
+        "version_sha256": "95cbd12a3ff8f879539efa310f642d42e185c223ab7e39ce339db35443085fc1",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T03:56:22.263Z"
+      },
+      "scope": "原收件只涵蓋原題版；整合稿文字重用為新 action 是內容提案，非宣稱用戶已審新欄或新版本"
+    },
+    {
+      "question_id": "au-airport-train.airport-05",
+      "choice_id": "a",
+      "action": {
+        "zh-Hant": "用同一卡感應出站",
+        "zh-Hans": "用同一卡感应出站"
+      },
+      "source_pointer": "/questions/4/accepted_integrated_question/learner_facing",
+      "older_receipt": {
+        "question_id": "au-airport-train.airport-05",
+        "version_sha256": "4b1addfd72f632ab2533f8cdc2db1e9d720cc048b28a562a75af21a64f055482",
+        "source_version": "calibration-delivery-v6:c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T03:57:04.946Z"
+      },
+      "scope": "原收件只涵蓋原題版；整合稿文字重用為新 action 是內容提案，非宣稱用戶已審新欄或新版本"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "status": "isolated candidate only, not publishable; schema3 rejects both roles",
+  "main_path": "../au-restaurant-floor-shift-authoring-work/scene-working.json",
+  "main_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+  "candidate_sha256": "eca2e37d0898c726ea1684ab53543964302bdd013984fb710503b014d2d18c0d",
+  "sources": [
+    {
+      "role": "customer",
+      "candidate_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/scene-candidate.json",
+      "candidate_sha256": "899fc1c5f3e595faf32a9e75f848ace786608fe9695a6253fc8d9bace70582d3",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_sha256": "dcd9fa2cf0d9ea8e66c1da8010969758b4f049a0117df74660e9af643fd64f59"
+    },
+    {
+      "role": "manager",
+      "candidate_path": "../manager-speaker-isolated-2026-12-20/au-restaurant-floor-shift/scene-candidate.json",
+      "candidate_sha256": "ce0e706dfd8548823c0f45953153c1ba57bafe1a7175bcdaae81069161a56199",
+      "evidence_path": "../manager-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_sha256": "fe81605ac8413a0955dbf2e38da6f642f6ecb1d83bba33e03a85678d1855e4e1"
+    }
+  ],
+  "changes": [
+    {
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "phrasing_id": "au-restaurant-floor-shift.party-size.p1",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "f1932a8daf4900801e2fa4aa5ce78a8de7454023c486bd3aae6e5dade8317c35",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/0"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "phrasing_id": "au-restaurant-floor-shift.party-size.p2",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "bce3c3b1465650f9dd4cd4f6005147a7d8b6df57656ad554cea3f7a7f2645e14",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/1"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "phrasing_id": "au-restaurant-floor-shift.party-size.p3",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "52e2949fd944b6bd8ab2eae946b6b5605734b82d7dcfac6ebcc000f2092fd51b",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/2"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.menu",
+      "phrasing_id": "au-restaurant-floor-shift.menu.p1",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "f2e2d816218efaa85a181d4a9215c0cedc05d8869c76a41a22cd9ad4b6f97b7d",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/3"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.menu",
+      "phrasing_id": "au-restaurant-floor-shift.menu.p2",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "4fb65c46b15ad9ce162cf99e805b0305108afeb5685964c49f238b3339c4dde3",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/4"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.menu",
+      "phrasing_id": "au-restaurant-floor-shift.menu.p3",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "58793a2304c95a6fef23a1a9a47c65b064eb0069fa64cbe311c2b8e5439e93b6",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/5"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.ready",
+      "phrasing_id": "au-restaurant-floor-shift.ready.p1",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "28a07149b27507279d5523923e279ce5b436434bf520f16a328a924cb3f8327d",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/6"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.ready",
+      "phrasing_id": "au-restaurant-floor-shift.ready.p2",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "8a3bbe7f7edaa3458fd693e9a502e7f5ce578b9e628253fda780c0904677ee8c",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/7"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.ready",
+      "phrasing_id": "au-restaurant-floor-shift.ready.p3",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "f987ceba1027283bcaa2dbf53fc67f18a3eb7fc8ef60f91861847325e1334d3d",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/8"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "phrasing_id": "au-restaurant-floor-shift.tap-water.p1",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "0f217127f3ec41c5d96791343d0e9d89e39944ebce69a134e1e0cbd1879c393f",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/9"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "phrasing_id": "au-restaurant-floor-shift.tap-water.p2",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "95190a554f72e797d4e6973c19c8dc2132e2ff83690dc77b81214b82e92c3397",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/10"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "phrasing_id": "au-restaurant-floor-shift.tap-water.p3",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "4e08626dc04f55bbe97a7cf459f3c5bfb91931c8296c184b1ab24c10d8f7075e",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/11"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "phrasing_id": "au-restaurant-floor-shift.split-bill.p1",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "8f2091c5630fc1dc873adea299c63b464f91e381a2aab960161d70edb0164ac8",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/12"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "phrasing_id": "au-restaurant-floor-shift.split-bill.p2",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "1c9d8d3740b8815d4c2686379885234bd4063abb67a30027aa481dc84b3fb7d6",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/13"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "phrasing_id": "au-restaurant-floor-shift.split-bill.p3",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "d786d22aab98a3bd914d5049bd82b5b326e054aadab89b9613fc8eaad94437b5",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/14"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "phrasing_id": "au-restaurant-floor-shift.gluten.p1",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "123304249fe399969e6e6f0dbfbebaaaa58b69b5828fbfabed872c5b671c2fd8",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/15"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "phrasing_id": "au-restaurant-floor-shift.gluten.p2",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "ff35802345a2010dbf7c1664c166f191ef79aef49c80cfe606ce32c7bd2e2f2c",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/16"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "phrasing_id": "au-restaurant-floor-shift.gluten.p3",
+      "speaker": "customer",
+      "source_speaker": "customer",
+      "audio_sha256": "9f9ca5d6de2833e27f17bc9d6d2d75ba81c32123f8283f4353690b67348faca7",
+      "evidence_path": "../customer-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/17"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "phrasing_id": "au-restaurant-floor-shift.table-ready.p1",
+      "speaker": "manager",
+      "source_speaker": "restaurant-manager",
+      "audio_sha256": "505a581e074366fd8c04087765900c60e85671bc1a7d20cb536bb4203de4767a",
+      "evidence_path": "../manager-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/0"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "phrasing_id": "au-restaurant-floor-shift.table-ready.p2",
+      "speaker": "manager",
+      "source_speaker": "restaurant-manager",
+      "audio_sha256": "18eb8abbfddcdedf40927c194befae25426cc1bbf45414596c2685351a32ab1b",
+      "evidence_path": "../manager-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/1"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "phrasing_id": "au-restaurant-floor-shift.table-ready.p3",
+      "speaker": "manager",
+      "source_speaker": "restaurant-manager",
+      "audio_sha256": "20f7bb3df8fac48638909fe0ae3c38638de5b948fc74dc741d017ef807197b5c",
+      "evidence_path": "../manager-speaker-isolated-2026-12-20/au-restaurant-floor-shift/evidence.json",
+      "evidence_pointer": "/entries/2"
+    }
+  ],
+  "reverse": "remove only the listed speaker fields to recover main JSON values",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "validator_before_sha256": "19655c42e8c908f83ec4179668c6ae014f929ccae2dc3751d9e62cc9e054026a",
+  "validator_after_sha256": "6401fcbd4b61966bb5d157b66ec620e9025ca7d002dd6f0ab93c93ff6d6e7178",
+  "scope": "does not expand user approval or establish schema4 support, UI, listening or media rights"
+}

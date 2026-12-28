@@ -1,0 +1,24 @@
+exit 1
+au-share-house-inspection.move-in.phrasings[?]: phrasing id missing
+au-share-house-inspection.move-in.phrasings[?]: phrasing id missing
+au-share-house-inspection.move-in.phrasings[?]: phrasing id missing
+au-share-house-inspection.move-in: wordIds must be an array
+au-share-house-inspection.stay-length.phrasings[?]: phrasing id missing
+au-share-house-inspection.stay-length.phrasings[?]: phrasing id missing
+au-share-house-inspection.stay-length.phrasings[?]: phrasing id missing
+au-share-house-inspection.stay-length: wordIds must be an array
+au-share-house-inspection.weekly-rent.phrasings[?]: phrasing id missing
+au-share-house-inspection.weekly-rent.phrasings[?]: phrasing id missing
+au-share-house-inspection.weekly-rent.phrasings[?]: phrasing id missing
+au-share-house-inspection.weekly-rent: wordIds must be an array
+au-share-house-inspection.included.phrasings[?]: phrasing id missing
+au-share-house-inspection.included.phrasings[?]: phrasing id missing
+au-share-house-inspection.included.phrasings[?]: phrasing id missing
+au-share-house-inspection.included: wordIds must be an array
+au-share-house-inspection.bond.phrasings[?]: phrasing id missing
+au-share-house-inspection.bond.phrasings[?]: phrasing id missing
+au-share-house-inspection.bond.phrasings[?]: phrasing id missing
+au-share-house-inspection.residents.phrasings[?]: phrasing id missing
+au-share-house-inspection.residents.phrasings[?]: phrasing id missing
+au-share-house-inspection.residents.phrasings[?]: phrasing id missing
+au-share-house-inspection.residents: wordIds must be an array

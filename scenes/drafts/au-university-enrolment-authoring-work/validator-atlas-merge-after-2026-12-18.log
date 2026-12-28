@@ -1,0 +1,23 @@
+exit 1
+au-university-enrolment.student-number.phrasings[?]: phrasing id missing
+au-university-enrolment.student-number.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-university-enrolment.student-number: wordIds must be an array
+au-university-enrolment.enrolment-proof.phrasings[?]: phrasing id missing
+au-university-enrolment.enrolment-proof.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-university-enrolment.photo.phrasings[?]: phrasing id missing
+au-university-enrolment.photo.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-university-enrolment.photo: wordIds must be an array
+au-university-enrolment.oshc.phrasings[?]: phrasing id missing
+au-university-enrolment.oshc.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-university-enrolment.oshc: wordIds must be an array
+au-university-enrolment.address.phrasings[?]: phrasing id missing
+au-university-enrolment.address.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-university-enrolment.address: wordIds must be an array
+au-university-enrolment.orientation.phrasings[?]: phrasing id missing
+au-university-enrolment.orientation.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede

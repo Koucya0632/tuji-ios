@@ -1,0 +1,62 @@
+{
+  "schema": "tuji-au-restaurant-floor-realistic-v3-review-v1",
+  "exported_at": "2026-12-07T04:18:36.843Z",
+  "entries": [
+    {
+      "question_id": "au-restaurant-floor-shift.party-size",
+      "version_sha256": "bca27a7c0e2c4220c5be2cdd1a2b8284488939889fa58c5ace14094296262d28",
+      "source_version": "65ac8d96ac08df4d388ab66c727e4d3cd3a7f9a9ac286c76b40c8bdbdf7bcc3d",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:17:53.496Z"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.menu",
+      "version_sha256": "37284fa44e75ce7a4fe8e2c86bc5c4ecb8dc79b310c2d803fd38e118133f646c",
+      "source_version": "3d4876c1895e72e07752efa581185939b9f317f8a83a54b72a1175e94f4b39f0",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:17:58.979Z"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.ready",
+      "version_sha256": "322583e16a8a52de3f7d9dbc0da45164c411df17fe3dd27412209c87dd9f0c5f",
+      "source_version": "0dc115dd8b4a8caf2e4487406d98c5a0d7a902736def0dedde4b0fd837cf0536",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:18:06.212Z"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.tap-water",
+      "version_sha256": "d18b9d871560572875297f9e44a1be4a97df00a43a246e6286eecb3c17166f8f",
+      "source_version": "7598b29fb1d447d1291885b97ec95c73177cef692925c1affb1a09a018f66919",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:18:11.828Z"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.split-bill",
+      "version_sha256": "0518416c661ddeacbb9ee07ca4ab261e00f2d0b646dc7e92ba75d052cc8f2603",
+      "source_version": "d41123265a1dad75b856e1c897e8aff50a8fb47097b98e6b96806e77ea30e4ec",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:18:16.395Z"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.gluten",
+      "version_sha256": "08fdd2661663052e075feaaa393cba4a80e8f356a4acff58ec34460e2195170c",
+      "source_version": "e2fa1e1c2310d1b18aa619af2685d8e316f3c5d05950c2821ca87e98a9bb6233",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:18:22.212Z"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.table-ready",
+      "version_sha256": "4ca9568317fe0fa6523911281f9d61f20bce635ef2a211d3a6955873e591394b",
+      "source_version": "b43cb925ac901b5f544bc3039c00452de21a493921113060d5b51a50d39d764f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T04:18:28.395Z"
+    }
+  ]
+}

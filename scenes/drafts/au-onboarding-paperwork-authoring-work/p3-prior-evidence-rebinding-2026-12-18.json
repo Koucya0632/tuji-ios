@@ -1,0 +1,19 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "48f3a95920b3b3048dd7df9400947594f1ed765c1ca3d96173dea28be84d9ced",
+  "new_scene_sha256": "6d8c2c261e2bbf62ddd767e6210fb44918121f9200323b7675717cb05b9aa112",
+  "prior_evidence": "p1p2-audio-link-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "bef826f75708cfc6c321e7b2d31a09c75dfc8568aaa1bdbcf7920494c4c7d71a",
+  "p3_evidence_sha256": "762baf37ae801c1498981ba0b6ed20a6af6e16dcaa6e28e51c1dcb8122e81eda",
+  "question_ids": [
+    "au-onboarding-paperwork.tfn",
+    "au-onboarding-paperwork.declaration",
+    "au-onboarding-paperwork.super",
+    "au-onboarding-paperwork.bank-details",
+    "au-onboarding-paperwork.emergency",
+    "au-onboarding-paperwork.pay-cycle"
+  ],
+  "comparison": "remove specified p3 id/audio to recover exact old scene; mixed bytes verified",
+  "scope": "does not expand prior user decision, individual listening, rights, App or timing approval"
+}

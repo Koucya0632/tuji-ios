@@ -1,0 +1,191 @@
+{
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "scope": "public zh-Hant / zh-ja endpoint only; not full DB or rights audit",
+  "source_url": "https://tuji.nexflow.team/api/words?lang=zh-Hant&learning=zh-ja",
+  "response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "total": 1450,
+  "filtered_ids": [
+    "residence-card",
+    "student-id-card",
+    "my-number-card",
+    "personal-seal",
+    "cash-card",
+    "bank-counter",
+    "classroom",
+    "textbook",
+    "thermometer"
+  ],
+  "rows": [
+    {
+      "id": "bank-counter",
+      "word": "銀行窓口",
+      "chinese": "銀行櫃台",
+      "imageUrl": "https://img.nexflow.team/word-images/bank-2026-10/bank-counter-v1-5fd2cc372891.webp",
+      "category": "bank",
+      "pronunciation": "ぎんこうまどぐち",
+      "reading": "ぎんこうまどぐち",
+      "readingSegments": [
+        {
+          "ruby": "ぎんこうまどぐち",
+          "text": "銀行窓口"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/bank-counter/ja-JP/992bfd9782db9aa26d74.mp3"
+      }
+    },
+    {
+      "id": "cash-card",
+      "word": "キャッシュカード",
+      "chinese": "提款卡",
+      "imageUrl": "https://img.nexflow.team/word-images/bank-2026-10/cash-card-v1-12310beb4c23.webp",
+      "category": "bank",
+      "pronunciation": "キャッシュカード",
+      "reading": "キャッシュカード",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "キャッシュカード"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/cash-card/ja-JP/bd8daee8188276fbc316.mp3"
+      }
+    },
+    {
+      "id": "personal-seal",
+      "word": "印鑑",
+      "chinese": "個人印章",
+      "imageUrl": "https://img.nexflow.team/word-images/bank-2026-10/personal-seal-v1-c551ab8f727f.webp",
+      "category": "bank",
+      "pronunciation": "いんかん",
+      "reading": "いんかん",
+      "readingSegments": [
+        {
+          "ruby": "いんかん",
+          "text": "印鑑"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/personal-seal/ja-JP/9cfa61316384d699a97c.mp3"
+      }
+    },
+    {
+      "id": "classroom",
+      "word": "教室",
+      "chinese": "教室",
+      "imageUrl": "https://img.nexflow.team/word-images/campus-2026-10/classroom-v1-9f158fbe7753.webp",
+      "category": "campus",
+      "pronunciation": "きょうしつ",
+      "reading": "きょうしつ",
+      "readingSegments": [
+        {
+          "ruby": "きょうしつ",
+          "text": "教室"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/classroom/ja-JP/576824cb05da53b141ca.mp3"
+      }
+    },
+    {
+      "id": "textbook",
+      "word": "教科書",
+      "chinese": "課本",
+      "imageUrl": "https://img.nexflow.team/word-images/campus-2026-10/textbook-v1-38444856b55c.webp",
+      "category": "campus",
+      "pronunciation": "きょうかしょ",
+      "reading": "きょうかしょ",
+      "readingSegments": [
+        {
+          "ruby": "きょうかしょ",
+          "text": "教科書"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/textbook/ja-JP/1d15d18573f47050da73.mp3"
+      }
+    },
+    {
+      "id": "thermometer",
+      "word": "体温計",
+      "chinese": "體溫計",
+      "imageUrl": "https://img.nexflow.team/word-images/thermometer-ai-380bda64812d.webp",
+      "category": "drugstore",
+      "pronunciation": "たいおんけい",
+      "reading": "たいおんけい",
+      "readingSegments": [
+        {
+          "ruby": "たいおんけい",
+          "text": "体温計"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/thermometer/ja-JP/7a5de15cb8f57c48651e.mp3"
+      }
+    },
+    {
+      "id": "my-number-card",
+      "word": "マイナンバーカード",
+      "chinese": "個人編號卡",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/my-number-card-v1-1c08e99f1f91.webp",
+      "category": "identity-documents",
+      "pronunciation": "マイナンバーカード",
+      "reading": "マイナンバーカード",
+      "readingSegments": [
+        {
+          "ruby": null,
+          "text": "マイナンバーカード"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/my-number-card/ja-JP/5c6638d0d02e2655db7f.mp3"
+      }
+    },
+    {
+      "id": "residence-card",
+      "word": "在留カード",
+      "chinese": "在留卡",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/residence-card-v1-087cf90e4751.webp",
+      "category": "identity-documents",
+      "pronunciation": "ざいりゅうカード",
+      "reading": "ざいりゅうカード",
+      "readingSegments": [
+        {
+          "ruby": "ざいりゅうカード",
+          "text": "在留カード"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/residence-card/ja-JP/a0ebc0f03aecc4f99791.mp3"
+      }
+    },
+    {
+      "id": "student-id-card",
+      "word": "学生証",
+      "chinese": "學生證",
+      "imageUrl": "https://img.nexflow.team/word-images/identity-documents-2026-10/student-id-card-v1-5699e30864a0.webp",
+      "category": "identity-documents",
+      "pronunciation": "がくせいしょう",
+      "reading": "がくせいしょう",
+      "readingSegments": [
+        {
+          "ruby": "がくせいしょう",
+          "text": "学生証"
+        }
+      ],
+      "targetLanguage": "ja",
+      "audioUrls": {
+        "ja-JP": "https://img.nexflow.team/word-audio/student-id-card/ja-JP/644a7ac3243a891bc470.mp3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+exit 1
+au-tutorial.tutorial-01: response.text is empty
+au-tutorial.tutorial-01: wordIds must be an array
+au-tutorial.tutorial-02: response.text is empty
+au-tutorial.tutorial-02: wordIds must be an array
+au-tutorial.tutorial-03: response.text is empty
+au-tutorial.tutorial-04: wordIds must be an array
+au-tutorial.tutorial-05: response.text is empty
+au-tutorial.tutorial-05: wordIds must be an array
+au-tutorial.tutorial-06: wordIds must be an array

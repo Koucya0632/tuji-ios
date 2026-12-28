@@ -1,0 +1,24 @@
+{
+  "status": "isolated direction authorized; not releaseable; independent review pending",
+  "decision_scope": "使用者授權依建議處理口頭確認新題；不推先前舊示卡題採用至新題，也不造逐字審稿收件。",
+  "prior_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964",
+  "candidate_scene_sha256": "c16b33a67ec10557fdab7abaa1205809b220155c9311adcf5953cfe2290e358a",
+  "source_question_candidate_sha256": "ea7a23871095463ded0a44a48f7fdff1b62654a22ce3a184ec4d4253072f33d6",
+  "old_question_id": "part-time-job-interview.residence",
+  "new_question_id_proposal": "part-time-job-interview.residence-oral-confirmation",
+  "change": "替換一題於隔離副本；反向替回備份原題可還原 prior JSON；其他題、音訊與主稿未動。",
+  "blockers": [
+    "新題及選項 ID、歷史進度相容未核",
+    "三問法與語境待日語母語及相關專業複核",
+    "p1、p2、p3、回應需新音；p3 另需混音與驗收",
+    "題前防洩答、UI 時序、聲音及素材權利未驗",
+    "不收集真證件、不判斷資格或結果",
+    "正式 schema 與 App 未驗；舊示卡音不得作本題聲音"
+  ],
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "new_translations": "回應三語保留來源候選；schema 回應僅放日文，繁簡英未接 UI。",
+  "source_question_candidate_path": "../residence-oral-working-2026-12-18.json",
+  "upstream_candidate_markdown_path": "../../jp-interview-oral-residence-question-candidate-2026-12-18.md",
+  "upstream_candidate_markdown_sha256": "418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f"
+}

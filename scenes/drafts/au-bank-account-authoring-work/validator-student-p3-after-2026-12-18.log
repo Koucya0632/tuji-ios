@@ -1,0 +1,18 @@
+exit 1
+au-bank-account.id-documents.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.id-documents.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.address.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.address.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.address: wordIds must be an array
+au-bank-account.account-type.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.account-type.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.account-type: wordIds must be an array
+au-bank-account.tfn.phrasings[?]: phrasing id missing
+au-bank-account.tfn.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.card-delivery.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.card-delivery.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.card-delivery: wordIds must be an array
+au-bank-account.app.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.app.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-bank-account.app: wordIds must be an array

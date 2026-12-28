@@ -1,0 +1,77 @@
+{
+  "releaseable": false,
+  "runtime_schema": "unverified; translations remain sidecar only",
+  "prior_translation_sha256": "d75a248aeca318dbfc30dda48cfffe3fafe22ec842f25150783b56121382615f",
+  "prior_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964",
+  "current_scene_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+  "oral_source_sha256": "ea7a23871095463ded0a44a48f7fdff1b62654a22ce3a184ec4d4253072f33d6",
+  "entries": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "spoken_text": "来週の月曜日からです。",
+      "translation": {
+        "zh-Hant": "從下週一開始。",
+        "zh-Hans": "从下周一开始。",
+        "en": "I can start next Monday."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "spoken_text": "週二日、火曜日と金曜日です。",
+      "translation": {
+        "zh-Hant": "每週兩天，週二和週五。",
+        "zh-Hans": "每周两天，周二和周五。",
+        "en": "Two days a week, Tuesday and Friday."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "spoken_text": "日常会話ができます。",
+      "translation": {
+        "zh-Hant": "我能進行日常會話。",
+        "zh-Hans": "我能进行日常会话。",
+        "en": "I can hold everyday conversations."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "spoken_text": "飲食店での経験はありません。",
+      "translation": {
+        "zh-Hant": "我沒有餐飲店的工作經驗。",
+        "zh-Hans": "我没有餐饮店的工作经验。",
+        "en": "I have no experience working in a restaurant."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    },
+    {
+      "question_id": "part-time-job-interview.residence-oral-confirmation",
+      "spoken_text": "はい、必要な情報をお伝えします。",
+      "translation": {
+        "zh-Hant": "好的，我會提供必要資訊。",
+        "zh-Hans": "好的，我会提供必要信息。",
+        "en": "Yes, I can provide the necessary information."
+      },
+      "display": "after_answer_only",
+      "review_status": "oral_candidate_direction_authorized_not_old_translation_acceptance"
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "spoken_text": "電車で来ます。",
+      "translation": {
+        "zh-Hant": "我會搭電車來。",
+        "zh-Hans": "我会搭电车来。",
+        "en": "I will come by train."
+      },
+      "display": "after_answer_only",
+      "review_status": "user_accepted_fixed_candidate"
+    }
+  ],
+  "scope": "Five unchanged response translations retain original acceptance. Old residence translation is historical and is not applied to the new oral question. New oral translation comes from the separately authorized oral candidate; UI, rights and full release remain unverified."
+}

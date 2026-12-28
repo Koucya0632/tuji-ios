@@ -1,0 +1,50 @@
+{
+  "manifest_sha256": "140835cd1cf22148a5d86a2889824b412b0a5f815ab37d884d97f73dc3a2deac",
+  "normalized_sha256": "97b2bee8ac52f0ebf4a10cea07244795794b9a0a0709ff2a2631da56cf12997e",
+  "audio_evidence_sha256": "6633d1abf298dfd57dd6b6cd98a40f71f379fa77348d5803b938bfa2d3e7469b",
+  "before_scene_sha256": "850744b72ba7bf3eee4c951f924a5b200e694c1edfe5e75c252cf4ccdf3870e9",
+  "scene_sha256": "af7ea463cddf48521ce0e926d40cde5b15156aac39d0cf3a4be58aa0a8477bd4",
+  "records": [
+    {
+      "question_id": "bank-account-opening.service",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.service.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "本日はどのようなお手続きですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18",
+      "source_file": "scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/audio/dd117adf7557a0ee1c19dc96325d145398a160d058a57796c348e44844f43a18.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.service",
+      "index": 2,
+      "phrasing_id": "bank-account-opening.service.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "本日のお手続きをお伺いできますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d",
+      "source_file": "scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/audio/87378fc8fc434b689b522e1de85e6bb6971f170655a0462fa5b490da70a2393d.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "index": 0,
+      "phrasing_id": "bank-account-opening.seal-signature-guidance.draft-p1",
+      "id_status": "new_draft_proposal",
+      "text": "印鑑をお持ちください。サインについては確認いたします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02",
+      "source_file": "scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/audio/07e88b2038c7ca56e992882a38487db87a5d5aa5a40640dd89ca4316ccfdae02.mp3"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "index": 2,
+      "phrasing_id": "bank-account-opening.seal-signature-guidance.draft-p3",
+      "id_status": "new_draft_proposal",
+      "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "sha256": "1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f",
+      "source_file": "scenes/drafts/bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/audio/1582a9a60fb31f138e674be762482302ffb0810bf866f1d5ed1db5fd71c2650f.mp3"
+    }
+  ],
+  "limitations": "role/speaker 不猜；提案 ID 不代表歷史已發布；bytes 不等同聽審、權利或 App 驗收。"
+}

@@ -1,0 +1,63 @@
+resort-housekeeping-shift.checkout.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.checkout.draft-p1: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.checkout.draft-p1: ambience must be true or false
+resort-housekeeping-shift.checkout.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.checkout.draft-p2: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.checkout.draft-p2: ambience must be true or false
+resort-housekeeping-shift.checkout.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.checkout.draft-p3: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.checkout.draft-p3: ambience must be true or false
+resort-housekeeping-shift.checkout: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.checkout: wordIds must be an array
+resort-housekeeping-shift.stayover.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.stayover.draft-p1: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.stayover.draft-p1: ambience must be true or false
+resort-housekeeping-shift.stayover.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.stayover.draft-p2: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.stayover.draft-p2: ambience must be true or false
+resort-housekeeping-shift.stayover.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.stayover.draft-p3: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.stayover.draft-p3: ambience must be true or false
+resort-housekeeping-shift.stayover: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.stayover: wordIds must be an array
+resort-housekeeping-shift.supplies.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.supplies.draft-p1: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.supplies.draft-p1: ambience must be true or false
+resort-housekeeping-shift.supplies.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.supplies.draft-p2: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.supplies.draft-p2: ambience must be true or false
+resort-housekeeping-shift.supplies.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.supplies.draft-p3: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.supplies.draft-p3: ambience must be true or false
+resort-housekeeping-shift.supplies: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.supplies: wordIds must be an array
+resort-housekeeping-shift.futon.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.futon.draft-p1: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.futon.draft-p1: ambience must be true or false
+resort-housekeeping-shift.futon.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.futon.draft-p2: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.futon.draft-p2: ambience must be true or false
+resort-housekeeping-shift.futon.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.futon.draft-p3: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.futon.draft-p3: ambience must be true or false
+resort-housekeeping-shift.futon: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.towel.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.towel.draft-p1: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.towel.draft-p1: ambience must be true or false
+resort-housekeeping-shift.towel.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.towel.draft-p2: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.towel.draft-p2: ambience must be true or false
+resort-housekeeping-shift.towel.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.towel.draft-p3: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.towel.draft-p3: ambience must be true or false
+resort-housekeeping-shift.towel: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.bath.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.bath.draft-p1: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.bath.draft-p1: ambience must be true or false
+resort-housekeeping-shift.bath.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.bath.draft-p2: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.bath.draft-p2: ambience must be true or false
+resort-housekeeping-shift.bath.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+resort-housekeeping-shift.bath.draft-p3: speed must be one of normal | fast, got undefined
+resort-housekeeping-shift.bath.draft-p3: ambience must be true or false
+resort-housekeeping-shift.bath: needs a review phrasing with speed fast and ambience true

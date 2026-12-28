@@ -1,0 +1,664 @@
+{
+  "status": "unpublished_text_candidates",
+  "records": [
+    {
+      "key": "first-medical-visit",
+      "qid": "clinic-reception.first-visit",
+      "ja": "初診",
+      "reading": "しょしん",
+      "en": "first visit to this medical provider",
+      "zh": "首次到此醫療機構就診",
+      "definition": {
+        "en": "A person’s first visit to a particular medical provider.",
+        "ja": "特定の医療機関をその人が初めて受診すること。",
+        "zh-Hant": "一個人第一次到特定醫療機構就診。"
+      },
+      "examples": [
+        {
+          "en": "My first visit is today.",
+          "ja": "今日は初診です。",
+          "zh-Hant": "今天是我的初診。",
+          "en_spans": [
+            {
+              "text": "My ",
+              "tappable": false
+            },
+            {
+              "text": "first visit",
+              "tappable": true,
+              "gloss": {
+                "en": "first visit",
+                "ja": "初診",
+                "zh-Hant": "初診"
+              }
+            },
+            {
+              "text": " is ",
+              "tappable": false
+            },
+            {
+              "text": "today",
+              "tappable": true,
+              "gloss": {
+                "en": "today",
+                "ja": "今日",
+                "zh-Hant": "今天"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "今日",
+              "tappable": true,
+              "gloss": {
+                "en": "today",
+                "ja": "この日",
+                "zh-Hant": "今天"
+              },
+              "kana": "きょう"
+            },
+            {
+              "text": "は",
+              "tappable": false
+            },
+            {
+              "text": "初診",
+              "tappable": true,
+              "gloss": {
+                "en": "first medical visit",
+                "ja": "初めての受診",
+                "zh-Hant": "初診"
+              },
+              "kana": "しょしん"
+            },
+            {
+              "text": "です。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I filled in a form for my first visit.",
+          "ja": "初診のために用紙に記入しました。",
+          "zh-Hant": "為了初診，我填寫了表單。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "filled in",
+              "tappable": true,
+              "gloss": {
+                "en": "filled in",
+                "ja": "記入した",
+                "zh-Hant": "填寫了"
+              }
+            },
+            {
+              "text": " a ",
+              "tappable": false
+            },
+            {
+              "text": "form",
+              "tappable": true,
+              "gloss": {
+                "en": "form",
+                "ja": "用紙",
+                "zh-Hant": "表單"
+              }
+            },
+            {
+              "text": " for my ",
+              "tappable": false
+            },
+            {
+              "text": "first visit",
+              "tappable": true,
+              "gloss": {
+                "en": "first medical visit",
+                "ja": "初診",
+                "zh-Hant": "初診"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "初診",
+              "tappable": true,
+              "gloss": {
+                "en": "first medical visit",
+                "ja": "初めての受診",
+                "zh-Hant": "初診"
+              },
+              "kana": "しょしん"
+            },
+            {
+              "text": "のために",
+              "tappable": false
+            },
+            {
+              "text": "用紙",
+              "tappable": true,
+              "gloss": {
+                "en": "form",
+                "ja": "記入する紙",
+                "zh-Hant": "表單"
+              },
+              "kana": "ようし"
+            },
+            {
+              "text": "に",
+              "tappable": false
+            },
+            {
+              "text": "記入しました",
+              "tappable": true,
+              "gloss": {
+                "en": "filled in",
+                "ja": "書き入れた",
+                "zh-Hant": "填寫了"
+              },
+              "kana": "きにゅうしました"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "clinic-reception.first-visit",
+        "scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+        "phrasings": [
+          "当院は初めてですか。",
+          "こちらのクリニックは初めてですか。",
+          "当院の受診は初めてでしょうか。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "dedup": {
+        "same_headword": [],
+        "scope": "僅固定日語快照精確詞頭，非完整語義或即時資料庫去重"
+      },
+      "ja_reading_segments": [
+        {
+          "text": "初診",
+          "reading": "しょしん"
+        }
+      ],
+      "en_ipa": null,
+      "ipa_status": "尚未取得可靠來源，待核",
+      "cefr": "A2（工作估計待核）",
+      "limitations": [
+        "僅答後候選，非正式 ID 或已發布",
+        "母語、用戶、音圖、權利及 App 待審",
+        "巴士整理券限定部分情境，不推普遍運作",
+        "題目詢問是否首次到本醫療機構，不是首次看病。"
+      ]
+    },
+    {
+      "key": "bus-numbered-ticket",
+      "qid": "city-bus.numbered-ticket",
+      "ja": "整理券",
+      "reading": "せいりけん",
+      "en": "numbered bus ticket",
+      "zh": "巴士整理券",
+      "definition": {
+        "en": "A numbered ticket taken when boarding some buses to identify the boarding point for fare calculation.",
+        "ja": "一部のバスで乗車時に取り、乗車区間の運賃を確認する番号付きの券。",
+        "zh-Hant": "部分巴士上車時領取、以號碼協助確認乘車區間及車資的票券。"
+      },
+      "examples": [
+        {
+          "en": "I take a numbered ticket.",
+          "ja": "整理券を取ります。",
+          "zh-Hant": "我拿一張整理券。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "take",
+              "tappable": true,
+              "gloss": {
+                "en": "take",
+                "ja": "取る",
+                "zh-Hant": "拿取"
+              }
+            },
+            {
+              "text": " a ",
+              "tappable": false
+            },
+            {
+              "text": "numbered ticket",
+              "tappable": true,
+              "gloss": {
+                "en": "numbered bus ticket",
+                "ja": "整理券",
+                "zh-Hant": "整理券"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "整理券",
+              "tappable": true,
+              "gloss": {
+                "en": "numbered ticket",
+                "ja": "乗車場所を示す番号の券",
+                "zh-Hant": "整理券"
+              },
+              "kana": "せいりけん"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "取ります",
+              "tappable": true,
+              "gloss": {
+                "en": "take",
+                "ja": "手に取る",
+                "zh-Hant": "拿取"
+              },
+              "kana": "とります"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I check the number on my ticket before paying.",
+          "ja": "払う前に整理券の番号を確認します。",
+          "zh-Hant": "付款前我確認整理券上的號碼。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "check",
+              "tappable": true,
+              "gloss": {
+                "en": "check",
+                "ja": "確認する",
+                "zh-Hant": "確認"
+              }
+            },
+            {
+              "text": " the ",
+              "tappable": false
+            },
+            {
+              "text": "number",
+              "tappable": true,
+              "gloss": {
+                "en": "number",
+                "ja": "番号",
+                "zh-Hant": "號碼"
+              }
+            },
+            {
+              "text": " on my ",
+              "tappable": false
+            },
+            {
+              "text": "ticket",
+              "tappable": true,
+              "gloss": {
+                "en": "numbered ticket",
+                "ja": "整理券",
+                "zh-Hant": "整理券"
+              }
+            },
+            {
+              "text": " before ",
+              "tappable": false
+            },
+            {
+              "text": "paying",
+              "tappable": true,
+              "gloss": {
+                "en": "paying",
+                "ja": "払うこと",
+                "zh-Hant": "付款"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "払う",
+              "tappable": true,
+              "gloss": {
+                "en": "pay",
+                "ja": "代金を支払う",
+                "zh-Hant": "付款"
+              },
+              "kana": "はらう"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "整理券",
+              "tappable": true,
+              "gloss": {
+                "en": "numbered ticket",
+                "ja": "乗車場所を示す番号の券",
+                "zh-Hant": "整理券"
+              },
+              "kana": "せいりけん"
+            },
+            {
+              "text": "の",
+              "tappable": false
+            },
+            {
+              "text": "番号",
+              "tappable": true,
+              "gloss": {
+                "en": "number",
+                "ja": "記された数字",
+                "zh-Hant": "號碼"
+              },
+              "kana": "ばんごう"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "確認します",
+              "tappable": true,
+              "gloss": {
+                "en": "check",
+                "ja": "確かめる",
+                "zh-Hant": "確認"
+              },
+              "kana": "かくにんします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "city-bus.numbered-ticket",
+        "scene_sha256": "d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f",
+        "phrasings": [
+          "整理券をお取りください。",
+          "ご乗車の際に中ドアで整理券をお取りください。",
+          "現金のお客様は整理券をお願いします。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "dedup": {
+        "same_headword": [],
+        "scope": "僅固定日語快照精確詞頭，非完整語義或即時資料庫去重"
+      },
+      "ja_reading_segments": [
+        {
+          "text": "整理券",
+          "reading": "せいりけん"
+        }
+      ],
+      "en_ipa": null,
+      "ipa_status": "尚未取得可靠來源，待核",
+      "cefr": "A2（工作估計待核）",
+      "limitations": [
+        "僅答後候選，非正式 ID 或已發布",
+        "母語、用戶、音圖、權利及 App 待審",
+        "巴士整理券限定部分情境，不推普遍運作",
+        "本例僅用來辨識上車地點，不能單憑它認定車資已支付或保證乘車資格。"
+      ],
+      "limitations_source": {
+        "url": "https://www.hokutetsu.co.jp/route-bus/guide/",
+        "scope": "北陸鐵道路線巴士乘車與後付車資說明，僅作部分業者例子，不外推所有路線",
+        "checked_at": "2026-12-18"
+      }
+    },
+    {
+      "key": "personal-belongings",
+      "qid": "first-shift.locker",
+      "ja": "私物",
+      "reading": "しぶつ",
+      "en": "personal belongings",
+      "zh": "個人物品",
+      "definition": {
+        "en": "Things belonging to a person.",
+        "ja": "個人が持っている物。",
+        "zh-Hant": "屬於個人的物品。"
+      },
+      "examples": [
+        {
+          "en": "I put away my belongings.",
+          "ja": "私物をしまいます。",
+          "zh-Hant": "我收好個人物品。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "put away",
+              "tappable": true,
+              "gloss": {
+                "en": "put away",
+                "ja": "しまう",
+                "zh-Hant": "收好"
+              }
+            },
+            {
+              "text": " my ",
+              "tappable": false
+            },
+            {
+              "text": "belongings",
+              "tappable": true,
+              "gloss": {
+                "en": "personal things",
+                "ja": "私物",
+                "zh-Hant": "個人物品"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "私物",
+              "tappable": true,
+              "gloss": {
+                "en": "personal belongings",
+                "ja": "個人の持ち物",
+                "zh-Hant": "個人物品"
+              },
+              "kana": "しぶつ"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "しまいます",
+              "tappable": true,
+              "gloss": {
+                "en": "put away",
+                "ja": "片付ける",
+                "zh-Hant": "收好"
+              },
+              "kana": "しまいます"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        },
+        {
+          "en": "I check my belongings before going home.",
+          "ja": "帰る前に私物を確認します。",
+          "zh-Hant": "回家前我確認個人物品。",
+          "en_spans": [
+            {
+              "text": "I ",
+              "tappable": false
+            },
+            {
+              "text": "check",
+              "tappable": true,
+              "gloss": {
+                "en": "check",
+                "ja": "確認する",
+                "zh-Hant": "確認"
+              }
+            },
+            {
+              "text": " my ",
+              "tappable": false
+            },
+            {
+              "text": "belongings",
+              "tappable": true,
+              "gloss": {
+                "en": "personal things",
+                "ja": "私物",
+                "zh-Hant": "個人物品"
+              }
+            },
+            {
+              "text": " before ",
+              "tappable": false
+            },
+            {
+              "text": "going home",
+              "tappable": true,
+              "gloss": {
+                "en": "going home",
+                "ja": "帰ること",
+                "zh-Hant": "回家"
+              }
+            },
+            {
+              "text": ".",
+              "tappable": false
+            }
+          ],
+          "ja_spans": [
+            {
+              "text": "帰る",
+              "tappable": true,
+              "gloss": {
+                "en": "go home",
+                "ja": "家に戻る",
+                "zh-Hant": "回家"
+              },
+              "kana": "かえる"
+            },
+            {
+              "text": "前に",
+              "tappable": true,
+              "gloss": {
+                "en": "before",
+                "ja": "その前に",
+                "zh-Hant": "之前"
+              },
+              "kana": "まえに"
+            },
+            {
+              "text": "私物",
+              "tappable": true,
+              "gloss": {
+                "en": "personal belongings",
+                "ja": "個人の持ち物",
+                "zh-Hant": "個人物品"
+              },
+              "kana": "しぶつ"
+            },
+            {
+              "text": "を",
+              "tappable": false
+            },
+            {
+              "text": "確認します",
+              "tappable": true,
+              "gloss": {
+                "en": "check",
+                "ja": "確かめる",
+                "zh-Hant": "確認"
+              },
+              "kana": "かくにんします"
+            },
+            {
+              "text": "。",
+              "tappable": false
+            }
+          ]
+        }
+      ],
+      "source": {
+        "question_id": "first-shift.locker",
+        "scene_sha256": "fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36",
+        "phrasings": [
+          "荷物はこのロッカーに入れてください。",
+          "私物はこのロッカーを使ってください。",
+          "荷物はこちらのロッカーへお願いします。"
+        ],
+        "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed"
+      },
+      "dedup": {
+        "same_headword": [],
+        "scope": "僅固定日語快照精確詞頭，非完整語義或即時資料庫去重"
+      },
+      "ja_reading_segments": [
+        {
+          "text": "私物",
+          "reading": "しぶつ"
+        }
+      ],
+      "en_ipa": null,
+      "ipa_status": "尚未取得可靠來源，待核",
+      "cefr": "A2（工作估計待核）",
+      "limitations": [
+        "僅答後候選，非正式 ID 或已發布",
+        "母語、用戶、音圖、權利及 App 待審",
+        "巴士整理券限定部分情境，不推普遍運作",
+        "原題 p2 明說私物；p1/p3 的荷物是相關概念，並非逐字同義或保證所有荷物均為私物。"
+      ]
+    }
+  ]
+}

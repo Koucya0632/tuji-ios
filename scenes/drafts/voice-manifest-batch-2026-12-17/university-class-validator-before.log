@@ -1,0 +1,56 @@
+university-class.json: title must be { zh-Hant, zh-Hans, en }
+university-class.json: summary must be { zh-Hant, zh-Hans, en }
+university-class.roll-call.phrasings[?]: phrasing id missing
+university-class.roll-call.phrasings[?]: phrasing id missing
+university-class.roll-call.phrasings[?]: phrasing id missing
+university-class.roll-call: needs exactly 1 first phrasing, has 0
+university-class.roll-call: needs at least 2 review phrasings, has 0
+university-class.roll-call: needs a review phrasing with speed fast and ambience true
+university-class.roll-call: wordIds must be an array
+university-class.handouts.p1: role must be one of first | review, got undefined
+university-class.handouts.p1: speaker must be one of clerk | staff | register | screen, got undefined
+university-class.handouts.p1: speed must be one of normal | fast, got undefined
+university-class.handouts.p1: ambience must be true or false
+university-class.handouts.p2: role must be one of first | review, got undefined
+university-class.handouts.p2: speaker must be one of clerk | staff | register | screen, got undefined
+university-class.handouts.p2: speed must be one of normal | fast, got undefined
+university-class.handouts.p2: ambience must be true or false
+university-class.handouts.p3: role must be one of first | review, got undefined
+university-class.handouts.p3: speaker must be one of clerk | staff | register | screen, got undefined
+university-class.handouts.p3: speed must be one of normal | fast, got undefined
+university-class.handouts.p3: ambience must be true or false
+university-class.handouts: needs exactly 1 first phrasing, has 0
+university-class.handouts: needs at least 2 review phrasings, has 0
+university-class.handouts: needs a review phrasing with speed fast and ambience true
+university-class.handouts: response.text is empty
+university-class.handouts: wordIds must be an array
+university-class.page.phrasings[?]: phrasing id missing
+university-class.page.phrasings[?]: phrasing id missing
+university-class.page.phrasings[?]: phrasing id missing
+university-class.page: needs exactly 1 first phrasing, has 0
+university-class.page: needs at least 2 review phrasings, has 0
+university-class.page: needs a review phrasing with speed fast and ambience true
+university-class.page: response.text is empty
+university-class.page: wordIds must be an array
+university-class.pairs.phrasings[?]: phrasing id missing
+university-class.pairs.phrasings[?]: phrasing id missing
+university-class.pairs.phrasings[?]: phrasing id missing
+university-class.pairs: needs exactly 1 first phrasing, has 0
+university-class.pairs: needs at least 2 review phrasings, has 0
+university-class.pairs: needs a review phrasing with speed fast and ambience true
+university-class.pairs: response.text is empty
+university-class.pairs: wordIds must be an array
+university-class.submission.phrasings[?]: phrasing id missing
+university-class.submission.phrasings[?]: phrasing id missing
+university-class.submission.phrasings[?]: phrasing id missing
+university-class.submission: needs exactly 1 first phrasing, has 0
+university-class.submission: needs at least 2 review phrasings, has 0
+university-class.submission: needs a review phrasing with speed fast and ambience true
+university-class.submission: wordIds must be an array
+university-class.questions.phrasings[?]: phrasing id missing
+university-class.questions.phrasings[?]: phrasing id missing
+university-class.questions.phrasings[?]: phrasing id missing
+university-class.questions: needs exactly 1 first phrasing, has 0
+university-class.questions: needs at least 2 review phrasings, has 0
+university-class.questions: needs a review phrasing with speed fast and ambience true
+university-class.questions: wordIds must be an array

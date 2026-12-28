@@ -1,0 +1,4 @@
+konbini-cashier-shift.konbini-03: wordIds must be an array
+konbini-cashier-shift.konbini-04: wordIds must be an array
+konbini-cashier-shift.konbini-06: wordIds must be an array
+exit 1

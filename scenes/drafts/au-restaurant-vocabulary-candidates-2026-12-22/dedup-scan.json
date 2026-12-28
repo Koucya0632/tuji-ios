@@ -1,0 +1,71 @@
+{
+  "snapshot-zh-en.json": {
+    "terms": [
+      "gluten",
+      "order",
+      "麩質",
+      "麸质",
+      "グルテン",
+      "注文",
+      "點餐",
+      "点餐",
+      "點菜",
+      "点菜"
+    ],
+    "total": 1488,
+    "hits": [
+      {
+        "id": "recorder",
+        "word": "recorder",
+        "chinese": "直笛",
+        "matched": [
+          "order"
+        ]
+      },
+      {
+        "id": "ordering-tablet",
+        "word": "ordering tablet",
+        "chinese": "點餐平板",
+        "matched": [
+          "order",
+          "點餐"
+        ]
+      }
+    ]
+  },
+  "snapshot-zh-ja.json": {
+    "terms": [
+      "gluten",
+      "order",
+      "麩質",
+      "麸质",
+      "グルテン",
+      "注文",
+      "點餐",
+      "点餐",
+      "點菜",
+      "点菜"
+    ],
+    "total": 1469,
+    "hits": [
+      {
+        "id": "recorder",
+        "word": "リコーダー",
+        "chinese": "直笛",
+        "matched": [
+          "order"
+        ]
+      },
+      {
+        "id": "ordering-tablet",
+        "word": "注文用タブレット",
+        "chinese": "點餐平板",
+        "matched": [
+          "order",
+          "注文",
+          "點餐"
+        ]
+      }
+    ]
+  }
+}

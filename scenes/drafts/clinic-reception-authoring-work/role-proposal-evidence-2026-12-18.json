@@ -1,0 +1,124 @@
+{
+  "status": "內容部新安排提案；非來源已標 role、非母語或聽審通過",
+  "basis": "已受審同題文本；首句首練、後兩句複習的內容安排，逐句仍待母語確認",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "d4b40839e41ed977ebbcd9c756c45496be5e677bd31a8b03bcc485861f7d0ad6",
+      "after_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "clinic-reception.first-visit",
+          "phrases": [
+            "当院は初めてですか。",
+            "こちらのクリニックは初めてですか。",
+            "当院の受診は初めてでしょうか。"
+          ]
+        },
+        {
+          "id": "clinic-reception.insurance",
+          "phrases": [
+            "資格確認書を見せてください。",
+            "資格確認書をお願いします。",
+            "資格確認書をご提示ください。"
+          ]
+        },
+        {
+          "id": "clinic-reception.form",
+          "phrases": [
+            "こちらの問診票をご記入ください。",
+            "問診票に記入をお願いします。",
+            "この問診票をお書きください。"
+          ]
+        },
+        {
+          "id": "clinic-reception.temperature",
+          "phrases": [
+            "体温を測ってください。",
+            "こちらで熱を測ってください。",
+            "体温測定をお願いします。"
+          ]
+        },
+        {
+          "id": "clinic-reception.payment",
+          "phrases": [
+            "お会計は千円です。",
+            "お支払いは千円になります。",
+            "お会計、千円をお願いします。"
+          ]
+        },
+        {
+          "id": "clinic-reception.next",
+          "phrases": [
+            "次回の予約は取りますか。",
+            "次のご予約をお取りしますか。",
+            "次回のご予約をなさいますか。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    },
+    {
+      "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+      "before_sha256": "b3326ab7383d2a9edb17995df37d852bfe56757e31380ecb7cc2ad5584916733",
+      "after_sha256": "9f7dd38b3204a58feddeb73fc671f4d0678b9868b912622b6e669fd12d9912cf",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "questions": [
+        {
+          "id": "clinic-reception.first-visit",
+          "phrases": [
+            "当院は初めてですか。",
+            "こちらのクリニックは初めてですか。",
+            "当院の受診は初めてでしょうか。"
+          ]
+        },
+        {
+          "id": "clinic-reception.insurance",
+          "phrases": [
+            "資格確認書を見せてください。",
+            "資格確認書をお願いします。",
+            "資格確認書をご提示ください。"
+          ]
+        },
+        {
+          "id": "clinic-reception.form",
+          "phrases": [
+            "こちらの問診票をご記入ください。",
+            "問診票に記入をお願いします。",
+            "この問診票をお書きください。"
+          ]
+        },
+        {
+          "id": "clinic-reception.temperature",
+          "phrases": [
+            "体温を測ってください。",
+            "こちらで熱を測ってください。",
+            "体温測定をお願いします。"
+          ]
+        },
+        {
+          "id": "clinic-reception.payment",
+          "phrases": [
+            "お会計は千円です。",
+            "お支払いは千円になります。",
+            "お会計、千円をお願いします。"
+          ]
+        },
+        {
+          "id": "clinic-reception.next",
+          "phrases": [
+            "次回の予約は取りますか。",
+            "次のご予約をお取りしますか。",
+            "次回のご予約をなさいますか。"
+          ]
+        }
+      ],
+      "reverse_sha_verified": true
+    }
+  ],
+  "excluded": "clinic-reception.wait：p3 未明說等到叫名",
+  "limitations": "不推正式角色、說話者、音訊授權或 App；不改用戶決定"
+}

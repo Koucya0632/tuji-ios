@@ -1,0 +1,77 @@
+{
+  "scene": "first-shift",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "fe6c2e8e03f19df2c7178fd80a3cce046b1ea875671ad0907a04922162e96c36",
+  "scene_sha256_after": "5a39bf04d836d4393edc9b0dd7da8a06e0b4b6be71672fb546f0a6543a517971",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-wh-01/audio-draft-v4-manifest.json",
+  "manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "selected_evidence_sha256": "b9ee1d0272b1ed15b021976d9150217597772498c542b9dd3ff49aed416ff7d0",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "first-shift.clockin",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/27",
+      "audio": "first-shift.clockin.response.mp3"
+    },
+    {
+      "question_id": "first-shift.uniform",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/31",
+      "audio": "first-shift.uniform.response.mp3"
+    },
+    {
+      "question_id": "first-shift.locker",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/35",
+      "audio": "first-shift.locker.response.mp3"
+    },
+    {
+      "question_id": "first-shift.break",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+      "selection_pointer": "/clips/15",
+      "manifest_pointer": "/jobs/39",
+      "audio": "first-shift.break.response.mp3"
+    },
+    {
+      "question_id": "first-shift.observe",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "selection_pointer": "/clips/19",
+      "manifest_pointer": "/jobs/43",
+      "audio": "first-shift.observe.response.mp3"
+    },
+    {
+      "question_id": "first-shift.ask",
+      "text": "田中さんですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "946dc50efeae6fc9d87c444ad0fed96fd61f82514836ea94314094bfcf1ceb33",
+      "selection_pointer": "/clips/23",
+      "manifest_pointer": "/jobs/47",
+      "audio": "first-shift.ask.response.mp3"
+    },
+    {
+      "question_id": "first-shift.leaving",
+      "text": "お先に失礼します。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "4354eaabf42c1c364ae73898ba865c834cf68cab8c16d3ebb7b6648a27aebf47",
+      "selection_pointer": "/clips/27",
+      "manifest_pointer": "/jobs/55",
+      "audio": "first-shift.leaving.response.mp3"
+    }
+  ]
+}

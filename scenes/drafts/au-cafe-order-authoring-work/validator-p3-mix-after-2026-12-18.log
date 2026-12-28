@@ -1,0 +1,19 @@
+exit 1
+au-cafe-order.surcharge-pending.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.surcharge-pending.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.surcharge-pending: wordIds must be an array
+au-cafe-order.order.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.order.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.order: wordIds must be an array
+au-cafe-order.size.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.size.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.size: wordIds must be an array
+au-cafe-order.milk.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.milk.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.milk: wordIds must be an array
+au-cafe-order.takeaway.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.takeaway.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.takeaway: wordIds must be an array
+au-cafe-order.name.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.name.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-cafe-order.name: wordIds must be an array

@@ -1,0 +1,24 @@
+exit 1
+au-job-interview.availability.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.availability.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.availability.phrasings[?]: phrasing id missing
+au-job-interview.availability: wordIds must be an array
+au-job-interview.weekend.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.weekend.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.weekend.phrasings[?]: phrasing id missing
+au-job-interview.weekend: wordIds must be an array
+au-job-interview.experience.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.experience.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.experience.phrasings[?]: phrasing id missing
+au-job-interview.experience: wordIds must be an array
+au-job-interview.work-rights.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.work-rights.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.work-rights.phrasings[?]: phrasing id missing
+au-job-interview.work-rights: wordIds must be an array
+au-job-interview.start-date.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.start-date.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.start-date.phrasings[?]: phrasing id missing
+au-job-interview.start-date: wordIds must be an array
+au-job-interview.trial.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.trial.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-job-interview.trial.phrasings[?]: phrasing id missing

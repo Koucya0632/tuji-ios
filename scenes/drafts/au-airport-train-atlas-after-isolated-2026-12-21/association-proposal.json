@@ -1,0 +1,44 @@
+{
+  "status": "isolated_candidate_not_bound_not_publishable",
+  "question_id": "au-airport-train.airport-06",
+  "word_id": "ticket-gate",
+  "target_language": "en",
+  "word": "ticket gate",
+  "gloss_zh_hant": "自動驗票閘門",
+  "relationship": "context_object_only_not_tap_action",
+  "required_visibility": "after_answer_only_including_detail_and_other_entry_points",
+  "binding_status": "sidecar_only_wordIds_absent",
+  "scene": {
+    "source": "scenes/drafts/au-airport-train-readonly-action-isolated-2026-12-21/candidate-schema4.json",
+    "sha256": "fe6df804b814a5a5894112c68bb01b244506a4a8abb158a68047888ba291df24",
+    "candidate_sha256": "fe6df804b814a5a5894112c68bb01b244506a4a8abb158a68047888ba291df24"
+  },
+  "bounded_evidence": {
+    "source": "scenes/drafts/au-travel-atlas-evidence-2026-12-17.json",
+    "sha256": "3aa031c22ad17dc9fc68c386a547ae40b98c971784e03bb7918f6d41c3c81d93",
+    "copy": "atlas-evidence-2026-12-17.json",
+    "raw_public_api_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+    "raw_api_scope": "2026-12-17 public zh-en 1469 records; raw bytes not included here"
+  },
+  "review_sidecar": {
+    "path": "scenes/drafts/au-airport-train-authoring-work/review-sidecar.json",
+    "sha256": "bf6acb87fc08a7bebf024300304a44ba313a19b90680e1b8219f84db34bfbc9d",
+    "historical_referenced_snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+    "note": "historical referenced SHA; corresponding raw snapshot not independently located in this work"
+  },
+  "validator": {
+    "path": "/Users/rex/.codex/worktrees/scene-readonly-screen-ios-20261221/tuji-ios/scripts/scenes/validate-scenes.mjs",
+    "commit": "e2272e667de709630357116e78407212999c54a3",
+    "sha256": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6",
+    "before_log_sha256": "db6510155091af0caea6f9f2232c402687555e113497aeb06aaeeda50a9f39bf",
+    "after_log_sha256": "db6510155091af0caea6f9f2232c402687555e113497aeb06aaeeda50a9f39bf",
+    "before_exit": 1,
+    "after_exit": 1
+  },
+  "limitations": [
+    "no scene wordIds binding or production publication",
+    "wordId may reveal answer: actual after-answer gating, detail page and accessibility unverified",
+    "public snapshot is not proof of current DB, image rights or Australian appearance",
+    "native and app review for this association not established"
+  ]
+}

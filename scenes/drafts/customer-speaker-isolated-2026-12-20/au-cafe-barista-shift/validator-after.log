@@ -1,0 +1,25 @@
+exit 1
+au-cafe-barista-shift.cafe-01.p1: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-01.p2: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-01.p3: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-01: wordIds must be an array
+au-cafe-barista-shift.cafe-02.p1: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-02.p2: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-02.p3: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-02: wordIds must be an array
+au-cafe-barista-shift.cafe-03.p1: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-03.p2: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-03.p3: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-03: wordIds must be an array
+au-cafe-barista-shift.cafe-04.p1: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-04.p2: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-04.p3: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-04: wordIds must be an array
+au-cafe-barista-shift.cafe-05.p1: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-05.p2: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-05.p3: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-05: wordIds must be an array
+au-cafe-barista-shift.cafe-06.p1: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-06.p2: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-06.p3: speaker must be one of clerk | staff | register | screen, got "customer"
+au-cafe-barista-shift.cafe-06: wordIds must be an array

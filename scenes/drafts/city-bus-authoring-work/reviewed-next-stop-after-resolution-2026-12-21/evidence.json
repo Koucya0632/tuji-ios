@@ -1,0 +1,157 @@
+{
+  "status": "authoring_candidate_pending_independent_review_not_publishable",
+  "scene_before_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef",
+  "scene_after_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+  "sidecar_before_sha256": "2ff8583f1152e4ab66fb21b76f96e219901ea2282a97759789806c2df5985af2",
+  "readme_before_sha256": "7221dffa4ef7b7b857bfef6dc403d28d01b4c216da520203b41ec612d732e183",
+  "snapshot_path": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-ja-2026-12-18.json",
+  "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "snapshot_total": 1450,
+  "snapshot_word": {
+    "id": "bus-stop",
+    "word": "バス停",
+    "chinese": "公車站",
+    "imageUrl": "https://img.nexflow.team/word-images/bus-stop.webp",
+    "category": "street",
+    "pronunciation": "バスてい",
+    "reading": "バスてい",
+    "readingSegments": [
+      {
+        "ruby": null,
+        "text": "バ"
+      },
+      {
+        "ruby": null,
+        "text": "ス"
+      },
+      {
+        "ruby": "てい",
+        "text": "停"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/bus-stop/ja-JP.mp3"
+    }
+  },
+  "receipt_sha256": "15e08a459d30d518100f6cd2f5f6c3bcae4377fe8cca14b13e1915462f651457",
+  "receipt": {
+    "question_id": "city-bus.next-stop",
+    "version_sha256": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+    "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:58:34.934Z"
+  },
+  "question_before": {
+    "id": "city-bus.next-stop",
+    "kind": "listening",
+    "goal": {
+      "en": "You want to get off at fictional Sakura Park and listen for the next stop.",
+      "zh-Hans": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+      "zh-Hant": "車上聽下一站，想在「桜公園」下車；站名為虛構。"
+    },
+    "choices": [
+      {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "The next stop is Sakura Park",
+          "zh-Hans": "下一站是桜公園",
+          "zh-Hant": "下一站是桜公園"
+        }
+      },
+      {
+        "correct": false,
+        "id": "b",
+        "text": {
+          "en": "The next stop is Chuo Station",
+          "zh-Hans": "下一站是中央駅",
+          "zh-Hant": "下一站是中央駅"
+        }
+      },
+      {
+        "correct": false,
+        "id": "c",
+        "text": {
+          "en": "The bus will not stop at Sakura Park",
+          "zh-Hans": "桜公園不停靠",
+          "zh-Hant": "桜公園不停靠"
+        }
+      }
+    ],
+    "explanation": {
+      "en": "次は introduces the next stop.",
+      "zh-Hans": "次は表示下一站。",
+      "zh-Hant": "次は表示下一站。"
+    },
+    "phrasings": [
+      {
+        "id": "city-bus.next-stop.p1",
+        "role": "first",
+        "text": "次は、桜公園です。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "audio": "city-bus.next-stop.p1.mp3",
+        "speaker": "announcement"
+      },
+      {
+        "id": "city-bus.next-stop.p2",
+        "role": "review",
+        "text": "次の停留所は桜公園です。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "normal",
+        "ambience": false,
+        "screen": null,
+        "audio": "city-bus.next-stop.p2.mp3",
+        "speaker": "announcement"
+      },
+      {
+        "id": "city-bus.next-stop.p3",
+        "role": "review",
+        "text": "次は桜公園、まもなく到着します。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "speed": "fast",
+        "ambience": true,
+        "screen": null,
+        "audio": "city-bus.next-stop.p3.mp3",
+        "speaker": "announcement"
+      }
+    ],
+    "response": {
+      "text": "次は桜公園ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "audio": "city-bus.next-stop.response.mp3"
+    }
+  },
+  "audio_sha256": {
+    "city-bus.next-stop.p3.mp3": "464ed21519aa26952fc321dba76baccacccd2abc9d5b2e2ca1d9cf7663c8f13f",
+    "city-bus.change-when-stopped.response.mp3": "e0184bde7fb29b4910a4310f1dac156e77dfb0295b3ed011b168e84711bc1d98",
+    "city-bus.next-stop.p2.mp3": "dc999a3334f9a57e865edd322acafe2d2671a0234c82fbff88f70713a88324a1",
+    "city-bus.next-stop.p1.mp3": "fc56f9f3187cab5bbe60ad5da08041b9645afb3c4521f26a384517bdbb62d3fe",
+    "city-bus.stop-button.p2.mp3": "6eebfbec1049c4c1cca54cb443879bde1ef54147accc41496213f82249c5f5a7",
+    "city-bus.next-stop.response.mp3": "a689e1c2c57b27af807852a9557cef9779f12f10349762bf198b030cf8fcfbf0",
+    "city-bus.stop-button.p3.mp3": "daa340ddac50853c1ac3ee1ec08b3fee0f87ace1d9d209abf14cfcced5144719",
+    "city-bus.stop-button.p1.mp3": "0643040f2f6cbbd3e340cd875d3eb0c8ac9a4c1659267aaaa825dfbceed57d26",
+    "city-bus.ic-reader.response.mp3": "0a0957afa81cfdab7dd78a14d48fafdc5d61bef4f93e76e1a0622b236f29090b",
+    "city-bus.front-door.p1.mp3": "9c64bb0c5130796329eaa3fed1d124c327701bee49345727a1d6134dddad9599",
+    "city-bus.front-door.p3.mp3": "81f3cb29697b0b2342e07394c8fd640bf73728548be953cc1c04f1637e01a3fc",
+    "city-bus.front-door.p2.mp3": "4cc65be30519edeece365838f7b71c712f80eddfc84a569eac64a3e1b1b48730",
+    "city-bus.front-door.response.mp3": "cbaf512ba5683bba1d9369b8d0e6751d343c4283e9c9c22baabd757e7cba6dcc",
+    "city-bus.numbered-ticket.response.mp3": "787295283a8bcf0e2deabc141605e9c316698e0b38edfcb297f8a9a40ef0aebe",
+    "city-bus.ic-reader.p1.mp3": "47a41bb989b16525e69359d846b1cf1d9e55fa4f05bdbf069bd0b143519bfdc3",
+    "city-bus.ic-reader.p3.mp3": "ae7fd90c4ed1b5958f0c04d93a29f04f0207c258bb50d37a247164c9e0c6effe",
+    "city-bus.ic-reader.p2.mp3": "03aa0036ee4816d9f6a21a2112f093b378f3f9705ac4ba7293e4f39b45d2eb50",
+    "city-bus.change-when-stopped.p3.mp3": "acd6b774dc63e80928f70b7f853256e3a691704537262775ed4fcd90d7aaf6f4",
+    "city-bus.numbered-ticket.p1.mp3": "708aa6844939858faac41fc21338a9feaaef8fcd3e228535fcc9798065007cd9",
+    "city-bus.change-when-stopped.p2.mp3": "368fbf60a49a238f2fe3708727d55d47b0d0ba694a55bdcc38d2f0744088604d",
+    "city-bus.numbered-ticket.p2.mp3": "c41f20bfd258f140814b1493854bb4eedf662387e613504e8e7027a6abcd4498",
+    "city-bus.numbered-ticket.p3.mp3": "ff137bebf2dcc6e138ea083c824420e59b0a3878a4e2bb3589109d7f2d8d0c00",
+    "city-bus.change-when-stopped.p1.mp3": "18209fa880cea0c7213cd91d9d08d1a2ba9278e903643f51b82b20a5bce45396"
+  },
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "validator_commit": "806df39",
+  "limits": "詞條為公車站的概念，不提供任何特定站名或實際到站狀態；問法1/3以語境省略停留所，問法2明示。詞圖 URL 未固定 bytes 或目視核對，圖片內容與權利待審；未驗 App 端到端、讀屏、盲測，schema4 shelf 關、不可發布。無 stage/route；goal 中虛構站名作已採題目前提，並非新詞圖。題級收件不等同詞條或新顯示時序獲採用。"
+}

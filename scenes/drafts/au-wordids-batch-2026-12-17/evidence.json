@@ -1,0 +1,294 @@
+{
+  "scope": "隔離澳洲工作稿；不可發布，答後呈現未證",
+  "sources": {
+    "au-student": {
+      "evidence": "au-student-atlas-evidence-2026-12-17.json",
+      "evidence_sha256": "af26fca4f50c8172282a8171707dd1f2f5d82b4135dc969b5ff8ebefdb27b614",
+      "handoff": "au-student-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "5de14fc6f32edc5e5a3d4e576ea9827195b06f6cedea3c209bf9ac31cc2d5cef",
+      "api_response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    },
+    "au-work": {
+      "evidence": "au-work-atlas-evidence-2026-12-17.json",
+      "evidence_sha256": "122aad66958c598e7acd33b49fb6e4576d5065e67448592882233d06ad98e1e7",
+      "handoff": "au-work-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "0493f741f3b9de7a0298a38cf0f63d149114afffac073a8a4cfdde6e3c956ac7",
+      "api_response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    },
+    "au-travel": {
+      "evidence": "au-travel-atlas-evidence-2026-12-17.json",
+      "evidence_sha256": "3aa031c22ad17dc9fc68c386a547ae40b98c971784e03bb7918f6d41c3c81d93",
+      "handoff": "au-travel-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "172f5dc3c674d26be31047b409c4c8d88c7ff53d541aa43c386b68bab818b04f",
+      "api_response_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    }
+  },
+  "entries": [
+    {
+      "question_id": "au-university-enrolment.enrolment-proof",
+      "word_id": "proof-of-enrolment",
+      "word": "proof of enrolment",
+      "chinese": "在學證明",
+      "question_phrasings": [
+        "Can I see your proof of enrolment?",
+        "Could you show me your proof of enrolment?",
+        "May I have a look at your proof of enrolment?"
+      ],
+      "matching_text": "proof of enrolment",
+      "source": "au-student",
+      "source_pointer": "/rows/4",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "證明文件不代表已出示或審核通過",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-bank-account.id-documents",
+      "word_id": "passport",
+      "word": "passport",
+      "chinese": "護照",
+      "question_phrasings": [
+        "Could I see your passport and visa details?",
+        "Can you show me your passport and visa details?",
+        "May I check your passport and visa information?"
+      ],
+      "matching_text": "passport",
+      "source": "au-student",
+      "source_pointer": "/rows/7",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "不代表護照已核驗或具工作資格",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-share-house-inspection.bond",
+      "word_id": "rental-bond",
+      "word": "rental bond",
+      "chinese": "租屋押金",
+      "question_phrasings": [
+        "The bond is six hundred dollars.",
+        "The rental bond is six hundred dollars.",
+        "It’s a six-hundred-dollar bond."
+      ],
+      "matching_text": "rental bond",
+      "source": "au-student",
+      "source_pointer": "/rows/0",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "押金不等於房租，個案金額不得推為通則",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-tutorial.tutorial-03",
+      "word_id": "student-portal",
+      "word": "student portal",
+      "chinese": "學生入口網站",
+      "question_phrasings": [
+        "Submit your assignment through the student portal.",
+        "Upload your assignment to the student portal.",
+        "Please hand in your assignment via the student portal."
+      ],
+      "matching_text": "student portal",
+      "source": "au-student",
+      "source_pointer": "/rows/5",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "入口不代表作業已提交",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-job-interview.trial",
+      "word_id": "trial-shift",
+      "word": "trial shift",
+      "chinese": "試工班次",
+      "question_phrasings": [
+        "Would you be able to do a trial shift?",
+        "Could you come in for a trial shift?",
+        "Are you available for a trial shift?"
+      ],
+      "matching_text": "trial shift",
+      "source": "au-work",
+      "source_pointer": "/rows/9",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "不能由詞卡判定試工薪資或合法性",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-onboarding-paperwork.tfn",
+      "word_id": "tax-file-number",
+      "word": "tax file number",
+      "chinese": "稅務檔案號碼",
+      "question_phrasings": [
+        "Could you provide your tax file number?",
+        "Can I have your TFN, please?",
+        "Please give us your tax file number."
+      ],
+      "matching_text": "tax file number",
+      "source": "au-work",
+      "source_pointer": "/rows/5",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "稅號不等於聲明表或銀行帳號",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-first-shift.roster",
+      "word_id": "roster",
+      "word": "roster",
+      "chinese": "班表",
+      "question_phrasings": [
+        "The roster is in the app.",
+        "You can find the roster in the app.",
+        "Check the app for the roster."
+      ],
+      "matching_text": "roster",
+      "source": "au-work",
+      "source_pointer": "/rows/7",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "班表不等於已打卡或完成指示",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-restaurant-floor-shift.menu",
+      "word_id": "menu",
+      "word": "menu",
+      "chinese": "菜單",
+      "question_phrasings": [
+        "Could we have the menu, please?",
+        "Can we get a menu?",
+        "May we have a menu, please?"
+      ],
+      "matching_text": "menu",
+      "source": "au-work",
+      "source_pointer": "/rows/12",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "菜單不代表已遞交或點餐",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-hotel-housekeeping-shift.towel",
+      "word_id": "towel",
+      "word": "towel",
+      "chinese": "毛巾",
+      "question_phrasings": [
+        "Could I have another towel, please?",
+        "Can I get one more towel?",
+        "May I have an extra towel, please?"
+      ],
+      "matching_text": "towel",
+      "source": "au-work",
+      "source_pointer": "/rows/1",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "毛巾不限定浴巾或已交付",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "au-hostel-check-in.passport",
+      "word_id": "passport",
+      "word": "passport",
+      "chinese": "護照",
+      "question_phrasings": [
+        "Could I see your passport, please?",
+        "May I see your passport?",
+        "Can you show me your passport, please?"
+      ],
+      "matching_text": "passport",
+      "source": "au-travel",
+      "source_pointer": "/rows/2",
+      "semantic_confidence": "高：固定 zh-en 公開詞頭與同題英文具體對象在詞義上相符；澳洲變體、口音及素材仍待核",
+      "limitation": "出示不代表完成身份核實",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    }
+  ],
+  "scenes": {
+    "au-university-enrolment": {
+      "before": "8758e8c5f5e4b137d86225e66d8ce0253b30aae7ca9bbbcc9fda446ca1c10cc8",
+      "readme_before": "b73dc0ab9427bcf9e2b37a9d5bd062ec8d9143fa097e9e32e620a55b09e8d0b3",
+      "old_log_sha": "0a5674f6353afe3724a761d1be00796e7d96970bf3c25f2f96baed0b384b3599",
+      "after": "7d8ce422151adaef188bbfeb71d115427bd3c170b9533c3bfb5edfc3b5a462cc",
+      "validator_exit": 1,
+      "validator_lines": 37,
+      "validator_sha": "016d0dd7c74c2f69e1f82afaabe549a85c062eebe5b8ae4903cff5a883feaad3"
+    },
+    "au-bank-account": {
+      "before": "7dac51e487b68a2e4a4a107dca1077c1347a91fa99c44eaae89ef38e43ba9be6",
+      "readme_before": "b2ebebb27ab1d9c43f0f12db65af59a90204e9bf4cc3096d47434da0ba9c1385",
+      "old_log_sha": "043f882118ed7b32262f7b60a5372745a8be13a3484274530a38cfeb533a27d2",
+      "after": "64a15c5b104f1d7c779c1cfaa0209b60b8ad5b86a1b68632878f9e124758e06e",
+      "validator_exit": 1,
+      "validator_lines": 37,
+      "validator_sha": "1eae4d797a564dd586dc987c0c9858a3fd154560b4fafbafb73bcaac50494db8"
+    },
+    "au-share-house-inspection": {
+      "before": "544228d938f6d15eaa62ccd25312ceaf79fbb3760d08001bdf2763433f95146f",
+      "readme_before": "16122210b8754e9c4ca045b081abbc65e22df1cc1df5edf467477f0bdcf09214",
+      "old_log_sha": "b1dac240d69325495b1355f09ff54764dc15abf4d110eaaed56505347761a6ff",
+      "after": "79ad82b33214e4f138ccb82ceabfc051c507fc063b887db39f0a6d96a973fb3b",
+      "validator_exit": 1,
+      "validator_lines": 25,
+      "validator_sha": "2874ed8646eb214ce3c504abe86914505464f5c2b9f2771443490af2bd9cc575"
+    },
+    "au-tutorial": {
+      "before": "077dedd94c2cc6e67efaa77eeb70b12d37f80ea6abf93ed5e11804e03ece5cbb",
+      "readme_before": "b361cc27b3ed855cfcc7c193bdfcb220416c4ca65a3b02c452679ceb5906ed36",
+      "old_log_sha": "ed7f57418b01f7c65f95c4fdfa59a7d27240f213cd045136569e4543e10d1f27",
+      "after": "8d92c4ee3c4863a35286e0dee0dd33d3a5f46f8fe703c3d5468a4caca14887d5",
+      "validator_exit": 1,
+      "validator_lines": 29,
+      "validator_sha": "77a62e9d508adfa52311e8bbe40af2711351622749f531a0676245750cfccc5c"
+    },
+    "au-job-interview": {
+      "before": "def0057976aaf105b063813ea24e1e78b665a717c8e6ce6d87f2b973dd93cdbe",
+      "readme_before": "153841f5eb19fc52e0c3507a2c7961861b8104bd3e64e74b6257547c10fd473c",
+      "old_log_sha": "f0825a009a358d19e6bfde061d4b5b0d864a808b99c99a503ccfb27206be7dc2",
+      "after": "885e7f9ba7bca87cd8d220ff68dcd7c2c1872932c686fb6abdd2cb4c55e95b73",
+      "validator_exit": 1,
+      "validator_lines": 25,
+      "validator_sha": "242b0788e16965d35031890f1baa11564568eee884437dd39f34750c390c025d"
+    },
+    "au-onboarding-paperwork": {
+      "before": "414824bee805bb159df4768143a437def5dc396369c77b8b01ae05029455eac8",
+      "readme_before": "be2498c0dafa2d19ec7f962a3b0bb5eb75cdb7a87cc7565ac0c4b0e2f67583a0",
+      "old_log_sha": "c1ca0c7f76def234d24565e97f9dc5214c25a806111fa5552c578e445f9cae87",
+      "after": "7d9d8b208a068e09a117be81139f26f0d7e8c1d5f29688dfebf9435b8dd19313",
+      "validator_exit": 1,
+      "validator_lines": 25,
+      "validator_sha": "d685d37f2775741bcc78aaa1791f7399039851e880913f985b2c85b8483897e9"
+    },
+    "au-first-shift": {
+      "before": "a7fb795130b703a5c53dd92083d59d474c821293f3c7ac9b00c0f60064f9a5cd",
+      "readme_before": "7cbabaf98ae5e5c3e2b1f98b56079e9b1e42b449c0d3d35eab6ef84e66022ecf",
+      "old_log_sha": "f19b2ba001d5bb952fdcb6318ba22caec315ea77facdd138187c48bce7d77ad7",
+      "after": "407e31070593875f1562daf64f40624bcfa3a908d2ae440e1aecfbe77e2b8913",
+      "validator_exit": 1,
+      "validator_lines": 27,
+      "validator_sha": "4e83bfd9a3e1573c3a6b6a16e075d02303a9d214f431535ef1d7ee864d6e4cbd"
+    },
+    "au-restaurant-floor-shift": {
+      "before": "82591a44f8de3412bc5413f3d5c37b5459c4eb1e4340cd18a698972fab20be03",
+      "readme_before": "42721e42f59f77082843c4892da780302f09d28ff34c6607fd28824c24dd427f",
+      "old_log_sha": "fb39f5e5d3774c8581c011a8b9970e64856f94ef47acb6895eae38f80ab20459",
+      "after": "1f9b48342852ea589db56cbdde45f4259aecf227bada591eab1548e96138e27d",
+      "validator_exit": 1,
+      "validator_lines": 29,
+      "validator_sha": "41242b8fe62ae18dc8dfe826c06a6dcb15defc329ab33d8f22ea8031d9aef751"
+    },
+    "au-hotel-housekeeping-shift": {
+      "before": "9adcdfdb0b483d118ab51ed085c471e28897557aaaadd57f6bb0f978cb8fffe7",
+      "readme_before": "9875548a5eb8feb50c1a5c83e29f04ae2e8e50872237ddf1a188bac07e72b3ea",
+      "old_log_sha": "e1b950f747c538e2129432aa63165a2c5b9be43c1cad70c817984396ad4a3098",
+      "after": "ab9a9444315edd082df50e90e9932d920b6836d6b167ee7f735e1b9d56529354",
+      "validator_exit": 1,
+      "validator_lines": 25,
+      "validator_sha": "4a98fa6ef6d3acee9f23e0959749e7a442ecdf5478749a0387ceef7a2ed21c7c"
+    },
+    "au-hostel-check-in": {
+      "before": "cb4ee2b91150001a4ac429a24d69a52812e9fc098f8abfac8c9f32170019bde3",
+      "readme_before": "faeb9f04b52878e8d91839e6bb59ca216614760c96a52e877a22e06b210392c1",
+      "old_log_sha": "b311f2483982230842f333df655c3a9745f3d5574feca1e985f65e0aac6a924a",
+      "after": "287ca98f2e8215418ea748d20d0fa0d2b5e6b91771aa37905c722abacef2ba02",
+      "validator_exit": 1,
+      "validator_lines": 37,
+      "validator_sha": "29a36b2c7f05f68b98329289b9d44be43139e60c488472dfb274161f125efb9c"
+    }
+  },
+  "excluded": "僅以既有固定來源及同題明示對象配對；其他近義、時序或視覺未證的候選未綁定。公開 API 可見不等於素材授權、圖像或母語審核。 此快照僅證 zh-en 可見及文字詞義，不證澳洲版本、口音、素材或授權。"
+}

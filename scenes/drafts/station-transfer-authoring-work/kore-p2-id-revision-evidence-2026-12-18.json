@@ -1,0 +1,35 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "before_sha256": "f5e102a200dbeedaca9e380b6fb83ac048d82ed6380685f7f20c4f52ccdf59b0",
+  "after_sha256": "fbb6ef5722c2181e0ed8c7b78dc2c816777939d0e27714f24d094785895e4422",
+  "prior_merge_evidence_sha256": "66c03b0f3e1ead711a0bd772063556ca6a17d633571d65337c46a7e43c46a4c6",
+  "entries": [
+    {
+      "old_id": "station-transfer.platform.p2",
+      "proposed_id": "station-transfer.platform.p2.accepted-kore",
+      "accepted_sha256": "b2a7574eeca03d02f7d9fdd9932f87664e1d0acf5c059d5ae5d12b5ba2300f0b"
+    },
+    {
+      "old_id": "station-transfer.stops-here.p2",
+      "proposed_id": "station-transfer.stops-here.p2.accepted-kore",
+      "accepted_sha256": "f6af1e53c6f8f590d6473ce579540a83428fbb8bef492a81e0262ca48f007d6f"
+    },
+    {
+      "old_id": "station-transfer.transfer-station.p2",
+      "proposed_id": "station-transfer.transfer-station.p2.accepted-kore",
+      "accepted_sha256": "3b274bade9311058b0fc25609816a5e03f9f5f21cc0b7ada31bee747286e1ff3"
+    },
+    {
+      "old_id": "station-transfer.destination.p2",
+      "proposed_id": "station-transfer.destination.p2.accepted-kore",
+      "accepted_sha256": "50f67edd68eca5883ce33021644660d15fad3bc4103b0aba59100376ec198c3a"
+    },
+    {
+      "old_id": "station-transfer.gate.p2",
+      "proposed_id": "station-transfer.gate.p2.accepted-kore",
+      "accepted_sha256": "26522b721b84ac874ddcda055e27c4b37bea3feac64881ee57ee307c185a2b62"
+    }
+  ],
+  "scope": "proposal IDs match distinct accepted file names; usedPhrasingIds / old progress compatibility requires engineering; no backwards compatibility claim; original Aoede and user decisions preserved"
+}

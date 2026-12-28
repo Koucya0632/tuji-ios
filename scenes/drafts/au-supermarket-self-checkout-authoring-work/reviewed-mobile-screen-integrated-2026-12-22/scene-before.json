@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 3,
+  "id": "au-supermarket-self-checkout",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "student",
+      "working-holiday"
+    ],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-supermarket-self-checkout.loyalty",
+      "kind": "screen",
+      "goal": {
+        "zh-Hant": "你正在自助結帳。",
+        "zh-Hans": "你正在自助结账。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "掃描會員卡或略過",
+            "zh-Hans": "扫描会员卡或跳过"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "付款後掃描會員卡",
+            "zh-Hans": "付款后扫描会员卡"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "列印會員卡或略過",
+            "zh-Hans": "打印会员卡或跳过"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "掃描會員卡或略過；想使用會員卡時可掃描。",
+        "zh-Hans": "扫描会员卡或跳过；想使用会员卡时可扫描。"
+      },
+      "phrasings": [],
+      "response": {
+        "text": ""
+      },
+      "wordIds": [
+        "point-card"
+      ]
+    },
+    {
+      "id": "au-supermarket-self-checkout.bagging",
+      "kind": "screen",
+      "goal": {
+        "zh-Hant": "你正在自助結帳。",
+        "zh-Hans": "你正在自助结账。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "把商品放到裝袋區",
+            "zh-Hans": "把商品放到装袋区"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "把商品放回貨架",
+            "zh-Hans": "把商品放回货架"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "直接離開",
+            "zh-Hans": "直接离开"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "把商品放到裝袋區。",
+        "zh-Hans": "把商品放到装袋区。"
+      },
+      "phrasings": [],
+      "response": {
+        "text": ""
+      }
+    },
+    {
+      "id": "au-supermarket-self-checkout.unexpected",
+      "kind": "screen",
+      "goal": {
+        "zh-Hant": "你正在自助結帳。",
+        "zh-Hans": "你正在自助结账。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "等待店員協助",
+            "zh-Hans": "等待店员协助"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "自行取消所有商品",
+            "zh-Hans": "自行取消所有商品"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "直接付款離開",
+            "zh-Hans": "直接付款离开"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "等待店員協助。",
+        "zh-Hans": "等待店员协助。"
+      },
+      "phrasings": [],
+      "response": {
+        "text": ""
+      }
+    },
+    {
+      "id": "au-supermarket-self-checkout.bags",
+      "kind": "screen",
+      "goal": {
+        "zh-Hant": "你正在自助結帳。",
+        "zh-Hans": "你正在自助结账。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "選擇已使用的袋子數量",
+            "zh-Hans": "选择已使用的袋子数量"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "選擇要購買的商品數量",
+            "zh-Hans": "选择要购买的商品数量"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "選擇每個袋子的價格",
+            "zh-Hans": "选择每个袋子的价格"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。",
+        "zh-Hans": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。"
+      },
+      "phrasings": [],
+      "response": {
+        "text": ""
+      },
+      "wordIds": [
+        "bag"
+      ]
+    },
+    {
+      "id": "au-supermarket-self-checkout.payment",
+      "kind": "screen",
+      "goal": {
+        "zh-Hant": "你正在自助結帳。",
+        "zh-Hans": "你正在自助结账。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "選擇付款方式",
+            "zh-Hans": "选择付款方式"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "確認付款已完成",
+            "zh-Hans": "确认付款已完成"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "輸入卡片密碼",
+            "zh-Hans": "输入银行卡密码"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "畫面要求選擇付款方式；想用卡可選 Card。",
+        "zh-Hans": "画面要求选择付款方式；想用卡可选 Card。"
+      },
+      "phrasings": [],
+      "response": {
+        "text": ""
+      }
+    },
+    {
+      "id": "au-supermarket-self-checkout.help",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "機器暫停，店員走近。",
+        "zh-Hans": "机器暂停，店员走近。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問是否需要幫忙",
+            "zh-Hans": "询问是否需要帮助"
+          }
+        },
+        {
+          "id": "cancel",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問是否想取消交易",
+            "zh-Hans": "询问是否想取消交易"
+          }
+        },
+        {
+          "id": "change-payment",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問是否想更改付款方式",
+            "zh-Hans": "询问是否想更改付款方式"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問是否需要幫忙。",
+        "zh-Hans": "询问是否需要帮助。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Do you need a hand?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-supermarket-self-checkout.help.p1",
+          "audio": "au-supermarket-self-checkout.help.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I help you with that?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-supermarket-self-checkout.help.p2",
+          "audio": "au-supermarket-self-checkout.help.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Would you like some help?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-supermarket-self-checkout.help.p3",
+          "audio": "au-supermarket-self-checkout.help.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Yes, please.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-supermarket-self-checkout.help.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "超市自助結帳",
+    "zh-Hans": "超市自助结账"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以顧客身分，練習理解有關會員、裝袋與付款的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关会员、装袋与付款的对话和提示。"
+  }
+}

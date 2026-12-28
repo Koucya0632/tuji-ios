@@ -1,0 +1,32 @@
+[
+  {
+    "scene_id": "au-cafe-barista-shift",
+    "matched": 18,
+    "excluded": 0,
+    "before_sha256": "c77cf9a095239455ae8ce3b2a3a9bfcc9c5b0750a842154baeb3be2d492a6776",
+    "candidate_sha256": "06613f728cc5ca1e75d6663ddcb7579272792eb3105e269ad069e53f1787d40a",
+    "evidence_sha256": "63432aa244c17389cfc67ef455c8f5f163eafd7197604c93ef9f16d9bf4bc06c",
+    "before_problems": 24,
+    "after_problems": 24
+  },
+  {
+    "scene_id": "au-restaurant-floor-shift",
+    "matched": 18,
+    "excluded": 3,
+    "before_sha256": "6ba4b773b8e38c3e21fd68df5bcb81feda489a8bc3ea52fba8f8f580a5eeb3c6",
+    "candidate_sha256": "899fc1c5f3e595faf32a9e75f848ace786608fe9695a6253fc8d9bace70582d3",
+    "evidence_sha256": "dcd9fa2cf0d9ea8e66c1da8010969758b4f049a0117df74660e9af643fd64f59",
+    "before_problems": 27,
+    "after_problems": 27
+  },
+  {
+    "scene_id": "konbini-cashier-shift",
+    "matched": 18,
+    "excluded": 0,
+    "before_sha256": "99d48aa62d76f748f23e0526fab1f235af8ca4fcdc86d74c2fe31ab3bfae80d7",
+    "candidate_sha256": "ea9142f767ae64893b0bc8f0677616de3863354107635d8c79d3efdcb972408a",
+    "evidence_sha256": "130d400f7a074ba932f1fb0ff563a858d3d191b952f81cf8432806d93bd81c62",
+    "before_problems": 22,
+    "after_problems": 22
+  }
+]

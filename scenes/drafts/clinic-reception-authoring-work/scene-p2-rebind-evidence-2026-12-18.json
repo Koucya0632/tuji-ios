@@ -1,0 +1,35 @@
+{
+  "versions": [
+    {
+      "version": "clinic-reception-authoring-work",
+      "scene_sha256": "61519c2229ad5e487e13b861eba7c353f7a6c7475809c51d1094dd83a87ba3c6",
+      "before_sha256": "7ed5921d2ceec6008e214ee2bb3e9351ec0ce305cbde2f8987a5ace999f1ef3f",
+      "audio_link_evidence_sha256": "cc2827f34c7bd73321f1918cd110746a7d02ee38a85c94a31b0fad4f5a974706",
+      "reversible": "移除該證據列出的 id/audio 後，逐 bytes 還原前版。"
+    },
+    {
+      "version": "accepted-p2-isolated-2026-12-18",
+      "scene_sha256": "f767a9cf97e9897de247c5922537f5ab49a9a9f1ebd8d389aad148bc60b6c127",
+      "before_sha256": "2dd75667ce53d03396efa82860ef1b7980c098dac471eee76dfbdf250ec1fc7f",
+      "audio_link_evidence_sha256": "d6bc250eef6dd6cdf2560a78e626698518f9c44a747afd2cfc14b268fbacdd94",
+      "reversible": "移除該證據列出的 id/audio 後，逐 bytes 還原前版。"
+    }
+  ],
+  "p2_differences": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "main_voice": "ja-JP-Chirp3-HD-Aoede",
+      "isolated_voice": "ja-JP-Chirp3-HD-Kore",
+      "main_audio_sha256": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+      "isolated_audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "main_voice": "ja-JP-Chirp3-HD-Aoede",
+      "isolated_voice": "ja-JP-Chirp3-HD-Kore",
+      "main_audio_sha256": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+      "isolated_audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc"
+    }
+  ],
+  "scope": "隔離版僅已接受兩段 p2；來源差異和用戶決議不延伸 p3、權利、母語或 App。場面其他欄位一致。"
+}

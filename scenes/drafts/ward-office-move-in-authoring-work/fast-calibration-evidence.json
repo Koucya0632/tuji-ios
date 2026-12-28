@@ -1,0 +1,58 @@
+{
+  "mix_manifest_sha256": "d6e235bc6f26af82043bd5495a5d8a9baacaf4e06b21f036bc2ab86cf5f9d8c0",
+  "fast_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+  "selection_manifest_sha256": "43a0cdb2e5d1d83d006d377bafaa0bdb44dd5a699feddc7ddb339d633e9e4c21",
+  "before_scene_sha256": "c9475ba4262597d502582f3e1ef45f1736a0a072b70c268e816c617f6902d328",
+  "after_scene_sha256": "491162b2e8681f5708a83ce513828a894454edb5a7cddd381b417f477c5d5e52",
+  "records": [
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "text": "転入の届け出でよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "fast_sha256": "a7763be550e91b7a090e39bf8444b6f784cf4225a9e08f26d03141de058faf7f"
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "text": "在留カードをお預かりできますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "fast_sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7"
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "text": "新しいご住所をここにお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "fast_sha256": "d17ecdff539f21368bb8610280578476a8ee4c309cf6c054614509bfcacc67bb"
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "text": "ご本人が世帯主でよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "fast_sha256": "606a1d9113df659f4b8816f91fd84ca2d161206253fea8fe5682bd9f05770c51"
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "text": "国民健康保険については、あちらでお手続きください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "fast_sha256": "590c4235ae9c813c36288664bafebb34dd45eed14b68bf6423b21f0b27f658c9"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "text": "マイナンバーカードの申請の説明は必要ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "fast_sha256": "f78c1fd45c8f534b40e7987afc028c1603b7394b7a3c8b609ae8714cafd9fc46"
+    }
+  ],
+  "scope": "已接受混音僅承接原免重聽範圍；bytes 與製作紀錄不證新聽審、權利或 App。"
+}

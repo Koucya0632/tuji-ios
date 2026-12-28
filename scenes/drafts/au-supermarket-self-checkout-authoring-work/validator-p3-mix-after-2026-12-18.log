@@ -1,0 +1,32 @@
+exit 1
+au-supermarket-self-checkout.loyalty: needs at least 3 phrasings, has 0
+au-supermarket-self-checkout.loyalty: needs exactly 1 first phrasing, has 0
+au-supermarket-self-checkout.loyalty: needs at least 2 review phrasings, has 0
+au-supermarket-self-checkout.loyalty: needs a review phrasing with speed fast and ambience true
+au-supermarket-self-checkout.loyalty: response.text is empty
+au-supermarket-self-checkout.bagging: needs at least 3 phrasings, has 0
+au-supermarket-self-checkout.bagging: needs exactly 1 first phrasing, has 0
+au-supermarket-self-checkout.bagging: needs at least 2 review phrasings, has 0
+au-supermarket-self-checkout.bagging: needs a review phrasing with speed fast and ambience true
+au-supermarket-self-checkout.bagging: response.text is empty
+au-supermarket-self-checkout.bagging: wordIds must be an array
+au-supermarket-self-checkout.unexpected: needs at least 3 phrasings, has 0
+au-supermarket-self-checkout.unexpected: needs exactly 1 first phrasing, has 0
+au-supermarket-self-checkout.unexpected: needs at least 2 review phrasings, has 0
+au-supermarket-self-checkout.unexpected: needs a review phrasing with speed fast and ambience true
+au-supermarket-self-checkout.unexpected: response.text is empty
+au-supermarket-self-checkout.unexpected: wordIds must be an array
+au-supermarket-self-checkout.bags: needs at least 3 phrasings, has 0
+au-supermarket-self-checkout.bags: needs exactly 1 first phrasing, has 0
+au-supermarket-self-checkout.bags: needs at least 2 review phrasings, has 0
+au-supermarket-self-checkout.bags: needs a review phrasing with speed fast and ambience true
+au-supermarket-self-checkout.bags: response.text is empty
+au-supermarket-self-checkout.payment: needs at least 3 phrasings, has 0
+au-supermarket-self-checkout.payment: needs exactly 1 first phrasing, has 0
+au-supermarket-self-checkout.payment: needs at least 2 review phrasings, has 0
+au-supermarket-self-checkout.payment: needs a review phrasing with speed fast and ambience true
+au-supermarket-self-checkout.payment: response.text is empty
+au-supermarket-self-checkout.payment: wordIds must be an array
+au-supermarket-self-checkout.help.p2: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-supermarket-self-checkout.help.p3: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-supermarket-self-checkout.help: wordIds must be an array

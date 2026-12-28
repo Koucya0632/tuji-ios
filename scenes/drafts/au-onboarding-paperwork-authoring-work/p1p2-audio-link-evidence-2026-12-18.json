@@ -1,0 +1,93 @@
+{
+  "releaseable": false,
+  "before_sha256": "e24355cf48578afb10fb9d97f2e80fd767ed13623b6e11a8fec303143daec1f2",
+  "after_sha256": "48f3a95920b3b3048dd7df9400947594f1ed765c1ca3d96173dea28be84d9ced",
+  "source_audio_evidence_sha256": "594d8d0e002ec34fb5d59f5608bfa659225ad805196a9e060a36b66332aa0868",
+  "entries": [
+    {
+      "id": "au-onboarding-paperwork.tfn.p1",
+      "source_sha256": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "995d663ad0752c0347c5f98c145c608c5dbdebad90f3d15bebab849a538b88f1.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.tfn.p2",
+      "source_sha256": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.tfn.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "15655a632cfef6e634e8df782e5267e099f9e2c37ffae5760ac37ec4c115a8c5.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.declaration.p1",
+      "source_sha256": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "483619a5a8bd9718c82a0597f384a956a112a51c46adafce9ac69b96d60506d0.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.declaration.p2",
+      "source_sha256": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.declaration.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "c869a7751e280291ecf24519cd72a842a7a256aa274b3f1809422a909121ab4b.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.super.p1",
+      "source_sha256": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "332212f6a44276c07587282eeaf84021d60c13ae0af1fbce8c996f23e59adf89.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.super.p2",
+      "source_sha256": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344",
+      "source": "scenes-au-wh-01/source-followup-audio-v1/au-onboarding-paperwork.super.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "ff83a76af0ca5cfba7542414a4d48f24e4aec56bc1eb866fa5d5f00e8e9fd344.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.bank-details.p1",
+      "source_sha256": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "1e70c38c1662cf4ec1f3d45aca4d41a8758d40febe610c0c5281abc1480ab133.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.bank-details.p2",
+      "source_sha256": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.bank-details.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "427f61d9e5ad880afa19904708ff2249f0d630f671f8d7e27067fd9e94833a9f.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.emergency.p1",
+      "source_sha256": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "7f4a8130b76408657c307cce49b438f3c81b0108a0c63bd638b00d95e6e30704.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.emergency.p2",
+      "source_sha256": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.emergency.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "ece2e1684060f5a24dc9e7bf42f0131e276a8de1726ff8014c4aa28abc1c7f8b.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.pay-cycle.p1",
+      "source_sha256": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p1.mp3",
+      "source_speaker": "manager",
+      "working_original": "784baac5cc9f4dec2513354887ddae320c2c1b84aafea7d0a83b2dfb6e865ee5.mp3"
+    },
+    {
+      "id": "au-onboarding-paperwork.pay-cycle.p2",
+      "source_sha256": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9",
+      "source": "scenes-au-wh-01/audio-nine-v1/au-onboarding-paperwork.pay-cycle.p2.mp3",
+      "source_speaker": "manager",
+      "working_original": "46ee927011105b832d8f46dbd3ea04c88529ef7cfd44867268eed65b7fa973a9.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker preserved in evidence only, no formal mapping inferred; prior candidate not automatically accepted; no p3, playback, decoding, rights or release approval implied"
+}

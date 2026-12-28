@@ -1,0 +1,19 @@
+exit 1
+airport-bus.destination.p2: audio must be airport-bus.destination.p2.mp3, got airport-bus.destination.p2.accepted-kore.mp3
+airport-bus.destination.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+airport-bus.destination: wordIds must be an array
+airport-bus.departure-time.p2: audio must be airport-bus.departure-time.p2.mp3, got airport-bus.departure-time.p2.accepted-kore.mp3
+airport-bus.departure-time.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+airport-bus.departure-time: wordIds must be an array
+airport-bus.party-size.p2: audio must be airport-bus.party-size.p2.mp3, got airport-bus.party-size.p2.accepted-kore.mp3
+airport-bus.party-size.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+airport-bus.party-size: wordIds must be an array
+airport-bus.one-way.p2: audio must be airport-bus.one-way.p2.mp3, got airport-bus.one-way.p2.accepted-kore.mp3
+airport-bus.one-way.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+airport-bus.one-way: wordIds must be an array
+airport-bus.boarding-point.p2: audio must be airport-bus.boarding-point.p2.mp3, got airport-bus.boarding-point.p2.accepted-kore.mp3
+airport-bus.boarding-point.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+airport-bus.boarding-point: wordIds must be an array
+airport-bus.luggage.p2: audio must be airport-bus.luggage.p2.mp3, got airport-bus.luggage.p2.accepted-kore.mp3
+airport-bus.luggage.p3: review clerk voice must differ from first phrasing's ja-JP-Chirp3-HD-Aoede
+airport-bus.luggage: wordIds must be an array

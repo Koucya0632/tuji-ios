@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "scope": "Only rebind existing sidecar scope after proving old to new differences consist solely of specified p1/p2 identifiers and same bytes links; does not expand prior decisions or establish app, listening, timing or rights.",
+  "sidecar_sha256": "0277475aba79f1e92b81c2362f9feae8ad7d8c9e1e81a953ba41c418bab81eca",
+  "old_scene_sha256": "f4b933f69715f80dcd2b9c1f25fe33e2a9f447615ff39deafb6acd81d2c5b924",
+  "new_scene_sha256": "3f003e2294fd77c85eacb24fe803b4b756b59cb9f598b6142c60bfc3a67b240a",
+  "link_evidence_sha256": "f2747e19068b3065a4f3b3cad2b63e38cf8f52432f89c6336a1f754fa03563c6",
+  "question_ids": [
+    "au-cafe-order.surcharge-pending",
+    "au-cafe-order.order",
+    "au-cafe-order.size",
+    "au-cafe-order.milk",
+    "au-cafe-order.takeaway",
+    "au-cafe-order.name"
+  ],
+  "unchanged_fields": "all fields except identified phrasing id/audio links",
+  "mobile_44_receipt_sha256": null,
+  "mobile_scope": null
+}

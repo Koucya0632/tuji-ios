@@ -1,0 +1,367 @@
+{
+  "status": "working_copy_not_release",
+  "releaseable": false,
+  "may_render": false,
+  "disclaimer": "English for Australia is a review aid, not an assertion of formal learner-language requirement. No Japanese version was created.",
+  "questions": [
+    {
+      "scene_id": "ward-office-move-in",
+      "accepted_source": {
+        "path": "accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+        "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+        "pointers": {
+          "title": "/scenes/0/title",
+          "destination": "/scenes/0/destination",
+          "location": "/scenes/0/location",
+          "user_role": "/scenes/0/user_role",
+          "premise": "/scenes/0/premise_internal"
+        },
+        "title": "區役所轉入登記",
+        "location": "東京新宿區",
+        "user_role": "辦手續者"
+      },
+      "native_candidate_source": {
+        "path": "native-jp-ward-lightweight-2026-12-11/DO-NOT-SHIP-candidate.json",
+        "sha256": "d4314e504b877fb2ee040a975f196dfddc4693225323bb85338a1ddb222cf09d",
+        "title": {
+          "en": "Registering a move at the ward office",
+          "zh-Hans": "区政府迁入登记",
+          "zh-Hant": "區役所轉入登記"
+        },
+        "summary": {
+          "en": "Practise a move-in registration conversation at a fictional ward office.",
+          "zh-Hans": "在虚构区政府练习迁入登记对话。",
+          "zh-Hant": "在虛構區役所練習轉入登記對話。"
+        },
+        "status": "historical candidate or placeholder; not evidence of final approval"
+      },
+      "working": {
+        "zh-Hant": {
+          "title": "東京區役所窗口",
+          "summary": "在東京的虛構區役所，以辦事者身分練習聽懂窗口人員的說明。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "zh-Hans": {
+          "title": "东京区政府窗口",
+          "summary": "在东京的虚构区政府，以办事者身份练习听懂窗口人员的说明。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "en": {
+          "title": "At a Tokyo ward office",
+          "summary": "Practise understanding counter staff as a visitor at a fictional ward office in Tokyo.",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        }
+      },
+      "assumptions": "No statement of real-world eligibility, fees or individual result; display time/pre-answer leakage still requires review.",
+      "blockers": [
+        "not published",
+        "no user approval inferred",
+        "native review pending",
+        "display timing and accessibility pending"
+      ],
+      "ward_title_conflict": {
+        "original_request_title_zh_hant": "區役所轉入登記",
+        "source": "docs/content/scenes-three-audiences-request.md",
+        "source_sha256": "82b4b10d16043c3868ac5d08cf66ca931ec3e8decd3368e92b8f184756e8bbdd",
+        "neutral_working_candidate_zh_hant": "東京區役所窗口",
+        "issue": "原需求場名指出轉入登記，可能揭示 move-01 辦理目的；保留原名與中性候選供產品裁決，未改原題或既有採用。",
+        "decision": "pending_product_review",
+        "display_timing": "unverified"
+      }
+    },
+    {
+      "scene_id": "konbini-cashier-shift",
+      "accepted_source": {
+        "path": "accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+        "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+        "pointers": {
+          "title": "/scenes/1/title",
+          "destination": "/scenes/1/destination",
+          "location": "/scenes/1/location",
+          "user_role": "/scenes/1/user_role",
+          "premise": "/scenes/1/premise_internal"
+        },
+        "title": "便利商店收銀（店員）",
+        "location": "日本便利商店示意",
+        "user_role": "收銀店員"
+      },
+      "native_candidate_source": {
+        "path": "native-jp-konbini-isolated-candidate-2026-12-15/DO-NOT-SHIP-candidate/scene.json",
+        "sha256": "7a2166d5a2d8f0a0e9f9ac02538330b700e20472a23071908c488c58b90848e5",
+        "title": {
+          "zh-Hant": "便利商店收銀（店員）",
+          "zh-Hans": "便利商店收銀（店員）",
+          "en": "便利商店收銀（店員）"
+        },
+        "summary": {
+          "zh-Hant": "便利商店收銀（店員）",
+          "zh-Hans": "便利商店收銀（店員）",
+          "en": "便利商店收銀（店員）"
+        },
+        "status": "historical candidate or placeholder; not evidence of final approval"
+      },
+      "working": {
+        "zh-Hant": {
+          "title": "便利商店收銀（店員）",
+          "summary": "在日本的虛構便利商店擔任收銀店員，練習聽懂客人的需求。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "zh-Hans": {
+          "title": "便利店收银（店员）",
+          "summary": "在日本的虚构便利店担任收银店员，练习听懂顾客的需求。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "en": {
+          "title": "Convenience store cashier",
+          "summary": "Practise understanding customers as a cashier at a fictional convenience store in Japan.",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        }
+      },
+      "assumptions": "No statement of real-world eligibility, fees or individual result; display time/pre-answer leakage still requires review.",
+      "blockers": [
+        "not published",
+        "no user approval inferred",
+        "native review pending",
+        "display timing and accessibility pending"
+      ]
+    },
+    {
+      "scene_id": "ic-card-top-up",
+      "accepted_source": {
+        "path": "accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+        "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+        "pointers": {
+          "title": "/scenes/2/title",
+          "destination": "/scenes/2/destination",
+          "location": "/scenes/2/location",
+          "user_role": "/scenes/2/user_role",
+          "premise": "/scenes/2/premise_internal"
+        },
+        "title": "IC 卡加值",
+        "location": "JR東日本 Suica 現金加值啟發之虛構機台",
+        "user_role": "乘客"
+      },
+      "native_candidate_source": {
+        "path": "native-jp-ic-isolated-candidate-2026-12-15/DO-NOT-SHIP-candidate/scene.json",
+        "sha256": "004cba8aa1941127a6766bd24f9df2fcb4191e8f7e383b39462beed351c66574",
+        "title": {
+          "zh-Hant": "IC 卡加值",
+          "zh-Hans": "IC 卡加值",
+          "en": "IC 卡加值"
+        },
+        "summary": {
+          "zh-Hant": "IC 卡加值",
+          "zh-Hans": "IC 卡加值",
+          "en": "IC 卡加值"
+        },
+        "status": "historical candidate or placeholder; not evidence of final approval"
+      },
+      "working": {
+        "zh-Hant": {
+          "title": "交通卡加值機",
+          "summary": "在日本，以乘客身分練習閱讀虛構交通卡機台並聽懂站務員說明。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "zh-Hans": {
+          "title": "交通卡充值机",
+          "summary": "在日本，以乘客身份练习阅读虚构交通卡机器并听懂站务员说明。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "en": {
+          "title": "Travel-card top-up machine",
+          "summary": "As a passenger in Japan, practise reading a fictional travel-card machine and understanding station staff.",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        }
+      },
+      "assumptions": "No statement of real-world eligibility, fees or individual result; display time/pre-answer leakage still requires review.",
+      "blockers": [
+        "not published",
+        "no user approval inferred",
+        "native review pending",
+        "display timing and accessibility pending"
+      ]
+    },
+    {
+      "scene_id": "au-tutorial",
+      "accepted_source": {
+        "path": "accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+        "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+        "pointers": {
+          "title": "/scenes/3/title",
+          "destination": "/scenes/3/destination",
+          "location": "/scenes/3/location",
+          "user_role": "/scenes/3/user_role",
+          "premise": "/scenes/3/premise_internal"
+        },
+        "title": "大學 tutorial",
+        "location": "雪梨／新南威爾斯州，虛構大學",
+        "user_role": "大學生"
+      },
+      "native_candidate_source": {
+        "path": "native-au-tutorial-accepted-isolated-2026-12-15/DO-NOT-SHIP-candidate/scene.json",
+        "sha256": "f86ed1fb708374defb54c6b013831398f433df681a5151997a660a0ada66bcaf",
+        "title": {
+          "zh-Hans": "上課時 tutor 的指示",
+          "zh-Hant": "上課時 tutor 的指示"
+        },
+        "summary": {
+          "zh-Hans": "待审候选",
+          "zh-Hant": "待審候選"
+        },
+        "status": "historical candidate or placeholder; not evidence of final approval"
+      },
+      "working": {
+        "zh-Hant": {
+          "title": "大學 tutorial",
+          "summary": "在雪梨的虛構大學，以學生身分練習聽懂 tutor 的課堂指示。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "zh-Hans": {
+          "title": "大学 tutorial",
+          "summary": "在悉尼的虚构大学，以学生身份练习听懂 tutor 的课堂指示。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "en": {
+          "title": "University tutorial",
+          "summary": "As a student at a fictional Sydney university, practise understanding a tutor’s classroom instructions.",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        }
+      },
+      "assumptions": "No statement of real-world eligibility, fees or individual result; display time/pre-answer leakage still requires review.",
+      "blockers": [
+        "not published",
+        "no user approval inferred",
+        "native review pending",
+        "display timing and accessibility pending"
+      ]
+    },
+    {
+      "scene_id": "au-cafe-barista-shift",
+      "accepted_source": {
+        "path": "accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+        "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+        "pointers": {
+          "title": "/scenes/4/title",
+          "destination": "/scenes/4/destination",
+          "location": "/scenes/4/location",
+          "user_role": "/scenes/4/user_role",
+          "premise": "/scenes/4/premise_internal"
+        },
+        "title": "咖啡店吧台（店員）",
+        "location": "雪梨，虛構咖啡店",
+        "user_role": "店員"
+      },
+      "native_candidate_source": {
+        "path": "native-au-barista-real-candidate-2026-12-11/DO-NOT-SHIP-candidate/scene.json",
+        "sha256": "02b19d392ff22e45c2069548c181a924fc82582256e543d1c4631dc2ec966f1d",
+        "title": {
+          "ja": "カフェのバリスタ勤務",
+          "zh-Hans": "咖啡店吧台（员工）",
+          "zh-Hant": "咖啡店吧台（店員）"
+        },
+        "summary": {
+          "zh-Hans": "在虚构咖啡店练习吧台工作对话。",
+          "zh-Hant": "在虛構咖啡店練習吧台工作對話。"
+        },
+        "status": "historical candidate or placeholder; not evidence of final approval"
+      },
+      "working": {
+        "zh-Hant": {
+          "title": "咖啡店吧台（店員）",
+          "summary": "在雪梨的虛構咖啡店擔任吧台店員，練習聽懂客人點餐。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "zh-Hans": {
+          "title": "咖啡店吧台（店员）",
+          "summary": "在悉尼的虚构咖啡店担任吧台店员，练习听懂顾客点单。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "en": {
+          "title": "Café counter staff",
+          "summary": "As a café worker in a fictional Sydney café, practise understanding customer orders.",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        }
+      },
+      "assumptions": "No statement of real-world eligibility, fees or individual result; display time/pre-answer leakage still requires review.",
+      "blockers": [
+        "not published",
+        "no user approval inferred",
+        "native review pending",
+        "display timing and accessibility pending"
+      ]
+    },
+    {
+      "scene_id": "au-airport-train",
+      "accepted_source": {
+        "path": "accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+        "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+        "pointers": {
+          "title": "/scenes/5/title",
+          "destination": "/scenes/5/destination",
+          "location": "/scenes/5/location",
+          "user_role": "/scenes/5/user_role",
+          "premise": "/scenes/5/premise_internal"
+        },
+        "title": "機場進城搭火車",
+        "location": "雪梨機場及 Opal 網絡示意",
+        "user_role": "乘客"
+      },
+      "native_candidate_source": {
+        "path": "native-au-airport-accepted-isolated-2026-12-15/DO-NOT-SHIP-candidate/scene.json",
+        "sha256": "d86e41b9afb39d6410f9a4bcb7922d34dcbff8c3050ab541ff499f12b8c2157a",
+        "title": {
+          "zh-Hans": "機場進城搭火車",
+          "zh-Hant": "機場進城搭火車"
+        },
+        "summary": {
+          "zh-Hans": "待审候选",
+          "zh-Hant": "待審候選"
+        },
+        "status": "historical candidate or placeholder; not evidence of final approval"
+      },
+      "working": {
+        "zh-Hant": {
+          "title": "機場進城搭火車",
+          "summary": "以乘客身分，練習在雪梨機場火車站聽懂站務員及閱讀閘門提示。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "zh-Hans": {
+          "title": "机场进城搭火车",
+          "summary": "以乘客身份，练习在悉尼机场火车站听懂站务员并阅读闸机提示。",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        },
+        "en": {
+          "title": "Taking the train from the airport",
+          "summary": "As a passenger, practise understanding station staff and reading gate prompts at Sydney Airport station.",
+          "status": "new_working_draft_not_adopted_not_native_reviewed",
+          "status_scope": "title_plus_summary_proposal_only; source title historical approval is not determined"
+        }
+      },
+      "assumptions": "No statement of real-world eligibility, fees or individual result; display time/pre-answer leakage still requires review.",
+      "blockers": [
+        "not published",
+        "no user approval inferred",
+        "native review pending",
+        "display timing and accessibility pending"
+      ]
+    }
+  ],
+  "working_status_scope": "Each working language status applies to the newly proposed title-plus-summary combination only. It does not determine whether a reused source title was historically adopted; consult item-level receipts."
+}

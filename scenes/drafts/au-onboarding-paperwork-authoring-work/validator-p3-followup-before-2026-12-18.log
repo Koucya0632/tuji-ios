@@ -1,0 +1,24 @@
+exit 1
+au-onboarding-paperwork.tfn.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.tfn.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.tfn.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.declaration.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.declaration.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.declaration.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.declaration: wordIds must be an array
+au-onboarding-paperwork.super.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.super.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.super.phrasings[?]: phrasing id missing
+au-onboarding-paperwork.super: wordIds must be an array
+au-onboarding-paperwork.bank-details.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.bank-details.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.bank-details.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.bank-details: wordIds must be an array
+au-onboarding-paperwork.emergency.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.emergency.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.emergency.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.emergency: wordIds must be an array
+au-onboarding-paperwork.pay-cycle.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.pay-cycle.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.pay-cycle.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-onboarding-paperwork.pay-cycle: wordIds must be an array

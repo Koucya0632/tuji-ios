@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "source_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+  "exported_at": "2026-12-17T15:58:47.891Z",
+  "items": [
+    {
+      "scene_id": "bank-account-opening",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "university-international-office",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "university-class",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "real-estate-agent",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "clinic-reception",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "part-time-job-interview",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "first-shift",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "shift-requests",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "izakaya-floor-shift",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "resort-housekeeping-shift",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "airport-bus",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "station-transfer",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "city-bus",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "restaurant-waitlist",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "timed-entry-tickets",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-university-enrolment",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-bank-account",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-phone-sim",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-share-house-inspection",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-gp-reception",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-job-interview",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-onboarding-paperwork",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-first-shift",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-restaurant-floor-shift",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-hotel-housekeeping-shift",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-pub-order",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-supermarket-self-checkout",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-hostel-check-in",
+      "choice": "original",
+      "note": ""
+    },
+    {
+      "scene_id": "au-beach-lifeguard",
+      "choice": "original",
+      "note": ""
+    }
+  ],
+  "base_revision": null,
+  "storage_error_or_conflict": false,
+  "unreadable_previous_raw": null
+}

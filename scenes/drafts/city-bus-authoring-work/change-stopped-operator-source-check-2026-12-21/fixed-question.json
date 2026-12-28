@@ -1,0 +1,38 @@
+{
+  "id": "city-bus.change-when-stopped",
+  "goal": {
+    "en": "You are on a moving pay-on-exit cash bus.",
+    "zh-Hans": "你搭后付现金巴士，车正在行驶。",
+    "zh-Hant": "你搭後付現金巴士，車正在行駛。"
+  },
+  "phrasings": [
+    "両替はバスが止まってからお願いします。",
+    "両替は停車中にお願いします。",
+    "バスが停車してから両替してください。"
+  ],
+  "choices": [
+    {
+      "en": "Change money after the bus stops",
+      "zh-Hans": "等车停稳后换零钱",
+      "zh-Hant": "等車停妥後換零錢"
+    },
+    {
+      "en": "Pay the fare after the bus stops",
+      "zh-Hans": "等车停稳后支付车资",
+      "zh-Hant": "等車停妥後支付車資"
+    },
+    {
+      "en": "Show a numbered ticket after the bus stops",
+      "zh-Hans": "等车停稳后出示整理券",
+      "zh-Hant": "等車停妥後出示整理券"
+    }
+  ],
+  "receipt": {
+    "question_id": "city-bus.change-when-stopped",
+    "version_sha256": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+    "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a",
+    "status": "可採用",
+    "comment": "",
+    "updated_at": "2026-12-07T13:58:45.435Z"
+  }
+}

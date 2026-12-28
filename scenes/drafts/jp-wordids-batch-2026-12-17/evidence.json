@@ -1,0 +1,362 @@
+{
+  "scope": "隔離工作稿；不可發布，答後呈現未證",
+  "sources": {
+    "jp-five": {
+      "evidence": "jp-five-atlas-evidence-2026-12-17.json",
+      "evidence_sha256": "4799746a96500541b337119b7d2849e07d4825813613f11aeb3b6a441a77a330",
+      "handoff": "jp-five-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "12931ea721d8343cb833cebcc514ca81baeda2f0c533e1534dd8f32401f188fd",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    },
+    "jp-rental-work": {
+      "evidence": "jp-rental-work-atlas-evidence-2026-12-17.json",
+      "evidence_sha256": "223b0ec01509be0a9b48bfa71673b83ae20eb0a6d6f5d994ce5ec43e9c9dd78c",
+      "handoff": "jp-rental-work-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "554857f81423651104532cdc8d9e511fa4d3e4b59dd91806fe11800e465fd1e4",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    },
+    "jp-hospitality-transit": {
+      "evidence": "jp-hospitality-transit-atlas-evidence-2026-12-17.json",
+      "evidence_sha256": "1c3ee603e716ec6df2ead416b1d02ef6551d7964a8cd5576282005ad1959232e",
+      "handoff": "jp-hospitality-transit-atlas-handoff-2026-12-17.md",
+      "handoff_sha256": "55cdb0309bfd806df72013e01be0ea107df77c43e1e2467257e2a29c3a977933",
+      "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+      "checked_at": "2026-12-17 Asia/Tokyo"
+    }
+  },
+  "entries": [
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "word_id": "residence-card",
+      "word": "在留カード",
+      "chinese": "在留卡",
+      "question_phrasings": [
+        "在留カードを見せてください。",
+        "在留カードをお願いします。",
+        "在留カードをお預かりできますか。"
+      ],
+      "matching_text": "在留カード",
+      "source": "jp-five",
+      "source_pointer": "/rows/7",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "證件不代表已出示或交付",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "word_id": "my-number-card",
+      "word": "マイナンバーカード",
+      "chinese": "個人編號卡",
+      "question_phrasings": [
+        "マイナンバーカードの申請について説明をお聞きになりますか。",
+        "マイナンバーカードの申請方法をご案内しましょうか。",
+        "マイナンバーカードの申請の説明は必要ですか。"
+      ],
+      "matching_text": "マイナンバーカード",
+      "source": "jp-five",
+      "source_pointer": "/rows/6",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不等於申請完成或卡片已核發",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "university-class.page",
+      "word_id": "textbook",
+      "word": "教科書",
+      "chinese": "課本",
+      "question_phrasings": [
+        "十二ページを開いてください。",
+        "十二ページを開けてください。",
+        "教科書の十二ページを開きましょう。"
+      ],
+      "matching_text": "教科書",
+      "source": "jp-five",
+      "source_pointer": "/rows/4",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "指課本本身，非頁碼",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "real-estate-agent.station",
+      "word_id": "station",
+      "word": "駅",
+      "chinese": "車站",
+      "question_phrasings": [
+        "どちらの駅の近くがよろしいですか。",
+        "ご希望の駅はありますか。",
+        "何駅の近くでお探しですか。"
+      ],
+      "matching_text": "駅",
+      "source": "jp-rental-work",
+      "source_pointer": "/rows/9",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "車站不等於站名或距離",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-02",
+      "word_id": "bag",
+      "word": "袋",
+      "chinese": "袋子",
+      "question_phrasings": [
+        "袋いらないです。",
+        "袋は要りません。",
+        "袋なしでお願いします。"
+      ],
+      "matching_text": "袋",
+      "source": "jp-rental-work",
+      "source_pointer": "/rows/10",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不改變不需要袋子的否定",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "konbini-cashier-shift.konbini-05",
+      "word_id": "chopsticks",
+      "word": "箸",
+      "chinese": "筷子",
+      "question_phrasings": [
+        "お箸、二膳ください。",
+        "お箸を二膳お願いします。",
+        "お箸を二膳もらえますか。"
+      ],
+      "matching_text": "箸",
+      "source": "jp-rental-work",
+      "source_pointer": "/rows/4",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "保留兩雙，不限免洗",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "izakaya-floor-shift.drink",
+      "word_id": "draft-beer",
+      "word": "生ビール",
+      "chinese": "生啤酒",
+      "question_phrasings": [
+        "生ビールを一つください。",
+        "生ビール、一つお願いします。",
+        "生ビールを一つお願いします。"
+      ],
+      "matching_text": "生ビール",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/0",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不代表已供應",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.futon",
+      "word_id": "futon",
+      "word": "布団",
+      "chinese": "日式床褥",
+      "question_phrasings": [
+        "布団を敷いてください。",
+        "お布団を敷いておいてください。",
+        "布団を用意して敷いてください。"
+      ],
+      "matching_text": "布団",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/3",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不代表已鋪好",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.towel",
+      "word_id": "towel",
+      "word": "タオル",
+      "chinese": "毛巾",
+      "question_phrasings": [
+        "タオルをもう一枚ください。",
+        "タオルを一枚追加でお願いします。",
+        "タオルをもう一枚いただけますか。"
+      ],
+      "matching_text": "タオル",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/2",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不限定浴巾、不代表已交付",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.bath",
+      "word_id": "communal-bath",
+      "word": "大浴場",
+      "chinese": "大浴場",
+      "question_phrasings": [
+        "大浴場は何時までですか。",
+        "大浴場は何時まで使えますか。",
+        "大浴場は何時まで利用できますか。"
+      ],
+      "matching_text": "大浴場",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/6",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "歷史 23:00 不得題前展示",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "restaurant-waitlist.counter-seat",
+      "word_id": "counter-seat",
+      "word": "カウンター席",
+      "chinese": "吧檯座位",
+      "question_phrasings": [
+        "カウンター席でもよろしいですか。",
+        "カウンターのお席でも大丈夫ですか。",
+        "カウンター席でよろしいでしょうか。"
+      ],
+      "matching_text": "カウンター席",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/8",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不代表已安排入座",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "station-transfer.platform",
+      "word_id": "station-platform",
+      "word": "ホーム",
+      "chinese": "月台",
+      "question_phrasings": [
+        "青線は２番ホームです。",
+        "青線なら２番線からです。",
+        "青線は２番線から出ます。"
+      ],
+      "matching_text": "ホーム",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/9",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "虛構二號月台不可提前揭示",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "city-bus.ic-reader",
+      "word_id": "transit-ic-card",
+      "word": "交通系ICカード",
+      "chinese": "交通IC卡",
+      "question_phrasings": [
+        "ICカードは、こちらの読み取り機にタッチしてください。",
+        "カードはこちらの読み取り機にタッチしてください。",
+        "ICカードはこちらにタッチをお願いします。"
+      ],
+      "matching_text": "ICカード",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/10",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "交通卡不等於讀取器或成功感應",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    },
+    {
+      "question_id": "city-bus.stop-button",
+      "word_id": "bus-stop-button",
+      "word": "降車ボタン",
+      "chinese": "公車下車鈴",
+      "question_phrasings": [
+        "お降りの方は降車ボタンを押してください。",
+        "次で降りる方はボタンを押してください。",
+        "降車される方はボタンでお知らせください。"
+      ],
+      "matching_text": "降車ボタン",
+      "source": "jp-hospitality-transit",
+      "source_pointer": "/rows/11",
+      "semantic_confidence": "高：已固定日本方向詞頭與同題問法具體對象相符；僅限詞義",
+      "limitation": "不代表已按鈕或車已停",
+      "display": "僅答後候選；工作稿不能保證時序，畫面、防洩答與 UI 未驗"
+    }
+  ],
+  "scenes": {
+    "ward-office-move-in": {
+      "before": "94f95e389376fc00fff539eefe09f9f83e546275fe73e10f3bfc78f02e56f6bf",
+      "readme_before": "b77de76c4013f2e6f2f3c9364efae62005f7280cd92daf58e3f34072b7902cb7",
+      "old_log_sha": "41749a4128b90fcf290620830c077002e20d90020e75f68abf9456e27db13e66",
+      "after": "579962c9a8295d4fbe7073193a10b9b26c4818050e9f8cd0d1e5ad7cc3af485c",
+      "validator_exit": 1,
+      "validator_lines": 43,
+      "validator_sha": "bf9487afc68c2ed70f59e30c8469aa2d85ef7b95aa734667bbc6577756a5e27c",
+      "readme_after": "ffcd0858bcc709a05422b96cd5a23923e7fa6f18045c8c2ca09a84774419cbcb"
+    },
+    "university-class": {
+      "before": "ca31fe82ea7e7c4d93092f9103ade00b96001d1b3d79174b70e9457c98e801d7",
+      "readme_before": "a4e947b852a50d1344c5a5bf598cb444e88d11f41bb67969b8ebcfdb4aeffafa",
+      "old_log_sha": "6b8969689b338218e7943915de0e87ad2dbe8e56b0193b512ab60302481dbfb6",
+      "after": "579fbf27a1588de6261c0fee326071583abf7172605ffbe4bd1e2063d8539d38",
+      "validator_exit": 1,
+      "validator_lines": 55,
+      "validator_sha": "d4a7fd86df213605fc849325920fa5a1ec040d1894cdb10663008776b54ae7e8",
+      "readme_after": "d4748810c20a24e519db656620a789fed6a847a43ca4c48ac68947656f2b7b19"
+    },
+    "real-estate-agent": {
+      "before": "23f40ea168e926a998306613895791cf52a3ddafd9f52d27b4ee3bdd4ea346d8",
+      "readme_before": "726bd746312bc0aaef25e83c2ae9c602d01a59cd2e2589b99c130c9b049c3d56",
+      "old_log_sha": "b97d9167a6da19ef25011caa476e58bae8ae22b24a6c476e35e6c0e1a9e8d239",
+      "after": "2345b48f30b6adf5f013dcd934456907141b94a59d9f28f10df510029b1025ef",
+      "validator_exit": 1,
+      "validator_lines": 105,
+      "validator_sha": "0c72f688111c77001daa963cf190f8aecae054f0d22790599c3b67a311151419",
+      "readme_after": "e12a38f24ab1f9cae3d42ea4003cb7f6d92a613177ed648b519d7ecfbd382142"
+    },
+    "konbini-cashier-shift": {
+      "before": "219215673242a98f4eeb4ab4e186ec8d9eeed1d3310c4cbd1ca0dc4670995ef7",
+      "readme_before": "f9121f7fbab800340e3941bfa95afa6dc405bcb13ad9cdf107f6c961d793878f",
+      "old_log_sha": "dd1f3ec7a022b012cb53c83a3332a8766ecbedcad712ea62c9722dc4c5f37f0c",
+      "after": "bd984bb36765016f14aa276da7bbf625a1f78abcfa2e1443c30b5caae589a83f",
+      "validator_exit": 1,
+      "validator_lines": 24,
+      "validator_sha": "8b5b78e9992ed1ba256ab9f398b9339865375e732e9dfc199b4791590816bbbb",
+      "readme_after": "0cbf2d9bd3b9fc4582f66e704d210a35bf6bf6ac03f3bc2d0866547f4eaccc02"
+    },
+    "izakaya-floor-shift": {
+      "before": "6935ed17d7bb5173d67e20b7858ba25324cbeaf14b7fb17ab8bb8ae1397c81d6",
+      "readme_before": "af4754a816d7aa727257b755122a582ee634dbe6e01e2a519897004f2d259215",
+      "old_log_sha": "7b914000418a379665af36eec6b3af1177b0dba56300e6cfb6058c47a28f6e18",
+      "after": "a1be08abff91e6988a3d30e6ac9d97d12241c221a58503df14f6b42876496500",
+      "validator_exit": 1,
+      "validator_lines": 50,
+      "validator_sha": "ef56497f1463af8204d3296e79272b36213a81bcb96515f34f81fbbea074af83",
+      "readme_after": "ff2e01caf1a8f5a73a6c66650db06ac8bcec4c319bef65cef9de9dd5ea9a1839"
+    },
+    "resort-housekeeping-shift": {
+      "before": "65ac80be89f492cdffafd6d365ada181b6a4d93dc4bc45839bb0cee92b53a97a",
+      "readme_before": "836c8688107b56e4f844aa195a4d86b4077543d21d3118842558d721eeff3cff",
+      "old_log_sha": "1b2435e28f6753a09675d1ca4203c572a76724361d6b60cd6dad5a3c0092473c",
+      "after": "66519e53dfd81cde6c4d56c27df29c44f101f110551e1c2abdb751d3922ed639",
+      "validator_exit": 1,
+      "validator_lines": 41,
+      "validator_sha": "ac05db0df2cecd6ed2ebe3cfbf9e75e25591eb153d4ce4ffbd6a6934cf29ef23",
+      "readme_after": "d51c885601e772637b223c2c85da9476a7dd15b93e178e7c6ad4ffdf99e8bed7"
+    },
+    "restaurant-waitlist": {
+      "before": "fd5046c387afb18bb652e2d08fbe8a3fe0a62c397de37f57ab2b913873942b9a",
+      "readme_before": "005dd00c2ac0d78736405447cdee21347c59af1419f5e1bd0b3ce9354bd81144",
+      "old_log_sha": "34789a8780d7bcadb85c67e7c01e718ac8784b7cc5ef9190fb460ce9048073e1",
+      "after": "f559f2ccca61e1d0c4b898478e5d666689b7412a682e47cac68821eee2d4aca0",
+      "validator_exit": 1,
+      "validator_lines": 19,
+      "validator_sha": "5f8e9ad399d75db7903346b3287167cf1206f4a2e9d8689f0e282d3593b6c979",
+      "readme_after": "c62db60dfc27bdbff70658ec97efd8da8f069797d9b2c8359fa8e2e926285262"
+    },
+    "station-transfer": {
+      "before": "528010c68706a4ee1d0353ac85f382a5c6524c801f59ea8ed442ec3dc90aae89",
+      "readme_before": "ba4bd09ed2a109de63042f5a9479ba5a0c8bd3c024d3e98aac88d42e851db7e4",
+      "old_log_sha": "22b2fe1daf95c9ccfa1ff0409493786fafdf21c74baaacd925970c902ab4052d",
+      "after": "537656a3341be10c7c99188339df4611162985e6c1aef4b6b60e6d7de19e1510",
+      "validator_exit": 1,
+      "validator_lines": 19,
+      "validator_sha": "d140461526fd34487c8996a1a12cf5a87b3c926db72fa8da09feea9b9f8d28da",
+      "readme_after": "9fa9f814b1ec9c3040fa269b6c425c1e34d246e39b3f72693d1fa25d4affd744"
+    },
+    "city-bus": {
+      "before": "e24fe9ea099afcca0d3e19164d81c86c3537cb7dd22778caf90c361a0a293083",
+      "readme_before": "e7f33753634bc17c85299a7ba25100c041d6a9e91b11b9458e9ab3b5ff42a085",
+      "old_log_sha": "745fb4823b3ff9be60b404764f1d5e3fbdc899694f749118d24a44c7fcefc1fc",
+      "after": "b22c774f57f724708650c061e18e3f56adc8d480b3566a3c479b5cd081a054d2",
+      "validator_exit": 1,
+      "validator_lines": 25,
+      "validator_sha": "03752e7fde2ec4b4f1451d913bc601f81a71abf7775a7fabdb942cd1f004cd19",
+      "readme_after": "83163528dc19f1f19af75bb1575d3a0ed2ba2ac424e55c764ac1245be7dd2c20"
+    }
+  },
+  "excluded": "僅以既有固定來源及同題明示對象配對；其他近義、時序或視覺未證的候選未綁定。公開 API 可見不等於素材授權、圖像或母語審核。"
+}

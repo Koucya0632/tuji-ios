@@ -1,0 +1,678 @@
+--- a/core/scenes/src/main/kotlin/app/tuji/android/core/scenes/ScenePracticeSession.kt
++++ b/core/scenes/src/main/kotlin/app/tuji/android/core/scenes/ScenePracticeSession.kt
+@@ -197,7 +197,7 @@
+     @Synchronized fun marketTestRetry(question: SceneQuestionId, step: Int, attempt: UUID) {
+         val phase = _phase.value as? Phase.Practising ?: return
+         val wrong = phase.question as? QuestionPhase.AnsweredWrong ?: return
+-        if (!isCurrentAccount() || scene.id.raw != "au-supermarket-self-checkout" || currentQuestion?.id != question || currentStep?.phrasing?.id?.raw !in setOf("au-supermarket-self-checkout.payment.screen1", "au-supermarket-self-checkout.loyalty.screen1", "au-supermarket-self-checkout.bagging.screen1", "au-supermarket-self-checkout.unexpected.screen1", "au-supermarket-self-checkout.bags.screen1") || screenAttempt != attempt || phase.step != step || wrong.tried.size != 1) return
++        if (!isCurrentAccount() || scene.id.raw != "au-supermarket-self-checkout" || currentQuestion?.id != question || currentStep?.phrasing?.id?.raw !in setOf("au-supermarket-self-checkout.loyalty.screen1", "au-supermarket-self-checkout.loyalty.screen2", "au-supermarket-self-checkout.loyalty.screen3", "au-supermarket-self-checkout.bagging.screen1", "au-supermarket-self-checkout.bagging.screen2", "au-supermarket-self-checkout.bagging.screen3", "au-supermarket-self-checkout.unexpected.screen1", "au-supermarket-self-checkout.unexpected.screen2", "au-supermarket-self-checkout.unexpected.screen3", "au-supermarket-self-checkout.bags.screen1", "au-supermarket-self-checkout.bags.screen2", "au-supermarket-self-checkout.bags.screen3", "au-supermarket-self-checkout.payment.screen1", "au-supermarket-self-checkout.payment.screen2", "au-supermarket-self-checkout.payment.screen3") || screenAttempt != attempt || phase.step != step || wrong.tried.size != 1) return
+         screenAttempt = UUID.randomUUID()
+         _phase.value = Phase.Practising(step, QuestionPhase.Presenting)
+     }
+--- a/app/src/main/kotlin/app/tuji/android/scenes/ScenePracticeScreen.kt
++++ b/app/src/main/kotlin/app/tuji/android/scenes/ScenePracticeScreen.kt
+@@ -291,16 +291,34 @@
+     }
+     data class MarketRow(val question: String, val screen: String, val heading: String, val choices: Map<String,List<String>>, val after: List<String>, val order: List<String>, val feedback: Map<String,List<String>>)
+     val marketRows = listOf(
++        MarketRow("loyalty","loyalty.screen1","Scan your loyalty card or select Skip",mapOf("a" to listOf("掃描會員卡或略過","扫描会员卡或跳过"),"b" to listOf("付款後掃描會員卡","付款后扫描会员卡"),"c" to listOf("列印會員卡或略過","打印会员卡或跳过")),listOf("你有會員卡，想要使用。\n掃描會員卡","你有会员卡，想要使用。\n扫描会员卡"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面是否提到付款之後。","注意画面是否提到付款之后。"),"c" to listOf("注意畫面要求對會員卡做什麼。","注意画面要求对会员卡做什么。"))),
++        MarketRow("loyalty","loyalty.screen2","Scan loyalty card / Skip",mapOf("a" to listOf("掃描會員卡或略過","扫描会员卡或跳过"),"b" to listOf("付款後掃描會員卡","付款后扫描会员卡"),"c" to listOf("列印會員卡或略過","打印会员卡或跳过")),listOf("你有會員卡，想要使用。\n掃描會員卡","你有会员卡，想要使用。\n扫描会员卡"),listOf("b","c","a"),mapOf("b" to listOf("注意畫面是否提到付款之後。","注意画面是否提到付款之后。"),"c" to listOf("注意畫面要求對會員卡做什麼。","注意画面要求对会员卡做什么。"))),
++        MarketRow("loyalty","loyalty.screen3","Loyalty card: scan or skip",mapOf("a" to listOf("掃描會員卡或略過","扫描会员卡或跳过"),"b" to listOf("付款後掃描會員卡","付款后扫描会员卡"),"c" to listOf("列印會員卡或略過","打印会员卡或跳过")),listOf("你有會員卡，想要使用。\n掃描會員卡","你有会员卡，想要使用。\n扫描会员卡"),listOf("c","a","b"),mapOf("b" to listOf("注意畫面是否提到付款之後。","注意画面是否提到付款之后。"),"c" to listOf("注意畫面要求對會員卡做什麼。","注意画面要求对会员卡做什么。"))),
++        MarketRow("bagging","bagging.screen1","Place item in bagging area",mapOf("a" to listOf("把商品放到裝袋區","把商品放到装袋区"),"b" to listOf("把商品放回貨架","把商品放回货架"),"c" to listOf("直接離開","直接离开")),listOf("你已掃描一件商品，畫面提示下一步。\n放入裝袋區","你已扫描一件商品，画面提示下一步。\n放入装袋区"),listOf("b","c","a"),mapOf("b" to listOf("注意畫面指的是哪個區域。","注意画面指的是哪个区域。"),"c" to listOf("再看畫面要求如何處理商品。","再看画面要求如何处理商品。"))),
++        MarketRow("bagging","bagging.screen2","Put the item in the bagging area",mapOf("a" to listOf("把商品放到裝袋區","把商品放到装袋区"),"b" to listOf("把商品放回貨架","把商品放回货架"),"c" to listOf("直接離開","直接离开")),listOf("你已掃描一件商品，畫面提示下一步。\n放入裝袋區","你已扫描一件商品，画面提示下一步。\n放入装袋区"),listOf("c","a","b"),mapOf("b" to listOf("注意畫面指的是哪個區域。","注意画面指的是哪个区域。"),"c" to listOf("再看畫面要求如何處理商品。","再看画面要求如何处理商品。"))),
++        MarketRow("bagging","bagging.screen3","Please place your item in the bagging area",mapOf("a" to listOf("把商品放到裝袋區","把商品放到装袋区"),"b" to listOf("把商品放回貨架","把商品放回货架"),"c" to listOf("直接離開","直接离开")),listOf("你已掃描一件商品，畫面提示下一步。\n放入裝袋區","你已扫描一件商品，画面提示下一步。\n放入装袋区"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面指的是哪個區域。","注意画面指的是哪个区域。"),"c" to listOf("再看畫面要求如何處理商品。","再看画面要求如何处理商品。"))),
++        MarketRow("unexpected","unexpected.screen1","Unexpected item in bagging area. Please wait for assistance.",mapOf("a" to listOf("等待店員協助","等待店员协助"),"b" to listOf("自行取消所有商品","自行取消所有商品"),"c" to listOf("直接付款離開","直接付款离开")),listOf("機器暫停，店員就在旁邊。\n等待店員處理","机器暂停，店员就在旁边。\n等待店员处理"),listOf("c","a","b"),mapOf("b" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"),"c" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"))),
++        MarketRow("unexpected","unexpected.screen2","Unexpected item. Please wait for a team member.",mapOf("a" to listOf("等待店員協助","等待店员协助"),"b" to listOf("自行取消所有商品","自行取消所有商品"),"c" to listOf("直接付款離開","直接付款离开")),listOf("機器暫停，店員就在旁邊。\n等待店員處理","机器暂停，店员就在旁边。\n等待店员处理"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"),"c" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"))),
++        MarketRow("unexpected","unexpected.screen3","Please wait for staff: unexpected item in bagging area.",mapOf("a" to listOf("等待店員協助","等待店员协助"),"b" to listOf("自行取消所有商品","自行取消所有商品"),"c" to listOf("直接付款離開","直接付款离开")),listOf("機器暫停，店員就在旁邊。\n等待店員處理","机器暂停，店员就在旁边。\n等待店员处理"),listOf("b","c","a"),mapOf("b" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"),"c" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"))),
++        MarketRow("bags","bags.screen1","How many bags did you use?",mapOf("a" to listOf("選擇已使用的袋子數量","选择已使用的袋子数量"),"b" to listOf("選擇要購買的商品數量","选择要购买的商品数量"),"c" to listOf("選擇每個袋子的價格","选择每个袋子的价格")),listOf("你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面詢問的是哪一種數量。","注意画面询问的是哪一种数量。"),"c" to listOf("注意畫面是在問數量還是價格。","注意画面是在问数量还是价格。"))),
++        MarketRow("bags","bags.screen2","Select number of bags used",mapOf("a" to listOf("選擇已使用的袋子數量","选择已使用的袋子数量"),"b" to listOf("選擇要購買的商品數量","选择要购买的商品数量"),"c" to listOf("選擇每個袋子的價格","选择每个袋子的价格")),listOf("你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"),listOf("b","c","a"),mapOf("b" to listOf("注意畫面詢問的是哪一種數量。","注意画面询问的是哪一种数量。"),"c" to listOf("注意畫面是在問數量還是價格。","注意画面是在问数量还是价格。"))),
++        MarketRow("bags","bags.screen3","Bags used: select quantity",mapOf("a" to listOf("選擇已使用的袋子數量","选择已使用的袋子数量"),"b" to listOf("選擇要購買的商品數量","选择要购买的商品数量"),"c" to listOf("選擇每個袋子的價格","选择每个袋子的价格")),listOf("你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"),listOf("c","a","b"),mapOf("b" to listOf("注意畫面詢問的是哪一種數量。","注意画面询问的是哪一种数量。"),"c" to listOf("注意畫面是在問數量還是價格。","注意画面是在问数量还是价格。"))),
+         MarketRow("payment","payment.screen1","Choose a payment method",mapOf("a" to listOf("選擇付款方式","选择付款方式"),"b" to listOf("確認付款已完成","确认付款已完成"),"c" to listOf("輸入卡片密碼","输入银行卡密码")),listOf("商品已掃描，你想用卡付款。\n選擇卡片付款","商品已扫描，你想用卡付款。\n选择卡片付款"),listOf("b","c","a"),mapOf("b" to listOf("注意畫面要求現在做什麼。","注意画面要求现在做什么。"),"c" to listOf("注意畫面是在選擇方式，還是輸入資料。","注意画面是在选择方式，还是输入资料。"))),
+-        MarketRow("loyalty","loyalty.screen1","Scan your loyalty card or select Skip",mapOf("a" to listOf("掃描會員卡或略過","扫描会员卡或跳过"),"b" to listOf("付款後掃描會員卡","付款后扫描会员卡"),"c" to listOf("列印會員卡或略過","打印会员卡或跳过")),listOf("你有會員卡，想要使用。\n掃描會員卡","你有会员卡，想要使用。\n扫描会员卡"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面是否提到付款之後。","注意画面是否提到付款之后。"),"c" to listOf("注意畫面要求對會員卡做什麼。","注意画面要求对会员卡做什么。"))),
+-        MarketRow("bagging","bagging.screen1","Place item in bagging area",mapOf("a" to listOf("把商品放到裝袋區","把商品放到装袋区"),"b" to listOf("把商品放回貨架","把商品放回货架"),"c" to listOf("直接離開","直接离开")),listOf("你已掃描一件商品，畫面提示下一步。\n放入裝袋區","你已扫描一件商品，画面提示下一步。\n放入装袋区"),listOf("b","c","a"),mapOf("b" to listOf("注意畫面指的是哪個區域。","注意画面指的是哪个区域。"),"c" to listOf("再看畫面要求如何處理商品。","再看画面要求如何处理商品。"))),
+-        MarketRow("unexpected","unexpected.screen1","Unexpected item in bagging area. Please wait for assistance.",mapOf("a" to listOf("等待店員協助","等待店员协助"),"b" to listOf("自行取消所有商品","自行取消所有商品"),"c" to listOf("直接付款離開","直接付款离开")),listOf("機器暫停，店員就在旁邊。\n等待店員處理","机器暂停，店员就在旁边。\n等待店员处理"),listOf("c","a","b"),mapOf("b" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"),"c" to listOf("注意畫面要求你先做什麼。","注意画面要求你先做什么。"))),
+-        MarketRow("bags","bags.screen1","How many bags did you use?",mapOf("a" to listOf("選擇已使用的袋子數量","选择已使用的袋子数量"),"b" to listOf("選擇要購買的商品數量","选择要购买的商品数量"),"c" to listOf("選擇每個袋子的價格","选择每个袋子的价格")),listOf("你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面詢問的是哪一種數量。","注意画面询问的是哪一种数量。"),"c" to listOf("注意畫面是在問數量還是價格。","注意画面是在问数量还是价格。")))
++        MarketRow("payment","payment.screen2","Select how you would like to pay",mapOf("a" to listOf("選擇付款方式","选择付款方式"),"b" to listOf("確認付款已完成","确认付款已完成"),"c" to listOf("輸入卡片密碼","输入银行卡密码")),listOf("商品已掃描，你想用卡付款。\n選擇卡片付款","商品已扫描，你想用卡付款。\n选择卡片付款"),listOf("c","a","b"),mapOf("b" to listOf("注意畫面要求現在做什麼。","注意画面要求现在做什么。"),"c" to listOf("注意畫面是在選擇方式，還是輸入資料。","注意画面是在选择方式，还是输入资料。"))),
++        MarketRow("payment","payment.screen3","Payment method: choose one",mapOf("a" to listOf("選擇付款方式","选择付款方式"),"b" to listOf("確認付款已完成","确认付款已完成"),"c" to listOf("輸入卡片密碼","输入银行卡密码")),listOf("商品已掃描，你想用卡付款。\n選擇卡片付款","商品已扫描，你想用卡付款。\n选择卡片付款"),listOf("a","b","c"),mapOf("b" to listOf("注意畫面要求現在做什麼。","注意画面要求现在做什么。"),"c" to listOf("注意畫面是在選擇方式，還是輸入資料。","注意画面是在选择方式，还是输入资料。")))
+     )
++    val prefix = "au-supermarket-self-checkout."
++    val expectedRows = marketRows.filter { prefix + it.question == question.id.raw }
++    val ids = question.phrasings.map { it.id.raw }
++    val canonical = (1..3).map { question.id.raw + ".screen" + it }
++    val validPhrasings = expectedRows.size == 3 && (ids == canonical || ids == listOf(canonical[0])) && question.phrasings.all { p ->
++        val r = expectedRows.singleOrNull { prefix + it.screen == p.id.raw }
++        r != null && p.role == (if (p.id.raw.endsWith(".screen1")) Phrasing.Role.First else Phrasing.Role.Review) && p.speaker == Phrasing.Speaker.Screen && p.speed == Phrasing.Speed.Normal && !p.ambience && p.spoken == null && !p.hasSubtitleField && p.screen?.heading == r.heading && p.screen?.detail == null && p.screen?.isReadOnly == true && p.screen?.buttons?.isEmpty() == true && p.screen?.hasVariantStateField == false
++    }
+     val marketRow = marketRows.singleOrNull { question.id.raw == "au-supermarket-self-checkout."+it.question && step.phrasing.id.raw == "au-supermarket-self-checkout."+it.screen }
+     if (scene.id.raw == "au-supermarket-self-checkout") {
+         val row = marketRow
+-        val allowed = row != null && marketImage != null && language in listOf(UiLanguage.ZhHant, UiLanguage.ZhHans) && scene.schemaVersion == 5 && question.phrasings.size == 1 && question.goal.zhHant == "你正在自助結帳。" && question.goal.zhHans == "你正在自助结账。" && step.phrasing.spoken == null && step.phrasing.screen?.hasVariantStateField == false && step.phrasing.screen?.heading == row.heading && step.phrasing.screen?.detail == null && question.choices.map { it.id }.toSet() == setOf("a","b","c") && question.reviewedContext?.before?.zhHant == "你正在自助結帳。" && question.reviewedContext?.before?.zhHans == "你正在自助结账。" && step.phrasing.screen?.isReadOnly == true && step.phrasing.screen?.buttons?.isEmpty() == true && question.choices.size == 3 && question.choices.filter { it.correct }.map { it.id } == listOf("a") && question.choices.all { row.choices[it.id] == listOf(it.text.zhHant,it.text.zhHans) } && question.reviewedContext?.after?.zhHant == row.after[0] && question.reviewedContext?.after?.zhHans == row.after[1]
++        val allowed = row != null && marketImage != null && language in listOf(UiLanguage.ZhHant, UiLanguage.ZhHans) && scene.schemaVersion == 5 && question.kind == SceneQuestion.Kind.Screen && question.response.presentation == SceneResponse.Presentation.None && question.response.clip == null && question.response.text.isEmpty() && !question.response.hasAfterCorrectAnnotations && !question.response.hasFinalContextField && !question.response.hasAnswerPolicyField && !question.response.hasSubtitleField && question.response.actionInstruction == null && validPhrasings && question.goal.zhHant == "你正在自助結帳。" && question.goal.zhHans == "你正在自助结账。" && step.phrasing.spoken == null && step.phrasing.screen?.hasVariantStateField == false && step.phrasing.screen?.heading == row.heading && step.phrasing.screen?.detail == null && question.choices.map { it.id }.toSet() == setOf("a","b","c") && question.reviewedContext?.before?.zhHant == "你正在自助結帳。" && question.reviewedContext?.before?.zhHans == "你正在自助结账。" && step.phrasing.screen?.isReadOnly == true && step.phrasing.screen?.buttons?.isEmpty() == true && question.choices.size == 3 && question.choices.filter { it.correct }.map { it.id } == listOf("a") && question.choices.all { row.choices[it.id] == listOf(it.text.zhHant,it.text.zhHans) } && question.reviewedContext?.after?.zhHant == row.after[0] && question.reviewedContext?.after?.zhHans == row.after[1]
+         if (!allowed) { Text("此畫面尚未開放"); return }
+     }
+     val screenAttempt = if (question.kind == SceneQuestion.Kind.Screen && stage?.machine == null) session.screenAttempt(question.id, stepIndex, phase) else null
+--- a/app/src/androidTest/kotlin/app/tuji/android/scenes/MarketPaymentUiTest.kt
++++ b/app/src/androidTest/kotlin/app/tuji/android/scenes/MarketPaymentUiTest.kt
+@@ -475,4 +475,71 @@
+   try { run(UiLanguage.ZhHant,listOf(listOf("loyalty","Scan your loyalty card or select Skip","掃描會員卡或略過","付款後掃描會員卡","注意畫面是否提到付款之後。","列印會員卡或略過","注意畫面要求對會員卡做什麼。","你有會員卡，想要使用。\n掃描會員卡"),listOf("bagging","Place item in bagging area","把商品放到裝袋區","把商品放回貨架","注意畫面指的是哪個區域。","直接離開","再看畫面要求如何處理商品。","你已掃描一件商品，畫面提示下一步。\n放入裝袋區"),listOf("unexpected","Unexpected item in bagging area. Please wait for assistance.","等待店員協助","自行取消所有商品","注意畫面要求你先做什麼。","直接付款離開","注意畫面要求你先做什麼。","機器暫停，店員就在旁邊。\n等待店員處理"),listOf("bags","How many bags did you use?","選擇已使用的袋子數量","選擇要購買的商品數量","注意畫面詢問的是哪一種數量。","選擇每個袋子的價格","注意畫面是在問數量還是價格。","你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子"),listOf("payment","Choose a payment method","選擇付款方式","確認付款已完成","注意畫面要求現在做什麼。","輸入卡片密碼","注意畫面是在選擇方式，還是輸入資料。","商品已掃描，你想用卡付款。\n選擇卡片付款")));run(UiLanguage.ZhHans,listOf(listOf("loyalty","Scan your loyalty card or select Skip","扫描会员卡或跳过","付款后扫描会员卡","注意画面是否提到付款之后。","打印会员卡或跳过","注意画面要求对会员卡做什么。","你有会员卡，想要使用。\n扫描会员卡"),listOf("bagging","Place item in bagging area","把商品放到装袋区","把商品放回货架","注意画面指的是哪个区域。","直接离开","再看画面要求如何处理商品。","你已扫描一件商品，画面提示下一步。\n放入装袋区"),listOf("unexpected","Unexpected item in bagging area. Please wait for assistance.","等待店员协助","自行取消所有商品","注意画面要求你先做什么。","直接付款离开","注意画面要求你先做什么。","机器暂停，店员就在旁边。\n等待店员处理"),listOf("bags","How many bags did you use?","选择已使用的袋子数量","选择要购买的商品数量","注意画面询问的是哪一种数量。","选择每个袋子的价格","注意画面是在问数量还是价格。","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"),listOf("payment","Choose a payment method","选择付款方式","确认付款已完成","注意画面要求现在做什么。","输入银行卡密码","注意画面是在选择方式，还是输入资料。","商品已扫描，你想用卡付款。\n选择卡片付款"))) } finally { ui.runOnIdle { session.end();scenes.stop() } }
+  }
+ 
++ @Test fun allThirtyReviewedVariants() {
++  val inst=InstrumentationRegistry.getInstrumentation();val raw=inst.context.assets.open("variants.json").bufferedReader().readText();check(java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray()).joinToString(""){"%02x".format(it)}=="ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b");val all=Json.decodeFromString<PracticeScene>(raw);val scenes=Scenes(inst.targetContext,NoSpeech());val account="variants-"+UUID.randomUUID();scenes.progress.use(account);var lang by mutableStateOf(UiLanguage.ZhHant);var session by mutableStateOf(ScenePracticeSession(all.copy(questions=listOf(all.questions[0])),scenes.progress));ui.setContent { TujiTheme { MarketPaymentTestHost(scenes,session,lang) } }
++  fun runCase(version:Int,locale:UiLanguage,id:String,prompt:String,posA:String,posB:String,posC:String,correct:String,wrongB:String,hintB:String,wrongC:String,hintC:String,after:String) {
++   val q=all.questions.single{it.id.raw==id};ui.runOnIdle { session.end();scenes.progress.use(account+UUID.randomUUID().toString());if(version>1) scenes.progress.update { book -> book.copy(questions=mapOf(q.id to QuestionProgress(stage=QuestionStage.AwaitingReview(LocalDay.of(2000,1,1)),usedPhrasingIds=q.phrasings.take(version-1).map{it.id}.toSet()))) };session=ScenePracticeSession(all.copy(questions=listOf(q)),scenes.progress);lang=locale;check(session.currentStep?.phrasing?.id?.raw==id+".screen"+version) };ui.onNodeWithText(prompt).assertExists();ui.onNodeWithText(after,substring=true).assertDoesNotExist();val a=ui.onNodeWithText(posA);val b=ui.onNodeWithText(posB);val c=ui.onNodeWithText(posC);check(a.fetchSemanticsNode().boundsInRoot.top < b.fetchSemanticsNode().boundsInRoot.top && b.fetchSemanticsNode().boundsInRoot.top < c.fetchSemanticsNode().boundsInRoot.top);val old=ui.onNodeWithText(correct).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!;val before=scenes.progress.book.value.questions;val skip=if(locale==UiLanguage.ZhHans) "跳过本题" else "跳過本題";val restart=if(locale==UiLanguage.ZhHans) "重新开始" else "重新開始";val retry=if(locale==UiLanguage.ZhHans) "再试一次" else "再試一次";ui.runOnIdle{lang=UiLanguage.Ja};ui.onNodeWithText("此畫面尚未開放").assertExists();ui.runOnIdle{old();lang=locale};ui.onNodeWithText(prompt).assertExists();ui.onNodeWithText(skip).performClick();ui.runOnIdle{check(scenes.progress.book.value.questions==before);old()};ui.onNodeWithText(restart).performClick();ui.onNodeWithText(prompt).assertExists();ui.runOnIdle{old()};ui.onNodeWithText(after,substring=true).assertDoesNotExist();ui.onNodeWithText(wrongB).performScrollTo().performClick();ui.onNodeWithText(hintB).assertExists();val stale=ui.onNodeWithTag("market-retry").fetchSemanticsNode().config[SemanticsActions.OnClick].action!!;ui.onNodeWithText(retry).performScrollTo().performClick();ui.onNodeWithText(wrongC).performScrollTo().performClick();ui.onNodeWithText(hintC).assertExists();ui.runOnIdle{stale()};ui.onNodeWithText(hintC).assertExists();ui.onNodeWithText(retry).performScrollTo().performClick();ui.onNodeWithText(correct).performScrollTo().performClick();ui.onNodeWithText(after,substring=true).assertExists()
++  }
++  try {
++   runCase(1,UiLanguage.ZhHant,"au-supermarket-self-checkout.loyalty","Scan your loyalty card or select Skip","掃描會員卡或略過","付款後掃描會員卡","列印會員卡或略過","掃描會員卡或略過","付款後掃描會員卡","注意畫面是否提到付款之後。","列印會員卡或略過","注意畫面要求對會員卡做什麼。","你有會員卡，想要使用。\n掃描會員卡")
++   runCase(1,UiLanguage.ZhHans,"au-supermarket-self-checkout.loyalty","Scan your loyalty card or select Skip","扫描会员卡或跳过","付款后扫描会员卡","打印会员卡或跳过","扫描会员卡或跳过","付款后扫描会员卡","注意画面是否提到付款之后。","打印会员卡或跳过","注意画面要求对会员卡做什么。","你有会员卡，想要使用。\n扫描会员卡")
++   runCase(2,UiLanguage.ZhHant,"au-supermarket-self-checkout.loyalty","Scan loyalty card / Skip","付款後掃描會員卡","列印會員卡或略過","掃描會員卡或略過","掃描會員卡或略過","付款後掃描會員卡","注意畫面是否提到付款之後。","列印會員卡或略過","注意畫面要求對會員卡做什麼。","你有會員卡，想要使用。\n掃描會員卡")
++   runCase(2,UiLanguage.ZhHans,"au-supermarket-self-checkout.loyalty","Scan loyalty card / Skip","付款后扫描会员卡","打印会员卡或跳过","扫描会员卡或跳过","扫描会员卡或跳过","付款后扫描会员卡","注意画面是否提到付款之后。","打印会员卡或跳过","注意画面要求对会员卡做什么。","你有会员卡，想要使用。\n扫描会员卡")
++   runCase(3,UiLanguage.ZhHant,"au-supermarket-self-checkout.loyalty","Loyalty card: scan or skip","列印會員卡或略過","掃描會員卡或略過","付款後掃描會員卡","掃描會員卡或略過","付款後掃描會員卡","注意畫面是否提到付款之後。","列印會員卡或略過","注意畫面要求對會員卡做什麼。","你有會員卡，想要使用。\n掃描會員卡")
++   runCase(3,UiLanguage.ZhHans,"au-supermarket-self-checkout.loyalty","Loyalty card: scan or skip","打印会员卡或跳过","扫描会员卡或跳过","付款后扫描会员卡","扫描会员卡或跳过","付款后扫描会员卡","注意画面是否提到付款之后。","打印会员卡或跳过","注意画面要求对会员卡做什么。","你有会员卡，想要使用。\n扫描会员卡")
++   runCase(1,UiLanguage.ZhHant,"au-supermarket-self-checkout.bagging","Place item in bagging area","把商品放回貨架","直接離開","把商品放到裝袋區","把商品放到裝袋區","把商品放回貨架","注意畫面指的是哪個區域。","直接離開","再看畫面要求如何處理商品。","你已掃描一件商品，畫面提示下一步。\n放入裝袋區")
++   runCase(1,UiLanguage.ZhHans,"au-supermarket-self-checkout.bagging","Place item in bagging area","把商品放回货架","直接离开","把商品放到装袋区","把商品放到装袋区","把商品放回货架","注意画面指的是哪个区域。","直接离开","再看画面要求如何处理商品。","你已扫描一件商品，画面提示下一步。\n放入装袋区")
++   runCase(2,UiLanguage.ZhHant,"au-supermarket-self-checkout.bagging","Put the item in the bagging area","直接離開","把商品放到裝袋區","把商品放回貨架","把商品放到裝袋區","把商品放回貨架","注意畫面指的是哪個區域。","直接離開","再看畫面要求如何處理商品。","你已掃描一件商品，畫面提示下一步。\n放入裝袋區")
++   runCase(2,UiLanguage.ZhHans,"au-supermarket-self-checkout.bagging","Put the item in the bagging area","直接离开","把商品放到装袋区","把商品放回货架","把商品放到装袋区","把商品放回货架","注意画面指的是哪个区域。","直接离开","再看画面要求如何处理商品。","你已扫描一件商品，画面提示下一步。\n放入装袋区")
++   runCase(3,UiLanguage.ZhHant,"au-supermarket-self-checkout.bagging","Please place your item in the bagging area","把商品放到裝袋區","把商品放回貨架","直接離開","把商品放到裝袋區","把商品放回貨架","注意畫面指的是哪個區域。","直接離開","再看畫面要求如何處理商品。","你已掃描一件商品，畫面提示下一步。\n放入裝袋區")
++   runCase(3,UiLanguage.ZhHans,"au-supermarket-self-checkout.bagging","Please place your item in the bagging area","把商品放到装袋区","把商品放回货架","直接离开","把商品放到装袋区","把商品放回货架","注意画面指的是哪个区域。","直接离开","再看画面要求如何处理商品。","你已扫描一件商品，画面提示下一步。\n放入装袋区")
++   runCase(1,UiLanguage.ZhHant,"au-supermarket-self-checkout.unexpected","Unexpected item in bagging area. Please wait for assistance.","直接付款離開","等待店員協助","自行取消所有商品","等待店員協助","自行取消所有商品","注意畫面要求你先做什麼。","直接付款離開","注意畫面要求你先做什麼。","機器暫停，店員就在旁邊。\n等待店員處理")
++   runCase(1,UiLanguage.ZhHans,"au-supermarket-self-checkout.unexpected","Unexpected item in bagging area. Please wait for assistance.","直接付款离开","等待店员协助","自行取消所有商品","等待店员协助","自行取消所有商品","注意画面要求你先做什么。","直接付款离开","注意画面要求你先做什么。","机器暂停，店员就在旁边。\n等待店员处理")
++   runCase(2,UiLanguage.ZhHant,"au-supermarket-self-checkout.unexpected","Unexpected item. Please wait for a team member.","等待店員協助","自行取消所有商品","直接付款離開","等待店員協助","自行取消所有商品","注意畫面要求你先做什麼。","直接付款離開","注意畫面要求你先做什麼。","機器暫停，店員就在旁邊。\n等待店員處理")
++   runCase(2,UiLanguage.ZhHans,"au-supermarket-self-checkout.unexpected","Unexpected item. Please wait for a team member.","等待店员协助","自行取消所有商品","直接付款离开","等待店员协助","自行取消所有商品","注意画面要求你先做什么。","直接付款离开","注意画面要求你先做什么。","机器暂停，店员就在旁边。\n等待店员处理")
++   runCase(3,UiLanguage.ZhHant,"au-supermarket-self-checkout.unexpected","Please wait for staff: unexpected item in bagging area.","自行取消所有商品","直接付款離開","等待店員協助","等待店員協助","自行取消所有商品","注意畫面要求你先做什麼。","直接付款離開","注意畫面要求你先做什麼。","機器暫停，店員就在旁邊。\n等待店員處理")
++   runCase(3,UiLanguage.ZhHans,"au-supermarket-self-checkout.unexpected","Please wait for staff: unexpected item in bagging area.","自行取消所有商品","直接付款离开","等待店员协助","等待店员协助","自行取消所有商品","注意画面要求你先做什么。","直接付款离开","注意画面要求你先做什么。","机器暂停，店员就在旁边。\n等待店员处理")
++   runCase(1,UiLanguage.ZhHant,"au-supermarket-self-checkout.bags","How many bags did you use?","選擇已使用的袋子數量","選擇要購買的商品數量","選擇每個袋子的價格","選擇已使用的袋子數量","選擇要購買的商品數量","注意畫面詢問的是哪一種數量。","選擇每個袋子的價格","注意畫面是在問數量還是價格。","你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子")
++   runCase(1,UiLanguage.ZhHans,"au-supermarket-self-checkout.bags","How many bags did you use?","选择已使用的袋子数量","选择要购买的商品数量","选择每个袋子的价格","选择已使用的袋子数量","选择要购买的商品数量","注意画面询问的是哪一种数量。","选择每个袋子的价格","注意画面是在问数量还是价格。","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子")
++   runCase(2,UiLanguage.ZhHant,"au-supermarket-self-checkout.bags","Select number of bags used","選擇要購買的商品數量","選擇每個袋子的價格","選擇已使用的袋子數量","選擇已使用的袋子數量","選擇要購買的商品數量","注意畫面詢問的是哪一種數量。","選擇每個袋子的價格","注意畫面是在問數量還是價格。","你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子")
++   runCase(2,UiLanguage.ZhHans,"au-supermarket-self-checkout.bags","Select number of bags used","选择要购买的商品数量","选择每个袋子的价格","选择已使用的袋子数量","选择已使用的袋子数量","选择要购买的商品数量","注意画面询问的是哪一种数量。","选择每个袋子的价格","注意画面是在问数量还是价格。","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子")
++   runCase(3,UiLanguage.ZhHant,"au-supermarket-self-checkout.bags","Bags used: select quantity","選擇每個袋子的價格","選擇已使用的袋子數量","選擇要購買的商品數量","選擇已使用的袋子數量","選擇要購買的商品數量","注意畫面詢問的是哪一種數量。","選擇每個袋子的價格","注意畫面是在問數量還是價格。","你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子")
++   runCase(3,UiLanguage.ZhHans,"au-supermarket-self-checkout.bags","Bags used: select quantity","选择每个袋子的价格","选择已使用的袋子数量","选择要购买的商品数量","选择已使用的袋子数量","选择要购买的商品数量","注意画面询问的是哪一种数量。","选择每个袋子的价格","注意画面是在问数量还是价格。","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子")
++   runCase(1,UiLanguage.ZhHant,"au-supermarket-self-checkout.payment","Choose a payment method","確認付款已完成","輸入卡片密碼","選擇付款方式","選擇付款方式","確認付款已完成","注意畫面要求現在做什麼。","輸入卡片密碼","注意畫面是在選擇方式，還是輸入資料。","商品已掃描，你想用卡付款。\n選擇卡片付款")
++   runCase(1,UiLanguage.ZhHans,"au-supermarket-self-checkout.payment","Choose a payment method","确认付款已完成","输入银行卡密码","选择付款方式","选择付款方式","确认付款已完成","注意画面要求现在做什么。","输入银行卡密码","注意画面是在选择方式，还是输入资料。","商品已扫描，你想用卡付款。\n选择卡片付款")
++   runCase(2,UiLanguage.ZhHant,"au-supermarket-self-checkout.payment","Select how you would like to pay","輸入卡片密碼","選擇付款方式","確認付款已完成","選擇付款方式","確認付款已完成","注意畫面要求現在做什麼。","輸入卡片密碼","注意畫面是在選擇方式，還是輸入資料。","商品已掃描，你想用卡付款。\n選擇卡片付款")
++   runCase(2,UiLanguage.ZhHans,"au-supermarket-self-checkout.payment","Select how you would like to pay","输入银行卡密码","选择付款方式","确认付款已完成","选择付款方式","确认付款已完成","注意画面要求现在做什么。","输入银行卡密码","注意画面是在选择方式，还是输入资料。","商品已扫描，你想用卡付款。\n选择卡片付款")
++   runCase(3,UiLanguage.ZhHant,"au-supermarket-self-checkout.payment","Payment method: choose one","選擇付款方式","確認付款已完成","輸入卡片密碼","選擇付款方式","確認付款已完成","注意畫面要求現在做什麼。","輸入卡片密碼","注意畫面是在選擇方式，還是輸入資料。","商品已掃描，你想用卡付款。\n選擇卡片付款")
++   runCase(3,UiLanguage.ZhHans,"au-supermarket-self-checkout.payment","Payment method: choose one","选择付款方式","确认付款已完成","输入银行卡密码","选择付款方式","确认付款已完成","注意画面要求现在做什么。","输入银行卡密码","注意画面是在选择方式，还是输入资料。","商品已扫描，你想用卡付款。\n选择卡片付款")
++  } finally { ui.runOnIdle{session.end();scenes.stop()} }
++ }
++
++ @Test fun realReviewRotationAndOldCallback() {
++  val inst=InstrumentationRegistry.getInstrumentation();val raw=inst.context.assets.open("variants.json").bufferedReader().readText();check(java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray()).joinToString(""){"%02x".format(it)}=="ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b");val all=Json.decodeFromString<PracticeScene>(raw);val q=all.questions.single{it.id.raw=="au-supermarket-self-checkout.loyalty"};val scene=all.copy(questions=listOf(q));val scenes=Scenes(inst.targetContext,NoSpeech());scenes.progress.use("rotation-"+UUID.randomUUID());var day=LocalDay.of(2026,12,13);var session by mutableStateOf(ScenePracticeSession(scene,scenes.progress,today={day}));ui.setContent{TujiTheme{MarketPaymentTestHost(scenes,session,UiLanguage.ZhHant)}};val prompts=listOf("Scan your loyalty card or select Skip","Scan loyalty card / Skip","Loyalty card: scan or skip");val days=listOf(LocalDay.of(2026,12,13),LocalDay.of(2026,12,14),LocalDay.of(2026,12,17));try { for(i in 0..2) { ui.runOnIdle { check(session.currentStep?.phrasing?.id?.raw==q.id.raw+".screen"+(i+1)) };ui.onNodeWithText(prompts[i]).assertExists();val correct=ui.onNodeWithText("掃描會員卡或略過");val stale=correct.fetchSemanticsNode().config[SemanticsActions.OnClick].action!!;correct.performScrollTo().performClick();ui.onNodeWithText("你有會員卡，想要使用。",substring=true).assertExists();if(i<2){ui.runOnIdle{session.end();day=days[i+1];session=ScenePracticeSession(scene,scenes.progress,today={day})};ui.onNodeWithText(prompts[i+1]).assertExists();ui.runOnIdle{stale()};ui.onNodeWithText("你有會員卡，想要使用。",substring=true).assertDoesNotExist()} } } finally {ui.runOnIdle{session.end();scenes.stop()}}
++ }
++
++ @Test fun tamperedUnselectedVariantRejected() {
++  val inst=InstrumentationRegistry.getInstrumentation();val raw=inst.context.assets.open("variants.json").bufferedReader().readText();check(java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray()).joinToString(""){"%02x".format(it)}=="ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b");val all=Json.decodeFromString<PracticeScene>(raw);val q=all.questions[0];val p3=q.phrasings[2];val changed=p3.copy(screen=p3.screen!!.copy(heading="tampered hidden variant"));val altered=all.copy(questions=listOf(q.copy(phrasings=q.phrasings.take(2)+changed)));val scenes=Scenes(inst.targetContext,NoSpeech());scenes.progress.use("tamper-"+UUID.randomUUID());val session=ScenePracticeSession(altered,scenes.progress);try { ui.setContent{TujiTheme{MarketPaymentTestHost(scenes,session,UiLanguage.ZhHant)}};ui.onNodeWithText("此畫面尚未開放").assertExists();ui.onNodeWithText("Scan your loyalty card or select Skip").assertDoesNotExist() } finally {ui.runOnIdle{session.end();scenes.stop()}}
++ }
++
++ @Test fun crossQuestionOldCallbacksOnReviewVariants() {
++  val inst=InstrumentationRegistry.getInstrumentation();val raw=inst.context.assets.open("variants.json").bufferedReader().readText();check(java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray()).joinToString(""){"%02x".format(it)}=="ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b");val scene=Json.decodeFromString<PracticeScene>(raw);val scenes=Scenes(inst.targetContext,NoSpeech());val account="cross-"+UUID.randomUUID();scenes.progress.use(account);var lang by mutableStateOf(UiLanguage.ZhHant);var session by mutableStateOf(ScenePracticeSession(scene,scenes.progress));ui.setContent { TujiTheme { MarketPaymentTestHost(scenes,session,lang) } }
++  fun run(version:Int,locale:UiLanguage,rows:List<List<String>>) {
++   ui.runOnIdle {session.end();scenes.progress.use(account+UUID.randomUUID().toString());scenes.progress.update { book -> book.copy(questions=scene.questions.associate { q -> q.id to QuestionProgress(stage=QuestionStage.AwaitingReview(LocalDay.of(2000,1,1)),usedPhrasingIds=q.phrasings.take(version-1).map{it.id}.toSet()) }) };session=ScenePracticeSession(scene,scenes.progress);lang=locale}
++   for(i in rows.indices) {val r=rows[i];ui.onNodeWithText(r[1]).assertExists();ui.onNodeWithText(r[3],substring=true).assertDoesNotExist();val a=ui.onNodeWithText(r[2]);val old=a.fetchSemanticsNode().config[SemanticsActions.OnClick].action!!;a.performScrollTo().performClick();ui.onNodeWithText(r[3],substring=true).assertExists();if(i<rows.lastIndex){ui.onNodeWithText("Next").performScrollTo().performClick();ui.onNodeWithText(rows[i+1][1]).assertExists();ui.runOnIdle{old()};ui.onNodeWithText(rows[i+1][3],substring=true).assertDoesNotExist()} }
++  }
++  try {
++   run(2,UiLanguage.ZhHant,listOf(listOf("loyalty","Scan loyalty card / Skip","掃描會員卡或略過","你有會員卡，想要使用。\n掃描會員卡"),listOf("bagging","Put the item in the bagging area","把商品放到裝袋區","你已掃描一件商品，畫面提示下一步。\n放入裝袋區"),listOf("unexpected","Unexpected item. Please wait for a team member.","等待店員協助","機器暫停，店員就在旁邊。\n等待店員處理"),listOf("bags","Select number of bags used","選擇已使用的袋子數量","你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子"),listOf("payment","Select how you would like to pay","選擇付款方式","商品已掃描，你想用卡付款。\n選擇卡片付款")))
++   run(3,UiLanguage.ZhHans,listOf(listOf("loyalty","Loyalty card: scan or skip","扫描会员卡或跳过","你有会员卡，想要使用。\n扫描会员卡"),listOf("bagging","Please place your item in the bagging area","把商品放到装袋区","你已扫描一件商品，画面提示下一步。\n放入装袋区"),listOf("unexpected","Please wait for staff: unexpected item in bagging area.","等待店员协助","机器暂停，店员就在旁边。\n等待店员处理"),listOf("bags","Bags used: select quantity","选择已使用的袋子数量","你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"),listOf("payment","Payment method: choose one","选择付款方式","商品已扫描，你想用卡付款。\n选择卡片付款")))
++  } finally {ui.runOnIdle{session.end();scenes.stop()}}
++ }
++
++ @Test fun tamperedVariantOrderRejected() {
++  val inst=InstrumentationRegistry.getInstrumentation();val raw=inst.context.assets.open("variants.json").bufferedReader().readText();check(java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray()).joinToString(""){"%02x".format(it)}=="ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b");val all=Json.decodeFromString<PracticeScene>(raw);val q=all.questions[0];val altered=all.copy(questions=listOf(q.copy(phrasings=listOf(q.phrasings[0],q.phrasings[2],q.phrasings[1]))));val scenes=Scenes(inst.targetContext,NoSpeech());scenes.progress.use("tamper-order-"+UUID.randomUUID());val session=ScenePracticeSession(altered,scenes.progress);try {ui.setContent{TujiTheme{MarketPaymentTestHost(scenes,session,UiLanguage.ZhHant)}};ui.onNodeWithText("此畫面尚未開放").assertExists();ui.onNodeWithText("Scan your loyalty card or select Skip").assertDoesNotExist()} finally {ui.runOnIdle{session.end();scenes.stop()}}
++ }
++
++ @Test fun tamperedScreenKindAndResponseRejected() {
++  val inst=InstrumentationRegistry.getInstrumentation();val raw=inst.context.assets.open("variants.json").bufferedReader().readText();check(java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray()).joinToString(""){"%02x".format(it)}=="ab2e29868fa768243c7b5dfe884f66762f5977c9b45b94fd23e4fa7ffc98c82b");val all=Json.decodeFromString<PracticeScene>(raw);val q=all.questions[0];val scenes=Scenes(inst.targetContext,NoSpeech());val account="tamper-shape-"+UUID.randomUUID();scenes.progress.use(account);var session by mutableStateOf(ScenePracticeSession(all.copy(questions=listOf(q.copy(kind=SceneQuestion.Kind.Listening))),scenes.progress));ui.setContent{TujiTheme{MarketPaymentTestHost(scenes,session,UiLanguage.ZhHant)}};try {ui.onNodeWithText("此畫面尚未開放").assertExists();ui.onNodeWithText("Scan your loyalty card or select Skip").assertDoesNotExist();ui.runOnIdle{session.end();scenes.progress.use(account+"-response");session=ScenePracticeSession(all.copy(questions=listOf(q.copy(response=q.response.copy(text="unreviewed spoken response")))),scenes.progress)};ui.onNodeWithText("此畫面尚未開放").assertExists();ui.onNodeWithText("Scan your loyalty card or select Skip").assertDoesNotExist()} finally {ui.runOnIdle{session.end();scenes.stop()}}
++ }
++
+ }
+\ No newline at end of file
+--- /dev/null
++++ b/app/src/androidTest/assets/variants.json
+@@ -0,0 +1,547 @@
++{
++  "access": "lifetime",
++  "audience": {
++    "also": [],
++    "primary": "travel"
++  },
++  "destination": "australia",
++  "id": "au-supermarket-self-checkout",
++  "previewPolicy": "hidden",
++  "questions": [
++    {
++      "choices": [
++        {
++          "correct": true,
++          "id": "a",
++          "text": {
++            "zh-Hans": "扫描会员卡或跳过",
++            "zh-Hant": "掃描會員卡或略過"
++          }
++        },
++        {
++          "correct": false,
++          "id": "b",
++          "text": {
++            "zh-Hans": "付款后扫描会员卡",
++            "zh-Hant": "付款後掃描會員卡"
++          }
++        },
++        {
++          "correct": false,
++          "id": "c",
++          "text": {
++            "zh-Hans": "打印会员卡或跳过",
++            "zh-Hant": "列印會員卡或略過"
++          }
++        }
++      ],
++      "explanation": {
++        "zh-Hans": "扫描会员卡或跳过；想使用会员卡时可扫描。",
++        "zh-Hant": "掃描會員卡或略過；想使用會員卡時可掃描。"
++      },
++      "goal": {
++        "zh-Hans": "你正在自助结账。",
++        "zh-Hant": "你正在自助結帳。"
++      },
++      "id": "au-supermarket-self-checkout.loyalty",
++      "kind": "screen",
++      "phrasings": [
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.loyalty.screen1",
++          "role": "first",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Scan your loyalty card or select Skip",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.loyalty.screen2",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Scan loyalty card / Skip",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.loyalty.screen3",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Loyalty card: scan or skip",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        }
++      ],
++      "response": {
++        "audio": null,
++        "presentation": "none",
++        "text": "",
++        "voice": null
++      },
++      "reviewedContext": {
++        "before": {
++          "zh-Hans": "你正在自助结账。",
++          "zh-Hant": "你正在自助結帳。"
++        },
++        "after": {
++          "zh-Hant": "你有會員卡，想要使用。\n掃描會員卡",
++          "zh-Hans": "你有会员卡，想要使用。\n扫描会员卡"
++        }
++      },
++      "wordIds": []
++    },
++    {
++      "choices": [
++        {
++          "correct": true,
++          "id": "a",
++          "text": {
++            "zh-Hans": "把商品放到装袋区",
++            "zh-Hant": "把商品放到裝袋區"
++          }
++        },
++        {
++          "correct": false,
++          "id": "b",
++          "text": {
++            "zh-Hans": "把商品放回货架",
++            "zh-Hant": "把商品放回貨架"
++          }
++        },
++        {
++          "correct": false,
++          "id": "c",
++          "text": {
++            "zh-Hans": "直接离开",
++            "zh-Hant": "直接離開"
++          }
++        }
++      ],
++      "explanation": {
++        "zh-Hans": "把商品放到装袋区。",
++        "zh-Hant": "把商品放到裝袋區。"
++      },
++      "goal": {
++        "zh-Hans": "你正在自助结账。",
++        "zh-Hant": "你正在自助結帳。"
++      },
++      "id": "au-supermarket-self-checkout.bagging",
++      "kind": "screen",
++      "phrasings": [
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.bagging.screen1",
++          "role": "first",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Place item in bagging area",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.bagging.screen2",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Put the item in the bagging area",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.bagging.screen3",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Please place your item in the bagging area",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        }
++      ],
++      "response": {
++        "audio": null,
++        "presentation": "none",
++        "text": "",
++        "voice": null
++      },
++      "reviewedContext": {
++        "before": {
++          "zh-Hans": "你正在自助结账。",
++          "zh-Hant": "你正在自助結帳。"
++        },
++        "after": {
++          "zh-Hant": "你已掃描一件商品，畫面提示下一步。\n放入裝袋區",
++          "zh-Hans": "你已扫描一件商品，画面提示下一步。\n放入装袋区"
++        }
++      },
++      "wordIds": []
++    },
++    {
++      "choices": [
++        {
++          "correct": true,
++          "id": "a",
++          "text": {
++            "zh-Hans": "等待店员协助",
++            "zh-Hant": "等待店員協助"
++          }
++        },
++        {
++          "correct": false,
++          "id": "b",
++          "text": {
++            "zh-Hans": "自行取消所有商品",
++            "zh-Hant": "自行取消所有商品"
++          }
++        },
++        {
++          "correct": false,
++          "id": "c",
++          "text": {
++            "zh-Hans": "直接付款离开",
++            "zh-Hant": "直接付款離開"
++          }
++        }
++      ],
++      "explanation": {
++        "zh-Hans": "等待店员协助。",
++        "zh-Hant": "等待店員協助。"
++      },
++      "goal": {
++        "zh-Hans": "你正在自助结账。",
++        "zh-Hant": "你正在自助結帳。"
++      },
++      "id": "au-supermarket-self-checkout.unexpected",
++      "kind": "screen",
++      "phrasings": [
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.unexpected.screen1",
++          "role": "first",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Unexpected item in bagging area. Please wait for assistance.",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.unexpected.screen2",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Unexpected item. Please wait for a team member.",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.unexpected.screen3",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Please wait for staff: unexpected item in bagging area.",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        }
++      ],
++      "response": {
++        "audio": null,
++        "presentation": "none",
++        "text": "",
++        "voice": null
++      },
++      "reviewedContext": {
++        "before": {
++          "zh-Hans": "你正在自助结账。",
++          "zh-Hant": "你正在自助結帳。"
++        },
++        "after": {
++          "zh-Hant": "機器暫停，店員就在旁邊。\n等待店員處理",
++          "zh-Hans": "机器暂停，店员就在旁边。\n等待店员处理"
++        }
++      },
++      "wordIds": []
++    },
++    {
++      "choices": [
++        {
++          "correct": true,
++          "id": "a",
++          "text": {
++            "zh-Hans": "选择已使用的袋子数量",
++            "zh-Hant": "選擇已使用的袋子數量"
++          }
++        },
++        {
++          "correct": false,
++          "id": "b",
++          "text": {
++            "zh-Hans": "选择要购买的商品数量",
++            "zh-Hant": "選擇要購買的商品數量"
++          }
++        },
++        {
++          "correct": false,
++          "id": "c",
++          "text": {
++            "zh-Hans": "选择每个袋子的价格",
++            "zh-Hant": "選擇每個袋子的價格"
++          }
++        }
++      ],
++      "explanation": {
++        "zh-Hans": "画面询问已使用的袋子数量；例如本次没有使用袋子，可以选 0。",
++        "zh-Hant": "畫面詢問已使用的袋子數量；例如本次沒有使用袋子，可以選 0。"
++      },
++      "goal": {
++        "zh-Hans": "你正在自助结账。",
++        "zh-Hant": "你正在自助結帳。"
++      },
++      "id": "au-supermarket-self-checkout.bags",
++      "kind": "screen",
++      "phrasings": [
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.bags.screen1",
++          "role": "first",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "How many bags did you use?",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.bags.screen2",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Select number of bags used",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.bags.screen3",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Bags used: select quantity",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        }
++      ],
++      "response": {
++        "audio": null,
++        "presentation": "none",
++        "text": "",
++        "voice": null
++      },
++      "reviewedContext": {
++        "before": {
++          "zh-Hans": "你正在自助结账。",
++          "zh-Hant": "你正在自助結帳。"
++        },
++        "after": {
++          "zh-Hant": "你正在自助結帳。\n答後示例：若沒有使用袋子，選擇 0 個袋子",
++          "zh-Hans": "你正在自助结账。\n答后示例：若没有使用袋子，选择 0 个袋子"
++        }
++      },
++      "wordIds": []
++    },
++    {
++      "choices": [
++        {
++          "correct": true,
++          "id": "a",
++          "text": {
++            "zh-Hans": "选择付款方式",
++            "zh-Hant": "選擇付款方式"
++          }
++        },
++        {
++          "correct": false,
++          "id": "b",
++          "text": {
++            "zh-Hans": "确认付款已完成",
++            "zh-Hant": "確認付款已完成"
++          }
++        },
++        {
++          "correct": false,
++          "id": "c",
++          "text": {
++            "zh-Hans": "输入银行卡密码",
++            "zh-Hant": "輸入卡片密碼"
++          }
++        }
++      ],
++      "explanation": {
++        "zh-Hans": "画面要求选择付款方式；想用卡可选 Card。",
++        "zh-Hant": "畫面要求選擇付款方式；想用卡可選 Card。"
++      },
++      "goal": {
++        "zh-Hans": "你正在自助结账。",
++        "zh-Hant": "你正在自助結帳。"
++      },
++      "id": "au-supermarket-self-checkout.payment",
++      "kind": "screen",
++      "phrasings": [
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.payment.screen1",
++          "role": "first",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Choose a payment method",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.payment.screen2",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Select how you would like to pay",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        },
++        {
++          "ambience": false,
++          "audio": null,
++          "id": "au-supermarket-self-checkout.payment.screen3",
++          "role": "review",
++          "screen": {
++            "buttons": [],
++            "detail": null,
++            "heading": "Payment method: choose one",
++            "interaction": "read-only"
++          },
++          "speaker": "screen",
++          "speed": "normal",
++          "text": null,
++          "voice": null
++        }
++      ],
++      "response": {
++        "audio": null,
++        "presentation": "none",
++        "text": "",
++        "voice": null
++      },
++      "reviewedContext": {
++        "before": {
++          "zh-Hans": "你正在自助结账。",
++          "zh-Hant": "你正在自助結帳。"
++        },
++        "after": {
++          "zh-Hant": "商品已掃描，你想用卡付款。\n選擇卡片付款",
++          "zh-Hans": "商品已扫描，你想用卡付款。\n选择卡片付款"
++        }
++      },
++      "wordIds": []
++    }
++  ],
++  "revision": 1,
++  "schemaVersion": 5,
++  "summary": {
++    "zh-Hans": "待审候选",
++    "zh-Hant": "待審候選"
++  },
++  "title": {
++    "zh-Hans": "超市自助結帳",
++    "zh-Hant": "超市自助結帳"
++  }
++}

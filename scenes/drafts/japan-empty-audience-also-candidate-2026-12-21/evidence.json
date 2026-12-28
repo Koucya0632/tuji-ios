@@ -1,0 +1,128 @@
+{
+  "status": "pending-independent-review-not-published",
+  "request_sha256": "82b4b10d16043c3868ac5d08cf66ca931ec3e8decd3368e92b8f184756e8bbdd",
+  "scenes": [
+    {
+      "scene": "university-class",
+      "source_sha256": "80f180642ab17bfe0344813b5375c70c3e5ad8fb4b0ab75eadb3ee7d712cab5c",
+      "candidate_sha256": "ab3c4fe5afb3602c80cbed8124fe5481687c921208438e1fc4a62f79ee80be40",
+      "request_row": "| `university-class` | 上課時老師的指示 | — | 學生 ／ 老師 | 點名、講義往後傳、翻到第幾頁、分組或兩人一組、報告期限與在哪個系統交、問題課後再問 | 大學課堂，老師正常語速。引用 `campus`。 |",
+      "audience_before": {
+        "also": null,
+        "primary": "student"
+      },
+      "audience_after": {
+        "also": [],
+        "primary": "student"
+      },
+      "access": "free",
+      "schemaVersion": 4,
+      "audio_hashes": {
+        "university-class.handouts.p1.mp3": "93d0bace95980adfde5e718fc4bf72ad916f8fd10db467ad26e30ed3fb53981c",
+        "university-class.handouts.p2.mp3": "0809d6fbf994cb73b7d75ad919994db16e8bb7bedea6e79b7be96a3eb3f34f08",
+        "university-class.handouts.p3.mp3": "1d4fc11e50d30184179c014dad16e66f4cf9096b7ffe45863e1cffa3d148b446",
+        "university-class.page.draft-p1.mp3": "b24599598bdd47c9db8f0f8540159fa97af6bc9aca4232e34e4d128a3695f72c",
+        "university-class.page.draft-p2.mp3": "91ac31682d6b9faff7fa855164ef9c98f70fa1ab778862adc2f9600f43e2cd67",
+        "university-class.page.draft-p3.mp3": "c649f94e71d210cfbf041be128bbda73cc0470c6a6fa7a4d429cccf49c238ebf",
+        "university-class.pairs.draft-p1.mp3": "9dbd029fbf0c547dce2773457843450a8b6405e8971367655a2f0b9c105ca493",
+        "university-class.pairs.draft-p2.mp3": "990f78709cae919c0554f30bf790ba07571257a08ccd4b6791420420dc74d8dd",
+        "university-class.pairs.draft-p3.mp3": "7f46432cc3d8af88d5d24da247373be16856d465300e9cbae800b541f9e9d72d",
+        "university-class.questions.draft-p1.mp3": "dae762f80dea15e21f394b86232b686c116f4134fbc95bd4e613c8a58b5dd066",
+        "university-class.questions.draft-p2.mp3": "a6c2332c3f0c75b140f9ea82728092787b641640a99ddafb876b2c9999e40dd9",
+        "university-class.questions.draft-p3.mp3": "e6df29b465fd88ac934c11f76035dea459b0300f02bc95166093e9603a153096",
+        "university-class.questions.response.mp3": "37df284abb88e89e15b3680f2ff31338fdcb35aca60f023cf534e93fe67c658f",
+        "university-class.roll-call.draft-p1.mp3": "71663369420cf7f3d9465c128800641bf6eff56efa67ceb6c9b28c83ebaba0fb",
+        "university-class.roll-call.draft-p2.mp3": "e3f2f037083576669c49836d03a1d28adbcba3c6927b82299aad1b4c253935e8",
+        "university-class.roll-call.draft-p3.mp3": "50f67e441aeabec3edb9e32d4b7cd2dfbec51ab8608491fcdb0b92e29f3ab0cc",
+        "university-class.roll-call.response.mp3": "3b90e952800f045845f491f420f957a93eb02ccf2ef28ab51c6c5b7e4634c7bf",
+        "university-class.submission.draft-p1.mp3": "99d5ca653e8faedecba745b582ab4532237c543ba5184dc45104b643b15e1789",
+        "university-class.submission.draft-p2.mp3": "23638d5e999d84ea97dd3a0233346ff8ad931b5bcf0dad352c0030c4bf7e2d18",
+        "university-class.submission.draft-p3.mp3": "81b39d0b892d9af5d1ba8ffccc2c9d893e5915001b6f6d79f3afdaaec6a91877",
+        "university-class.submission.response.mp3": "4b3f228f53684d9abba5b684b04814a0602a04cf4504814c0deab249a0b513eb"
+      }
+    },
+    {
+      "scene": "university-international-office",
+      "source_sha256": "45498c4fb545fd9e11d7abfac40571f753aea63e40e6c33f4b313907c68509d8",
+      "candidate_sha256": "d5662713816a003f7631e82abffb72b1a1280a9edd12fb734678717e139b553c",
+      "request_row": "| `university-international-office` | 大學留學生窗口報到 ★ | — | 學生 ／ 留學生窗口 | 在留卡影本、學生證照片、登記住址、健康保險加入確認、學生保險、說明會時間 | 虛構大學。引用 `campus`、`identity-documents`。 |",
+      "audience_before": {
+        "also": null,
+        "primary": "student"
+      },
+      "audience_after": {
+        "also": [],
+        "primary": "student"
+      },
+      "access": "free",
+      "schemaVersion": 3,
+      "audio_hashes": {
+        "university-international-office.address.p1.mp3": "365e168460567194b4ae02d1763924c357ee7a7bde5764c664372c98e0d7a938",
+        "university-international-office.address.p2.mp3": "d4547f709cba39d3df9f92037fbb5df6da59a30877f55b771f11eed2be1d44f6",
+        "university-international-office.address.p3.mp3": "16f5b2c74af123148363adf4b86f55930a624c9339d35aa891aefede7ab2f506",
+        "university-international-office.health-insurance.p1.mp3": "35d5c6934f14491a215c2104e27c2a650e1010700bb0128626c1395f00790edc",
+        "university-international-office.health-insurance.p2.mp3": "6365be3bb9e3f6dac6ff9e6fd01d9ddd7ebc4f0a78af6447d8c979852291f495",
+        "university-international-office.health-insurance.p3.mp3": "e89b1a141d7c826901bd5e8e71def26596a8bbdb59d938669a96121b032c5b8e",
+        "university-international-office.health-insurance.response.mp3": "89801dab53b6b069ef6b56ae6e2c2aba085b1f6ca3797f68997e981e1f2feffd",
+        "university-international-office.orientation.draft-p1.mp3": "12b4eb4b2f69774a482569e3add8e2a4e04a0c249f7bae73c72225d33777315d",
+        "university-international-office.orientation.draft-p2.mp3": "4fe7a45d8b27a66f1a82f9990810eab3cb7609b2a46ffabb7d297dbb452d2536",
+        "university-international-office.orientation.draft-p3.mp3": "f13153bf67288d7289f27a01eaa974deff49b41da2afd6638ed32f492bfd0a86",
+        "university-international-office.orientation.response.mp3": "1ef2fb9ca15c5e0209946208c93a6a32648e2762d80db17c352b017eaf69deba",
+        "university-international-office.photo.draft-p1.mp3": "e90a906c044f63d68ee97855baf1352d23b5ce667c7bdc36544e555d4d1cf5fa",
+        "university-international-office.photo.draft-p2.mp3": "c3c76bc17bc630d232f27a839fa3b1a68cf0a26eac4503612108a23decc80db4",
+        "university-international-office.photo.draft-p3.mp3": "a6833f765064ede25fb0fd061055ea0e5b444d320d6d8f238a467eb0c9538e14",
+        "university-international-office.photo.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+        "university-international-office.residence-copy.draft-p1.mp3": "52c2ae4b67c67b49bdf17a554e564ba826705700a29656000b3c7c02da4bce2f",
+        "university-international-office.residence-copy.draft-p2.mp3": "1ac4d598a44425507c48b9cf5f4df72a093f9e72011de5c4c54b2ce64c215efa",
+        "university-international-office.residence-copy.p3.mp3": "a1311b2908ca1010d9ac3dfdcf74e6b8e19d9decc0a56f4ea1c44f1d0b68693d",
+        "university-international-office.residence-copy.response.mp3": "7c99bac01793009e938bed5d63093144da36ec511003523fab2c190a39959549",
+        "university-international-office.student-insurance.p1.mp3": "05908795ff3fafc734946e394163d3243a683a953e2fa7bca4561650da1b94ff",
+        "university-international-office.student-insurance.p2.mp3": "0223e6ec6fa4e7c853c7bf5853f2b3b33b89d2b835000b88dda2aae48ff20415",
+        "university-international-office.student-insurance.p3.mp3": "d9abbc4ce1d017d3bf4963515eef5a12625596b3943c90aa5727ab5509f46041",
+        "university-international-office.student-insurance.response.mp3": "a644b3da9b0ba7aaa1df4ca3cde18abce3b8f6c0f50a9224ffd5388744f7c4fc"
+      }
+    },
+    {
+      "scene": "resort-housekeeping-shift",
+      "source_sha256": "1ea69a629ddfaac7b94c57077e56654e8638f4590ac8e2c75394e77299835cab",
+      "candidate_sha256": "b026fd752dc5094425c565f8c88eaf17e5b04719ca6bc277a1c8d2dad82a5790",
+      "request_row": "| `resort-housekeeping-shift` | 度假村旅館房務（店員） | — | 房務員 ／ 主管、房客 | 主管：先打掃退房的房間、續住的房間簡單整理、補備品、鋪被褥；房客：再一條毛巾、大浴場開到幾點 | |",
+      "audience_before": {
+        "also": null,
+        "primary": "working-holiday"
+      },
+      "audience_after": {
+        "also": [],
+        "primary": "working-holiday"
+      },
+      "access": "lifetime",
+      "schemaVersion": 4,
+      "audio_hashes": {
+        "resort-housekeeping-shift.bath.draft-p1.mp3": "23f1e756d6c43460ea845037a559facc4b539bd82e59a5b52e27e3fccbde2d49",
+        "resort-housekeeping-shift.bath.draft-p2.mp3": "86d12f3ebe131dd96f7abc81258acf05f648f2b4ae081dfea9b0eb34e0eebfea",
+        "resort-housekeeping-shift.bath.draft-p3.mp3": "3501561994bf0e462def54d50ebe203249737e16662370a72f53fe5e864e33e7",
+        "resort-housekeeping-shift.bath.response.mp3": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+        "resort-housekeeping-shift.checkout.draft-p1.mp3": "fcfe640a175dfe649e8b2f43e22f3445dafe691cc18bd53fcf96628c2ddb41b1",
+        "resort-housekeeping-shift.checkout.draft-p2.mp3": "4388a56f36e585e8fff4354a2f097db287af621298991e3e48db3c833b6c0ab8",
+        "resort-housekeeping-shift.checkout.draft-p3.mp3": "2c8cb01faa50e9f7205970faa26a8e57db23f284c2381fb131166a038fa28b51",
+        "resort-housekeeping-shift.checkout.response.mp3": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+        "resort-housekeeping-shift.futon.draft-p1.mp3": "01583f30c3bdf4e879d80cf0c7b7c320807be051167d653ffe672cc7da14b721",
+        "resort-housekeeping-shift.futon.draft-p2.mp3": "51928c4904a2e44906cda8202c8e2433e2fbc610f25d0c857986be4a35d925f0",
+        "resort-housekeeping-shift.futon.draft-p3.mp3": "c519d23a8e1db6f7b5444f563bf974e561eaab34355d036ea1cb2f4d92cb756d",
+        "resort-housekeeping-shift.futon.response.mp3": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+        "resort-housekeeping-shift.stayover.draft-p1.mp3": "f213e626df0bd4d5b87f721564c1603d69ae2715fbe92458a64c0c004da8d211",
+        "resort-housekeeping-shift.stayover.draft-p2.mp3": "16bbea6a092874cf6e0b0d9eb6e92c9210bfec7f868705c9d08f22696174a80a",
+        "resort-housekeeping-shift.stayover.draft-p3.mp3": "19df0dec96d3a72e021e2ff0cbb4ca94ec027b5c74e873098e425d3efd9a5241",
+        "resort-housekeeping-shift.stayover.response.mp3": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+        "resort-housekeeping-shift.supplies.draft-p1.mp3": "4ce74b7364af6298d307a8a0b1b72a7575355efbccbc6ef9a4fa196b103a84db",
+        "resort-housekeeping-shift.supplies.draft-p2.mp3": "6692492421b97e800f8c0c6cc87a22a4deab544866f0a6032402bab917eb9871",
+        "resort-housekeeping-shift.supplies.draft-p3.mp3": "21e891e220aa0f23ef95d7da68da00ebe2a9e0c82ac6b3a2bffc56d36dc820c3",
+        "resort-housekeeping-shift.supplies.response.mp3": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+        "resort-housekeeping-shift.towel.draft-p1.mp3": "77cdd9fb5a9323d3c6e47856310d999733290b904a50d95ed8cb88a7429a2a81",
+        "resort-housekeeping-shift.towel.draft-p2.mp3": "0b798f6b133fb2bbc212ef28e91e79d2d4f3d5cbb5edde6812e65fef22cecf8e",
+        "resort-housekeeping-shift.towel.draft-p3.mp3": "68cc0e643a8c604ea227ca7f6ed29420f7c2f3d8752d771e7bf3be3fe0e0d9f2",
+        "resort-housekeeping-shift.towel.response.mp3": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4"
+      }
+    }
+  ]
+}

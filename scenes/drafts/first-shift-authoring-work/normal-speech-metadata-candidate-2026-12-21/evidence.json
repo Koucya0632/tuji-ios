@@ -1,0 +1,169 @@
+{
+  "status": "pending-independent-review-not-published",
+  "source_scene_sha256": "d7dfffc985f57c77202bc06f07dade7310cd7c0fc11c55371c38006315bf8d91",
+  "source_sidecar_sha256": "7c5c765304352150a8e781d7f9f73d672cbaded24bc66c5be06eff94c7a79e70",
+  "records": [
+    {
+      "question_id": "first-shift.observe",
+      "question_version": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+      "receipt": {
+        "question_id": "first-shift.observe",
+        "version_sha256": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+        "source_version": "69908d6955849a6fa0ed49f8d833403695a27aa44f7704940087c12b6675a87c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:19.660Z"
+      },
+      "prompt_id": "first-shift.observe.p1",
+      "text": "最初は横で見ていてください。",
+      "role": "first",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "first-shift.observe.p1.mp3",
+      "audio_sha256": "783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619",
+      "source_prompt": {
+        "ambience_path": null,
+        "ambience_required": false,
+        "audio_path": "audio-draft-v1/first-shift.observe.p1.mp3",
+        "audio_sha256": "783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619",
+        "id": "first-shift.observe.p1",
+        "role": "first",
+        "speech_rate": "normal",
+        "text": "最初は横で見ていてください。",
+        "voice_locale": "ja-JP"
+      },
+      "change": {
+        "speed": "normal",
+        "ambience": false
+      }
+    },
+    {
+      "question_id": "first-shift.observe",
+      "question_version": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+      "receipt": {
+        "question_id": "first-shift.observe",
+        "version_sha256": "a97ee64c99a715ee96a1ac1852ed7b80c504b397e76ed3035c870d7dfdcced02",
+        "source_version": "69908d6955849a6fa0ed49f8d833403695a27aa44f7704940087c12b6675a87c",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:19.660Z"
+      },
+      "prompt_id": "first-shift.observe.p2",
+      "text": "まずは隣でやり方を見てください。",
+      "role": "review",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "first-shift.observe.p2.mp3",
+      "audio_sha256": "6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206",
+      "source_prompt": {
+        "ambience_path": null,
+        "ambience_required": false,
+        "audio_path": "audio-draft-v1/first-shift.observe.p2.mp3",
+        "audio_sha256": "6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206",
+        "id": "first-shift.observe.p2",
+        "role": "review",
+        "speech_rate": "normal",
+        "text": "まずは隣でやり方を見てください。",
+        "voice_locale": "ja-JP"
+      },
+      "change": {
+        "speed": "normal",
+        "ambience": false
+      }
+    },
+    {
+      "question_id": "first-shift.ask",
+      "question_version": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+      "receipt": {
+        "question_id": "first-shift.ask",
+        "version_sha256": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+        "source_version": "6d973fb91e5a028f25cd8263a61d2bfa79644275db18143b6da27738ee7aa14e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:29.376Z"
+      },
+      "prompt_id": "first-shift.ask.p1",
+      "text": "分からないことは田中さんに聞いてください。",
+      "role": "first",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "first-shift.ask.p1.mp3",
+      "audio_sha256": "78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f",
+      "source_prompt": {
+        "ambience_path": null,
+        "ambience_required": false,
+        "audio_path": "audio-draft-v1/first-shift.ask.p1.mp3",
+        "audio_sha256": "78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f",
+        "id": "first-shift.ask.p1",
+        "role": "first",
+        "speech_rate": "normal",
+        "text": "分からないことは田中さんに聞いてください。",
+        "voice_locale": "ja-JP"
+      },
+      "change": {
+        "speed": "normal",
+        "ambience": false
+      }
+    },
+    {
+      "question_id": "first-shift.ask",
+      "question_version": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+      "receipt": {
+        "question_id": "first-shift.ask",
+        "version_sha256": "cc8f980746c315b214deb7f877b2c670d90bac5f4436b73e825d2e99e0bbc889",
+        "source_version": "6d973fb91e5a028f25cd8263a61d2bfa79644275db18143b6da27738ee7aa14e",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:17:29.376Z"
+      },
+      "prompt_id": "first-shift.ask.p2",
+      "text": "分からないことは田中さんに聞いてね。",
+      "role": "review",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio": "first-shift.ask.p2.mp3",
+      "audio_sha256": "b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c",
+      "source_prompt": {
+        "ambience_path": null,
+        "ambience_required": false,
+        "audio_path": "audio-draft-v3-overrides/first-shift.ask.p2.mp3",
+        "audio_sha256": "b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c",
+        "id": "first-shift.ask.p2",
+        "role": "review",
+        "speech_rate": "normal",
+        "text": "分からないことは田中さんに聞いてね。",
+        "voice_locale": "ja-JP"
+      },
+      "change": {
+        "speed": "normal",
+        "ambience": false
+      }
+    }
+  ],
+  "all_referenced_audio_sha256": {
+    "first-shift.ask.p1.mp3": "78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f",
+    "first-shift.ask.p2.mp3": "b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c",
+    "first-shift.ask.p3.mp3": "f28482c219599fbb451e2446d9763746936ae1cdc72a6a8427e3c36eabfb0876",
+    "first-shift.ask.response.mp3": "946dc50efeae6fc9d87c444ad0fed96fd61f82514836ea94314094bfcf1ceb33",
+    "first-shift.break.p1.mp3": "c5501678282342cb3ddbd91c5a97fe3a8dc048fad7b6148b3884bb8b2e205a1c",
+    "first-shift.break.p2.mp3": "19756133e4fa3002d204f4f0322f1fbe0acabd8abaab50d7c16752c648e84939",
+    "first-shift.break.p3.mp3": "8ee0388de4505f0591e008ccd9781daa096ec7028760a53377bf38eaeb05db13",
+    "first-shift.break.response.mp3": "8d5d26de541728b9ec045fbf79b2b743a7350464d4f9fbff2f5b10907f494418",
+    "first-shift.clockin.p1.mp3": "338891c0e5c8c3b40357fc5a4d5ea3011d4c302f8703b4223531b23e7b553e7f",
+    "first-shift.clockin.p2.mp3": "4df2fee08d7175245f493d6e806d2cdddefbc83ca8d44edafdc2604f3917cbce",
+    "first-shift.clockin.p3.mp3": "0789fc4b38a42bebf1b0aadf558ef0360a6ea762cbf3df2a7a736dd9ce25f7eb",
+    "first-shift.clockin.response.mp3": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+    "first-shift.leaving.p1.mp3": "7f03bb7e46b147124f755d95b12e40e542cd2a5556b3f0efdf9a6edd2a5e9257",
+    "first-shift.leaving.p2.mp3": "d64662a8f000a1a5737723f62604e35ca7376b256cd57c61f0a2e0f4ef6231a3",
+    "first-shift.leaving.p3.mp3": "76f4ac3c0f0be47eed3108cb52f4d73fb95c8b9cc3e923f4d3c4822d6440bcf7",
+    "first-shift.leaving.response.mp3": "4354eaabf42c1c364ae73898ba865c834cf68cab8c16d3ebb7b6648a27aebf47",
+    "first-shift.locker.p1.mp3": "b3dd172190e827a4bf20bf30a0d68cf094b9bf07ad18c0d4e6364ee26d89a8f8",
+    "first-shift.locker.p2.mp3": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5",
+    "first-shift.locker.p3.mp3": "48584e875f1c58aaec46ac711fe41fc1d2e009afd17992d3de38ba8150ee9560",
+    "first-shift.locker.response.mp3": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+    "first-shift.observe.p1.mp3": "783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619",
+    "first-shift.observe.p2.mp3": "6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206",
+    "first-shift.observe.p3.mp3": "3ead901320a7e5b5b5a0c32c5ddcdb2a9031bdc6d236629659df3830fe0c6324",
+    "first-shift.observe.response.mp3": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+    "first-shift.uniform.p1.mp3": "e2a8ef482c80f3d926d0b132c40b8c1cdd0a9716adf71cbaf4049e0cccd8c0bc",
+    "first-shift.uniform.p2.mp3": "ae73a2463f55494ad17bc64ae298d406d3b5a71fb73f4e43cb8311a4b1de28aa",
+    "first-shift.uniform.p3.mp3": "8b8f0eb7bab8eadef31531dbeed0fade73cfc506272476bc5e1a04ca25046aa4",
+    "first-shift.uniform.response.mp3": "b2725148526709f7fcdf87f8344e42727f1204376819976068557156737c51fb"
+  }
+}

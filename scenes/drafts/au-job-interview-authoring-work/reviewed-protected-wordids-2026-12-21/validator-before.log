@@ -1,0 +1,5 @@
+exit 1
+au-job-interview.availability: wordIds must be an array
+au-job-interview.weekend: wordIds must be an array
+au-job-interview.work-rights: wordIds must be an array
+au-job-interview.start-date: wordIds must be an array

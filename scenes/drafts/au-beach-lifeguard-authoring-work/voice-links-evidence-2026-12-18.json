@@ -1,0 +1,96 @@
+{
+  "releaseable": false,
+  "before_sha256": "3ff04213e081aed7fc6f653283b7d6624be7cef1ef3dfa6d6b40c16dd4757eb5",
+  "after_sha256": "ea60857a5b763b889a9ad6b3bf1dbdb4fb400db5e9292456032c8c2fa1fea077",
+  "v1_manifest_sha256": "f4856579d0dee1c95443beab7a31caaa5eadb8ac536b31b4b24b04c8a870608c",
+  "v2_manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+  "normalized_sha256": "06eaefe86f068241063fe859af9754a9df3064b1612c6263d3b72e9622959a03",
+  "audio_evidence_sha256": "32201e0c5760d7085212ab3d6cf28d82d8b623db983ba33b1badd24f43ab157a",
+  "entries": [
+    {
+      "id": "au-beach-lifeguard.between-flags.p1",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566",
+      "source_file": "dry/au-beach-lifeguard.between-flags-p1.mp3",
+      "v1_source_sha256": "e29ff224a663e9e7a8fc6a06780e68f4e85fdf947bc543a2215264e9d2f2d566"
+    },
+    {
+      "id": "au-beach-lifeguard.between-flags.p2",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "040156716434e6f2f1db69e9cf87c8375d9f29a93efbc0d441e9ea0cb8861fb3",
+      "source_file": "dry/au-beach-lifeguard.between-flags-p2.mp3",
+      "v1_source_sha256": "0ab5599fe11b0c768e74f8d7dba0b11e57f2cc439028c8562847f4a8ad6cbb8d"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.p1",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "95fa4eaa1fc0b6a484cc1eedebb480201b6b00c47ae9ba5f50cef166fb66a412",
+      "source_file": "dry/au-beach-lifeguard.rip-warning-p1.mp3",
+      "v1_source_sha256": "d3a687aaa7bb0e7924b088d9010d62a2d76df611d4d78b715a19b1a9754d0734"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.p2",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "c6d21c65ecde28e35ad36f34692974a1e63a2ebef2f5a05ac3761497b7cde538",
+      "source_file": "dry/au-beach-lifeguard.rip-warning-p2.mp3",
+      "v1_source_sha256": "1adc7f4b147b72187b8300c9faa1689f7be40db0559cfcd1061de38b0be3ad4e"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.p1",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3",
+      "source_file": "dry/au-beach-lifeguard.closed-p1.mp3",
+      "v1_source_sha256": "c45cf2dae99f19400c8182192f6639d82d490d0b4ec46e5b59a97d04dd822fe3"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.p2",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "7ee7bf2333095bd1a49a136ac45231347833533eb1bfa019c66a0e25009a3ed2",
+      "source_file": "dry/au-beach-lifeguard.closed-p2.mp3",
+      "v1_source_sha256": "37c9c354470aa26d87e27bfc48c28d708c158bdbcc3f1bd60374359f61383c75"
+    },
+    {
+      "id": "au-beach-lifeguard.help.p1",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "a61c7a116455c5a9fac2aaa82ed036910e7beca22aa45cefc672a8f337b2f8b1",
+      "source_file": "dry/au-beach-lifeguard.help-p1.mp3",
+      "v1_source_sha256": "250263a3f7d27727219168d78947db0514bcc48fe2a2668f0a57f1d10dfc9210"
+    },
+    {
+      "id": "au-beach-lifeguard.help.p2",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "c3eca072a5fa3e8b523a07934ea9cfe514495d0f54767ad44889e3e599499f0c",
+      "source_file": "dry/au-beach-lifeguard.help-p2.mp3",
+      "v1_source_sha256": "223d98202c59b5afe0d6485eb75d119d8c68cba445d3a82883601036004cb9dd"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.p1",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "81dac72c385b7b4604fd29134961b589a7abe3a3ec0b143bea74a391e08718e6",
+      "source_file": "dry/au-beach-lifeguard.return-flags-p1.mp3",
+      "v1_source_sha256": "e135f87fd536661f518d604eb4ad4bb5af2179a90dd64d8b18eef4a6f3e12010"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.p2",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "4a2d44ec35278773b60342ba9dfd5738492e4de687faa6c13496a51e49244584",
+      "source_file": "dry/au-beach-lifeguard.return-flags-p2.mp3",
+      "v1_source_sha256": "658446ad11f523c655b32740e770a1a23c99eb314a73b617d79a65dcb828faa4"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.p1",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7",
+      "source_file": "dry/au-beach-lifeguard.safety-signs-p1.mp3",
+      "v1_source_sha256": "8a9926eaadc927aa884b8f057c8c3fd9e86673b453f374c1d6586edadcb4cda7"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.p2",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927",
+      "source_file": "dry/au-beach-lifeguard.safety-signs-p2.mp3",
+      "v1_source_sha256": "1f1eb8bf36053212095f14844ce8dc9751072d23efbcb3656d7f5b70994d3927"
+    }
+  ],
+  "scope": "voice from fixed v2 TTS manifest; new working IDs are proposals, not verified historic ID or progress compatibility; no speaker, role, p3, acceptance, safety UI, rights or listening claim"
+}

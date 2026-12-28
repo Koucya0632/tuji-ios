@@ -1,0 +1,1828 @@
+{
+  "integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+  "realistic_source_sha256": "9a69549d36ef4f36d8d62bed3563ef939c6f4b846d5e78b09d3ac2c6230e67c4",
+  "original_receipt_sha256": "40e57e89305d204bedc8c8fb1f86f730e2fc67fb3697f3b945dd2e9cba7a9f21",
+  "candidate_sha256": "f86ed1fb708374defb54c6b013831398f433df681a5151997a660a0ada66bcaf",
+  "normalized_working_sha256": "b615c3f7a2ad35792ea44bc450bb36a597540c55493d06b59be557e2333abd25",
+  "normalized_working_text": "# 澳洲大學 tutorial：結構化內容工作稿\n\n**不可執行、尚未發布；含答案，非盲測。** 這是人工可編輯的六題歸一稿，根據已採用整合內容與同版日文字幕收件；不是 schema 3 場面。角色 tutor、答後動作與顯示時序不得被省略。未採用標題／摘要不在此自選。\n\n場景：虛構雪梨 Harbour Valley University，學生聽 tutor 的課堂指示；免費。三人組包含本人；期限及 portal 為本例，不推所有課程規則。來源內部前提：免費，無加標。虛構 Harbour Valley University 的 tutorial，tutor 指示學生完成活動；01 的三人含本人，04 的虛構截止時間是 星期五下午 5 時（雪梨當地時間），06 的使用者名為 Lin；portal、課程、日期均虛構。en-AU；試聽聲音與產製狀態見 素材核對（來源內部路徑 `assets/README.md`，非本草稿連結）；母語審聽待完成。每題人物為 tutor，第三版本疊教室背景。圖鑑 C 批 student portal 為候選依賴，詞條 ID 與澳洲圖片判定待查。\n\n來源固定：整合 v2 SHA `b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a`；欄位交接 SHA `20017fbdd526c2da87d00e3b84ea75cb0172d9c8075de311b2e0f46e47137b90`；日文字幕候選 SHA `48b0c8d194e821b8e35028d866dea47b9fb01edb56d176f2ec6afb6848927063`，19 份收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。原始用戶決定以對應題版及語言為限，日文字幕需答後且音畫對齊後才考慮顯示；不得因此推定音訊新獲採用、已聽審或 UI 接線。\n\n## au-tutorial.tutorial-01\n\n- 說話者：tutor（來源角色；正式 enum 映射未決）。\n- 情境（內部）：分三人一組\n- 題前繁中：你在教室、未分組\n- 題前簡中：你在教室，还没有分组。\n- 題前日文：來源無已採用欄位，待審；不得從字幕推導。\n- 正選 ID：`a`。\n\n| ID | 繁中選項 | 簡中選項 |\n| --- | --- | --- |\n| a | 與另外兩人組隊 | 与另外两人组队 |\n| b | 與另外三人組隊 | 与另外三人组队 |\n| c | 一個人做 | 一个人做 |\n\n三問法（英語；日文是該音軌後顯字幕，非題前）：\n\n- au-tutorial.tutorial-01.p1：Get into groups of three. ／ 日文：3人組になってください。；音檔 SHA `147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc`。\n- au-tutorial.tutorial-01.p2：Please form groups of three. ／ 日文：3人組を作ってください。；音檔 SHA `9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878`。\n- au-tutorial.tutorial-01.p3：Work in groups of three, please. ／ 日文：3人組で取り組んでください。；音檔 SHA `98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59`。\n\n- 答後繁中：請與另外兩人組成三人一組。\n- 答後簡中：与另外两人组成三人一组。\n- 答後動作三語（交接候選，顯示與實作待驗）：{\"ja\": \"他の2人とグループを作る｜3人1組。\", \"zh-Hans\": \"与两人组队｜每组三人。\", \"zh-Hant\": \"與兩人組隊｜每組三人。\"}\n- 口語回應：來源為 null；不得補造。\n- 答後狀態（內部，不代表真實事件）：三人示意組成一組\n- 圖鑑：no_suitable_confirmed_id_dependency_or_empty_decision_required\n\n## au-tutorial.tutorial-02\n\n- 說話者：tutor（來源角色；正式 enum 映射未決）。\n- 情境（內部）：看第 4 張投影片\n- 題前繁中：畫面有投影片 3、4、5\n- 題前簡中：画面有第 3、4、5 张幻灯片。\n- 題前日文：來源無已採用欄位，待審；不得從字幕推導。\n- 正選 ID：`a`。\n\n| ID | 繁中選項 | 簡中選項 |\n| --- | --- | --- |\n| a | 看第 4 張 | 看第 4 张 |\n| b | 看第 3 張 | 看第 3 张 |\n| c | 看第 5 張 | 看第 5 张 |\n\n三問法（英語；日文是該音軌後顯字幕，非題前）：\n\n- au-tutorial.tutorial-02.p1：Look at slide four first. ／ 日文：まずスライド4を見てください。；音檔 SHA `6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85`。\n- au-tutorial.tutorial-02.p2：Start with slide four. ／ 日文：スライド4から始めてください。；音檔 SHA `7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d`。\n- au-tutorial.tutorial-02.p3：Please begin by looking at slide four. ／ 日文：まずスライド4を見るところから始めてください。；音檔 SHA `e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af`。\n\n- 答後繁中：請先看第 4 張投影片。\n- 答後簡中：请先看第 4 张幻灯片。\n- 答後動作三語（交接候選，顯示與實作待驗）：{\"ja\": \"4枚目を開く｜まず4枚目を見る。\", \"zh-Hans\": \"打开第 4 张｜先看第 4 张。\", \"zh-Hant\": \"打開第 4 張｜先看第 4 張。\"}\n- 口語回應：來源為 null；不得補造。\n- 答後狀態（內部，不代表真實事件）：高亮第 4 張\n- 圖鑑：no_suitable_confirmed_id_dependency_or_empty_decision_required\n\n## au-tutorial.tutorial-03\n\n- 說話者：tutor（來源角色；正式 enum 映射未決）。\n- 情境（內部）：交作業至課程 portal\n- 題前繁中：作業已備妥，等待 tutor 說明交件方式。\n- 題前簡中：作业已准备好，等待 tutor 说明提交方式。\n- 題前日文：來源無已採用欄位，待審；不得從字幕推導。\n- 正選 ID：`a`。\n\n| ID | 繁中選項 | 簡中選項 |\n| --- | --- | --- |\n| a | 上傳至 student portal | 上传至 student portal |\n| b | 印出放桌上 | 印出放桌上 |\n| c | 寄至任意 email | 寄至任意邮箱 |\n\n三問法（英語；日文是該音軌後顯字幕，非題前）：\n\n- au-tutorial.tutorial-03.p1：Submit your assignment through the student portal. ／ 日文：課題は学生ポータルから提出してください。；音檔 SHA `ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c`。\n- au-tutorial.tutorial-03.p2：Upload your assignment to the student portal. ／ 日文：課題を学生ポータルにアップロードしてください。；音檔 SHA `7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6`。\n- au-tutorial.tutorial-03.p3：Please hand in your assignment via the student portal. ／ 日文：学生ポータルから課題を提出してください。；音檔 SHA `41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d`。\n\n- 答後繁中：此例請透過 student portal 上傳作業。\n- 答後簡中：此例请通过 student portal 上传作业。\n- 答後動作三語（交接候選，顯示與實作待驗）：{\"ja\": \"portal にアップロード｜この架空の授業では portal を指定しています。ほかの授業でメールが禁止されているとは限りません。\", \"zh-Hans\": \"在 portal 上传｜本虚构课程指定 portal，并不推论其他课程禁止 email。\", \"zh-Hant\": \"在 portal 上傳｜本虛構課程指定 portal，並不推論其他課程禁止 email。\"}\n- 口語回應：來源為 null；不得補造。\n- 答後狀態（內部，不代表真實事件）：只顯示模擬上傳狀態，不上傳真檔\n- 圖鑑：reviewed_recommendation_not_formal_binding\n\n## au-tutorial.tutorial-04\n\n- 說話者：tutor（來源角色；正式 enum 映射未決）。\n- 情境（內部）：截止週五下午五時，虛構班級規定\n- 題前繁中：老師將說明這份作業的截止時間，時間以雪梨當地時間為準。\n- 題前簡中：老师将说明这份作业的截止时间，时间以悉尼当地时间为准。\n- 題前日文：來源無已採用欄位，待審；不得從字幕推導。\n- 正選 ID：`a`。\n\n| ID | 繁中選項 | 簡中選項 |\n| --- | --- | --- |\n| a | 週五下午 5 點 | 周五下午 5 点 |\n| b | 週五早上 5 點 | 周五早上 5 点 |\n| c | 週六下午 5 點 | 周六下午 5 点 |\n\n三問法（英語；日文是該音軌後顯字幕，非題前）：\n\n- au-tutorial.tutorial-04.p1：It's due Friday at five p.m. ／ 日文：締め切りは金曜日の午後5時です。；音檔 SHA `0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341`。\n- au-tutorial.tutorial-04.p2：The deadline is five p.m. on Friday. ／ 日文：締め切りは金曜日の午後5時です。；音檔 SHA `8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed`。\n- au-tutorial.tutorial-04.p3：Please submit it by five on Friday afternoon. ／ 日文：金曜日の午後5時までに提出してください。；音檔 SHA `14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c`。\n\n- 答後繁中：截止時間是星期五下午 5 點，雪梨當地時間。\n- 答後簡中：截止时间是周五下午 5 点，悉尼当地时间。\n- 答後日文（交接限定）：締切はシドニー現地時間の金曜日午後5時です。\n- 答後動作三語：本題無此欄，不憑空新增。\n- 口語回應：{\"text\": \"Friday, five p.m.\", \"audio\": {\"path\": \"assets/audio-v3/tutorial-04-reply.mp3\", \"sha256\": \"5c321bbeff0de7857b30029cde0fbf23348885e7c67a123c150eb89aeb49068c\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\", \"language\": \"en-AU\", \"translation_review_candidate\": {\"ja\": \"金曜日の午後5時です。\", \"zh-Hans\": \"周五下午五点。\", \"zh-Hant\": \"星期五下午五點。\"}}\n- 答後狀態（內部，不代表真實事件）：顯示 Friday, 5 pm Sydney time\n- 圖鑑：no_suitable_confirmed_id_dependency_or_empty_decision_required\n\n- 回應日文字幕（同版採用、顯示時序未接）：金曜日の午後5時ですね。\n\n## au-tutorial.tutorial-05\n\n- 說話者：tutor（來源角色；正式 enum 映射未決）。\n- 情境（內部）：要延期須走校內申請\n- 題前繁中：你想申請延期，等待 tutor 說明怎麼申請。\n- 題前簡中：你想申请延期，等待 tutor 说明怎么申请。\n- 題前日文：來源無已採用欄位，待審；不得從字幕推導。\n- 正選 ID：`a`。\n\n| ID | 繁中選項 | 簡中選項 |\n| --- | --- | --- |\n| a | 透過 portal 申請延期 | 通过 portal 申请延期 |\n| b | 自動延後一週 | 自动延后一周 |\n| c | 不需要申請 | 不需要申请 |\n\n三問法（英語；日文是該音軌後顯字幕，非題前）：\n\n- au-tutorial.tutorial-05.p1：If you need an extension, use the extension application in the portal. ／ 日文：延長が必要な場合は、ポータルの延長申請を使ってください。；音檔 SHA `6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c`。\n- au-tutorial.tutorial-05.p2：Apply for an extension through the portal if you need one. ／ 日文：延長が必要な場合は、ポータルから申請してください。；音檔 SHA `63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099`。\n- au-tutorial.tutorial-05.p3：Need an extension? Submit an extension application in the portal. ／ 日文：延長が必要ですか。ポータルから延長申請を提出してください。；音檔 SHA `2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73`。\n\n- 答後繁中：此例請透過 portal 申請延期，不保證核准。\n- 答後簡中：通过 portal 申请延期；不保证获准。\n- 答後動作三語（交接候選，顯示與實作待驗）：{\"ja\": \"portal から期限延長を申請｜架空の授業での例であり、承認されるとは限りません。\", \"zh-Hans\": \"使用 portal 的延期申请｜此为虚构课程，不保证获准。\", \"zh-Hant\": \"使用 portal 的延期申請｜此為虛構課程，不保證獲准。\"}\n- 口語回應：來源為 null；不得補造。\n- 答後狀態（內部，不代表真實事件）：標示申請入口，顯示不保證核准\n- 圖鑑：reviewed_recommendation_not_formal_binding\n\n## au-tutorial.tutorial-06\n\n- 說話者：tutor（來源角色；正式 enum 映射未決）。\n- 情境（內部）：tutor 叫虛構姓名 Lin\n- 題前繁中：你的虛構名字為 Lin\n- 題前簡中：你的虚构名字是 Lin。\n- 題前日文：來源無已採用欄位，待審；不得從字幕推導。\n- 正選 ID：`a`。\n\n| ID | 繁中選項 | 簡中選項 |\n| --- | --- | --- |\n| a | Here. | Here. |\n| b | I'm absent. | I'm absent. |\n| c | Later. | Later. |\n\n三問法（英語；日文是該音軌後顯字幕，非題前）：\n\n- au-tutorial.tutorial-06.p1：Is Lin here? ／ 日文：リンさんはいますか。；音檔 SHA `2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b`。\n- au-tutorial.tutorial-06.p2：Lin, are you here? ／ 日文：リンさん、いますか。；音檔 SHA `9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265`。\n- au-tutorial.tutorial-06.p3：Is Lin present today? ／ 日文：リンさんは今日いますか。；音檔 SHA `d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40`。\n\n- 答後繁中：老師正在叫 Lin 的名字。回應：Here.\n- 答後簡中：回应 Here. 表示到场。\n- 答後動作三語：本題無此欄，不憑空新增。\n- 口語回應：{\"text\": \"Here.\", \"audio\": {\"path\": \"assets/audio-v3/tutorial-06-reply.mp3\", \"sha256\": \"e696f086e573c6c652de6dc8ebf9e9f77e7171f0ba455a07b3f28845952a9b13\"}, \"voice\": \"en-AU-Chirp3-HD-Orus\", \"language\": \"en-AU\", \"translation_review_candidate\": {\"ja\": \"はい、います。\", \"zh-Hans\": \"到。\", \"zh-Hant\": \"到。\"}}\n- 答後狀態（內部，不代表真實事件）：顯示 Here.；此為點名示意\n- 圖鑑：no_suitable_confirmed_id_dependency_or_empty_decision_required\n\n- 回應日文字幕（同版採用、顯示時序未接）：はい、います。\n\n## 無法直接寫入現行場面 JSON 的原因\n\n- `Phrasing.Speaker` 只有 clerk／staff／register／screen；來源 tutor 並無可證等價映射，不能降成其他角色。\n- 現行 `SceneQuestion` 只定義 goal、phrasings、choices、response、explanation 和 wordIds，沒有已確認的逐題答後狀態與四語動作欄位／顯示時序；不能把答後個案移至題前。\n- 沒有口語回應的四題及詞條空列策略仍需工程／產品確認；字幕時序、素材授權與裝置均未驗。不可藉填入虛構口語、忽略動作或放寬 guard 強制通過。\n- 04 無固定日期的答後文字以整合 v2 為準；Friday 5 p.m. 僅為本例，並非普遍截止時間。日文題前、中文之外的選項、標題摘要及未決事項不得推定採用。\n\n此稿待獨立審查與母語、權利、無障礙和產品實作確認；不改 App、不發布、不播放音訊。\n",
+  "source_manifest": {
+    "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "review_sha256": "9c6e9d66f4f295a287f3b2a4f341e279bf0eb2a8ed57b2ce940d40da24585abb",
+    "files": {
+      "background.png": "7e1818dc14e5d98b1d13b6d6f6d2279100500ff53829edb1ea26b42390e340fd",
+      "index.html": "593f5ea8632db0fefe871c1a2fa4d06f29e8ed1cf72a68cda5f97696629271f7",
+      "app.js": "a8facc503c36b2551fb37677865feffb9fca1e130154dcdadf10ebc89ab77e9c",
+      "data.json": "9a69549d36ef4f36d8d62bed3563ef939c6f4b846d5e78b09d3ac2c6230e67c4"
+    },
+    "versions": {
+      "au-tutorial.tutorial-01": "c7fc1c34784fd34d370191cde867b37156549161f93f1269c30ca6c3c5aa4eaa",
+      "au-tutorial.tutorial-02": "c43a1866e6f0637e5f24ce25dadbb4a295cd13ff54e578fec47904f3329e6fa1",
+      "au-tutorial.tutorial-03": "76b9b9c4e4a8b4c40699158440c9cd0acb9c1f4400cf9974d98495fc417f8502",
+      "au-tutorial.tutorial-04": "590d285916928d8c6b8876482aefb046e9962ca4b7f81abb4d1d8115cae3330c",
+      "au-tutorial.tutorial-05": "e62bd194e5828979db670db1702bdc0163d63625c7b4de5bd7a5d47133015a27",
+      "au-tutorial.tutorial-06": "7c7630a84e129abe7e05eb3bb6becb18d4c792027a59f15ef08f05478cfa5940"
+    }
+  },
+  "source_readme": "# 澳洲大學 tutorial：校準批隔離實景審稿候選 v1\n\n固定來源為 `../calibration-delivery-v6/delivery.json`（SHA-256 `c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0`），六題、20 段音訊。`../user-review/scenes-cal-01-review-9c6e9d66.json`（SHA-256 `9c6e9d66f4f295a287f3b2a4f341e279bf0eb2a8ed57b2ce940d40da24585abb`）六題狀態 done、快速候選 accepted；最終混音免再審聽依使用者另行指示。此校準紀錄非以本頁候選版本為鍵，不能由此推論新視覺已採用；與非校準 186 題同版採用清冊分開。\n\n題前與答後資料在此頁並列供審稿，不是正式練習防洩答時序；未接入 App。獨立 localStorage 鍵 `tuji-au-tutorial-realistic-2026-12-04-v1`；舊頁與用戶紀錄保留。\n\n逐題：\n\n- 01 學生分散坐下，題前沒有三人組；答後以三人符號示意。\n- 02 題前在背景下方另顯等樣式 Slide 3、4、5，沒有預選；答後單獨示例標示 4。這是審稿 UI，不是實際投影裝置。\n- 03 題前不顯示 student portal；答後呈現虛構模擬上傳狀態，不上傳檔案。\n- 04 題前不顯示截止日或時刻；答後例明示虛構 2026-12-04 17:00 雪梨時間。\n- 05 題前不顯示申請入口或批准結果；答後示意 portal 入口並說明不保證核准。\n- 06 題前以文字指出虛構名字 Lin，背景無姓名或回答提示；答後顯示 Here.。\n\n`background.png` 為虛構教室生成圖，transparent_background=false；來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-52721894-3d60-49da-b495-66cda8765d20.png`，SHA-256 `7e1818dc14e5d98b1d13b6d6f6d2279100500ff53829edb1ea26b42390e340fd`。學生並未分組，投影背景無字。圖鑑建議仍為原稿所述待查／待產品決策，未新增綁定。\n\n`python3 test.py` 核對六題繁簡原欄位、20 音 HTTP SHA 與 manifest；隔離 Chrome 測六題圖像及音訊載入、投影片題前後狀態、播放器互斥及切題停止，並目視 390px 題前畫面。未驗正式 App、真機、素材權利或正式投影互動。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-au-tutorial-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),grid=make('div'),pic=make('div'),img=make('img'),panel=make('div');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構澳洲大學教室，學生尚未分組。';pic.append(img);\nif(q.short_id==='tutorial-02'){let row=make('div');row.className='slide-row';row.setAttribute('aria-label','題前投影片 3、4、5，均未標示');for(let n of [3,4,5]){let item=make('div','Slide '+n);item.className='slide';row.append(item)}pic.append(row)}\npanel.append(make('h3','題前情境（繁簡）'));for(let lang of ['zh-Hant','zh-Hans'])panel.append(make('p',lang+'：'+q.languages[lang].before));panel.append(make('h3','選項與答後文字（供審稿）'));for(let lang of ['zh-Hant','zh-Hans']){let x=q.languages[lang];panel.append(make('h4',lang));if(x.prompt)panel.append(make('p',x.prompt));let ul=make('ul');x.choices.forEach(c=>ul.append(make('li',c.text)));panel.append(ul);if(x.after_example)panel.append(make('p','答後個案：'+x.after_example));panel.append(make('p','答後：'+x.after_feedback))}grid.append(pic,panel);s.append(make('h2',q.id),grid);let after=make('section');after.className='after-demo';after.append(make('h3','答後示例（供審稿）'));let example=make('div');example.className='mock';const demos={'tutorial-01':'三人一組：● ● ●','tutorial-03':'虛構 student portal｜模擬狀態：已上傳（未上傳真檔）','tutorial-04':'Friday 4 Dec 2026, 5 pm Sydney time（虛構）','tutorial-05':'虛構 student portal｜延期申請入口（示意；不保證核准）','tutorial-06':'Here.（點名回應示意）'};if(q.short_id==='tutorial-02'){let row=make('div');row.className='slide-row';for(let n of [3,4,5]){let item=make('div','Slide '+n);item.className=n===4?'slide selected':'slide';row.append(item)}example.append(row)}else example.textContent=demos[q.short_id];after.append(example);s.append(after);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.text),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='../'+x.path.split('/').map(encodeURIComponent).join('/');el.setAttribute('aria-label',x.text);a.append(p,el)});a.append(make('p','已確認讀音及校準批最終混音免再聽範圍維持原紀錄。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_sha256:q.source_sha256,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},val=JSON.stringify(n);localStorage.setItem(key,val);raw=val;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-au-tutorial-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-au-tutorial-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-au-tutorial-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>澳洲大學課堂｜實景候選</title><style>body{font:16px system-ui;line-height:1.6;background:#f3f5f3;color:#182a30;margin:0}main{max-width:1000px;margin:auto;padding:1rem}section{background:white;border:1px solid #ccd6d3;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.prop{position:absolute;top:45%;right:19%;width:25%;height:auto;transform:scaleY(.42);transform-origin:top center}.cue{padding:.6rem;background:#fff5d7}label{display:block;margin:.7rem 0}select,button,textarea{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;width:100%;min-height:6em;box-sizing:border-box}audio{max-width:100%}@media(max-width:650px){.grid{grid-template-columns:1fr}}.slide-row{display:flex;gap:.5rem;margin:.8rem 0}.slide{flex:1;text-align:center;padding:1rem;border:2px solid #647772;background:#fff;border-radius:6px}.selected{border:4px solid #157751;background:#e4f6ea}.after-demo{border:1px solid #657b76;padding:1rem;margin:1rem 0;border-radius:8px}.mock{display:inline-block;background:#edf5f2;border:1px solid #789;padding:.7rem;border-radius:6px}</style></head><body><main><h1>澳洲大學課堂｜實景風格候選 v1</h1><p>虛構澳洲課堂；題前和答後並列僅供審稿。既有審稿與音檔紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "questions": [
+    {
+      "id": "au-tutorial.tutorial-01",
+      "original_review_question": {
+        "id": "au-tutorial.tutorial-01",
+        "short_id": "tutorial-01",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "languages": {
+          "zh-Hant": {
+            "before": "你在教室、未分組",
+            "choices": [
+              {
+                "id": "a",
+                "text": "與另外兩人組隊"
+              },
+              {
+                "id": "b",
+                "text": "與另外三人組隊"
+              },
+              {
+                "id": "c",
+                "text": "一個人做"
+              }
+            ],
+            "after_feedback": "請與另外兩人組成三人一組。"
+          },
+          "zh-Hans": {
+            "before": "你在教室，还没有分组。",
+            "prompt": "听 tutor 的指示，选择行动。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "与另外两人组队"
+              },
+              {
+                "id": "b",
+                "text": "与另外三人组队"
+              },
+              {
+                "id": "c",
+                "text": "一个人做"
+              }
+            ],
+            "after_feedback": "与另外两人组成三人一组。"
+          }
+        },
+        "audio": [
+          {
+            "text": "Get into groups of three.",
+            "path": "assets/audio-v3/tutorial-01-p1.mp3",
+            "sha256": "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Please form groups of three.",
+            "path": "assets/audio-v3/tutorial-01-p2.mp3",
+            "sha256": "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Work in groups of three, please.",
+            "path": "final-mix-v1/mix/tutorial-01-p3.mp3",
+            "sha256": "98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59",
+            "status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "version_sha256": "c7fc1c34784fd34d370191cde867b37156549161f93f1269c30ca6c3c5aa4eaa"
+      },
+      "receipt": {
+        "question_id": "au-tutorial.tutorial-01",
+        "version_sha256": "c7fc1c34784fd34d370191cde867b37156549161f93f1269c30ca6c3c5aa4eaa",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T03:59:00.598Z"
+      },
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-tutorial.tutorial-01",
+        "legacy_short_id": "tutorial-01",
+        "speaker": "tutor",
+        "situation_internal": "分三人一組",
+        "understanding_and_response_internal_zh_hant": "與兩人組隊｜每組三人。",
+        "explanation_after_zh_hans": "包括自己在内，三人一组。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "你在教室、未分組",
+            "choices": [
+              {
+                "id": "a",
+                "text": "與另外兩人組隊"
+              },
+              {
+                "id": "b",
+                "text": "與另外三人組隊"
+              },
+              {
+                "id": "c",
+                "text": "一個人做"
+              }
+            ],
+            "after_feedback": "請與另外兩人組成三人一組。"
+          },
+          "zh-Hans": {
+            "before": "你在教室，还没有分组。",
+            "prompt": "听 tutor 的指示，选择行动。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "与另外两人组队"
+              },
+              {
+                "id": "b",
+                "text": "与另外三人组队"
+              },
+              {
+                "id": "c",
+                "text": "一个人做"
+              }
+            ],
+            "after_feedback": "与另外两人组成三人一组。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "三人示意組成一組",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-tutorial.tutorial-01.p1",
+            "mode": "audio",
+            "text": "Get into groups of three.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-01-p1.mp3",
+              "sha256": "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-01.p2",
+            "mode": "audio",
+            "text": "Please form groups of three.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-01-p2.mp3",
+              "sha256": "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-01.p3",
+            "mode": "audio",
+            "text": "Work in groups of three, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/tutorial-01-p3.mp3",
+              "sha256": "98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": null,
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "組隊指令無合理直接具象詞條，是否空列由產品／圖鑑流程確認。",
+          "reviewed_judgement": "**需確認**",
+          "reviewed_rationale": "`groups of three` 是組隊指令；快照未找到精確主詞 `group` 或 `group of three`，也沒有合理具象物可以直接替代。是否可空列需決定，不代表必須新增抽象主詞。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        },
+        "action_instruction_review_candidate": {
+          "ja": "他の2人とグループを作る｜3人1組。",
+          "zh-Hans": "与两人组队｜每组三人。",
+          "zh-Hant": "與兩人組隊｜每組三人。"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "他の2人とグループを作る",
+              "zh-Hans": "与另外两人组队",
+              "zh-Hant": "與另外兩人組隊"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "他の3人とグループを作る",
+              "zh-Hans": "与另外三人组队",
+              "zh-Hant": "與另外三人組隊"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "1人で取り組む",
+              "zh-Hans": "一个人做",
+              "zh-Hant": "一個人做"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "他の2人と合わせて3人のグループを作ります。",
+          "zh-Hans": "与另外两人组成三人一组。",
+          "zh-Hant": "請與另外兩人組成三人一組。"
+        },
+        "goal": {
+          "ja": "教室にいて、まだグループを作っていません。",
+          "zh-Hans": "你在教室，还没有分组。",
+          "zh-Hant": "你在教室、未分組"
+        },
+        "id": "au-tutorial.tutorial-01",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "147d2b3da2bced692c63919e4a3e2c00a7469792af22d8498c0668433304fcfc.mp3",
+            "id": "au-tutorial.tutorial-01.p1",
+            "role": "first",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Get into groups of three.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "9e874e90f9e86f10c86a1196e06abf5e68596b8c335205787f0f90981a784878.mp3",
+            "id": "au-tutorial.tutorial-01.p2",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Please form groups of three.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "98e05eccc2f27b697268bd13bcbc2757d9b438d38a0e97a44b932223329e5f59.mp3",
+            "id": "au-tutorial.tutorial-01.p3",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "fast",
+            "text": "Work in groups of three, please.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "action",
+          "text": "與兩人組隊｜每組三人。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "教室にいて、まだグループを作っていません。",
+            "zh-Hans": "你在教室，还没有分组。",
+            "zh-Hant": "你在教室、未分組"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-tutorial.tutorial-02",
+      "original_review_question": {
+        "id": "au-tutorial.tutorial-02",
+        "short_id": "tutorial-02",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "languages": {
+          "zh-Hant": {
+            "before": "畫面有投影片 3、4、5",
+            "choices": [
+              {
+                "id": "a",
+                "text": "看第 4 張"
+              },
+              {
+                "id": "b",
+                "text": "看第 3 張"
+              },
+              {
+                "id": "c",
+                "text": "看第 5 張"
+              }
+            ],
+            "after_feedback": "請先看第 4 張投影片。"
+          },
+          "zh-Hans": {
+            "before": "画面有第 3、4、5 张幻灯片。",
+            "prompt": "听指示，选择先看的页面。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "看第 4 张"
+              },
+              {
+                "id": "b",
+                "text": "看第 3 张"
+              },
+              {
+                "id": "c",
+                "text": "看第 5 张"
+              }
+            ],
+            "after_feedback": "第 4 张被标出。"
+          }
+        },
+        "audio": [
+          {
+            "text": "Look at slide four first.",
+            "path": "assets/audio-v3/tutorial-02-p1.mp3",
+            "sha256": "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Start with slide four.",
+            "path": "assets/audio-v3/tutorial-02-p2.mp3",
+            "sha256": "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Please begin by looking at slide four.",
+            "path": "final-mix-v1/mix/tutorial-02-p3.mp3",
+            "sha256": "e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af",
+            "status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "version_sha256": "c43a1866e6f0637e5f24ce25dadbb4a295cd13ff54e578fec47904f3329e6fa1"
+      },
+      "receipt": {
+        "question_id": "au-tutorial.tutorial-02",
+        "version_sha256": "c43a1866e6f0637e5f24ce25dadbb4a295cd13ff54e578fec47904f3329e6fa1",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:01:18.643Z"
+      },
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-tutorial.tutorial-02",
+        "legacy_short_id": "tutorial-02",
+        "speaker": "tutor",
+        "situation_internal": "看第 4 張投影片",
+        "understanding_and_response_internal_zh_hant": "打開第 4 張｜先看第 4 張。",
+        "explanation_after_zh_hans": "先看第四张幻灯片。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "畫面有投影片 3、4、5",
+            "choices": [
+              {
+                "id": "a",
+                "text": "看第 4 張"
+              },
+              {
+                "id": "b",
+                "text": "看第 3 張"
+              },
+              {
+                "id": "c",
+                "text": "看第 5 張"
+              }
+            ],
+            "after_feedback": "請先看第 4 張投影片。"
+          },
+          "zh-Hans": {
+            "before": "画面有第 3、4、5 张幻灯片。",
+            "prompt": "听指示，选择先看的页面。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "看第 4 张"
+              },
+              {
+                "id": "b",
+                "text": "看第 3 张"
+              },
+              {
+                "id": "c",
+                "text": "看第 5 张"
+              }
+            ],
+            "after_feedback": "请先看第 4 张幻灯片。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "高亮第 4 張",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-tutorial.tutorial-02.p1",
+            "mode": "audio",
+            "text": "Look at slide four first.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-02-p1.mp3",
+              "sha256": "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-02.p2",
+            "mode": "audio",
+            "text": "Start with slide four.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-02-p2.mp3",
+              "sha256": "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-02.p3",
+            "mode": "audio",
+            "text": "Please begin by looking at slide four.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/tutorial-02-p3.mp3",
+              "sha256": "e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": null,
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [
+            "projector-screen"
+          ],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [
+            "slide"
+          ],
+          "condition": "投影幕不是投影片。",
+          "reviewed_judgement": "**確切詞頭缺口（限快照）／需確認**：`slide`",
+          "reviewed_rationale": "未見完全相等 `slide`；`projector-screen` 是投影幕，不是第四張投影片，不宜冒充。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        },
+        "action_instruction_review_candidate": {
+          "ja": "4枚目を開く｜まず4枚目を見る。",
+          "zh-Hans": "打开第 4 张｜先看第 4 张。",
+          "zh-Hant": "打開第 4 張｜先看第 4 張。"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "4枚目を見る",
+              "zh-Hans": "看第 4 张",
+              "zh-Hant": "看第 4 張"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "3枚目を見る",
+              "zh-Hans": "看第 3 张",
+              "zh-Hant": "看第 3 張"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "5枚目を見る",
+              "zh-Hans": "看第 5 张",
+              "zh-Hant": "看第 5 張"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "先に4枚目のスライドを見ます。",
+          "zh-Hans": "请先看第 4 张幻灯片。",
+          "zh-Hant": "請先看第 4 張投影片。"
+        },
+        "goal": {
+          "ja": "画面にスライド3、4、5があります。",
+          "zh-Hans": "画面有第 3、4、5 张幻灯片。",
+          "zh-Hant": "畫面有投影片 3、4、5"
+        },
+        "id": "au-tutorial.tutorial-02",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "6e93b61bc01f072830bc97b2a5797369e792fd3eda1a83c777570a691cbaac85.mp3",
+            "id": "au-tutorial.tutorial-02.p1",
+            "role": "first",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Look at slide four first.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "7a0c52dd45be93677d6d03f5b2781861a2f4cfc17e135b6be7d3cd5040115b1d.mp3",
+            "id": "au-tutorial.tutorial-02.p2",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Start with slide four.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "e24ed2c45cd97a95389f34ba363b5f788c3467e38ca83a838239e383522235af.mp3",
+            "id": "au-tutorial.tutorial-02.p3",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "fast",
+            "text": "Please begin by looking at slide four.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "action",
+          "text": "打開第 4 張｜先看第 4 張。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "画面にスライド3、4、5があります。",
+            "zh-Hans": "画面有第 3、4、5 张幻灯片。",
+            "zh-Hant": "畫面有投影片 3、4、5"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-tutorial.tutorial-03",
+      "original_review_question": {
+        "id": "au-tutorial.tutorial-03",
+        "short_id": "tutorial-03",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "languages": {
+          "zh-Hant": {
+            "before": "作業已備妥，等待 tutor 說明交件方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "上傳至 student portal"
+              },
+              {
+                "id": "b",
+                "text": "印出放桌上"
+              },
+              {
+                "id": "c",
+                "text": "寄至任意 email"
+              }
+            ],
+            "after_feedback": "此例請透過 student portal 上傳作業。"
+          },
+          "zh-Hans": {
+            "before": "作业已准备好，等待 tutor 说明提交方式。",
+            "prompt": "听指示，选择提交方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "上传至 student portal"
+              },
+              {
+                "id": "b",
+                "text": "印出放桌上"
+              },
+              {
+                "id": "c",
+                "text": "寄至任意邮箱"
+              }
+            ],
+            "after_feedback": "示意上传至 student portal，不会上传真实文件。"
+          }
+        },
+        "audio": [
+          {
+            "text": "Submit your assignment through the student portal.",
+            "path": "assets/audio-v3/tutorial-03-p1.mp3",
+            "sha256": "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Upload your assignment to the student portal.",
+            "path": "assets/audio-v3/tutorial-03-p2.mp3",
+            "sha256": "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Please hand in your assignment via the student portal.",
+            "path": "final-mix-v1/mix/tutorial-03-p3.mp3",
+            "sha256": "41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d",
+            "status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "version_sha256": "76b9b9c4e4a8b4c40699158440c9cd0acb9c1f4400cf9974d98495fc417f8502"
+      },
+      "receipt": {
+        "question_id": "au-tutorial.tutorial-03",
+        "version_sha256": "76b9b9c4e4a8b4c40699158440c9cd0acb9c1f4400cf9974d98495fc417f8502",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:02:18.659Z"
+      },
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-tutorial.tutorial-03",
+        "legacy_short_id": "tutorial-03",
+        "speaker": "tutor",
+        "situation_internal": "交作業至課程 portal",
+        "understanding_and_response_internal_zh_hant": "在 portal 上傳｜本虛構課程指定 portal，並不推論其他課程禁止 email。",
+        "explanation_after_zh_hans": "本虚构课程指定通过学生门户交作业。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "作業已備妥，等待 tutor 說明交件方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "上傳至 student portal"
+              },
+              {
+                "id": "b",
+                "text": "印出放桌上"
+              },
+              {
+                "id": "c",
+                "text": "寄至任意 email"
+              }
+            ],
+            "after_feedback": "此例請透過 student portal 上傳作業。"
+          },
+          "zh-Hans": {
+            "before": "作业已准备好，等待 tutor 说明提交方式。",
+            "prompt": "听指示，选择提交方式。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "上传至 student portal"
+              },
+              {
+                "id": "b",
+                "text": "印出放桌上"
+              },
+              {
+                "id": "c",
+                "text": "寄至任意邮箱"
+              }
+            ],
+            "after_feedback": "此例请通过 student portal 上传作业。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "只顯示模擬上傳狀態，不上傳真檔",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-tutorial.tutorial-03.p1",
+            "mode": "audio",
+            "text": "Submit your assignment through the student portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-03-p1.mp3",
+              "sha256": "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-03.p2",
+            "mode": "audio",
+            "text": "Upload your assignment to the student portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-03-p2.mp3",
+              "sha256": "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-03.p3",
+            "mode": "audio",
+            "text": "Please hand in your assignment via the student portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/tutorial-03-p3.mp3",
+              "sha256": "41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": null,
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "reviewed_recommendation_not_formal_binding",
+          "recommended": [
+            {
+              "id": "student-portal",
+              "target_word": "student portal",
+              "kind_or_condition": "direct"
+            }
+          ],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "入口不是作業本身；澳洲圖遠端未驗。",
+          "reviewed_judgement": "**可建議連結**：`student-portal`",
+          "reviewed_rationale": "`student portal` 是明示的交件入口；不是作業本身。澳洲本機圖 hash 對應及遠端未驗限制見下。",
+          "previous_v5_candidate_ids": [
+            "student-portal"
+          ],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "recommendation only; final binding pending",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        },
+        "action_instruction_review_candidate": {
+          "ja": "portal にアップロード｜この架空の授業では portal を指定しています。ほかの授業でメールが禁止されているとは限りません。",
+          "zh-Hans": "在 portal 上传｜本虚构课程指定 portal，并不推论其他课程禁止 email。",
+          "zh-Hant": "在 portal 上傳｜本虛構課程指定 portal，並不推論其他課程禁止 email。"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "student portal にアップロードする",
+              "zh-Hans": "上传至 student portal",
+              "zh-Hant": "上傳至 student portal"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "印刷して机に置く",
+              "zh-Hans": "印出放桌上",
+              "zh-Hant": "印出放桌上"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "任意のメールに送る",
+              "zh-Hans": "寄至任意邮箱",
+              "zh-Hant": "寄至任意 email"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この例では student portal から課題をアップロードします。",
+          "zh-Hans": "此例请通过 student portal 上传作业。",
+          "zh-Hant": "此例請透過 student portal 上傳作業。"
+        },
+        "goal": {
+          "ja": "課題は準備済みで、tutor の提出方法の説明を待っています。",
+          "zh-Hans": "作业已准备好，等待 tutor 说明提交方式。",
+          "zh-Hant": "作業已備妥，等待 tutor 說明交件方式。"
+        },
+        "id": "au-tutorial.tutorial-03",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "ca885b2168f2039a67e2967930f5ae0b8ec093376c3e24201de0bd2df16fdf7c.mp3",
+            "id": "au-tutorial.tutorial-03.p1",
+            "role": "first",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Submit your assignment through the student portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "7ae671eed7a009af30ff584f35ac87418f981962810bdb18c04a770b4f6bc9a6.mp3",
+            "id": "au-tutorial.tutorial-03.p2",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Upload your assignment to the student portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "41c116a498ef452417377afda3e0764797095dd4e14cdf25619d4c885811953d.mp3",
+            "id": "au-tutorial.tutorial-03.p3",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "fast",
+            "text": "Please hand in your assignment via the student portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "action",
+          "text": "在 portal 上傳｜本虛構課程指定 portal，並不推論其他課程禁止 email。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "課題は準備済みで、tutor の提出方法の説明を待っています。",
+            "zh-Hans": "作业已准备好，等待 tutor 说明提交方式。",
+            "zh-Hant": "作業已備妥，等待 tutor 說明交件方式。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-tutorial.tutorial-04",
+      "original_review_question": {
+        "id": "au-tutorial.tutorial-04",
+        "short_id": "tutorial-04",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "languages": {
+          "zh-Hant": {
+            "before": "老師將說明這份作業的截止時間，時間以雪梨當地時間為準。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "週五下午 5 點"
+              },
+              {
+                "id": "b",
+                "text": "週五早上 5 點"
+              },
+              {
+                "id": "c",
+                "text": "週六下午 5 點"
+              }
+            ],
+            "after_feedback": "截止時間是 2026 年 12 月 4 日星期五下午 5 點，雪梨當地時間。"
+          },
+          "zh-Hans": {
+            "before": "老师将说明这份作业的截止时间，时间以悉尼当地时间为准。",
+            "prompt": "听清截止时间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "周五下午 5 点"
+              },
+              {
+                "id": "b",
+                "text": "周五早上 5 点"
+              },
+              {
+                "id": "c",
+                "text": "周六下午 5 点"
+              }
+            ],
+            "after_feedback": "截止时间是 2026 年 12 月 4 日周五下午 5 点，悉尼当地时间。"
+          }
+        },
+        "audio": [
+          {
+            "text": "It's due Friday at five p.m.",
+            "path": "assets/audio-v3/tutorial-04-p1.mp3",
+            "sha256": "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "The deadline is five p.m. on Friday.",
+            "path": "assets/audio-v3/tutorial-04-p2.mp3",
+            "sha256": "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Please submit it by five on Friday afternoon.",
+            "path": "final-mix-v1/mix/tutorial-04-p3.mp3",
+            "sha256": "14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c",
+            "status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          },
+          {
+            "text": "Friday, five p.m.",
+            "path": "assets/audio-v3/tutorial-04-reply.mp3",
+            "sha256": "5c321bbeff0de7857b30029cde0fbf23348885e7c67a123c150eb89aeb49068c",
+            "status": "response"
+          }
+        ],
+        "version_sha256": "590d285916928d8c6b8876482aefb046e9962ca4b7f81abb4d1d8115cae3330c"
+      },
+      "receipt": {
+        "question_id": "au-tutorial.tutorial-04",
+        "version_sha256": "590d285916928d8c6b8876482aefb046e9962ca4b7f81abb4d1d8115cae3330c",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:02:37.125Z"
+      },
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-tutorial.tutorial-04",
+        "legacy_short_id": "tutorial-04",
+        "speaker": "tutor",
+        "situation_internal": "截止週五下午五時，虛構班級規定",
+        "understanding_and_response_internal_zh_hant": "Friday, five p.m.｜記錄星期五下午五時（雪梨當地時間）。",
+        "explanation_after_zh_hans": "记录周五下午 5 点（悉尼当地时间）。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "老師將說明這份作業的截止時間，時間以雪梨當地時間為準。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "週五下午 5 點"
+              },
+              {
+                "id": "b",
+                "text": "週五早上 5 點"
+              },
+              {
+                "id": "c",
+                "text": "週六下午 5 點"
+              }
+            ],
+            "after_feedback": "截止時間是星期五下午 5 點，雪梨當地時間。"
+          },
+          "zh-Hans": {
+            "before": "老师将说明这份作业的截止时间，时间以悉尼当地时间为准。",
+            "prompt": "听清截止时间。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "周五下午 5 点"
+              },
+              {
+                "id": "b",
+                "text": "周五早上 5 点"
+              },
+              {
+                "id": "c",
+                "text": "周六下午 5 点"
+              }
+            ],
+            "after_feedback": "截止时间是周五下午 5 点，悉尼当地时间。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "顯示 Friday, 5 pm Sydney time",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-tutorial.tutorial-04.p1",
+            "mode": "audio",
+            "text": "It's due Friday at five p.m.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-04-p1.mp3",
+              "sha256": "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-04.p2",
+            "mode": "audio",
+            "text": "The deadline is five p.m. on Friday.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-04-p2.mp3",
+              "sha256": "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-04.p3",
+            "mode": "audio",
+            "text": "Please submit it by five on Friday afternoon.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/tutorial-04-p3.mp3",
+              "sha256": "14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "Friday, five p.m.",
+          "audio": {
+            "path": "assets/audio-v3/tutorial-04-reply.mp3",
+            "sha256": "5c321bbeff0de7857b30029cde0fbf23348885e7c67a123c150eb89aeb49068c"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU",
+          "translation_review_candidate": {
+            "ja": "金曜日の午後5時です。",
+            "zh-Hans": "周五下午五点。",
+            "zh-Hant": "星期五下午五點。"
+          }
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "截止時間不能以通用時鐘／日曆冒充；是否空列需確認。",
+          "reviewed_judgement": "**需確認**",
+          "reviewed_rationale": "題目教聽懂截止時間，`deadline` 精確主詞未見；通用 `clock`、`calendar` 不能代替特定截止日期／時間，是否空列或記需求由內容與產品決定。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        },
+        "localized_ja_after_feedback_review_candidate": "締切はシドニー現地時間の金曜日午後5時です。"
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "金曜午後5時",
+              "zh-Hans": "周五下午 5 点",
+              "zh-Hant": "週五下午 5 點"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "金曜午前5時",
+              "zh-Hans": "周五早上 5 点",
+              "zh-Hant": "週五早上 5 點"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "土曜午後5時",
+              "zh-Hans": "周六下午 5 点",
+              "zh-Hant": "週六下午 5 點"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "締切はシドニー現地時間の金曜日午後5時です。",
+          "zh-Hans": "截止时间是周五下午 5 点，悉尼当地时间。",
+          "zh-Hant": "截止時間是星期五下午 5 點，雪梨當地時間。"
+        },
+        "goal": {
+          "ja": "先生が課題の締切を説明します。時刻はシドニー現地時間です。",
+          "zh-Hans": "老师将说明这份作业的截止时间，时间以悉尼当地时间为准。",
+          "zh-Hant": "老師將說明這份作業的截止時間，時間以雪梨當地時間為準。"
+        },
+        "id": "au-tutorial.tutorial-04",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "0f2c159071f8f175200ba26d7c138d18ad3b2c3d33b2b8b306b0f930ae738341.mp3",
+            "id": "au-tutorial.tutorial-04.p1",
+            "role": "first",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "It's due Friday at five p.m.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "8be8b059e164133e7c3a391b1c93678fcf234637ab18986ca0abf7d0ea3f3aed.mp3",
+            "id": "au-tutorial.tutorial-04.p2",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "The deadline is five p.m. on Friday.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "14aee92f3147623c0ba25f6deea0156a3361d96c179f4d20343e4f861649d98c.mp3",
+            "id": "au-tutorial.tutorial-04.p3",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "fast",
+            "text": "Please submit it by five on Friday afternoon.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "5c321bbeff0de7857b30029cde0fbf23348885e7c67a123c150eb89aeb49068c.mp3",
+          "text": "Friday, five p.m.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "先生が課題の締切を説明します。時刻はシドニー現地時間です。",
+            "zh-Hans": "老师将说明这份作业的截止时间，时间以悉尼当地时间为准。",
+            "zh-Hant": "老師將說明這份作業的截止時間，時間以雪梨當地時間為準。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-tutorial.tutorial-05",
+      "original_review_question": {
+        "id": "au-tutorial.tutorial-05",
+        "short_id": "tutorial-05",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "languages": {
+          "zh-Hant": {
+            "before": "你想申請延期，等待 tutor 說明怎麼申請。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "透過 portal 申請延期"
+              },
+              {
+                "id": "b",
+                "text": "自動延後一週"
+              },
+              {
+                "id": "c",
+                "text": "不需要申請"
+              }
+            ],
+            "after_feedback": "此例請透過 portal 申請延期，不保證核准。"
+          },
+          "zh-Hans": {
+            "before": "你想申请延期，等待 tutor 说明怎么申请。",
+            "prompt": "听指示，选择下一步。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "通过 portal 申请延期"
+              },
+              {
+                "id": "b",
+                "text": "自动延后一周"
+              },
+              {
+                "id": "c",
+                "text": "不需要申请"
+              }
+            ],
+            "after_feedback": "通过 portal 申请延期；不保证获准。"
+          }
+        },
+        "audio": [
+          {
+            "text": "If you need an extension, use the extension application in the portal.",
+            "path": "assets/audio-v3/tutorial-05-p1.mp3",
+            "sha256": "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Apply for an extension through the portal if you need one.",
+            "path": "assets/audio-v3/tutorial-05-p2.mp3",
+            "sha256": "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Need an extension? Submit an extension application in the portal.",
+            "path": "final-mix-v1/mix/tutorial-05-p3.mp3",
+            "sha256": "2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73",
+            "status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "version_sha256": "e62bd194e5828979db670db1702bdc0163d63625c7b4de5bd7a5d47133015a27"
+      },
+      "receipt": {
+        "question_id": "au-tutorial.tutorial-05",
+        "version_sha256": "e62bd194e5828979db670db1702bdc0163d63625c7b4de5bd7a5d47133015a27",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:03:02.873Z"
+      },
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-tutorial.tutorial-05",
+        "legacy_short_id": "tutorial-05",
+        "speaker": "tutor",
+        "situation_internal": "要延期須走校內申請",
+        "understanding_and_response_internal_zh_hant": "使用 portal 的延期申請｜此為虛構課程，不保證獲准。",
+        "explanation_after_zh_hans": "按虚构课程流程在门户申请延期，不代表一定获准。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "你想申請延期，等待 tutor 說明怎麼申請。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "透過 portal 申請延期"
+              },
+              {
+                "id": "b",
+                "text": "自動延後一週"
+              },
+              {
+                "id": "c",
+                "text": "不需要申請"
+              }
+            ],
+            "after_feedback": "此例請透過 portal 申請延期，不保證核准。"
+          },
+          "zh-Hans": {
+            "before": "你想申请延期，等待 tutor 说明怎么申请。",
+            "prompt": "听指示，选择下一步。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "通过 portal 申请延期"
+              },
+              {
+                "id": "b",
+                "text": "自动延后一周"
+              },
+              {
+                "id": "c",
+                "text": "不需要申请"
+              }
+            ],
+            "after_feedback": "通过 portal 申请延期；不保证获准。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "標示申請入口，顯示不保證核准",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-tutorial.tutorial-05.p1",
+            "mode": "audio",
+            "text": "If you need an extension, use the extension application in the portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-05-p1.mp3",
+              "sha256": "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-05.p2",
+            "mode": "audio",
+            "text": "Apply for an extension through the portal if you need one.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-05-p2.mp3",
+              "sha256": "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-05.p3",
+            "mode": "audio",
+            "text": "Need an extension? Submit an extension application in the portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/tutorial-05-p3.mp3",
+              "sha256": "2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": null,
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "reviewed_recommendation_not_formal_binding",
+          "recommended": [
+            {
+              "id": "student-portal",
+              "target_word": "student portal",
+              "kind_or_condition": "context"
+            }
+          ],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "虛構 portal 內申請；不保證核准；澳洲圖遠端未驗。",
+          "reviewed_judgement": "**可建議連結**：`student-portal`",
+          "reviewed_rationale": "延期申請在該虛構 portal 中操作；詞條代表入口，不表示延期申請一定獲准或本身已有專詞。",
+          "previous_v5_candidate_ids": [
+            "student-portal"
+          ],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "recommendation only; final binding pending",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        },
+        "action_instruction_review_candidate": {
+          "ja": "portal から期限延長を申請｜架空の授業での例であり、承認されるとは限りません。",
+          "zh-Hans": "使用 portal 的延期申请｜此为虚构课程，不保证获准。",
+          "zh-Hant": "使用 portal 的延期申請｜此為虛構課程，不保證獲准。"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "portal から期限延長を申請する",
+              "zh-Hans": "通过 portal 申请延期",
+              "zh-Hant": "透過 portal 申請延期"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "自動的に1週間延長される",
+              "zh-Hans": "自动延后一周",
+              "zh-Hant": "自動延後一週"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "申請は不要",
+              "zh-Hans": "不需要申请",
+              "zh-Hant": "不需要申請"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この例では portal から期限延長を申請します。承認されるとは限りません。",
+          "zh-Hans": "通过 portal 申请延期；不保证获准。",
+          "zh-Hant": "此例請透過 portal 申請延期，不保證核准。"
+        },
+        "goal": {
+          "ja": "期限延長を申請したくて、tutor の申請方法の説明を待っています。",
+          "zh-Hans": "你想申请延期，等待 tutor 说明怎么申请。",
+          "zh-Hant": "你想申請延期，等待 tutor 說明怎麼申請。"
+        },
+        "id": "au-tutorial.tutorial-05",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "6ead3cae82c218eb1ef151dd90ee9fe6e038d441f15277231ef2fc16a158e27c.mp3",
+            "id": "au-tutorial.tutorial-05.p1",
+            "role": "first",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "If you need an extension, use the extension application in the portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "63397613c72f755e921475567ea05a943365445df9742e9f8311bd0cccae8099.mp3",
+            "id": "au-tutorial.tutorial-05.p2",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Apply for an extension through the portal if you need one.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "2d1e57f30ffa71aa043fe1612ea1ddcde2285b910206fec66779c4114430ed73.mp3",
+            "id": "au-tutorial.tutorial-05.p3",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "fast",
+            "text": "Need an extension? Submit an extension application in the portal.",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": null,
+          "presentation": "action",
+          "text": "使用 portal 的延期申請｜此為虛構課程，不保證獲准。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "期限延長を申請したくて、tutor の申請方法の説明を待っています。",
+            "zh-Hans": "你想申请延期，等待 tutor 说明怎么申请。",
+            "zh-Hant": "你想申請延期，等待 tutor 說明怎麼申請。"
+          }
+        },
+        "wordIds": []
+      }
+    },
+    {
+      "id": "au-tutorial.tutorial-06",
+      "original_review_question": {
+        "id": "au-tutorial.tutorial-06",
+        "short_id": "tutorial-06",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "languages": {
+          "zh-Hant": {
+            "before": "你的虛構名字為 Lin",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Here."
+              },
+              {
+                "id": "b",
+                "text": "I'm absent."
+              },
+              {
+                "id": "c",
+                "text": "Later."
+              }
+            ],
+            "after_feedback": "老師正在叫 Lin 的名字。回應：Here."
+          },
+          "zh-Hans": {
+            "before": "你的虚构名字是 Lin。",
+            "prompt": "听点名，选择回应。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Here."
+              },
+              {
+                "id": "b",
+                "text": "I'm absent."
+              },
+              {
+                "id": "c",
+                "text": "Later."
+              }
+            ],
+            "after_feedback": "回应 Here. 表示到场。"
+          }
+        },
+        "audio": [
+          {
+            "text": "Is Lin here?",
+            "path": "assets/audio-v3/tutorial-06-p1.mp3",
+            "sha256": "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Lin, are you here?",
+            "path": "assets/audio-v3/tutorial-06-p2.mp3",
+            "sha256": "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265",
+            "status": "reviewed_draft_candidate"
+          },
+          {
+            "text": "Is Lin present today?",
+            "path": "final-mix-v1/mix/tutorial-06-p3.mp3",
+            "sha256": "d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40",
+            "status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          },
+          {
+            "text": "Here.",
+            "path": "assets/audio-v3/tutorial-06-reply.mp3",
+            "sha256": "e696f086e573c6c652de6dc8ebf9e9f77e7171f0ba455a07b3f28845952a9b13",
+            "status": "response"
+          }
+        ],
+        "version_sha256": "7c7630a84e129abe7e05eb3bb6becb18d4c792027a59f15ef08f05478cfa5940"
+      },
+      "receipt": {
+        "question_id": "au-tutorial.tutorial-06",
+        "version_sha256": "7c7630a84e129abe7e05eb3bb6becb18d4c792027a59f15ef08f05478cfa5940",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T04:03:12.524Z"
+      },
+      "accepted_integrated_question": {
+        "question_id_candidate": "au-tutorial.tutorial-06",
+        "legacy_short_id": "tutorial-06",
+        "speaker": "tutor",
+        "situation_internal": "tutor 叫虛構姓名 Lin",
+        "understanding_and_response_internal_zh_hant": "Here.｜點名回應。",
+        "explanation_after_zh_hans": "听到虚构名字 Lin 时回应到场。",
+        "explanation_after_en_for_ja": null,
+        "learner_facing": {
+          "zh-Hant": {
+            "before": "你的虛構名字為 Lin",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Here."
+              },
+              {
+                "id": "b",
+                "text": "I'm absent."
+              },
+              {
+                "id": "c",
+                "text": "Later."
+              }
+            ],
+            "after_feedback": "老師正在叫 Lin 的名字。回應：Here."
+          },
+          "zh-Hans": {
+            "before": "你的虚构名字是 Lin。",
+            "prompt": "听点名，选择回应。",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Here."
+              },
+              {
+                "id": "b",
+                "text": "I'm absent."
+              },
+              {
+                "id": "c",
+                "text": "Later."
+              }
+            ],
+            "after_feedback": "回应 Here. 表示到场。"
+          }
+        },
+        "evaluation_internal": {
+          "correct_choice_id": "a",
+          "after_state_transition": "顯示 Here.；此為點名示意",
+          "rendering_rule": "Choices use stable IDs; shuffle independently of correctness."
+        },
+        "variants": [
+          {
+            "id": "au-tutorial.tutorial-06.p1",
+            "mode": "audio",
+            "text": "Is Lin here?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-06-p1.mp3",
+              "sha256": "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-06.p2",
+            "mode": "audio",
+            "text": "Lin, are you here?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "assets/audio-v3/tutorial-06-p2.mp3",
+              "sha256": "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265"
+            },
+            "audio_status": "reviewed_draft_candidate"
+          },
+          {
+            "id": "au-tutorial.tutorial-06.p3",
+            "mode": "audio",
+            "text": "Is Lin present today?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "language": "en-AU",
+            "audio": {
+              "path": "final-mix-v1/mix/tutorial-06-p3.mp3",
+              "sha256": "d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40"
+            },
+            "audio_status": "user_accepted_fast_dry_with_synthetic_bed_no_further_listening_per_user"
+          }
+        ],
+        "spoken_response": {
+          "text": "Here.",
+          "audio": {
+            "path": "assets/audio-v3/tutorial-06-reply.mp3",
+            "sha256": "e696f086e573c6c652de6dc8ebf9e9f77e7171f0ba455a07b3f28845952a9b13"
+          },
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "language": "en-AU",
+          "translation_review_candidate": {
+            "ja": "はい、います。",
+            "zh-Hans": "到。",
+            "zh-Hant": "到。"
+          }
+        },
+        "screen_feedback": [],
+        "atlas": {
+          "direction": "zh-en",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505",
+          "status": "no_suitable_confirmed_id_dependency_or_empty_decision_required",
+          "recommended": [],
+          "conditional": [],
+          "not_equivalent": [],
+          "not_confirmed_for_purpose": [],
+          "missing_exact_headwords_in_snapshot_only": [],
+          "condition": "Lin 為虛構姓名；點名不能以人物或學生證代替，是否空列需確認。",
+          "reviewed_judgement": "**無適合主詞／需確認是否空列**",
+          "reviewed_rationale": "虛構姓名 Lin 的點名與回答是語用，不是應新增的卡片人物；快照無精確 `roll call`，不可把 `teacher`、`student-id-card` 當作點名等義詞。",
+          "previous_v5_candidate_ids": [],
+          "formal_db_binding": "not_performed",
+          "empty_id_policy": "no suitable confirmed ID: atlas dedup / product decision needed; not completed",
+          "regional_image_review": "CDN returned 403; local/historical evidence and unresolved regional/rights conditions: australia-image-access/independent-review.md; not proof of current remote bytes"
+        },
+        "work_minutes": {
+          "writing": "not_recorded",
+          "review": "not_recorded_per_question",
+          "rework": "not_recorded"
+        }
+      },
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "Here.（はい、います）",
+              "zh-Hans": "Here.",
+              "zh-Hant": "Here."
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "I'm absent.（欠席です）",
+              "zh-Hans": "I'm absent.",
+              "zh-Hant": "I'm absent."
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "Later.（後で）",
+              "zh-Hans": "Later.",
+              "zh-Hant": "Later."
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "先生が Lin の名前を呼んでいます。Here. と答えます。",
+          "zh-Hans": "回应 Here. 表示到场。",
+          "zh-Hant": "老師正在叫 Lin 的名字。回應：Here."
+        },
+        "goal": {
+          "ja": "あなたの架空の名前は Lin です。",
+          "zh-Hans": "你的虚构名字是 Lin。",
+          "zh-Hant": "你的虛構名字為 Lin"
+        },
+        "id": "au-tutorial.tutorial-06",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "2044631438a1910dd8ab477566769ec326bfde01e7983c51c75f459e51fee03b.mp3",
+            "id": "au-tutorial.tutorial-06.p1",
+            "role": "first",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Is Lin here?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "9bd5335c8cc00f74ef9b6b64a17575131a9e7f49c6c41f29765dc98c3722c265.mp3",
+            "id": "au-tutorial.tutorial-06.p2",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "normal",
+            "text": "Lin, are you here?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "d0519c2f326f5438d95622b03c729b0d3718b3acae414a736129183c4736cd40.mp3",
+            "id": "au-tutorial.tutorial-06.p3",
+            "role": "review",
+            "screen": null,
+            "speaker": "tutor",
+            "speed": "fast",
+            "text": "Is Lin present today?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "e696f086e573c6c652de6dc8ebf9e9f77e7171f0ba455a07b3f28845952a9b13.mp3",
+          "text": "Here.",
+          "voice": "en-AU-Chirp3-HD-Orus"
+        },
+        "reviewedContext": {
+          "before": {
+            "ja": "あなたの架空の名前は Lin です。",
+            "zh-Hans": "你的虚构名字是 Lin。",
+            "zh-Hant": "你的虛構名字為 Lin"
+          }
+        },
+        "wordIds": []
+      }
+    }
+  ],
+  "tutor_actions_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_releaseable",
+    "evidence": "tutor-actions-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "8243df9373b89ddbe616889c7c3cd37705634c9a6c224144ea13156ee453162d",
+    "historical_scene_sha256": "3d291fbb70b4a848f0fa45ebd052a49b35781daacccefc345437becb49c3d4d7",
+    "current_scene_sha256": "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53",
+    "scope": "fixed tutor and action content proposal only; user, UI, rights and release scope not expanded"
+  },
+  "deadline_before_question_2026_12_22": {
+    "question_id": "au-tutorial.tutorial-04",
+    "scene_before_sha256": "8ea87f98dd950a44001d2a407c0132a8146ec451a7ce69e34c6fe02b602efc53",
+    "scene_after_sha256": "31e6e109dcb81370b94e119303b63a0b23900fcba4c37899728e262d97358c2f",
+    "receipt_version_sha256": "590d285916928d8c6b8876482aefb046e9962ca4b7f81abb4d1d8115cae3330c",
+    "scope": "逐字承接已採題前中性時區；確認步驟與實際 UI 尚待驗。"
+  },
+  "roll_call_before_question_2026_12_22": {
+    "question_id": "au-tutorial.tutorial-06",
+    "scene_before_sha256": "31e6e109dcb81370b94e119303b63a0b23900fcba4c37899728e262d97358c2f",
+    "scene_after_sha256": "00ae45a3fb7609ac9710aff2306f018d02532e37c67c8824a971ccd45c45460a",
+    "receipt_version_sha256": "7c7630a84e129abe7e05eb3bb6becb18d4c792027a59f15ef08f05478cfa5940",
+    "scope": "逐字承接已採虛構姓名；新增確認步驟和實機時序待驗。"
+  }
+}

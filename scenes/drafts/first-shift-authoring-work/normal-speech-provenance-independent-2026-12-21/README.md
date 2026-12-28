@@ -1,0 +1,11 @@
+# 初次上班四段音訊產製紀錄獨立複核
+
+結論：三版 manifest 與原稿／四段現有 bytes 構成一致的記錄鏈，比單獨「未要求音床」更支持四段以一般模式、未記後處理的產製意圖；仍不足以證明當次執行腳本版本、原始 TTS 回應與成品之間無其他處理，或實際音床／聽感速率。`speed: normal` 與 `ambience: false` 的產品欄位因此仍為待確認候選，不把已核 hash 等同音訊及權利驗收。
+
+固定受審 README SHA-256 `4079521612b394f58bf163cfdaa36961e5088781d9f53f62897c2be33a5db589`，verify `75a4f7044e26c82a6f20a8c21de849d7b5ab1831ab03b36ddd5af1df41099f67`；固定 draft v1/v3/v4 分別 `5b19cf566f3ad6a9fbea3986c25ea4a45d7cbd3fcb35de27801e3888bd658faf`／`70181f34c628d33f261caf72e14c28bb8a52d4eeff0436bdba997440d37faeb7`／`034cbf2016fe610ebcb9e784f1e0f9b2db28e258d306dbc4235c4a52de3d1c99`；manifest v1/v3/v4 分別 `35d636826ac681565710b7928158849af5977130ffd1b9cd488aec31c4a5af30`／`d326cfdb27e306e73e724b2b8a75e2961f6d5db5c0dbf8cee4465132a857bbc3`／`78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0`。三腳本文字 SHA 依序 `ec8e519a9a50843e20affb9a4ce2ada056537fb7bb7665e3612c8935c0436f45`／`ada5c3c6dd970e663efe3436db10a79411590554ff667d70e7dce8bf07addc28`／`f0bd8427b86a998c522059a164969d00fdb9ab01deb828ee85bad036dc3a97f0`。九份文字副本本輪與根工作區同名原始文字 bytes 全等；原始檔為本機未追蹤文件，此不證歷史執行版本。
+
+四段現有及所列產物檔案只算 bytes SHA：observe.p1 `783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619`、observe.p2 `6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206`、ask.p1 `78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f`、ask.p2 `b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c`，與 v3/v4 清冊、對應原始路徑現存 bytes 相同；前三段也與 v1 清冊相同。ask.p2 v1 是「困ったら田中さんに聞いてね。」及舊 SHA `5cd3107b610a18c6bdd74ae456d4aab5bfbb97c56b7f1869978aae4a444ce3b7`，v3 改為「分からないことは田中さんに聞いてね。」及現行 SHA，不能以舊版本代替。v3 parent 指向 v1 manifest SHA，v4 parent 指向 v3，三 manifest 各自 draft SHA 匹配；v3/v4 四問 draft role 均 first/review 非 review-fast。
+
+v1 三筆與 v3 四筆 manifest 記 fast=false、postprocess=none；v4 四筆記 speech_changed=false、gain_db=0、source_v3_sha256 等於各自現行 SHA。特別是 ask.p2 的 v3 `postprocess:none` 是由 v1 job 複製而保留的欄位，不是獨立執行紀錄。三份固定腳本文字顯示設計上非 fast 路徑不做該腳本的加速與混音，而 fast 分支處理；但 manifest 未記腳本 SHA，無獨立當次執行日誌及單獨 raw TTS hash，不能推定目前文字快照即當次腳本，也無法排除外部或未記錄處理。請求中未顯式 speakingRate，不能從默認推定產品 normal 標準或主觀語速；TTS 輸出本身亦不能憑文字排除環境聲。先前側車 ambience_required=false、path=null 只證需求／記載，不直接證實聲音。
+
+一般／-O 執行受審 verify.py 均通過；另將九個固定文字副本、原場面及四段音檔拷貝至臨時目錄，兩模式均通過；分別篡改臨時 v3 manifest、音檔及 v1 腳本文字，各自被 SHA 拒絕。未執行三個 `.py.txt`、未播放或解碼音檔。仍缺可信執行與 TTS 回應證據、素材及聲音權利、經授權聽審或適當聲學審查、產品欄位對應確認及用戶採用；未修改場面、候選或音檔，未訪受阻素材。

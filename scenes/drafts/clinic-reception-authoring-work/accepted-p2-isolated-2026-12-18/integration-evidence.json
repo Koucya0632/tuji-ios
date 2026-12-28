@@ -1,0 +1,26 @@
+{
+  "releaseable": false,
+  "original_scene_sha256": "2132e65b126295ec7bb6be6babff450b5d4445889e5fc799123e5587114b71fc",
+  "new_scene_sha256": "430161c97b9c0af6fd9c144be9137839e6f9d4917630460295a9a8c3ef6bc730",
+  "binding_sha256": "4d74393016b53e3cdd69e5c470bf36e0650dae670c584fd27032c3208bd0b29b",
+  "changes": [
+    {
+      "id": "clinic-reception.first-visit.p2",
+      "old_audio_sha256": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+      "new_audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938",
+      "candidate": "review-voice-candidates-2026-12-17/audio/clinic-reception.first-visit.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    },
+    {
+      "id": "clinic-reception.form.p2",
+      "old_audio_sha256": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+      "new_audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc",
+      "candidate": "review-voice-candidates-2026-12-17/audio/clinic-reception.form.p2.new-kore.mp3",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "schema_audio_link": "linked in isolated schema"
+    }
+  ],
+  "p3": "original retained; accepted p3 dry not mixed or integrated",
+  "note": "Only isolated candidate changed; original scene and audio retained in parent. Some scene fields may remain incomplete."
+}

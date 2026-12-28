@@ -1,0 +1,129 @@
+{
+  "scene_before_sha256": "d230e3f8702fe5d896d5de7eccdc7b0d55ce606bf3d4aa04a58be81a3769da8f",
+  "scene_after_sha256": "c97a30570581975463c28c250e690027900aaea53239fff539c5eb2f2620be9f",
+  "snapshot": "scenes/drafts/restaurant-waitlist-atlas-candidates-2026-12-18/public-api-zh-en-2026-12-18.json",
+  "snapshot_sha256": "ced1b18942c9ae89afb2059438357cc5e948a516ca1e0b31d4c847614790adcd",
+  "word": {
+    "id": "bills-included",
+    "word": "bills included",
+    "chinese": "已含帳單費用",
+    "imageUrl": "https://img.nexflow.team/word-images/australia/words/bills-included/dd81367f4a29c9d54aba7d6b0a1df16502bdb2b9613790d1c2ca6717f0f92bf5.webp",
+    "category": "australia-housing",
+    "pronunciation": "",
+    "targetLanguage": "en",
+    "audioUrls": {
+      "en-US": "https://img.nexflow.team/word-audio/australia/audio/bills-included/en-US/de380490d1f88b22a6c9a827009b7ba9fd41b657c5eb1ffa556c12bb31322e52.mp3",
+      "en-GB": "https://img.nexflow.team/word-audio/australia/audio/bills-included/en-GB/96d191c2171954edd318ff76fdf005efd937a8eedf74cfcccf13c077c8137ccf.mp3",
+      "en-AU": "https://img.nexflow.team/word-audio/australia/audio/bills-included/en-AU/97f0800e0b8fd7b4d4bd5deb350702afc98ab5cebe663adada2ec14cb9f8574c.mp3"
+    }
+  },
+  "question_id": "au-share-house-inspection.included",
+  "phrasings": [
+    "The rent includes electricity, water and internet.",
+    "Electricity, water and internet are included in the rent.",
+    "The rent covers water, electricity and internet."
+  ],
+  "goal": {
+    "zh-Hant": "你已詢問這間虛構房源的租金包含哪些帳單。",
+    "zh-Hans": "你已询问这间虚构房源的租金包含哪些账单。"
+  },
+  "choices": [
+    {
+      "correct": true,
+      "id": "a",
+      "text": {
+        "zh-Hans": "水：有；电：有；网络：有",
+        "zh-Hant": "水：有；電：有；網路：有"
+      }
+    },
+    {
+      "correct": false,
+      "id": "water-only",
+      "text": {
+        "zh-Hans": "水：有；电：无；网络：无",
+        "zh-Hant": "水：有；電：無；網路：無"
+      }
+    },
+    {
+      "correct": false,
+      "id": "electricity-only",
+      "text": {
+        "zh-Hans": "水：无；电：有；网络：无",
+        "zh-Hant": "水：無；電：有；網路：無"
+      }
+    },
+    {
+      "correct": false,
+      "id": "internet-only",
+      "text": {
+        "zh-Hans": "水：无；电：无；网络：有",
+        "zh-Hant": "水：無；電：無；網路：有"
+      }
+    }
+  ],
+  "receipt": "scenes/drafts/portable-review-receipts-2026-12-17/a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8.json",
+  "receipt_sha256": "a106a32d75d2a7369cb6cc4259948de7ca131d992aed3e17b91539ec057129a8",
+  "receipt_entries": [
+    {
+      "question_id": "au-share-house-inspection.included",
+      "version_sha256": "1819245a23bd34a616e7e0eb39840d2eb3fa9cd12890584d4daffe6e56c02327",
+      "source_version": "b53bbed144757dbf317d71f522a2535ea9ed8c88ed4103644ddedd5c78e73f2c",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:46:39.547Z"
+    }
+  ],
+  "sidecar_sha256": "655f655557deb3ba6c5d8d3907ad67ee19e53f00f3e3ac32c87c2f2ed2899db1",
+  "audio_sha256": {
+    "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0.mp3": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+    "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c.mp3": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+    "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b.mp3": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+    "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb.mp3": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+    "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf.mp3": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+    "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60.mp3": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+    "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba.mp3": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+    "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728.mp3": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+    "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7.mp3": "6a87ea30755e753a19e71bebd2ad6d3308affb44af54677c2749a4f2576ad9b7",
+    "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a.mp3": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+    "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8.mp3": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+    "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437.mp3": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+    "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3.mp3": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+    "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443.mp3": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+    "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761.mp3": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+    "au-share-house-inspection.bond.p1.mp3": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+    "au-share-house-inspection.bond.p2.mp3": "4d3c3292594a4706a54fa6540b9a4baac40b654991ded32afba46cabb22fb0bb",
+    "au-share-house-inspection.bond.p3.mp3": "4efd22475128504300a671e0903361b961aea2332789b183ded8d3e1f65b86bf",
+    "au-share-house-inspection.bond.response.mp3": "94d97cd72c42bbff74af781b70e6e7453e7489490ef4968515693994051392a3",
+    "au-share-house-inspection.included.p1.mp3": "6bd8f9c6b26017bfa166efffe5f9f4cd00ad91425ce1e82c5050ee5072268b3a",
+    "au-share-house-inspection.included.p2.mp3": "82ec53c8920cb33698baeae232d4fdb7250e30e502044062a8062c2ee7c71437",
+    "au-share-house-inspection.included.p3.mp3": "5d64272d6f05c6b290ea5f52b2906a7a83dcdd3b91b1b0a0c43927b12d391a60",
+    "au-share-house-inspection.included.response.mp3": "a2b44954827afcf2f4b530ad12bcaab79ea9fd66142e5b20daab7b0c1e942761",
+    "au-share-house-inspection.move-in.p1.mp3": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c",
+    "au-share-house-inspection.move-in.p2.mp3": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+    "au-share-house-inspection.move-in.p3.mp3": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+    "au-share-house-inspection.move-in.response.mp3": "31c05a61293061073443b0a4fc7bd548f3605630ba68066128bb245a45230f0c",
+    "au-share-house-inspection.residents.p1.mp3": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+    "au-share-house-inspection.residents.p2.mp3": "76928b860d852cbbfd8094830cc9e319944653583f5bb5c530bb5767639b2ba8",
+    "au-share-house-inspection.residents.response.mp3": "a1e894aa8d5679f2c96ab09c124b2157413f21f14491bd289f5b9dd5d61e1443",
+    "au-share-house-inspection.stay-length.p1.mp3": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+    "au-share-house-inspection.stay-length.p2.mp3": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+    "au-share-house-inspection.stay-length.p3.mp3": "19e370208bff12042eaaf9ffda4ae7e91920bec86a0b540f0c5b98f41979a9e0",
+    "au-share-house-inspection.stay-length.response.mp3": "380a0ff36b64aae5ca3016a8798f022ad03014a12aea15d5c29ce7345cdd923b",
+    "au-share-house-inspection.weekly-rent.p1.mp3": "64fcb7c783fc2bdb4f97762193c9ba6d4042a8619c6d9006dd0aba192df5ccba",
+    "au-share-house-inspection.weekly-rent.p2.mp3": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+    "au-share-house-inspection.weekly-rent.p3.mp3": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+    "au-share-house-inspection.weekly-rent.response.mp3": "6778180002f5707e8dee91b774b57988e50e80b475cf7555acac2f2ec9d2f728",
+    "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e.mp3": "b46aaedc351549542701b30f9e5391571216fb0345d02a03d5f7531c2420fc1e",
+    "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c.mp3": "bc43df7c5cbfaaf21675f69527151e3665c18c10df38dac502ff4c2421e6be6c",
+    "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5.mp3": "bec163382b564bd7a0e2a140e616ac4fe77fdd0792ec35a50295c6cd4f8125c5",
+    "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67.mp3": "bf2503e45633bd5ca3808cd122cf627acfb94417658006e1b49bc31795aa2d67",
+    "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec.mp3": "c03e3d6b12bb03f0a5430bbc1db92cdfb68abfb6f5eeba841b00965eda9157ec",
+    "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3.mp3": "c8682018d201df1a0a0608af0c35b08b427b76b752178f6bc781899f48d595b3",
+    "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa.mp3": "d04be4bc56a623fe424e5bdd58ff58cdfcc168800c18d966cd9deb7dda3e71aa",
+    "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753.mp3": "d30ffd97321c9612fab35d90dc925589d8d3eeefcdc5087b3dca18e4b3fa7753",
+    "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c.mp3": "dec463da0f6f738f7f218beac44a7248872430dcaea7e7fc007d68101674967c"
+  },
+  "validator_commit": "9179c809a609368cd9035633959f10d8d2f013a6",
+  "validator_sha256": "be15c59d38d2c05209da909e8ac7650feff6e6efacc1f537e709882cdf607138",
+  "limitation": "詞義僅指帳單已包含，不指定哪些項目；本題正答逐項水電網。預計題目解決後顯示，實際 UI 時序待驗，圖像/澳洲發音/權利與實際時序未驗，現行 shelf 關閉不可發布；使用者對原題採用不擴及新詞或素材。residents 新 p3 舊音未接；已通過乾聲不等於混音。"
+}

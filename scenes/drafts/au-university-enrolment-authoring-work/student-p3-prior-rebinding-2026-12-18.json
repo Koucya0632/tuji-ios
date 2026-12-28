@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "644dc562fdbed20b32d665f4a336e75bd537a81d84b879e42cc2ab537701625e",
+  "new_scene_sha256": "5a4346e6d7a1089a7e6cf20b859ca571fbd555e95a72ecae05417c1328f2ad04",
+  "prior_evidence": "atlas-audio-merge-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "30fa49dfbc9017f5d7e3999fc963ecab461dafbd6b9e81b41bd222fa3d9df6c2",
+  "p3_evidence_sha256": "fe4cf4e72116876670b1e54944189a0969903ba60a846e7ecfd616c052b01e20",
+  "sidecar_sha256": "5cc5aa5c37c82e0b75e8ce81d2fa9a3a90c839a304c2fd515d70f75ef2b5fe2e",
+  "question_ids": [
+    "au-university-enrolment.student-number",
+    "au-university-enrolment.enrolment-proof",
+    "au-university-enrolment.photo",
+    "au-university-enrolment.oshc",
+    "au-university-enrolment.address",
+    "au-university-enrolment.orientation"
+  ],
+  "comparison": "remove listed p3 id/audio and recover exact prior scene; final mix bytes verified",
+  "scope": "does not expand prior decisions, hearing, rights, App or timing approval"
+}

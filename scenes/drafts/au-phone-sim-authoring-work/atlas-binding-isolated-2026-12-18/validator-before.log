@@ -1,0 +1,37 @@
+exit 1
+au-phone-sim.plan.phrasings[?]: phrasing id missing
+au-phone-sim.plan.phrasings[?]: phrasing id missing
+au-phone-sim.plan.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.plan: wordIds must be an array
+au-phone-sim.data.phrasings[?]: phrasing id missing
+au-phone-sim.data.phrasings[?]: phrasing id missing
+au-phone-sim.data.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.data: wordIds must be an array
+au-phone-sim.identity.phrasings[?]: phrasing id missing
+au-phone-sim.identity.phrasings[?]: phrasing id missing
+au-phone-sim.identity.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.identity: wordIds must be an array
+au-phone-sim.number.phrasings[?]: phrasing id missing
+au-phone-sim.number.phrasings[?]: phrasing id missing
+au-phone-sim.number.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.number: wordIds must be an array
+au-phone-sim.recharge.phrasings[?]: phrasing id missing
+au-phone-sim.recharge.phrasings[?]: phrasing id missing
+au-phone-sim.recharge.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.recharge: wordIds must be an array
+au-phone-sim.activation.phrasings[?]: phrasing id missing
+au-phone-sim.activation.phrasings[?]: phrasing id missing
+au-phone-sim.activation.phrasings[?]: phrasing id missing
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+undefined: review clerk voice must differ from first phrasing's en-AU-Chirp3-HD-Aoede
+au-phone-sim.activation: wordIds must be an array

@@ -1,0 +1,25 @@
+exit 1
+au-first-shift.clock-in.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.clock-in.p1: a listening phrasing has no screen
+au-first-shift.clock-in.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.clock-in.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.clock-in: response.text is empty
+au-first-shift.clock-in: wordIds must be an array
+au-first-shift.roster.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.roster.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.roster.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.break.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.break.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.break.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.break: wordIds must be an array
+au-first-shift.register.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.register.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.register.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.closing.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.closing.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.closing.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.closing: wordIds must be an array
+au-first-shift.help.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.help.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.help.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-first-shift.help: wordIds must be an array

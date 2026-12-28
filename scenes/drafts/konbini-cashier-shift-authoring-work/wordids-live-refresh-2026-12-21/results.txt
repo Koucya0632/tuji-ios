@@ -1,0 +1,57 @@
+added 19 removed 0 changed 0
+
+新增逐條
+beach-umbrella | ビーチパラソル | 在海灘遮陽用的大傘。
+bingata | 紅型 | 沖繩傳統的彩色染布工藝。
+bitter-melon | ゴーヤー | 味道帶苦的綠色瓜類蔬菜。
+cave | 洞窟 | 岩石或地面中自然形成的較大空洞。
+climbing-kiln | 登り窯 | 沿斜坡建造、用來燒陶器的窯。
+diver | ダイバー | 潛入水中的人。
+fukugi-tree | フクギ | 常綠喬木，葉片厚且成對生長，在沖繩常種作防風林。
+manta-ray | マンタ | 具有寬大鰭翼的大型魟魚。
+red-tile-roof | 赤瓦の屋根 | 紅瓦屋頂是以紅色瓦片覆蓋的屋頂。日文「赤瓦」指紅色瓦片；「赤瓦の屋根」才指紅瓦屋頂。
+sanshin | 三線 | 沖繩傳統的三弦撥弦樂器。
+sata-andagi | サーターアンダギー | 沖繩的球形油炸甜點。
+sea-grapes | 海ぶどう | 像小顆葡萄的可食用綠藻。
+seared-bonito | カツオのたたき | 表面炙燒後切片的鰹魚料理。
+shark | サメ | 多數生活在海中的一類軟骨魚。
+spiny-lobster | 伊勢海老 | 具長觸角的龍蝦科海鮮；英文 spiny lobster 可指多種龍蝦科動物，日文「伊勢海老」既可指其中一種，也可泛指相關類群。
+sugarcane | サトウキビ | 莖含糖分、可用來製糖的植物。
+water-buffalo | 水牛 | 生活在濕地、常用於農耕或拉車的牛科動物。
+wave | 波 | 水面起伏向前移動形成的波浪。
+wetsuit | ウェットスーツ | 貼身穿著、可進入少量水並幫助水中保暖的濕式防寒衣；不同於以密封方式阻擋進水的乾式防寒衣。
+
+題 01 舊查詢 レンジ,電子レンジ,温め,微波,加熱,microwave,お弁当,弁当
+舊查詢新增匹配 []
+延伸查詢 暖め,あたため,温める,弁当温,warm,heat
+beverage-warmer | 飲料ウォーマー | 飲料保溫櫃
+disposable-heat-pack | 使い捨てカイロ | 暖暖包
+heater | ヒーター | 電暖器
+oden-warmer | おでんウォーマー | 關東煮保溫鍋
+steamed-bun-warmer | 中華まんスチーマー | 包子保溫蒸櫃
+water-heater | 給湯器 | 熱水器
+
+題 03 舊查詢 タバコ,たばこ,煙草,香菸,香烟,cigarette,tobacco
+舊查詢新增匹配 []
+延伸查詢 タバコ売,たばこ売,シガレット,喫煙,煙草売,smoking
+
+題 04 舊查詢 宅配,荷物,発送,送る,包裹,寄件,郵寄,parcel,delivery,shipping
+舊查詢新增匹配 []
+延伸查詢 配送,郵送,宅急便,小包,配送受付,送り状,送付,courier,ship
+airship | 飛行船 | 飛船
+cruise-ship | クルーズ船 | 遊輪
+delivery-truck | 配送トラック | 送貨卡車
+membership-card | 会員カード | 會員卡
+parcel | 小包 | 包裹
+shipping-label | 送り状 | 寄件標籤
+shrine-worship-hall | 拝殿 | 拜殿
+
+題 06 舊查詢 カード,クレジット,信用卡,刷卡,card,cashless
+舊查詢新增匹配 []
+延伸查詢 支払,支払い,決済,電子決済,現金,クレカ,付款,支付,payment,pay,terminal,reader
+airport-terminal | 空港ターミナル | 航廈
+card-reader | カードリーダー | 讀卡機
+cash-envelope | 現金封筒 | 現金信封
+ferry-terminal | フェリーターミナル | 旅客搭乘渡輪的碼頭設施。
+papaya | パパイヤ | 木瓜
+payment-slip | 払込票 | 繳費單

@@ -1,0 +1,101 @@
+{
+  "question_id": "real-estate-agent.initial-cost-names",
+  "candidate_sha256": "a9d444e02099130a169f1aa8af0af91c3c4840775475b259e3b1ab5292c6fe8a",
+  "status": "candidate_not_listened",
+  "audio": [
+    {
+      "role": "p1",
+      "text": "敷金、礼金、仲介手数料についてご説明します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "raw": "raw/p1.mp3",
+      "raw_sha256": "8f8a18f579e8b2b401dfff81d8907e8324301f3c848ba8fe7f9ef075134904c6",
+      "file": "audio/p1.mp3",
+      "sha256": "5d7f34778d7e5047ec734a8756420f1c370ec695deea826d6310afbb3c3fb99e",
+      "samples": 217728,
+      "true_peak_dbtp": -7.4
+    },
+    {
+      "role": "p2",
+      "text": "初期費用の敷金、礼金、仲介手数料を説明します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "raw": "raw/p2.mp3",
+      "raw_sha256": "8123fcba9d80b8786902754c80c86cd1e44cac361cfad62f3d94d4e9042bbc26",
+      "file": "audio/p2.mp3",
+      "sha256": "ee45afe43cdfb87ae886016f08fff0c67b5c2388b448a9942f812724cac4093c",
+      "samples": 273024,
+      "true_peak_dbtp": -8.7
+    },
+    {
+      "role": "p3",
+      "text": "敷金と礼金、それから仲介手数料についてご案内します。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "raw": "raw/p3.mp3",
+      "raw_sha256": "5d660c865972bb059342e570f3ff9a8ca8134d9ef933402d505c09537bdbe063",
+      "file": "audio/p3.mp3",
+      "sha256": "b280e16f0a429b1e5f06be2ab2454ef46c1691dbedef5d006b12b429ba563c52",
+      "samples": 232416,
+      "true_peak_dbtp": -4.7,
+      "atempo": 1.25,
+      "bed": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "bed_below_voice_db": 22,
+      "padding_seconds_each": 0.3,
+      "bed_kind": "synthetic"
+    },
+    {
+      "role": "response",
+      "text": "はい、お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "raw": "raw/response.mp3",
+      "raw_sha256": "f920d87a48a0cb60344b459b519b79ab8daf0777b07ee8d9682304cc8418eba0",
+      "file": "audio/response.mp3",
+      "sha256": "3f5d674af5185a102004597e9365746d6b93bf27dd0989666fade382f865e8a1",
+      "samples": 73728,
+      "true_peak_dbtp": -9.2
+    }
+  ],
+  "images": [
+    {
+      "phase": "before",
+      "language": "zh-Hant",
+      "file": "visuals/before.zh-Hant.svg",
+      "sha256": "492d280681b7dbb9a99b66b7113db27647ebcd07639b74b870e6f86b4afecb63",
+      "alt": "準備說明費用"
+    },
+    {
+      "phase": "after",
+      "language": "zh-Hant",
+      "file": "visuals/after.zh-Hant.svg",
+      "sha256": "36e3f9dd3e16483ae5fea3f2e09b0b3f45b561a63c2fe596584401fbe01bb1ed",
+      "alt": "敷金：押金；礼金：禮金；仲介手数料：仲介手續費"
+    },
+    {
+      "phase": "before",
+      "language": "zh-Hans",
+      "file": "visuals/before.zh-Hans.svg",
+      "sha256": "2bb133cddf901f8576dcbbe563b931eb216e98805c522ebdf06ad235ecf52f79",
+      "alt": "准备说明费用"
+    },
+    {
+      "phase": "after",
+      "language": "zh-Hans",
+      "file": "visuals/after.zh-Hans.svg",
+      "sha256": "7c1b44a4c17939a7d81d6257179fce9be1137eaa3c180a718d9b649bad05bb52",
+      "alt": "敷金：押金；礼金：礼金；仲介手数料：中介手续费"
+    },
+    {
+      "phase": "before",
+      "language": "en",
+      "file": "visuals/before.en.svg",
+      "sha256": "91d79945b5f72a50c79968535f4d431d52a19b218c8997337c889a480f92d7bb",
+      "alt": "Preparing an explanation"
+    },
+    {
+      "phase": "after",
+      "language": "en",
+      "file": "visuals/after.en.svg",
+      "sha256": "3dd17d73f6a73904acb836bb0a4004c6963cd323288e588535f8037729e72000",
+      "alt": "敷金: security deposit；礼金: key money；仲介手数料: agency fee"
+    }
+  ]
+}

@@ -1,0 +1,1296 @@
+{
+  "source_directory": "jp-city-bus-realistic-2026-12-04",
+  "source_data_sha256": "c7035bfd67924a59aa40bf6d6807d4094ca52fe110b9a60ef195f4454cc36e24",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "95344803cd9c1dd01d0c5cf1603838390a05373c41a56b8975ac773fa7e35b14",
+      "reader.png": "b9803fef2cd2d4da5ee4f2c69057f9ca7d8cbc81b18069d3d49c1e3e0934d517",
+      "interior.png": "e4c1d4289c190d2d06dff0ba3e1e359d93da6c63c39b31aad130e3a2c781befe",
+      "index.html": "b99512baafa59f36d37c5dce183f1dc878c5204d43814e7556d7d77795f28bb0",
+      "app.js": "60dc32c400564e1dee5a57a6575d98554e166b697d878ccd1f9f2de444265a59",
+      "data.json": "c7035bfd67924a59aa40bf6d6807d4094ca52fe110b9a60ef195f4454cc36e24"
+    },
+    "versions": {
+      "city-bus.front-door": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+      "city-bus.numbered-ticket": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+      "city-bus.ic-reader": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+      "city-bus.next-stop": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+      "city-bus.stop-button": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+      "city-bus.change-when-stopped": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309"
+    }
+  },
+  "manifest_sha256": "d09e2bb4e6410ee6b51e5002602d54c91e096abc7431ab3f0198e9933211dfe5",
+  "source_readme": "# 日本公車實景審稿候選 v1\n\n此為隔離審稿頁，六題原稿與既有音檔沿用同版採用紀錄；新實景仍待獨立審查及使用者確認。審稿頁並列題前、答後與正答，不能視為正式練習的題前防洩答介面。未接入 App。\n\n來源固定於 `../review-intake-2026-12-04-0025/snapshot.json` 與 `original.json`；`build.py` 核對版本及採用狀態，`manifest.json` 保存候選檔與 23 段音檔雜湊。舊審稿及頁面未修改。本頁 localStorage 鍵為 `tuji-jp-city-bus-realistic-2026-12-04-v1`，可匯出獨立 JSON。\n\n逐題畫面：前門與整理券題以同樣式標示兩門，不顯示正確門或整理券機；整理券機與券只列於答後示例。IC 卡題顯示未觸碰讀卡機的乘客，播放任一問法時顯示指向讀卡機的箭頭，暫停、結束或錯誤時隱藏，播放回應不顯示；所有播放器互斥，切題停止。下一站及按鈕僅答後顯示示例；両替題標明行駛中，不預告停車後才能操作。\n\n圖片均為虛構生成圖、transparent_background=false：\n\n- `background.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-62bce37d-40d0-484f-b7f8-f919fad6da30.png`；SHA-256 `95344803cd9c1dd01d0c5cf1603838390a05373c41a56b8975ac773fa7e35b14`。日本巴士左側靠站，前門及中門均可見，無指向或站牌答案。\n- `reader.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-e99eaf5c-4b3c-4107-8ea0-dd963659caeb.png`；SHA-256 `b9803fef2cd2d4da5ee4f2c69057f9ca7d8cbc81b18069d3d49c1e3e0934d517`。乘客持卡未觸碰，讀卡機位於右側，箭頭為播放器控制的獨立圖層。\n- `interior.png`：來源 `/Users/rex/.codex/generated_images/01a21d8b-26da-7f52-a781-7babb0dc6a02/exec-d560b6fc-aa9b-4445-b195-d884c5708a33.png`；SHA-256 `e4c1d4289c190d2d06dff0ba3e1e359d93da6c63c39b31aad130e3a2c781befe`。窗外景色模糊，未顯示站名、按鈕或両替動作。\n\n驗證：`python3 test.py` 核對六題來源、23 段音檔 HTTP SHA 和候選 manifest；`node test-review.js` 驗證來源欄位、示例、模擬播放器及獨立匯出。隔離 Chrome 實際播放檢查三問法間互斥、暫停、結束、錯誤、回應、切題，以及 390px 下箭頭位置；尚未在實機或正式 App 驗證。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-city-bus-realistic-2026-12-04-v1';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0';\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){let q=data.questions[Number($('question').value)],v=$('view');v.querySelectorAll('audio').forEach(x=>{x.pause();try{x.currentTime=0}catch(_){}});v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=['front-door','numbered-ticket'].includes(type)?'background.png':type==='ic-reader'?'reader.png':'interior.png';img.alt=type==='ic-reader'?'虛構日本巴士中門上車區，乘客持卡與讀卡機。':['front-door','numbered-ticket'].includes(type)?'虛構日本巴士外觀，前門與中門。':'虛構日本巴士車廂。';pic.append(img);if(['front-door','numbered-ticket'].includes(type)){for(const [cls,text] of [['front-door','前門 / 前门 / Front'],['middle-door','中門 / 中门 / Middle']]){let label=make('div',text);label.className='bus-label '+cls;pic.append(label)}}let arrow=null;if(type==='ic-reader'){arrow=make('div','↓');arrow.className='pointer';arrow.hidden=true;arrow.setAttribute('aria-label','音訊指示這個讀卡機');pic.append(arrow)}if(type==='change-when-stopped'){let moving=make('div','行駛中 / 行驶中 / Moving');moving.className='moving';pic.append(moving)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let displayed=rt.phrasings?{'三種問法':rt.phrasings.map(x=>x.text),'選項':rt.choices.map(c=>c.id+'：'+['zh-Hant','zh-Hans','en'].map(l=>c.text[l]).join(' / ')),'正確答案（審稿用）':rt.correct_choice_id_internal,'解說':rt.feedback,'回應':rt.response,'回應譯文':rt.response_translations}:Object.fromEntries(Object.entries(rt).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);const examples={'numbered-ticket':['答後示例：虛構整理券機與紙券','整理券機 / Ticket dispenser','紙券 / Ticket'],'next-stop':['答後示例：下一站','桜公園 / Sakura Park'],'stop-button':['答後示例：通知司機','降車按鈕 / Stop-request button']};if(examples[type]){let sectionAfter=make('section');sectionAfter.className='after-scene';sectionAfter.append(make('h3',examples[type][0]));for(const value of examples[type].slice(1)){let obj=make('span',value);obj.className='mock-object';sectionAfter.append(obj)}s.append(sectionAfter)}v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));let active=null;q.audio.forEach((x,i)=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.addEventListener('play',()=>{active=el;v.querySelectorAll('audio').forEach(other=>{if(other!==el){other.pause();try{other.currentTime=0}catch(_){}}});if(arrow)arrow.hidden=i>=3});for(const event of ['pause','ended','error'])el.addEventListener(event,()=>{if(arrow&&active===el){arrow.hidden=true;active=null}});el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-city-bus-realistic-review-v1',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-city-bus-realistic-v1-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-city-bus-realistic-v1-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本搭公車｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.bus-label{position:absolute;background:#fff;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;color:#142b2b;font-size:clamp(11px,1.5vw,15px);font-weight:700}.front-door{left:17%;top:25%;transform:translateX(-50%)}.middle-door{left:59%;top:25%;transform:translateX(-50%)}.pointer{position:absolute;left:80%;top:54%;background:#fff;border:2px solid #a71919;color:#a71919;border-radius:5px;padding:.2rem .4rem;font-weight:700;font-size:clamp(15px,2vw,22px)}.moving{position:absolute;left:3%;bottom:4%;background:white;border:1px solid #245c54;border-radius:5px;padding:.2rem .4rem;font-weight:700}.after-scene{padding:1rem;border:1px solid #78948a;border-radius:8px}.mock-object{display:inline-block;padding:.6rem;border:2px solid #245c54;border-radius:6px;background:#fff;color:#122b2b;font-weight:bold}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本搭公車｜實景風格候選</h1><p>虛構日本巴士；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "app_js_sha256": "60dc32c400564e1dee5a57a6575d98554e166b697d878ccd1f9f2de444265a59",
+  "index_html_sha256": "b99512baafa59f36d37c5dce183f1dc878c5204d43814e7556d7d77795f28bb0",
+  "questions": [
+    {
+      "id": "city-bus.front-door",
+      "version_sha256": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+      "source_version": "aa302fbc4ff1cf4ff5649512020a472b89c5013174ccd2e5f414d07f953ac8e0",
+      "receipt": {
+        "question_id": "city-bus.front-door",
+        "version_sha256": "6fb447fd539c72a212f8082333776be435a332193665f44d01fbe7a7c6100db0",
+        "source_version": "aa302fbc4ff1cf4ff5649512020a472b89c5013174ccd2e5f414d07f953ac8e0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:57:57.336Z"
+      },
+      "context": {
+        "en": "This bus collects the fare on boarding; you are at the stop and ask which door to use.",
+        "zh-Hans": "这趟巴士采用上车时付费；你在站牌边，询问要从哪个门上车。",
+        "zh-Hant": "這趟巴士採上車時付費；你在站牌邊，詢問要從哪個門上車。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [
+            {
+              "chinese": "公車",
+              "headword": "バス",
+              "id": "bus",
+              "note": "依情境物件出現才可連結；不把器具釋為動作",
+              "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+            }
+          ],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Board at the front door",
+              "zh-Hans": "从前门上车",
+              "zh-Hant": "從前門上車"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Board at the rear door",
+              "zh-Hans": "从后门上车",
+              "zh-Hant": "從後門上車"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Get off at the front door",
+              "zh-Hans": "从前门下车",
+              "zh-Hant": "從前門下車"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "This example boards at the front and pays first; procedures vary.",
+          "zh-Hans": "本例前门上车先付；实际因线路而异。",
+          "zh-Hant": "本例前門上車先付；實際依路線而異。"
+        },
+        "followup_action": {
+          "en": "Board through the front door.",
+          "zh-Hans": "从前门上车。",
+          "zh-Hant": "從前門上車。"
+        },
+        "id": "city-bus.front-door",
+        "learner_context": {
+          "en": "This bus collects the fare on boarding; you are at the stop and ask which door to use.",
+          "zh-Hans": "这趟巴士采用上车时付费；你在站牌边，询问要从哪个门上车。",
+          "zh-Hant": "這趟巴士採上車時付費；你在站牌邊，詢問要從哪個門上車。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "city-bus.front-door.p1.mp3",
+            "audio_status": "未製作",
+            "id": "city-bus.front-door.p1",
+            "role": "first",
+            "speaker": "司機",
+            "speed": "normal",
+            "text": "前のドアからお乗りください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "city-bus.front-door.p2.mp3",
+            "audio_status": "未製作",
+            "id": "city-bus.front-door.p2",
+            "role": "review",
+            "speaker": "司機",
+            "speed": "normal",
+            "text": "ご乗車は前のドアからお願いします。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "city-bus.front-door.p3.mp3",
+            "audio_status": "未製作",
+            "id": "city-bus.front-door.p3",
+            "role": "review",
+            "speaker": "司機",
+            "speed": "fast_and_ambience_pending",
+            "text": "前からお乗りください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "前からですね。",
+        "response_audio": {
+          "id": "city-bus.front-door.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "From the front, right?",
+          "zh-Hans": "从前面上车，对吧。",
+          "zh-Hant": "從前面上車，對吧。"
+        },
+        "short_id": "front-door",
+        "speaker": "司機",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "This bus collects the fare on boarding; you are at the stop and ask which door to use.",
+          "zh-Hans": "这趟巴士采用上车时付费；你在站牌边，询问要从哪个门上车。",
+          "zh-Hant": "這趟巴士採上車時付費；你在站牌邊，詢問要從哪個門上車。"
+        }
+      },
+      "candidate_response": {
+        "audio": "cbaf512ba5683bba1d9369b8d0e6751d343c4283e9c9c22baabd757e7cba6dcc.mp3",
+        "text": "前からですね。",
+        "translation": {
+          "en": "From the front, right?",
+          "zh-Hans": "从前面上车，对吧。",
+          "zh-Hant": "從前面上車，對吧。"
+        },
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "driver",
+        "driver",
+        "driver"
+      ]
+    },
+    {
+      "id": "city-bus.numbered-ticket",
+      "version_sha256": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+      "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93",
+      "receipt": {
+        "question_id": "city-bus.numbered-ticket",
+        "version_sha256": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+        "source_version": "8e2fa191bed0501c57ce38f1e3d97b6ed2369ad2a0023fe01f1e056be1da7e93",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:58:05.819Z"
+      },
+      "context": {
+        "en": "You are preparing to board this pay-on-exit bus after its first stop and will pay cash, without an IC card.",
+        "zh-Hans": "你准备乘坐这趟后付现金巴士，从非始发站上车，不使用 IC 卡。",
+        "zh-Hant": "你準備搭乘這趟後付現金巴士，從非起站上車，不使用 IC 卡。"
+      },
+      "review_text": {
+        "三種問法": [
+          "整理券をお取りください。",
+          "ご乗車の際に中ドアで整理券をお取りください。",
+          "現金のお客様は整理券をお願いします。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The cash passenger takes a numbered ticket",
+                "zh-Hans": "现金乘客取整理券",
+                "zh-Hant": "現金乘客取整理券"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pay the fare immediately",
+                "zh-Hans": "直接投入车资",
+                "zh-Hant": "直接投入車資"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Take the stop-request button",
+                "zh-Hans": "取下车按钮",
+                "zh-Hant": "取下車按鈕"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "In this example cash passengers take a ticket; IC procedures vary.",
+            "zh-Hans": "本例现金乘客取整理券；IC 卡处理因车型而异。",
+            "zh-Hant": "本例現金乘客取整理券；IC 卡處理依車種不同。"
+          },
+          "followup_action": {
+            "en": "Take a numbered ticket from the middle-door machine when boarding.",
+            "zh-Hans": "上车时从中门设备取整理券。",
+            "zh-Hant": "上車時從中門設備取整理券。"
+          },
+          "id": "city-bus.numbered-ticket",
+          "learner_context": {
+            "en": "Separate Tama-style rear-boarding, pay-on-exit example: a cash passenger boards after the first stop, without an IC card.",
+            "zh-Hans": "另一趟多摩型后门后付示意：现金乘客从非始发站上车，未用 IC 卡。",
+            "zh-Hant": "另一趟多摩型後門後付示意：現金乘客從非起站上車，未用 IC 卡。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "city-bus.numbered-ticket.p1.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.numbered-ticket.p1",
+              "role": "first",
+              "speaker": "司機",
+              "speed": "normal",
+              "text": "整理券をお取りください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.numbered-ticket.p2.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.numbered-ticket.p2",
+              "role": "review",
+              "speaker": "司機",
+              "speed": "normal",
+              "text": "ご乗車の際に中ドアで整理券をお取りください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.numbered-ticket.p3.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.numbered-ticket.p3",
+              "role": "review",
+              "speaker": "司機",
+              "speed": "fast_and_ambience_pending",
+              "text": "現金のお客様は整理券をお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "整理券を取ります。",
+          "response_audio": {
+            "id": "city-bus.numbered-ticket.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "I will take a numbered ticket.",
+            "zh-Hans": "我拿整理券。",
+            "zh-Hant": "我拿整理券。"
+          },
+          "short_id": "numbered-ticket",
+          "speaker": "司機",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Take a numbered ticket from the middle-door machine when boarding.",
+            "after_example": "In this example, take a numbered ticket on boarding.",
+            "before": "You are preparing to board this pay-on-exit bus after its first stop and will pay cash, without an IC card.",
+            "correct_feedback": "In this example cash passengers take a ticket; IC procedures vary.",
+            "original_context": "Separate Tama-style rear-boarding, pay-on-exit example: a cash passenger boards after the first stop, without an IC card.",
+            "response": "整理券を取ります。",
+            "response_translation": "I will take a numbered ticket."
+          },
+          "zh-Hans": {
+            "action": "上车时从中门设备取整理券。",
+            "after_example": "本例上车时取整理券。",
+            "before": "你准备乘坐这趟后付现金巴士，从非始发站上车，不使用 IC 卡。",
+            "correct_feedback": "本例现金乘客取整理券；IC 卡处理因车型而异。",
+            "original_context": "另一趟多摩型后门后付示意：现金乘客从非始发站上车，未用 IC 卡。",
+            "response": "整理券を取ります。",
+            "response_translation": "我拿整理券。"
+          },
+          "zh-Hant": {
+            "action": "上車時從中門設備取整理券。",
+            "after_example": "本例上車時取整理券。",
+            "before": "你準備搭乘這趟後付現金巴士，從非起站上車，不使用 IC 卡。",
+            "correct_feedback": "本例現金乘客取整理券；IC 卡處理依車種不同。",
+            "original_context": "另一趟多摩型後門後付示意：現金乘客從非起站上車，未用 IC 卡。",
+            "response": "整理券を取ります。",
+            "response_translation": "我拿整理券。"
+          }
+        },
+        "解說": {
+          "en": "In this example cash passengers take a ticket; IC procedures vary.",
+          "zh-Hans": "本例现金乘客取整理券；IC 卡处理因车型而异。",
+          "zh-Hant": "本例現金乘客取整理券；IC 卡處理依車種不同。"
+        },
+        "選項": [
+          "現金乘客取整理券 / 現金乘客取路線圖 / 現金乘客取時刻表",
+          "现金乘客取整理券 / 现金乘客取路线图 / 现金乘客取时刻表",
+          "The cash passenger takes a numbered ticket / The cash passenger takes a route map / The cash passenger takes a timetable"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "In this example, take a numbered ticket on boarding.",
+          "zh-Hans": "本例上车时取整理券。",
+          "zh-Hant": "本例上車時取整理券。"
+        },
+        "before": {
+          "en": "You are preparing to board this pay-on-exit bus after its first stop and will pay cash, without an IC card.",
+          "zh-Hans": "你准备乘坐这趟后付现金巴士，从非始发站上车，不使用 IC 卡。",
+          "zh-Hant": "你準備搭乘這趟後付現金巴士，從非起站上車，不使用 IC 卡。"
+        }
+      },
+      "candidate_response": {
+        "audio": "787295283a8bcf0e2deabc141605e9c316698e0b38edfcb297f8a9a40ef0aebe.mp3",
+        "text": "整理券を取ります。",
+        "translation": {
+          "en": "I will take a numbered ticket.",
+          "zh-Hans": "我拿整理券。",
+          "zh-Hant": "我拿整理券。"
+        },
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "driver",
+        "driver",
+        "driver"
+      ]
+    },
+    {
+      "id": "city-bus.ic-reader",
+      "version_sha256": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+      "source_version": "7aaaef757b82b36422c45f820b52252c40ebe2eca3b3ad02481608a92c48e755",
+      "receipt": {
+        "question_id": "city-bus.ic-reader",
+        "version_sha256": "83d417a69b4b949a7d296889a036a10947fec03e6c36107e80facfe639c03d74",
+        "source_version": "7aaaef757b82b36422c45f820b52252c40ebe2eca3b3ad02481608a92c48e755",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:58:27.235Z"
+      },
+      "context": {
+        "en": "Another passenger boards a Tama-style pay-on-exit bus through the middle door with an IC card.",
+        "zh-Hans": "另一位乘客搭多摩型后付巴士，由中门上车并持 IC 卡。",
+        "zh-Hant": "另一位乘客搭多摩型後付巴士，由中門上車並持 IC 卡。"
+      },
+      "review_text": {
+        "三種問法": [
+          "ICカードは、こちらの読み取り機にタッチしてください。",
+          "カードはこちらの読み取り機にタッチしてください。",
+          "ICカードはこちらにタッチをお願いします。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "交通IC卡",
+                "headword": "交通系ICカード",
+                "id": "transit-ic-card",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Tap the boarding reader",
+                "zh-Hans": "在上车处读卡器感应",
+                "zh-Hant": "在上車處讀卡機感應"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Hand the card to the driver",
+                "zh-Hans": "把卡交给司机保管",
+                "zh-Hant": "把卡交給司機保管"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Tap only at the station counter",
+                "zh-Hans": "只在车站窗口感应",
+                "zh-Hant": "只在車站窗口感應"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "In this pay-on-exit IC example, tap on boarding and on exit; no numbered ticket is needed.",
+            "zh-Hans": "此后付 IC 示例上下车均感应；无需取整理券。",
+            "zh-Hant": "此後付 IC 示例上車與下車皆感應；無需取整理券。"
+          },
+          "followup_action": {
+            "en": "Tap the indicated reader when boarding.",
+            "zh-Hans": "将 IC 卡感应上车处所指的读卡器。",
+            "zh-Hant": "將 IC 卡感應上車處所指的讀卡機。"
+          },
+          "id": "city-bus.ic-reader",
+          "learner_context": {
+            "en": "A separate passenger boards a Tama-style pay-on-exit bus through the middle door and uses an IC card.",
+            "zh-Hans": "另一位乘客搭多摩型后付巴士，以 IC 卡付款；从中门上车，指示上车感应器位置。",
+            "zh-Hant": "另一位乘客搭多摩型後付巴士，以 IC 卡付款；從中門上車，指示入站感應器位置。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "city-bus.ic-reader.p1.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.ic-reader.p1",
+              "role": "first",
+              "speaker": "司機",
+              "speed": "normal",
+              "text": "ICカードは、こちらの読み取り機にタッチしてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.ic-reader.p2.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.ic-reader.p2",
+              "role": "review",
+              "speaker": "司機",
+              "speed": "normal",
+              "text": "カードはこちらの読み取り機にタッチしてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.ic-reader.p3.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.ic-reader.p3",
+              "role": "review",
+              "speaker": "司機",
+              "speed": "fast_and_ambience_pending",
+              "text": "ICカードはこちらにタッチをお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "こちらですね。",
+          "response_audio": {
+            "id": "city-bus.ic-reader.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Here, right?",
+            "zh-Hans": "这里，对吧。",
+            "zh-Hant": "這裡，對吧。"
+          },
+          "short_id": "ic-reader",
+          "speaker": "司機",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": "顯示與說話者指示一致的物件或方向；不得只以聲音中的こちら卻缺少指向。",
+            "required_pointer": true,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "A separate passenger boards a Tama-style pay-on-exit bus through the middle door and uses an IC card.",
+            "before": "Another passenger boards a Tama-style pay-on-exit bus through the middle door with an IC card.",
+            "correct_feedback": "In this pay-on-exit IC example, tap on boarding and on exit; no numbered ticket is needed.",
+            "original_context": "A separate passenger boards a Tama-style pay-on-exit bus through the middle door and uses an IC card.",
+            "response": "こちらですね。",
+            "response_translation": "Here, right?"
+          },
+          "zh-Hans": {
+            "after_example": "另一位乘客搭多摩型后付巴士，以 IC 卡付款；从中门上车，指示上车感应器位置。",
+            "before": "另一位乘客搭多摩型后付巴士，由中门上车并持 IC 卡。",
+            "correct_feedback": "此后付 IC 示例上下车均感应；无需取整理券。",
+            "original_context": "另一位乘客搭多摩型后付巴士，以 IC 卡付款；从中门上车，指示上车感应器位置。",
+            "response": "こちらですね。",
+            "response_translation": "这里，对吧。"
+          },
+          "zh-Hant": {
+            "after_example": "另一位乘客搭多摩型後付巴士，以 IC 卡付款；從中門上車，指示入站感應器位置。",
+            "before": "另一位乘客搭多摩型後付巴士，由中門上車並持 IC 卡。",
+            "correct_feedback": "此後付 IC 示例上車與下車皆感應；無需取整理券。",
+            "original_context": "另一位乘客搭多摩型後付巴士，以 IC 卡付款；從中門上車，指示入站感應器位置。",
+            "response": "こちらですね。",
+            "response_translation": "這裡，對吧。"
+          }
+        },
+        "解說": {
+          "en": "In this pay-on-exit IC example, tap on boarding and on exit; no numbered ticket is needed.",
+          "zh-Hans": "此后付 IC 示例上下车均感应；无需取整理券。",
+          "zh-Hant": "此後付 IC 示例上車與下車皆感應；無需取整理券。"
+        },
+        "選項": [
+          "在上車處讀卡機感應 / 在上車處讀卡機領取新的 IC 卡 / 把 IC 卡交給司機保管",
+          "在上车处读卡机感应 / 在上车处读卡机领取新的 IC 卡 / 把 IC 卡交给司机保管",
+          "Tap the boarding reader / Collect a new IC card at the boarding reader / Hand your IC card to the driver for safekeeping"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "A separate passenger boards a Tama-style pay-on-exit bus through the middle door and uses an IC card.",
+          "zh-Hans": "另一位乘客搭多摩型后付巴士，以 IC 卡付款；从中门上车，指示上车感应器位置。",
+          "zh-Hant": "另一位乘客搭多摩型後付巴士，以 IC 卡付款；從中門上車，指示入站感應器位置。"
+        },
+        "before": {
+          "en": "Another passenger boards a Tama-style pay-on-exit bus through the middle door with an IC card.",
+          "zh-Hans": "另一位乘客搭多摩型后付巴士，由中门上车并持 IC 卡。",
+          "zh-Hant": "另一位乘客搭多摩型後付巴士，由中門上車並持 IC 卡。"
+        }
+      },
+      "candidate_response": {
+        "audio": "0a0957afa81cfdab7dd78a14d48fafdc5d61bef4f93e76e1a0622b236f29090b.mp3",
+        "text": "こちらですね。",
+        "translation": {
+          "en": "Here, right?",
+          "zh-Hans": "这里，对吧。",
+          "zh-Hant": "這裡，對吧。"
+        },
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "driver",
+        "driver",
+        "driver"
+      ]
+    },
+    {
+      "id": "city-bus.next-stop",
+      "version_sha256": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+      "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a",
+      "receipt": {
+        "question_id": "city-bus.next-stop",
+        "version_sha256": "cf2340a50640278f9efafa457a5a65b34682d38b673b336b75472a27c3909ecd",
+        "source_version": "713d41159678a7103d0e65ea5a95adfd50020a40b088dd7b01cb222d456a844a",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:58:34.934Z"
+      },
+      "context": {
+        "en": "You want to get off at fictional Sakura Park and listen for the next stop.",
+        "zh-Hans": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+        "zh-Hant": "車上聽下一站，想在「桜公園」下車；站名為虛構。"
+      },
+      "review_text": {
+        "三種問法": [
+          "次は、桜公園です。",
+          "次の停留所は桜公園です。",
+          "次は桜公園、まもなく到着します。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "公車站",
+                "headword": "バス停",
+                "id": "bus-stop",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "API存在；僅候選，尚待逐題語意／圖像／權益核對"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The next stop is Sakura Park",
+                "zh-Hans": "下一站是桜公園",
+                "zh-Hant": "下一站是桜公園"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The next stop is Chuo Station",
+                "zh-Hans": "下一站是中央駅",
+                "zh-Hant": "下一站是中央駅"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The bus will not stop at Sakura Park",
+                "zh-Hans": "桜公園不停靠",
+                "zh-Hant": "桜公園不停靠"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "次は introduces the next stop.",
+            "zh-Hans": "次は表示下一站。",
+            "zh-Hant": "次は表示下一站。"
+          },
+          "followup_action": null,
+          "id": "city-bus.next-stop",
+          "learner_context": {
+            "en": "You want to get off at fictional Sakura Park and listen for the next stop.",
+            "zh-Hans": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+            "zh-Hant": "車上聽下一站，想在「桜公園」下車；站名為虛構。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "city-bus.next-stop.p1.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.next-stop.p1",
+              "role": "first",
+              "speaker": "車內廣播",
+              "speed": "normal",
+              "text": "次は、桜公園です。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.next-stop.p2.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.next-stop.p2",
+              "role": "review",
+              "speaker": "車內廣播",
+              "speed": "normal",
+              "text": "次の停留所は桜公園です。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.next-stop.p3.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.next-stop.p3",
+              "role": "review",
+              "speaker": "車內廣播",
+              "speed": "fast_and_ambience_pending",
+              "text": "次は桜公園、まもなく到着します。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "次は桜公園ですね。",
+          "response_audio": {
+            "id": "city-bus.next-stop.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Sakura Park is next, right?",
+            "zh-Hans": "下一站是桜公園，对吧。",
+            "zh-Hant": "下一站是桜公園，對吧。"
+          },
+          "short_id": "next-stop",
+          "speaker": "車內廣播",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You want to get off at fictional Sakura Park and listen for the next stop.",
+            "before": "You want to get off at fictional Sakura Park and listen for the next stop.",
+            "correct_feedback": "次は introduces the next stop.",
+            "original_context": "You want to get off at fictional Sakura Park and listen for the next stop.",
+            "response": "次は桜公園ですね。",
+            "response_translation": "Sakura Park is next, right?"
+          },
+          "zh-Hans": {
+            "after_example": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+            "before": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+            "correct_feedback": "次は表示下一站。",
+            "original_context": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+            "response": "次は桜公園ですね。",
+            "response_translation": "下一站是桜公園，对吧。"
+          },
+          "zh-Hant": {
+            "after_example": "車上聽下一站，想在「桜公園」下車；站名為虛構。",
+            "before": "車上聽下一站，想在「桜公園」下車；站名為虛構。",
+            "correct_feedback": "次は表示下一站。",
+            "original_context": "車上聽下一站，想在「桜公園」下車；站名為虛構。",
+            "response": "次は桜公園ですね。",
+            "response_translation": "下一站是桜公園，對吧。"
+          }
+        },
+        "解說": {
+          "en": "次は introduces the next stop.",
+          "zh-Hans": "次は表示下一站。",
+          "zh-Hant": "次は表示下一站。"
+        },
+        "選項": [
+          "下一站是桜公園 / 下一站是中央駅 / 桜公園不停靠",
+          "下一站是桜公園 / 下一站是中央駅 / 桜公園不停靠",
+          "The next stop is Sakura Park / The next stop is Chuo Station / The bus will not stop at Sakura Park"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You want to get off at fictional Sakura Park and listen for the next stop.",
+          "zh-Hans": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+          "zh-Hant": "車上聽下一站，想在「桜公園」下車；站名為虛構。"
+        },
+        "before": {
+          "en": "You want to get off at fictional Sakura Park and listen for the next stop.",
+          "zh-Hans": "车上听下一站，想在「桜公園」下车；站名为虚构。",
+          "zh-Hant": "車上聽下一站，想在「桜公園」下車；站名為虛構。"
+        }
+      },
+      "candidate_response": {
+        "audio": "a689e1c2c57b27af807852a9557cef9779f12f10349762bf198b030cf8fcfbf0.mp3",
+        "text": "次は桜公園ですね。",
+        "translation": {
+          "en": "Sakura Park is next, right?",
+          "zh-Hans": "下一站是桜公園，对吧。",
+          "zh-Hant": "下一站是桜公園，對吧。"
+        },
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "announcement",
+        "announcement",
+        "announcement"
+      ]
+    },
+    {
+      "id": "city-bus.stop-button",
+      "version_sha256": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+      "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580",
+      "receipt": {
+        "question_id": "city-bus.stop-button",
+        "version_sha256": "d13c7214477043574d5100678f547760941490aba10dae4b7316b0eeac701752",
+        "source_version": "80f63e3f3b1358e2aa42330f4356a938a8b1a4a0d1f332e9954a8f2cd47ca580",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:58:40.701Z"
+      },
+      "context": {
+        "en": "Your stop has been announced; you want the bus to stop there.",
+        "zh-Hans": "目的地已被广播；准备请求在下一站下车。",
+        "zh-Hant": "目的地已被廣播；準備要求在下一站下車。"
+      },
+      "review_text": {
+        "三種問法": [
+          "お降りの方は降車ボタンを押してください。",
+          "次で降りる方はボタンを押してください。",
+          "降車される方はボタンでお知らせください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Press the stop-request button",
+                "zh-Hans": "按下车按钮",
+                "zh-Hant": "按下車按鈕"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Press the emergency door control",
+                "zh-Hans": "按车门紧急开关",
+                "zh-Hant": "按車門緊急開關"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Open the door yourself without pressing a button",
+                "zh-Hans": "不按按钮直接打开车门",
+                "zh-Hant": "不按鈕直接打開車門"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "The button tells the driver you want to get off at the next stop.",
+            "zh-Hans": "按钮用于通知司机在下一站下车。",
+            "zh-Hant": "按鈕是通知司機在下一站下車。"
+          },
+          "followup_action": {
+            "en": "Press the stop-request button.",
+            "zh-Hans": "按下车按钮。",
+            "zh-Hant": "按下車按鈕。"
+          },
+          "id": "city-bus.stop-button",
+          "learner_context": {
+            "en": "Your stop has been announced; you want the bus to stop there.",
+            "zh-Hans": "目的地已被广播；准备请求在下一站下车。",
+            "zh-Hant": "目的地已被廣播；準備要求在下一站下車。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "city-bus.stop-button.p1.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.stop-button.p1",
+              "role": "first",
+              "speaker": "車內廣播",
+              "speed": "normal",
+              "text": "お降りの方は降車ボタンを押してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.stop-button.p2.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.stop-button.p2",
+              "role": "review",
+              "speaker": "車內廣播",
+              "speed": "normal",
+              "text": "次で降りる方はボタンを押してください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.stop-button.p3.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.stop-button.p3",
+              "role": "review",
+              "speaker": "車內廣播",
+              "speed": "fast_and_ambience_pending",
+              "text": "降車される方はボタンでお知らせください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": null,
+          "response_audio": {
+            "id": null,
+            "status": "動作回應，無口語音檔"
+          },
+          "response_translations": null,
+          "short_id": "stop-button",
+          "speaker": "車內廣播",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Press the stop-request button.",
+            "after_example": "Press the stop-request button to notify the driver.",
+            "before": "Your stop has been announced; you want the bus to stop there.",
+            "correct_feedback": "The button tells the driver you want to get off at the next stop.",
+            "original_context": "Your stop has been announced; you want the bus to stop there.",
+            "response": null,
+            "response_translation": ""
+          },
+          "zh-Hans": {
+            "action": "按下车按钮。",
+            "after_example": "按下车按钮通知司机。",
+            "before": "目的地已被广播；准备请求在下一站下车。",
+            "correct_feedback": "按钮用于通知司机在下一站下车。",
+            "original_context": "目的地已被广播；准备请求在下一站下车。",
+            "response": null,
+            "response_translation": ""
+          },
+          "zh-Hant": {
+            "action": "按下車按鈕。",
+            "after_example": "按下車按鈕通知司機。",
+            "before": "目的地已被廣播；準備要求在下一站下車。",
+            "correct_feedback": "按鈕是通知司機在下一站下車。",
+            "original_context": "目的地已被廣播；準備要求在下一站下車。",
+            "response": null,
+            "response_translation": ""
+          }
+        },
+        "解說": {
+          "en": "The button tells the driver you want to get off at the next stop.",
+          "zh-Hans": "按钮用于通知司机在下一站下车。",
+          "zh-Hant": "按鈕是通知司機在下一站下車。"
+        },
+        "選項": [
+          "按下車按鈕通知司機 / 不按按鈕，用口頭通知司機 / 不按按鈕，向司機出示整理券",
+          "按下车按钮通知司机 / 不按按钮，用口头通知司机 / 不按按钮，向司机出示整理券",
+          "Press the stop-request button to notify the driver / Notify the driver verbally without pressing the button / Show the driver a numbered ticket without pressing the button"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "Press the stop-request button to notify the driver.",
+          "zh-Hans": "按下车按钮通知司机。",
+          "zh-Hant": "按下車按鈕通知司機。"
+        },
+        "before": {
+          "en": "Your stop has been announced; you want the bus to stop there.",
+          "zh-Hans": "目的地已被广播；准备请求在下一站下车。",
+          "zh-Hant": "目的地已被廣播；準備要求在下一站下車。"
+        }
+      },
+      "candidate_response": {
+        "text": "",
+        "presentation": "action",
+        "actionInstruction": {
+          "en": "Press the stop-request button.",
+          "zh-Hans": "按下车按钮。",
+          "zh-Hant": "按下車按鈕。"
+        }
+      },
+      "source_roles": [
+        "announcement",
+        "announcement",
+        "announcement"
+      ]
+    },
+    {
+      "id": "city-bus.change-when-stopped",
+      "version_sha256": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+      "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a",
+      "receipt": {
+        "question_id": "city-bus.change-when-stopped",
+        "version_sha256": "ff9d99903170e26a298205c4723c8323ee26c7ac4bea50c6464611df7ad65309",
+        "source_version": "7149dbace858e56e9943986c4384859b21b75e8eccd2a95b2036938768e9160a",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:58:45.435Z"
+      },
+      "context": {
+        "en": "You are on a moving pay-on-exit cash bus.",
+        "zh-Hans": "你搭后付现金巴士，车正在行驶。",
+        "zh-Hant": "你搭後付現金巴士，車正在行駛。"
+      },
+      "review_text": {
+        "三種問法": [
+          "両替はバスが止まってからお願いします。",
+          "両替は停車中にお願いします。",
+          "バスが停車してから両替してください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Wait until the bus stops to change money",
+                "zh-Hans": "等车停稳再换零钱",
+                "zh-Hant": "等車停妥再換零錢"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Walk to the machine while the bus is moving",
+                "zh-Hans": "行驶中立刻走去换钱",
+                "zh-Hant": "行駛中立刻走去換錢"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Drop the note on the floor",
+                "zh-Hans": "把纸币丢到地上",
+                "zh-Hant": "把紙鈔丟到地上"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "両替 means changing money; wait until the bus stops.",
+            "zh-Hans": "両替是换零钱；请等停车。",
+            "zh-Hant": "両替是換零錢；請等停車。"
+          },
+          "followup_action": {
+            "en": "Wait until the bus stops before changing money.",
+            "zh-Hans": "等车停稳后再换零钱。",
+            "zh-Hant": "等車停妥後再換零錢。"
+          },
+          "id": "city-bus.change-when-stopped",
+          "learner_context": {
+            "en": "You are on a moving pay-on-exit cash bus and want to change money.",
+            "zh-Hans": "你搭后付现金巴士，车正在行驶；想换零钱。",
+            "zh-Hant": "你搭後付現金巴士，車正在行駛；想換零錢。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "city-bus.change-when-stopped.p1.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.change-when-stopped.p1",
+              "role": "first",
+              "speaker": "司機",
+              "speed": "normal",
+              "text": "両替はバスが止まってからお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.change-when-stopped.p2.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.change-when-stopped.p2",
+              "role": "review",
+              "speaker": "司機",
+              "speed": "normal",
+              "text": "両替は停車中にお願いします。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "city-bus.change-when-stopped.p3.mp3",
+              "audio_status": "未製作",
+              "id": "city-bus.change-when-stopped.p3",
+              "role": "review",
+              "speaker": "司機",
+              "speed": "fast_and_ambience_pending",
+              "text": "バスが停車してから両替してください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "止まってからですね。",
+          "response_audio": {
+            "id": "city-bus.change-when-stopped.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "After the bus stops, right?",
+            "zh-Hans": "等停车后，对吧。",
+            "zh-Hant": "等停車後，對吧。"
+          },
+          "short_id": "change-when-stopped",
+          "speaker": "司機",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "Wait until the bus stops before changing money.",
+            "after_example": "You are on a moving pay-on-exit cash bus and want to change money.",
+            "before": "You are on a moving pay-on-exit cash bus.",
+            "correct_feedback": "両替 means changing money; wait until the bus stops.",
+            "original_context": "You are on a moving pay-on-exit cash bus and want to change money.",
+            "response": "止まってからですね。",
+            "response_translation": "After the bus stops, right?"
+          },
+          "zh-Hans": {
+            "action": "等车停稳后再换零钱。",
+            "after_example": "你搭后付现金巴士，车正在行驶；想换零钱。",
+            "before": "你搭后付现金巴士，车正在行驶。",
+            "correct_feedback": "両替是换零钱；请等停车。",
+            "original_context": "你搭后付现金巴士，车正在行驶；想换零钱。",
+            "response": "止まってからですね。",
+            "response_translation": "等停车后，对吧。"
+          },
+          "zh-Hant": {
+            "action": "等車停妥後再換零錢。",
+            "after_example": "你搭後付現金巴士，車正在行駛；想換零錢。",
+            "before": "你搭後付現金巴士，車正在行駛。",
+            "correct_feedback": "両替是換零錢；請等停車。",
+            "original_context": "你搭後付現金巴士，車正在行駛；想換零錢。",
+            "response": "止まってからですね。",
+            "response_translation": "等停車後，對吧。"
+          }
+        },
+        "解說": {
+          "en": "両替 means changing money; wait until the bus stops.",
+          "zh-Hans": "両替是换零钱；请等停车。",
+          "zh-Hant": "両替是換零錢；請等停車。"
+        },
+        "選項": [
+          "等車停妥後換零錢 / 等車停妥後支付車資 / 等車停妥後出示整理券",
+          "等车停稳后换零钱 / 等车停稳后支付车资 / 等车停稳后出示整理券",
+          "Change money after the bus stops / Pay the fare after the bus stops / Show a numbered ticket after the bus stops"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You are on a moving pay-on-exit cash bus and want to change money.",
+          "zh-Hans": "你搭后付现金巴士，车正在行驶；想换零钱。",
+          "zh-Hant": "你搭後付現金巴士，車正在行駛；想換零錢。"
+        },
+        "before": {
+          "en": "You are on a moving pay-on-exit cash bus.",
+          "zh-Hans": "你搭后付现金巴士，车正在行驶。",
+          "zh-Hant": "你搭後付現金巴士，車正在行駛。"
+        }
+      },
+      "candidate_response": {
+        "audio": "e0184bde7fb29b4910a4310f1dac156e77dfb0295b3ed011b168e84711bc1d98.mp3",
+        "text": "止まってからですね。",
+        "translation": {
+          "en": "After the bus stops, right?",
+          "zh-Hans": "等停车后，对吧。",
+          "zh-Hant": "等停車後，對吧。"
+        },
+        "voice": "ja-JP-Chirp3-HD-Orus"
+      },
+      "source_roles": [
+        "driver",
+        "driver",
+        "driver"
+      ]
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "d3c19fa4d5f6615a73914753c3d2c4989dc527f557b9cc5cd6314c726a8e656f",
+    "prior_sidecar_sha256": "cb98d1d44857d4daac0897bb12c7744001a59641a1c69447806b5f007980cada",
+    "records": [
+      {
+        "question_id": "city-bus.stop-button",
+        "language": "zh-Hant",
+        "matched_text": "下車",
+        "accepted_title": "搭公車",
+        "accepted_summary": "在日本以乘客身分，練習理解有關上下車、車資與停車提示的對話與提示。",
+        "correct_choice": "按下車按鈕通知司機",
+        "distractors": [
+          "不按按鈕，用口頭通知司機",
+          "不按按鈕，向司機出示整理券"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。 干擾項包含不按按鈕的否定，必須保留，不能將共同場景當作區分依據。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "city-bus.stop-button",
+        "language": "zh-Hans",
+        "matched_text": "下车",
+        "accepted_title": "搭公交车",
+        "accepted_summary": "在日本以乘客身份，练习理解有关上下车、车费与停车提示的对话和提示。",
+        "correct_choice": "按下车按钮通知司机",
+        "distractors": [
+          "不按按钮，用口头通知司机",
+          "不按按钮，向司机出示整理券"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。 干擾項包含不按按鈕的否定，必須保留，不能將共同場景當作區分依據。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "city-bus.stop-button",
+        "language": "en",
+        "matched_text": "request",
+        "accepted_title": "Taking the bus",
+        "accepted_summary": "As a passenger in Japan, practise understanding dialogue and prompts about boarding, fares and stop requests.",
+        "correct_choice": "Press the stop-request button to notify the driver",
+        "distractors": [
+          "Notify the driver verbally without pressing the button",
+          "Show the driver a numbered ticket without pressing the button"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。 干擾項包含不按按鈕的否定，必須保留，不能將共同場景當作區分依據。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  },
+  "reviewed_stop_action_2026_12_21": {
+    "scene_sha256": "45053dfdfc5682a21e59d6412c76268a5a2e427cd81e19cef6d1e993ca95c866",
+    "evidence_sha256": "f3039342d5edfb73646a3419ee650d5d22bb7a0b487e7b07881f77d3b2f13352"
+  },
+  "reviewed_driver_announcement_integrated_2026_12_21": {
+    "scene_sha256": "91ce256a9fd974524924431caafee160f007b29be706711341d20e1c2eb67c89",
+    "evidence_sha256": "386ed1b4b5fb2401c6a5fd9b2735f95d71eecd034784168e10b52db0475bf091"
+  },
+  "reviewed_before_context_integrated_2026_12_21": {
+    "scene_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef",
+    "evidence_sha256": "870cec5230ab37c91dd07c8b9690eeb27f312dffe701e59977b2b0f47dd47522"
+  },
+  "reviewed_next_stop_after_resolution_2026_12_21": {
+    "evidence_sha256": "ceb1f767218ae56e022ed6cb3a9065b90fae7f350615957abdbb80e7abb4ec68",
+    "current_scene_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+    "historical_scene_sha256": "43a6be63e1a8b3584840c9e858d98459035f15cdef4b648b03db0a5c37e041ef"
+  },
+  "reviewed_numbered_ticket_before_question_2026_12_22": {
+    "question_id": "city-bus.numbered-ticket",
+    "before_scene_sha256": "4e701b506c8e6dbc0fd8d19a39b6f3170bf9a7a20e0f60fcf3390ebc3ada738e",
+    "after_scene_sha256": "221d4efc9f546624968986e1e55891ffdbcc1b138924c9c5c6c6bcce0d839f67",
+    "receipt_version_sha256": "1561a7820f870294f0a77fa40de12081d33a3dcfe954a0029c12e1179d368918",
+    "scope": "逐字使用已採題前情境；額外確認、實機及防洩答待驗。"
+  }
+}

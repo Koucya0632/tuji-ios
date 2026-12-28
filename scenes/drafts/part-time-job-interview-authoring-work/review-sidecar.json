@@ -1,0 +1,2481 @@
+{
+  "source_directory": "jp-part-time-interview-realistic-v2-2026-12-04",
+  "source_data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "c994ed2c5b26234f3940f2a02359f5d71cb3ae9edeac89fce03ef0ef19088a65",
+      "index.html": "33a0df3f3df2ac281fef1feefde5e3c412b611cd609f0a393fe78625822e7b5e",
+      "app.js": "53511cc1ea919c5dbe85cede3619d4676e175e76c5d65d7fed7cb41704ac2d00",
+      "data.json": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46"
+    },
+    "versions": {
+      "part-time-job-interview.start": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+      "part-time-job-interview.availability": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+      "part-time-job-interview.japanese": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+      "part-time-job-interview.experience": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+      "part-time-job-interview.residence": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+      "part-time-job-interview.commute": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0"
+    }
+  },
+  "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+  "source_readme": "# jp-part-time-interview｜獨立音訊互斥 v2\n\n保留 [v1](../jp-part-time-interview-realistic-2026-12-04/README.md) 與使用者意見；同頁播放另一段音訊時暫停前一段，切題前暫停舊題。六題原稿及圖片不變，音訊沿用原來源；因頁面程式變更，各題候選版本重新計算，不自動承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-part-time-interview-realistic-2026-12-04-v2`，正式匯出 `tuji-jp-part-time-interview-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n`python3 build.py` 與 `python3 -O build.py` 驗證 v1 清冊、背景、固定逐題及採用匯出，同版來源及版本相符，既有產物若不同拒絕覆寫。`python3 test.py` 驗六題原欄位與全部音訊 HTTP 雜湊；`node test-review.js` 驗本頁語言與隔離模擬匯出。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-audit-2026-12-04/test-fixed.py`，以暫存 Chrome profile 驗證四個新候選全部題目音訊來源、播放進度、播放器兩兩互斥及切題；使用靜音與自動播放允許旗標，不是主觀聽審。待另一位獨立審查及使用者確認，不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-part-time-interview-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';img.src='background.png';img.alt='虛構日本餐飲店的面試桌。';pic.append(img);\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let displayed=Object.fromEntries(Object.entries(q.review_text||{}).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-part-time-interview-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-part-time-interview-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-part-time-interview-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本餐飲店打工面試｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本餐飲店打工面試｜實景風格候選</h1><p>虛構日本餐飲店面試；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "normalized_working_sha256": "75ffe959b2e8b142e5a25112d61777e32d7be1e82004b581e4a648abe7a50157",
+  "normalized_working_text": "# part-time-job-interview：逐題內容工作稿\n\n**不可發布、非盲測。** 本稿以使用者題級可採用的固定實景版本為基底，以下是題前、選項、問法、回應與答後的審閱整理；採用不推逐語逐段聽審、更新候選、聲音權利或 App。題前與答後分開，畫面不得從內部前提揭答案。\n\n來源 `jp-part-time-interview-realistic-v2-2026-12-04/data.json` SHA `c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46`；使用者匯出 SHA `ca00ceb1bb0a2c02b8f79c4177b1b07d2fb70c56332cc71e39061cfacf5a2ead`、題級收件 SHA `d759898e308be41baaa252de76a6791063d60acc6cb76dd400c6d004c0742083`、素材清冊 SHA `2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a`。內容原件及完整素材欄位見同場原稿；版本號逐題記錄。\n\n## part-time-job-interview.start\n\n- 已收題版 `82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02`；來源版 `f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5`；題級可採用，未記逐語審核。\n- 題前（歷史版本）：{\"en\": \"You are interviewing at a fictional restaurant. The manager speaks.\", \"zh-Hans\": \"你在虚构餐饮店面试，店长开始说话。\", \"zh-Hant\": \"你在虛構餐飲店面試，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask when you can start work\", \"before\": \"At an interview in a fictional restaurant, you can start next Monday.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask when you can start work\"}, {\"id\": \"b\", \"text\": \"Ask when you finish work\"}, {\"id\": \"c\", \"text\": \"Ask when the interview is\"}]}, \"zh-Hans\": {\"after_feedback\": \"询问何时可开始工作\", \"before\": \"你在虚构餐饮店面试，预计下周一可开始。\", \"choices\": [{\"id\": \"a\", \"text\": \"询问何时可开始工作\"}, {\"id\": \"b\", \"text\": \"询问何时下班\"}, {\"id\": \"c\", \"text\": \"询问何时面试\"}]}, \"zh-Hant\": {\"after_feedback\": \"詢問何時可開始工作\", \"before\": \"你在虛構餐飲店面試，預計下週一可開始。\", \"choices\": [{\"id\": \"a\", \"text\": \"詢問何時可開始工作\"}, {\"id\": \"b\", \"text\": \"詢問何時下班\"}, {\"id\": \"c\", \"text\": \"詢問何時面試\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：来週の月曜日からです。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first いつから働けますか。\", \"sha256\": \"869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41\", \"text\": \"いつから働けますか。\"}, {\"label\": \"review お仕事はいつから始められますか。\", \"sha256\": \"900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b\", \"text\": \"お仕事はいつから始められますか。\"}, {\"label\": \"review-fast 勤務開始はいつから可能ですか。\", \"sha256\": \"e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877\", \"text\": \"勤務開始はいつから可能ですか。\"}, {\"label\": \"回應\", \"sha256\": \"5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76\", \"text\": \"来週の月曜日からです。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## part-time-job-interview.availability\n\n- 已收題版 `183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b`；來源版 `c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3`；題級可採用，未記逐語審核。\n- 題前（歷史版本）：{\"en\": \"You are interviewing at a fictional restaurant. The manager speaks.\", \"zh-Hans\": \"你在虚构餐饮店面试，店长开始说话。\", \"zh-Hant\": \"你在虛構餐飲店面試，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask how many days per week and which days\", \"before\": \"At the interview, you are available on Tuesday and Friday.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask how many days per week and which days\"}, {\"id\": \"b\", \"text\": \"Ask which station you live near\"}, {\"id\": \"c\", \"text\": \"Ask about work experience\"}]}, \"zh-Hans\": {\"after_feedback\": \"询问每周可上几天及星期几\", \"before\": \"你在面试，自己可以周二、周五上班。\", \"choices\": [{\"id\": \"a\", \"text\": \"询问每周可上几天及星期几\"}, {\"id\": \"b\", \"text\": \"询问住在哪一站\"}, {\"id\": \"c\", \"text\": \"询问工作经验\"}]}, \"zh-Hant\": {\"after_feedback\": \"詢問每週可上幾天及星期幾\", \"before\": \"你在面試，自己可以週二、週五上班。\", \"choices\": [{\"id\": \"a\", \"text\": \"詢問每週可上幾天及星期幾\"}, {\"id\": \"b\", \"text\": \"詢問住在哪一站\"}, {\"id\": \"c\", \"text\": \"詢問工作經驗\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：週二日、火曜日と金曜日です。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 週に何日、何曜日に働けますか。\", \"sha256\": \"4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78\", \"text\": \"週に何日、何曜日に働けますか。\"}, {\"label\": \"review 一週間で何日、何曜日に入れますか。\", \"sha256\": \"1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e\", \"text\": \"一週間で何日、何曜日に入れますか。\"}, {\"label\": \"review-fast 週何日で、入れる曜日はいつですか。\", \"sha256\": \"26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e\", \"text\": \"週何日で、入れる曜日はいつですか。\"}, {\"label\": \"回應\", \"sha256\": \"89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7\", \"text\": \"週二日、火曜日と金曜日です。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## part-time-job-interview.japanese\n\n- 已收題版 `8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18`；來源版 `b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede`；題級可採用，未記逐語審核。\n- 題前（歷史版本）：{\"en\": \"You are interviewing at a fictional restaurant. The manager speaks.\", \"zh-Hans\": \"你在虚构餐饮店面试，店长开始说话。\", \"zh-Hant\": \"你在虛構餐飲店面試，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask about Japanese ability\", \"before\": \"At the interview, you can hold everyday conversations in Japanese.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask about Japanese ability\"}, {\"id\": \"b\", \"text\": \"Ask about English ability\"}, {\"id\": \"c\", \"text\": \"Ask about available workdays\"}]}, \"zh-Hans\": {\"after_feedback\": \"询问日文能力\", \"before\": \"你在面试，自己能用日文进行日常会话。\", \"choices\": [{\"id\": \"a\", \"text\": \"询问日文能力\"}, {\"id\": \"b\", \"text\": \"询问英文程度\"}, {\"id\": \"c\", \"text\": \"询问可上班日期\"}]}, \"zh-Hant\": {\"after_feedback\": \"詢問日文能力\", \"before\": \"你在面試，自己能用日文進行日常會話。\", \"choices\": [{\"id\": \"a\", \"text\": \"詢問日文能力\"}, {\"id\": \"b\", \"text\": \"詢問英文程度\"}, {\"id\": \"c\", \"text\": \"詢問可上班日期\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：日常会話ができます。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 日本語はどのくらい話せますか。\", \"sha256\": \"001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748\", \"text\": \"日本語はどのくらい話せますか。\"}, {\"label\": \"review 日本語での会話はどの程度できますか。\", \"sha256\": \"b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c\", \"text\": \"日本語での会話はどの程度できますか。\"}, {\"label\": \"review-fast 日本語での会話はどのくらいできますか。\", \"sha256\": \"c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79\", \"text\": \"日本語での会話はどのくらいできますか。\"}, {\"label\": \"回應\", \"sha256\": \"6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c\", \"text\": \"日常会話ができます。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## part-time-job-interview.experience\n\n- 已收題版 `44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62`；來源版 `3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856`；題級可採用，未記逐語審核。\n- 題前（歷史版本）：{\"en\": \"You are interviewing at a fictional restaurant. The manager speaks.\", \"zh-Hans\": \"你在虚构餐饮店面试，店长开始说话。\", \"zh-Hant\": \"你在虛構餐飲店面試，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask about food-service work experience\", \"before\": \"At the interview, you have no food-service work experience.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask about food-service work experience\"}, {\"id\": \"b\", \"text\": \"Ask whether you have a uniform\"}, {\"id\": \"c\", \"text\": \"Ask whether you work today\"}]}, \"zh-Hans\": {\"after_feedback\": \"询问是否有餐饮店工作经验\", \"before\": \"你在面试，自己没有餐饮店工作经验。\", \"choices\": [{\"id\": \"a\", \"text\": \"询问是否有餐饮店工作经验\"}, {\"id\": \"b\", \"text\": \"询问有没有制服\"}, {\"id\": \"c\", \"text\": \"询问今天是否上班\"}]}, \"zh-Hant\": {\"after_feedback\": \"詢問是否有餐飲店工作經驗\", \"before\": \"你在面試，自己沒有餐飲店工作經驗。\", \"choices\": [{\"id\": \"a\", \"text\": \"詢問是否有餐飲店工作經驗\"}, {\"id\": \"b\", \"text\": \"詢問有沒有制服\"}, {\"id\": \"c\", \"text\": \"詢問今天是否上班\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：飲食店での経験はありません。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 飲食店で働いた経験はありますか。\", \"sha256\": \"7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6\", \"text\": \"飲食店で働いた経験はありますか。\"}, {\"label\": \"review 飲食店での勤務経験はありますか。\", \"sha256\": \"3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840\", \"text\": \"飲食店での勤務経験はありますか。\"}, {\"label\": \"review-fast 飲食店のお仕事は経験がありますか。\", \"sha256\": \"52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d\", \"text\": \"飲食店のお仕事は経験がありますか。\"}, {\"label\": \"回應\", \"sha256\": \"0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa\", \"text\": \"飲食店での経験はありません。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## part-time-job-interview.residence\n\n**版本釐清：** `native-semantic-gaps-handoff-2026-12-16/README.md` 曾記有後續裁決；`jp-interview-residence-options-review-2026-12-16` 選項頁與待辦仍列 A／B／C 待決，兩處狀態有衝突。目前未核到使用者對 A／B／C 的原始選擇，不可假定已定；原題及音訊既有採用範圍保留。\n\n- 已收題版 `ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b`；來源版 `e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240`；題級可採用，未記逐語審核。\n- **時序阻擋**：以下是歷史題版，面試階段查看在留卡與官方選考指引有待處理；A／B 方案仍待使用者及適當專業審查，不得當已決或定稿。\n- 題前（歷史版本）：{\"en\": \"You are interviewing at a fictional restaurant. The manager speaks.\", \"zh-Hans\": \"你在虚构餐饮店面试，店长开始说话。\", \"zh-Hant\": \"你在虛構餐飲店面試，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask to see your residence card\", \"before\": \"At the interview, you have your residence card with you.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask to see your residence card\"}, {\"id\": \"b\", \"text\": \"Ask you to complete a roster\"}, {\"id\": \"c\", \"text\": \"Ask for your student ID\"}]}, \"zh-Hans\": {\"after_feedback\": \"请你出示在留卡供确认\", \"before\": \"你在面试，随身带着自己的在留卡。\", \"choices\": [{\"id\": \"a\", \"text\": \"请你出示在留卡供确认\"}, {\"id\": \"b\", \"text\": \"请你填班表\"}, {\"id\": \"c\", \"text\": \"请你交学生证\"}]}, \"zh-Hant\": {\"after_feedback\": \"請你出示在留卡供確認\", \"before\": \"你在面試，隨身帶著自己的在留卡。\", \"choices\": [{\"id\": \"a\", \"text\": \"請你出示在留卡供確認\"}, {\"id\": \"b\", \"text\": \"請你填班表\"}, {\"id\": \"c\", \"text\": \"請你交學生證\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：はい、こちらです。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first 在留カードを見せていただけますか。\", \"sha256\": \"69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8\", \"text\": \"在留カードを見せていただけますか。\"}, {\"label\": \"review 在留カードを確認してもよろしいですか。\", \"sha256\": \"25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b\", \"text\": \"在留カードを確認してもよろしいですか。\"}, {\"label\": \"review-fast 在留カードを拝見できますか。\", \"sha256\": \"2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69\", \"text\": \"在留カードを拝見できますか。\"}, {\"label\": \"回應\", \"sha256\": \"f4eb3b3cb9cf7c2e6ac66109e286a4341ffff3bcf9add459e1272f8776501d68\", \"text\": \"はい、こちらです。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## part-time-job-interview.commute\n\n- 已收題版 `5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0`；來源版 `79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f`；題級可採用，未記逐語審核。\n- 題前（歷史版本）：{\"en\": \"You are interviewing at a fictional restaurant. The manager speaks.\", \"zh-Hans\": \"你在虚构餐饮店面试，店长开始说话。\", \"zh-Hant\": \"你在虛構餐飲店面試，店長開始說話。\"}\n- 各語選項及答後：{\"en\": {\"after_feedback\": \"Ask how you will commute\", \"before\": \"At the interview, you plan to commute by train.\", \"choices\": [{\"id\": \"a\", \"text\": \"Ask how you will commute\"}, {\"id\": \"b\", \"text\": \"Ask your shift time\"}, {\"id\": \"c\", \"text\": \"Ask about Japanese ability\"}]}, \"zh-Hans\": {\"after_feedback\": \"询问如何通勤\", \"before\": \"你在面试，打算搭电车通勤。\", \"choices\": [{\"id\": \"a\", \"text\": \"询问如何通勤\"}, {\"id\": \"b\", \"text\": \"询问上班时间\"}, {\"id\": \"c\", \"text\": \"询问日文程度\"}]}, \"zh-Hant\": {\"after_feedback\": \"詢問如何通勤\", \"before\": \"你在面試，打算搭電車通勤。\", \"choices\": [{\"id\": \"a\", \"text\": \"詢問如何通勤\"}, {\"id\": \"b\", \"text\": \"詢問上班時間\"}, {\"id\": \"c\", \"text\": \"詢問日文程度\"}]}}\n- 來源內部正選 ID：`a`。\n- 回應：電車で来ます。\n- 題後狀態（內部）：\"理解指示並按本店操作；僅示意，不執行現實操作。\"\n- 問法／回應原文及音檔 SHA（不代表重聽或新增授權）：[{\"label\": \"first ここまでは何で来ますか。\", \"sha256\": \"b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654\", \"text\": \"ここまでは何で来ますか。\"}, {\"label\": \"review 通勤には何を使いますか。\", \"sha256\": \"f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216\", \"text\": \"通勤には何を使いますか。\"}, {\"label\": \"review-fast お店まではどうやって通いますか。\", \"sha256\": \"28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18\", \"text\": \"お店まではどうやって通いますか。\"}, {\"label\": \"回應\", \"sha256\": \"d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1\", \"text\": \"電車で来ます。\"}]\n- 圖鑑引用、角色映射、素材權利、正式顯示與無障礙：待核；不得由此稿推定接線。\n\n## 尚待整合\n\n- 素材 SHA 僅作來源證據，不代表圖片或聲音已複製、合法使用或正式可載入；不播放或重聽既有免重聽音。\n- 本場使用者題級收件及較新明確採用只限各自版本，不推定未匯出決定；題前、答後、UI、母語、權利及防洩答仍待獨立核對。\n- 現行 App schema 與本稿表示不等同，未更改正式 index 或 App。\n",
+  "staging_scene_sha256": "b9a791dd33c5e58c9ab33163c8f2f5bb2188278fef9f5a07be3ca6a250abf9b4",
+  "questions": [
+    {
+      "id": "part-time-job-interview.start",
+      "version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+      "source_version": "f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5",
+      "receipt": {
+        "question_id": "part-time-job-interview.start",
+        "version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+        "source_version": "f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:01:57.549Z"
+      },
+      "context": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "いつから働けますか。",
+          "お仕事はいつから始められますか。",
+          "勤務開始はいつから可能ですか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask when you can start work",
+              "before": "At an interview in a fictional restaurant, you can start next Monday.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask when you can start work"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask when you finish work"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask when the interview is"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问何时可开始工作",
+              "before": "你在虚构餐饮店面试，预计下周一可开始。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问何时可开始工作"
+                },
+                {
+                  "id": "b",
+                  "text": "询问何时下班"
+                },
+                {
+                  "id": "c",
+                  "text": "询问何时面试"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問何時可開始工作",
+              "before": "你在虛構餐飲店面試，預計下週一可開始。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問何時可開始工作"
+                },
+                {
+                  "id": "b",
+                  "text": "詢問何時下班"
+                },
+                {
+                  "id": "c",
+                  "text": "詢問何時面試"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問何時可開始工作",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.start.p1.mp3",
+              "audio_sha256": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+              "id": "part-time-job-interview.start.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "いつから働けますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.start.p2.mp3",
+              "audio_sha256": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+              "id": "part-time-job-interview.start.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "お仕事はいつから始められますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/part-time-job-interview.start.p3.mp3",
+              "audio_sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+              "id": "part-time-job-interview.start.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "勤務開始はいつから可能ですか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "part-time-job-interview.start",
+          "response_audio_path": "audio-draft-v1/part-time-job-interview.start.response.mp3",
+          "response_audio_sha256": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "来週の月曜日からです。",
+          "situation_internal": "你正在虛構餐飲店應徵，已確認自己可於下週一開始。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "At an interview in a fictional restaurant, you can start next Monday.",
+            "before": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "correct_feedback": "Ask when you can start work",
+            "original_context": "At an interview in a fictional restaurant, you can start next Monday.",
+            "response": "来週の月曜日からです。"
+          },
+          "zh-Hans": {
+            "after_example": "你在虚构餐饮店面试，预计下周一可开始。",
+            "before": "你在虚构餐饮店面试，店长开始说话。",
+            "correct_feedback": "询问何时可开始工作",
+            "original_context": "你在虚构餐饮店面试，预计下周一可开始。",
+            "response": "来週の月曜日からです。"
+          },
+          "zh-Hant": {
+            "after_example": "你在虛構餐飲店面試，預計下週一可開始。",
+            "before": "你在虛構餐飲店面試，店長開始說話。",
+            "correct_feedback": "詢問何時可開始工作",
+            "original_context": "你在虛構餐飲店面試，預計下週一可開始。",
+            "response": "来週の月曜日からです。"
+          }
+        },
+        "解說": {
+          "en": "Ask when you can start work",
+          "zh-Hans": "询问何时可开始工作",
+          "zh-Hant": "詢問何時可開始工作"
+        },
+        "選項": [
+          "詢問何時可開始工作 / 詢問何時下班 / 詢問何時面試",
+          "询问何时可开始工作 / 询问何时下班 / 询问何时面试",
+          "Ask when you can start work / Ask when you finish work / Ask when the interview is"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask when you can start work",
+              "zh-Hans": "询问何时可开始工作",
+              "zh-Hant": "詢問何時可開始工作"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask when you finish work",
+              "zh-Hans": "询问何时下班",
+              "zh-Hant": "詢問何時下班"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask when the interview is",
+              "zh-Hans": "询问何时面试",
+              "zh-Hant": "詢問何時面試"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask when you can start work",
+          "zh-Hans": "询问何时可开始工作",
+          "zh-Hant": "詢問何時可開始工作"
+        },
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "id": "part-time-job-interview.start",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "いつから働けますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お仕事はいつから始められますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "勤務開始はいつから可能ですか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "来週の月曜日からです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At an interview in a fictional restaurant, you can start next Monday.",
+            "zh-Hans": "你在虚构餐饮店面试，预计下周一可开始。",
+            "zh-Hant": "你在虛構餐飲店面試，預計下週一可開始。"
+          },
+          "before": {
+            "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+            "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "part-time-job-interview.start",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+          "visual_source": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 0,
+          "field_evidence_scene": "part-time-job-interview",
+          "join_question_id": "part-time-job-interview.start",
+          "join_scene": "part-time-job-interview"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "869157af9802ed34cb9350526f06df297965789067d50875909854b104c9af41",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.start.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "900d357632ff133bbd66944a169bd6829187b5f0c3bf63d37c4e7ed61d8e6e8b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.start.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "e359a346cc304afb2e29ba2d54b074f8629098db83cc16df0edf73e4e9182877",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/part-time-job-interview.start.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.start.response.mp3",
+              "audio_pointer": "/1/scenes/0/questions/0/audio/3",
+              "audio_sha256": "5ef6667ca042e5203f4fa7650a1dceb83778f36b6df72d68a4bc6b60a23abd76",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/0/questions/0/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "来週の月曜日からです。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+          "question_id": "part-time-job-interview.start",
+          "question_version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "part-time-job-interview.availability",
+      "version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+      "source_version": "c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3",
+      "receipt": {
+        "question_id": "part-time-job-interview.availability",
+        "version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+        "source_version": "c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:06.136Z"
+      },
+      "context": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "週に何日、何曜日に働けますか。",
+          "一週間で何日、何曜日に入れますか。",
+          "週何日で、入れる曜日はいつですか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask how many days per week and which days",
+              "before": "At the interview, you are available on Tuesday and Friday.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask how many days per week and which days"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask which station you live near"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask about work experience"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问每周可上几天及星期几",
+              "before": "你在面试，自己可以周二、周五上班。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问每周可上几天及星期几"
+                },
+                {
+                  "id": "b",
+                  "text": "询问住在哪一站"
+                },
+                {
+                  "id": "c",
+                  "text": "询问工作经验"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問每週可上幾天及星期幾",
+              "before": "你在面試，自己可以週二、週五上班。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問每週可上幾天及星期幾"
+                },
+                {
+                  "id": "b",
+                  "text": "詢問住在哪一站"
+                },
+                {
+                  "id": "c",
+                  "text": "詢問工作經驗"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問每週可上幾天及星期幾",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/part-time-job-interview.availability.p1.mp3",
+              "audio_sha256": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+              "id": "part-time-job-interview.availability.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "週に何日、何曜日に働けますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.availability.p2.mp3",
+              "audio_sha256": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+              "id": "part-time-job-interview.availability.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "一週間で何日、何曜日に入れますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/part-time-job-interview.availability.p3.mp3",
+              "audio_sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+              "id": "part-time-job-interview.availability.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "週何日で、入れる曜日はいつですか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "part-time-job-interview.availability",
+          "response_audio_path": "audio-draft-v1/part-time-job-interview.availability.response.mp3",
+          "response_audio_sha256": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "週二日、火曜日と金曜日です。",
+          "situation_internal": "面試中，你可以週二及週五上班。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "At the interview, you are available on Tuesday and Friday.",
+            "before": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "correct_feedback": "Ask how many days per week and which days",
+            "original_context": "At the interview, you are available on Tuesday and Friday.",
+            "response": "週二日、火曜日と金曜日です。"
+          },
+          "zh-Hans": {
+            "after_example": "你在面试，自己可以周二、周五上班。",
+            "before": "你在虚构餐饮店面试，店长开始说话。",
+            "correct_feedback": "询问每周可上几天及星期几",
+            "original_context": "你在面试，自己可以周二、周五上班。",
+            "response": "週二日、火曜日と金曜日です。"
+          },
+          "zh-Hant": {
+            "after_example": "你在面試，自己可以週二、週五上班。",
+            "before": "你在虛構餐飲店面試，店長開始說話。",
+            "correct_feedback": "詢問每週可上幾天及星期幾",
+            "original_context": "你在面試，自己可以週二、週五上班。",
+            "response": "週二日、火曜日と金曜日です。"
+          }
+        },
+        "解說": {
+          "en": "Ask how many days per week and which days",
+          "zh-Hans": "询问每周可上几天及星期几",
+          "zh-Hant": "詢問每週可上幾天及星期幾"
+        },
+        "選項": [
+          "詢問每週可上幾天及星期幾 / 詢問住在哪一站 / 詢問工作經驗",
+          "询问每周可上几天及星期几 / 询问住在哪一站 / 询问工作经验",
+          "Ask how many days per week and which days / Ask which station you live near / Ask about work experience"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask how many days per week and which days",
+              "zh-Hans": "询问每周可上几天及星期几",
+              "zh-Hant": "詢問每週可上幾天及星期幾"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask which station you live near",
+              "zh-Hans": "询问住在哪一站",
+              "zh-Hant": "詢問住在哪一站"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask about work experience",
+              "zh-Hans": "询问工作经验",
+              "zh-Hant": "詢問工作經驗"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask how many days per week and which days",
+          "zh-Hans": "询问每周可上几天及星期几",
+          "zh-Hant": "詢問每週可上幾天及星期幾"
+        },
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "id": "part-time-job-interview.availability",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "週に何日、何曜日に働けますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "一週間で何日、何曜日に入れますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "週何日で、入れる曜日はいつですか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "週二日、火曜日と金曜日です。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At the interview, you are available on Tuesday and Friday.",
+            "zh-Hans": "你在面试，自己可以周二、周五上班。",
+            "zh-Hant": "你在面試，自己可以週二、週五上班。"
+          },
+          "before": {
+            "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+            "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "part-time-job-interview.availability",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+          "visual_source": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 1,
+          "field_evidence_scene": "part-time-job-interview",
+          "join_question_id": "part-time-job-interview.availability",
+          "join_scene": "part-time-job-interview"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "4dc365b2baddf45c1e917748a0b7ff07352cc292a7fae475a884f0be6c6c8c78",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/part-time-job-interview.availability.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "1ddf234731c3232bb80f555251a329c3964f0b22b69ef4a79769a718750d363e",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.availability.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "26815419c9476b90164d5eb22ccd5286a6215d1a6e51c5af2146003f58cdac9e",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/part-time-job-interview.availability.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.availability.response.mp3",
+              "audio_pointer": "/1/scenes/0/questions/1/audio/3",
+              "audio_sha256": "89ab83f7ab4e86b207f94ecce4924c603823e0c75e9039a09f8074b05d683bf7",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/0/questions/1/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "週二日、火曜日と金曜日です。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+          "question_id": "part-time-job-interview.availability",
+          "question_version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "part-time-job-interview.japanese",
+      "version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+      "source_version": "b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede",
+      "receipt": {
+        "question_id": "part-time-job-interview.japanese",
+        "version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+        "source_version": "b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:13.605Z"
+      },
+      "context": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "日本語はどのくらい話せますか。",
+          "日本語での会話はどの程度できますか。",
+          "日本語での会話はどのくらいできますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask about Japanese ability",
+              "before": "At the interview, you can hold everyday conversations in Japanese.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask about Japanese ability"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask about English ability"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask about available workdays"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问日文能力",
+              "before": "你在面试，自己能用日文进行日常会话。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问日文能力"
+                },
+                {
+                  "id": "b",
+                  "text": "询问英文程度"
+                },
+                {
+                  "id": "c",
+                  "text": "询问可上班日期"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問日文能力",
+              "before": "你在面試，自己能用日文進行日常會話。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問日文能力"
+                },
+                {
+                  "id": "b",
+                  "text": "詢問英文程度"
+                },
+                {
+                  "id": "c",
+                  "text": "詢問可上班日期"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問日文能力",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.japanese.p1.mp3",
+              "audio_sha256": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+              "id": "part-time-job-interview.japanese.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "日本語はどのくらい話せますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v4/part-time-job-interview.japanese.p2.mp3",
+              "audio_sha256": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+              "id": "part-time-job-interview.japanese.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "日本語での会話はどの程度できますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/part-time-job-interview.japanese.p3.mp3",
+              "audio_sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+              "id": "part-time-job-interview.japanese.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "日本語での会話はどのくらいできますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "part-time-job-interview.japanese",
+          "response_audio_path": "audio-draft-v1/part-time-job-interview.japanese.response.mp3",
+          "response_audio_sha256": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "日常会話ができます。",
+          "situation_internal": "面試中，你能用日文進行日常會話。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "At the interview, you can hold everyday conversations in Japanese.",
+            "before": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "correct_feedback": "Ask about Japanese ability",
+            "original_context": "At the interview, you can hold everyday conversations in Japanese.",
+            "response": "日常会話ができます。"
+          },
+          "zh-Hans": {
+            "after_example": "你在面试，自己能用日文进行日常会话。",
+            "before": "你在虚构餐饮店面试，店长开始说话。",
+            "correct_feedback": "询问日文能力",
+            "original_context": "你在面试，自己能用日文进行日常会话。",
+            "response": "日常会話ができます。"
+          },
+          "zh-Hant": {
+            "after_example": "你在面試，自己能用日文進行日常會話。",
+            "before": "你在虛構餐飲店面試，店長開始說話。",
+            "correct_feedback": "詢問日文能力",
+            "original_context": "你在面試，自己能用日文進行日常會話。",
+            "response": "日常会話ができます。"
+          }
+        },
+        "解說": {
+          "en": "Ask about Japanese ability",
+          "zh-Hans": "询问日文能力",
+          "zh-Hant": "詢問日文能力"
+        },
+        "選項": [
+          "詢問日文能力 / 詢問英文程度 / 詢問可上班日期",
+          "询问日文能力 / 询问英文程度 / 询问可上班日期",
+          "Ask about Japanese ability / Ask about English ability / Ask about available workdays"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask about Japanese ability",
+              "zh-Hans": "询问日文能力",
+              "zh-Hant": "詢問日文能力"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask about English ability",
+              "zh-Hans": "询问英文程度",
+              "zh-Hant": "詢問英文程度"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask about available workdays",
+              "zh-Hans": "询问可上班日期",
+              "zh-Hant": "詢問可上班日期"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask about Japanese ability",
+          "zh-Hans": "询问日文能力",
+          "zh-Hant": "詢問日文能力"
+        },
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "id": "part-time-job-interview.japanese",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "日本語はどのくらい話せますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "日本語での会話はどの程度できますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "日本語での会話はどのくらいできますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "日常会話ができます。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At the interview, you can hold everyday conversations in Japanese.",
+            "zh-Hans": "你在面试，自己能用日文进行日常会话。",
+            "zh-Hant": "你在面試，自己能用日文進行日常會話。"
+          },
+          "before": {
+            "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+            "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "part-time-job-interview.japanese",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+          "visual_source": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 2,
+          "field_evidence_scene": "part-time-job-interview",
+          "join_question_id": "part-time-job-interview.japanese",
+          "join_scene": "part-time-job-interview"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "001048377d6b15f7d454d3cd00be50db8c6f93bc9bb6ba73d622babf750c4748",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.japanese.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "b0a69a3ed743ee9af99baee24863bc6ee89e52873d7c42db81d7a2f2448d189c",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v4/part-time-job-interview.japanese.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "c51fe735b660fcceb6a73c497976cc4ce37f2bd9ac87f81237a4d4fc572f2e79",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/part-time-job-interview.japanese.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.japanese.response.mp3",
+              "audio_pointer": "/1/scenes/0/questions/2/audio/3",
+              "audio_sha256": "6c0cc5e7b146ac3dfe69dba1d34733650c074eeb60cc80ba18fbff7c7b69056c",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/0/questions/2/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "日常会話ができます。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+          "question_id": "part-time-job-interview.japanese",
+          "question_version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "part-time-job-interview.experience",
+      "version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+      "source_version": "3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856",
+      "receipt": {
+        "question_id": "part-time-job-interview.experience",
+        "version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+        "source_version": "3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:21.590Z"
+      },
+      "context": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "飲食店で働いた経験はありますか。",
+          "飲食店での勤務経験はありますか。",
+          "飲食店のお仕事は経験がありますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask about food-service work experience",
+              "before": "At the interview, you have no food-service work experience.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask about food-service work experience"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask whether you have a uniform"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask whether you work today"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问是否有餐饮店工作经验",
+              "before": "你在面试，自己没有餐饮店工作经验。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问是否有餐饮店工作经验"
+                },
+                {
+                  "id": "b",
+                  "text": "询问有没有制服"
+                },
+                {
+                  "id": "c",
+                  "text": "询问今天是否上班"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問是否有餐飲店工作經驗",
+              "before": "你在面試，自己沒有餐飲店工作經驗。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問是否有餐飲店工作經驗"
+                },
+                {
+                  "id": "b",
+                  "text": "詢問有沒有制服"
+                },
+                {
+                  "id": "c",
+                  "text": "詢問今天是否上班"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問是否有餐飲店工作經驗",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.experience.p1.mp3",
+              "audio_sha256": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+              "id": "part-time-job-interview.experience.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "飲食店で働いた経験はありますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.experience.p2.mp3",
+              "audio_sha256": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+              "id": "part-time-job-interview.experience.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "飲食店での勤務経験はありますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/part-time-job-interview.experience.p3.mp3",
+              "audio_sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+              "id": "part-time-job-interview.experience.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "飲食店のお仕事は経験がありますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "part-time-job-interview.experience",
+          "response_audio_path": "audio-draft-v1/part-time-job-interview.experience.response.mp3",
+          "response_audio_sha256": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "飲食店での経験はありません。",
+          "situation_internal": "面試中，你沒有餐飲店工作經驗。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "At the interview, you have no food-service work experience.",
+            "before": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "correct_feedback": "Ask about food-service work experience",
+            "original_context": "At the interview, you have no food-service work experience.",
+            "response": "飲食店での経験はありません。"
+          },
+          "zh-Hans": {
+            "after_example": "你在面试，自己没有餐饮店工作经验。",
+            "before": "你在虚构餐饮店面试，店长开始说话。",
+            "correct_feedback": "询问是否有餐饮店工作经验",
+            "original_context": "你在面试，自己没有餐饮店工作经验。",
+            "response": "飲食店での経験はありません。"
+          },
+          "zh-Hant": {
+            "after_example": "你在面試，自己沒有餐飲店工作經驗。",
+            "before": "你在虛構餐飲店面試，店長開始說話。",
+            "correct_feedback": "詢問是否有餐飲店工作經驗",
+            "original_context": "你在面試，自己沒有餐飲店工作經驗。",
+            "response": "飲食店での経験はありません。"
+          }
+        },
+        "解說": {
+          "en": "Ask about food-service work experience",
+          "zh-Hans": "询问是否有餐饮店工作经验",
+          "zh-Hant": "詢問是否有餐飲店工作經驗"
+        },
+        "選項": [
+          "詢問是否有餐飲店工作經驗 / 詢問有沒有制服 / 詢問今天是否上班",
+          "询问是否有餐饮店工作经验 / 询问有没有制服 / 询问今天是否上班",
+          "Ask about food-service work experience / Ask whether you have a uniform / Ask whether you work today"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask about food-service work experience",
+              "zh-Hans": "询问是否有餐饮店工作经验",
+              "zh-Hant": "詢問是否有餐飲店工作經驗"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask whether you have a uniform",
+              "zh-Hans": "询问有没有制服",
+              "zh-Hant": "詢問有沒有制服"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask whether you work today",
+              "zh-Hans": "询问今天是否上班",
+              "zh-Hant": "詢問今天是否上班"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask about food-service work experience",
+          "zh-Hans": "询问是否有餐饮店工作经验",
+          "zh-Hant": "詢問是否有餐飲店工作經驗"
+        },
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "id": "part-time-job-interview.experience",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "飲食店で働いた経験はありますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "飲食店での勤務経験はありますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "飲食店のお仕事は経験がありますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "飲食店での経験はありません。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At the interview, you have no food-service work experience.",
+            "zh-Hans": "你在面试，自己没有餐饮店工作经验。",
+            "zh-Hant": "你在面試，自己沒有餐飲店工作經驗。"
+          },
+          "before": {
+            "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+            "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "part-time-job-interview.experience",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+          "visual_source": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 3,
+          "field_evidence_scene": "part-time-job-interview",
+          "join_question_id": "part-time-job-interview.experience",
+          "join_scene": "part-time-job-interview"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "7bb929c1394cbc4e97dc2ed04b77e8f9d14d8d49e0379235a77f94d5f80aded6",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.experience.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "3e139110cb0910e23a700e5a6b79beeec9f18c974232bea2e89ba14a081a3840",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.experience.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "52f7c3ed12b950d587772fc7d0a0532371bd80f4c74d07c97ac65d4a7d946e6d",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/part-time-job-interview.experience.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.experience.response.mp3",
+              "audio_pointer": "/1/scenes/0/questions/3/audio/3",
+              "audio_sha256": "0dc382aafbca8f75c9c784e532ec0452abfd19555db493dfb15990d748a96afa",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/0/questions/3/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "飲食店での経験はありません。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+          "question_id": "part-time-job-interview.experience",
+          "question_version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "part-time-job-interview.residence",
+      "version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+      "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+      "receipt": {
+        "question_id": "part-time-job-interview.residence",
+        "version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+        "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:28.658Z"
+      },
+      "context": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "在留カードを見せていただけますか。",
+          "在留カードを確認してもよろしいですか。",
+          "在留カードを拝見できますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [
+              "residence-card"
+            ],
+            "candidate_word": {
+              "residence-card": "在留カード"
+            },
+            "learning": "zh-ja",
+            "status": "候選，須獨立審核詞義和圖像"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask to see your residence card",
+              "before": "At the interview, you have your residence card with you.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask to see your residence card"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask you to complete a roster"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask for your student ID"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "请你出示在留卡供确认",
+              "before": "你在面试，随身带着自己的在留卡。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "请你出示在留卡供确认"
+                },
+                {
+                  "id": "b",
+                  "text": "请你填班表"
+                },
+                {
+                  "id": "c",
+                  "text": "请你交学生证"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "請你出示在留卡供確認",
+              "before": "你在面試，隨身帶著自己的在留卡。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "請你出示在留卡供確認"
+                },
+                {
+                  "id": "b",
+                  "text": "請你填班表"
+                },
+                {
+                  "id": "c",
+                  "text": "請你交學生證"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "請你出示在留卡供確認",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.residence.p1.mp3",
+              "audio_sha256": "d744caceebca6a8348aba63e9c7cdf3979f2d33f0f56161bb7866b4c3c72a6f9",
+              "id": "part-time-job-interview.residence.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "在留カードを見せていただけますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.residence.p2.mp3",
+              "audio_sha256": "fa4ade78febeb7e40b9488915aebf2c0778f08fa974252f5c707968b932ea05d",
+              "id": "part-time-job-interview.residence.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "在留カードを確認してもよろしいですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/part-time-job-interview.residence.p3.mp3",
+              "audio_sha256": "662a18436c453f2f0ad22b65c7fc894a9f80eaa86239ce7f3a37bfd248db2efd",
+              "id": "part-time-job-interview.residence.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "在留カードを拝見できますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "part-time-job-interview.residence",
+          "response_audio_path": "audio-draft-v1/part-time-job-interview.residence.response.mp3",
+          "response_audio_sha256": "f4eb3b3cb9cf7c2e6ac66109e286a4341ffff3bcf9add459e1272f8776501d68",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "面試涉及制度類題目待母語審稿"
+          },
+          "short_response": "はい、こちらです。",
+          "situation_internal": "面試中，你帶著自己的在留卡；只理解出示請求。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "At the interview, you have your residence card with you.",
+            "before": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "correct_feedback": "Ask to see your residence card",
+            "original_context": "At the interview, you have your residence card with you.",
+            "response": "はい、こちらです。"
+          },
+          "zh-Hans": {
+            "after_example": "你在面试，随身带着自己的在留卡。",
+            "before": "你在虚构餐饮店面试，店长开始说话。",
+            "correct_feedback": "请你出示在留卡供确认",
+            "original_context": "你在面试，随身带着自己的在留卡。",
+            "response": "はい、こちらです。"
+          },
+          "zh-Hant": {
+            "after_example": "你在面試，隨身帶著自己的在留卡。",
+            "before": "你在虛構餐飲店面試，店長開始說話。",
+            "correct_feedback": "請你出示在留卡供確認",
+            "original_context": "你在面試，隨身帶著自己的在留卡。",
+            "response": "はい、こちらです。"
+          }
+        },
+        "解說": {
+          "en": "Ask to see your residence card",
+          "zh-Hans": "请你出示在留卡供确认",
+          "zh-Hant": "請你出示在留卡供確認"
+        },
+        "選項": [
+          "請你出示在留卡供確認 / 請你填班表 / 請你交學生證",
+          "请你出示在留卡供确认 / 请你填班表 / 请你交学生证",
+          "Ask to see your residence card / Ask you to complete a roster / Ask for your student ID"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask to see your residence card",
+              "zh-Hans": "请你出示在留卡供确认",
+              "zh-Hant": "請你出示在留卡供確認"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask you to complete a roster",
+              "zh-Hans": "请你填班表",
+              "zh-Hant": "請你填班表"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask for your student ID",
+              "zh-Hans": "请你交学生证",
+              "zh-Hant": "請你交學生證"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask to see your residence card",
+          "zh-Hans": "请你出示在留卡供确认",
+          "zh-Hant": "請你出示在留卡供確認"
+        },
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "id": "part-time-job-interview.residence",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードを見せていただけますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードを確認してもよろしいですか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "在留カードを拝見できますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "はい、こちらです。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At the interview, you have your residence card with you.",
+            "zh-Hans": "你在面试，随身带着自己的在留卡。",
+            "zh-Hant": "你在面試，隨身帶著自己的在留卡。"
+          },
+          "before": {
+            "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+            "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "part-time-job-interview.residence",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+          "visual_source": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 4,
+          "field_evidence_scene": "part-time-job-interview",
+          "join_question_id": "part-time-job-interview.residence",
+          "join_scene": "part-time-job-interview"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "69ee660d5dde602904c5d6e53cb4b4b412062468a70eb370c79d550c766e47e8",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/part-time-job-interview.residence.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "25a369d806613e4cff966585fc96b3a348de63cc36df12847c01a8f22b5d0e6b",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/part-time-job-interview.residence.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "2fa6be52ec0d0a5c0694aac9a24af54e24c3a63e0a93afe03cc9ca880eedad69",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-three-audiences/pronunciation-review-2026-12-02/audio/part-time-job-interview.residence.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.residence.response.mp3",
+              "audio_pointer": "/1/scenes/0/questions/4/audio/3",
+              "audio_sha256": "f4eb3b3cb9cf7c2e6ac66109e286a4341ffff3bcf9add459e1272f8776501d68",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/0/questions/4/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "はい、こちらです。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+          "question_id": "part-time-job-interview.residence",
+          "question_version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b"
+        }
+      },
+      "clinic_new_id_evidence": null
+    },
+    {
+      "id": "part-time-job-interview.commute",
+      "version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+      "source_version": "79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f",
+      "receipt": {
+        "question_id": "part-time-job-interview.commute",
+        "version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+        "source_version": "79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:02:33.124Z"
+      },
+      "context": {
+        "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+        "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+        "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "ここまでは何で来ますか。",
+          "通勤には何を使いますか。",
+          "お店まではどうやって通いますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "api_snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "candidate_ids": [],
+            "candidate_word": {},
+            "learning": "zh-ja",
+            "status": "未查得候選；待針對本題查重並評估圖鑑相依，不宣稱不存在"
+          },
+          "evaluation_internal": {
+            "action_result": "理解指示並按本店操作；僅示意，不執行現實操作。",
+            "correct_choice_id": "a"
+          },
+          "learner_facing": {
+            "en": {
+              "after_feedback": "Ask how you will commute",
+              "before": "At the interview, you plan to commute by train.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Ask how you will commute"
+                },
+                {
+                  "id": "b",
+                  "text": "Ask your shift time"
+                },
+                {
+                  "id": "c",
+                  "text": "Ask about Japanese ability"
+                }
+              ]
+            },
+            "zh-Hans": {
+              "after_feedback": "询问如何通勤",
+              "before": "你在面试，打算搭电车通勤。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "询问如何通勤"
+                },
+                {
+                  "id": "b",
+                  "text": "询问上班时间"
+                },
+                {
+                  "id": "c",
+                  "text": "询问日文程度"
+                }
+              ]
+            },
+            "zh-Hant": {
+              "after_feedback": "詢問如何通勤",
+              "before": "你在面試，打算搭電車通勤。",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "詢問如何通勤"
+                },
+                {
+                  "id": "b",
+                  "text": "詢問上班時間"
+                },
+                {
+                  "id": "c",
+                  "text": "詢問日文程度"
+                }
+              ]
+            }
+          },
+          "meaning_zh_hant": "詢問如何通勤",
+          "prompts": [
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.commute.p1.mp3",
+              "audio_sha256": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+              "id": "part-time-job-interview.commute.p1",
+              "role": "first",
+              "speech_rate": "normal",
+              "text": "ここまでは何で来ますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_path": null,
+              "ambience_required": false,
+              "audio_path": "audio-draft-v1/part-time-job-interview.commute.p2.mp3",
+              "audio_sha256": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+              "id": "part-time-job-interview.commute.p2",
+              "role": "review",
+              "speech_rate": "normal",
+              "text": "通勤には何を使いますか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "ambience_already_mixed": true,
+              "ambience_path": "docs/content/scenes-three-audiences/final-mix-v1/beds/move.wav",
+              "ambience_path_base": "project_root",
+              "ambience_required": true,
+              "ambience_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+              "audio_path": "fast-mix-v5/part-time-job-interview.commute.p3.mp3",
+              "audio_sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+              "id": "part-time-job-interview.commute.p3",
+              "mixing_instructions": "audio_path 已含音床；不要重複疊加。音床路徑僅供來源與 hash 核對。",
+              "processing_manifest": "fast-mix-v5-manifest.json",
+              "processing_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+              "role": "review-fast",
+              "speech_rate": "乾人聲以 ffmpeg atempo=1.25 處理；相對其他問法的實際速度尚未主觀審聽。",
+              "subjective_listening": "未進行",
+              "text": "お店まではどうやって通いますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "question_id": "part-time-job-interview.commute",
+          "response_audio_path": "audio-draft-v1/part-time-job-interview.commute.response.mp3",
+          "response_audio_sha256": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+          "review": {
+            "audio": "本機候選已製作、未主觀聽審；實際檔案依本版選用清單",
+            "independent": "待審查",
+            "native": "非制度類：獨立審查待完成；不聲稱已母語審稿"
+          },
+          "short_response": "電車で来ます。",
+          "situation_internal": "面試中，你從住處搭電車來。",
+          "speaker": "店長",
+          "work_time": {
+            "draft": "未逐題計時",
+            "review": "未進行",
+            "rework": "已返工，未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "At the interview, you plan to commute by train.",
+            "before": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "correct_feedback": "Ask how you will commute",
+            "original_context": "At the interview, you plan to commute by train.",
+            "response": "電車で来ます。"
+          },
+          "zh-Hans": {
+            "after_example": "你在面试，打算搭电车通勤。",
+            "before": "你在虚构餐饮店面试，店长开始说话。",
+            "correct_feedback": "询问如何通勤",
+            "original_context": "你在面试，打算搭电车通勤。",
+            "response": "電車で来ます。"
+          },
+          "zh-Hant": {
+            "after_example": "你在面試，打算搭電車通勤。",
+            "before": "你在虛構餐飲店面試，店長開始說話。",
+            "correct_feedback": "詢問如何通勤",
+            "original_context": "你在面試，打算搭電車通勤。",
+            "response": "電車で来ます。"
+          }
+        },
+        "解說": {
+          "en": "Ask how you will commute",
+          "zh-Hans": "询问如何通勤",
+          "zh-Hant": "詢問如何通勤"
+        },
+        "選項": [
+          "詢問如何通勤 / 詢問上班時間 / 詢問日文程度",
+          "询问如何通勤 / 询问上班时间 / 询问日文程度",
+          "Ask how you will commute / Ask your shift time / Ask about Japanese ability"
+        ]
+      },
+      "warning": null,
+      "staging_partial": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "en": "Ask how you will commute",
+              "zh-Hans": "询问如何通勤",
+              "zh-Hant": "詢問如何通勤"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "en": "Ask your shift time",
+              "zh-Hans": "询问上班时间",
+              "zh-Hant": "詢問上班時間"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "en": "Ask about Japanese ability",
+              "zh-Hans": "询问日文程度",
+              "zh-Hant": "詢問日文程度"
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Ask how you will commute",
+          "zh-Hans": "询问如何通勤",
+          "zh-Hant": "詢問如何通勤"
+        },
+        "goal": {
+          "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+          "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+          "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+        },
+        "id": "part-time-job-interview.commute",
+        "kind": null,
+        "phrasings": [
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "ここまでは何で来ますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "通勤には何を使いますか。",
+            "voice": null
+          },
+          {
+            "ambience": null,
+            "audio": null,
+            "id": null,
+            "role": null,
+            "screen": null,
+            "speaker": null,
+            "speed": null,
+            "text": "お店まではどうやって通いますか。",
+            "voice": null
+          }
+        ],
+        "response": {
+          "audio": null,
+          "text": "電車で来ます。",
+          "voice": null
+        },
+        "reviewedContext": {
+          "after": {
+            "en": "At the interview, you plan to commute by train.",
+            "zh-Hans": "你在面试，打算搭电车通勤。",
+            "zh-Hant": "你在面試，打算搭電車通勤。"
+          },
+          "before": {
+            "en": "You are interviewing at a fictional restaurant. The manager speaks.",
+            "zh-Hans": "你在虚构餐饮店面试，店长开始说话。",
+            "zh-Hant": "你在虛構餐飲店面試，店長開始說話。"
+          }
+        },
+        "wordIds": null
+      },
+      "staging_evidence": {
+        "before_conflict_v8_reference": {
+          "compared_locales": [
+            "zh-Hant",
+            "zh-Hans",
+            "en"
+          ],
+          "question_id": "part-time-job-interview.commute",
+          "result": "exact_common_locales",
+          "safe_to_render": false,
+          "visual_question_version": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+          "visual_source": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json"
+        },
+        "blockers": [
+          "question_kind_and_screen_stage_contract_unverified",
+          "response_action_voice_and_audio_unverified",
+          "wordIds_unresolved",
+          "subtitle_and_visual_timing_unverified",
+          "reviewed_after_and_explanation_ui_reveal_timing_unverified",
+          "session_fixture_or_ui_not_production_accepted"
+        ],
+        "evidence_ref": {
+          "field_evidence_question_index": 5,
+          "field_evidence_scene": "part-time-job-interview",
+          "join_question_id": "part-time-job-interview.commute",
+          "join_scene": "part-time-job-interview"
+        },
+        "phrasing_evidence": [
+          {
+            "index": 0,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "b4edd318e2b2e1260fe2ede0150c824abfd004d03a6115c243ee7ee064a77654",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.commute.p1.mp3"
+          },
+          {
+            "index": 1,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "f4229a0aa328ee500eaa5ab2681aeb4831ff2fb283bf360bb40e9f91d1845216",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.commute.p2.mp3"
+          },
+          {
+            "index": 2,
+            "requires": [
+              "phrasing_id_progress_contract",
+              "role_and_native_schema_contract",
+              "speaker_speed_ambience",
+              "screen_or_audio_timing",
+              "audio_packaging"
+            ],
+            "sha256": "28c16c9403ef9ff136b7f5bd46b4b2989c31211c51e49b2e822873729b6a1a18",
+            "source_group": "source_phrasings",
+            "source_path": "docs/content/scenes-jp-wh-01/fast-mix-v5/part-time-job-interview.commute.p3.mp3"
+          }
+        ],
+        "response_evidence": {
+          "additional_verified_responses": [],
+          "source_responses": [
+            {
+              "audio_path": "docs/content/scenes-jp-wh-01/audio-draft-v1/part-time-job-interview.commute.response.mp3",
+              "audio_pointer": "/1/scenes/0/questions/5/audio/3",
+              "audio_sha256": "d762fbecb93f8bb01bb9a65cfad0c5f58e59da21f311248318aecc7e811fdfe1",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "native_complete": false,
+              "source_pointer": "/1/scenes/0/questions/5/review_text/答後個案與回應/zh-Hant/response",
+              "status": "evidence_linked",
+              "text": "電車で来ます。",
+              "type": "response"
+            }
+          ]
+        },
+        "reviewed_after_evidence": {
+          "data_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/data.json",
+          "data_sha256": "c261004888ca8d26e5dba85ceab2116595dd28838b39f7bf80de469462a22d46",
+          "fields": [
+            "review_text/答後個案與回應/{locale}/after_example",
+            "review_text/解說/{locale}"
+          ],
+          "manifest_path": "docs/content/scenes-three-audiences/jp-part-time-interview-realistic-v2-2026-12-04/manifest.json",
+          "manifest_sha256": "2d5ddba6c2c645b5cfa3d27455d09eff360eb0fef65644f08523a0152d0f2b6a",
+          "question_id": "part-time-job-interview.commute",
+          "question_version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0"
+        }
+      },
+      "clinic_new_id_evidence": null
+    }
+  ],
+  "accepted_title_summary_english_overlap_2026_12_18": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "language": "en",
+      "accepted_title": "A part-time job interview",
+      "accepted_summary": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience.",
+      "matched_text": "start",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask when you can start work",
+          "zh-Hans": "询问何时可开始工作",
+          "zh-Hant": "詢問何時可開始工作"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask when you finish work",
+            "zh-Hans": "询问何时下班",
+            "zh-Hant": "詢問何時下班"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask when the interview is",
+            "zh-Hans": "询问何时面试",
+            "zh-Hant": "詢問何時面試"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3"
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "language": "en",
+      "accepted_title": "A part-time job interview",
+      "accepted_summary": "As an applicant in Japan, practise understanding dialogue and prompts about start dates, availability and experience.",
+      "matched_text": "experience",
+      "correct_choice": {
+        "correct": true,
+        "id": "a",
+        "text": {
+          "en": "Ask about food-service work experience",
+          "zh-Hans": "询问是否有餐饮店工作经验",
+          "zh-Hant": "詢問是否有餐飲店工作經驗"
+        }
+      },
+      "other_choices": [
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "en": "Ask whether you have a uniform",
+            "zh-Hans": "询问有没有制服",
+            "zh-Hant": "詢問有沒有制服"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "en": "Ask whether you work today",
+            "zh-Hans": "询问今天是否上班",
+            "zh-Hant": "詢問今天是否上班"
+          }
+        }
+      ],
+      "restriction": "英文詞語直接對應唯一正選的主題；建議此題答前不顯示此標題與摘要，答後或經驗證的受控時點再顯示。詞語未必透露完整答案；盲測及 App 實際時序待審，非用戶時序決定。",
+      "options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+      "scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3"
+    }
+  ],
+  "residence_2026_12_18_direction": {
+    "scope": "使用者指示先依建議方向推進；來源建議先評估 B，非專業或母語審核通過",
+    "source": "jp-interview-residence-options-review-2026-12-16/index.html",
+    "source_sha256": "d3d80bddf50d4320cea5402429b5087e6b6cb02000f652628db7e7fbb088864d",
+    "direction": "B 選考面試口頭確認，不要求選考出示在留卡；新問法、新 ID、文字和語音重製與審查待完成",
+    "normalized_sha256": "e34f3f668bcba4f7af3bf8486a7fe2a55bd47e246c1d5d60e24a2fcb99b75db0",
+    "prior_sidecar_sha256": "602d85cd5cec1bc2305d89e3e7a0bafd097f1eedf510f6e0371507f163c5525a"
+  },
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "5b79d70ed83003b155461e7556fd0ac1a136c2658f306207b911275907d693d3",
+    "prior_sidecar_sha256": "ab92f639503605a04e1af8c5e103a6aa937942b528fe86c4eeaacd62f61d2390",
+    "records": [
+      {
+        "question_id": "part-time-job-interview.experience",
+        "language": "zh-Hans",
+        "matched_text": "经验",
+        "accepted_title": "打工面试",
+        "accepted_summary": "在日本以应聘者身份，练习理解有关入职时间、班次与经验的对话和提示。",
+        "correct_choice": "询问是否有餐饮店工作经验",
+        "distractors": [
+          "询问有没有制服",
+          "询问今天是否上班"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  },
+  "residence_oral_content_direction_2026_12_18": {
+    "working_file": "residence-oral-working-2026-12-18.json",
+    "working_sha256": "ea7a23871095463ded0a44a48f7fdff1b62654a22ce3a184ec4d4253072f33d6",
+    "source_sha256": "418cc8f06e1eeb4439e25f2e817fd2d0fb8e4ba77db7a9bf25d880d626f6f85f",
+    "authorization": "使用者授權先按建議處理；僅作隔離內容工作版本，不代表使用者聽審或第三方審核。",
+    "historical_retained": "part-time-job-interview.residence",
+    "prior_sidecar_sha256": "d527bbfc7fb42d6d8077a29a69d8b542d7c4063883b9713016d8ff163962c465"
+  },
+  "response_audio_rebind_2026_12_18": {
+    "evidence": "response-audio-final-rebind-2026-12-18.json",
+    "evidence_sha256": "f630660a6d3468358c662ed5062539e20321d912ff712ad75fa5f726bc536009",
+    "versions": [
+      {
+        "working_file": "scene-working.json",
+        "prior_scene_sha256": "ee49f89503204ab923434b8ff491db9d2e19c0f46190a3c303af8796e2317829",
+        "current_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964"
+      }
+    ],
+    "scope": "response audio/voice update only; existing user receipts, candidate and historical scene pins retained; no change to other content",
+    "historical_pins": "Prior sidecar and candidate scene pins remain historical; existing user decisions and source receipts are unchanged.",
+    "limitation": "Old pins in previous evidence and sidecar describe historical versions, not present hashes. This rebind does not approve audio, waive listening, decide UI timing, or extend image/safety decisions."
+  },
+  "oral_integrated_2026_12_21": {
+    "status": "authoring_work_only_pending_independent_review_not_releaseable",
+    "evidence": "oral-integrated-2026-12-21/evidence.json",
+    "evidence_sha256": "249506e0587f2f1973836496b515f11d1963217f0f487d9338557ae47ae6c745",
+    "historical_scene_sha256": "ce57f47b72354ff5381d153ae7300af935a4602d930dfe4e0993f67731a52964",
+    "current_scene_sha256": "eda167fcfc187ec58cc7148b12f797179a99c219c96a540b913b1528a9013535",
+    "scope": "accepted content and exact dry audio only; question/phrasing IDs, p3 mix, rights and UI remain unresolved",
+    "response_translations": "oral-integrated-2026-12-21/response-translations.json",
+    "response_translations_sha256": "7d5f50a7b696a42117963bde4aa9760118b4aaf5d46dd6c67f57fd681d682d3d"
+  }
+}

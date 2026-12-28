@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "page": "au-gp-image-direction-2026-12-22-v1",
+  "candidate_sha256": "e15b737951d8498906af1dc1c5b92782efd8cd9fef8bb980d66440fae92848b5",
+  "candidate_source": "web commit 997b56c docs/drafts/au-gp-atlas-candidates-2026-12-22/candidates.json",
+  "image_review_source_sha256": "af73ecb92fef2c33c705bf16b9deb47600cf89ba8119497ca26fb9816637b5a7",
+  "items": [
+    {
+      "id": "first-medical-visit",
+      "images": [
+        {
+          "version": "v1",
+          "file": "first-visit-v1.png",
+          "sha256": "f5b5b5c62376e9f83ee2b79b07eb050b2cf980e7191eb2fb80ea3612a18534b3"
+        },
+        {
+          "version": "v2",
+          "file": "first-visit-v2.png",
+          "sha256": "6d1cc27e907280eb40332020d2c1e5014e22e507b632eca3e16b9f5c8cbbe8d6"
+        }
+      ]
+    },
+    {
+      "id": "new-patient-form",
+      "images": [
+        {
+          "version": "v1",
+          "file": "patient-form-v1.png",
+          "sha256": "88c002d9eeab2ee600c0c486113d792b0ba6fc0ed912a41909077e875587fb9e"
+        },
+        {
+          "version": "v2",
+          "file": "patient-form-v2.png",
+          "sha256": "1d5d1d52ecb6aa4fc35b21909efca82b15fadd59e51675b6ac01bdfec46adacf"
+        }
+      ]
+    },
+    {
+      "id": "sit-and-wait",
+      "images": [
+        {
+          "version": "v1",
+          "file": "sit-wait-v1.png",
+          "sha256": "91fc838be1b112ac9d5d0266e2bd4fd54b4206ffceda095ce220e8942350bd6e"
+        },
+        {
+          "version": "v2",
+          "file": "sit-wait-v2.png",
+          "sha256": "1c905d131b4e193111accada26d8f8a377bffea1658674f5bb18f5a472dc2327"
+        }
+      ]
+    }
+  ]
+}

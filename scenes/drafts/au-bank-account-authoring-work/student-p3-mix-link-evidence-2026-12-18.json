@@ -1,0 +1,48 @@
+{
+  "releaseable": false,
+  "before_sha256": "cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351",
+  "after_sha256": "77abaa8f9326ea35d230ff7ffeb41b66acb33e4ed8fdfefe19c68a3a26aa77c9",
+  "normalized_sha256": "26d08ba35b69c146ff6cf1ac4a6520378909ff6daf6a17e4286df3b04ed873b2",
+  "audio_evidence_sha256": "814cdf7421122276b6435e23079be2101c075134e25bd65c1f7f60661bd3fb2a",
+  "manifest_sha256": "f817dfad94f0253b2fe9c6766111c5641c45a37fa44f37c6abd455dee1bdc0e4",
+  "verification_sha256": "386a92692ec4d504b9f108686cf58907776c7c09f3de52cdb80945fcca261aa3",
+  "build_script_sha256": "b06739276ade0b9294fb9d355ff950b8ea7c22f20754c4109e081a40607aa7f4",
+  "entries": [
+    {
+      "id": "au-bank-account.id-documents.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "126e7cbf090c7c5729ebc50ea959ec489618773b4f12add450996f8c2341eb10",
+      "mix_sha256": "39fc6a157b6da0c8362258cced186bcd48e719ef5b818d682a915f53d11ba8b7",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-bank-account.address.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "a6f4c4a2b27ceded03d8f3a7cce82b92987ed3308bcc59821e01682c13ae6689",
+      "mix_sha256": "e32d99710e6a3054e9d8ed51e3e5d66e73a56a72ebea4253f9a6bccc179aa3cf",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-bank-account.account-type.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "6b0aead7c863218ca0349ad961271c9291e2a746ad1840d87508b21ea7f4cbc3",
+      "mix_sha256": "6fba769dfbeafec5c478a6e5636262c487e665910f3605312a30928b00da8be8",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-bank-account.card-delivery.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "3c4936828e3f870621322b02691f0817a56e6f753ef7d89407d337c0c0f3a9a0",
+      "mix_sha256": "251e9e39af6d3a7a9d9256ee57744dc5299f514d267158f76d9ad7a9e0c5c66e",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    },
+    {
+      "id": "au-bank-account.app.p3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "dry_sha256": "897dc4d2b588c3c1778d6b59ff116398f1328c92b858c37d6b4f7705b86d9db8",
+      "mix_sha256": "6d9c242aadbef04342ec3bbd58f22a65298a057df2388c0eca179fae8a25ab32",
+      "manifest_description": "1.25x atempo; 0.4s front and 0.4s tail padding; synthetic filtered pink noise; TTS input gain -4dB"
+    }
+  ],
+  "scope": "candidate manifest binds same job text voice dry and final mix; verification pins manifest; build script describes one-pass filtergraph but is not pinned as executed by manifest. No separately saved fast/bed hashes, no new generation, listening, decoding, rights, historical ID, or runtime validation."
+}

@@ -1,0 +1,116 @@
+{
+  "releaseable": false,
+  "before_sha256": "a6e287604d1cfa599b70f1fd890bb7de1e896d66015e7a1276b7361e2e3420b6",
+  "after_sha256": "ebaa4e205d0494eeadf1676b9d1bd43c1e254981999a757d54f7404b52b2684a",
+  "audio_evidence_sha256": "b9ee1d0272b1ed15b021976d9150217597772498c542b9dd3ff49aed416ff7d0",
+  "changes": [
+    {
+      "id": "first-shift.clockin.p1",
+      "text": "まず、社員カードを機械にタッチして出勤を打刻してください。",
+      "audio_sha256": "338891c0e5c8c3b40357fc5a4d5ea3011d4c302f8703b4223531b23e7b553e7f"
+    },
+    {
+      "id": "first-shift.clockin.p2",
+      "text": "最初に社員カードを機械にかざして、出勤を打刻してください。",
+      "audio_sha256": "4df2fee08d7175245f493d6e806d2cdddefbc83ca8d44edafdc2604f3917cbce"
+    },
+    {
+      "id": "first-shift.clockin.p3",
+      "text": "出勤の打刻は、まず社員カードを機械にタッチしてください。",
+      "audio_sha256": "0789fc4b38a42bebf1b0aadf558ef0360a6ea762cbf3df2a7a736dd9ce25f7eb"
+    },
+    {
+      "id": "first-shift.uniform.p1",
+      "text": "更衣室で制服に着替えてください。",
+      "audio_sha256": "e2a8ef482c80f3d926d0b132c40b8c1cdd0a9716adf71cbaf4049e0cccd8c0bc"
+    },
+    {
+      "id": "first-shift.uniform.p2",
+      "text": "制服は更衣室で着替えてくださいね。",
+      "audio_sha256": "ae73a2463f55494ad17bc64ae298d406d3b5a71fb73f4e43cb8311a4b1de28aa"
+    },
+    {
+      "id": "first-shift.uniform.p3",
+      "text": "まず更衣室で制服に着替えましょう。",
+      "audio_sha256": "8b8f0eb7bab8eadef31531dbeed0fade73cfc506272476bc5e1a04ca25046aa4"
+    },
+    {
+      "id": "first-shift.locker.p1",
+      "text": "荷物はこのロッカーに入れてください。",
+      "audio_sha256": "b3dd172190e827a4bf20bf30a0d68cf094b9bf07ad18c0d4e6364ee26d89a8f8"
+    },
+    {
+      "id": "first-shift.locker.p2",
+      "text": "私物はこのロッカーを使ってください。",
+      "audio_sha256": "0e33a140e658936f191c7f1e3ae8772911af0df908e0397047b3c26fe16cefc5"
+    },
+    {
+      "id": "first-shift.locker.p3",
+      "text": "荷物はこちらのロッカーへお願いします。",
+      "audio_sha256": "48584e875f1c58aaec46ac711fe41fc1d2e009afd17992d3de38ba8150ee9560"
+    },
+    {
+      "id": "first-shift.break.p1",
+      "text": "休憩は三十分です。",
+      "audio_sha256": "c5501678282342cb3ddbd91c5a97fe3a8dc048fad7b6148b3884bb8b2e205a1c"
+    },
+    {
+      "id": "first-shift.break.p2",
+      "text": "休憩時間は三十分取ってください。",
+      "audio_sha256": "19756133e4fa3002d204f4f0322f1fbe0acabd8abaab50d7c16752c648e84939"
+    },
+    {
+      "id": "first-shift.break.p3",
+      "text": "休憩は三十分取れます。",
+      "audio_sha256": "8ee0388de4505f0591e008ccd9781daa096ec7028760a53377bf38eaeb05db13"
+    },
+    {
+      "id": "first-shift.observe.p1",
+      "text": "最初は横で見ていてください。",
+      "audio_sha256": "783a4eeb6ec825de2c17d714e4540d4a7196e5563a6a8d4631a9b7f21691e619"
+    },
+    {
+      "id": "first-shift.observe.p2",
+      "text": "まずは隣でやり方を見てください。",
+      "audio_sha256": "6716006ef2a9e984f2e261500770bf638bcbc56c4c0990021d42d1267cbeb206"
+    },
+    {
+      "id": "first-shift.observe.p3",
+      "text": "最初はそばで見ていてね。",
+      "audio_sha256": "3ead901320a7e5b5b5a0c32c5ddcdb2a9031bdc6d236629659df3830fe0c6324"
+    },
+    {
+      "id": "first-shift.ask.p1",
+      "text": "分からないことは田中さんに聞いてください。",
+      "audio_sha256": "78886ad50848b83b9adbd26882982155bf65b3a0b6c5406bd0cbbc648b39695f"
+    },
+    {
+      "id": "first-shift.ask.p2",
+      "text": "分からないことは田中さんに聞いてね。",
+      "audio_sha256": "b661c25ff757e64fc4640c624035452f3d07283996c2b90d011f35fa8763347c"
+    },
+    {
+      "id": "first-shift.ask.p3",
+      "text": "分からなければ田中さんに確認してください。",
+      "audio_sha256": "f28482c219599fbb451e2446d9763746936ae1cdc72a6a8427e3c36eabfb0876"
+    },
+    {
+      "id": "first-shift.leaving.p1",
+      "text": "今日はもう上がって大丈夫です。",
+      "audio_sha256": "7f03bb7e46b147124f755d95b12e40e542cd2a5556b3f0efdf9a6edd2a5e9257"
+    },
+    {
+      "id": "first-shift.leaving.p2",
+      "text": "今日はもう仕事を終えていいですよ。",
+      "audio_sha256": "d64662a8f000a1a5737723f62604e35ca7376b256cd57c61f0a2e0f4ef6231a3"
+    },
+    {
+      "id": "first-shift.leaving.p3",
+      "text": "今日の勤務はこれで終わりです。",
+      "audio_sha256": "76f4ac3c0f0be47eed3108cb52f4d73fb95c8b9cc3e923f4d3c4822d6440bcf7"
+    }
+  ],
+  "limits": "logical identifiers only; voice, role, speaker, audio schema and timing unverified; no audio played",
+  "id_scope": "新工作稿邏輯 ID 提案；未證原有穩定 ID 或跨版本進度相容。",
+  "residence_scope": "不涉及面試 residence。"
+}

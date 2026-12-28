@@ -1,0 +1,283 @@
+{
+  "candidate_key": "contact-by-phone",
+  "status": "isolated_text_candidate_not_published",
+  "headword": {
+    "en": "contact by phone",
+    "en_ipa": "/ˈkɑːntækt baɪ foʊn/",
+    "ja": "電話で連絡する",
+    "ja_reading": "でんわでれんらくする",
+    "ja_reading_segments": [
+      {
+        "text": "電話",
+        "reading": "でんわ"
+      },
+      {
+        "text": "で",
+        "reading": "で"
+      },
+      {
+        "text": "連絡",
+        "reading": "れんらく"
+      },
+      {
+        "text": "する",
+        "reading": "する"
+      }
+    ],
+    "zh-Hant": "打電話聯絡",
+    "pronunciation_source": {
+      "contact": "https://dictionary.cambridge.org/us/pronunciation/english/contact",
+      "phone": "https://dictionary.cambridge.org/pronunciation/english/phone",
+      "scope": "美式詞項 IPA，片語連讀待母語確認",
+      "checked_at": "2026-12-18",
+      "by": "https://dictionary.cambridge.org/pronunciation/english/by",
+      "verification": "本輪獨立審查未能直接讀取來源頁；詞項 IPA 及片語連讀待人工或其他可靠來源核對，不視為已驗。"
+    }
+  },
+  "definition": {
+    "en": "To contact someone by making a phone call.",
+    "ja": "電話をかけて相手に用件を伝えること。",
+    "zh-Hant": "以撥打電話的方式聯絡對方。"
+  },
+  "cefr": "A2（工作估計，待審）",
+  "examples": [
+    {
+      "en": "Please call me after lunch.",
+      "ja": "昼食後に私に電話で連絡してください。",
+      "zh-Hant": "午餐後請打電話聯絡我。",
+      "en_spans": [
+        {
+          "text": "Please ",
+          "tappable": false
+        },
+        {
+          "text": "call",
+          "tappable": true,
+          "gloss": {
+            "en": "call by phone",
+            "ja": "電話で連絡する",
+            "zh-Hant": "打電話聯絡"
+          }
+        },
+        {
+          "text": " ",
+          "tappable": false
+        },
+        {
+          "text": "me",
+          "tappable": true,
+          "gloss": {
+            "en": "me",
+            "ja": "私",
+            "zh-Hant": "我"
+          }
+        },
+        {
+          "text": " after ",
+          "tappable": false
+        },
+        {
+          "text": "lunch",
+          "tappable": true,
+          "gloss": {
+            "en": "lunch",
+            "ja": "昼食",
+            "zh-Hant": "午餐"
+          }
+        },
+        {
+          "text": ".",
+          "tappable": false
+        }
+      ],
+      "ja_spans": [
+        {
+          "text": "昼食後",
+          "tappable": true,
+          "gloss": {
+            "en": "after lunch",
+            "ja": "昼食の後",
+            "zh-Hant": "午餐後"
+          },
+          "kana": "ちゅうしょくご"
+        },
+        {
+          "text": "に",
+          "tappable": false
+        },
+        {
+          "text": "私",
+          "tappable": true,
+          "gloss": {
+            "en": "me",
+            "ja": "話し手",
+            "zh-Hant": "我"
+          },
+          "kana": "わたし"
+        },
+        {
+          "text": "に",
+          "tappable": false
+        },
+        {
+          "text": "電話",
+          "tappable": true,
+          "gloss": {
+            "en": "phone",
+            "ja": "電話",
+            "zh-Hant": "電話"
+          },
+          "kana": "でんわ"
+        },
+        {
+          "text": "で",
+          "tappable": false
+        },
+        {
+          "text": "連絡してください",
+          "tappable": true,
+          "gloss": {
+            "en": "please contact",
+            "ja": "知らせてください",
+            "zh-Hant": "請聯絡"
+          },
+          "kana": "れんらくしてください"
+        },
+        {
+          "text": "。",
+          "tappable": false
+        }
+      ]
+    },
+    {
+      "en": "Please call the manager if you will be late.",
+      "ja": "遅れるときは店長に電話で連絡してください。",
+      "zh-Hant": "如果會遲到，請打電話聯絡店長。",
+      "en_spans": [
+        {
+          "text": "Please ",
+          "tappable": false
+        },
+        {
+          "text": "call",
+          "tappable": true,
+          "gloss": {
+            "en": "contact by phone",
+            "ja": "電話で連絡する",
+            "zh-Hant": "打電話聯絡"
+          }
+        },
+        {
+          "text": " the ",
+          "tappable": false
+        },
+        {
+          "text": "manager",
+          "tappable": true,
+          "gloss": {
+            "en": "manager",
+            "ja": "店長",
+            "zh-Hant": "店長"
+          }
+        },
+        {
+          "text": " if you ",
+          "tappable": false
+        },
+        {
+          "text": "will be late",
+          "tappable": true,
+          "gloss": {
+            "en": "will arrive late",
+            "ja": "遅れる",
+            "zh-Hant": "會遲到"
+          }
+        },
+        {
+          "text": ".",
+          "tappable": false
+        }
+      ],
+      "ja_spans": [
+        {
+          "text": "遅れる",
+          "tappable": true,
+          "gloss": {
+            "en": "be late",
+            "ja": "予定より遅くなる",
+            "zh-Hant": "遲到"
+          },
+          "kana": "おくれる"
+        },
+        {
+          "text": "ときは",
+          "tappable": false
+        },
+        {
+          "text": "店長",
+          "tappable": true,
+          "gloss": {
+            "en": "manager",
+            "ja": "店の責任者",
+            "zh-Hant": "店長"
+          },
+          "kana": "てんちょう"
+        },
+        {
+          "text": "に",
+          "tappable": false
+        },
+        {
+          "text": "電話",
+          "tappable": true,
+          "gloss": {
+            "en": "phone",
+            "ja": "電話",
+            "zh-Hant": "電話"
+          },
+          "kana": "でんわ"
+        },
+        {
+          "text": "で",
+          "tappable": false
+        },
+        {
+          "text": "連絡してください",
+          "tappable": true,
+          "gloss": {
+            "en": "please contact",
+            "ja": "知らせてください",
+            "zh-Hant": "請聯絡"
+          },
+          "kana": "れんらくしてください"
+        },
+        {
+          "text": "。",
+          "tappable": false
+        }
+      ]
+    }
+  ],
+  "scene_link": {
+    "question_id": "shift-requests.phone",
+    "phrasings": [
+      "遅刻や欠勤のときは電話してください。",
+      "遅れるか休むときは電話で連絡してください。",
+      "遅刻や欠勤は電話で知らせてね。"
+    ],
+    "relation": "三句均要求以電話聯絡；未指定電話裝置形式，不代表已完成通話。",
+    "display": "僅答後候選；防洩答與 UI 實際時序待驗。",
+    "scene_sha256": "ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7",
+    "question_version_sha256": "d8dde73c24fca3df5fd3bcbc9b0889ff927f98820f0aab312887841def8f0a51",
+    "source_version_sha256": "addf99066c2ff39d57c90c50b43494c2b9033cc72cf087fea51dcbdd9970adfa"
+  },
+  "dedup": {
+    "snapshot_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+    "scope": "固定日語快照以電話する／電話で連絡／電話をかける詞形比對未命中；未做完整別名或即時資料庫查重，不代表不存在。"
+  },
+  "limitations": [
+    "候選 key 非正式 ID，未發布",
+    "自然度／CEFR、圖片、音訊、權利與 App 均待審",
+    "虛構店家聯絡示例不推為普遍法規"
+  ]
+}

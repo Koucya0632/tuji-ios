@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-part-time-interview-realistic-review-v2",
+  "exported_at": "2026-12-07T14:02:36.590Z",
+  "entries": [
+    {
+      "question_id": "part-time-job-interview.start",
+      "version_sha256": "82b0c3ef60d7ebebe0b472ece011f0b7517af54a2edd5f2268e44fe6a5165a02",
+      "source_version": "f7f328111575edcf1f03559d3a59cfd41fdcd0dc22d320302cc0345f4a3f05c5",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:01:57.549Z"
+    },
+    {
+      "question_id": "part-time-job-interview.availability",
+      "version_sha256": "183069fabe725d8f20a172859b52ea1f6d1086ed39c59f1abeacf47db0e9024b",
+      "source_version": "c7fbc86e40a87e5b4ca944147f4fb38db4ba4d5941704d7826a5f01fe87e7ab3",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:02:06.136Z"
+    },
+    {
+      "question_id": "part-time-job-interview.japanese",
+      "version_sha256": "8146be4ae5fa2fba3a8815068ff3f30703a205db31d30df1ac301832ced08f18",
+      "source_version": "b3af83333b49ab11ee2dec5fb131780bfc324e2a92f45f187d82cce2d8376ede",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:02:13.605Z"
+    },
+    {
+      "question_id": "part-time-job-interview.experience",
+      "version_sha256": "44777bb3d119b050b96b28740cac0306be6c2a85b8901213fc9785014d72ec62",
+      "source_version": "3afa58c9c71deea4a1c7c4cf1b976f1d9d2999d67ae16d93f0087f25d8e77856",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:02:21.590Z"
+    },
+    {
+      "question_id": "part-time-job-interview.residence",
+      "version_sha256": "ed7afb8c317c113a5759b30cf90a8f6b04fc34a6319f5e883a07419fdb3aa09b",
+      "source_version": "e7c527652ff7d1111c05406024cd2ae4ba206f4a2d0b6f3bf52a985f2848b240",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:02:28.658Z"
+    },
+    {
+      "question_id": "part-time-job-interview.commute",
+      "version_sha256": "5084c9a2a8938c34c1b7f8bd85c15c2df9950b57f827e1521e7c4b4ab2cf10d0",
+      "source_version": "79a4ae97b8b4107d2fc2a039a12523e3a35a796a6efca8bff6249186dd55d24f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:02:33.124Z"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "status": "unreviewed_isolated_not_releasable",
+  "sourceSceneSha256": "bed0b2b8a3ca5bfe96b41aaabe9c45e6945b18e15ebe048bd77e6d9b1e8aa0d9",
+  "provider": "Google Cloud Text-to-Speech",
+  "locale": "ja-JP",
+  "voice": "ja-JP-Chirp3-HD-Kore",
+  "encoding": "MP3",
+  "background": "none",
+  "cost": "unknown",
+  "records": [
+    {
+      "question_id": "bank-account-opening.service",
+      "phrasing_index": 1,
+      "source_label": "p2",
+      "text": "今日はどんなお手続きでしょうか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/bank-account-opening.service.p2.new-kore.mp3",
+      "bytes": 8256,
+      "sha256": "1a977fdd95fbbc7b9602ad5d440f9b56f47b8ad29fb37a35fd609aba51a4a368",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "bank-account-opening.service",
+      "phrasing_index": 2,
+      "source_label": "p3",
+      "text": "本日のお手続きをお伺いできますか。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/bank-account-opening.service.p3.new-kore.mp3",
+      "bytes": 9120,
+      "sha256": "c2325756cca23e3017ee8e645ca828daf0e7277a0f40f53d8a7bb44aa98d003e",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing_index": 1,
+      "source_label": "p2",
+      "text": "印鑑をご用意ください。サインが使えるかは確認します。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/bank-account-opening.seal-signature-guidance.p2.new-kore.mp3",
+      "bytes": 14976,
+      "sha256": "deca22c276c639c115d6cb8fefee626c78a6cd7f2717db611c925d9a4f5edf01",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    },
+    {
+      "question_id": "bank-account-opening.seal-signature-guidance",
+      "phrasing_index": 2,
+      "source_label": "p3",
+      "text": "印鑑をお願いします。署名を使えるかどうかは確認いたします。",
+      "voice": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "first_voice": "ja-JP-Chirp3-HD-Aoede",
+      "file": "audio/bank-account-opening.seal-signature-guidance.p3.new-kore.mp3",
+      "bytes": 15936,
+      "sha256": "d2c1c0ac0c7f8774cb20620031202b3b9322509270573d9dbe3c2515fa5b10b5",
+      "ambience": "none",
+      "acceptance": "unreviewed"
+    }
+  ]
+}

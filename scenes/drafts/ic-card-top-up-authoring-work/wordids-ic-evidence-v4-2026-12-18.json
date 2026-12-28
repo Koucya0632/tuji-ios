@@ -1,0 +1,37 @@
+{
+  "source": "../jp-ic-entry-atlas-evidence-2026-12-17.json",
+  "source_sha256": "655566c3ca8ac267f851418bc50463d4c0ec478e9e6fecd1860b0f63db4f4054",
+  "api_response_sha256": "aac41c8976b798ee22bd9cce8e4d98910fff780844cc0c7f1f4662d912e636ed",
+  "checked_at": "2026-12-17 Asia/Tokyo",
+  "entry": {
+    "id": "transit-ic-card",
+    "word": "交通系ICカード",
+    "chinese": "交通IC卡",
+    "imageUrl": "https://img.nexflow.team/word-images/station-commuting-2026-10/transit-ic-card-v1-6d9539873a80.webp",
+    "category": "station-commuting",
+    "pronunciation": "こうつうけいアイシーカード",
+    "reading": "こうつうけいアイシーカード",
+    "readingSegments": [
+      {
+        "ruby": "こうつうけいアイシーカード",
+        "text": "交通系ICカード"
+      }
+    ],
+    "targetLanguage": "ja",
+    "audioUrls": {
+      "ja-JP": "https://img.nexflow.team/word-audio/transit-ic-card/ja-JP/bed0a28fc1b054da1fce.mp3"
+    }
+  },
+  "question_ids": [
+    "ic-card-top-up.topup-01",
+    "ic-card-top-up.topup-04"
+  ],
+  "before_scene_sha256": "316f0732b0d7bf4ccf12c65461ff8052f126db84e4203f192479f053d6755945",
+  "after_scene_sha256": "b65e4991fdaf4f80382e8dedf159af9c379bb568a3a857eea5a08485b4b10d3d",
+  "scope": "只指既有虛構交通卡物件，不等於加值機或真實加值／取卡成功；僅答後詞條候選，UI 時序、04 畫面洩答及盲測、素材權利與 App 均未驗。",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "prior_evidence_sha256": "5e01b501892bdf5fa031cd4424e2ade5d20e5a37a40de3d10feadcfe258e2a68",
+  "historical_after_scene_sha256": "3c7994bef5add3c3a156c6473ac2db9519fb834ce0163b3b9e126915e4ebc82d",
+  "reverse_proof": "移除本輪 evidence 所列 p1/p2 id/audio 可還原前版"
+}

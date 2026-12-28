@@ -1,0 +1,27 @@
+{
+  "status": "new_content_candidate_not_adopted",
+  "question_id": "real-estate-agent.initial-cost-names",
+  "scene_sha256": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+  "original_explanation": {
+    "en": "敷金 is a security deposit, 礼金 is key money, and 仲介手数料 is an agency fee. Whether they apply and their amounts vary by property; this exercise only identifies the names.",
+    "zh-Hans": "敷金是押金，礼金是礼金，仲介手数料是中介手续费。是否收取及金额因房源而异；本题只是听辨名称。",
+    "zh-Hant": "敷金是押金，礼金是禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。"
+  },
+  "candidate_explanation": {
+    "zh-Hant": "敷金是押金，礼金是付給房東的禮金，仲介手数料是仲介手續費。是否收取及金額依房源而異；本題只是聽辨名稱。",
+    "zh-Hans": "敷金是押金，礼金是付给房东的礼金，仲介手数料是中介手续费。是否收取及金额因房源而异；本题只是听辨名称。",
+    "en": "敷金 is a security deposit, 礼金 is key money paid to the landlord, and 仲介手数料 is an agency fee. Whether they apply and their amounts vary by property; this exercise only identifies the names."
+  },
+  "reason": "原繁簡解說以「禮金是禮金」重複詞彙，未說明收受者；候選增加精簡的日本租屋語境說明，不新增固定金額或一律必收。",
+  "source": {
+    "url": "https://www.mlit.go.jp/kankocho/content/001965591.pdf#page=5",
+    "location": "PDF 第 5 頁；找房章節「礼金」",
+    "checked_at": "2026-12-18 Asia/Tokyo",
+    "scope": "日本租屋指南，依個案契約及物件而異"
+  },
+  "limits": [
+    "原已審題稿與問句／音訊不改，候選待使用者、母語及專業複核",
+    "不推定本物件費用、退還結果或個人法律義務",
+    "不代表正式 UI 或發布"
+  ]
+}

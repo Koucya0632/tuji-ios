@@ -1,0 +1,9 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "old_scene_sha256": "c5cf9d36a4589795a7db6192e03e9c31ef1eef1c62ef5f823cbd3d5d1e2d8efc",
+  "new_scene_sha256": "79965ae2cffbc48b630b803f4f7bce89a02a004c9592727739ab9f0ee641189f",
+  "prior_rebinding_sha256": "9a0c729a9e3e9eaf02773574b1299231698828a4d49cc21b692eb07cac56b39f",
+  "source_evidence_sha256": "6a6609a4e98a35280c7910a2bb3bfffbe6cf31d8844ab3d397f01a160b81a82f",
+  "scope": "only initial-fees p1/p2 id/audio; question/decisions and p3 unchanged; not hearing rights or App approval"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-au-phone-sim-realistic-review-v2",
+  "exported_at": "2026-12-07T12:38:41.557Z",
+  "entries": [
+    {
+      "question_id": "au-phone-sim.plan",
+      "version_sha256": "3149fdfe44f6ec85ae0312a21f3f978069ee90560dab488abf4a6f45d80dfb21",
+      "source_version": "cc66bcabc471667a14010ad72394d4f6b16d4c48a7abb5f3d7a5b3cfc465aa01",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:37:36.565Z"
+    },
+    {
+      "question_id": "au-phone-sim.data",
+      "version_sha256": "763bb1f0f52c82920585c445db6e86890e6c4c410c7cc4c2c44674c5d001d776",
+      "source_version": "42e4d79e9a17dfd12476e12c1007088769333dafc100c295526b6a4821fc3d62",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:37:59.926Z"
+    },
+    {
+      "question_id": "au-phone-sim.identity",
+      "version_sha256": "18cb1b66f3b2e61c372590e3a93b4a5973f72a19f1569cb6e9c9a985f610b7a2",
+      "source_version": "722cdfb99640d1b13e655e7eb3a6996eabdc5fbc3f72990083a8f9f42360f6b6",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:38:13.325Z"
+    },
+    {
+      "question_id": "au-phone-sim.number",
+      "version_sha256": "b8e3ee77536f21a8bc0e25c4132469b95b39bd067266e4e404f68f9e15807cc3",
+      "source_version": "957a99b1df4e0f110e5c81c8d9f63380aa2efb641a8f1a1d820f1bfa51f2eb3f",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:38:26.708Z"
+    },
+    {
+      "question_id": "au-phone-sim.recharge",
+      "version_sha256": "4211eb0b2ab37a239494371d443f42a0a5bbf45ba4b9def085c79fc3f278ff9b",
+      "source_version": "ffe1db1358c0e65212ad71161c892286667f540d789738e22c3fcec4cbe35fe7",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:38:32.525Z"
+    },
+    {
+      "question_id": "au-phone-sim.activation",
+      "version_sha256": "0a573988029d1602620958a3382188b4275b0e283256d3936a4e2ad34b23690f",
+      "source_version": "66452ed7e2d5544faf72f388ed709adac86eba989c614378f7af69efb85e2372",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T12:38:40.208Z"
+    }
+  ]
+}

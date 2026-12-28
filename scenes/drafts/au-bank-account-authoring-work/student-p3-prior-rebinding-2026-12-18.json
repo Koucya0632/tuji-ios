@@ -1,0 +1,20 @@
+{
+  "status": "pending_independent_review",
+  "releaseable": false,
+  "old_scene_sha256": "cf5feb51c4aee9dac9c5f285cc4f46b835a38a3c25a0e2be30e5f6433be7c351",
+  "new_scene_sha256": "77abaa8f9326ea35d230ff7ffeb41b66acb33e4ed8fdfefe19c68a3a26aa77c9",
+  "prior_evidence": "atlas-audio-merge-evidence-2026-12-18.json",
+  "prior_evidence_sha256": "5b0e345fe012388d7fb99a6b340bb481d2946fd08e79f23975986698d052683c",
+  "p3_evidence_sha256": "dcc5156ca77456dbb9e068027a038aa15191e65b445a62c5c92eb5c1a311d3b3",
+  "sidecar_sha256": "195523f9273956721f456ac80d6049d140d20ffce8966e7ed2bb40ea4cdb25e1",
+  "question_ids": [
+    "au-bank-account.id-documents",
+    "au-bank-account.address",
+    "au-bank-account.account-type",
+    "au-bank-account.tfn",
+    "au-bank-account.card-delivery",
+    "au-bank-account.app"
+  ],
+  "comparison": "remove listed p3 id/audio and recover exact prior scene; final mix bytes verified",
+  "scope": "does not expand prior decisions, hearing, rights, App or timing approval"
+}

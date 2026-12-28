@@ -1,0 +1,44 @@
+resort-housekeeping-shift.json: title must be { zh-Hant, zh-Hans, en }
+resort-housekeeping-shift.json: summary must be { zh-Hant, zh-Hans, en }
+resort-housekeeping-shift.checkout.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.checkout.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.checkout.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.checkout: needs exactly 1 first phrasing, has 0
+resort-housekeeping-shift.checkout: needs at least 2 review phrasings, has 0
+resort-housekeeping-shift.checkout: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.checkout: wordIds must be an array
+resort-housekeeping-shift.stayover.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.stayover.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.stayover.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.stayover: needs exactly 1 first phrasing, has 0
+resort-housekeeping-shift.stayover: needs at least 2 review phrasings, has 0
+resort-housekeeping-shift.stayover: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.stayover: wordIds must be an array
+resort-housekeeping-shift.supplies.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.supplies.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.supplies.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.supplies: needs exactly 1 first phrasing, has 0
+resort-housekeeping-shift.supplies: needs at least 2 review phrasings, has 0
+resort-housekeeping-shift.supplies: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.supplies: wordIds must be an array
+resort-housekeeping-shift.futon.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.futon.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.futon.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.futon: needs exactly 1 first phrasing, has 0
+resort-housekeeping-shift.futon: needs at least 2 review phrasings, has 0
+resort-housekeeping-shift.futon: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.futon: wordIds must be an array
+resort-housekeeping-shift.towel.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.towel.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.towel.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.towel: needs exactly 1 first phrasing, has 0
+resort-housekeeping-shift.towel: needs at least 2 review phrasings, has 0
+resort-housekeeping-shift.towel: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.towel: wordIds must be an array
+resort-housekeeping-shift.bath.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.bath.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.bath.phrasings[?]: phrasing id missing
+resort-housekeeping-shift.bath: needs exactly 1 first phrasing, has 0
+resort-housekeeping-shift.bath: needs at least 2 review phrasings, has 0
+resort-housekeeping-shift.bath: needs a review phrasing with speed fast and ambience true
+resort-housekeeping-shift.bath: wordIds must be an array

@@ -1,0 +1,642 @@
+{
+  "items": [
+    {
+      "candidate_key": "au-super-fund",
+      "headword_en": "super fund",
+      "headword_ja": "スーパーアニュエーション基金",
+      "reading_ja": "すーぱーあにゅえーしょんききん",
+      "reading_segments": [
+        {
+          "text": "スーパーアニュエーション",
+          "kana": "すーぱーあにゅえーしょん"
+        },
+        {
+          "text": "基金",
+          "kana": "ききん"
+        }
+      ],
+      "definition": {
+        "en": "An Australian superannuation fund that manages and invests retirement savings.",
+        "ja": "オーストラリアで退職後に備える資金を管理・運用するスーパーアニュエーションの基金。",
+        "zh-Hant": "澳洲管理和投資退休儲蓄的退休金基金。"
+      },
+      "ipa_en": null,
+      "ipa_status": "待可靠詞典及澳洲語音核對",
+      "examples": [
+        {
+          "en": "I belong to a super fund.",
+          "ja": "私はスーパーアニュエーション基金に加入しています。",
+          "zh-Hant": "我加入了一個退休金基金。",
+          "cefr_candidate": "A2",
+          "spans": {
+            "en": [
+              {
+                "text": "I",
+                "gloss": {
+                  "en": "I",
+                  "ja": "私",
+                  "zh-Hant": "我"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "belong to",
+                "gloss": {
+                  "en": "belong to",
+                  "ja": "加入している",
+                  "zh-Hant": "加入"
+                }
+              },
+              {
+                "text": " a "
+              },
+              {
+                "text": "super fund",
+                "gloss": {
+                  "en": "super fund",
+                  "ja": "スーパーアニュエーション基金",
+                  "zh-Hant": "退休金基金"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "gloss": {
+                  "en": "I",
+                  "ja": "私",
+                  "zh-Hant": "我"
+                },
+                "kana": "わたし"
+              },
+              {
+                "text": "は"
+              },
+              {
+                "text": "スーパーアニュエーション基金",
+                "gloss": {
+                  "en": "super fund",
+                  "ja": "スーパーアニュエーション基金",
+                  "zh-Hant": "退休金基金"
+                },
+                "kana": "すーぱーあにゅえーしょんききん"
+              },
+              {
+                "text": "に"
+              },
+              {
+                "text": "加入しています",
+                "gloss": {
+                  "en": "belong to",
+                  "ja": "加入しています",
+                  "zh-Hant": "加入了"
+                },
+                "kana": "かにゅうしています"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        },
+        {
+          "en": "Check your super fund details before you complete the form.",
+          "ja": "用紙を記入する前に、スーパーアニュエーション基金の情報を確認してください。",
+          "zh-Hant": "填寫表格前，請確認你的退休金基金資料。",
+          "cefr_candidate": "B1",
+          "spans": {
+            "en": [
+              {
+                "text": "Check",
+                "gloss": {
+                  "en": "check",
+                  "ja": "確認してください",
+                  "zh-Hant": "請確認"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "your",
+                "gloss": {
+                  "en": "your",
+                  "ja": "あなたの",
+                  "zh-Hant": "你的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "super fund",
+                "gloss": {
+                  "en": "super fund",
+                  "ja": "スーパーアニュエーション基金",
+                  "zh-Hant": "退休金基金"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "details",
+                "gloss": {
+                  "en": "details",
+                  "ja": "情報",
+                  "zh-Hant": "資料"
+                }
+              },
+              {
+                "text": " before "
+              },
+              {
+                "text": "you",
+                "gloss": {
+                  "en": "you",
+                  "ja": "あなた",
+                  "zh-Hant": "你"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "complete",
+                "gloss": {
+                  "en": "complete",
+                  "ja": "記入する",
+                  "zh-Hant": "填寫"
+                }
+              },
+              {
+                "text": " the "
+              },
+              {
+                "text": "form",
+                "gloss": {
+                  "en": "form",
+                  "ja": "用紙",
+                  "zh-Hant": "表格"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "用紙",
+                "gloss": {
+                  "en": "form",
+                  "ja": "用紙",
+                  "zh-Hant": "表格"
+                },
+                "kana": "ようし"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "記入する",
+                "gloss": {
+                  "en": "complete",
+                  "ja": "記入する",
+                  "zh-Hant": "填寫"
+                },
+                "kana": "きにゅうする"
+              },
+              {
+                "text": "前",
+                "gloss": {
+                  "en": "before",
+                  "ja": "前",
+                  "zh-Hant": "之前"
+                },
+                "kana": "まえ"
+              },
+              {
+                "text": "に、"
+              },
+              {
+                "text": "スーパーアニュエーション基金",
+                "gloss": {
+                  "en": "super fund",
+                  "ja": "スーパーアニュエーション基金",
+                  "zh-Hant": "退休金基金"
+                },
+                "kana": "すーぱーあにゅえーしょんききん"
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "情報",
+                "gloss": {
+                  "en": "details",
+                  "ja": "情報",
+                  "zh-Hant": "資料"
+                },
+                "kana": "じょうほう"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "確認してください",
+                "gloss": {
+                  "en": "please check",
+                  "ja": "確認してください",
+                  "zh-Hant": "請確認"
+                },
+                "kana": "かくにんしてください"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "澳洲語境；基金不等同 superannuation 錢本身、個人資格或法定權益。",
+      "scene_link": {
+        "scene_sha256": "6189278b34eca1dfeeb44af4187634c43ba573a12e04f39e2f9fdfb8c4cd32d0",
+        "question_id": "au-onboarding-paperwork.super",
+        "goal": {
+          "zh-Hant": "你已準備好個人入職資料。",
+          "zh-Hans": "你已准备好个人入职资料。"
+        },
+        "phrasings": [
+          "Do you have a super fund?",
+          "Have you got a superannuation fund?",
+          "Have you already got a super fund?"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "correct": true,
+            "text": {
+              "zh-Hant": "是否已有退休金基金",
+              "zh-Hans": "是否已有退休金基金"
+            }
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "text": {
+              "zh-Hant": "是否已有銀行貸款",
+              "zh-Hans": "是否已有银行贷款"
+            }
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "text": {
+              "zh-Hant": "是否要加班",
+              "zh-Hans": "是否要加班"
+            }
+          }
+        ],
+        "suggested_timing": "afterResolution; UI and all previews unverified"
+      },
+      "status": "未發布草稿；非正式 ID，不得填 wordIds；IPA、素材、完整查重、UI 待核。"
+    },
+    {
+      "candidate_key": "emergency-contact-person",
+      "headword_en": "emergency contact",
+      "headword_ja": "緊急連絡先",
+      "reading_ja": "きんきゅうれんらくさき",
+      "reading_segments": [
+        {
+          "text": "緊急",
+          "kana": "きんきゅう"
+        },
+        {
+          "text": "連絡",
+          "kana": "れんらく"
+        },
+        {
+          "text": "先",
+          "kana": "さき"
+        }
+      ],
+      "definition": {
+        "en": "A person designated to be contacted in an emergency.",
+        "ja": "緊急時に連絡するよう指定された人。",
+        "zh-Hant": "被指定在緊急情況下供人聯絡的人。"
+      },
+      "ipa_en": null,
+      "ipa_status": "待可靠詞典及澳洲語音核對",
+      "examples": [
+        {
+          "en": "My emergency contact is my older sister.",
+          "ja": "私の緊急連絡先は姉です。",
+          "zh-Hant": "我的緊急聯絡人是我姐姐。",
+          "cefr_candidate": "A2",
+          "spans": {
+            "en": [
+              {
+                "text": "My",
+                "gloss": {
+                  "en": "my",
+                  "ja": "私の",
+                  "zh-Hant": "我的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "emergency contact",
+                "gloss": {
+                  "en": "emergency contact",
+                  "ja": "緊急連絡先",
+                  "zh-Hant": "緊急聯絡人"
+                }
+              },
+              {
+                "text": " is "
+              },
+              {
+                "text": "my",
+                "gloss": {
+                  "en": "my",
+                  "ja": "私の",
+                  "zh-Hant": "我的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "older sister",
+                "gloss": {
+                  "en": "older sister",
+                  "ja": "姉",
+                  "zh-Hant": "姐姐"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "私",
+                "gloss": {
+                  "en": "I",
+                  "ja": "私",
+                  "zh-Hant": "我"
+                },
+                "kana": "わたし"
+              },
+              {
+                "text": "の"
+              },
+              {
+                "text": "緊急連絡先",
+                "gloss": {
+                  "en": "emergency contact",
+                  "ja": "緊急連絡先",
+                  "zh-Hant": "緊急聯絡人"
+                },
+                "kana": "きんきゅうれんらくさき"
+              },
+              {
+                "text": "は"
+              },
+              {
+                "text": "姉",
+                "gloss": {
+                  "en": "older sister",
+                  "ja": "姉",
+                  "zh-Hant": "姐姐"
+                },
+                "kana": "あね"
+              },
+              {
+                "text": "です。"
+              }
+            ]
+          }
+        },
+        {
+          "en": "I will check with my older sister before listing her as my emergency contact.",
+          "ja": "姉を緊急連絡先として記入する前に、本人に確認します。",
+          "zh-Hant": "把姐姐列為緊急聯絡人前，我會先跟她確認。",
+          "cefr_candidate": "B1",
+          "spans": {
+            "en": [
+              {
+                "text": "I",
+                "gloss": {
+                  "en": "I",
+                  "ja": "私",
+                  "zh-Hant": "我"
+                }
+              },
+              {
+                "text": " will "
+              },
+              {
+                "text": "check with",
+                "gloss": {
+                  "en": "check with",
+                  "ja": "確認する",
+                  "zh-Hant": "跟……確認"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "my",
+                "gloss": {
+                  "en": "my",
+                  "ja": "私の",
+                  "zh-Hant": "我的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "older sister",
+                "gloss": {
+                  "en": "older sister",
+                  "ja": "姉",
+                  "zh-Hant": "姐姐"
+                }
+              },
+              {
+                "text": " before "
+              },
+              {
+                "text": "listing",
+                "gloss": {
+                  "en": "listing",
+                  "ja": "記入する",
+                  "zh-Hant": "列入"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "her",
+                "gloss": {
+                  "en": "her",
+                  "ja": "彼女",
+                  "zh-Hant": "她"
+                }
+              },
+              {
+                "text": " as "
+              },
+              {
+                "text": "my",
+                "gloss": {
+                  "en": "my",
+                  "ja": "私の",
+                  "zh-Hant": "我的"
+                }
+              },
+              {
+                "text": " "
+              },
+              {
+                "text": "emergency contact",
+                "gloss": {
+                  "en": "emergency contact",
+                  "ja": "緊急連絡先",
+                  "zh-Hant": "緊急聯絡人"
+                }
+              },
+              {
+                "text": "."
+              }
+            ],
+            "ja": [
+              {
+                "text": "姉",
+                "gloss": {
+                  "en": "older sister",
+                  "ja": "姉",
+                  "zh-Hant": "姐姐"
+                },
+                "kana": "あね"
+              },
+              {
+                "text": "を"
+              },
+              {
+                "text": "緊急連絡先",
+                "gloss": {
+                  "en": "emergency contact",
+                  "ja": "緊急連絡先",
+                  "zh-Hant": "緊急聯絡人"
+                },
+                "kana": "きんきゅうれんらくさき"
+              },
+              {
+                "text": "として"
+              },
+              {
+                "text": "記入する",
+                "gloss": {
+                  "en": "list",
+                  "ja": "記入する",
+                  "zh-Hant": "列入"
+                },
+                "kana": "きにゅうする"
+              },
+              {
+                "text": "前",
+                "gloss": {
+                  "en": "before",
+                  "ja": "前",
+                  "zh-Hant": "之前"
+                },
+                "kana": "まえ"
+              },
+              {
+                "text": "に、"
+              },
+              {
+                "text": "本人",
+                "gloss": {
+                  "en": "the person herself",
+                  "ja": "本人",
+                  "zh-Hant": "本人"
+                },
+                "kana": "ほんにん"
+              },
+              {
+                "text": "に"
+              },
+              {
+                "text": "確認します",
+                "gloss": {
+                  "en": "will check",
+                  "ja": "確認します",
+                  "zh-Hant": "會確認"
+                },
+                "kana": "かくにんします"
+              },
+              {
+                "text": "。"
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "此題詢問人；日文緊急連絡先亦可指聯絡資訊，與現有聯絡卡實體不同；不輸入真實姓名或電話。",
+      "scene_link": {
+        "scene_sha256": "6189278b34eca1dfeeb44af4187634c43ba573a12e04f39e2f9fdfb8c4cd32d0",
+        "question_id": "au-onboarding-paperwork.emergency",
+        "goal": {
+          "zh-Hant": "你在虛構餐廳辦理入職。",
+          "zh-Hans": "你在虚构餐厅办理入职。"
+        },
+        "phrasings": [
+          "Who is your emergency contact?",
+          "Can you give us an emergency contact?",
+          "Please provide the name of your emergency contact."
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "correct": true,
+            "text": {
+              "zh-Hant": "提供緊急聯絡人",
+              "zh-Hans": "提供紧急联系人"
+            }
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "text": {
+              "zh-Hant": "提供主管姓名",
+              "zh-Hans": "提供主管姓名"
+            }
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "text": {
+              "zh-Hant": "提供上班地址",
+              "zh-Hans": "提供上班地址"
+            }
+          }
+        ],
+        "suggested_timing": "afterResolution; UI and all previews unverified"
+      },
+      "status": "未發布草稿；非正式 ID，不得填 wordIds；IPA、素材、完整查重、UI 待核。"
+    }
+  ]
+}

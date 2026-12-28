@@ -1,0 +1,59 @@
+{
+  "entries": [
+    {
+      "question_id": "bank-account-opening.card-delivery",
+      "source": "draft-v6.md",
+      "source_sha256": "d32a62414449c5b1062d966fcc0f3c71c6c38249b9b04ec0378b62abe51640cb",
+      "files": [
+        {
+          "id": "bank-account-opening.card-delivery.p1",
+          "text": "キャッシュカードはご住所に郵送します。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "file": "bank-account-opening.card-delivery.p1.mp3",
+          "sha256": "55c830301c82fd60afe99d842175b9aeeb06256e77f6b913cddbddf7bfccb8e6",
+          "true_peak_dbtp": -11.5,
+          "processing": "TTS then gain 0.35; synthetic voice; no listening"
+        },
+        {
+          "id": "bank-account-opening.card-delivery.p2",
+          "text": "カードはご登録の住所へお送りします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "file": "bank-account-opening.card-delivery.p2.mp3",
+          "sha256": "e562b9258d0dbff06c5b1a8336bcdfe5a1e03c9754febeb2e1da5250f4be0864",
+          "true_peak_dbtp": -14.2,
+          "processing": "TTS then gain 0.35; synthetic voice; no listening"
+        },
+        {
+          "id": "bank-account-opening.card-delivery.p3",
+          "text": "キャッシュカードはご自宅にお届けします。",
+          "voice": "ja-JP-Chirp3-HD-Aoede",
+          "file": "bank-account-opening.card-delivery.p3.mp3",
+          "sha256": "fea3768a22b8ffb7c8791e2dc4599d43ac009e41bf2d33835949ed10079b7b0a",
+          "true_peak_dbtp": -12.5,
+          "processing": "TTS then gain 0.35; synthetic voice; no listening"
+        },
+        {
+          "id": "bank-account-opening.card-delivery.p3-fast-mix",
+          "text": "キャッシュカードはご自宅にお届けします。",
+          "file": "bank-account-opening.card-delivery.p3-fast-mix.mp3",
+          "sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+          "true_peak_dbtp": -19.2,
+          "source_file": "bank-account-opening.card-delivery.p3.mp3",
+          "source_sha256": "fea3768a22b8ffb7c8791e2dc4599d43ac009e41bf2d33835949ed10079b7b0a",
+          "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening"
+        },
+        {
+          "id": "bank-account-opening.card-delivery.response",
+          "text": "わかりました。",
+          "voice": "ja-JP-Chirp3-HD-Kore",
+          "file": "bank-account-opening.card-delivery.response.mp3",
+          "sha256": "d5e1f7f81ff08b2c665c640ff5f7bd1601b0b96a823ce44410afbfe3e6240196",
+          "true_peak_dbtp": -11.7,
+          "processing": "TTS then gain 0.35; synthetic voice; no listening"
+        }
+      ],
+      "status": "candidate; full decode and true peak checked; not human listened, rights or device verified; original reviewer approval remains pending"
+    }
+  ],
+  "status": "candidate only; independent review and listening required"
+}

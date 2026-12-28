@@ -1,0 +1,35 @@
+{
+  "receipt_sha256": "3cce56e38bf73615a64e80c3a09cd3a3eb8d7d6cbcd102b8f8f271154ac11078",
+  "manifest_sha256": "39dd552f0467fdb0a1ceca40c7a1ba10037ee82c413105be051803db713a4e47",
+  "before_scene_sha256": "e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb",
+  "after_scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+  "records": [
+    {
+      "question_id": "clinic-reception.first-visit",
+      "prior_phrasing": {
+        "text": "こちらのクリニックは初めてですか。",
+        "id": "clinic-reception.first-visit.p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "audio": "clinic-reception.first-visit.p2.mp3"
+      },
+      "prior_audio_sha256": "5849008b6218675dbedb3ea294969b06705e47f0e730b5673ecc3b00321e3b71",
+      "new_id_proposal": "clinic-reception.first-visit.accepted-kore-p2",
+      "new_voice": "ja-JP-Chirp3-HD-Kore",
+      "new_audio_sha256": "425c6205dc721d6ed4f2621107d907457fc047d86824bb553e5622f7cdc7d938"
+    },
+    {
+      "question_id": "clinic-reception.form",
+      "prior_phrasing": {
+        "text": "問診票に記入をお願いします。",
+        "id": "clinic-reception.form.p2",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "audio": "clinic-reception.form.p2.mp3"
+      },
+      "prior_audio_sha256": "63794dd875bb217cfeb412bd24af6f09e744f977688c566d2b26515193ccd9cd",
+      "new_id_proposal": "clinic-reception.form.accepted-kore-p2",
+      "new_voice": "ja-JP-Chirp3-HD-Kore",
+      "new_audio_sha256": "9293f35cd1dd35ea00635b7f90044f8475515eaa1bfb534c47b949c5047fa3cc"
+    }
+  ],
+  "limitations": "新 ID 為提案；usedPhrasingIds 進度相容需驗。p3 未變，素材權利、母語、App 均未驗。"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "tuji-jp-restaurant-waitlist-realistic-review-v2",
+  "exported_at": "2026-12-07T14:01:33.048Z",
+  "entries": [
+    {
+      "question_id": "restaurant-waitlist.party-size",
+      "version_sha256": "546be03cf4490b3057a8da8e90a9eeb84d0fb96da0fe50f8fbbd2ba0e4a41ff9",
+      "source_version": "4e94427593ca45e2e5238f878bdd0d42ea3ca7b9fb8637623a3f9a29cf34281e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:00:43.833Z"
+    },
+    {
+      "question_id": "restaurant-waitlist.reservation",
+      "version_sha256": "534cdeadb40edbf594cb3294c79d3786e3d3a6c6f1799dcf26685becb1a77164",
+      "source_version": "71f003dcd6c0b734a4b79d4213870d10878ff78d7409b8f85271a8359e4cef93",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:00:53.633Z"
+    },
+    {
+      "question_id": "restaurant-waitlist.write-name",
+      "version_sha256": "07f2ac6dd201ebcd3f8fe1fed2d987b81c6eb8353d7c7bb6d25b67163fb07d03",
+      "source_version": "b9700525edad55f1cea9a4e0c3fddad9f3ed2ac42cda8a438f6826f1fcdf3889",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:01:01.999Z"
+    },
+    {
+      "question_id": "restaurant-waitlist.estimated-wait",
+      "version_sha256": "8ff03bff9ee055989e9f5ae9566d5a5d282ae49a5dd133c859a2f40de17e32a5",
+      "source_version": "c157c431b5fa51c0c481215fa94970a8e8d3b8a7b472a74d077e435da6caba1e",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:01:09.833Z"
+    },
+    {
+      "question_id": "restaurant-waitlist.stay-nearby",
+      "version_sha256": "7867d63580feb61d2e8e840e6ea451bd0c7cf3816b052799a9c3ae79675a9a29",
+      "source_version": "8f79a1a5b7c77229fd57e625643859d88b9c3dffd7b392d6ab4b9b73e7c8c4cf",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:01:24.215Z"
+    },
+    {
+      "question_id": "restaurant-waitlist.counter-seat",
+      "version_sha256": "152ef94c870c8081a1cd83c4f137b2862aa8bd2dd7a1abb85658cc18fd579426",
+      "source_version": "468a7c79edbaee062bbb2eebe8b93334826fe53c17c2b93984ecbd1466979943",
+      "status": "可採用",
+      "comment": "",
+      "updated_at": "2026-12-07T14:01:30.882Z"
+    }
+  ]
+}

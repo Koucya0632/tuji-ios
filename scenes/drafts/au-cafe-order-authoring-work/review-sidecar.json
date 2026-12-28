@@ -1,0 +1,2374 @@
+{
+  "candidate_sha256": "c5a4c410609226e1cf8b2ee8980548bcae421ec82b30c28ec880020b656a3195",
+  "source_evidence_sha256": "4a30fe7c43da63d15951e4f30247e518c77a5f62a0c5ebd83777d48b1e0e2e1a",
+  "source_evidence": {
+    "english_goal_choice_explanation": "not provided; do not fabricate",
+    "not_added_to_catalog": true,
+    "notice_display": "blocked_not_wired_or_tested",
+    "questions": [
+      {
+        "atlas": null,
+        "before_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "カフェで注文するか決めようとしていると、店員が話しかけます。",
+            "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。",
+            "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。"
+          },
+          "join_source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-order.surcharge-pending",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-order",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。",
+                "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_context",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "839267d1617692361becb0050df649d298f4dd94d7103056c59af220f4cf666a",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "a6620a080289ddac159d967aefc4d57c8dc33c2a6fb3d087e9492f36ebd3ceee",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-cafe-order.surcharge-pending",
+        "raw_response_action_zh_hant": null,
+        "required_notice": {
+          "requirement": "full_notice_before_surcharge_question; order_question_has_already_seen_notice",
+          "sha256": "759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3e7f307a120fd44",
+          "source_asset": "docs/content/scenes-three-audiences/delivery-gaps-followup-v4-2026-12-02/weekend-disclosure.svg",
+          "text": "Weekend surcharge: 10%\nApplies regardless of payment method"
+        },
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": null,
+        "source_speaker_scope": "scene-level role and accepted before text",
+        "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-p1.mp3",
+              "audio_pointer": "/5/scenes/0/questions/0/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:7be4f8780959ab1bfc54523aba0e569252b6586195e9dfc68ec24e7683eb63f2",
+              "identity": {
+                "audio_sha256": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.surcharge-pending",
+                "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+                "text_en": "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末は10%の追加料金がかかります。よろしいですか。",
+              "text_pointer": "/5/scenes/0/questions/0/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-p2.mp3",
+              "audio_pointer": "/5/scenes/0/questions/0/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:b6652feed28f6381bbe900d6033d3b7e857b9c9bb913c1a666a27d179176c061",
+              "identity": {
+                "audio_sha256": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.surcharge-pending",
+                "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+                "text_en": "We have a 10 per cent surcharge on weekends. Is that all right?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末は10%の追加料金がかかります。よろしいですか。",
+              "text_pointer": "/5/scenes/0/questions/0/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/mix/au-cafe-order.surcharge-pending-p3.mp3",
+              "audio_pointer": "/5/scenes/0/questions/0/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:620fb72f8080738ef6b19e898d08c5285650ae844451dbe707cf3c2f26ed3231",
+              "identity": {
+                "audio_sha256": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.surcharge-pending",
+                "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+                "text_en": "There is an extra 10 per cent on weekends. Is that okay?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "週末は10%の追加料金がかかります。よろしいですか。",
+              "text_pointer": "/5/scenes/0/questions/0/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-response.mp3",
+              "audio_pointer": "/5/scenes/0/questions/0/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:2582b02b9190f9b31b6b84f58a09b1e265e522882720be3f5912691fd3ff8852",
+              "identity": {
+                "audio_sha256": "6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-order.surcharge-pending",
+                "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+                "text_en": "Yes, that’s fine."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "はい、大丈夫です。",
+              "text_pointer": "/5/scenes/0/questions/0/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "a6620a080289ddac159d967aefc4d57c8dc33c2a6fb3d087e9492f36ebd3ceee",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [
+            {
+              "binding": "候選；正式綁定及地區圖片待核",
+              "id": "menu",
+              "imageUrl": "https://img.nexflow.team/word-images/australia/words/menu-au/df30ade4a3b80fa8dd2154bc4e50a592a70f40777335983e0719a9a7d165bd67.webp",
+              "image_verdict": "本機澳洲菜單候選完整hash與API URL一致，英文菜單未見日本外觀；CDN未讀取",
+              "presentation_policy": "完成核對且答後展示",
+              "word": "menu"
+            }
+          ],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "before_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "この別の例では、掲示を確認して注文を続けると自分で決めています。店員が話しかけます。",
+            "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。",
+            "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。"
+          },
+          "join_source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-order.order",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-order",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。",
+                "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_context",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "14ad80d95e7136b68952b060852a48a6ce80d782545bc6a20f7d7da269fc4e6b",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-cafe-order.order",
+        "raw_response_action_zh_hant": null,
+        "required_notice": null,
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "咖啡店店員",
+        "source_speaker_scope": "question",
+        "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-p1.mp3",
+              "audio_pointer": "/5/scenes/0/questions/1/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:72fd03864fdf0507e550285b7a238b5a9c57c6937781f07a9cf235590719e615",
+              "identity": {
+                "audio_sha256": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.order",
+                "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+                "text_en": "What can I get you?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文は何になさいますか。",
+              "text_pointer": "/5/scenes/0/questions/1/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-p2.mp3",
+              "audio_pointer": "/5/scenes/0/questions/1/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:05e43039436581f993cc17dc630c7c531c0b2608debca9ae0cfe3fd93b7451c0",
+              "identity": {
+                "audio_sha256": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.order",
+                "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+                "text_en": "What would you like to order?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文は何になさいますか。",
+              "text_pointer": "/5/scenes/0/questions/1/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.order-p3.mp3",
+              "audio_pointer": "/5/scenes/0/questions/1/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:da3a859e35baaa67055944af0a45cfb5f5ac47d657327b65f639b3d8357349d0",
+              "identity": {
+                "audio_sha256": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.order",
+                "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+                "text_en": "What can I get for you today?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "本日のご注文は何になさいますか。",
+              "text_pointer": "/5/scenes/0/questions/1/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-response.mp3",
+              "audio_pointer": "/5/scenes/0/questions/1/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:e8b631bb2e6786ccf17cfc113ca03d8688e46d99248178d7de9787c646efc8fa",
+              "identity": {
+                "audio_sha256": "e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-order.order",
+                "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+                "text_en": "A flat white, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "フラットホワイトをお願いします。",
+              "text_pointer": "/5/scenes/0/questions/1/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "14ad80d95e7136b68952b060852a48a6ce80d782545bc6a20f7d7da269fc4e6b",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "before_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          },
+          "join_source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-order.size",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-order",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "你在咖啡店柜台，店员开口。",
+                "zh-Hant": "你在咖啡店櫃台，店員開口。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_context",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "839267d1617692361becb0050df649d298f4dd94d7103056c59af220f4cf666a",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "99ce7b67ce8f97c8f0d5ac9b49f91706053a08ae9050572ac4870419a0ae961c",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-cafe-order.size",
+        "raw_response_action_zh_hant": null,
+        "required_notice": null,
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "咖啡店店員",
+        "source_speaker_scope": "question",
+        "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-p1.mp3",
+              "audio_pointer": "/5/scenes/0/questions/2/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:fc348f6c820c60f1ed770cdffbca8d9bd4a939936583e37809a6b78a32812fb1",
+              "identity": {
+                "audio_sha256": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.size",
+                "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+                "text_en": "What size would you like?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "サイズはどうなさいますか。",
+              "text_pointer": "/5/scenes/0/questions/2/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-p2.mp3",
+              "audio_pointer": "/5/scenes/0/questions/2/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:36c6d96d96dd113532abab02b21cf8824f7ab128799b7f6967e3f6894ff5da99",
+              "identity": {
+                "audio_sha256": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.size",
+                "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+                "text_en": "Would you like a small or a large?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "スモールとラージのどちらになさいますか。",
+              "text_pointer": "/5/scenes/0/questions/2/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.size-p3.mp3",
+              "audio_pointer": "/5/scenes/0/questions/2/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:988a22447aa56e130e3022e19d3d5fb07678102f889a1848896df6da1ccdd284",
+              "identity": {
+                "audio_sha256": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.size",
+                "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+                "text_en": "What size would you like your coffee?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "コーヒーのサイズはどうなさいますか。",
+              "text_pointer": "/5/scenes/0/questions/2/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-response.mp3",
+              "audio_pointer": "/5/scenes/0/questions/2/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:fb12cd103e11459a2a3e1a516eaa6b54a0445d8b822a33281d80a7fe955d20d4",
+              "identity": {
+                "audio_sha256": "30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-order.size",
+                "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+                "text_en": "A large, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ラージをお願いします。",
+              "text_pointer": "/5/scenes/0/questions/2/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "99ce7b67ce8f97c8f0d5ac9b49f91706053a08ae9050572ac4870419a0ae961c",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "before_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          },
+          "join_source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-order.milk",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-order",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "你在咖啡店柜台，店员开口。",
+                "zh-Hant": "你在咖啡店櫃台，店員開口。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_context",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "839267d1617692361becb0050df649d298f4dd94d7103056c59af220f4cf666a",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "72813615fd02728e7ed40979ef794c57cf6b19ce39d0ca0bf3a2747cd2d43f10",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-cafe-order.milk",
+        "raw_response_action_zh_hant": null,
+        "required_notice": null,
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "咖啡店店員",
+        "source_speaker_scope": "question",
+        "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-p1.mp3",
+              "audio_pointer": "/5/scenes/0/questions/3/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:e95e862a4576daec63f6224329edb8e78c8f74e34ce734a578c3db31ed439b65",
+              "identity": {
+                "audio_sha256": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.milk",
+                "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+                "text_en": "What milk would you like?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ミルクは何になさいますか。",
+              "text_pointer": "/5/scenes/0/questions/3/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-p2.mp3",
+              "audio_pointer": "/5/scenes/0/questions/3/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:99cb11e168fd6ed4e58a26f022bc0536cb8c31a4a05ea1aa816ff1160b535ed1",
+              "identity": {
+                "audio_sha256": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.milk",
+                "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+                "text_en": "Which milk would you like in that?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ミルクはどれになさいますか。",
+              "text_pointer": "/5/scenes/0/questions/3/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.milk-p3.mp3",
+              "audio_pointer": "/5/scenes/0/questions/3/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:b4e73540c59aea194586033bec3d07e3ba908bd887488544db90c367c09a2326",
+              "identity": {
+                "audio_sha256": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.milk",
+                "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+                "text_en": "What kind of milk would you like?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ミルクの種類はどうなさいますか。",
+              "text_pointer": "/5/scenes/0/questions/3/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-response.mp3",
+              "audio_pointer": "/5/scenes/0/questions/3/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:ef08fa195e5ddadbb26dcc9ba331d88ae30b566c3be44e1ab4c1662be136d0e9",
+              "identity": {
+                "audio_sha256": "3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-order.milk",
+                "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+                "text_en": "Oat milk, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "オーツミルクをお願いします。",
+              "text_pointer": "/5/scenes/0/questions/3/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "72813615fd02728e7ed40979ef794c57cf6b19ce39d0ca0bf3a2747cd2d43f10",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "before_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          },
+          "join_source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-order.takeaway",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-order",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "你在咖啡店柜台，店员开口。",
+                "zh-Hant": "你在咖啡店櫃台，店員開口。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_context",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "839267d1617692361becb0050df649d298f4dd94d7103056c59af220f4cf666a",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "b0e825ee3b85bfcc7cfe495a664984037b236e6bf43cff425d4704d2dfeb98f8",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-cafe-order.takeaway",
+        "raw_response_action_zh_hant": null,
+        "required_notice": null,
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "咖啡店店員",
+        "source_speaker_scope": "question",
+        "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-p1.mp3",
+              "audio_pointer": "/5/scenes/0/questions/4/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:6b5a57a27a5fc4df7f409e57d4b93fd92e5ece581caaa9f38e83490f6c131edf",
+              "identity": {
+                "audio_sha256": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.takeaway",
+                "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+                "text_en": "Is that for here or takeaway?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "店内でお召し上がりですか、それともお持ち帰りですか。",
+              "text_pointer": "/5/scenes/0/questions/4/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-p2.mp3",
+              "audio_pointer": "/5/scenes/0/questions/4/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:6f4808c466f64f4f8a33b39dd7abd7a04013adb8e2eb22efe302515af92071a0",
+              "identity": {
+                "audio_sha256": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.takeaway",
+                "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+                "text_en": "Is that dine in or takeaway?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "店内でお召し上がりですか、それともお持ち帰りですか。",
+              "text_pointer": "/5/scenes/0/questions/4/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.takeaway-p3.mp3",
+              "audio_pointer": "/5/scenes/0/questions/4/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:c1805e2321fc0f4a05faf2826994dbec4831c97fe0baee23f293e60610cbc9dd",
+              "identity": {
+                "audio_sha256": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.takeaway",
+                "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+                "text_en": "Would you like that here or to take away?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "店内でお召し上がりですか、それともお持ち帰りですか。",
+              "text_pointer": "/5/scenes/0/questions/4/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-response.mp3",
+              "audio_pointer": "/5/scenes/0/questions/4/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:641b00e5fd29c6b39919e4640d01d02ac5104212cb5d02de1023d277aba990f3",
+              "identity": {
+                "audio_sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-order.takeaway",
+                "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+                "text_en": "Takeaway, please."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "持ち帰りでお願いします。",
+              "text_pointer": "/5/scenes/0/questions/4/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "b0e825ee3b85bfcc7cfe495a664984037b236e6bf43cff425d4704d2dfeb98f8",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+            "status": "same_version_accepted"
+          }
+        ]
+      },
+      {
+        "atlas": {
+          "candidates": [],
+          "dependency": "候選未正式綁定；空列非證明缺詞，須圖鑑查重與產品確認",
+          "learning": "zh-en",
+          "presentation": "題前不展示含答案的詞條／圖片",
+          "snapshot_sha256": "ecf5eea3620f7fa91f24d96edfbef57fda1cff87c23749b3b8eb9ee6c53c6505"
+        },
+        "before_review": {
+          "blockers": [
+            "no_automatic_approval_from_text_comparison",
+            "visual_selection_and_ui_timing_unverified"
+          ],
+          "editorial_zh_hant": null,
+          "join_goal": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          },
+          "join_source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+          "known_preanswer_leak": null,
+          "possible_cue_requires_review": null,
+          "question_id": "au-cafe-order.name",
+          "safe_to_render": false,
+          "scene_id": "au-cafe-order",
+          "visual_comparisons": [
+            {
+              "accepted_before_from_pinned_source": {
+                "zh-Hans": "你在咖啡店柜台，店员开口。",
+                "zh-Hant": "你在咖啡店櫃台，店員開口。"
+              },
+              "additional_visible_context": {
+                "zh-Hans": "",
+                "zh-Hant": ""
+              },
+              "additional_visible_context_needs_review": true,
+              "compared_locales": [
+                "zh-Hans",
+                "zh-Hant"
+              ],
+              "differences": {},
+              "exact_answer_text_in_hant_before_or_prior_context": false,
+              "format": "cafe_source_context",
+              "literal_check_scope": "zh-Hant before and prior_context only; does not include image, translations, synonyms or UI",
+              "missing_visual_locales": [
+                "ja"
+              ],
+              "recorded_locale": null,
+              "recorded_variant": null,
+              "region": "au",
+              "source_data_sha256": "839267d1617692361becb0050df649d298f4dd94d7103056c59af220f4cf666a",
+              "status": "exact_common_locales",
+              "version_binding": "pinned_manifest_server_source_and_reviewed_join",
+              "visual_question_version": "b9b8ed1a6a578ba51aaaf0075cf65940fb0a17e31913d2733722569f015c01ee",
+              "visual_source": "au-cafe-realistic-v5-2026-12-04"
+            }
+          ]
+        },
+        "blockers": [
+          "live_subtitle_source_and_bytes_not_bound",
+          "subtitle_playback_timing_unverified",
+          "visual_and_atlas_not_verified",
+          "action_timing_not_wired",
+          "english_interface_not_present_in_review_source",
+          "required_full_weekend_surcharge_notice_not_wired_or_verified"
+        ],
+        "native_speaker": "staff",
+        "question_id": "au-cafe-order.name",
+        "raw_response_action_zh_hant": null,
+        "required_notice": null,
+        "review_status": {
+          "scope": "remaining_same_version_accept",
+          "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684"
+        },
+        "reviewed_followup_action": null,
+        "source_speaker": "咖啡店店員",
+        "source_speaker_scope": "question",
+        "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+        "subtitle_tracks": [
+          {
+            "identity": {
+              "audio_index_evidence_only": 0,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-p1.mp3",
+              "audio_pointer": "/5/scenes/0/questions/5/audio/0",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:75d0fcd332d6706227d67cfc509b687404a4116ebeb08a497597b2689dca35b7",
+              "identity": {
+                "audio_sha256": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.name",
+                "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+                "text_en": "Can I get a name for the order?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文のお名前を伺ってもよろしいですか。",
+              "text_pointer": "/5/scenes/0/questions/5/review_text/phrasings/0"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 1,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-p2.mp3",
+              "audio_pointer": "/5/scenes/0/questions/5/audio/1",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:ef2b148b0df3c21841be80fd98981b4d45f33afe33e8a12ddb0eaa4643ede26f",
+              "identity": {
+                "audio_sha256": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.name",
+                "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+                "text_en": "What name should I put on the order?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文のお名前は何とお書きしますか。",
+              "text_pointer": "/5/scenes/0/questions/5/review_text/phrasings/1"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 2,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.name-p3.mp3",
+              "audio_pointer": "/5/scenes/0/questions/5/audio/2",
+              "blockers": [
+                "source_id_missing",
+                "role_missing",
+                "speed_missing",
+                "voice_missing",
+                "speaker_missing"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript",
+              "id": "tuji-track-sha256:2d7ad247bdd6305e19b102336b4f7f1d7c04685a11807eb487d8b54b71ea6611",
+              "identity": {
+                "audio_sha256": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "phrasing",
+                "question_id": "au-cafe-order.name",
+                "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+                "text_en": "Can I have your name for the order?"
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "ご注文のお名前を伺ってもよろしいですか。",
+              "text_pointer": "/5/scenes/0/questions/5/review_text/phrasings/2"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          },
+          {
+            "identity": {
+              "audio_index_evidence_only": 3,
+              "audio_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-response.mp3",
+              "audio_pointer": "/5/scenes/0/questions/5/audio/3",
+              "blockers": [
+                "response_native_id_role_speed_unresolved"
+              ],
+              "candidate_sha256": "e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1",
+              "evidence_method": "unique_exact_verified_transcript_and_response_label",
+              "id": "tuji-track-sha256:b97a95c3f58ff0197970cc690a203ed62ad22b0efd4bac3efee8ae74071aa44a",
+              "identity": {
+                "audio_sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+                "domain": "tuji-au-subtitle-track-identity-v1",
+                "kind": "response",
+                "question_id": "au-cafe-order.name",
+                "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+                "text_en": "Sam."
+              },
+              "native_binding": "blocked_until_generated_scene_and_audio_bytes_verified",
+              "playback": "blocked_until_request_and_source_identity_proven",
+              "review_sha256": "11c49a3bf129de24f153670b7b682285881b95d249d5c7fd608de83e01bd65de",
+              "source_id": null,
+              "source_language": null,
+              "source_role": null,
+              "source_speaker": null,
+              "source_speed": null,
+              "source_voice": null,
+              "text_ja": "サムです。",
+              "text_pointer": "/5/scenes/0/questions/5/review_text/response/spoken_en_AU"
+            },
+            "native_playback_binding": "blocked_until_runtime_source_and_audio_verification"
+          }
+        ],
+        "visual_status": [
+          {
+            "app_sha256": null,
+            "data_sha256": "4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c",
+            "locale_recorded": null,
+            "page": "au-cafe-realistic-v5-2026-12-04",
+            "page_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+            "question_version_sha256": "b9b8ed1a6a578ba51aaaf0075cf65940fb0a17e31913d2733722569f015c01ee",
+            "receipt": "au-realistic-silent-review-intake-2026-12-07/manifest.json",
+            "review_file": "tuji-au-cafe-realistic-v5-review.json",
+            "review_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+            "scope": "question_level_only",
+            "selected_for_native": false,
+            "server_sha256": "32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94",
+            "source_version_recorded": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+            "status": "same_version_accepted"
+          }
+        ]
+      }
+    ],
+    "releaseable": false,
+    "required_full_notice": {
+      "requirement": "full_notice_before_surcharge_question; order_question_has_already_seen_notice",
+      "sha256": "759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3e7f307a120fd44",
+      "source_asset": "docs/content/scenes-three-audiences/delivery-gaps-followup-v4-2026-12-02/weekend-disclosure.svg",
+      "text": "Weekend surcharge: 10%\nApplies regardless of payment method"
+    },
+    "source_pins": {
+      "docs/content/scenes-au-travel-01/audio-fee-v1/manifest.json": "2a3b2b7bd8e86f289a785fdf309f1dd652387b8f6d06e1b54e72b91b446763d3",
+      "docs/content/scenes-au-travel-01/audio-v2/manifest.json": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "docs/content/scenes-three-audiences-request.md": "7bb1da9bb22eac0ef837c8b53cd8190da4161f4ba925f9dc0f356b51baaa4310",
+      "docs/content/scenes-three-audiences/au-japanese-user-review-v4-2026-12-06/DO-NOT-SHIP-au-ja-v4.json": "361f9c37e91548bfd617e1792c9746269b8c67ce32178d28c2ac5ab392527ce8",
+      "docs/content/scenes-three-audiences/au-screen-five-wiring-2026-12-03/live-snapshot.json": "d818e8cdaef233025cb3313774f5cbcd7e98d97b8a096b9f1fc07b38c4698579",
+      "docs/content/scenes-three-audiences/delivery-gaps-followup-v4-2026-12-02/weekend-disclosure.svg": "759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3e7f307a120fd44",
+      "docs/content/scenes-three-audiences/native-36-before-conflict-audit-v8-2026-12-08/DO-NOT-SHIP-before-conflicts-v8.json": "6e450d6dd5437f7f9eee1c35eb92ab38dd58bc9576767641626191820dacdd21",
+      "docs/content/scenes-three-audiences/native-36-media-staging-2026-12-10/DO-NOT-SHIP-staging/scenes/au-cafe-order.json": "0355e4ef6786db1123dee6922ce51f542df62d859fa3bfb3a78e36515f9535c3",
+      "docs/content/scenes-three-audiences/native-36-reviewed-join-v3-2026-12-08/DO-NOT-SHIP-reviewed-join.json": "7a82f588526e4c5ccd3126a7880c2a45e16b0924d86b72988ed96ec41ab3d437",
+      "docs/content/scenes-three-audiences/native-au-ja-subtitle-identity-2026-12-08/DO-NOT-SHIP-identities.json": "3e1fac77a9ddd970d49410fa8466ebbcdd3307d73d06b2676afe8a17d870d833",
+      "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "summary": "new editorial, Japanese missing and pending review"
+  },
+  "normalized_working_sha256": "96886f1553ec87354204c11ede155492a430b352dd295d3f3901f7f69127a6d1",
+  "normalized_working_text": "# au-cafe-order：逐題內容工作稿\n\n**非正式格式、不可發布；含答案，非盲測。** 下列以固定來源對照呈現原文與已知決定，不宣稱 schema 3、原生 UI、語音、素材權利或逐語母語驗收。題前、答後與內部案例必須分開；原始已採用範圍不自動跨版。\n\n場面基底 SHA `c5a4c410609226e1cf8b2ee8980548bcae421ec82b30c28ec880020b656a3195`；題級證據 SHA `4a30fe7c43da63d15951e4f30247e518c77a5f62a0c5ebd83777d48b1e0e2e1a`；日文字幕收件 SHA `81e2b37945974570040793cc14b6729e97b0aa06df9963daeb763bde0debe4ba`。來源細節與收件仍見同場既有工作稿。\n\n- 週末附加費 10% 告示須先可見；詢問是否接受不等於付款。milk 牛奶與燕麥奶、size 語義候選待決，不擅自修題。\n\n## au-cafe-order.surcharge-pending\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"カフェで注文するか決めようとしていると、店員が話しかけます。\", \"zh-Hans\": \"你在咖啡店，准备决定是否点餐；店员开口。\", \"zh-Hant\": \"你在咖啡店，準備決定是否點餐；店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"correct\", \"text\": {\"ja\": \"追加料金を了承するか確認する\", \"zh-Hans\": \"确认你是否接受这笔附加费\", \"zh-Hant\": \"確認你是否接受這筆附加費\"}}, {\"correct\": false, \"id\": \"calculation\", \"text\": {\"ja\": \"追加料金の計算方法を知りたいか確認する\", \"zh-Hans\": \"确认你是否想了解附加费的计算方式\", \"zh-Hant\": \"確認你是否想了解附加費的計算方式\"}}, {\"correct\": false, \"id\": \"total\", \"text\": {\"ja\": \"追加料金込みの合計を先に見たいか確認する\", \"zh-Hans\": \"确认你是否想先查看含附加费的总额\", \"zh-Hant\": \"確認你是否想先查看含附加費的總額\"}}]\n- 正選 ID：[\"correct\"]\n- 回應：{\"audio\": \"6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352.mp3\", \"text\": \"Yes, that’s fine.\", \"translation\": {\"ja\": \"はい、大丈夫です。\", \"zh-Hans\": \"好的，没问题。\", \"zh-Hant\": \"好的，沒問題。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"この架空の店では週末に10%を加算します。支払方法には関係しません。聞き取ったうえで注文するか決めます。\", \"zh-Hans\": \"这家虚构店周末加收 10%，与付款方式无关。听辨后再决定是否点餐。\", \"zh-Hant\": \"這家虛構店週末加收 10%，與付款方式無關。聽辨後再決定是否點餐。\"}\n- 問法／畫面 tuji-track-sha256:7be4f8780959ab1bfc54523aba0e569252b6586195e9dfc68ec24e7683eb63f2：{\"audio_sha_if_named\": \"65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75\", \"screen\": null, \"text\": \"Just so you know, there is a 10 per cent weekend surcharge. Is that okay?\"}\n- 問法／畫面 tuji-track-sha256:b6652feed28f6381bbe900d6033d3b7e857b9c9bb913c1a666a27d179176c061：{\"audio_sha_if_named\": \"c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0\", \"screen\": null, \"text\": \"We have a 10 per cent surcharge on weekends. Is that all right?\"}\n- 問法／畫面 tuji-track-sha256:620fb72f8080738ef6b19e898d08c5285650ae844451dbe707cf3c2f26ed3231：{\"audio_sha_if_named\": \"275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf\", \"screen\": null, \"text\": \"There is an extra 10 per cent on weekends. Is that okay?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\"}, \"source_version\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"required_notice\": {\"requirement\": \"full_notice_before_surcharge_question; order_question_has_already_seen_notice\", \"sha256\": \"759622cf79e1d7ffb4658b4771ed748fb95ba60bb499ba06f3e7f307a120fd44\", \"source_asset\": \"docs/content/scenes-three-audiences/delivery-gaps-followup-v4-2026-12-02/weekend-disclosure.svg\", \"text\": \"Weekend surcharge: 10%\\nApplies regardless of payment method\"}, \"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": null, \"data_sha256\": \"4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c\", \"locale_recorded\": null, \"page\": \"au-cafe-realistic-v5-2026-12-04\", \"page_manifest_sha256\": \"3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601\", \"question_version_sha256\": \"a6620a080289ddac159d967aefc4d57c8dc33c2a6fb3d087e9492f36ebd3ceee\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-cafe-realistic-v5-review.json\", \"review_sha256\": \"0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d\", \"scope\": \"question_level_only\", \"selected_for_native\": false, \"server_sha256\": \"32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94\", \"source_version_recorded\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"週末は10%の追加料金がかかります。よろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末は10%の追加料金がかかります。よろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"週末は10%の追加料金がかかります。よろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"はい、大丈夫です。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-order.order\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"この別の例では、掲示を確認して注文を続けると自分で決めています。店員が話しかけます。\", \"zh-Hans\": \"在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。\", \"zh-Hant\": \"在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"注文を聞く\", \"zh-Hans\": \"询问要点什么\", \"zh-Hant\": \"詢問要點什麼\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"席を聞く\", \"zh-Hans\": \"询问要坐哪里\", \"zh-Hant\": \"詢問要坐哪裡\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"閉店時刻を聞く\", \"zh-Hans\": \"询问何时打烊\", \"zh-Hant\": \"詢問何時打烊\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca.mp3\", \"text\": \"A flat white, please.\", \"translation\": {\"ja\": \"フラットホワイトをお願いします。\", \"zh-Hans\": \"一杯 flat white，谢谢。\", \"zh-Hant\": \"一杯 flat white，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"注文したいものを聞いています。\", \"zh-Hans\": \"询问要点什么。\", \"zh-Hant\": \"詢問要點什麼。\"}\n- 問法／畫面 tuji-track-sha256:72fd03864fdf0507e550285b7a238b5a9c57c6937781f07a9cf235590719e615：{\"audio_sha_if_named\": \"cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1\", \"screen\": null, \"text\": \"What can I get you?\"}\n- 問法／畫面 tuji-track-sha256:05e43039436581f993cc17dc630c7c531c0b2608debca9ae0cfe3fd93b7451c0：{\"audio_sha_if_named\": \"0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814\", \"screen\": null, \"text\": \"What would you like to order?\"}\n- 問法／畫面 tuji-track-sha256:da3a859e35baaa67055944af0a45cfb5f5ac47d657327b65f639b3d8357349d0：{\"audio_sha_if_named\": \"f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926\", \"screen\": null, \"text\": \"What can I get for you today?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\"}, \"source_version\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"required_notice\": null, \"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": null, \"data_sha256\": \"4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c\", \"locale_recorded\": null, \"page\": \"au-cafe-realistic-v5-2026-12-04\", \"page_manifest_sha256\": \"3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601\", \"question_version_sha256\": \"14ad80d95e7136b68952b060852a48a6ce80d782545bc6a20f7d7da269fc4e6b\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-cafe-realistic-v5-review.json\", \"review_sha256\": \"0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d\", \"scope\": \"question_level_only\", \"selected_for_native\": false, \"server_sha256\": \"32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94\", \"source_version_recorded\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"ご注文は何になさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ご注文は何になさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"本日のご注文は何になさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"フラットホワイトをお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-order.size\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"カフェのカウンターで店員が話しかけます。\", \"zh-Hans\": \"你在咖啡店柜台，店员开口。\", \"zh-Hant\": \"你在咖啡店櫃台，店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"サイズを聞く\", \"zh-Hans\": \"询问杯量\", \"zh-Hant\": \"詢問杯量\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"ミルクの種類を聞く\", \"zh-Hans\": \"询问牛奶种类\", \"zh-Hant\": \"詢問牛奶種類\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"支払方法を聞く\", \"zh-Hans\": \"询问付款方式\", \"zh-Hant\": \"詢問付款方式\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c.mp3\", \"text\": \"A large, please.\", \"translation\": {\"ja\": \"ラージをお願いします。\", \"zh-Hans\": \"大杯，谢谢。\", \"zh-Hant\": \"大杯，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"飲み物のサイズを聞いています。\", \"zh-Hans\": \"询问杯量。\", \"zh-Hant\": \"詢問杯量。\"}\n- 問法／畫面 tuji-track-sha256:fc348f6c820c60f1ed770cdffbca8d9bd4a939936583e37809a6b78a32812fb1：{\"audio_sha_if_named\": \"6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65\", \"screen\": null, \"text\": \"What size would you like?\"}\n- 問法／畫面 tuji-track-sha256:36c6d96d96dd113532abab02b21cf8824f7ab128799b7f6967e3f6894ff5da99：{\"audio_sha_if_named\": \"2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0\", \"screen\": null, \"text\": \"Would you like a small or a large?\"}\n- 問法／畫面 tuji-track-sha256:988a22447aa56e130e3022e19d3d5fb07678102f889a1848896df6da1ccdd284：{\"audio_sha_if_named\": \"21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45\", \"screen\": null, \"text\": \"What size would you like your coffee?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\"}, \"source_version\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"required_notice\": null, \"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": null, \"data_sha256\": \"4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c\", \"locale_recorded\": null, \"page\": \"au-cafe-realistic-v5-2026-12-04\", \"page_manifest_sha256\": \"3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601\", \"question_version_sha256\": \"99ce7b67ce8f97c8f0d5ac9b49f91706053a08ae9050572ac4870419a0ae961c\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-cafe-realistic-v5-review.json\", \"review_sha256\": \"0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d\", \"scope\": \"question_level_only\", \"selected_for_native\": false, \"server_sha256\": \"32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94\", \"source_version_recorded\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"サイズはどうなさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"スモールとラージのどちらになさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"コーヒーのサイズはどうなさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ラージをお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-order.milk\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"カフェのカウンターで店員が話しかけます。\", \"zh-Hans\": \"你在咖啡店柜台，店员开口。\", \"zh-Hant\": \"你在咖啡店櫃台，店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"ミルクの種類を聞く\", \"zh-Hans\": \"询问牛奶种类\", \"zh-Hant\": \"詢問牛奶種類\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"サイズを聞く\", \"zh-Hans\": \"询问杯量\", \"zh-Hant\": \"詢問杯量\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"店内か持ち帰りかを聞く\", \"zh-Hans\": \"询问外带或堂食\", \"zh-Hant\": \"詢問外帶或內用\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057.mp3\", \"text\": \"Oat milk, please.\", \"translation\": {\"ja\": \"オーツミルクをお願いします。\", \"zh-Hans\": \"燕麦奶，谢谢。\", \"zh-Hant\": \"燕麥奶，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"ミルクの種類を聞いています。\", \"zh-Hans\": \"询问牛奶种类。\", \"zh-Hant\": \"詢問牛奶種類。\"}\n- 問法／畫面 tuji-track-sha256:e95e862a4576daec63f6224329edb8e78c8f74e34ce734a578c3db31ed439b65：{\"audio_sha_if_named\": \"4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a\", \"screen\": null, \"text\": \"What milk would you like?\"}\n- 問法／畫面 tuji-track-sha256:99cb11e168fd6ed4e58a26f022bc0536cb8c31a4a05ea1aa816ff1160b535ed1：{\"audio_sha_if_named\": \"3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a\", \"screen\": null, \"text\": \"Which milk would you like in that?\"}\n- 問法／畫面 tuji-track-sha256:b4e73540c59aea194586033bec3d07e3ba908bd887488544db90c367c09a2326：{\"audio_sha_if_named\": \"b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509\", \"screen\": null, \"text\": \"What kind of milk would you like?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\"}, \"source_version\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"required_notice\": null, \"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": null, \"data_sha256\": \"4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c\", \"locale_recorded\": null, \"page\": \"au-cafe-realistic-v5-2026-12-04\", \"page_manifest_sha256\": \"3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601\", \"question_version_sha256\": \"72813615fd02728e7ed40979ef794c57cf6b19ce39d0ca0bf3a2747cd2d43f10\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-cafe-realistic-v5-review.json\", \"review_sha256\": \"0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d\", \"scope\": \"question_level_only\", \"selected_for_native\": false, \"server_sha256\": \"32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94\", \"source_version_recorded\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"ミルクは何になさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ミルクはどれになさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ミルクの種類はどうなさいますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"オーツミルクをお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-order.takeaway\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"カフェのカウンターで店員が話しかけます。\", \"zh-Hans\": \"你在咖啡店柜台，店员开口。\", \"zh-Hant\": \"你在咖啡店櫃台，店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"店内か持ち帰りかを聞く\", \"zh-Hans\": \"询问堂食或外带\", \"zh-Hant\": \"詢問內用或外帶\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"サイズを聞く\", \"zh-Hans\": \"询问杯量\", \"zh-Hant\": \"詢問杯量\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"名前を聞く\", \"zh-Hans\": \"询问名字\", \"zh-Hant\": \"詢問名字\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd.mp3\", \"text\": \"Takeaway, please.\", \"translation\": {\"ja\": \"持ち帰りでお願いします。\", \"zh-Hans\": \"外带，谢谢。\", \"zh-Hant\": \"外帶，謝謝。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"店内で飲むか持ち帰るかを聞いています。\", \"zh-Hans\": \"询问堂食或外带。\", \"zh-Hant\": \"詢問內用或外帶。\"}\n- 問法／畫面 tuji-track-sha256:6b5a57a27a5fc4df7f409e57d4b93fd92e5ece581caaa9f38e83490f6c131edf：{\"audio_sha_if_named\": \"1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689\", \"screen\": null, \"text\": \"Is that for here or takeaway?\"}\n- 問法／畫面 tuji-track-sha256:6f4808c466f64f4f8a33b39dd7abd7a04013adb8e2eb22efe302515af92071a0：{\"audio_sha_if_named\": \"47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277\", \"screen\": null, \"text\": \"Is that dine in or takeaway?\"}\n- 問法／畫面 tuji-track-sha256:c1805e2321fc0f4a05faf2826994dbec4831c97fe0baee23f293e60610cbc9dd：{\"audio_sha_if_named\": \"5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a\", \"screen\": null, \"text\": \"Would you like that here or to take away?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\"}, \"source_version\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"required_notice\": null, \"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": null, \"data_sha256\": \"4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c\", \"locale_recorded\": null, \"page\": \"au-cafe-realistic-v5-2026-12-04\", \"page_manifest_sha256\": \"3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601\", \"question_version_sha256\": \"b0e825ee3b85bfcc7cfe495a664984037b236e6bf43cff425d4704d2dfeb98f8\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-cafe-realistic-v5-review.json\", \"review_sha256\": \"0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d\", \"scope\": \"question_level_only\", \"selected_for_native\": false, \"server_sha256\": \"32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94\", \"source_version_recorded\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"店内でお召し上がりですか、それともお持ち帰りですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"店内でお召し上がりですか、それともお持ち帰りですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"店内でお召し上がりですか、それともお持ち帰りですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"持ち帰りでお願いします。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## au-cafe-order.name\n\n- 說話者／角色：[\"staff\", \"staff\", \"staff\"]\n- 題前（候選）：{\"ja\": \"カフェのカウンターで店員が話しかけます。\", \"zh-Hans\": \"你在咖啡店柜台，店员开口。\", \"zh-Hant\": \"你在咖啡店櫃台，店員開口。\"}\n- 選項：[{\"correct\": true, \"id\": \"a\", \"text\": {\"ja\": \"注文の名前を聞く\", \"zh-Hans\": \"询问订单名字\", \"zh-Hant\": \"詢問訂單名字\"}}, {\"correct\": false, \"id\": \"b\", \"text\": {\"ja\": \"席の数を聞く\", \"zh-Hans\": \"询问座位数\", \"zh-Hant\": \"詢問座位數\"}}, {\"correct\": false, \"id\": \"c\", \"text\": {\"ja\": \"電話番号を聞く\", \"zh-Hans\": \"询问电话号码\", \"zh-Hant\": \"詢問電話號碼\"}}]\n- 正選 ID：[\"a\"]\n- 回應：{\"audio\": \"725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96.mp3\", \"text\": \"Sam.\", \"translation\": {\"ja\": \"サムです。\", \"zh-Hans\": \"Sam。\", \"zh-Hant\": \"Sam。\"}, \"voice\": \"en-AU-Chirp3-HD-Aoede\"}\n- 答後解說：{\"ja\": \"注文に使う名前を聞いています。\", \"zh-Hans\": \"询问订单名字。\", \"zh-Hant\": \"詢問訂單名字。\"}\n- 問法／畫面 tuji-track-sha256:75d0fcd332d6706227d67cfc509b687404a4116ebeb08a497597b2689dca35b7：{\"audio_sha_if_named\": \"d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696\", \"screen\": null, \"text\": \"Can I get a name for the order?\"}\n- 問法／畫面 tuji-track-sha256:ef2b148b0df3c21841be80fd98981b4d45f33afe33e8a12ddb0eaa4643ede26f：{\"audio_sha_if_named\": \"69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899\", \"screen\": null, \"text\": \"What name should I put on the order?\"}\n- 問法／畫面 tuji-track-sha256:2d7ad247bdd6305e19b102336b4f7f1d7c04685a11807eb487d8b54b71ea6611：{\"audio_sha_if_named\": \"b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8\", \"screen\": null, \"text\": \"Can I have your name for the order?\"}\n- 來源題版與題級收件範圍：{\"review_status\": {\"scope\": \"remaining_same_version_accept\", \"source_version\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\"}, \"source_version\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\"}\n- 答後個案／動作證據（僅依其時序，不代表事件成功）：{\"required_notice\": null, \"reviewed_followup_action\": null, \"visual_status\": [{\"app_sha256\": null, \"data_sha256\": \"4dbc6ba8c31f5088cd44e4f4c5b62241721d1f4753b6d26546346c02b006900c\", \"locale_recorded\": null, \"page\": \"au-cafe-realistic-v5-2026-12-04\", \"page_manifest_sha256\": \"3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601\", \"question_version_sha256\": \"b9b8ed1a6a578ba51aaaf0075cf65940fb0a17e31913d2733722569f015c01ee\", \"receipt\": \"au-realistic-silent-review-intake-2026-12-07/manifest.json\", \"review_file\": \"tuji-au-cafe-realistic-v5-review.json\", \"review_sha256\": \"0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d\", \"scope\": \"question_level_only\", \"selected_for_native\": false, \"server_sha256\": \"32b85bdae28d3ddafa1251d81d2d3717657e5d9cf6d70ac30695a4d06748ed94\", \"source_version_recorded\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\", \"status\": \"same_version_accepted\"}]}\n- 同版日文審稿紀錄（下列各自來源版；僅音檔 SHA 匹配才與此稿音軌對齊，畫面日文維持答後／版次封鎖）：[{\"ja\": \"ご注文のお名前を伺ってもよろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ご注文のお名前は何とお書きしますか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"ご注文のお名前を伺ってもよろしいですか。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"phrasing\", \"variant\": null}, {\"ja\": \"サムです。\", \"matches_current_audio_bytes\": true, \"source_audio_sha256\": \"725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96\", \"source_sha256\": \"e2a3911065448bc9b851126bb9a6e0fc27039487582104ba248e4de00186e5e1\", \"source_version\": \"cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684\", \"timing\": \"blocked_until_post_answer_and_audio_alignment_defined\", \"type\": \"response\", \"variant\": null}]\n- 圖片與詞條來源、權利、版本和時序：見該場既有逐題證據及 SHA；本稿不表示素材已搬入或使用許可成立。\n\n## 限制與後續\n\n原生候選、標題摘要與畫面不是正式 schema 3 資料。來源標示已採用的部分仍須核對實際承載與時序；未確定的角色、圖鑑、音訊權利、母語、無障礙與裝置不得補猜。既有已確認音檔與免重聽範圍保留，本次不播放或解碼。\n",
+  "questions": [
+    {
+      "id": "au-cafe-order.surcharge-pending",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "correct",
+            "text": {
+              "ja": "追加料金を了承するか確認する",
+              "zh-Hans": "确认你是否接受这笔附加费",
+              "zh-Hant": "確認你是否接受這筆附加費"
+            }
+          },
+          {
+            "correct": false,
+            "id": "calculation",
+            "text": {
+              "ja": "追加料金の計算方法を知りたいか確認する",
+              "zh-Hans": "确认你是否想了解附加费的计算方式",
+              "zh-Hant": "確認你是否想了解附加費的計算方式"
+            }
+          },
+          {
+            "correct": false,
+            "id": "total",
+            "text": {
+              "ja": "追加料金込みの合計を先に見たいか確認する",
+              "zh-Hans": "确认你是否想先查看含附加费的总额",
+              "zh-Hant": "確認你是否想先查看含附加費的總額"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "この架空の店では週末に10%を加算します。支払方法には関係しません。聞き取ったうえで注文するか決めます。",
+          "zh-Hans": "这家虚构店周末加收 10%，与付款方式无关。听辨后再决定是否点餐。",
+          "zh-Hant": "這家虛構店週末加收 10%，與付款方式無關。聽辨後再決定是否點餐。"
+        },
+        "goal": {
+          "ja": "カフェで注文するか決めようとしていると、店員が話しかけます。",
+          "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。",
+          "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。"
+        },
+        "id": "au-cafe-order.surcharge-pending",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75.mp3",
+            "id": "tuji-track-sha256:7be4f8780959ab1bfc54523aba0e569252b6586195e9dfc68ec24e7683eb63f2",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0.mp3",
+            "id": "tuji-track-sha256:b6652feed28f6381bbe900d6033d3b7e857b9c9bb913c1a666a27d179176c061",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "We have a 10 per cent surcharge on weekends. Is that all right?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf.mp3",
+            "id": "tuji-track-sha256:620fb72f8080738ef6b19e898d08c5285650ae844451dbe707cf3c2f26ed3231",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "There is an extra 10 per cent on weekends. Is that okay?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352.mp3",
+          "text": "Yes, that’s fine.",
+          "translation": {
+            "ja": "はい、大丈夫です。",
+            "zh-Hans": "好的，没问题。",
+            "zh-Hant": "好的，沒問題。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "カフェで注文するか決めようとしていると、店員が話しかけます。",
+            "zh-Hans": "你在咖啡店，准备决定是否点餐；店员开口。",
+            "zh-Hant": "你在咖啡店，準備決定是否點餐；店員開口。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [
+        {
+          "question_id": "au-cafe-order.surcharge-pending",
+          "version_sha256": "a6620a080289ddac159d967aefc4d57c8dc33c2a6fb3d087e9492f36ebd3ceee",
+          "source_version": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:54:02.157Z"
+        }
+      ],
+      "cafe_manifest_binding": {
+        "question_id": "au-cafe-order.surcharge-pending",
+        "spoken_variants": [
+          "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?",
+          "We have a 10 per cent surcharge on weekends. Is that all right?",
+          "There is an extra 10 per cent on weekends. Is that okay?"
+        ],
+        "source": "review-snapshot-v5",
+        "version_sha256": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+        "audio": [
+          {
+            "path": "scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-p1.mp3",
+            "sha256": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-p2.mp3",
+            "sha256": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-fee-v1/mix/au-cafe-order.surcharge-pending-p3.mp3",
+            "sha256": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-cafe-order.order",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "注文を聞く",
+              "zh-Hans": "询问要点什么",
+              "zh-Hant": "詢問要點什麼"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "席を聞く",
+              "zh-Hans": "询问要坐哪里",
+              "zh-Hant": "詢問要坐哪裡"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "閉店時刻を聞く",
+              "zh-Hans": "询问何时打烊",
+              "zh-Hant": "詢問何時打烊"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "注文したいものを聞いています。",
+          "zh-Hans": "询问要点什么。",
+          "zh-Hant": "詢問要點什麼。"
+        },
+        "goal": {
+          "ja": "この別の例では、掲示を確認して注文を続けると自分で決めています。店員が話しかけます。",
+          "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。",
+          "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。"
+        },
+        "id": "au-cafe-order.order",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1.mp3",
+            "id": "tuji-track-sha256:72fd03864fdf0507e550285b7a238b5a9c57c6937781f07a9cf235590719e615",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What can I get you?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814.mp3",
+            "id": "tuji-track-sha256:05e43039436581f993cc17dc630c7c531c0b2608debca9ae0cfe3fd93b7451c0",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What would you like to order?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926.mp3",
+            "id": "tuji-track-sha256:da3a859e35baaa67055944af0a45cfb5f5ac47d657327b65f639b3d8357349d0",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "What can I get for you today?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca.mp3",
+          "text": "A flat white, please.",
+          "translation": {
+            "ja": "フラットホワイトをお願いします。",
+            "zh-Hans": "一杯 flat white，谢谢。",
+            "zh-Hant": "一杯 flat white，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": {
+            "ja": "この架空の例では、flat white を1杯注文したいと考えています。",
+            "zh-Hans": "在这个虚构例子中，你想点一杯 flat white。",
+            "zh-Hant": "在這個虛構例子中，你想點一杯 flat white。"
+          },
+          "before": {
+            "ja": "この別の例では、掲示を確認して注文を続けると自分で決めています。店員が話しかけます。",
+            "zh-Hans": "在此独立例子中，你已看过告示并自行决定继续点餐；店员开口。",
+            "zh-Hant": "在此獨立例子中，你已看過告示並自行決定繼續點餐；店員開口。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [
+        {
+          "question_id": "au-cafe-order.order",
+          "version_sha256": "14ad80d95e7136b68952b060852a48a6ce80d782545bc6a20f7d7da269fc4e6b",
+          "source_version": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:54:08.138Z"
+        }
+      ],
+      "cafe_manifest_binding": {
+        "question_id": "au-cafe-order.order",
+        "spoken_variants": [
+          "What can I get you?",
+          "What would you like to order?",
+          "What can I get for you today?"
+        ],
+        "source": "review-snapshot-v5",
+        "version_sha256": "6b6780283b9a5aae7a12288c20751aea735c66c1b62ebf76d2a82ba78bdf2e38",
+        "audio": [
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-p1.mp3",
+            "sha256": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-p2.mp3",
+            "sha256": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/mix/au-cafe-order.order-p3.mp3",
+            "sha256": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-cafe-order.size",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "サイズを聞く",
+              "zh-Hans": "询问杯量",
+              "zh-Hant": "詢問杯量"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "ミルクの種類を聞く",
+              "zh-Hans": "询问牛奶种类",
+              "zh-Hant": "詢問牛奶種類"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "支払方法を聞く",
+              "zh-Hans": "询问付款方式",
+              "zh-Hant": "詢問付款方式"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "飲み物のサイズを聞いています。",
+          "zh-Hans": "询问杯量。",
+          "zh-Hant": "詢問杯量。"
+        },
+        "goal": {
+          "ja": "カフェのカウンターで店員が話しかけます。",
+          "zh-Hans": "你在咖啡店柜台，店员开口。",
+          "zh-Hant": "你在咖啡店櫃台，店員開口。"
+        },
+        "id": "au-cafe-order.size",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65.mp3",
+            "id": "tuji-track-sha256:fc348f6c820c60f1ed770cdffbca8d9bd4a939936583e37809a6b78a32812fb1",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What size would you like?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0.mp3",
+            "id": "tuji-track-sha256:36c6d96d96dd113532abab02b21cf8824f7ab128799b7f6967e3f6894ff5da99",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Would you like a small or a large?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45.mp3",
+            "id": "tuji-track-sha256:988a22447aa56e130e3022e19d3d5fb07678102f889a1848896df6da1ccdd284",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "What size would you like your coffee?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c.mp3",
+          "text": "A large, please.",
+          "translation": {
+            "ja": "ラージをお願いします。",
+            "zh-Hans": "大杯，谢谢。",
+            "zh-Hant": "大杯，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [
+        {
+          "question_id": "au-cafe-order.size",
+          "version_sha256": "99ce7b67ce8f97c8f0d5ac9b49f91706053a08ae9050572ac4870419a0ae961c",
+          "source_version": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:54:21.839Z"
+        }
+      ],
+      "cafe_manifest_binding": {
+        "question_id": "au-cafe-order.size",
+        "spoken_variants": [
+          "What size would you like?",
+          "Would you like a small or a large?",
+          "What size would you like your coffee?"
+        ],
+        "source": "review-snapshot-v5",
+        "version_sha256": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+        "audio": [
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-p1.mp3",
+            "sha256": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-p2.mp3",
+            "sha256": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/mix/au-cafe-order.size-p3.mp3",
+            "sha256": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-cafe-order.milk",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "ミルクの種類を聞く",
+              "zh-Hans": "询问牛奶种类",
+              "zh-Hant": "詢問牛奶種類"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "サイズを聞く",
+              "zh-Hans": "询问杯量",
+              "zh-Hant": "詢問杯量"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "店内か持ち帰りかを聞く",
+              "zh-Hans": "询问外带或堂食",
+              "zh-Hant": "詢問外帶或內用"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "ミルクの種類を聞いています。",
+          "zh-Hans": "询问牛奶种类。",
+          "zh-Hant": "詢問牛奶種類。"
+        },
+        "goal": {
+          "ja": "カフェのカウンターで店員が話しかけます。",
+          "zh-Hans": "你在咖啡店柜台，店员开口。",
+          "zh-Hant": "你在咖啡店櫃台，店員開口。"
+        },
+        "id": "au-cafe-order.milk",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a.mp3",
+            "id": "tuji-track-sha256:e95e862a4576daec63f6224329edb8e78c8f74e34ce734a578c3db31ed439b65",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What milk would you like?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a.mp3",
+            "id": "tuji-track-sha256:99cb11e168fd6ed4e58a26f022bc0536cb8c31a4a05ea1aa816ff1160b535ed1",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Which milk would you like in that?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509.mp3",
+            "id": "tuji-track-sha256:b4e73540c59aea194586033bec3d07e3ba908bd887488544db90c367c09a2326",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "What kind of milk would you like?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057.mp3",
+          "text": "Oat milk, please.",
+          "translation": {
+            "ja": "オーツミルクをお願いします。",
+            "zh-Hans": "燕麦奶，谢谢。",
+            "zh-Hant": "燕麥奶，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [
+        {
+          "question_id": "au-cafe-order.milk",
+          "version_sha256": "72813615fd02728e7ed40979ef794c57cf6b19ce39d0ca0bf3a2747cd2d43f10",
+          "source_version": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:54:26.023Z"
+        }
+      ],
+      "cafe_manifest_binding": {
+        "question_id": "au-cafe-order.milk",
+        "spoken_variants": [
+          "What milk would you like?",
+          "Which milk would you like in that?",
+          "What kind of milk would you like?"
+        ],
+        "source": "review-snapshot-v5",
+        "version_sha256": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+        "audio": [
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-p1.mp3",
+            "sha256": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-p2.mp3",
+            "sha256": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/mix/au-cafe-order.milk-p3.mp3",
+            "sha256": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-cafe-order.takeaway",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "店内か持ち帰りかを聞く",
+              "zh-Hans": "询问堂食或外带",
+              "zh-Hant": "詢問內用或外帶"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "サイズを聞く",
+              "zh-Hans": "询问杯量",
+              "zh-Hant": "詢問杯量"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "名前を聞く",
+              "zh-Hans": "询问名字",
+              "zh-Hant": "詢問名字"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "店内で飲むか持ち帰るかを聞いています。",
+          "zh-Hans": "询问堂食或外带。",
+          "zh-Hant": "詢問內用或外帶。"
+        },
+        "goal": {
+          "ja": "カフェのカウンターで店員が話しかけます。",
+          "zh-Hans": "你在咖啡店柜台，店员开口。",
+          "zh-Hant": "你在咖啡店櫃台，店員開口。"
+        },
+        "id": "au-cafe-order.takeaway",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689.mp3",
+            "id": "tuji-track-sha256:6b5a57a27a5fc4df7f409e57d4b93fd92e5ece581caaa9f38e83490f6c131edf",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Is that for here or takeaway?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277.mp3",
+            "id": "tuji-track-sha256:6f4808c466f64f4f8a33b39dd7abd7a04013adb8e2eb22efe302515af92071a0",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Is that dine in or takeaway?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a.mp3",
+            "id": "tuji-track-sha256:c1805e2321fc0f4a05faf2826994dbec4831c97fe0baee23f293e60610cbc9dd",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Would you like that here or to take away?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd.mp3",
+          "text": "Takeaway, please.",
+          "translation": {
+            "ja": "持ち帰りでお願いします。",
+            "zh-Hans": "外带，谢谢。",
+            "zh-Hant": "外帶，謝謝。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [
+        {
+          "question_id": "au-cafe-order.takeaway",
+          "version_sha256": "b0e825ee3b85bfcc7cfe495a664984037b236e6bf43cff425d4704d2dfeb98f8",
+          "source_version": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:54:30.355Z"
+        }
+      ],
+      "cafe_manifest_binding": {
+        "question_id": "au-cafe-order.takeaway",
+        "spoken_variants": [
+          "Is that for here or takeaway?",
+          "Is that dine in or takeaway?",
+          "Would you like that here or to take away?"
+        ],
+        "source": "review-snapshot-v5",
+        "version_sha256": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+        "audio": [
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-p1.mp3",
+            "sha256": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-p2.mp3",
+            "sha256": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/mix/au-cafe-order.takeaway-p3.mp3",
+            "sha256": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-cafe-order.name",
+      "accepted_integrated_question": null,
+      "candidate_question": {
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "ja": "注文の名前を聞く",
+              "zh-Hans": "询问订单名字",
+              "zh-Hant": "詢問訂單名字"
+            }
+          },
+          {
+            "correct": false,
+            "id": "b",
+            "text": {
+              "ja": "席の数を聞く",
+              "zh-Hans": "询问座位数",
+              "zh-Hant": "詢問座位數"
+            }
+          },
+          {
+            "correct": false,
+            "id": "c",
+            "text": {
+              "ja": "電話番号を聞く",
+              "zh-Hans": "询问电话号码",
+              "zh-Hant": "詢問電話號碼"
+            }
+          }
+        ],
+        "explanation": {
+          "ja": "注文に使う名前を聞いています。",
+          "zh-Hans": "询问订单名字。",
+          "zh-Hant": "詢問訂單名字。"
+        },
+        "goal": {
+          "ja": "カフェのカウンターで店員が話しかけます。",
+          "zh-Hans": "你在咖啡店柜台，店员开口。",
+          "zh-Hant": "你在咖啡店櫃台，店員開口。"
+        },
+        "id": "au-cafe-order.name",
+        "kind": "listening",
+        "phrasings": [
+          {
+            "ambience": false,
+            "audio": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696.mp3",
+            "id": "tuji-track-sha256:75d0fcd332d6706227d67cfc509b687404a4116ebeb08a497597b2689dca35b7",
+            "role": "first",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "Can I get a name for the order?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": false,
+            "audio": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899.mp3",
+            "id": "tuji-track-sha256:ef2b148b0df3c21841be80fd98981b4d45f33afe33e8a12ddb0eaa4643ede26f",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "normal",
+            "text": "What name should I put on the order?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          },
+          {
+            "ambience": true,
+            "audio": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8.mp3",
+            "id": "tuji-track-sha256:2d7ad247bdd6305e19b102336b4f7f1d7c04685a11807eb487d8b54b71ea6611",
+            "role": "review",
+            "screen": null,
+            "speaker": "staff",
+            "speed": "fast",
+            "text": "Can I have your name for the order?",
+            "voice": "en-AU-Chirp3-HD-Aoede"
+          }
+        ],
+        "response": {
+          "audio": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96.mp3",
+          "text": "Sam.",
+          "translation": {
+            "ja": "サムです。",
+            "zh-Hans": "Sam。",
+            "zh-Hant": "Sam。"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        },
+        "reviewedContext": {
+          "after": null,
+          "before": {
+            "ja": "カフェのカウンターで店員が話しかけます。",
+            "zh-Hans": "你在咖啡店柜台，店员开口。",
+            "zh-Hant": "你在咖啡店櫃台，店員開口。"
+          }
+        },
+        "wordIds": []
+      },
+      "review_receipt": [
+        {
+          "question_id": "au-cafe-order.name",
+          "version_sha256": "b9b8ed1a6a578ba51aaaf0075cf65940fb0a17e31913d2733722569f015c01ee",
+          "source_version": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+          "status": "可採用",
+          "comment": "",
+          "updated_at": "2026-12-07T12:54:34.106Z"
+        }
+      ],
+      "cafe_manifest_binding": {
+        "question_id": "au-cafe-order.name",
+        "spoken_variants": [
+          "Can I get a name for the order?",
+          "What name should I put on the order?",
+          "Can I have your name for the order?"
+        ],
+        "source": "review-snapshot-v5",
+        "version_sha256": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+        "audio": [
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-p1.mp3",
+            "sha256": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-p2.mp3",
+            "sha256": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899"
+          },
+          {
+            "path": "scenes-au-travel-01/audio-v2/mix/au-cafe-order.name-p3.mp3",
+            "sha256": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8"
+          }
+        ]
+      }
+    }
+  ],
+  "original_receipt_sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d",
+  "cafe_manifest_sha256": "3f11c4d7589759f8a0340645c47f66118a17464e6ce0e5b2b063c050e2aca601",
+  "shared_cafe_content_dependency": {
+    "status": "原需求跨場素材依賴；非正式資源或畫面採用",
+    "requirement": "澳洲咖啡店吧台（店員）與咖啡店點餐（客人）共用一套菜單、杯量與背景。",
+    "requirement_source": {
+      "path": "docs/content/scenes-three-audiences-request.md",
+      "line": 67,
+      "sha256": "82b4b10d16043c3868ac5d08cf66ca931ec3e8decd3368e92b8f184756e8bbdd"
+    },
+    "candidate": {
+      "status": "2026-12-02 特定逐題畫面候選；未由此記錄推定採用或接線",
+      "source": "docs/content/scenes-three-audiences/shared-cafe-visual-candidate-2026-12-02/README.md",
+      "sha256": "b8222bfd8f7751307caf7274081b073b6941bcab72a876b62b5a21e91b619b40",
+      "details": "該候選描述共用虛構櫃台、咖啡機、無價菜單及週末 10% 告示；small／large 外帶樣本杯只在指定答後示範，不宣稱容量或已下單。",
+      "timing": "題前中性；示範不代表使用者真實選擇、訂單或付款完成；實際 UI、版本與防洩答待驗。"
+    },
+    "review_boundary": {
+      "source": "docs/content/scenes-three-audiences/review-intake-five-2026-12-03/README.md",
+      "sha256": "2edadc581fc82ccc8188fe542511f419b2f524575c8559fbad58531101a95a58",
+      "scope": "共用審稿頁十二題各自題級版本可採用，不代表其他圖像版、畫面工具、音訊、使用權或 App 全部獲准。"
+    }
+  },
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "f4b933f69715f80dcd2b9c1f25fe33e2a9f447615ff39deafb6acd81d2c5b924",
+    "prior_sidecar_sha256": "ddb26a30c0af331de34f569a860f96144b149651a37a5c8c23a9f617176c4690",
+    "records": [
+      {
+        "question_id": "au-cafe-order.takeaway",
+        "language": "zh-Hant",
+        "matched_text": "外帶",
+        "accepted_title": "咖啡店點餐",
+        "accepted_summary": "在雪梨以客人身分，練習理解有關附加費、飲品與外帶的對話與提示。",
+        "correct_choice": "詢問內用或外帶",
+        "distractors": [
+          "詢問杯量",
+          "詢問名字"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "au-cafe-order.takeaway",
+        "language": "zh-Hans",
+        "matched_text": "外带",
+        "accepted_title": "咖啡店点餐",
+        "accepted_summary": "在悉尼以顾客身份，练习理解有关附加费、饮品与外带的对话和提示。",
+        "correct_choice": "询问堂食或外带",
+        "distractors": [
+          "询问杯量",
+          "询问名字"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
+}

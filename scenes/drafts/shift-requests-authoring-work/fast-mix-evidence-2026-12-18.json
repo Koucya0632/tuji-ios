@@ -1,0 +1,63 @@
+{
+  "mix_manifest_sha256": "fdf723aa5335f2c3b85fff76b4753c8f61ddb9da834ec881bcefc3908cd2f851",
+  "voice_manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "prior_scene_sha256": "d91924d0134df671df202150b9f4709ecf2748ffdbd12c53a3775cd5e56a8349",
+  "scene_sha256": "ac4e5b77a89d0b359452b62aebc244dc567072c2c247b0f14eb416fb8cef53e7",
+  "records": [
+    {
+      "question_id": "shift-requests.submit",
+      "mix_job_id": "shift-requests.submit.p3",
+      "text": "来週のシフト希望、出してね。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "471de06552dcfd05768ec9491fc80b2efe2b3cbcd77215aed2fc73b89a4ee54e",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "abe79863a2e00e3319069c24a716c071dcf1cc44e99fb6344ed62c44aef097be"
+    },
+    {
+      "question_id": "shift-requests.day",
+      "mix_job_id": "shift-requests.day.p3",
+      "text": "土曜日は勤務できますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "965fc75969331a8ad853b3e52524a3d7df29ecb80d1360aaf17c951509fb80f2",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "8d4d3beb07967611ac07c7ffb9aa4df7653bd20ce2a17cb349bb1f144f81bde7"
+    },
+    {
+      "question_id": "shift-requests.cover",
+      "mix_job_id": "shift-requests.cover.p3",
+      "text": "水曜日に代わりに勤務できますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "73568a82ea58ae8c0ba0018c812ab1e20520a856a88099198836440bda9572ea",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "a62622623d70d1db9f8da616fbc0bd7cd7452103b4263275e213aa93c6940b17"
+    },
+    {
+      "question_id": "shift-requests.advance",
+      "mix_job_id": "shift-requests.advance.p3",
+      "text": "休みたいときは前もって言ってね。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "2c53cc3b87fa7f7abc5fcde2e0ae41e62433ebaa97a78210c2af701285d0760b",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "ea02ba412b39d59bc37ab34d7ab8df178a530088b7a9c352a675b050b453355d"
+    },
+    {
+      "question_id": "shift-requests.phone",
+      "mix_job_id": "shift-requests.phone.p3",
+      "text": "遅刻や欠勤は電話で知らせてね。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "ecca41b528738eb22929c7b8b4b2af137ee01a2f302a1fb556b1c55beb27aaf5",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "de5ea1f1f1d13844da48990b972ac2dee90864a52af09a4f18c0cab6626c791d"
+    },
+    {
+      "question_id": "shift-requests.roster",
+      "mix_job_id": "shift-requests.roster.p3",
+      "text": "金曜日は午後五時から入ってください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "selected_audio_sha256": "a0e521cccf1ecfbc7188e55dc31d92bd1fdd54fa43745a2033582e91cdefd1b2",
+      "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+      "v4_source_sha256": "0e75feeeedfcca4a1a4b255cbf22de52440e18f110e91410d5a51c5ee1bbdf75"
+    }
+  ],
+  "limitations": "來源記錄及 bytes 只證可追溯混音與參數，不證聽審、實際語速、權利、聲線多樣性或 App。"
+}

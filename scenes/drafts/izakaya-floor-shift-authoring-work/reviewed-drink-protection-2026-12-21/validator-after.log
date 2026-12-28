@@ -1,0 +1,6 @@
+izakaya-floor-shift.extra: wordIds must be an array
+izakaya-floor-shift.plates: wordIds must be an array
+izakaya-floor-shift.water: wordIds must be an array
+izakaya-floor-shift.wrong: wordIds must be an array
+izakaya-floor-shift.bill: wordIds must be an array
+izakaya-floor-shift.deliver: wordIds must be an array

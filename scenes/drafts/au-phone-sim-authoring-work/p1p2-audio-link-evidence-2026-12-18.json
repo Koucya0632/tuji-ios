@@ -1,0 +1,81 @@
+{
+  "releaseable": false,
+  "before_sha256": "a8ab836fcb522262512b11248b02a9197aae06792b0a11c482634e30eb17a24e",
+  "after_sha256": "1c32a30cd98a3d59e50ddd19fceb4c08397fccb9b39fbe31091e80bd64f39073",
+  "source_audio_evidence_sha256": "faae29ee35cedd4ade51f0f45f4498994a3ac656440ffe87567cfccc61dfaf1b",
+  "entries": [
+    {
+      "id": "au-phone-sim.plan.p1",
+      "source_sha256": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p1.mp3",
+      "working_original": "a864acaabd8b7ff6bb37074ef2dd763388864fbd63df286242b4c3502167b80b.mp3"
+    },
+    {
+      "id": "au-phone-sim.plan.p2",
+      "source_sha256": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.plan.p2.mp3",
+      "working_original": "f3ff9b9fb9b1d12adbb3e0b9f80e4e95ecebe99926117f085f544a072d340581.mp3"
+    },
+    {
+      "id": "au-phone-sim.data.p1",
+      "source_sha256": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p1.mp3",
+      "working_original": "6b16b789415677229d4fcabddddc7d87563e45bf3841aa0f22a3410651425570.mp3"
+    },
+    {
+      "id": "au-phone-sim.data.p2",
+      "source_sha256": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.data.p2.mp3",
+      "working_original": "4fb33e0ab4b584c1cc323773b479d612e5bf177a687f5f7e5f425ee6b03d2867.mp3"
+    },
+    {
+      "id": "au-phone-sim.identity.p1",
+      "source_sha256": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p1.mp3",
+      "working_original": "8df6cc314c53a6c80e720a518f81c39ee1634474d023a50db6d7d05885fa2514.mp3"
+    },
+    {
+      "id": "au-phone-sim.identity.p2",
+      "source_sha256": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.identity.p2.mp3",
+      "working_original": "147d4dc770ba15705e2f19188d83b09052cde6ff1715e30a3a477fe180052085.mp3"
+    },
+    {
+      "id": "au-phone-sim.number.p1",
+      "source_sha256": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p1.mp3",
+      "working_original": "77fad656a937f7b37647e3cdb6da35475dbd6d7e666bc68ea4190eaf3ab04d16.mp3"
+    },
+    {
+      "id": "au-phone-sim.number.p2",
+      "source_sha256": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.number.p2.mp3",
+      "working_original": "efedc6230978c116d0772be8722024ff332b505bbf931fd42454dde9a0064f46.mp3"
+    },
+    {
+      "id": "au-phone-sim.recharge.p1",
+      "source_sha256": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p1.mp3",
+      "working_original": "1eeff245bcd0b7b3e754ed6a2e030f092e9916df9e0446a1aea30a6de57998ac.mp3"
+    },
+    {
+      "id": "au-phone-sim.recharge.p2",
+      "source_sha256": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.recharge.p2.mp3",
+      "working_original": "0916ebb70ea4b1f37444ede873eed88b1ba5c7c29ee89dd72cb84d10c7b587fd.mp3"
+    },
+    {
+      "id": "au-phone-sim.activation.p1",
+      "source_sha256": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p1.mp3",
+      "working_original": "04640818f6cae2e4c4d12ee7df4c1f427159e0c8dfcb2bca0ac46c8ea1242053.mp3"
+    },
+    {
+      "id": "au-phone-sim.activation.p2",
+      "source_sha256": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab",
+      "source": "scenes-au-student-01/audio-candidate-v2/au-phone-sim.activation.p2.mp3",
+      "working_original": "30523bf800cad2e6d1fa0a716da8a73c9c9cd348c0971d583b844df11e4943ab.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source candidate is not automatically accepted; no p3, listening, decoding, rights or release approval implied"
+}

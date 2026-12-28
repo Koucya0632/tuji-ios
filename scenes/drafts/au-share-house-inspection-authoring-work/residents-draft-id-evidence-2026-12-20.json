@@ -1,0 +1,31 @@
+{
+  "status": "draft ID only; not releasable; independent review pending",
+  "question_id": "au-share-house-inspection.residents",
+  "phrasing_index_zero_based": 2,
+  "old_record": {
+    "role": "review",
+    "text": "Two other housemates live here.",
+    "voice": "en-AU-Chirp3-HD-Aoede",
+    "speed": "fast",
+    "ambience": true,
+    "screen": null
+  },
+  "old_record_scope": "historical prior user decision A; old audio cannot be reused",
+  "new_text": "Two other people live in this house.",
+  "draft_id": "au-share-house-inspection.residents.draft-new-583293f995dc",
+  "id_derivation": "question ID + .draft-new- + first 12 hex of UTF-8 text SHA-256",
+  "new_text_sha256": "583293f995dc1a88b73f01fd2a963fd3c11498deba00c4854d2f341175c60360",
+  "source_evidence": "residents-a-evidence-2026-12-18.json",
+  "source_evidence_sha256": "c1b1401c907e2fba4c1be05c5ee2062de5d38389443580f7ab81e38c11cc5ab5",
+  "before_scene_sha256": "da295fdf140caba3899e93c9dc6ee59553b544016efa82f12f347664215331f5",
+  "after_scene_sha256": "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a",
+  "change": "only added phrasing id; remove that id to recover previous JSON data",
+  "collision_scope": "36 authoring-work main scenes, 629 existing nonempty phrasing IDs; excludes server, history, alternate branches and user progress",
+  "collision_matches": [],
+  "audio": "no new audio; old audio not reused; new production, mix, listening and rights remain pending",
+  "limits": "draft only; formal ID and usedPhrasingIds, old progress and cross-device compatibility unverified; does not expand user decision A",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "validator_before_sha256": "86b2ebc07f6e6417d4aa0f82cf54e1555e792b475c7ff26e9a3a6d25b0ea2cb6",
+  "validator_after_sha256": "fbdf63dadaccfeeb75d04ccee2c5ee3484d2b1617e8cc795a0ee405480959759"
+}

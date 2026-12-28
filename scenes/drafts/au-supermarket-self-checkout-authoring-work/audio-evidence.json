@@ -1,0 +1,39 @@
+{
+  "clips": [
+    {
+      "question_id": "au-supermarket-self-checkout.help",
+      "candidate_track_id": "tuji-track-sha256:0b97228bd64c69c04784686bd0ce5f04bd478a79c2be1231ab996830e1cdf446",
+      "text": "Do you need a hand?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+      "working_file": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1.mp3"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.help",
+      "candidate_track_id": "tuji-track-sha256:29b45ec764b93337adae5b5faf35ea3b3896b02b006e84e187146dd264e1a68a",
+      "text": "Can I help you with that?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+      "working_file": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da.mp3"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.help",
+      "candidate_track_id": "tuji-track-sha256:4d97a2cf8483b3a5082b9820f3e05bca6388317e1861309cbbd2ede174d77752",
+      "text": "Would you like some help?",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "source_speaker": "clerk",
+      "sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+      "working_file": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816.mp3"
+    },
+    {
+      "question_id": "au-supermarket-self-checkout.help",
+      "type": "response",
+      "text": "Yes, please.",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+      "working_file": "au-supermarket-self-checkout.help.response.mp3"
+    }
+  ]
+}

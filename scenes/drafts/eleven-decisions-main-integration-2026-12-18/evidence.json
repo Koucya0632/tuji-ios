@@ -1,0 +1,136 @@
+{
+  "status": "用戶按建議決定；素材、母語、權利、UI與正式發布待核",
+  "changes": [
+    {
+      "id": "real-estate-agent.budget",
+      "source": "five-recommended-decisions-2026-12-18/real-estate-agent.json"
+    },
+    {
+      "id": "university-international-office.photo",
+      "source": "five-recommended-decisions-2026-12-18/university-international-office.json"
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "source": "five-recommended-decisions-2026-12-18/bank-account-opening.json"
+    },
+    {
+      "id": "bank-account-opening.purpose",
+      "source": "five-recommended-decisions-2026-12-18/bank-account-opening-p2-branch.json"
+    },
+    {
+      "id": "ward-office-move-in.move-01",
+      "source": "five-recommended-decisions-2026-12-18/ward-office-move-in.json"
+    },
+    {
+      "id": "clinic-reception.wait",
+      "source": "five-recommended-decisions-2026-12-18/clinic-reception.json"
+    },
+    {
+      "id": "clinic-reception.wait",
+      "source": "five-recommended-decisions-2026-12-18/clinic-reception-p2-branch.json"
+    },
+    {
+      "id": "au-job-interview.trial",
+      "source": "accepted-four-content-integration-2026-12-18/au-job-interview.candidate.json",
+      "fields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": "au-onboarding-paperwork.tfn",
+      "source": "accepted-four-content-integration-2026-12-18/au-onboarding-paperwork.candidate.json",
+      "fields": [
+        "goal"
+      ]
+    },
+    {
+      "id": "clinic-reception.insurance",
+      "source": "accepted-four-content-integration-2026-12-18/clinic-reception.candidate.json",
+      "fields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": "real-estate-agent.initial-cost-names",
+      "source": "accepted-four-content-integration-2026-12-18/real-estate-agent.candidate.json",
+      "fields": [
+        "explanation"
+      ]
+    },
+    {
+      "id": "au-onboarding-paperwork.super",
+      "source": "accepted-super-gp-phrasing-handoff-2026-12-18/candidate.json"
+    },
+    {
+      "id": "au-gp-reception.fees",
+      "source": "accepted-super-gp-phrasing-handoff-2026-12-18/candidate.json"
+    },
+    {
+      "file": "real-estate-agent-authoring-work/scene-working.json",
+      "before_sha256": "1af1a0aa6c483d78b979091a2fe048f58c20608b6eca81c43aa88e9940d99382",
+      "after_sha256": "82ecf54a613ff85b6164110d60a0d09b637963e7650133a6134143316185efa5",
+      "validator_exit": 1
+    },
+    {
+      "file": "university-international-office-authoring-work/scene-working.json",
+      "before_sha256": "a2e5be38fe3170218d2a857894d7ad9484370508c860dda56e2b6ae5c8258ae7",
+      "after_sha256": "24552744dcd5b53b6e5697419036ac87572cf398e923455850ccaec59d8af041",
+      "validator_exit": 1
+    },
+    {
+      "file": "bank-account-opening-authoring-work/scene-working.json",
+      "before_sha256": "e1c43c61ab3093048d2a3332391b96c16fd79cde9ccadb6a96711621d53dcea4",
+      "after_sha256": "84d79d3a1f9481c24f0c03300d65d32b36882c03d0d051742ab9bce14fcf9f82",
+      "validator_exit": 1
+    },
+    {
+      "file": "bank-account-opening-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "before_sha256": "85c497d690748833d30518333efad004017464828600c7ca13b5751c0fc4bca4",
+      "after_sha256": "061e92a37308e8251a5d216aae69df518e32e7826954f64afa802792324fe749",
+      "validator_exit": 1
+    },
+    {
+      "file": "ward-office-move-in-authoring-work/scene-working.json",
+      "before_sha256": "6e55d1de4793a1b4658e7a174c0cc142532a5972abe5d3bb3655f1ebb24f21d3",
+      "after_sha256": "3cf0fbb8f2a601a709db28a0214c6501164762970e7c257274f7180816bdcfa4",
+      "validator_exit": 1
+    },
+    {
+      "file": "clinic-reception-authoring-work/scene-working.json",
+      "before_sha256": "198b872ad4f56b26a8d60e6baeba209e7256db54ff078d39bd405eddc30e8270",
+      "after_sha256": "482f1fdef1f87c409c5ae4b60b6a6ac8aefb8aa23befc044aa608a31cdccdd88",
+      "validator_exit": 1
+    },
+    {
+      "file": "clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "before_sha256": "9f7dd38b3204a58feddeb73fc671f4d0678b9868b912622b6e669fd12d9912cf",
+      "after_sha256": "ee3a125fa381c81bca6e7d42c981acd12d1b874d7d2f4219e4e6ca080a0a645b",
+      "validator_exit": 1
+    },
+    {
+      "file": "au-job-interview-authoring-work/scene-working.json",
+      "before_sha256": "9b05de5b10866a26a7fbeb1b420b723aa114b567908845e829dfbfc48fe9af81",
+      "after_sha256": "a7b24fc8d65d2338709b4918c71417cea7e7caf4afca7002176d63f19f432fd9",
+      "validator_exit": 1
+    },
+    {
+      "file": "au-onboarding-paperwork-authoring-work/scene-working.json",
+      "before_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+      "after_sha256": "078479d545eb25fa5ee74332ab8e6f197e4e3e6d8fb5a2136360a760da83e239",
+      "validator_exit": 1
+    },
+    {
+      "file": "au-gp-reception-authoring-work/scene-working.json",
+      "before_sha256": "934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19",
+      "after_sha256": "caf7571b476a49af8363dd0354e00c0720fde70fe066deb88dfb8705899b940e",
+      "validator_exit": 1
+    },
+    {
+      "file": "clinic-reception-authoring-work/accepted-p2-isolated-2026-12-18/scene-working.json",
+      "prior_integration_sha256": "ee3a125fa381c81bca6e7d42c981acd12d1b874d7d2f4219e4e6ca080a0a645b",
+      "after_sha256": "d8022d994e8a0f9b81255c4fa447017f339510afea9178e056a2bb5bb336caca",
+      "reason": "同版保險說明同步 p2 副本",
+      "validator_exit": 1
+    }
+  ]
+}

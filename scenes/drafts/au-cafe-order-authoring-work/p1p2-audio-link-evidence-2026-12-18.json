@@ -1,0 +1,94 @@
+{
+  "releaseable": false,
+  "before_sha256": "f4b933f69715f80dcd2b9c1f25fe33e2a9f447615ff39deafb6acd81d2c5b924",
+  "after_sha256": "3f003e2294fd77c85eacb24fe803b4b756b59cb9f598b6142c60bfc3a67b240a",
+  "source_audio_evidence_sha256": "58e0ca300a3f6b6cdae45658c4edd58eea738bf0fc3e96d63e75cccb35a6f2c7",
+  "normalized_sha256": "96886f1553ec87354204c11ede155492a430b352dd295d3f3901f7f69127a6d1",
+  "entries": [
+    {
+      "id": "au-cafe-order.surcharge-pending.p1",
+      "source_sha256": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75",
+      "candidate_track_id": "tuji-track-sha256:7be4f8780959ab1bfc54523aba0e569252b6586195e9dfc68ec24e7683eb63f2",
+      "source_speaker": "staff",
+      "working_original": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75.mp3"
+    },
+    {
+      "id": "au-cafe-order.surcharge-pending.p2",
+      "source_sha256": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0",
+      "candidate_track_id": "tuji-track-sha256:b6652feed28f6381bbe900d6033d3b7e857b9c9bb913c1a666a27d179176c061",
+      "source_speaker": "staff",
+      "working_original": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0.mp3"
+    },
+    {
+      "id": "au-cafe-order.order.p1",
+      "source_sha256": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+      "candidate_track_id": "tuji-track-sha256:72fd03864fdf0507e550285b7a238b5a9c57c6937781f07a9cf235590719e615",
+      "source_speaker": "staff",
+      "working_original": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1.mp3"
+    },
+    {
+      "id": "au-cafe-order.order.p2",
+      "source_sha256": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814",
+      "candidate_track_id": "tuji-track-sha256:05e43039436581f993cc17dc630c7c531c0b2608debca9ae0cfe3fd93b7451c0",
+      "source_speaker": "staff",
+      "working_original": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814.mp3"
+    },
+    {
+      "id": "au-cafe-order.size.p1",
+      "source_sha256": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+      "candidate_track_id": "tuji-track-sha256:fc348f6c820c60f1ed770cdffbca8d9bd4a939936583e37809a6b78a32812fb1",
+      "source_speaker": "staff",
+      "working_original": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65.mp3"
+    },
+    {
+      "id": "au-cafe-order.size.p2",
+      "source_sha256": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+      "candidate_track_id": "tuji-track-sha256:36c6d96d96dd113532abab02b21cf8824f7ab128799b7f6967e3f6894ff5da99",
+      "source_speaker": "staff",
+      "working_original": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0.mp3"
+    },
+    {
+      "id": "au-cafe-order.milk.p1",
+      "source_sha256": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a",
+      "candidate_track_id": "tuji-track-sha256:e95e862a4576daec63f6224329edb8e78c8f74e34ce734a578c3db31ed439b65",
+      "source_speaker": "staff",
+      "working_original": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a.mp3"
+    },
+    {
+      "id": "au-cafe-order.milk.p2",
+      "source_sha256": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a",
+      "candidate_track_id": "tuji-track-sha256:99cb11e168fd6ed4e58a26f022bc0536cb8c31a4a05ea1aa816ff1160b535ed1",
+      "source_speaker": "staff",
+      "working_original": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a.mp3"
+    },
+    {
+      "id": "au-cafe-order.takeaway.p1",
+      "source_sha256": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689",
+      "candidate_track_id": "tuji-track-sha256:6b5a57a27a5fc4df7f409e57d4b93fd92e5ece581caaa9f38e83490f6c131edf",
+      "source_speaker": "staff",
+      "working_original": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689.mp3"
+    },
+    {
+      "id": "au-cafe-order.takeaway.p2",
+      "source_sha256": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+      "candidate_track_id": "tuji-track-sha256:6f4808c466f64f4f8a33b39dd7abd7a04013adb8e2eb22efe302515af92071a0",
+      "source_speaker": "staff",
+      "working_original": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277.mp3"
+    },
+    {
+      "id": "au-cafe-order.name.p1",
+      "source_sha256": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696",
+      "candidate_track_id": "tuji-track-sha256:75d0fcd332d6706227d67cfc509b687404a4116ebeb08a497597b2689dca35b7",
+      "source_speaker": "staff",
+      "working_original": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696.mp3"
+    },
+    {
+      "id": "au-cafe-order.name.p2",
+      "source_sha256": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899",
+      "candidate_track_id": "tuji-track-sha256:ef2b148b0df3c21841be80fd98981b4d45f33afe33e8a12ddb0eaa4643ede26f",
+      "source_speaker": "staff",
+      "working_original": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899.mp3"
+    }
+  ],
+  "scope": "working IDs and filenames are proposals; source speaker recorded but formal mapping not inferred; no p3, playback, decoding, rights or release approval implied"
+}

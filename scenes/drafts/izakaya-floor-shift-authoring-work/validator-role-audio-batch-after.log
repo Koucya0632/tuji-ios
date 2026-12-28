@@ -1,0 +1,76 @@
+izakaya-floor-shift.drink.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.drink.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.drink.draft-p1: ambience must be true or false
+izakaya-floor-shift.drink.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.drink.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.drink.draft-p2: ambience must be true or false
+izakaya-floor-shift.drink.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.drink.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.drink.draft-p3: ambience must be true or false
+izakaya-floor-shift.drink: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.extra.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.extra.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.extra.draft-p1: ambience must be true or false
+izakaya-floor-shift.extra.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.extra.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.extra.draft-p2: ambience must be true or false
+izakaya-floor-shift.extra.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.extra.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.extra.draft-p3: ambience must be true or false
+izakaya-floor-shift.extra: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.extra: wordIds must be an array
+izakaya-floor-shift.plates.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.plates.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.plates.draft-p1: ambience must be true or false
+izakaya-floor-shift.plates.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.plates.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.plates.draft-p2: ambience must be true or false
+izakaya-floor-shift.plates.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.plates.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.plates.draft-p3: ambience must be true or false
+izakaya-floor-shift.plates: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.plates: wordIds must be an array
+izakaya-floor-shift.water.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.water.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.water.draft-p1: ambience must be true or false
+izakaya-floor-shift.water.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.water.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.water.draft-p2: ambience must be true or false
+izakaya-floor-shift.water.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.water.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.water.draft-p3: ambience must be true or false
+izakaya-floor-shift.water: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.water: wordIds must be an array
+izakaya-floor-shift.wrong.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.wrong.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.wrong.draft-p1: ambience must be true or false
+izakaya-floor-shift.wrong.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.wrong.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.wrong.draft-p2: ambience must be true or false
+izakaya-floor-shift.wrong.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.wrong.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.wrong.draft-p3: ambience must be true or false
+izakaya-floor-shift.wrong: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.wrong: wordIds must be an array
+izakaya-floor-shift.bill.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.bill.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.bill.draft-p1: ambience must be true or false
+izakaya-floor-shift.bill.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.bill.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.bill.draft-p2: ambience must be true or false
+izakaya-floor-shift.bill.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.bill.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.bill.draft-p3: ambience must be true or false
+izakaya-floor-shift.bill: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.bill: wordIds must be an array
+izakaya-floor-shift.deliver.draft-p1: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.deliver.draft-p1: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.deliver.draft-p1: ambience must be true or false
+izakaya-floor-shift.deliver.draft-p2: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.deliver.draft-p2: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.deliver.draft-p2: ambience must be true or false
+izakaya-floor-shift.deliver.draft-p3: speaker must be one of clerk | staff | register | screen, got undefined
+izakaya-floor-shift.deliver.draft-p3: speed must be one of normal | fast, got undefined
+izakaya-floor-shift.deliver.draft-p3: ambience must be true or false
+izakaya-floor-shift.deliver: needs a review phrasing with speed fast and ambience true
+izakaya-floor-shift.deliver: wordIds must be an array

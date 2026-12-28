@@ -1,0 +1,262 @@
+{
+  "clips": [
+    {
+      "id": "konbini-cashier-shift.konbini-01.p1",
+      "source": {
+        "path": "assets/audio-v3/konbini-01-p1.mp3",
+        "sha256": "ccb26344b5a55e1278ac99a938f73c36432d3de9557c43528e86f2875ddb319b"
+      },
+      "text": "これ温めてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-01.p1.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-01.p2",
+      "source": {
+        "path": "assets/audio-v3/konbini-01-p2.mp3",
+        "sha256": "4346ea1065fbd11177790a0b35e926fd530696b13f6b50fa7b3a92ba8d3f82df"
+      },
+      "text": "お弁当、温めてもらえますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-01.p2.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-01.p3",
+      "source": {
+        "path": "final-mix-v1/mix/konbini-01-p3.mp3",
+        "sha256": "57b6a2b487321bea97d76a41adbbcfaef7690b753c0eb6b81e601a17c636f982"
+      },
+      "text": "これ、レンジお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-01.p3.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-01.response",
+      "source": {
+        "path": "assets/audio-v3/konbini-01-reply.mp3",
+        "sha256": "73155473a510e0c0acef945aa4209f5e72a05bb7cde573cd407c3f3912d6d1bc"
+      },
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "working_file": "konbini-cashier-shift.konbini-01.response.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-02.p1",
+      "source": {
+        "path": "assets/audio-v3/konbini-02-p1.mp3",
+        "sha256": "6668c44bc488caf7f6a7633a0c04186e8fa7e2c52e006b58b92863062904a359"
+      },
+      "text": "袋いらないです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-02.p1.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-02.p2",
+      "source": {
+        "path": "assets/audio-v3/konbini-02-p2.mp3",
+        "sha256": "8300b7ff86c71e7af7634e4299040eecef7ffd29d448c2ec467db0a5d8b2cca6"
+      },
+      "text": "袋は要りません。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-02.p2.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-02.p3",
+      "source": {
+        "path": "final-mix-v1/mix/konbini-02-p3.mp3",
+        "sha256": "dfde4e67a4584abdca85efef9f9dfbeca308ac23973b32f094b46036f0ec957d"
+      },
+      "text": "袋なしでお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-02.p3.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-02.response",
+      "source": {
+        "path": "assets/audio-v3/konbini-02-reply.mp3",
+        "sha256": "e71b5e59426ccc424efd4804dd9aa46fbbf8644e865408b509b07433026d13d7"
+      },
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "working_file": "konbini-cashier-shift.konbini-02.response.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-03.p1",
+      "source": {
+        "path": "assets/audio-v3/konbini-03-p1.mp3",
+        "sha256": "5633c786707b04e9b658bea093983ab7da257981ac2fdbf49da1a8b3e061677b"
+      },
+      "text": "タバコの12番を一つください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-03.p1.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-03.p2",
+      "source": {
+        "path": "assets/audio-v3/konbini-03-p2.mp3",
+        "sha256": "58ff8121d3b81fef7b009c2cb436d1535e66ac5c613344746aacfa9902e53d85"
+      },
+      "text": "12番のたばこを一つお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-03.p2.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-03.p3",
+      "source": {
+        "path": "final-mix-v1/mix/konbini-03-p3.mp3",
+        "sha256": "ad4378a8cc7b3a2a606a947c330a70595680557260396c0f9e9c6a4e2f732416"
+      },
+      "text": "たばこ、12番を一つください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-03.p3.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-03.response",
+      "source": {
+        "path": "assets/audio-v3/konbini-03-reply.mp3",
+        "sha256": "f55fb11023f92864c765b4960adc53c25bae4ee5e6a9b265f595010a2f4854d3"
+      },
+      "text": "12番ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "working_file": "konbini-cashier-shift.konbini-03.response.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-04.p1",
+      "source": {
+        "path": "assets/audio-v3/konbini-04-p1.mp3",
+        "sha256": "70eb52f59e92db6695894d546af26b855d9f799ced3b2e20093f3de5ddeafa5a"
+      },
+      "text": "荷物を送りたいです。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-04.p1.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-04.p2",
+      "source": {
+        "path": "assets/audio-v3/konbini-04-p2.mp3",
+        "sha256": "a1e3eb1bc50ddd29c0c26fcd34cd38a704ff754cfcc26ecf183f13e2e95fd385"
+      },
+      "text": "宅配便を送りたいんですが。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-04.p2.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-04.p3",
+      "source": {
+        "path": "final-mix-v1/mix/konbini-04-p3.mp3",
+        "sha256": "03948752844ef3d1b4e11096d319abe04ac6e7d466875fa09cc49868bbc6770c"
+      },
+      "text": "この荷物、発送をお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-04.p3.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-04.response",
+      "source": {
+        "path": "assets/audio-v3/konbini-04-reply.mp3",
+        "sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4"
+      },
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "working_file": "konbini-cashier-shift.konbini-04.response.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-05.p1",
+      "source": {
+        "path": "assets/audio-v3/konbini-05-p1.mp3",
+        "sha256": "1b1fa48067f25bc92cf0511642585c0eadd9a6bd03a1c45c7049b8b9d699b727"
+      },
+      "text": "お箸、二膳ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-05.p1.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-05.p2",
+      "source": {
+        "path": "assets/audio-v3/konbini-05-p2.mp3",
+        "sha256": "ed7ad6f352863b93dad4ce60405eb693af636024281351a8b25840b12d606bd3"
+      },
+      "text": "お箸を二膳お願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-05.p2.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-05.p3",
+      "source": {
+        "path": "final-mix-v1/mix/konbini-05-p3.mp3",
+        "sha256": "8f57d5e2224db0c742baedbb7507a92e4c6cf7a60579ec3de4a08b6e7804f97c"
+      },
+      "text": "お箸を二膳もらえますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-05.p3.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-05.response",
+      "source": {
+        "path": "assets/audio-v3/konbini-05-reply.mp3",
+        "sha256": "30f7a6a4d53813776dfeb825daad92a0e4a2e27b2acd6a5b91084c9f60dda874"
+      },
+      "text": "二膳ですね。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "working_file": "konbini-cashier-shift.konbini-05.response.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-06.p1",
+      "source": {
+        "path": "assets/audio-v3/konbini-06-p1.mp3",
+        "sha256": "ebe67e2b9085e8334aef5147c66b070ef7427a2c10934f8177eaf1ff109c4fbc"
+      },
+      "text": "カードで払います。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-06.p1.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-06.p2",
+      "source": {
+        "path": "assets/audio-v3/konbini-06-p2.mp3",
+        "sha256": "13a34431071b46cb359d14d560de9528ed6f54e8e554c2c1b452de5b32c0d785"
+      },
+      "text": "カード払いでお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-06.p2.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-06.p3",
+      "source": {
+        "path": "final-mix-v1/mix/konbini-06-p3.mp3",
+        "sha256": "c25218bf54738f374ce1f0c7ff414e9eefe83dd549c487c41097dbc47da21212"
+      },
+      "text": "支払いはカードで。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "source_speaker": "customer",
+      "working_file": "konbini-cashier-shift.konbini-06.p3.mp3"
+    },
+    {
+      "id": "konbini-cashier-shift.konbini-06.response",
+      "source": {
+        "path": "assets/audio-v3/konbini-06-reply.mp3",
+        "sha256": "fec27dd31a253295ce6a4135c18432bc03b6e7941ec26661f0c0e0370ba12c76"
+      },
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "working_file": "konbini-cashier-shift.konbini-06.response.mp3"
+    }
+  ]
+}

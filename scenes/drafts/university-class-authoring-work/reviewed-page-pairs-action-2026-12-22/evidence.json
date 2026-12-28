@@ -1,0 +1,41 @@
+{
+  "scene_before_sha256": "55f5a90a9532188806a75bb23ddd2c6aabb40a919a6cdcbba0bded4146330f53",
+  "scene_after_sha256": "80f180642ab17bfe0344813b5375c70c3e5ad8fb4b0ab75eadb3ee7d712cab5c",
+  "sidecar_sha256": "a59fed604146ae68779e1e4a5385186e7c826fb30413d94ce92ef6487c62ba87",
+  "readme_before_sha256": "6cf3056b3629cb6966cbbf8e380ad5465f886ead5e1c68a5047e25cd883a1091",
+  "rows": [
+    {
+      "question_id": "university-class.page",
+      "receipt_version": "dd5ea9d377b1f556d5f6ff8733630519af453f5c69a940926cb9aa392e3486c9",
+      "source_response": "打開第十二頁",
+      "choice_id": "a",
+      "action": {
+        "en": "Open page twelve",
+        "zh-Hans": "打开第十二页",
+        "zh-Hant": "翻開第十二頁"
+      }
+    },
+    {
+      "question_id": "university-class.pairs",
+      "receipt_version": "18d5081a216c527d399c5d2df3506897fc72c1ca4087741048dca3e6788a6cb9",
+      "source_response": "兩人組隊",
+      "choice_id": "a",
+      "action": {
+        "en": "Work in pairs",
+        "zh-Hans": "两人一组",
+        "zh-Hant": "兩人一組"
+      }
+    }
+  ],
+  "scope": "reviewed choice wording as answer-revealed action, not literal spoken response or real-world completion; UI/accessibility/blind test pending",
+  "original_receipt_sha256": "eaded8975e966162e02ef19b55d88066d054f039a7e53eceda37a8a808f61fb4",
+  "validator_results": {
+    "version": "e45ca7b91c056863cf03990b95619d5fc88a4544",
+    "file_sha256": "f1a9eab227959eea323fdc691dbbb457b3836357b2d281e63b12c88e5c5face2",
+    "format_only": true,
+    "before_exit": 1,
+    "after_exit": 1,
+    "before_diagnostics": 19,
+    "after_diagnostics": 17
+  }
+}

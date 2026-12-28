@@ -1,0 +1,68 @@
+{
+  "scene": "resort-housekeeping-shift",
+  "scope": "response audio/voice only; no listening, playback or acceptance implied",
+  "scene_sha256_before": "df6e4d260700f67baa2466f3f0340966f85483023ad4defab8542adefbb27314",
+  "scene_sha256_after": "73b86a58aa844e6ddff15443e7c6eef0b904c7fe12030eec0502de1fe76034b8",
+  "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-jp-wh-01/audio-draft-v4-manifest.json",
+  "manifest_sha256": "78b8511647b71b00341f9c3580a9fc9a0e2f475fd021b173d18fd6b0c48806e0",
+  "selected_evidence_sha256": "90f5f36b3b0208c7d58cdeaf3a8cd688ed446ff11dbdabd51287d987c6be1c4d",
+  "validator_before_exit": 1,
+  "validator_after_exit": 1,
+  "reverse_response_rebind_equal": true,
+  "entries": [
+    {
+      "question_id": "resort-housekeeping-shift.checkout",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "selection_pointer": "/clips/3",
+      "manifest_pointer": "/jobs/111",
+      "audio": "resort-housekeeping-shift.checkout.response.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.stayover",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "selection_pointer": "/clips/7",
+      "manifest_pointer": "/jobs/115",
+      "audio": "resort-housekeeping-shift.stayover.response.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.supplies",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "b98ad9ad16bb889060e67e32537cddf3bf80f30d9bf90e6b63fac38c5c556d75",
+      "selection_pointer": "/clips/11",
+      "manifest_pointer": "/jobs/119",
+      "audio": "resort-housekeeping-shift.supplies.response.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.futon",
+      "text": "分かりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "d1bd05bbf3c69cede5813d595564b8334df05056c1b58782faeee6f16b0d5832",
+      "selection_pointer": "/clips/15",
+      "manifest_pointer": "/jobs/123",
+      "audio": "resort-housekeeping-shift.futon.response.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.towel",
+      "text": "かしこまりました。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "7a52d3224b6ad11a984ee4dfee397af66a2c3d9cf22c831fb47723e6459c95e4",
+      "selection_pointer": "/clips/19",
+      "manifest_pointer": "/jobs/127",
+      "audio": "resort-housekeeping-shift.towel.response.mp3"
+    },
+    {
+      "question_id": "resort-housekeeping-shift.bath",
+      "text": "二十三時までです。",
+      "voice": "ja-JP-Chirp3-HD-Orus",
+      "sha256": "6767c0c472636682ca7d30b6bd816279681c683cb823f5e0f361f5a6d9294d03",
+      "selection_pointer": "/clips/23",
+      "manifest_pointer": "/jobs/131",
+      "audio": "resort-housekeeping-shift.bath.response.mp3"
+    }
+  ]
+}

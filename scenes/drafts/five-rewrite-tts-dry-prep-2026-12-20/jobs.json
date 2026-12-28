@@ -1,0 +1,71 @@
+{
+  "version": "five-rewrite-dry-v1",
+  "status": "draft; no audio created or accepted",
+  "jobs": [
+    {
+      "source_path": "scenes/drafts/bank-account-opening-authoring-work/scene-working.json",
+      "source_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55",
+      "scene_id": "bank-account-opening",
+      "question_id": "bank-account-opening.purpose",
+      "phrasing_index": 1,
+      "draft_id": "bank-account-opening.purpose.draft-new-0d07b7517296",
+      "text": "この口座をどのように使う予定ですか。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.0,
+      "requires_mix": false
+    },
+    {
+      "source_path": "scenes/drafts/clinic-reception-authoring-work/scene-working.json",
+      "source_sha256": "eaa4eb6fdc44982a309766a00d6e1c7cd1952dbb7d2e4c2b2ab4f1e6c921ff42",
+      "scene_id": "clinic-reception",
+      "question_id": "clinic-reception.wait",
+      "phrasing_index": 2,
+      "draft_id": "clinic-reception.wait.draft-new-1d1fd0bca17a",
+      "text": "お名前をお呼びするまで、こちらでお待ちください。",
+      "locale": "ja-JP",
+      "voice_candidate": "ja-JP-Chirp3-HD-Kore",
+      "requested_rate": 1.25,
+      "requires_mix": true
+    },
+    {
+      "source_path": "scenes/drafts/au-onboarding-paperwork-authoring-work/scene-working.json",
+      "source_sha256": "3340f10d6974f53a69993eea4d8ff70a47b6707c77184c2a00d217a4a9a66ca6",
+      "scene_id": "au-onboarding-paperwork",
+      "question_id": "au-onboarding-paperwork.super",
+      "phrasing_index": 2,
+      "draft_id": "au-onboarding-paperwork.super.draft-new-228e92cf37b1",
+      "text": "Have you already got a super fund?",
+      "locale": "en-AU",
+      "voice_candidate": "en-AU-Chirp3-HD-Orus",
+      "requested_rate": 1.25,
+      "requires_mix": true
+    },
+    {
+      "source_path": "scenes/drafts/au-gp-reception-authoring-work/scene-working.json",
+      "source_sha256": "10dfcc559e6ecb6ad1379da4d436440b797392ff11c36e8ac1eb0c7fc63d7edc",
+      "scene_id": "au-gp-reception",
+      "question_id": "au-gp-reception.fees",
+      "phrasing_index": 2,
+      "draft_id": "au-gp-reception.fees.draft-new-91f25bbc468f",
+      "text": "The fee is eighty dollars. Pay here first, then claim with your OSHC insurer.",
+      "locale": "en-AU",
+      "voice_candidate": "en-AU-Chirp3-HD-Orus",
+      "requested_rate": 1.25,
+      "requires_mix": true
+    },
+    {
+      "source_path": "scenes/drafts/au-share-house-inspection-authoring-work/scene-working.json",
+      "source_sha256": "5c9bfdc2675ebccd72e7756c734b34540294aa2a84e7771982b1c50384ccdf4a",
+      "scene_id": "au-share-house-inspection",
+      "question_id": "au-share-house-inspection.residents",
+      "phrasing_index": 2,
+      "draft_id": "au-share-house-inspection.residents.draft-new-583293f995dc",
+      "text": "Two other people live in this house.",
+      "locale": "en-AU",
+      "voice_candidate": "en-AU-Chirp3-HD-Orus",
+      "requested_rate": 1.25,
+      "requires_mix": true
+    }
+  ]
+}

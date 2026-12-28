@@ -1,0 +1,791 @@
+{
+  "status": "authoring_only_pending_independent_review_not_publishable",
+  "before_scene_sha256": "2846cc6b6f48ca3482297675b6b3c9a59ab73393e52905eae7ecdc096ca190fd",
+  "after_scene_sha256": "7f2d5c625385c50930e87f6cfb0b2820023c7e1a1cff5a7998e8a5eb73714128",
+  "before_sidecar_sha256": "3a87b6a5d5602e2bc1d885ce1a85c9a2390080edfffc0766ba040bb0b97ce1e7",
+  "before_readme_sha256": "92c758628c4dd2bfafdaf3012344d6b800af91dd1b60deb5543ddcc7ab61a886",
+  "source_files_sha256": {
+    "delivery.json": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+    "selection.json": "43a0cdb2e5d1d83d006d377bafaa0bdb44dd5a699feddc7ddb339d633e9e4c21",
+    "audio-v3.json": "41686fff823cb208826684fc212a5eaad750df19b66248155ffa0ae6a430ea2f",
+    "kana.json": "63c7ce0c73e757cc06df59e9b85279658e2ecf87ee1812b1e2a2106a1eeccc8c",
+    "mix.json": "d6e235bc6f26af82043bd5495a5d8a9baacaf4e06b21f036bc2ab86cf5f9d8c0",
+    "validator-e2272e6.mjs": "02ad8966564292f6b92490cfb8db82a376da37139051d37702125e1b9fcefab6"
+  },
+  "receipt_path": "scenes/drafts/portable-review-receipts-2026-12-17/1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6.json",
+  "receipt_sha256": "1295bbd3bafc52f40efa287b2f19369e398ec6fda2d72b2e422ff3c6d17331f6",
+  "audio_evidence_sha256": "f5727b43f09f270bcd985274a755233b149408a259aedc63f3a28c2add0799a4",
+  "all_prior_audio_sha256": {
+    "310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88.mp3": "310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88",
+    "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b.mp3": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+    "cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d.mp3": "cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d",
+    "ward-office-move-in.move-01.response.mp3": "cad75c42d2e2c37d01777fc7bcb209e9c812c44ab5614b9bfbff3f2e066b581d",
+    "ward-office-move-in.move-06.response.mp3": "2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1",
+    "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c.mp3": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+    "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465.mp3": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465",
+    "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f.mp3": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+    "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84.mp3": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+    "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd.mp3": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd",
+    "ward-office-move-in.move-02.draft-p2.mp3": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+    "ward-office-move-in.move-05.draft-p2.mp3": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d",
+    "ward-office-move-in.move-05.draft-p3.mp3": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+    "ward-office-move-in.move-02.draft-p3.mp3": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+    "ward-office-move-in.move-02.draft-p1.mp3": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+    "ward-office-move-in.move-05.draft-p1.mp3": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0",
+    "ward-office-move-in.move-03.draft-p3.mp3": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+    "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00.mp3": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00",
+    "ward-office-move-in.move-04.draft-p3.mp3": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+    "ward-office-move-in.move-04.draft-p2.mp3": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c",
+    "d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2.mp3": "d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2",
+    "ward-office-move-in.move-03.draft-p2.mp3": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1",
+    "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763.mp3": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763",
+    "ward-office-move-in.move-04.draft-p1.mp3": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3",
+    "ward-office-move-in.move-03.draft-p1.mp3": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465",
+    "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8.mp3": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+    "ward-office-move-in.move-06.draft-p3.mp3": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+    "ward-office-move-in.move-01.draft-p3.mp3": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+    "ward-office-move-in.move-01.draft-p2.mp3": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763",
+    "ward-office-move-in.move-06.draft-p2.mp3": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00",
+    "ward-office-move-in.move-01.draft-p1.mp3": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a",
+    "ward-office-move-in.move-06.draft-p1.mp3": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd",
+    "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d.mp3": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d",
+    "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c.mp3": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c",
+    "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a.mp3": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a",
+    "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f.mp3": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+    "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd.mp3": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+    "2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1.mp3": "2becfc8542e66d80edcb587710633f98982c673001db9a490bebf52cccc14ca1",
+    "e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7.mp3": "e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7",
+    "ward-office-move-in.move-02.response.mp3": "e97e3183ad3313f8d1db0f104f807af3ed14f3b2aeda61448ab8aa3984aecfa7",
+    "ward-office-move-in.move-05.response.mp3": "310f137b100097e45afbbff0a0a3112b3467fd813cbf43df3ab478c9d9160c88",
+    "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0.mp3": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0",
+    "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1.mp3": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1",
+    "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf.mp3": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+    "ward-office-move-in.move-04.response.mp3": "d845f306358af771e76b1ed308695e684cf8598e2169429263e79cc7d6f1c4f2",
+    "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3.mp3": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3"
+  },
+  "changes": [
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "phrasing_id": "ward-office-move-in.move-01.draft-p1",
+      "text": "転入のお手続きですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a",
+      "delivery_variant_id": "ward-office-move-in.move-01.p1",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-01.p1.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-01-p1",
+        "question": "move-01",
+        "text": "転入のお手続きですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-01-p1.mp3",
+        "sha256": "2c9fa4b5458cfbe8fa575e565185afd8e5e428fcb68e6d93888db3b79f2d1e2a",
+        "duration_seconds": 2.016
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-01",
+        "version_sha256": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:36.907Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "phrasing_id": "ward-office-move-in.move-01.draft-p2",
+      "text": "新宿区への転入届ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763",
+      "delivery_variant_id": "ward-office-move-in.move-01.p2",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-01.p2.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-01-p2",
+        "question": "move-01",
+        "text": "新宿区への転入届ですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-01-p2.mp3",
+        "sha256": "104b5d579d7291223c44bf918b2fc69ba8a9a54f8bd27384a09591dbfceb4763",
+        "duration_seconds": 2.856
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-01",
+        "version_sha256": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:36.907Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-01",
+      "phrasing_id": "ward-office-move-in.move-01.draft-p3",
+      "text": "転入の届け出でよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+      "delivery_variant_id": "ward-office-move-in.move-01.p3",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-01.p3.mp3",
+      "source_kind": "existing_mix",
+      "source_record": {
+        "question_id": "move-01",
+        "media_id": "ward-office-move-in.move-01.p3.mp3",
+        "voice_text": "転入の届け出でよろしいですか。",
+        "voice_file": "fast-audio-revision/move-01-fast.mp3",
+        "voice_sha256": "a7763be550e91b7a090e39bf8444b6f784cf4225a9e08f26d03141de058faf7f",
+        "scene": "move",
+        "bed_file": "beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "voice_rms": 0.07917186698465355,
+        "bed_gain": 0.14494906054682574,
+        "pre_mix_voice_to_bed_db": 22.0,
+        "master_gain": 1,
+        "voice_duration_samples": 113154,
+        "lead_samples": 14400,
+        "tail_samples": 14400,
+        "output": "mix/move-01-p3.mp3",
+        "output_sha256": "66bcff8fd3442bd48529286fa43e70481ec540e2b8cfbf68a35ad26098131d84",
+        "output_duration_samples": 141954,
+        "true_peak_dbtp": -6.4,
+        "listening": "waived_by_user_not_performed"
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-01",
+        "version_sha256": "e161fb3e62502a281b1bd4b586e580c2bf4982cb38d2aadcad8f4a1ca4faee12",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:36.907Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "phrasing_id": "ward-office-move-in.move-02.draft-p1",
+      "text": "在留カードを見せてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+      "delivery_variant_id": "ward-office-move-in.move-02.p1",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-02.p1.mp3",
+      "source_kind": "kana-dry",
+      "source_record": {
+        "id": "move-02-p1",
+        "display_text": "在留カードを見せてください。",
+        "synthesis_text": "ざいりゅうカードを見せてください。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "requested_speaking_rate": 1.0,
+        "file": "move-02-p1-kana-dry.mp3",
+        "sha256": "40683311305ae738789761f7b2c023b12b0563b54ed7e215f9c7be6faca65abf",
+        "duration_seconds": 2.496,
+        "ambience": false
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-02",
+        "version_sha256": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:58.323Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "phrasing_id": "ward-office-move-in.move-02.draft-p2",
+      "text": "在留カードをお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+      "delivery_variant_id": "ward-office-move-in.move-02.p2",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-02.p2.mp3",
+      "source_kind": "kana-dry",
+      "source_record": {
+        "id": "move-02-p2",
+        "display_text": "在留カードをお願いします。",
+        "synthesis_text": "ざいりゅうカードをお願いします。",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "requested_speaking_rate": 1.0,
+        "file": "move-02-p2-kana-dry.mp3",
+        "sha256": "4e43dae38311115e94ab288189f48ec6e6ef828c350d1dbb32d277b05952d0b8",
+        "duration_seconds": 1.728,
+        "ambience": false
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-02",
+        "version_sha256": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:58.323Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-02",
+      "phrasing_id": "ward-office-move-in.move-02.draft-p3",
+      "text": "在留カードをお預かりできますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+      "delivery_variant_id": "ward-office-move-in.move-02.p3",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-02.p3.mp3",
+      "source_kind": "existing_mix",
+      "source_record": {
+        "question_id": "move-02",
+        "media_id": "ward-office-move-in.move-02.p3.mp3",
+        "voice_text": "在留カードをお預かりできますか。",
+        "voice_file": "fast-audio-revision/move-02-fast.mp3",
+        "voice_sha256": "1af263bb6c6982361f73fdbcf544baedf0683d5a5c51e64b7df15e51e4b15bf7",
+        "scene": "move",
+        "bed_file": "beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "voice_rms": 0.07796257420883634,
+        "bed_gain": 0.1425877776297934,
+        "pre_mix_voice_to_bed_db": 22.0,
+        "master_gain": 1,
+        "voice_duration_samples": 93994,
+        "lead_samples": 14400,
+        "tail_samples": 14400,
+        "output": "mix/move-02-p3.mp3",
+        "output_sha256": "83df02e3485ebfb8316b0bf53988ed1590f96c31e347cfd74a2ca68b1a3a381c",
+        "output_duration_samples": 122794,
+        "true_peak_dbtp": -3.1,
+        "listening": "waived_by_user_not_performed"
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-02",
+        "version_sha256": "5700164bc88a806eab11241609ff9c6c29093e89057c5229878ae336d1883328",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:10:58.323Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "phrasing_id": "ward-office-move-in.move-03.draft-p1",
+      "text": "新しい住所をこちらに書いてください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465",
+      "delivery_variant_id": "ward-office-move-in.move-03.p1",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-03.p1.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-03-p1",
+        "question": "move-03",
+        "text": "新しい住所をこちらに書いてください。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-03-p1.mp3",
+        "sha256": "83b99ca58da05b0cb9a551764d3fe4d9ef528d2865d3ed22cf884cc192075465",
+        "duration_seconds": 3.096
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-03",
+        "version_sha256": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:10.889Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "phrasing_id": "ward-office-move-in.move-03.draft-p2",
+      "text": "こちらに新住所をご記入ください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1",
+      "delivery_variant_id": "ward-office-move-in.move-03.p2",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-03.p2.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-03-p2",
+        "question": "move-03",
+        "text": "こちらに新住所をご記入ください。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-03-p2.mp3",
+        "sha256": "332794798a7cf2e97a35827ad14e779d5c219cdb3da405a57c1da8b2c45ccef1",
+        "duration_seconds": 3.384
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-03",
+        "version_sha256": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:10.889Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-03",
+      "phrasing_id": "ward-office-move-in.move-03.draft-p3",
+      "text": "新しいご住所をここにお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+      "delivery_variant_id": "ward-office-move-in.move-03.p3",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-03.p3.mp3",
+      "source_kind": "existing_mix",
+      "source_record": {
+        "question_id": "move-03",
+        "media_id": "ward-office-move-in.move-03.p3.mp3",
+        "voice_text": "新しいご住所をここにお願いします。",
+        "voice_file": "fast-audio-revision/move-03-fast.mp3",
+        "voice_sha256": "d17ecdff539f21368bb8610280578476a8ee4c309cf6c054614509bfcacc67bb",
+        "scene": "move",
+        "bed_file": "beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "voice_rms": 0.07216554537636621,
+        "bed_gain": 0.1323736778850837,
+        "pre_mix_voice_to_bed_db": 22.0,
+        "master_gain": 1,
+        "voice_duration_samples": 105452,
+        "lead_samples": 14400,
+        "tail_samples": 14400,
+        "output": "mix/move-03-p3.mp3",
+        "output_sha256": "65f7c0a9f00ad83841954f837c321dd35a3617be1aac9369a7465cea430e08bd",
+        "output_duration_samples": 134252,
+        "true_peak_dbtp": -6.3,
+        "listening": "waived_by_user_not_performed"
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-03",
+        "version_sha256": "bea2048638b9dac26d2a1f2ea9702ca134a5c091e1f04d0062de18eb459ff795",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:10.889Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "phrasing_id": "ward-office-move-in.move-04.draft-p1",
+      "text": "世帯主はご本人ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3",
+      "delivery_variant_id": "ward-office-move-in.move-04.p1",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-04.p1.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-04-p1",
+        "question": "move-04",
+        "text": "世帯主はご本人ですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-04-p1.mp3",
+        "sha256": "3b293dde61ebb0f5cf0d09953c5c20e166f5497a90757648a5ba6a116d1766e3",
+        "duration_seconds": 2.328
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-04",
+        "version_sha256": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:15.957Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "phrasing_id": "ward-office-move-in.move-04.draft-p2",
+      "text": "世帯主はあなたご自身ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c",
+      "delivery_variant_id": "ward-office-move-in.move-04.p2",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-04.p2.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-04-p2",
+        "question": "move-04",
+        "text": "世帯主はあなたご自身ですか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-04-p2.mp3",
+        "sha256": "2f9fc9ef2ed9ba28e0b3f9a210859c2656a885d953517c4de192d3767b19e47c",
+        "duration_seconds": 2.904
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-04",
+        "version_sha256": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:15.957Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-04",
+      "phrasing_id": "ward-office-move-in.move-04.draft-p3",
+      "text": "ご本人が世帯主でよろしいですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+      "delivery_variant_id": "ward-office-move-in.move-04.p3",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-04.p3.mp3",
+      "source_kind": "existing_mix",
+      "source_record": {
+        "question_id": "move-04",
+        "media_id": "ward-office-move-in.move-04.p3.mp3",
+        "voice_text": "ご本人が世帯主でよろしいですか。",
+        "voice_file": "fast-audio-revision/move-04-fast.mp3",
+        "voice_sha256": "606a1d9113df659f4b8816f91fd84ca2d161206253fea8fe5682bd9f05770c51",
+        "scene": "move",
+        "bed_file": "beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "voice_rms": 0.07897207303669357,
+        "bed_gain": 0.14430977829800062,
+        "pre_mix_voice_to_bed_db": 22.0,
+        "master_gain": 1,
+        "voice_duration_samples": 95916,
+        "lead_samples": 14400,
+        "tail_samples": 14400,
+        "output": "mix/move-04-p3.mp3",
+        "output_sha256": "5fa7068a49c72c0f6f25cd12ef85f02a876c4fb7cd8a51ddb6312abeac79762f",
+        "output_duration_samples": 124716,
+        "true_peak_dbtp": -6.6,
+        "listening": "waived_by_user_not_performed"
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-04",
+        "version_sha256": "4e06e12e709cd8f11a6aba76a39bcbdc6c48cf2b36a87f304886ebabff92d693",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:15.957Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "phrasing_id": "ward-office-move-in.move-05.draft-p1",
+      "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0",
+      "delivery_variant_id": "ward-office-move-in.move-05.p1",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-05.p1.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-05-p1",
+        "question": "move-05",
+        "text": "国民健康保険のお手続きは、あちらの窓口でお願いします。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-05-p1.mp3",
+        "sha256": "07ece92a773a0fcfa62cd932e1da9b3d712a5982779f17d13c323c49a2bd56e0",
+        "duration_seconds": 4.584
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-05",
+        "version_sha256": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:26.023Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "phrasing_id": "ward-office-move-in.move-05.draft-p2",
+      "text": "国保の手続きは、あちらの窓口へどうぞ。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d",
+      "delivery_variant_id": "ward-office-move-in.move-05.p2",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-05.p2.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-05-p2",
+        "question": "move-05",
+        "text": "国保の手続きは、あちらの窓口へどうぞ。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-05-p2.mp3",
+        "sha256": "7830f328e0c32c4c34e4702d3563aafca51165ee3bfcc9a9bc04d7dc3389c66d",
+        "duration_seconds": 3.288
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-05",
+        "version_sha256": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:26.023Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-05",
+      "phrasing_id": "ward-office-move-in.move-05.draft-p3",
+      "text": "国民健康保険については、あちらでお手続きください。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+      "delivery_variant_id": "ward-office-move-in.move-05.p3",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-05.p3.mp3",
+      "source_kind": "existing_mix",
+      "source_record": {
+        "question_id": "move-05",
+        "media_id": "ward-office-move-in.move-05.p3.mp3",
+        "voice_text": "国民健康保険については、あちらでお手続きください。",
+        "voice_file": "fast-audio-revision/move-05-fast.mp3",
+        "voice_sha256": "590c4235ae9c813c36288664bafebb34dd45eed14b68bf6423b21f0b27f658c9",
+        "scene": "move",
+        "bed_file": "beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "voice_rms": 0.08741992679418309,
+        "bed_gain": 0.16026322184657582,
+        "pre_mix_voice_to_bed_db": 22.0,
+        "master_gain": 0.9487245055480478,
+        "voice_duration_samples": 156414,
+        "lead_samples": 14400,
+        "tail_samples": 14400,
+        "output": "mix/move-05-p3.mp3",
+        "output_sha256": "5407950c2bb62a77cefcb244f480f8385ba806d6c6c09f5f70378d453b6b618f",
+        "output_duration_samples": 185214,
+        "true_peak_dbtp": -2.8,
+        "listening": "waived_by_user_not_performed"
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-05",
+        "version_sha256": "9b2ff70ee64543643a9022caa6574bb7b44b9536c5be6162c72a1d8c7a53e570",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:26.023Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "phrasing_id": "ward-office-move-in.move-06.draft-p1",
+      "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd",
+      "delivery_variant_id": "ward-office-move-in.move-06.p1",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-06.p1.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-06-p1",
+        "question": "move-06",
+        "text": "マイナンバーカードの申請について説明をお聞きになりますか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-06-p1.mp3",
+        "sha256": "a5b1f94cced2cbcf53b37dd722727a9f1ce7ccfc798412f9c281303b97a9a8fd",
+        "duration_seconds": 3.984
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-06",
+        "version_sha256": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:32.406Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "phrasing_id": "ward-office-move-in.move-06.draft-p2",
+      "text": "マイナンバーカードの申請方法をご案内しましょうか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00",
+      "delivery_variant_id": "ward-office-move-in.move-06.p2",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-06.p2.mp3",
+      "source_kind": "audio-v3",
+      "source_record": {
+        "id": "move-06-p2",
+        "question": "move-06",
+        "text": "マイナンバーカードの申請方法をご案内しましょうか。",
+        "language": "ja-JP",
+        "voice": "ja-JP-Chirp3-HD-Aoede",
+        "rate": 1.0,
+        "ambience": false,
+        "kind": "phrasing",
+        "file": "audio-v3/move-06-p2.mp3",
+        "sha256": "779ad9fcd60f53e44a7a6bfc38f52d95e61e989dcab51d772e3a21ba6529bf00",
+        "duration_seconds": 3.936
+      },
+      "added_fields": [
+        "speaker",
+        "speed",
+        "ambience"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-06",
+        "version_sha256": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:32.406Z"
+      }
+    },
+    {
+      "question_id": "ward-office-move-in.move-06",
+      "phrasing_id": "ward-office-move-in.move-06.draft-p3",
+      "text": "マイナンバーカードの申請の説明は必要ですか。",
+      "voice": "ja-JP-Chirp3-HD-Aoede",
+      "audio_sha256": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+      "delivery_variant_id": "ward-office-move-in.move-06.p3",
+      "source_speaker": "區役所窗口",
+      "selection_media_id": "ward-office-move-in.move-06.p3.mp3",
+      "source_kind": "existing_mix",
+      "source_record": {
+        "question_id": "move-06",
+        "media_id": "ward-office-move-in.move-06.p3.mp3",
+        "voice_text": "マイナンバーカードの申請の説明は必要ですか。",
+        "voice_file": "fast-audio-revision/move-06-fast.mp3",
+        "voice_sha256": "f78c1fd45c8f534b40e7987afc028c1603b7394b7a3c8b609ae8714cafd9fc46",
+        "scene": "move",
+        "bed_file": "beds/move.wav",
+        "bed_sha256": "dc758f99156e9fab1a1700f718da66957a8e38ed7512c4cdc3b0ea2787935d89",
+        "voice_rms": 0.07403448912462286,
+        "bed_gain": 0.1355361615323547,
+        "pre_mix_voice_to_bed_db": 22.0,
+        "master_gain": 0.9709877552176789,
+        "voice_duration_samples": 144990,
+        "lead_samples": 14400,
+        "tail_samples": 14400,
+        "output": "mix/move-06-p3.mp3",
+        "output_sha256": "eee049e7385ab74e2c854b57231947cf18269f06f9513c747076da6333fd921b",
+        "output_duration_samples": 173790,
+        "true_peak_dbtp": -2.7,
+        "listening": "waived_by_user_not_performed"
+      },
+      "added_fields": [
+        "speaker"
+      ],
+      "receipt": {
+        "question_id": "ward-office-move-in.move-06",
+        "version_sha256": "0bbf77636b62d66672e106f812007b3ca9e732774980191c6bbc967db7610a3e",
+        "source_sha256": "c732081abcfe12565e9f48e830333562e0882fe29f27f87709aa615afd6da1c0",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T14:11:32.406Z"
+      }
+    }
+  ],
+  "validator": {
+    "before": {
+      "exit": 1,
+      "sha256": "4ef1f0474e0ca399c0fbf07e6edb80128d6f3591dba1f10b979b0377117b5494",
+      "errors": 59
+    },
+    "after": {
+      "exit": 1,
+      "sha256": "351f874fa6ff59b589960d09f3ef542daa752fd9d61b748d109659b9e4185f77",
+      "errors": 25
+    }
+  },
+  "limits": [
+    "original question decisions remain scoped to original versions, no automatic role/UI/audio acceptance",
+    "normal and ambience reflect source recording requests, not acoustic measurement",
+    "roles for move-02 and move-05 remain unassigned, no guessed pedagogical roles",
+    "user accepted later institutional wording and all choice IDs are preserved",
+    "rights, display timing, actual app and old progress remain pending"
+  ]
+}

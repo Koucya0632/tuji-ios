@@ -1,0 +1,12 @@
+exit 1
+first-shift.clockin: wordIds must be an array
+first-shift.uniform: wordIds must be an array
+first-shift.locker.p2: speaker must be one of clerk | staff | register | screen | lifeguard | customer | manager | supervisor | guest | tutor | headTenant | coworker | stationStaff | driver | announcement | teacher | seniorColleague, got undefined
+first-shift.locker.p2: speed must be one of normal | fast, got undefined
+first-shift.locker.p2: ambience must be true or false
+first-shift.locker: wordIds must be an array
+first-shift.break: wordIds must be an array
+first-shift.observe: wordIds must be an array
+first-shift.ask: wordIds must be an array
+first-shift.leaving: wordIds must be an array
+format-only: referenced audio files are not checked; not suitable for publication

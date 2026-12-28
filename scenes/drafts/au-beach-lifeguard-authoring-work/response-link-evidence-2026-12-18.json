@@ -1,0 +1,43 @@
+{
+  "releaseable": false,
+  "status": "pending_independent_review",
+  "before_sha256": "f5a625c2101c01060c35e652a9d24ddd8a8c8a7d957e0e5332f8ee227a7480b2",
+  "after_sha256": "408d78037ab7620fd4484ee68db5692ff818c56f86efa81da6b0478ab875d3de",
+  "native_candidate_sha256": "069e19b60f52d980f54b1477b9ec77c04465512c97485b4e20f75406f3936d2b",
+  "v2_manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+  "v1_manifest_sha256": "f4856579d0dee1c95443beab7a31caaa5eadb8ac536b31b4b24b04c8a870608c",
+  "audio_evidence_sha256": "32201e0c5760d7085212ab3d6cf28d82d8b623db983ba33b1badd24f43ab157a",
+  "entries": [
+    {
+      "id": "au-beach-lifeguard.between-flags.response.mp3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "2b62c2e391faec7967388e8163a64f93f47df0fef67b6ece9ab7de144a8da425"
+    },
+    {
+      "id": "au-beach-lifeguard.rip-warning.response.mp3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "827e259954ba9617138378048c0746932803b62373640f8fc9b449a0933bdbf3"
+    },
+    {
+      "id": "au-beach-lifeguard.closed.response.mp3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "f33751da5b6ea27cc2b138468448e8c3a93f887bdded23351a252d072bfa7a5e"
+    },
+    {
+      "id": "au-beach-lifeguard.help.response.mp3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "bbf850404ce4b87e7f839196538d77e55f676c6f29df29e481830424112f5624"
+    },
+    {
+      "id": "au-beach-lifeguard.return-flags.response.mp3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "7327215f4ff4371afcd3a3d550c291eeaa6b3976c9da1896b2ccff1ed5e3e405"
+    },
+    {
+      "id": "au-beach-lifeguard.safety-signs.response.mp3",
+      "voice": "en-AU-Chirp3-HD-Aoede",
+      "sha256": "af1a9854b9f0b415c1c7f226266be4cc4a12239f7b4630af2d252f2ac5a25611"
+    }
+  ],
+  "scope": "existing candidate only, no new listening, user acceptance, rights, safety timing, speaker mapping or App claim"
+}

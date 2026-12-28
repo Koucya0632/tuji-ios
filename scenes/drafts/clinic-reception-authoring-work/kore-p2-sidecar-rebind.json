@@ -1,0 +1,8 @@
+{
+  "scene_sha256": "0876074b2c47922ccaa067fd99977062da23bae063a59265c0866219d1adf2f2",
+  "prior_scene_sha256": "e05cc6503def8549e6b68c9ed36b2cd6b9d4eed2ebfe8d07a756a045e240fbbb",
+  "merge_evidence_sha256": "fcf8d3292e288203a533d42c5c8eb02c7e1b9645b2842b5a52eeb5176659ccba",
+  "prior_sidecar_sha256": "5b5638987084d54415502542b17d4a3d7948b4a00d396c987e5359d25faca5d1",
+  "reverse_proof": "逐筆以 merge evidence 的 prior_phrasing 取代本批 p2 後，逐 bytes 還原合流前工作稿。",
+  "scope": "僅用戶接受的 Kore p2；既有題前、答後、選項、詞條及其他已決不變；不延伸到超市 44 項、p3、權利、母語或 App。"
+}

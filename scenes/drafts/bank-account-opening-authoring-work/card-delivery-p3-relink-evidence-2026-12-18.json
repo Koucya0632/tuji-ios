@@ -1,0 +1,12 @@
+{
+  "releaseable": false,
+  "status": "candidate_unreviewed",
+  "before_sha256": "e87dcb6578cc894bdf357d5ad2e8e0f0f8b5f00414107bd344487d4016d3c2e6",
+  "after_sha256": "14bdc39b023bc454412ab49dfb14cbde80235d24c83b2fd3a6a99713b7ecf07c",
+  "manifest_sha256": "a127f7d095c7002da9226371c68c3a2a3e0958bcef72dd2080719c38b307fddb",
+  "source_draft_sha256": "d32a62414449c5b1062d966fcc0f3c71c6c38249b9b04ec0378b62abe51640cb",
+  "dry_sha256": "fea3768a22b8ffb7c8791e2dc4599d43ac009e41bf2d33835949ed10079b7b0a",
+  "mix_sha256": "bd5933bce8893447dfe090c1ef98dd88a03e22d13941b72c6ab892446a050a2a",
+  "processing": "atempo=1.25, 0.4s edge bed, synthetic filtered pink noise; not scene recording; no listening",
+  "limitations": "reviewer approval pending; no separate fast/bed file hash; waiver applicability unknown; no listening, rights or App validation; no expansion of prior accepted p2"
+}

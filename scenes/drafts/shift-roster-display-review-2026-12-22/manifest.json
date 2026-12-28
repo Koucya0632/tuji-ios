@@ -1,0 +1,27 @@
+{
+  "version": "shift-roster-display-review-2026-12-22-v1",
+  "question_id": "shift-requests.read-roster",
+  "source_review_version_sha256": "f764752b4ee80b5474075ade122065783f149225ae89a739ed4f853b907d1e39",
+  "images": {
+    "read-roster-screen1.svg": "4dcd877ce350fe83a8b549dfd4e5c910acccd0a2194ae53aa0707686679b2f91",
+    "read-roster-screen2.svg": "9bff311be5e3f1bee2a24f92a5e0b258a3a16e8962b4f16f99f94e58c0c77853",
+    "read-roster-screen3.svg": "e9132ff968cbcb2e62e66669b2577c5d77b2543221a7b738681a0f23fed04966"
+  },
+  "choice_order": [
+    [
+      "a",
+      "b",
+      "c"
+    ],
+    [
+      "c",
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "c",
+      "a"
+    ]
+  ]
+}

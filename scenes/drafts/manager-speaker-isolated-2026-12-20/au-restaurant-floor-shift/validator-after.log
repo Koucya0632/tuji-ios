@@ -1,0 +1,28 @@
+exit 1
+au-restaurant-floor-shift.party-size.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.party-size.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.party-size.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.party-size: wordIds must be an array
+au-restaurant-floor-shift.menu.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.menu.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.menu.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.ready.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.ready.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.ready.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.ready: wordIds must be an array
+au-restaurant-floor-shift.tap-water.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.tap-water.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.tap-water.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.tap-water: wordIds must be an array
+au-restaurant-floor-shift.split-bill.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.split-bill.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.split-bill.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.split-bill: wordIds must be an array
+au-restaurant-floor-shift.gluten.p1: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.gluten.p2: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.gluten.p3: speaker must be one of clerk | staff | register | screen, got undefined
+au-restaurant-floor-shift.gluten: wordIds must be an array
+au-restaurant-floor-shift.table-ready.p1: speaker must be one of clerk | staff | register | screen, got "manager"
+au-restaurant-floor-shift.table-ready.p2: speaker must be one of clerk | staff | register | screen, got "manager"
+au-restaurant-floor-shift.table-ready.p3: speaker must be one of clerk | staff | register | screen, got "manager"
+au-restaurant-floor-shift.table-ready: wordIds must be an array

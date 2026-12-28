@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 4,
+  "id": "au-phone-sim",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "working-holiday",
+      "travel"
+    ],
+    "primary": "student"
+  },
+  "access": "free",
+  "questions": [
+    {
+      "id": "au-phone-sim.plan",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構電信門市與店員對話。",
+        "zh-Hans": "你在虚构电信门店与店员对话。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问预付或月租",
+            "zh-Hant": "詢問預付或月租"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问实体卡或信用卡",
+            "zh-Hant": "詢問實體卡或信用卡"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问门店营业日",
+            "zh-Hant": "詢問門市營業日"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问预付或月租。",
+        "zh-Hant": "詢問預付或月租。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Would you like prepaid or a monthly plan?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.plan.p1",
+          "audio": "au-phone-sim.plan.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Are you after prepaid or a monthly plan?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.plan.p2",
+          "audio": "au-phone-sim.plan.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Do you want a prepaid plan or a monthly plan?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.plan.p3",
+          "audio": "au-phone-sim.plan.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Prepaid, please.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-phone-sim.plan.response.mp3"
+      }
+    },
+    {
+      "id": "au-phone-sim.data",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構電信門市與店員對話。",
+        "zh-Hans": "你在虚构电信门店与店员对话。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问需要多少流量",
+            "zh-Hant": "詢問需要多少數據"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问通话对象",
+            "zh-Hant": "詢問通話對象"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问手机品牌",
+            "zh-Hant": "詢問手機品牌"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "询问需要多少流量。",
+        "zh-Hant": "詢問需要多少數據。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "How much data do you need?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.data.p1",
+          "audio": "au-phone-sim.data.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "How much mobile data would you like?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.data.p2",
+          "audio": "au-phone-sim.data.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What amount of data are you after?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.data.p3",
+          "audio": "au-phone-sim.data.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Twenty gigabytes, please.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-phone-sim.data.response.mp3"
+      },
+      "wordIds": [
+        "mobile-data"
+      ],
+      "wordReveal": "afterResolution"
+    },
+    {
+      "id": "au-phone-sim.identity",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構電信門市與店員對話。",
+        "zh-Hans": "你在虚构电信门店与店员对话。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "出示身份证明",
+            "zh-Hant": "出示身分證明"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "出示租金收据",
+            "zh-Hant": "出示租金收據"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "出示医生处方",
+            "zh-Hant": "出示醫師處方"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "出示身份证明。",
+        "zh-Hant": "出示身分證明。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "May I see your ID, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.identity.p1",
+          "audio": "au-phone-sim.identity.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Could you show me some ID?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.identity.p2",
+          "audio": "au-phone-sim.identity.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I check your identification?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.identity.p3",
+          "audio": "au-phone-sim.identity.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Here’s my passport.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-phone-sim.identity.response.mp3"
+      }
+    },
+    {
+      "id": "au-phone-sim.number",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構電信門市與店員對話。",
+        "zh-Hans": "你在虚构电信门店与店员对话。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "询问是否沿用现有号码",
+            "zh-Hant": "詢問是否沿用現有號碼"
+          }
+        },
+        {
+          "correct": false,
+          "id": "b",
+          "text": {
+            "zh-Hans": "询问是否更改住址",
+            "zh-Hant": "詢問是否更改住址"
+          }
+        },
+        {
+          "correct": false,
+          "id": "c",
+          "text": {
+            "zh-Hans": "询问是否使用现金",
+            "zh-Hant": "詢問是否使用現金"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "对方问你要不要沿用现有号码；转号需要依运营商要求进行身份验证。",
+        "zh-Hant": "對方問你要不要沿用既有號碼；轉號需要依業者要求進行身分驗證。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Would you like to keep your current number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.number.p1",
+          "audio": "au-phone-sim.number.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Do you want to keep your existing number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.number.p2",
+          "audio": "au-phone-sim.number.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Would you like to bring your current number across?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.number.p3",
+          "audio": "au-phone-sim.number.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "I’d like a new number.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-phone-sim.number.response.mp3"
+      }
+    },
+    {
+      "id": "au-phone-sim.recharge",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "店員正說明這家虛構業者的預付服務。",
+        "zh-Hans": "店员正在说明这家虚构运营商的预付服务。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "可用 app 充值",
+            "zh-Hant": "可用 app 儲值"
+          }
+        },
+        {
+          "correct": false,
+          "id": "store-only",
+          "text": {
+            "zh-Hans": "只能到门店充值",
+            "zh-Hant": "只能到門市儲值"
+          }
+        },
+        {
+          "correct": false,
+          "id": "phone-only",
+          "text": {
+            "zh-Hans": "只能打电话充值",
+            "zh-Hant": "只能打電話儲值"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "可用 app 充值。",
+        "zh-Hant": "可用 app 儲值。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "You can recharge through our app.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.recharge.p1",
+          "audio": "au-phone-sim.recharge.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You can top up using our app.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.recharge.p2",
+          "audio": "au-phone-sim.recharge.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You can use our app to recharge.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.recharge.p3",
+          "audio": "au-phone-sim.recharge.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Okay, thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-phone-sim.recharge.response.mp3"
+      }
+    },
+    {
+      "id": "au-phone-sim.activation",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "本例已完成必要核身；店員接著說明。",
+        "zh-Hans": "本例已完成必要身份核验；店员接着说明。"
+      },
+      "choices": [
+        {
+          "correct": true,
+          "id": "a",
+          "text": {
+            "zh-Hans": "店员现在协助开通 SIM",
+            "zh-Hant": "店員現在協助開通 SIM"
+          }
+        },
+        {
+          "correct": false,
+          "id": "tomorrow",
+          "text": {
+            "zh-Hans": "店员明天才协助开通 SIM",
+            "zh-Hant": "店員明天才協助開通 SIM"
+          }
+        },
+        {
+          "correct": false,
+          "id": "self-activate",
+          "text": {
+            "zh-Hans": "需要自己开通 SIM",
+            "zh-Hant": "需要自己開通 SIM"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hans": "店员现在协助开通 SIM。",
+        "zh-Hant": "店員現在協助開通 SIM。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "I’ll activate the SIM for you now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.activation.p1",
+          "audio": "au-phone-sim.activation.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "I’ll activate your SIM now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.activation.p2",
+          "audio": "au-phone-sim.activation.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "I’m going to activate your SIM now.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "clerk",
+          "id": "au-phone-sim.activation.p3",
+          "audio": "au-phone-sim.activation.p3.mp3"
+        }
+      ],
+      "response": {
+        "text": "Thanks.",
+        "voice": "en-AU-Chirp3-HD-Orus",
+        "audio": "au-phone-sim.activation.response.mp3"
+      },
+      "wordIds": [
+        "sim-card"
+      ],
+      "wordReveal": "afterResolution"
+    }
+  ],
+  "title": {
+    "zh-Hant": "電信門市",
+    "zh-Hans": "电信营业厅"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以顧客身分，練習理解有關方案、流量與啟用的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关套餐、流量与启用的对话和提示。"
+  }
+}

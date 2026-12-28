@@ -1,0 +1,64 @@
+{
+  "releaseable": false,
+  "before_sha256": "3f003e2294fd77c85eacb24fe803b4b756b59cb9f598b6142c60bfc3a67b240a",
+  "after_sha256": "22abf6fc5c539d1809af46ce9cbdc2488f031e791c41144f194b77491ea80509",
+  "normalized_sha256": "96886f1553ec87354204c11ede155492a430b352dd295d3f3901f7f69127a6d1",
+  "audio_evidence_sha256": "58e0ca300a3f6b6cdae45658c4edd58eea738bf0fc3e96d63e75cccb35a6f2c7",
+  "entries": [
+    {
+      "id": "au-cafe-order.surcharge-pending.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-fee-v1/manifest.json",
+      "manifest_sha256": "2a3b2b7bd8e86f289a785fdf309f1dd652387b8f6d06e1b54e72b91b446763d3",
+      "dry_sha256": "131cf6f01ca7399db507575d8c9944500d1219c527de46947ef34b5bb1b7f3ea",
+      "fast_sha256": "ec79e6176d7664b3c5ed7379af19c5ddc5f0b72880417a8495e3014206feca87",
+      "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+      "mix_sha256": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf"
+    },
+    {
+      "id": "au-cafe-order.order.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "865869014712184d7fdf65c4660512fd8b526e7d0ec8b8d26487e5a4ab6feb1b",
+      "fast_sha256": "bdb716e8223dc4873c7d41f7dff0a7b1c0f8eec74a3bc01cbffeb2fd996a23c5",
+      "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+      "mix_sha256": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926"
+    },
+    {
+      "id": "au-cafe-order.size.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "be64b99ee66ef1c7d56a9c8cb8e95aa214ca93f54e790d4c5a6f844d86ea846a",
+      "fast_sha256": "4621e77bf6def17a4b4663659ee994bacb7ff950baa0332d3ecdd5bd2be01e7d",
+      "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+      "mix_sha256": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45"
+    },
+    {
+      "id": "au-cafe-order.milk.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "037a3185aea8db45de2116e38c16b12620db12d8a19289d2b542f76c0724d1ee",
+      "fast_sha256": "34c6fad6636c74aea7e8ced0f4a89778685f8ab74264a5e7b8ee66bb399551a3",
+      "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+      "mix_sha256": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509"
+    },
+    {
+      "id": "au-cafe-order.takeaway.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "855fe2bf8882a43bd8be940fa54dacb9d96113ac95441e08393e3a4839a881dd",
+      "fast_sha256": "ca34d47b5efd1d0c9a3ce2d7698e9240b063e4e367998af57a9055230870eb5c",
+      "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+      "mix_sha256": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a"
+    },
+    {
+      "id": "au-cafe-order.name.p3",
+      "manifest": "/Users/rex/Desktop/tuji/docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "manifest_sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9",
+      "dry_sha256": "ee7ccd39d7a67a21ee3520a053e9af1a9f211d7eb3d8070acf3a190865545c41",
+      "fast_sha256": "2a5b743d0ad116143189894c0ddd31832c45b5ef7988ff6a46ec8dc23b93f641",
+      "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+      "mix_sha256": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8"
+    }
+  ],
+  "scope": "working IDs only; no playback, decoding, independent hearing, identity compatibility, rights or runtime validation"
+}

@@ -1,0 +1,115 @@
+{
+  "status": "內容提案，非使用者指定、非原始逐句 enum 事實；需獨立複核",
+  "basis": "SceneContent.swift Phrasing.Speaker.staff 為非商店的窗口職員例，兩題受審題前明示銀行行員說話；以此建議 staff，不推其他題。",
+  "limitations": "舊獨審認為情境不足以證明原始 speaker enum；本次僅內容提案，需工程與語用確認。purpose 新 p2 已有 draft-new-0d07b7517296 草稿 ID、尚無新音，正式與進度相容未驗；未改；p3 卡片接受及其他決定不變。聲音清晰、母語、權利、App 未驗。",
+  "versions": [
+    {
+      "file": "scene-working.json",
+      "before_sha256": "475c89ab879fb4dac116f017a2cf06d8345ed0f237e45d53977e61377e58417f",
+      "after_sha256": "6cd04553e489718651292c9cf739e1987eafdd9658adc02bffadf50fbb7d2b55",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "reverse_verified": true,
+      "questions": [
+        {
+          "id": "bank-account-opening.service",
+          "goal": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          },
+          "phrasings": [
+            {
+              "text": "本日はどのようなお手続きですか。",
+              "audio": "bank-account-opening.service.draft-p1.mp3"
+            },
+            {
+              "text": "今日はどんなお手続きでしょうか。",
+              "audio": "bank-account-opening.service.accepted-kore-p2.mp3"
+            },
+            {
+              "text": "本日のお手続きをお伺いできますか。",
+              "audio": "bank-account-opening.service.draft-p3.mp3"
+            }
+          ]
+        },
+        {
+          "id": "bank-account-opening.documents",
+          "goal": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          },
+          "phrasings": [
+            {
+              "text": "在留カードと学生証を見せてください。",
+              "audio": "bank-account-opening.documents.draft-p1.mp3"
+            },
+            {
+              "text": "在留カードと学生証をお願いします。",
+              "audio": "bank-account-opening.documents.draft-p2.mp3"
+            },
+            {
+              "text": "在留カードと学生証をご提示ください。",
+              "audio": "bank-account-opening.documents.p3.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "accepted-p2-isolated-2026-12-18/scene-working.json",
+      "before_sha256": "91b7c8af9d9391ae726d06ff3d787d408d25d4f5045bafe188e7a9d4f966474b",
+      "after_sha256": "6cdfe3f4a4d86b59614b96ae848bf3fae1027694aa28c356aaf5707e7c0c5724",
+      "validator_before_exit": 1,
+      "validator_after_exit": 1,
+      "reverse_verified": true,
+      "questions": [
+        {
+          "id": "bank-account-opening.service",
+          "goal": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          },
+          "phrasings": [
+            {
+              "text": "本日はどのようなお手続きですか。",
+              "audio": "bank-account-opening.service.draft-p1.mp3"
+            },
+            {
+              "text": "今日はどんなお手続きでしょうか。",
+              "audio": "bank-account-opening.service.draft-p2.mp3"
+            },
+            {
+              "text": "本日のお手続きをお伺いできますか。",
+              "audio": "bank-account-opening.service.draft-p3.mp3"
+            }
+          ]
+        },
+        {
+          "id": "bank-account-opening.documents",
+          "goal": {
+            "en": "You are at a bank counter. The teller begins speaking.",
+            "zh-Hans": "你在银行柜台，工作人员开始说话。",
+            "zh-Hant": "你在銀行窗口，行員開始說話。"
+          },
+          "phrasings": [
+            {
+              "text": "在留カードと学生証を見せてください。",
+              "audio": "bank-account-opening.documents.draft-p1.mp3"
+            },
+            {
+              "text": "在留カードと学生証をお願いします。",
+              "audio": "bank-account-opening.documents.draft-p2.mp3"
+            },
+            {
+              "text": "在留カードと学生証をご提示ください。",
+              "audio": "bank-account-opening.documents.p3.mp3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2645 @@
+{
+  "scope": "46 missing-source associations, source pointers are selected asset provenance, not proof of original generation",
+  "source_pins": {
+    "integrated": {
+      "path": "docs/content/scenes-three-audiences/accepted-review-integration-2026-12-15/DO-NOT-SHIP-calibration-integrated-v2.json",
+      "sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a"
+    },
+    "selection": {
+      "path": "docs/content/scenes-three-audiences/audio-selection-v4/manifest.json",
+      "sha256": "43a0cdb2e5d1d83d006d377bafaa0bdb44dd5a699feddc7ddb339d633e9e4c21"
+    },
+    "final_mix": {
+      "path": "docs/content/scenes-three-audiences/final-mix-v1/manifest.json",
+      "sha256": "d6e235bc6f26af82043bd5495a5d8a9baacaf4e06b21f036bc2ab86cf5f9d8c0"
+    },
+    "snapshot": {
+      "path": "docs/content/scenes-three-audiences/review-intake-2026-12-04-0025/snapshot.json",
+      "sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5"
+    },
+    "travel_manifest": {
+      "path": "docs/content/scenes-au-travel-01/audio-v2/manifest.json",
+      "sha256": "8978cf99539888a6137382a2e61366d1941c8385208bc2ec2d71b0bfbc0972d9"
+    },
+    "fee_manifest": {
+      "path": "docs/content/scenes-au-travel-01/audio-fee-v1/manifest.json",
+      "sha256": "2a3b2b7bd8e86f289a785fdf309f1dd652387b8f6d06e1b54e72b91b446763d3"
+    },
+    "fee_trace": {
+      "path": "docs/content/scenes-three-audiences/remaining-audio-au-travel-surcharge-origin-2026-12-16/evidence.json",
+      "sha256": "509587f4ea0c09746ef62731fb2c7441a062850a9dd6d056acd44aa527e9fcb7"
+    },
+    "fee_review": {
+      "path": "docs/content/scenes-three-audiences/remaining-audio-au-travel-surcharge-origin-2026-12-16/independent-review.md",
+      "sha256": "cb8d513ef1b3d58c09a5c345e256e661c49ee450936d33dc227c7db1256cdaf9"
+    },
+    "cafe_receipt": {
+      "path": "docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-cafe-realistic-v5-review.json",
+      "sha256": "0c63fc9e985bcc1bcd08912388d9318693a85341c2bcf11780ed72379025705d"
+    },
+    "help_receipt": {
+      "path": "docs/content/scenes-three-audiences/au-realistic-silent-review-intake-2026-12-07/originals/tuji-au-supermarket-help-realistic-v2-review.json",
+      "sha256": "56a2a6285bfec7f87e43ce8fc5cdd33dcc6619804af80b50911930738b463ae3"
+    },
+    "au-airport-train_audio_evidence": {
+      "path": "au-airport-train-authoring-work/audio-evidence.json",
+      "sha256": "1742439d20d193c6f0cab7f40b6924f575cbd9a9764506cb36594ff7c6534c00"
+    },
+    "au-cafe-order_audio_evidence": {
+      "path": "au-cafe-order-authoring-work/audio-evidence.json",
+      "sha256": "58e0ca300a3f6b6cdae45658c4edd58eea738bf0fc3e96d63e75cccb35a6f2c7"
+    },
+    "au-supermarket-self-checkout_audio_evidence": {
+      "path": "au-supermarket-self-checkout-authoring-work/audio-evidence.json",
+      "sha256": "34d8a8a37c7a05bce8f1701c0cb6aebb1ca7f70b47a056d07e2c6ba80f87f67c"
+    }
+  },
+  "records": [
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-01",
+      "text": "Tap your card to enter.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/0",
+      "working_file": "au-airport-train-authoring-work/audio/feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-01-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/0/variants/0",
+      "source_text": "Tap your card to enter.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-01.p1",
+      "selection_matches": [
+        {
+          "pointer": "/entries/95",
+          "entry": {
+            "media_id": "au-airport-train.airport-01.p1.mp3",
+            "question_id": "airport-01",
+            "kind": "phrasing",
+            "text": "Tap your card to enter.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-01-p1.mp3",
+              "sha256": "feeb6266ff3d7d267bbffd0f4a645b1e8ce62a64aed788a9a3c50696230196eb"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-01",
+      "text": "Please tap on at the gate.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/1",
+      "working_file": "au-airport-train-authoring-work/audio/a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-01-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/0/variants/1",
+      "source_text": "Please tap on at the gate.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-01.p2",
+      "selection_matches": [
+        {
+          "pointer": "/entries/96",
+          "entry": {
+            "media_id": "au-airport-train.airport-01.p2.mp3",
+            "question_id": "airport-01",
+            "kind": "phrasing",
+            "text": "Please tap on at the gate.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-01-p2.mp3",
+              "sha256": "a5c9632c8327f253e92b29b4664eb031987225422a26e4842aa412cd867543f9"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-01",
+      "text": "Tap your card at the reader to go in.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "30d7d7e89197be5cb2a52e15c3b6e469d1a9d23acee00917fee9dc2071bf07f0",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/2",
+      "working_file": "au-airport-train-authoring-work/audio/30d7d7e89197be5cb2a52e15c3b6e469d1a9d23acee00917fee9dc2071bf07f0.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/airport-01-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/0/variants/2",
+      "source_text": "Tap your card at the reader to go in.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-01.p3",
+      "selection_matches": [
+        {
+          "pointer": "/entries/97",
+          "entry": {
+            "media_id": "au-airport-train.airport-01.p3.mp3",
+            "question_id": "airport-01",
+            "kind": "phrasing",
+            "text": "Tap your card at the reader to go in.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "source_version": "v3_inherited",
+            "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+            "mix_selection": "unselected",
+            "mix_candidates": [
+              {
+                "kind": "existing_synthetic_placeholder",
+                "file": "assets/audio-v3/airport-01-p3.mp3",
+                "sha256": "965e2ca85d0a6c8e3217350f250551c0601141237b60762fa11bd229de8fca12"
+              },
+              {
+                "kind": "existing_synthetic_scene_bed",
+                "file": "assets/audio-v3-scene-beds/airport-01-p3.mp3",
+                "sha256": "8873d0f7cf13309480ad826808dcea4fca0cd424de9eee656ae396d654f59ffb"
+              },
+              {
+                "kind": "unverified_real_world_ambient_candidate",
+                "file": "ambient-candidates/mix/airport-01-p3.mp3",
+                "sha256": "9e710f264f6c5c806417496b9d60b07f032bc5257f31e1b18d3701a88f051e8e"
+              }
+            ],
+            "previous_v3_entry": {
+              "media_id": "au-airport-train.airport-01.p3.mp3",
+              "question_id": "airport-01",
+              "kind": "phrasing",
+              "text": "Tap your card at the reader to go in.",
+              "language": "en-AU",
+              "voice": "en-AU-Chirp3-HD-Aoede",
+              "rate": 1.25,
+              "source_version": "v3_inherited",
+              "candidate_status": "not_listened_not_final",
+              "mix_selection": "unselected",
+              "mix_candidates": [
+                {
+                  "kind": "existing_synthetic_placeholder",
+                  "file": "assets/audio-v3/airport-01-p3.mp3",
+                  "sha256": "965e2ca85d0a6c8e3217350f250551c0601141237b60762fa11bd229de8fca12"
+                },
+                {
+                  "kind": "existing_synthetic_scene_bed",
+                  "file": "assets/audio-v3-scene-beds/airport-01-p3.mp3",
+                  "sha256": "8873d0f7cf13309480ad826808dcea4fca0cd424de9eee656ae396d654f59ffb"
+                },
+                {
+                  "kind": "unverified_real_world_ambient_candidate",
+                  "file": "ambient-candidates/mix/airport-01-p3.mp3",
+                  "sha256": "9e710f264f6c5c806417496b9d60b07f032bc5257f31e1b18d3701a88f051e8e"
+                }
+              ]
+            },
+            "user_accepted_fast_dry": {
+              "file": "fast-audio-revision/airport-01-fast.mp3",
+              "sha256": "a469c516788a3ff9422d3f734e4ec8bfd1ed23f34ecedc9c9e9ed96650a86ce5",
+              "derived_from_dry_sha256": "347c7d49082bb1f76d7f0ca9256426aead000abf1868b3fb7fa88192c03e041c",
+              "filter": "atempo=1.25",
+              "ambience": false,
+              "user_review_status": "accepted",
+              "user_review_note": "",
+              "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+              "user_review_file_sha256": "a469c516788a3ff9422d3f734e4ec8bfd1ed23f34ecedc9c9e9ed96650a86ce5",
+              "scope": "user accepted this fast dry candidate only; not a final mix or release"
+            },
+            "prior_mix_candidates_status": "historical, not accepted as final mix"
+          }
+        }
+      ],
+      "mix_matches": [
+        {
+          "pointer": "/mixes/25",
+          "entry": {
+            "question_id": "airport-01",
+            "media_id": "au-airport-train.airport-01.p3.mp3",
+            "voice_text": "Tap your card at the reader to go in.",
+            "voice_file": "fast-audio-revision/airport-01-fast.mp3",
+            "voice_sha256": "a469c516788a3ff9422d3f734e4ec8bfd1ed23f34ecedc9c9e9ed96650a86ce5",
+            "scene": "airport",
+            "bed_file": "beds/airport.wav",
+            "bed_sha256": "fa967b9fddb046be2637416286094c0b67762acf7efc670b862d1f0986ac9cc3",
+            "voice_rms": 0.11472498142021396,
+            "bed_gain": 0.15772469789587798,
+            "pre_mix_voice_to_bed_db": 22.0,
+            "master_gain": 0.7981696294707048,
+            "voice_duration_samples": 91646,
+            "lead_samples": 14400,
+            "tail_samples": 14400,
+            "output": "mix/airport-01-p3.mp3",
+            "output_sha256": "30d7d7e89197be5cb2a52e15c3b6e469d1a9d23acee00917fee9dc2071bf07f0",
+            "output_duration_samples": 120446,
+            "true_peak_dbtp": -2.7,
+            "listening": "waived_by_user_not_performed"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-02",
+      "text": "For this trip, there's a station access fee on top of the train fare.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/3",
+      "working_file": "au-airport-train-authoring-work/audio/37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/ambient-candidates/airport02-facts-v3/airport-02-p1-facts-v3-voice.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/1/variants/0",
+      "source_text": "For this trip, there's a station access fee on top of the train fare.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-02.p1",
+      "selection_matches": [
+        {
+          "pointer": "/entries/98",
+          "entry": {
+            "media_id": "au-airport-train.airport-02.p1.mp3",
+            "question_id": "airport-02",
+            "kind": "phrasing",
+            "text": "For this trip, there's a station access fee on top of the train fare.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "facts_proposal_v3_replacement",
+            "candidate_status": "not_listened_not_final",
+            "obsolete_prior": {
+              "file": "assets/audio-v3/airport-02-p1.mp3",
+              "sha256": "e40674fcb4abb4eec92d8268e4ade8a81aa5ff28b9510d7741088e5a2b2eaba2"
+            },
+            "candidate": {
+              "file": "ambient-candidates/airport02-facts-v3/airport-02-p1-facts-v3-voice.mp3",
+              "sha256": "37e9e432bb896d56d7abbaa5ca827ee8c293103151c636eff80585524ba19b70"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-02",
+      "text": "For your trip, the airport station fee is extra to the train fare.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/4",
+      "working_file": "au-airport-train-authoring-work/audio/a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/ambient-candidates/airport02-facts-v3/airport-02-p2-facts-v3-voice.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/1/variants/1",
+      "source_text": "For your trip, the airport station fee is extra to the train fare.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-02.p2",
+      "selection_matches": [
+        {
+          "pointer": "/entries/99",
+          "entry": {
+            "media_id": "au-airport-train.airport-02.p2.mp3",
+            "question_id": "airport-02",
+            "kind": "phrasing",
+            "text": "For your trip, the airport station fee is extra to the train fare.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "facts_proposal_v3_replacement",
+            "candidate_status": "not_listened_not_final",
+            "obsolete_prior": {
+              "file": "assets/audio-v3/airport-02-p2.mp3",
+              "sha256": "17118cb26c4d1462c4b7bbfe9ae12873c289fc12101558383c14eb5f7ac07833"
+            },
+            "candidate": {
+              "file": "ambient-candidates/airport02-facts-v3/airport-02-p2-facts-v3-voice.mp3",
+              "sha256": "a1ac14821efc4d429d4fd2f696e15734a96b813aff93af0093e476f12add1eae"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-02",
+      "text": "This trip also has an airport station access fee on top of the fare.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "0445775745823677298f4702e1ad241847d37f7b8910126b5e34689a00d27621",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/5",
+      "working_file": "au-airport-train-authoring-work/audio/0445775745823677298f4702e1ad241847d37f7b8910126b5e34689a00d27621.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/airport-02-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/1/variants/2",
+      "source_text": "This trip also has an airport station access fee on top of the fare.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-02.p3",
+      "selection_matches": [
+        {
+          "pointer": "/entries/100",
+          "entry": {
+            "media_id": "au-airport-train.airport-02.p3.mp3",
+            "question_id": "airport-02",
+            "kind": "phrasing",
+            "text": "This trip also has an airport station access fee on top of the fare.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "source_version": "facts_proposal_v3_replacement",
+            "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+            "obsolete_prior": {
+              "file": "assets/audio-v3/airport-02-p3.mp3",
+              "sha256": "bd93354472f5f73840861946eef67e09f939e2d069b10788608602787b6255b7"
+            },
+            "obsolete_comparison_files": [
+              {
+                "file": "assets/audio-v3-scene-beds/airport-02-p3.mp3",
+                "sha256": "39d4446d2cfb480fc1d4d136858e8d6a76b04acaeccab1837ea833ec8f856f90"
+              },
+              {
+                "file": "ambient-candidates/mix/airport-02-p3.mp3",
+                "sha256": "44dfa0dda592c79c9875390402fbbf8d261f3f12aa18bdef5e1cc9bbf5d131ab"
+              }
+            ],
+            "dry_voice_candidate": {
+              "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-voice.mp3",
+              "sha256": "57620c3613105dcd921ba2e29912324059d79e475938d6cfa6bce8771a5ba340"
+            },
+            "mix_selection": "unselected",
+            "mix_candidates": [
+              {
+                "kind": "synthetic-placeholder",
+                "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-synthetic-placeholder.mp3",
+                "sha256": "5e855036c9f53b1ece0d19e11aecc4f34b7308912ba15410aff59f6e9b6bf295"
+              },
+              {
+                "kind": "station-tampere",
+                "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-station-tampere.mp3",
+                "sha256": "c9a173345dac24742a9134e978ae2a727d43c061f41cefcaf9bb1774dd06d9dc"
+              }
+            ],
+            "previous_v3_entry": {
+              "media_id": "au-airport-train.airport-02.p3.mp3",
+              "question_id": "airport-02",
+              "kind": "phrasing",
+              "text": "This trip also has an airport station access fee on top of the fare.",
+              "language": "en-AU",
+              "voice": "en-AU-Chirp3-HD-Aoede",
+              "rate": 1.25,
+              "source_version": "facts_proposal_v3_replacement",
+              "candidate_status": "not_listened_not_final",
+              "obsolete_prior": {
+                "file": "assets/audio-v3/airport-02-p3.mp3",
+                "sha256": "bd93354472f5f73840861946eef67e09f939e2d069b10788608602787b6255b7"
+              },
+              "obsolete_comparison_files": [
+                {
+                  "file": "assets/audio-v3-scene-beds/airport-02-p3.mp3",
+                  "sha256": "39d4446d2cfb480fc1d4d136858e8d6a76b04acaeccab1837ea833ec8f856f90"
+                },
+                {
+                  "file": "ambient-candidates/mix/airport-02-p3.mp3",
+                  "sha256": "44dfa0dda592c79c9875390402fbbf8d261f3f12aa18bdef5e1cc9bbf5d131ab"
+                }
+              ],
+              "dry_voice_candidate": {
+                "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-voice.mp3",
+                "sha256": "57620c3613105dcd921ba2e29912324059d79e475938d6cfa6bce8771a5ba340"
+              },
+              "mix_selection": "unselected",
+              "mix_candidates": [
+                {
+                  "kind": "synthetic-placeholder",
+                  "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-synthetic-placeholder.mp3",
+                  "sha256": "5e855036c9f53b1ece0d19e11aecc4f34b7308912ba15410aff59f6e9b6bf295"
+                },
+                {
+                  "kind": "station-tampere",
+                  "file": "ambient-candidates/airport02-facts-v3/airport-02-p3-facts-v3-station-tampere.mp3",
+                  "sha256": "c9a173345dac24742a9134e978ae2a727d43c061f41cefcaf9bb1774dd06d9dc"
+                }
+              ]
+            },
+            "user_accepted_fast_dry": {
+              "file": "fast-audio-revision/airport-02-fast.mp3",
+              "sha256": "8247906ef9ac1f4ef9fd34f254cca675a19e68a5bf4e0591f5ed33c555c61bd9",
+              "derived_from_dry_sha256": "57620c3613105dcd921ba2e29912324059d79e475938d6cfa6bce8771a5ba340",
+              "filter": "atempo=1.25",
+              "ambience": false,
+              "user_review_status": "accepted",
+              "user_review_note": "",
+              "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+              "user_review_file_sha256": "8247906ef9ac1f4ef9fd34f254cca675a19e68a5bf4e0591f5ed33c555c61bd9",
+              "scope": "user accepted this fast dry candidate only; not a final mix or release"
+            },
+            "prior_mix_candidates_status": "historical, not accepted as final mix"
+          }
+        }
+      ],
+      "mix_matches": [
+        {
+          "pointer": "/mixes/26",
+          "entry": {
+            "question_id": "airport-02",
+            "media_id": "au-airport-train.airport-02.p3.mp3",
+            "voice_text": "This trip also has an airport station access fee on top of the fare.",
+            "voice_file": "fast-audio-revision/airport-02-fast.mp3",
+            "voice_sha256": "8247906ef9ac1f4ef9fd34f254cca675a19e68a5bf4e0591f5ed33c555c61bd9",
+            "scene": "airport",
+            "bed_file": "beds/airport.wav",
+            "bed_sha256": "fa967b9fddb046be2637416286094c0b67762acf7efc670b862d1f0986ac9cc3",
+            "voice_rms": 0.10271227601962213,
+            "bed_gain": 0.13933709283570092,
+            "pre_mix_voice_to_bed_db": 22.0,
+            "master_gain": 1,
+            "voice_duration_samples": 130554,
+            "lead_samples": 14400,
+            "tail_samples": 14400,
+            "output": "mix/airport-02-p3.mp3",
+            "output_sha256": "0445775745823677298f4702e1ad241847d37f7b8910126b5e34689a00d27621",
+            "output_duration_samples": 159354,
+            "true_peak_dbtp": -3.3,
+            "listening": "waived_by_user_not_performed"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-02",
+      "text": "I understand.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Orus",
+      "selected_sha256": "0e6e41db5bfd7de8ca720df0b90bab6790f107d166eb5dfaa5eb989fb5c3dbf4",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/6",
+      "working_file": "au-airport-train-authoring-work/audio/au-airport-train.airport-02.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-02-reply.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/1/spoken_response",
+      "source_text": "I understand.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-02.response",
+      "selection_matches": [
+        {
+          "pointer": "/entries/101",
+          "entry": {
+            "media_id": "au-airport-train.airport-02.response.mp3",
+            "question_id": "airport-02",
+            "kind": "response",
+            "text": "I understand.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Orus",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-02-reply.mp3",
+              "sha256": "0e6e41db5bfd7de8ca720df0b90bab6790f107d166eb5dfaa5eb989fb5c3dbf4"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-03",
+      "text": "Where are you travelling to?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/7",
+      "working_file": "au-airport-train-authoring-work/audio/d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-03-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/2/variants/0",
+      "source_text": "Where are you travelling to?",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-03.p1",
+      "selection_matches": [
+        {
+          "pointer": "/entries/102",
+          "entry": {
+            "media_id": "au-airport-train.airport-03.p1.mp3",
+            "question_id": "airport-03",
+            "kind": "phrasing",
+            "text": "Where are you travelling to?",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-03-p1.mp3",
+              "sha256": "d07d6ffaca7f24e1ed62ee4d3706e0ad69ec558cc9fe5566ea18b2ec94518fea"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-03",
+      "text": "Which station are you going to?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/8",
+      "working_file": "au-airport-train-authoring-work/audio/684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-03-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/2/variants/1",
+      "source_text": "Which station are you going to?",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-03.p2",
+      "selection_matches": [
+        {
+          "pointer": "/entries/103",
+          "entry": {
+            "media_id": "au-airport-train.airport-03.p2.mp3",
+            "question_id": "airport-03",
+            "kind": "phrasing",
+            "text": "Which station are you going to?",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-03-p2.mp3",
+              "sha256": "684a3a186cbf3dd79c1eb4e7f97424d5ac8e6e52eb966f61999176e1970a0421"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-03",
+      "text": "Where would you like to go?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "039cc1ee517040eb4139609af992373efa244c2209aec6d0fe9945c6f14b653d",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/9",
+      "working_file": "au-airport-train-authoring-work/audio/039cc1ee517040eb4139609af992373efa244c2209aec6d0fe9945c6f14b653d.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/airport-03-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/2/variants/2",
+      "source_text": "Where would you like to go?",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-03.p3",
+      "selection_matches": [
+        {
+          "pointer": "/entries/104",
+          "entry": {
+            "media_id": "au-airport-train.airport-03.p3.mp3",
+            "question_id": "airport-03",
+            "kind": "phrasing",
+            "text": "Where would you like to go?",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "source_version": "v3_inherited",
+            "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+            "mix_selection": "unselected",
+            "mix_candidates": [
+              {
+                "kind": "existing_synthetic_placeholder",
+                "file": "assets/audio-v3/airport-03-p3.mp3",
+                "sha256": "90d3c90162e9f499af7f9e476c870f5b5d7f481a72884956ed72676b9ba05924"
+              },
+              {
+                "kind": "existing_synthetic_scene_bed",
+                "file": "assets/audio-v3-scene-beds/airport-03-p3.mp3",
+                "sha256": "37c9a0df902031fa422e99d7efcb50d0092a52a259518faffe91ad1ce2e8114c"
+              },
+              {
+                "kind": "unverified_real_world_ambient_candidate",
+                "file": "ambient-candidates/mix/airport-03-p3.mp3",
+                "sha256": "7e27800b98f2c107a135b0ac86c2acea4130bc6ff64c93ddefe7258f79b5a129"
+              }
+            ],
+            "previous_v3_entry": {
+              "media_id": "au-airport-train.airport-03.p3.mp3",
+              "question_id": "airport-03",
+              "kind": "phrasing",
+              "text": "Where would you like to go?",
+              "language": "en-AU",
+              "voice": "en-AU-Chirp3-HD-Aoede",
+              "rate": 1.25,
+              "source_version": "v3_inherited",
+              "candidate_status": "not_listened_not_final",
+              "mix_selection": "unselected",
+              "mix_candidates": [
+                {
+                  "kind": "existing_synthetic_placeholder",
+                  "file": "assets/audio-v3/airport-03-p3.mp3",
+                  "sha256": "90d3c90162e9f499af7f9e476c870f5b5d7f481a72884956ed72676b9ba05924"
+                },
+                {
+                  "kind": "existing_synthetic_scene_bed",
+                  "file": "assets/audio-v3-scene-beds/airport-03-p3.mp3",
+                  "sha256": "37c9a0df902031fa422e99d7efcb50d0092a52a259518faffe91ad1ce2e8114c"
+                },
+                {
+                  "kind": "unverified_real_world_ambient_candidate",
+                  "file": "ambient-candidates/mix/airport-03-p3.mp3",
+                  "sha256": "7e27800b98f2c107a135b0ac86c2acea4130bc6ff64c93ddefe7258f79b5a129"
+                }
+              ]
+            },
+            "user_accepted_fast_dry": {
+              "file": "fast-audio-revision/airport-03-fast.mp3",
+              "sha256": "c25daba35ddd83974b68128b5d280a91369072ad99f315e9b0e531906e17dc40",
+              "derived_from_dry_sha256": "b6853269c10b86cab44d78787c8b115164f90677703424c21ce318dc46fb2bf7",
+              "filter": "atempo=1.25",
+              "ambience": false,
+              "user_review_status": "accepted",
+              "user_review_note": "",
+              "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+              "user_review_file_sha256": "c25daba35ddd83974b68128b5d280a91369072ad99f315e9b0e531906e17dc40",
+              "scope": "user accepted this fast dry candidate only; not a final mix or release"
+            },
+            "prior_mix_candidates_status": "historical, not accepted as final mix"
+          }
+        }
+      ],
+      "mix_matches": [
+        {
+          "pointer": "/mixes/27",
+          "entry": {
+            "question_id": "airport-03",
+            "media_id": "au-airport-train.airport-03.p3.mp3",
+            "voice_text": "Where would you like to go?",
+            "voice_file": "fast-audio-revision/airport-03-fast.mp3",
+            "voice_sha256": "c25daba35ddd83974b68128b5d280a91369072ad99f315e9b0e531906e17dc40",
+            "scene": "airport",
+            "bed_file": "beds/airport.wav",
+            "bed_sha256": "fa967b9fddb046be2637416286094c0b67762acf7efc670b862d1f0986ac9cc3",
+            "voice_rms": 0.13991399617399727,
+            "bed_gain": 0.19404202798833017,
+            "pre_mix_voice_to_bed_db": 22.0,
+            "master_gain": 0.840115350250172,
+            "voice_duration_samples": 59252,
+            "lead_samples": 14400,
+            "tail_samples": 14400,
+            "output": "mix/airport-03-p3.mp3",
+            "output_sha256": "039cc1ee517040eb4139609af992373efa244c2209aec6d0fe9945c6f14b653d",
+            "output_duration_samples": 88052,
+            "true_peak_dbtp": -2.8,
+            "listening": "waived_by_user_not_performed"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-03",
+      "text": "Parramatta.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Orus",
+      "selected_sha256": "f7129f521b9af02aa1bfd52cdb88419d22d230133a966295a2d7830514bb8a4b",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/10",
+      "working_file": "au-airport-train-authoring-work/audio/au-airport-train.airport-03.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-03-reply.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/2/spoken_response",
+      "source_text": "Parramatta.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-03.response",
+      "selection_matches": [
+        {
+          "pointer": "/entries/105",
+          "entry": {
+            "media_id": "au-airport-train.airport-03.response.mp3",
+            "question_id": "airport-03",
+            "kind": "response",
+            "text": "Parramatta.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Orus",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-03-reply.mp3",
+              "sha256": "f7129f521b9af02aa1bfd52cdb88419d22d230133a966295a2d7830514bb8a4b"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-04",
+      "text": "Change trains at Central.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/11",
+      "working_file": "au-airport-train-authoring-work/audio/3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-04-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/3/variants/0",
+      "source_text": "Change trains at Central.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-04.p1",
+      "selection_matches": [
+        {
+          "pointer": "/entries/106",
+          "entry": {
+            "media_id": "au-airport-train.airport-04.p1.mp3",
+            "question_id": "airport-04",
+            "kind": "phrasing",
+            "text": "Change trains at Central.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-04-p1.mp3",
+              "sha256": "3c669cabb52c5044f9001777561a17e328eb3ae29effa06e5d2c2952ae750480"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-04",
+      "text": "You'll need to change at Central.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/12",
+      "working_file": "au-airport-train-authoring-work/audio/0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-04-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/3/variants/1",
+      "source_text": "You'll need to change at Central.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-04.p2",
+      "selection_matches": [
+        {
+          "pointer": "/entries/107",
+          "entry": {
+            "media_id": "au-airport-train.airport-04.p2.mp3",
+            "question_id": "airport-04",
+            "kind": "phrasing",
+            "text": "You'll need to change at Central.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-04-p2.mp3",
+              "sha256": "0f5f3b16e57f55ca2d788e19dae5446281c1bb4b4d8d577a22353a1c106108ee"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-04",
+      "text": "At Central, transfer to the other train.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "876ead92348ea23efb95c77acbb491e28e151580c11740cc4106c616f6b77e86",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/13",
+      "working_file": "au-airport-train-authoring-work/audio/876ead92348ea23efb95c77acbb491e28e151580c11740cc4106c616f6b77e86.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/airport-04-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/3/variants/2",
+      "source_text": "At Central, transfer to the other train.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-04.p3",
+      "selection_matches": [
+        {
+          "pointer": "/entries/108",
+          "entry": {
+            "media_id": "au-airport-train.airport-04.p3.mp3",
+            "question_id": "airport-04",
+            "kind": "phrasing",
+            "text": "At Central, transfer to the other train.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "source_version": "v3_inherited",
+            "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+            "mix_selection": "unselected",
+            "mix_candidates": [
+              {
+                "kind": "existing_synthetic_placeholder",
+                "file": "assets/audio-v3/airport-04-p3.mp3",
+                "sha256": "bf2d278c01e657c010507310959c92a1cbca728e15f72fc817f98579071a1c89"
+              },
+              {
+                "kind": "existing_synthetic_scene_bed",
+                "file": "assets/audio-v3-scene-beds/airport-04-p3.mp3",
+                "sha256": "84023cb16fa32cfd62e13dac136f42aae538105d00e668712763aa95dd7161fa"
+              },
+              {
+                "kind": "unverified_real_world_ambient_candidate",
+                "file": "ambient-candidates/mix/airport-04-p3.mp3",
+                "sha256": "0af359ff76e276a271dc47f3be398c00cb80f4655d2a4a83f50f9d99658b81fd"
+              }
+            ],
+            "previous_v3_entry": {
+              "media_id": "au-airport-train.airport-04.p3.mp3",
+              "question_id": "airport-04",
+              "kind": "phrasing",
+              "text": "At Central, transfer to the other train.",
+              "language": "en-AU",
+              "voice": "en-AU-Chirp3-HD-Aoede",
+              "rate": 1.25,
+              "source_version": "v3_inherited",
+              "candidate_status": "not_listened_not_final",
+              "mix_selection": "unselected",
+              "mix_candidates": [
+                {
+                  "kind": "existing_synthetic_placeholder",
+                  "file": "assets/audio-v3/airport-04-p3.mp3",
+                  "sha256": "bf2d278c01e657c010507310959c92a1cbca728e15f72fc817f98579071a1c89"
+                },
+                {
+                  "kind": "existing_synthetic_scene_bed",
+                  "file": "assets/audio-v3-scene-beds/airport-04-p3.mp3",
+                  "sha256": "84023cb16fa32cfd62e13dac136f42aae538105d00e668712763aa95dd7161fa"
+                },
+                {
+                  "kind": "unverified_real_world_ambient_candidate",
+                  "file": "ambient-candidates/mix/airport-04-p3.mp3",
+                  "sha256": "0af359ff76e276a271dc47f3be398c00cb80f4655d2a4a83f50f9d99658b81fd"
+                }
+              ]
+            },
+            "user_accepted_fast_dry": {
+              "file": "fast-audio-revision/airport-04-fast.mp3",
+              "sha256": "42ac1b2a4389ff8416ab9ad395e35473e60581399024dfb8e3685c843d0dfbf3",
+              "derived_from_dry_sha256": "8dc84f291a7cc4c18bce0ee1bb9382e3b2400de1be8a912e6e25c66368aab77c",
+              "filter": "atempo=1.25",
+              "ambience": false,
+              "user_review_status": "accepted",
+              "user_review_note": "",
+              "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+              "user_review_file_sha256": "42ac1b2a4389ff8416ab9ad395e35473e60581399024dfb8e3685c843d0dfbf3",
+              "scope": "user accepted this fast dry candidate only; not a final mix or release"
+            },
+            "prior_mix_candidates_status": "historical, not accepted as final mix"
+          }
+        }
+      ],
+      "mix_matches": [
+        {
+          "pointer": "/mixes/28",
+          "entry": {
+            "question_id": "airport-04",
+            "media_id": "au-airport-train.airport-04.p3.mp3",
+            "voice_text": "At Central, transfer to the other train.",
+            "voice_file": "fast-audio-revision/airport-04-fast.mp3",
+            "voice_sha256": "42ac1b2a4389ff8416ab9ad395e35473e60581399024dfb8e3685c843d0dfbf3",
+            "scene": "airport",
+            "bed_file": "beds/airport.wav",
+            "bed_sha256": "fa967b9fddb046be2637416286094c0b67762acf7efc670b862d1f0986ac9cc3",
+            "voice_rms": 0.08632257661078029,
+            "bed_gain": 0.11819150882844089,
+            "pre_mix_voice_to_bed_db": 22.0,
+            "master_gain": 1,
+            "voice_duration_samples": 102426,
+            "lead_samples": 14400,
+            "tail_samples": 14400,
+            "output": "mix/airport-04-p3.mp3",
+            "output_sha256": "876ead92348ea23efb95c77acbb491e28e151580c11740cc4106c616f6b77e86",
+            "output_duration_samples": 131226,
+            "true_peak_dbtp": -4.3,
+            "listening": "waived_by_user_not_performed"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-04",
+      "text": "Change at Central.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Orus",
+      "selected_sha256": "32255efb2f3baac5dcac687fdd64d5b50acde6513114d49643ebbf5fb8c67f47",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/14",
+      "working_file": "au-airport-train-authoring-work/audio/au-airport-train.airport-04.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-04-reply.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/3/spoken_response",
+      "source_text": "Change at Central.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-04.response",
+      "selection_matches": [
+        {
+          "pointer": "/entries/109",
+          "entry": {
+            "media_id": "au-airport-train.airport-04.response.mp3",
+            "question_id": "airport-04",
+            "kind": "response",
+            "text": "Change at Central.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Orus",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-04-reply.mp3",
+              "sha256": "32255efb2f3baac5dcac687fdd64d5b50acde6513114d49643ebbf5fb8c67f47"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-05",
+      "text": "Remember to tap off when you leave the station.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/15",
+      "working_file": "au-airport-train-authoring-work/audio/9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-05-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/4/variants/0",
+      "source_text": "Remember to tap off when you leave the station.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-05.p1",
+      "selection_matches": [
+        {
+          "pointer": "/entries/110",
+          "entry": {
+            "media_id": "au-airport-train.airport-05.p1.mp3",
+            "question_id": "airport-05",
+            "kind": "phrasing",
+            "text": "Remember to tap off when you leave the station.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-05-p1.mp3",
+              "sha256": "9ba2571d65165a0603224f92afd5e36867bee46d8aa631fc6b3bc618c3d99bc9"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-05",
+      "text": "Tap off at the exit gate.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/16",
+      "working_file": "au-airport-train-authoring-work/audio/3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/assets/audio-v3/airport-05-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/4/variants/1",
+      "source_text": "Tap off at the exit gate.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-05.p2",
+      "selection_matches": [
+        {
+          "pointer": "/entries/111",
+          "entry": {
+            "media_id": "au-airport-train.airport-05.p2.mp3",
+            "question_id": "airport-05",
+            "kind": "phrasing",
+            "text": "Tap off at the exit gate.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "rate": 1.0,
+            "source_version": "v3_inherited",
+            "candidate_status": "not_listened_not_final",
+            "candidate": {
+              "file": "assets/audio-v3/airport-05-p2.mp3",
+              "sha256": "3276586bdceeb9181828f8c9ab7091c0759f64946cadec9b5fd0434c70fa04f3"
+            }
+          }
+        }
+      ],
+      "mix_matches": []
+    },
+    {
+      "scene_id": "au-airport-train",
+      "question_id": "au-airport-train.airport-05",
+      "text": "Don't forget to tap off as you exit.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "8e69814db5fbc160511acdc8e84db438b84844498f5481347749ffa3dfe5f4a2",
+      "working_evidence_pointer": "au-airport-train-authoring-work/audio-evidence.json#/clips/17",
+      "working_file": "au-airport-train-authoring-work/audio/8e69814db5fbc160511acdc8e84db438b84844498f5481347749ffa3dfe5f4a2.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-three-audiences/final-mix-v1/mix/airport-05-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊記錄選音或混音，非帳戶/API實際呼叫及商業授權證明。"
+      ],
+      "source_pointer": "/scenes/au-airport-train/questions/4/variants/2",
+      "source_text": "Don't forget to tap off as you exit.",
+      "accepted_integrated_sha256": "b82c894368c07834cfcc3f2aeccefeb2660bed8579405c1a3b1b7cd1f4666c6a",
+      "candidate_media_id": "au-airport-train.airport-05.p3",
+      "selection_matches": [
+        {
+          "pointer": "/entries/112",
+          "entry": {
+            "media_id": "au-airport-train.airport-05.p3.mp3",
+            "question_id": "airport-05",
+            "kind": "phrasing",
+            "text": "Don't forget to tap off as you exit.",
+            "language": "en-AU",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "source_version": "v3_inherited",
+            "candidate_status": "fast_dry_accepted_by_user_not_final_mix_or_release",
+            "mix_selection": "unselected",
+            "mix_candidates": [
+              {
+                "kind": "existing_synthetic_placeholder",
+                "file": "assets/audio-v3/airport-05-p3.mp3",
+                "sha256": "6270b1372dc0a95508bfe88e53ce5fe66a2d6d5f42a4f4b66e4e7c983ed5222f"
+              },
+              {
+                "kind": "existing_synthetic_scene_bed",
+                "file": "assets/audio-v3-scene-beds/airport-05-p3.mp3",
+                "sha256": "573b5f30a093dd310b22de8c6bc31847c5fccdcc74e76b207fc5583a5c252f56"
+              },
+              {
+                "kind": "unverified_real_world_ambient_candidate",
+                "file": "ambient-candidates/mix/airport-05-p3.mp3",
+                "sha256": "464a82c5bbfe33ab1930c46425805845d3d968e0a7e7289434eba4f06d1ec159"
+              }
+            ],
+            "previous_v3_entry": {
+              "media_id": "au-airport-train.airport-05.p3.mp3",
+              "question_id": "airport-05",
+              "kind": "phrasing",
+              "text": "Don't forget to tap off as you exit.",
+              "language": "en-AU",
+              "voice": "en-AU-Chirp3-HD-Aoede",
+              "rate": 1.25,
+              "source_version": "v3_inherited",
+              "candidate_status": "not_listened_not_final",
+              "mix_selection": "unselected",
+              "mix_candidates": [
+                {
+                  "kind": "existing_synthetic_placeholder",
+                  "file": "assets/audio-v3/airport-05-p3.mp3",
+                  "sha256": "6270b1372dc0a95508bfe88e53ce5fe66a2d6d5f42a4f4b66e4e7c983ed5222f"
+                },
+                {
+                  "kind": "existing_synthetic_scene_bed",
+                  "file": "assets/audio-v3-scene-beds/airport-05-p3.mp3",
+                  "sha256": "573b5f30a093dd310b22de8c6bc31847c5fccdcc74e76b207fc5583a5c252f56"
+                },
+                {
+                  "kind": "unverified_real_world_ambient_candidate",
+                  "file": "ambient-candidates/mix/airport-05-p3.mp3",
+                  "sha256": "464a82c5bbfe33ab1930c46425805845d3d968e0a7e7289434eba4f06d1ec159"
+                }
+              ]
+            },
+            "user_accepted_fast_dry": {
+              "file": "fast-audio-revision/airport-05-fast.mp3",
+              "sha256": "ab28bbd129888d2a6b07c45b90c5cfc92df69e0b3712f43196c5898af73cc593",
+              "derived_from_dry_sha256": "1bc96bfa67dc117c263c51125c061a111d5a0762a177d54a264a5928f6533e36",
+              "filter": "atempo=1.25",
+              "ambience": false,
+              "user_review_status": "accepted",
+              "user_review_note": "",
+              "user_review_manifest_sha256": "66590eb11eac4b4245a79ecc75e494f300eb5355594e9864a66c69ba66898fd1",
+              "user_review_file_sha256": "ab28bbd129888d2a6b07c45b90c5cfc92df69e0b3712f43196c5898af73cc593",
+              "scope": "user accepted this fast dry candidate only; not a final mix or release"
+            },
+            "prior_mix_candidates_status": "historical, not accepted as final mix"
+          }
+        }
+      ],
+      "mix_matches": [
+        {
+          "pointer": "/mixes/29",
+          "entry": {
+            "question_id": "airport-05",
+            "media_id": "au-airport-train.airport-05.p3.mp3",
+            "voice_text": "Don't forget to tap off as you exit.",
+            "voice_file": "fast-audio-revision/airport-05-fast.mp3",
+            "voice_sha256": "ab28bbd129888d2a6b07c45b90c5cfc92df69e0b3712f43196c5898af73cc593",
+            "scene": "airport",
+            "bed_file": "beds/airport.wav",
+            "bed_sha256": "fa967b9fddb046be2637416286094c0b67762acf7efc670b862d1f0986ac9cc3",
+            "voice_rms": 0.08891676999301851,
+            "bed_gain": 0.1218330363590815,
+            "pre_mix_voice_to_bed_db": 22.0,
+            "master_gain": 1,
+            "voice_duration_samples": 86688,
+            "lead_samples": 14400,
+            "tail_samples": 14400,
+            "output": "mix/airport-05-p3.mp3",
+            "output_sha256": "8e69814db5fbc160511acdc8e84db438b84844498f5481347749ffa3dfe5f4a2",
+            "output_duration_samples": 115488,
+            "true_peak_dbtp": -3.7,
+            "listening": "waived_by_user_not_performed"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.surcharge-pending",
+      "text": "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/0",
+      "working_file": "au-cafe-order-authoring-work/audio/65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/0/audio/0",
+      "snapshot_version_sha256": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "fee_manifest",
+          "pointer": "/entries/0/phrasing/0",
+          "entry": {
+            "path": "dry/au-cafe-order.surcharge-pending-p1.mp3",
+            "sha256": "65d9f015791bc406d52b9b4efe9c81982853f5166173e751943e21a68b98ca75",
+            "duration_seconds": 5.016,
+            "sample_peak_dbfs": -6.7,
+            "true_peak_dbtp": -6.7,
+            "decoded_samples": 240768,
+            "sample_rate_for_measurement": 48000,
+            "text": "Just so you know, there is a 10 per cent weekend surcharge. Is that okay?",
+            "text_sha256": "4ab3f9f3e581579a21957f07e65b0cd591b61e8d44bd4b8f7035632e03836ded",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.surcharge-pending",
+      "text": "We have a 10 per cent surcharge on weekends. Is that all right?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/1",
+      "working_file": "au-cafe-order-authoring-work/audio/c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/0/audio/1",
+      "snapshot_version_sha256": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "We have a 10 per cent surcharge on weekends. Is that all right?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "fee_manifest",
+          "pointer": "/entries/0/phrasing/1",
+          "entry": {
+            "path": "dry/au-cafe-order.surcharge-pending-p2.mp3",
+            "sha256": "c0ffaf486da3b7368608897edb0979ef4d059a37315b2a2b3687b48e91f3b5f0",
+            "duration_seconds": 3.576,
+            "sample_peak_dbfs": -4.92,
+            "true_peak_dbtp": -4.9,
+            "decoded_samples": 171648,
+            "sample_rate_for_measurement": 48000,
+            "text": "We have a 10 per cent surcharge on weekends. Is that all right?",
+            "text_sha256": "06cb9ed0e702282f003ae7ca1089e5432e8e9b2d2c61df76fb2abd4ff032260d",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.surcharge-pending",
+      "text": "There is an extra 10 per cent on weekends. Is that okay?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/2",
+      "working_file": "au-cafe-order-authoring-work/audio/275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-fee-v1/mix/au-cafe-order.surcharge-pending-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。",
+        "既有獨審追查：p3 處理前 TTS 原始回傳與 SHA 未找到；僅處理後乾聲及相關清冊可追。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/0/audio/2",
+      "snapshot_version_sha256": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "There is an extra 10 per cent on weekends. Is that okay?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "fee_manifest",
+          "pointer": "/entries/0/p3_mix",
+          "entry": {
+            "path": "mix/au-cafe-order.surcharge-pending-p3.mp3",
+            "sha256": "275937f169acae1790a099b8abac27f5464c112cd283b25ef26d47b3681d4ebf",
+            "duration_seconds": 3.985958,
+            "sample_peak_dbfs": -7.65,
+            "true_peak_dbtp": -7.6,
+            "decoded_samples": 191326,
+            "sample_rate_for_measurement": 48000,
+            "bed_file": "beds/au-cafe-order.wav",
+            "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding, excludes TTS intrinsic silence",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_sha256": "ec79e6176d7664b3c5ed7379af19c5ddc5f0b72880417a8495e3014206feca87"
+          },
+          "p3_text_pointer": "/entries/0/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-cafe-order.surcharge-pending-p3.mp3",
+            "sha256": "131cf6f01ca7399db507575d8c9944500d1219c527de46947ef34b5bb1b7f3ea",
+            "duration_seconds": 4.224,
+            "sample_peak_dbfs": -7.0,
+            "true_peak_dbtp": -7.0,
+            "decoded_samples": 202752,
+            "sample_rate_for_measurement": 48000,
+            "text": "There is an extra 10 per cent on weekends. Is that okay?",
+            "text_sha256": "d751eb58a83a9adc9f8efca6df4c0e73b55932fa88134b3e214eec497392cdb1",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.surcharge-pending",
+      "text": "Yes, that’s fine.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/3",
+      "working_file": "au-cafe-order-authoring-work/audio/au-cafe-order.surcharge-pending.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-fee-v1/dry/au-cafe-order.surcharge-pending-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/0/audio/3",
+      "snapshot_version_sha256": "d0390dc473a4571b70c0d49519f6e3715255c7b9fdf4df737e8c23d0b2b692fd",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Yes, that’s fine.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "fee_manifest",
+          "pointer": "/entries/0/response",
+          "entry": {
+            "path": "dry/au-cafe-order.surcharge-pending-response.mp3",
+            "sha256": "6ee62654709cb8141539fa8359302a9c56f8f9231ad7cce45a340132d6059352",
+            "duration_seconds": 1.584,
+            "sample_peak_dbfs": -5.26,
+            "true_peak_dbtp": -5.2,
+            "decoded_samples": 76032,
+            "sample_rate_for_measurement": 48000,
+            "text": "Yes, that’s fine."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.order",
+      "text": "What can I get you?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/4",
+      "working_file": "au-cafe-order-authoring-work/audio/cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。",
+        "v5 圖像清冊 source_version 與使用者匯出不同；本對照不認定跨版採用。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/1/audio/0",
+      "snapshot_version_sha256": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What can I get you?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/0/phrasing/0",
+          "entry": {
+            "path": "dry/au-cafe-order.order-p1.mp3",
+            "sha256": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+            "duration_seconds": 2.136,
+            "decoded_samples": 102528,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -5.39,
+            "true_peak_dbtp": -5.4,
+            "source_file": "audio-v1/dry/au-cafe-order.order-p1.mp3",
+            "source_sha256": "cff8b3bdfdfe139b67f0a99bfd44364eae85428653635d305fec2300461f77e1",
+            "source_true_peak_dbtp": -5.4,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "What can I get you?",
+            "text_sha256": "86d8022d07d41129b2fcbaec03ae284c03bcb607b4ce9d3275cbe14ab9e4e62a",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.order",
+      "text": "What would you like to order?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/5",
+      "working_file": "au-cafe-order-authoring-work/audio/0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。",
+        "v5 圖像清冊 source_version 與使用者匯出不同；本對照不認定跨版採用。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/1/audio/1",
+      "snapshot_version_sha256": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What would you like to order?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/0/phrasing/1",
+          "entry": {
+            "path": "dry/au-cafe-order.order-p2.mp3",
+            "sha256": "0783e13e43d80e31c7a274affa9ff275d5884f0cebe8f588014175b344fd4814",
+            "duration_seconds": 1.608,
+            "decoded_samples": 77184,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.41,
+            "true_peak_dbtp": -3.4,
+            "source_file": "audio-v1/dry/au-cafe-order.order-p2.mp3",
+            "source_sha256": "479bdf393c2f3d06216db4d0e8a02cb453e0086f3be21b53d4138a13af8233c0",
+            "source_true_peak_dbtp": -1.8,
+            "gain_db": -1.2,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "What would you like to order?",
+            "text_sha256": "292da83fb89438b3b7c864045598640ec5beee3e8a17be3162a62d03fb0d955d",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.order",
+      "text": "What can I get for you today?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/6",
+      "working_file": "au-cafe-order-authoring-work/audio/f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.order-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。",
+        "v5 圖像清冊 source_version 與使用者匯出不同；本對照不認定跨版採用。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/1/audio/2",
+      "snapshot_version_sha256": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What can I get for you today?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/0/p3_mix",
+          "entry": {
+            "path": "mix/au-cafe-order.order-p3.mp3",
+            "sha256": "f1dabf8c72b64a5234d109146fae4f4265e3b9e6cc016c1292ace6fb7d838926",
+            "duration_seconds": 2.187375,
+            "decoded_samples": 104994,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.87,
+            "true_peak_dbtp": -3.9,
+            "bed_file": "beds/au-cafe-order.wav",
+            "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding; TTS intrinsic silence unmeasured",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_file": "fast/au-cafe-order.order-p3.mp3",
+            "fast_source_sha256": "bdb716e8223dc4873c7d41f7dff0a7b1c0f8eec74a3bc01cbffeb2fd996a23c5"
+          },
+          "p3_text_pointer": "/entries/0/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-cafe-order.order-p3.mp3",
+            "sha256": "865869014712184d7fdf65c4660512fd8b526e7d0ec8b8d26487e5a4ab6feb1b",
+            "duration_seconds": 1.968,
+            "decoded_samples": 94464,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.1,
+            "true_peak_dbtp": -3.1,
+            "source_file": "audio-v1/dry/au-cafe-order.order-p3.mp3",
+            "source_sha256": "865869014712184d7fdf65c4660512fd8b526e7d0ec8b8d26487e5a4ab6feb1b",
+            "source_true_peak_dbtp": -3.1,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "What can I get for you today?",
+            "text_sha256": "83a94e8a3d1eb5138182ca176af1a379f01cbf32db64122094d6991bf1e556a0",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.order",
+      "text": "A flat white, please.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/7",
+      "working_file": "au-cafe-order-authoring-work/audio/au-cafe-order.order.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.order-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。",
+        "v5 圖像清冊 source_version 與使用者匯出不同；本對照不認定跨版採用。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/1/audio/3",
+      "snapshot_version_sha256": "8f5159f8aa0cf80c45109560593fd1fe4cff869beeb8c53af1af63556904dea3",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "A flat white, please.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/0/response",
+          "entry": {
+            "path": "dry/au-cafe-order.order-response.mp3",
+            "sha256": "e1fe02830357afd1cd386d610c4eef15b79d834e6b3427c894bb518beaa6d2ca",
+            "duration_seconds": 1.728,
+            "decoded_samples": 82944,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.46,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.order-response.mp3",
+            "source_sha256": "cfdc7a3dc3d32818e7f0059a20b7ce8822d157e81c6aaf6ca8bba6138c653b29",
+            "source_true_peak_dbtp": -0.0,
+            "gain_db": -3.0,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "A flat white, please."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.size",
+      "text": "What size would you like?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/8",
+      "working_file": "au-cafe-order-authoring-work/audio/6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/2/audio/0",
+      "snapshot_version_sha256": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What size would you like?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/1/phrasing/0",
+          "entry": {
+            "path": "dry/au-cafe-order.size-p1.mp3",
+            "sha256": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+            "duration_seconds": 1.416,
+            "decoded_samples": 67968,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.75,
+            "true_peak_dbtp": -3.7,
+            "source_file": "audio-v1/dry/au-cafe-order.size-p1.mp3",
+            "source_sha256": "6da44ceb508dfe1f1c3a304bb5291885aeaa8b33b63f8a0b28559327816d0f65",
+            "source_true_peak_dbtp": -3.7,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "What size would you like?",
+            "text_sha256": "42135808815706a130b9bdb94c950a10ac0cbfcdc10686cd54128a7649e27ece",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.size",
+      "text": "Would you like a small or a large?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/9",
+      "working_file": "au-cafe-order-authoring-work/audio/2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/2/audio/1",
+      "snapshot_version_sha256": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Would you like a small or a large?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/1/phrasing/1",
+          "entry": {
+            "path": "dry/au-cafe-order.size-p2.mp3",
+            "sha256": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+            "duration_seconds": 2.544,
+            "decoded_samples": 122112,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.62,
+            "true_peak_dbtp": -3.6,
+            "source_file": "audio-v1/dry/au-cafe-order.size-p2.mp3",
+            "source_sha256": "2272ec6ba319b9cb6907cb7bb1a30b089dbeee9d24bd8169dbc93b2949ef0cc0",
+            "source_true_peak_dbtp": -3.6,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Would you like a small or a large?",
+            "text_sha256": "4d6bfa9b8614dfa7ce504520f510907be9cd604bb1a310b461453a68a8e82a61",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.size",
+      "text": "What size would you like your coffee?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/10",
+      "working_file": "au-cafe-order-authoring-work/audio/21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.size-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/2/audio/2",
+      "snapshot_version_sha256": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What size would you like your coffee?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/1/p3_mix",
+          "entry": {
+            "path": "mix/au-cafe-order.size-p3.mp3",
+            "sha256": "21ba633e012ab2f9e92495e915889c563d1aff09d3cb8fa5e6e5a97bb96fdb45",
+            "duration_seconds": 2.028292,
+            "decoded_samples": 97358,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.27,
+            "true_peak_dbtp": -4.2,
+            "bed_file": "beds/au-cafe-order.wav",
+            "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding; TTS intrinsic silence unmeasured",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_file": "fast/au-cafe-order.size-p3.mp3",
+            "fast_source_sha256": "4621e77bf6def17a4b4663659ee994bacb7ff950baa0332d3ecdd5bd2be01e7d"
+          },
+          "p3_text_pointer": "/entries/1/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-cafe-order.size-p3.mp3",
+            "sha256": "be64b99ee66ef1c7d56a9c8cb8e95aa214ca93f54e790d4c5a6f844d86ea846a",
+            "duration_seconds": 1.776,
+            "decoded_samples": 85248,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.52,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.size-p3.mp3",
+            "source_sha256": "cdc9bb977d16c65bd145a6fbe0417dda56026b7d13d0756a1b7943c6bfbed51f",
+            "source_true_peak_dbtp": -2.4,
+            "gain_db": -0.6,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "What size would you like your coffee?",
+            "text_sha256": "b26293a41c49d00c436fb056d687b1beeadd452cc4bd9b086624699874b10808",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.size",
+      "text": "A large, please.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/11",
+      "working_file": "au-cafe-order-authoring-work/audio/au-cafe-order.size.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.size-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/2/audio/3",
+      "snapshot_version_sha256": "ebebbc39275212920b3ffaa85e56fc57a1deac91735b4775dc55a61c48d61ead",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "A large, please.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/1/response",
+          "entry": {
+            "path": "dry/au-cafe-order.size-response.mp3",
+            "sha256": "30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c",
+            "duration_seconds": 1.344,
+            "decoded_samples": 64512,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.09,
+            "true_peak_dbtp": -4.1,
+            "source_file": "audio-v1/dry/au-cafe-order.size-response.mp3",
+            "source_sha256": "30968271a486ca2f236dadf74d08e7823f549d26f40a5f876ec5138d3efb424c",
+            "source_true_peak_dbtp": -4.1,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "A large, please."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.milk",
+      "text": "What milk would you like?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/12",
+      "working_file": "au-cafe-order-authoring-work/audio/4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/3/audio/0",
+      "snapshot_version_sha256": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What milk would you like?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/2/phrasing/0",
+          "entry": {
+            "path": "dry/au-cafe-order.milk-p1.mp3",
+            "sha256": "4f445bbe06a223f2160678cfbd976e20a261cd7e794fccac6edaea081e0fbf9a",
+            "duration_seconds": 1.704,
+            "decoded_samples": 81792,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.48,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.milk-p1.mp3",
+            "source_sha256": "2725fd94268687f1195877b5ed242d7d5cbf0fb06ecad2641d57df7728f7683f",
+            "source_true_peak_dbtp": -1.5,
+            "gain_db": -1.5,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "What milk would you like?",
+            "text_sha256": "5dd22c25dd4fd9ed31d989d9b9388a009aaa52372b31e4fbde47db5a34a202d4",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.milk",
+      "text": "Which milk would you like in that?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/13",
+      "working_file": "au-cafe-order-authoring-work/audio/3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/3/audio/1",
+      "snapshot_version_sha256": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Which milk would you like in that?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/2/phrasing/1",
+          "entry": {
+            "path": "dry/au-cafe-order.milk-p2.mp3",
+            "sha256": "3d4669e3c67774ae29b9721bde70627e920a3f0d8a63c00a85c25b4408466d8a",
+            "duration_seconds": 1.536,
+            "decoded_samples": 73728,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.5,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.milk-p2.mp3",
+            "source_sha256": "468698e8fee4a5bd3ac2710f4645df3286542f6284104bc69a505feb4c4e7202",
+            "source_true_peak_dbtp": -2.8,
+            "gain_db": -0.2,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "Which milk would you like in that?",
+            "text_sha256": "b3f251f6ce17e587a6cd3caccdebc47d5ce1a4f1d651572932a2be6d99bc3de6",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.milk",
+      "text": "What kind of milk would you like?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/14",
+      "working_file": "au-cafe-order-authoring-work/audio/b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.milk-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/3/audio/2",
+      "snapshot_version_sha256": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What kind of milk would you like?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/2/p3_mix",
+          "entry": {
+            "path": "mix/au-cafe-order.milk-p3.mp3",
+            "sha256": "b24691c9a8a9d9003d5bda0b77aeae129f93f848b6e97677dfaf029d2ec27509",
+            "duration_seconds": 2.058292,
+            "decoded_samples": 98798,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.24,
+            "true_peak_dbtp": -4.2,
+            "bed_file": "beds/au-cafe-order.wav",
+            "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding; TTS intrinsic silence unmeasured",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_file": "fast/au-cafe-order.milk-p3.mp3",
+            "fast_source_sha256": "34c6fad6636c74aea7e8ced0f4a89778685f8ab74264a5e7b8ee66bb399551a3"
+          },
+          "p3_text_pointer": "/entries/2/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-cafe-order.milk-p3.mp3",
+            "sha256": "037a3185aea8db45de2116e38c16b12620db12d8a19289d2b542f76c0724d1ee",
+            "duration_seconds": 1.824,
+            "decoded_samples": 87552,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.44,
+            "true_peak_dbtp": -3.4,
+            "source_file": "audio-v1/dry/au-cafe-order.milk-p3.mp3",
+            "source_sha256": "adaf3eff335275e8b364faffe30778d001ca330d4494872103ee50cfb0a5d9f2",
+            "source_true_peak_dbtp": -2.8,
+            "gain_db": -0.2,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "What kind of milk would you like?",
+            "text_sha256": "c5e54193d47dd05789ded2cede95e2eb4adbd181ac8405308b1878ff6bfdc595",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.milk",
+      "text": "Oat milk, please.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/15",
+      "working_file": "au-cafe-order-authoring-work/audio/au-cafe-order.milk.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.milk-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/3/audio/3",
+      "snapshot_version_sha256": "54745be8653a5ab44cca77a2dbb4b667fb115b31805f5ce4d624c2f7b3732a96",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Oat milk, please.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/2/response",
+          "entry": {
+            "path": "dry/au-cafe-order.milk-response.mp3",
+            "sha256": "3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057",
+            "duration_seconds": 1.248,
+            "decoded_samples": 59904,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.19,
+            "true_peak_dbtp": -4.2,
+            "source_file": "audio-v1/dry/au-cafe-order.milk-response.mp3",
+            "source_sha256": "3c1d888e305eda765cf94359e8cb2c4daf195fe05ad0efdd2d4707c54b3aa057",
+            "source_true_peak_dbtp": -4.2,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Oat milk, please."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.takeaway",
+      "text": "Is that for here or takeaway?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/16",
+      "working_file": "au-cafe-order-authoring-work/audio/1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/4/audio/0",
+      "snapshot_version_sha256": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Is that for here or takeaway?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/3/phrasing/0",
+          "entry": {
+            "path": "dry/au-cafe-order.takeaway-p1.mp3",
+            "sha256": "1af49598a4fbe7b548e03ecd96e1f9eb3557e5b2ff706d3feb74bdca0f738689",
+            "duration_seconds": 1.776,
+            "decoded_samples": 85248,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.43,
+            "true_peak_dbtp": -3.4,
+            "source_file": "audio-v1/dry/au-cafe-order.takeaway-p1.mp3",
+            "source_sha256": "5a50a9eef05b7c678a2cb50c9338cd65541d1d8e1196afd977dd19a533f90919",
+            "source_true_peak_dbtp": -2.1,
+            "gain_db": -0.9,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "Is that for here or takeaway?",
+            "text_sha256": "efe2992b4e5521b171902dd105cc3155d4c672ac6eab6053b8d0bf7762f9e0e7",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.takeaway",
+      "text": "Is that dine in or takeaway?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/17",
+      "working_file": "au-cafe-order-authoring-work/audio/47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/4/audio/1",
+      "snapshot_version_sha256": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Is that dine in or takeaway?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/3/phrasing/1",
+          "entry": {
+            "path": "dry/au-cafe-order.takeaway-p2.mp3",
+            "sha256": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+            "duration_seconds": 2.064,
+            "decoded_samples": 99072,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.17,
+            "true_peak_dbtp": -3.2,
+            "source_file": "audio-v1/dry/au-cafe-order.takeaway-p2.mp3",
+            "source_sha256": "47ab9230c1af02b7ca89e2929c24d1f44b1db4a69674de7df984838eaf058277",
+            "source_true_peak_dbtp": -3.2,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Is that dine in or takeaway?",
+            "text_sha256": "672b67242b4df03cd2069c6b4ba602340fa098758d14ada672371af56f902ca1",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.takeaway",
+      "text": "Would you like that here or to take away?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/18",
+      "working_file": "au-cafe-order-authoring-work/audio/5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.takeaway-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/4/audio/2",
+      "snapshot_version_sha256": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Would you like that here or to take away?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/3/p3_mix",
+          "entry": {
+            "path": "mix/au-cafe-order.takeaway-p3.mp3",
+            "sha256": "5669820ef938d3c61e888f70105c5e317af0bbcfe39b6269fc236ba6873f8d6a",
+            "duration_seconds": 2.367958,
+            "decoded_samples": 113662,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.3,
+            "true_peak_dbtp": -4.3,
+            "bed_file": "beds/au-cafe-order.wav",
+            "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding; TTS intrinsic silence unmeasured",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_file": "fast/au-cafe-order.takeaway-p3.mp3",
+            "fast_source_sha256": "ca34d47b5efd1d0c9a3ce2d7698e9240b063e4e367998af57a9055230870eb5c"
+          },
+          "p3_text_pointer": "/entries/3/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-cafe-order.takeaway-p3.mp3",
+            "sha256": "855fe2bf8882a43bd8be940fa54dacb9d96113ac95441e08393e3a4839a881dd",
+            "duration_seconds": 2.208,
+            "decoded_samples": 105984,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.47,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.takeaway-p3.mp3",
+            "source_sha256": "1d0b955d2b87eaf5f8cd11717471b7cb93f526afec724a193ca9db856a3d8692",
+            "source_true_peak_dbtp": -1.3,
+            "gain_db": -1.7,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "Would you like that here or to take away?",
+            "text_sha256": "563067d44aa6a32a04c7a2662e75d7e453bfa80587c76279b0ea6067d60c29cd",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.takeaway",
+      "text": "Takeaway, please.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/19",
+      "working_file": "au-cafe-order-authoring-work/audio/au-cafe-order.takeaway.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.takeaway-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/4/audio/3",
+      "snapshot_version_sha256": "92a8374acb39422ab214fec13c2afdcaa826d4991087d13bb4742a8d95c699b1",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Takeaway, please.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/3/response",
+          "entry": {
+            "path": "dry/au-cafe-order.takeaway-response.mp3",
+            "sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+            "duration_seconds": 1.344,
+            "decoded_samples": 64512,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.96,
+            "true_peak_dbtp": -4.0,
+            "source_file": "audio-v1/dry/au-cafe-order.takeaway-response.mp3",
+            "source_sha256": "49b6244e5d96802a70629f8378df959f660260a73fba9eda45ebb6876a7ca8cd",
+            "source_true_peak_dbtp": -4.0,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Takeaway, please."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.name",
+      "text": "Can I get a name for the order?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/20",
+      "working_file": "au-cafe-order-authoring-work/audio/d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/5/audio/0",
+      "snapshot_version_sha256": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Can I get a name for the order?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/4/phrasing/0",
+          "entry": {
+            "path": "dry/au-cafe-order.name-p1.mp3",
+            "sha256": "d41ce99b15f2c2ad48cd3590ad0852a50fd5e0025d92d92ad5dcb1b3c2e0b696",
+            "duration_seconds": 1.704,
+            "decoded_samples": 81792,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.47,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.name-p1.mp3",
+            "source_sha256": "297ae70ca9b7a6e89df937b67827b074d52a7883a5f444f2d55b4fa93ee72d31",
+            "source_true_peak_dbtp": -2.4,
+            "gain_db": -0.6,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "Can I get a name for the order?",
+            "text_sha256": "d1cedbaffcc36645b4fc2639bd3684ec160bad28d015f362394d4f6809eaa06a",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.name",
+      "text": "What name should I put on the order?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/21",
+      "working_file": "au-cafe-order-authoring-work/audio/69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/5/audio/1",
+      "snapshot_version_sha256": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "What name should I put on the order?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/4/phrasing/1",
+          "entry": {
+            "path": "dry/au-cafe-order.name-p2.mp3",
+            "sha256": "69401e5cac2d7702fd5daf406841a4d9d78a2f02ad86c9ae06397ba22abec899",
+            "duration_seconds": 2.304,
+            "decoded_samples": 110592,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.49,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-cafe-order.name-p2.mp3",
+            "source_sha256": "c8047dc37ac85962de3df5d33d3335dd4af90722bf41661729549e8825b91fdf",
+            "source_true_peak_dbtp": -1.8,
+            "gain_db": -1.2,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "What name should I put on the order?",
+            "text_sha256": "8a7b9ab98032ed01ebb782ef9f652dad3abe44bad25d57482d64f5bf9ef206fd",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.name",
+      "text": "Can I have your name for the order?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/22",
+      "working_file": "au-cafe-order-authoring-work/audio/b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-cafe-order.name-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/5/audio/2",
+      "snapshot_version_sha256": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Can I have your name for the order?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/4/p3_mix",
+          "entry": {
+            "path": "mix/au-cafe-order.name-p3.mp3",
+            "sha256": "b936cea356ee066201003626ef2651e8c274d6acf0b1470fdf0ca4693a6a20c8",
+            "duration_seconds": 1.97225,
+            "decoded_samples": 94668,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -6.54,
+            "true_peak_dbtp": -6.5,
+            "bed_file": "beds/au-cafe-order.wav",
+            "bed_sha256": "518d497ddf1b970ff3f8430eaae63c4c0e7d712cbb198f082191da63764b8336",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding; TTS intrinsic silence unmeasured",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_file": "fast/au-cafe-order.name-p3.mp3",
+            "fast_source_sha256": "2a5b743d0ad116143189894c0ddd31832c45b5ef7988ff6a46ec8dc23b93f641"
+          },
+          "p3_text_pointer": "/entries/4/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-cafe-order.name-p3.mp3",
+            "sha256": "ee7ccd39d7a67a21ee3520a053e9af1a9f211d7eb3d8070acf3a190865545c41",
+            "duration_seconds": 1.704,
+            "decoded_samples": 81792,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -5.35,
+            "true_peak_dbtp": -5.3,
+            "source_file": "audio-v1/dry/au-cafe-order.name-p3.mp3",
+            "source_sha256": "ee7ccd39d7a67a21ee3520a053e9af1a9f211d7eb3d8070acf3a190865545c41",
+            "source_true_peak_dbtp": -5.3,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Can I have your name for the order?",
+            "text_sha256": "7a6047857bddc073da825b0c7c1d5e45b49c9b6fd44018955716981e095905ff",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-cafe-order",
+      "question_id": "au-cafe-order.name",
+      "text": "Sam.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+      "working_evidence_pointer": "au-cafe-order-authoring-work/audio-evidence.json#/clips/23",
+      "working_file": "au-cafe-order-authoring-work/audio/au-cafe-order.name.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-cafe-order.name-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/0/questions/5/audio/3",
+      "snapshot_version_sha256": "cd847dd901c65bb18b6643ffaa2efe680bc5ce228e702c069da2977362c1e684",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Sam.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/4/response",
+          "entry": {
+            "path": "dry/au-cafe-order.name-response.mp3",
+            "sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+            "duration_seconds": 1.344,
+            "decoded_samples": 64512,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.33,
+            "true_peak_dbtp": -4.3,
+            "source_file": "audio-v1/dry/au-cafe-order.name-response.mp3",
+            "source_sha256": "725f52fb9c87a51c015b6082335d3407520c11b23a34c2dce63fba7511104e96",
+            "source_true_peak_dbtp": -4.3,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Sam."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-supermarket-self-checkout",
+      "question_id": "au-supermarket-self-checkout.help",
+      "text": "Do you need a hand?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+      "working_evidence_pointer": "au-supermarket-self-checkout-authoring-work/audio-evidence.json#/clips/0",
+      "working_file": "au-supermarket-self-checkout-authoring-work/audio/92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-p1.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/2/questions/5/audio/0",
+      "snapshot_version_sha256": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Do you need a hand?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/10/phrasing/0",
+          "entry": {
+            "path": "dry/au-supermarket-self-checkout.help-p1.mp3",
+            "sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+            "duration_seconds": 1.704,
+            "decoded_samples": 81792,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.38,
+            "true_peak_dbtp": -4.4,
+            "source_file": "audio-v1/dry/au-supermarket-self-checkout.help-p1.mp3",
+            "source_sha256": "92bd8ff4f83cf1887872ea2f2d5aa1aefc98ad70a974a7a07d7934f296eb94e1",
+            "source_true_peak_dbtp": -4.4,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Do you need a hand?",
+            "text_sha256": "3bbc8e848936c6911cc181de79c299cbf6b0d03f83d2be649caf783922185005",
+            "kind": "p1"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-supermarket-self-checkout",
+      "question_id": "au-supermarket-self-checkout.help",
+      "text": "Can I help you with that?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+      "working_evidence_pointer": "au-supermarket-self-checkout-authoring-work/audio-evidence.json#/clips/1",
+      "working_file": "au-supermarket-self-checkout-authoring-work/audio/cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-p2.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/2/questions/5/audio/1",
+      "snapshot_version_sha256": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Can I help you with that?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/10/phrasing/1",
+          "entry": {
+            "path": "dry/au-supermarket-self-checkout.help-p2.mp3",
+            "sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+            "duration_seconds": 1.464,
+            "decoded_samples": 70272,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.15,
+            "true_peak_dbtp": -3.2,
+            "source_file": "audio-v1/dry/au-supermarket-self-checkout.help-p2.mp3",
+            "source_sha256": "cc48032d47511cf1e66d213fb710296d39acce48b5d49ed3ca5d5e8be728d7da",
+            "source_true_peak_dbtp": -3.2,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Can I help you with that?",
+            "text_sha256": "6c164c6c8d8bbc67008ef65df2caa384a877c8ca7153c99e3a15060186b77926",
+            "kind": "p2"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-supermarket-self-checkout",
+      "question_id": "au-supermarket-self-checkout.help",
+      "text": "Would you like some help?",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+      "working_evidence_pointer": "au-supermarket-self-checkout-authoring-work/audio-evidence.json#/clips/2",
+      "working_file": "au-supermarket-self-checkout-authoring-work/audio/38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/mix/au-supermarket-self-checkout.help-p3.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/2/questions/5/audio/2",
+      "snapshot_version_sha256": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Would you like some help?",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/10/p3_mix",
+          "entry": {
+            "path": "mix/au-supermarket-self-checkout.help-p3.mp3",
+            "sha256": "38560ac3121fe04e37bbde3d953f4827c74a40bbff74472565ff27063217f816",
+            "duration_seconds": 2.163833,
+            "decoded_samples": 103864,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -4.26,
+            "true_peak_dbtp": -4.3,
+            "bed_file": "beds/au-supermarket-self-checkout.wav",
+            "bed_sha256": "c68aca1b2557a67370d02a9ad7089bf092d1acdad1303c285a8e684388caf2d5",
+            "lead_seconds": 0.3,
+            "tail_seconds": 0.3,
+            "lead_tail_definition": "added bed-only padding; TTS intrinsic silence unmeasured",
+            "voice_to_bed_rms_db": 22,
+            "master_gain": 1,
+            "fast_source_file": "fast/au-supermarket-self-checkout.help-p3.mp3",
+            "fast_source_sha256": "c6213d4830a1b0287fd5f811e4fdf7a9f48751dfe3d85eb93985a9386ba07089"
+          },
+          "p3_text_pointer": "/entries/10/phrasing/2",
+          "p3_text_entry": {
+            "path": "dry/au-supermarket-self-checkout.help-p3.mp3",
+            "sha256": "d341fdee10d69298e020f65256de5d7b949d5c15c2a318066ef31d768b62d5ed",
+            "duration_seconds": 1.944,
+            "decoded_samples": 93312,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.48,
+            "true_peak_dbtp": -3.5,
+            "source_file": "audio-v1/dry/au-supermarket-self-checkout.help-p3.mp3",
+            "source_sha256": "c63d78c051478d89add0b1f9ee0e5957c05d28e322cb620a10187c6808d5ebbf",
+            "source_true_peak_dbtp": -1.6,
+            "gain_db": -1.4,
+            "encoding": "libmp3lame 192k; volume filter",
+            "text": "Would you like some help?",
+            "text_sha256": "f2aeee713747c38eaafad2037bbdd27ec4ceaf7e4459baf7d5ce7c1100081e9e",
+            "kind": "p3"
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    },
+    {
+      "scene_id": "au-supermarket-self-checkout",
+      "question_id": "au-supermarket-self-checkout.help",
+      "text": "Yes, please.",
+      "voice_as_recorded": "en-AU-Chirp3-HD-Aoede",
+      "selected_sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+      "working_evidence_pointer": "au-supermarket-self-checkout-authoring-work/audio-evidence.json#/clips/3",
+      "working_file": "au-supermarket-self-checkout-authoring-work/audio/au-supermarket-self-checkout.help.response.mp3",
+      "working_bytes_sha256_match": true,
+      "source_path": "docs/content/scenes-au-travel-01/audio-v2/dry/au-supermarket-self-checkout.help-response.mp3",
+      "source_file_sha256_match": true,
+      "generation_proved": false,
+      "rights_or_listening_proved": false,
+      "limits": [
+        "清冊／題版及成品對應不證原始 TTS 回傳、實際帳戶、合約或聽審。"
+      ],
+      "source_pointer": "/5/scenes/2/questions/5/audio/3",
+      "snapshot_version_sha256": "5727e5adf63d9c76f3f264cf8279ce025a06f8c0261b74e9a79610472ca5be22",
+      "snapshot_source_sha256": "7eceb2894777adeaed60957f80b415e3eeb350282e34d11fd49970acd7ee7f74",
+      "source_text": "Yes, please.",
+      "snapshot_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+      "production_manifest_matches": [
+        {
+          "manifest": "travel_manifest",
+          "pointer": "/entries/10/response",
+          "entry": {
+            "path": "dry/au-supermarket-self-checkout.help-response.mp3",
+            "sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+            "duration_seconds": 1.416,
+            "decoded_samples": 67968,
+            "measurement_sample_rate": 48000,
+            "sample_peak_dbfs": -3.02,
+            "true_peak_dbtp": -3.0,
+            "source_file": "audio-v1/dry/au-supermarket-self-checkout.help-response.mp3",
+            "source_sha256": "1d71e0ad2a841274d28f1df5d496e2e085f126c04ed825b50ec6ea1099653974",
+            "source_true_peak_dbtp": -3.0,
+            "gain_db": 0.0,
+            "encoding": "copied unchanged",
+            "text": "Yes, please."
+          },
+          "voice": "en-AU-Chirp3-HD-Aoede"
+        }
+      ]
+    }
+  ]
+}

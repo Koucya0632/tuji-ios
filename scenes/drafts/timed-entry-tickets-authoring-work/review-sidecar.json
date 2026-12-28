@@ -1,0 +1,1144 @@
+{
+  "source_directory": "jp-timed-entry-realistic-v2-2026-12-04",
+  "source_data_sha256": "ad78bf2b1623cd2d252db97c560b3d57b4092de9e4fd136bb8b4b462af5efddb",
+  "manifest": {
+    "source_sha256": "a5a016fd1cc54e1ed3727b4c173ab374511801629f8c53dadd783b324610fac5",
+    "review_sha256": "2e6481a3b46a5177bb7058248492ce159a1b05ee4cad8156c4276d82688daf36",
+    "files": {
+      "background.png": "db7009bda0aea8ebe8a8877026f572084ff008749b43d449c1126bd9f257a7f6",
+      "entrance.png": "99db4773859620a82458043d0d697b36219a97249e4f5ce1236e9486efcbea97",
+      "luggage.png": "9947816994527acc431e1006da79738ddef362a3eeeeeb6faf079532240f5a5f",
+      "index.html": "f51ca04d1c54c572cda26a4bdaf02d14f0dc17db165e57e256e4cb3564dda624",
+      "app.js": "223178db91060f414ed67649323ec683c8e401d9fd6f8cc351c496f21f9f551b",
+      "data.json": "ad78bf2b1623cd2d252db97c560b3d57b4092de9e4fd136bb8b4b462af5efddb"
+    },
+    "versions": {
+      "timed-entry-tickets.time-slot": "68d98f30a939ca37fb4610d73f3531d773cc6b49d3d6528898fc780f086bca0a",
+      "timed-entry-tickets.ticket-count": "ff3f75e7e2f9a6cc39d87f4a692ae1f70f525a1f928f04078e2a2ea1b496852d",
+      "timed-entry-tickets.ticket-type": "037c7e5043ca0bd0785008067137d64c21c3f8bfcc1dcef3011aaeea8f076a24",
+      "timed-entry-tickets.show-qr": "6eb54fc17ced735b04056667f3a832d6c636c5cc95b4496677c62cecefef9a71",
+      "timed-entry-tickets.no-reentry": "f72dd17ced54727f8e51d00ffc337d9ec916d2afe6f9050f1fffb2e736b5e791",
+      "timed-entry-tickets.large-luggage": "00ba28b442aa5c07cd17b23430b902319258ff50b4c95ee5eac775e53b6e4944"
+    }
+  },
+  "manifest_sha256": "41ddd320f307c5c406fe8e08b7e2ddfd15c674daccfe76d26f31fcd5f65df44b",
+  "source_readme": "# jp-timed-entry-realistic-v2-2026-12-04｜獨立音訊互斥候選\n\n保留 [前版](../jp-timed-entry-realistic-2026-12-04/README.md) 與使用者意見；播放另一段音訊時暫停同頁前一段，切題前停止舊題。原題、圖片和音訊保留；介面程式改動後候選版號重新計算，不承接舊版視覺意見。\n\n入口 `http://127.0.0.1:8767/scenes-three-audiences/jp-timed-entry-realistic-v2-2026-12-04/index.html`；獨立儲存鍵 `tuji-jp-timed-entry-realistic-2026-12-04-v2`，正式匯出 `tuji-jp-timed-entry-realistic-v2-review.json`，草稿另存。原頁、用戶瀏覽器及現行總入口未修改。\n\n在此目錄執行 `python3 build.py` 和 `python3 -O build.py`，核對前版清冊、圖片、固定原稿及同批次／來源 SHA／版本採用；既有產物不同時拒絕覆寫。`python3 test.py` 核對來源與全部音訊 HTTP 雜湊，`node test-review.js` 執行隔離模擬審稿檢查。在專案根執行 `python3 docs/content/scenes-three-audiences/audio-overlap-batch-4-2026-12-04/verify-change.py` 及 `test-fixed.py`，核四頁精確變更，並在暫存 Chrome 逐題驗音訊來源、播放前進、播放器兩兩互斥及多題頁切題，逐題輸入合成意見後核實際 JSON 匯出及版本。靜音與自動播放允許旗標僅用於狀態測試，不是主觀聽審。待獨立審查及使用者確認；不代表正式 App、權益、讀屏或實機完成。\n",
+  "app_js": "'use strict';\nconst $=x=>document.getElementById(x), make=(t,s)=>{let e=document.createElement(t);if(s!=null)e.textContent=s;return e};\nconst key='tuji-jp-timed-entry-realistic-2026-12-04-v2';let data,notes={},raw=null,locked=false,dirty=false,draft=null,last='0',activeAudio=null;\nfunction download(x,name){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));let a=make('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}\nfunction lock(msg){locked=true;$('warning').textContent=msg+'；請匯出草稿與原紀錄。';$('draft').hidden=false}\nwindow.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==raw)lock('其他分頁已更動')});\nfunction render(){if(activeAudio){activeAudio.pause();activeAudio=null}let q=data.questions[Number($('question').value)],v=$('view');v.replaceChildren();let s=make('section'),h=make('h2',q.id),grid=make('div'),pic=make('div'),img=make('img');grid.className='grid';pic.className='photo';const type=q.id.split('.').pop();img.src=['time-slot','ticket-count','ticket-type'].includes(type)?'background.png':type==='large-luggage'?'luggage.png':'entrance.png';img.alt=type==='large-luggage'?'虛構展館入口，訪客攜帶大型行李。':type==='show-qr'||type==='no-reentry'?'虛構展館入口及工作人員。':'虛構展館售票窗口。';pic.append(img);if(type==='show-qr'){let phone=make('div');phone.className='phone';phone.setAttribute('aria-label','虛構手機 QR 票券示意，不能掃描；虚构手机 QR 票券示意，不能扫描；fictional QR ticket, not scannable');phone.append(make('div','虛構 / 虚构 / Sample'),make('div','QR')); let qr=make('div');qr.className='mock-qr';qr.setAttribute('aria-hidden','true');let finder=make('span');finder.className='finder';qr.append(finder);phone.append(qr,make('small','不可掃描 / 不可扫描 / No scan')); pic.append(phone)}\nlet panel=make('div');panel.append(make('h3','題前情境 / Before'));for(let lang of ['zh-Hant','zh-Hans','en']){let c=Array.isArray(q.context)?q.context.find(v=>v.startsWith(lang+':'))?.slice(lang.length+1).trim():q.context?.[lang];panel.append(make('p',lang+'：'+(typeof c==='string'?c:c?.before||'')))}panel.append(make('h3','問法、選項與答後資料（供審稿）'));const names={en:'英文','zh-Hans':'簡中','zh-Hant':'繁中',action:'示範動作',after_example:'答後情境',before:'題前情境',correct_feedback:'答後解說',response:'回應',response_translation:'回應譯文'};function show(value,depth=0){if(typeof value==='string'){if(value)panel.append(make('p',value));return}if(Array.isArray(value)){value.forEach(x=>show(x,depth+1));return}if(value&&typeof value==='object')Object.entries(value).forEach(([k,x])=>{if(k==='原題資料'||k==='original_context'||x==='')return;panel.append(make(depth?'p':'h4',names[k]||k));show(x,depth+1)})}let rt=q.review_text||{};let displayed=rt.phrasings?{'三種問法':rt.phrasings.map(x=>x.text),'選項':rt.choices.map(c=>c.id+'：'+['zh-Hant','zh-Hans','en'].map(l=>c.text[l]).join(' / ')),'正確答案（審稿用）':rt.correct_choice_id_internal,'解說':rt.feedback,'回應':rt.response,'回應譯文':rt.response_translations}:Object.fromEntries(Object.entries(rt).filter(([k])=>['三種問法','答後個案與回應','回應','解說','選項'].includes(k))); let feedback=q.review_text?.['錯答後回饋']; if(feedback)displayed['錯答後回饋']=Object.fromEntries(['b','c','d'].filter(k=>feedback[k]).map(k=>[k,feedback[k]])); show(displayed);grid.append(pic,panel);s.append(h,grid);v.append(s);\nlet a=make('section');a.append(make('h2','原音訊'));q.audio.forEach(x=>{let p=make('p',x.label),el=make('audio');el.controls=true;el.preload='none';el.onplay=()=>{if(activeAudio&&activeAudio!==el)activeAudio.pause();activeAudio=el};el.src='http://127.0.0.1:8766'+x.url;el.setAttribute('aria-label',x.label);a.append(p,el)});a.append(make('p','已確認的音檔不因新畫面要求重聽。'));v.append(a);\nlet z=make('section'),k=q.id+'@'+q.version_sha256,old=notes[k]||{status:'未審',comment:''};z.append(make('h2','此版本的審稿意見'));let l=make('label','狀態 '),sel=make('select');['未審','可採用','需修改'].forEach(x=>{let o=make('option',x);o.value=x;sel.append(o)});sel.value=old.status;l.append(sel);let cl=make('label','修改意見（可註明題前、答後或語言）'),ta=make('textarea');ta.value=old.comment;cl.append(ta);let msg=make('p','請定期匯出；舊版紀錄獨立保存。');draft=()=>({question_id:q.id,version_sha256:q.version_sha256,source_version:q.source_version,status:sel.value,comment:ta.value});let save=()=>{dirty=true;if(locked){$('draft').hidden=false;return}try{if(localStorage.getItem(key)!==raw){lock('其他分頁已更動');return}let n={...notes,[k]:{...draft(),updated_at:new Date().toISOString()}},v=JSON.stringify(n);localStorage.setItem(key,v);raw=v;notes=n;dirty=false;msg.textContent='已儲存；請定期匯出。'}catch(e){lock('儲存失敗')}};sel.onchange=save;ta.oninput=save;z.append(l,cl,msg);v.append(z)}\n$('question').onchange=()=>{if(dirty||locked){$('question').value=last;lock('尚有未儲存草稿');return}last=$('question').value;render()};$('export').onclick=()=>{if(dirty||locked){lock('尚有未儲存草稿');return}download({schema:'tuji-jp-timed-entry-realistic-review-v2',exported_at:new Date().toISOString(),entries:Object.values(notes)},'tuji-jp-timed-entry-realistic-v2-review.json')};$('draft').onclick=()=>download({draft:draft?.(),storage:localStorage.getItem(key)},'tuji-jp-timed-entry-realistic-v2-draft.json');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});\n(async()=>{try{raw=localStorage.getItem(key);if(raw){notes=JSON.parse(raw);if(!notes||Array.isArray(notes)||typeof notes!=='object'||Object.entries(notes).some(([k,v])=>!v||k!==v.question_id+'@'+v.version_sha256||!['未審','可採用','需修改'].includes(v.status)||typeof v.comment!=='string'))throw Error('storage')}}catch(e){lock('無法讀取審稿資料')}try{let r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('data');data=await r.json();if(data.questions.length!==6)throw Error('count');data.questions.forEach((q,i)=>{let o=make('option',q.id);o.value=String(i);$('question').append(o)});render()}catch(e){$('view').textContent='無法載入候選資料。'}})();\n",
+  "index_html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>日本景點售票入場｜實景審稿候選</title><style>body{font:16px system-ui;margin:0;background:#f4f5f3;color:#182b30;line-height:1.6}main{max-width:1000px;margin:auto;padding:1.2rem}section{background:white;border:1px solid #ccd5d2;border-radius:12px;padding:1rem;margin:1rem 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo{position:relative;align-self:start}.photo>img{width:100%;display:block;border-radius:8px}.phone{position:absolute;left:4%;bottom:5%;background:#fff;color:#132d31;border:5px solid #202b2b;border-radius:12px;padding:.45rem;box-sizing:border-box;text-align:center;font-size:12px;font-weight:700;max-width:42%;line-height:1.3}.mock-qr{position:relative;width:clamp(42px,6vw,72px);aspect-ratio:1;margin:.3rem auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0 / 12px 12px;border:5px solid #fff;outline:1px solid #999}.mock-qr::before,.mock-qr::after,.finder{content:\"\";position:absolute;width:22%;height:22%;background:#fff;border:4px solid #111;box-sizing:border-box}.mock-qr::before{left:0;top:0}.mock-qr::after{right:0;top:0}.finder{left:0;bottom:0}.phone small{display:block;font-size:.75em}.form{position:absolute;top:49%;right:15%;width:23%;height:auto;transform:scaleY(.40);transform-origin:top center}label{display:block;margin:.7rem 0}select,textarea,button{font:inherit;padding:.5rem;max-width:100%}textarea{display:block;box-sizing:border-box;width:100%;min-height:6em}audio{max-width:100%}.help{background:#fff6d7;padding:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:650px){.grid{grid-template-columns:1fr}}</style></head><body><main><h1>日本景點售票入場｜實景風格候選</h1><p>虛構日本展館；題前與答後並列僅供審稿，非學習呈現時序。</p><p class=\"help\">既有題目前提與答後例子分開顯示；不要將答後資訊提前用於題前。已採用音檔及原審稿紀錄保留。</p><label>題目 <select id=\"question\"></select></label><button id=\"export\">匯出全部意見</button><button id=\"draft\" hidden>匯出未儲存草稿</button><p id=\"warning\" role=\"alert\"></p><div id=\"view\"></div></main><script src=\"app.js\"></script></body></html>\n",
+  "app_js_sha256": "223178db91060f414ed67649323ec683c8e401d9fd6f8cc351c496f21f9f551b",
+  "index_html_sha256": "f51ca04d1c54c572cda26a4bdaf02d14f0dc17db165e57e256e4cb3564dda624",
+  "questions": [
+    {
+      "id": "timed-entry-tickets.time-slot",
+      "version_sha256": "68d98f30a939ca37fb4610d73f3531d773cc6b49d3d6528898fc780f086bca0a",
+      "source_version": "0689f976c14bbc43b01ad1530d4ebfcefcd2def2f3aab32e93ba2bfd75807469",
+      "receipt": {
+        "question_id": "timed-entry-tickets.time-slot",
+        "version_sha256": "68d98f30a939ca37fb4610d73f3531d773cc6b49d3d6528898fc780f086bca0a",
+        "source_version": "0689f976c14bbc43b01ad1530d4ebfcefcd2def2f3aab32e93ba2bfd75807469",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:59:12.783Z"
+      },
+      "context": {
+        "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+        "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+        "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "何時の入場をご希望ですか。",
+          "ご希望の入場時間は何時ですか。",
+          "何時の回になさいますか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "ticket",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks which entry time you want",
+                "zh-Hans": "询问想要哪个入场时段",
+                "zh-Hant": "詢問想要哪個入場時段"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks how many hours you will stay",
+                "zh-Hans": "询问要停留几小时",
+                "zh-Hant": "詢問要停留幾小時"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks which exit",
+                "zh-Hans": "询问几号出口",
+                "zh-Hant": "詢問幾號出口"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "回 means an entry session here.",
+            "zh-Hans": "回在这里指一个入场场次。",
+            "zh-Hant": "回在此指一個入場場次。"
+          },
+          "followup_action": null,
+          "id": "timed-entry-tickets.time-slot",
+          "learner_context": {
+            "en": "The fictional venue offers 10:00 and 11:00 entry; you choose 10:00.",
+            "zh-Hans": "虚构展馆提供十点与十一点入场；你选十点。",
+            "zh-Hant": "虛構展館提供十點與十一點入場；你選十點。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "timed-entry-tickets.time-slot.p1.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.time-slot.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "何時の入場をご希望ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.time-slot.p2.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.time-slot.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "ご希望の入場時間は何時ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.time-slot.p3.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.time-slot.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "何時の回になさいますか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "10時の回をお願いします。",
+          "response_audio": {
+            "id": "timed-entry-tickets.time-slot.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "The 10:00 session, please.",
+            "zh-Hans": "请给我十点场。",
+            "zh-Hant": "請給我十點場。"
+          },
+          "short_id": "time-slot",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "The fictional venue offers 10:00 and 11:00 entry; you choose 10:00.",
+            "before": "You are at a fictional venue ticket counter. The clerk speaks.",
+            "correct_feedback": "回 means an entry session here.",
+            "original_context": "The fictional venue offers 10:00 and 11:00 entry; you choose 10:00.",
+            "response": "10時の回をお願いします。",
+            "response_translation": "The 10:00 session, please."
+          },
+          "zh-Hans": {
+            "after_example": "虚构展馆提供十点与十一点入场；你选十点。",
+            "before": "你在虚构展馆的售票窗口，售票员开始说话。",
+            "correct_feedback": "回在这里指一个入场场次。",
+            "original_context": "虚构展馆提供十点与十一点入场；你选十点。",
+            "response": "10時の回をお願いします。",
+            "response_translation": "请给我十点场。"
+          },
+          "zh-Hant": {
+            "after_example": "虛構展館提供十點與十一點入場；你選十點。",
+            "before": "你在虛構展館的售票窗口，售票員開始說話。",
+            "correct_feedback": "回在此指一個入場場次。",
+            "original_context": "虛構展館提供十點與十一點入場；你選十點。",
+            "response": "10時の回をお願いします。",
+            "response_translation": "請給我十點場。"
+          }
+        },
+        "解說": {
+          "en": "回 means an entry session here.",
+          "zh-Hans": "回在这里指一个入场场次。",
+          "zh-Hant": "回在此指一個入場場次。"
+        },
+        "選項": [
+          "詢問想要哪個入場時段 / 詢問要停留幾小時 / 詢問幾號出口",
+          "询问想要哪个入场时段 / 询问要停留几小时 / 询问几号出口",
+          "Asks which entry time you want / Asks how many hours you will stay / Asks which exit"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "The fictional venue offers 10:00 and 11:00 entry; you choose 10:00.",
+          "zh-Hans": "虚构展馆提供十点与十一点入场；你选十点。",
+          "zh-Hant": "虛構展館提供十點與十一點入場；你選十點。"
+        },
+        "before": {
+          "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+          "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+          "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "timed-entry-tickets.ticket-count",
+      "version_sha256": "ff3f75e7e2f9a6cc39d87f4a692ae1f70f525a1f928f04078e2a2ea1b496852d",
+      "source_version": "454ee1b948a20faa5a8af19cc492b99ab2dcf8fa2034374266f2f58ca5916163",
+      "receipt": {
+        "question_id": "timed-entry-tickets.ticket-count",
+        "version_sha256": "ff3f75e7e2f9a6cc39d87f4a692ae1f70f525a1f928f04078e2a2ea1b496852d",
+        "source_version": "454ee1b948a20faa5a8af19cc492b99ab2dcf8fa2034374266f2f58ca5916163",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:59:21.384Z"
+      },
+      "context": {
+        "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+        "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+        "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "チケットは何枚ですか。",
+          "何枚お求めですか。",
+          "チケットは何枚ご入用ですか。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "ticket",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks how many tickets",
+                "zh-Hans": "询问票券张数",
+                "zh-Hant": "詢問票券張數"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks the entry time",
+                "zh-Hans": "询问入场时段",
+                "zh-Hant": "詢問入場時段"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks the amount to pay",
+                "zh-Hans": "询问付款金额",
+                "zh-Hant": "詢問付款金額"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "Use 枚 to count tickets.",
+            "zh-Hans": "票券张数使用枚。",
+            "zh-Hant": "票券張數使用枚。"
+          },
+          "followup_action": null,
+          "id": "timed-entry-tickets.ticket-count",
+          "learner_context": {
+            "en": "You want two tickets.",
+            "zh-Hans": "你要买两张票。",
+            "zh-Hant": "你要買兩張票。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "timed-entry-tickets.ticket-count.p1.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.ticket-count.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "チケットは何枚ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.ticket-count.p2.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.ticket-count.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "何枚お求めですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.ticket-count.p3.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.ticket-count.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "チケットは何枚ご入用ですか。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "二枚お願いします。",
+          "response_audio": {
+            "id": "timed-entry-tickets.ticket-count.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Two tickets, please.",
+            "zh-Hans": "请给我两张。",
+            "zh-Hant": "請給我兩張。"
+          },
+          "short_id": "ticket-count",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "You want two tickets.",
+            "before": "You are at a fictional venue ticket counter. The clerk speaks.",
+            "correct_feedback": "Use 枚 to count tickets.",
+            "original_context": "You want two tickets.",
+            "response": "二枚お願いします。",
+            "response_translation": "Two tickets, please."
+          },
+          "zh-Hans": {
+            "after_example": "你要买两张票。",
+            "before": "你在虚构展馆的售票窗口，售票员开始说话。",
+            "correct_feedback": "票券张数使用枚。",
+            "original_context": "你要买两张票。",
+            "response": "二枚お願いします。",
+            "response_translation": "请给我两张。"
+          },
+          "zh-Hant": {
+            "after_example": "你要買兩張票。",
+            "before": "你在虛構展館的售票窗口，售票員開始說話。",
+            "correct_feedback": "票券張數使用枚。",
+            "original_context": "你要買兩張票。",
+            "response": "二枚お願いします。",
+            "response_translation": "請給我兩張。"
+          }
+        },
+        "解說": {
+          "en": "Use 枚 to count tickets.",
+          "zh-Hans": "票券张数使用枚。",
+          "zh-Hant": "票券張數使用枚。"
+        },
+        "選項": [
+          "詢問票券張數 / 詢問入場時段 / 詢問付款金額",
+          "询问票券张数 / 询问入场时段 / 询问付款金额",
+          "Asks how many tickets / Asks the entry time / Asks the amount to pay"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You want two tickets.",
+          "zh-Hans": "你要买两张票。",
+          "zh-Hant": "你要買兩張票。"
+        },
+        "before": {
+          "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+          "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+          "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "timed-entry-tickets.ticket-type",
+      "version_sha256": "037c7e5043ca0bd0785008067137d64c21c3f8bfcc1dcef3011aaeea8f076a24",
+      "source_version": "2612a7e1a22568ca4e1ae072f61e4263b26b4c6dcafc1f33629ff737b26d61bc",
+      "receipt": {
+        "question_id": "timed-entry-tickets.ticket-type",
+        "version_sha256": "037c7e5043ca0bd0785008067137d64c21c3f8bfcc1dcef3011aaeea8f076a24",
+        "source_version": "2612a7e1a22568ca4e1ae072f61e4263b26b4c6dcafc1f33629ff737b26d61bc",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:59:28.517Z"
+      },
+      "context": {
+        "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+        "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+        "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+      },
+      "review_text": {
+        "三種問法": [
+          "大人と学生、それぞれ何枚ですか。",
+          "大人券と学生券は何枚ずつですか。",
+          "大人と学生の内訳を教えてください。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [
+              {
+                "chinese": "學生證",
+                "headword": "学生証",
+                "id": "student-id-card",
+                "note": "依情境物件出現才可連結；不把器具釋為動作",
+                "status": "條件候選：僅實際出示學生證時引用，題目前提未要求出示"
+              }
+            ],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": [
+              {
+                "result": "API ID 未命中；同義詞及別名查重待主圖鑑流程",
+                "search_term": "ticket",
+                "type": "待查而非斷言新詞"
+              }
+            ]
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Asks how many adult and student tickets",
+                "zh-Hans": "询问成人票与学生票各几张",
+                "zh-Hant": "詢問成人票與學生票各幾張"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Asks the closing time",
+                "zh-Hans": "询问几点闭馆",
+                "zh-Hant": "詢問幾點關館"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Asks how many bags",
+                "zh-Hans": "询问有几件行李",
+                "zh-Hant": "詢問有幾件行李"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "Ticket types and eligibility are fictional; check the venue rules.",
+            "zh-Hans": "票种及学生资格依本例规则，实际以展馆公告为准。",
+            "zh-Hant": "票種及學生資格依本例規則，實際以展館公告為準。"
+          },
+          "followup_action": null,
+          "id": "timed-entry-tickets.ticket-type",
+          "learner_context": {
+            "en": "In this example one adult and one student qualify under the fictional venue rules.",
+            "zh-Hans": "本例一位成人及一位符合虚构展馆学生票条件的学生。",
+            "zh-Hant": "本例一位成人及一位符合虛構展館學生票條件的學生。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "timed-entry-tickets.ticket-type.p1.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.ticket-type.p1",
+              "role": "first",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "大人と学生、それぞれ何枚ですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.ticket-type.p2.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.ticket-type.p2",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "normal",
+              "text": "大人券と学生券は何枚ずつですか。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.ticket-type.p3.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.ticket-type.p3",
+              "role": "review",
+              "speaker": "售票員",
+              "speed": "fast_and_ambience_pending",
+              "text": "大人と学生の内訳を教えてください。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "大人一枚、学生一枚です。",
+          "response_audio": {
+            "id": "timed-entry-tickets.ticket-type.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "One adult and one student ticket.",
+            "zh-Hans": "成人一张，学生一张。",
+            "zh-Hant": "成人一張，學生一張。"
+          },
+          "short_id": "ticket-type",
+          "speaker": "售票員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "after_example": "In this example one adult and one student qualify under the fictional venue rules.",
+            "before": "You are at a fictional venue ticket counter. The clerk speaks.",
+            "correct_feedback": "Ticket types and eligibility are fictional; check the venue rules.",
+            "original_context": "In this example one adult and one student qualify under the fictional venue rules.",
+            "response": "大人一枚、学生一枚です。",
+            "response_translation": "One adult and one student ticket."
+          },
+          "zh-Hans": {
+            "after_example": "本例一位成人及一位符合虚构展馆学生票条件的学生。",
+            "before": "你在虚构展馆的售票窗口，售票员开始说话。",
+            "correct_feedback": "票种及学生资格依本例规则，实际以展馆公告为准。",
+            "original_context": "本例一位成人及一位符合虚构展馆学生票条件的学生。",
+            "response": "大人一枚、学生一枚です。",
+            "response_translation": "成人一张，学生一张。"
+          },
+          "zh-Hant": {
+            "after_example": "本例一位成人及一位符合虛構展館學生票條件的學生。",
+            "before": "你在虛構展館的售票窗口，售票員開始說話。",
+            "correct_feedback": "票種及學生資格依本例規則，實際以展館公告為準。",
+            "original_context": "本例一位成人及一位符合虛構展館學生票條件的學生。",
+            "response": "大人一枚、学生一枚です。",
+            "response_translation": "成人一張，學生一張。"
+          }
+        },
+        "解說": {
+          "en": "Ticket types and eligibility are fictional; check the venue rules.",
+          "zh-Hans": "票种及学生资格依本例规则，实际以展馆公告为准。",
+          "zh-Hant": "票種及學生資格依本例規則，實際以展館公告為準。"
+        },
+        "選項": [
+          "詢問成人票與學生票各幾張 / 詢問幾點關館 / 詢問有幾件行李",
+          "询问成人票与学生票各几张 / 询问几点闭馆 / 询问有几件行李",
+          "Asks how many adult and student tickets / Asks the closing time / Asks how many bags"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "In this example one adult and one student qualify under the fictional venue rules.",
+          "zh-Hans": "本例一位成人及一位符合虚构展馆学生票条件的学生。",
+          "zh-Hant": "本例一位成人及一位符合虛構展館學生票條件的學生。"
+        },
+        "before": {
+          "en": "You are at a fictional venue ticket counter. The clerk speaks.",
+          "zh-Hans": "你在虚构展馆的售票窗口，售票员开始说话。",
+          "zh-Hant": "你在虛構展館的售票窗口，售票員開始說話。"
+        }
+      }
+    },
+    {
+      "id": "timed-entry-tickets.show-qr",
+      "version_sha256": "6eb54fc17ced735b04056667f3a832d6c636c5cc95b4496677c62cecefef9a71",
+      "source_version": "3b3ef985b26ce0559b73d5b07b687282c8e26118f4677311d9cea3a5e5e552b3",
+      "receipt": {
+        "question_id": "timed-entry-tickets.show-qr",
+        "version_sha256": "6eb54fc17ced735b04056667f3a832d6c636c5cc95b4496677c62cecefef9a71",
+        "source_version": "3b3ef985b26ce0559b73d5b07b687282c8e26118f4677311d9cea3a5e5e552b3",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:59:39.468Z"
+      },
+      "context": {
+        "en": "You have a ticket and are at a fictional venue entrance, with the QR ticket on your phone.",
+        "zh-Hans": "你已购票，正在虚构展馆入口，手机显示 QR 票券。",
+        "zh-Hant": "你已購票，正在虛構展館入口，手機顯示 QR 票券。"
+      },
+      "review_text": {
+        "三種問法": [
+          "QRコードをご提示ください。",
+          "QRコードを見せてください。",
+          "チケットのQRコードをお願いします。"
+        ],
+        "原題資料": {
+          "atlas": {
+            "candidates": [],
+            "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+            "learning": "zh-ja",
+            "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+            "unmatched_id_queries": []
+          },
+          "choices": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Show the QR code",
+                "zh-Hans": "出示 QR 码",
+                "zh-Hant": "出示 QR 碼"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Turn off the phone",
+                "zh-Hans": "关闭手机",
+                "zh-Hant": "關閉手機"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Ask the ticket clerk for your luggage",
+                "zh-Hans": "向售票员索取行李",
+                "zh-Hant": "向售票員索取行李"
+              }
+            }
+          ],
+          "correct_choice_id_internal": "a",
+          "feedback": {
+            "en": "ご提示ください means please show it.",
+            "zh-Hans": "ご提示ください是请出示。",
+            "zh-Hant": "ご提示ください是請出示。"
+          },
+          "followup_action": {
+            "en": "Show the fictional QR code on the phone.",
+            "zh-Hans": "出示手机上的虚构 QR 码。",
+            "zh-Hant": "出示手機上的虛構 QR 碼。"
+          },
+          "id": "timed-entry-tickets.show-qr",
+          "learner_context": {
+            "en": "You have purchased a ticket and have a fictional QR ticket open on your phone.",
+            "zh-Hans": "已购票，手机上显示虚构 QR 票券，在入口等待验票。",
+            "zh-Hant": "已購票，手機上顯示虛構 QR 票券，在入口等待驗票。"
+          },
+          "learner_prompt": {
+            "en": "Listen and choose the meaning.",
+            "zh-Hans": "听对方说话，选出意思。",
+            "zh-Hant": "聽對方說話，選出意思。"
+          },
+          "phrasings": [
+            {
+              "audio_id": "timed-entry-tickets.show-qr.p1.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.show-qr.p1",
+              "role": "first",
+              "speaker": "入口人員",
+              "speed": "normal",
+              "text": "QRコードをご提示ください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.show-qr.p2.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.show-qr.p2",
+              "role": "review",
+              "speaker": "入口人員",
+              "speed": "normal",
+              "text": "QRコードを見せてください。",
+              "voice_locale": "ja-JP"
+            },
+            {
+              "audio_id": "timed-entry-tickets.show-qr.p3.mp3",
+              "audio_status": "未製作",
+              "id": "timed-entry-tickets.show-qr.p3",
+              "role": "review",
+              "speaker": "入口人員",
+              "speed": "fast_and_ambience_pending",
+              "text": "チケットのQRコードをお願いします。",
+              "voice_locale": "ja-JP"
+            }
+          ],
+          "response": "こちらです。",
+          "response_audio": {
+            "id": "timed-entry-tickets.show-qr.response.mp3",
+            "status": "未製作"
+          },
+          "response_translations": {
+            "en": "Here it is.",
+            "zh-Hans": "在这里。",
+            "zh-Hant": "在這裡。"
+          },
+          "short_id": "show-qr",
+          "speaker": "入口人員",
+          "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+          "visual_brief": {
+            "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+            "pointer_note": null,
+            "required_pointer": false,
+            "status": "待製作或既有素材審核"
+          },
+          "work_time": {
+            "review": "未進行",
+            "rework": "未進行",
+            "writing": "未逐題計時"
+          }
+        },
+        "答後個案與回應": {
+          "en": {
+            "action": "",
+            "after_example": "You have purchased a ticket and have a fictional QR ticket open on your phone.",
+            "before": "You have a ticket and are at a fictional venue entrance, with the QR ticket on your phone.",
+            "correct_feedback": "ご提示ください means please show it.",
+            "original_context": "You have purchased a ticket and have a fictional QR ticket open on your phone.",
+            "response": "こちらです。",
+            "response_translation": "Here it is."
+          },
+          "zh-Hans": {
+            "action": "",
+            "after_example": "已购票，手机上显示虚构 QR 票券，在入口等待验票。",
+            "before": "你已购票，正在虚构展馆入口，手机显示 QR 票券。",
+            "correct_feedback": "ご提示ください是请出示。",
+            "original_context": "已购票，手机上显示虚构 QR 票券，在入口等待验票。",
+            "response": "こちらです。",
+            "response_translation": "在这里。"
+          },
+          "zh-Hant": {
+            "action": "",
+            "after_example": "已購票，手機上顯示虛構 QR 票券，在入口等待驗票。",
+            "before": "你已購票，正在虛構展館入口，手機顯示 QR 票券。",
+            "correct_feedback": "ご提示ください是請出示。",
+            "original_context": "已購票，手機上顯示虛構 QR 票券，在入口等待驗票。",
+            "response": "こちらです。",
+            "response_translation": "在這裡。"
+          }
+        },
+        "解說": {
+          "en": "ご提示ください means please show it.",
+          "zh-Hans": "ご提示ください是请出示。",
+          "zh-Hant": "ご提示ください是請出示。"
+        },
+        "選項": [
+          "出示手機上的 QR 票券 / 用手機掃描入口張貼的 QR 碼 / 把 QR 票券傳送給朋友",
+          "出示手机上的 QR 票券 / 用手机扫描入口张贴的 QR 码 / 把 QR 票券发送给朋友",
+          "Show the QR ticket on your phone / Scan a QR code posted at the entrance / Send the QR ticket to a friend"
+        ]
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": {
+          "en": "You have purchased a ticket and have a fictional QR ticket open on your phone.",
+          "zh-Hans": "已购票，手机上显示虚构 QR 票券，在入口等待验票。",
+          "zh-Hant": "已購票，手機上顯示虛構 QR 票券，在入口等待驗票。"
+        },
+        "before": {
+          "en": "You have a ticket and are at a fictional venue entrance, with the QR ticket on your phone.",
+          "zh-Hans": "你已购票，正在虚构展馆入口，手机显示 QR 票券。",
+          "zh-Hant": "你已購票，正在虛構展館入口，手機顯示 QR 票券。"
+        }
+      }
+    },
+    {
+      "id": "timed-entry-tickets.no-reentry",
+      "version_sha256": "f72dd17ced54727f8e51d00ffc337d9ec916d2afe6f9050f1fffb2e736b5e791",
+      "source_version": "318b2021043e35958e8b3eea5007566caa7d9a063ba93664abdfaeaca8282423",
+      "receipt": {
+        "question_id": "timed-entry-tickets.no-reentry",
+        "version_sha256": "f72dd17ced54727f8e51d00ffc337d9ec916d2afe6f9050f1fffb2e736b5e791",
+        "source_version": "318b2021043e35958e8b3eea5007566caa7d9a063ba93664abdfaeaca8282423",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:59:45.601Z"
+      },
+      "context": {
+        "en": "You are entering the fictional venue; staff explain the rule after leaving.",
+        "zh-Hans": "你正进入虚构展馆，入口工作人员说明离场后的规定。",
+        "zh-Hant": "你正進入虛構展館，入口人員說明離場後的規定。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "You cannot re-enter after leaving",
+              "zh-Hans": "离场后不能再入场",
+              "zh-Hant": "離場後不能再入場"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "You can re-enter as often as you like",
+              "zh-Hans": "离场后可无限次再入场",
+              "zh-Hant": "離場後可無限次再入場"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "You cannot enter now",
+              "zh-Hans": "现在不能入场",
+              "zh-Hant": "現在不能入場"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "再入場 means re-entry; this is only the fictional venue rule.",
+          "zh-Hans": "再入場是再次入场；仅适用本虚构展馆。",
+          "zh-Hant": "再入場是再次入場；僅適用本虛構展館。"
+        },
+        "followup_action": null,
+        "id": "timed-entry-tickets.no-reentry",
+        "learner_context": {
+          "en": "You are entering the fictional venue; staff explain the rule after leaving.",
+          "zh-Hans": "你正进入虚构展馆，入口工作人员说明离场后的规定。",
+          "zh-Hant": "你正進入虛構展館，入口人員說明離場後的規定。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "timed-entry-tickets.no-reentry.p1.mp3",
+            "audio_status": "未製作",
+            "id": "timed-entry-tickets.no-reentry.p1",
+            "role": "first",
+            "speaker": "入口人員",
+            "speed": "normal",
+            "text": "一度出ると再入場できません。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "timed-entry-tickets.no-reentry.p2.mp3",
+            "audio_status": "未製作",
+            "id": "timed-entry-tickets.no-reentry.p2",
+            "role": "review",
+            "speaker": "入口人員",
+            "speed": "normal",
+            "text": "退場後の再入場はできません。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "timed-entry-tickets.no-reentry.p3.mp3",
+            "audio_status": "未製作",
+            "id": "timed-entry-tickets.no-reentry.p3",
+            "role": "review",
+            "speaker": "入口人員",
+            "speed": "fast_and_ambience_pending",
+            "text": "出られた後は再入場できませんのでご注意ください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "再入場できないんですね。",
+        "response_audio": {
+          "id": "timed-entry-tickets.no-reentry.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "No re-entry, right?",
+          "zh-Hans": "不能再入场，对吧。",
+          "zh-Hant": "不能再入場，對吧。"
+        },
+        "short_id": "no-reentry",
+        "speaker": "入口人員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "You are entering the fictional venue; staff explain the rule after leaving.",
+          "zh-Hans": "你正进入虚构展馆，入口工作人员说明离场后的规定。",
+          "zh-Hant": "你正進入虛構展館，入口人員說明離場後的規定。"
+        }
+      }
+    },
+    {
+      "id": "timed-entry-tickets.large-luggage",
+      "version_sha256": "00ba28b442aa5c07cd17b23430b902319258ff50b4c95ee5eac775e53b6e4944",
+      "source_version": "f06c0fdd16a39f13f9a6d17b28a521b0347f377d4cbcf71a77ce1eb98af9a697",
+      "receipt": {
+        "question_id": "timed-entry-tickets.large-luggage",
+        "version_sha256": "00ba28b442aa5c07cd17b23430b902319258ff50b4c95ee5eac775e53b6e4944",
+        "source_version": "f06c0fdd16a39f13f9a6d17b28a521b0347f377d4cbcf71a77ce1eb98af9a697",
+        "status": "可採用",
+        "comment": "",
+        "updated_at": "2026-12-07T13:59:56.500Z"
+      },
+      "context": {
+        "en": "You have a large bag and ask about the luggage rules at the fictional venue entrance.",
+        "zh-Hans": "你携带大型行李，在虚构展馆入口询问行李规定。",
+        "zh-Hant": "你攜帶大型行李，在虛構展館入口詢問行李規定。"
+      },
+      "review_text": {
+        "atlas": {
+          "candidates": [
+            {
+              "chinese": "投幣式置物櫃",
+              "headword": "コインロッカー",
+              "id": "coin-locker",
+              "note": "依情境物件出現才可連結；不把器具釋為動作",
+              "status": "條件候選：僅本例指定投幣置物櫃時可用，不推定所有置物櫃為投幣"
+            }
+          ],
+          "empty_policy": "若無適合候選，需產品確認空列或走主圖鑑查重相依，不可任意綁定。",
+          "learning": "zh-ja",
+          "snapshot_sha256": "7282102ae39b2c5275930faea116091e9db2ebb94b3167b4de1ab83bd7d9d530",
+          "unmatched_id_queries": []
+        },
+        "choices": [
+          {
+            "id": "a",
+            "text": {
+              "en": "Put the large bag in a locker",
+              "zh-Hans": "把大件行李放储物柜",
+              "zh-Hant": "把大件行李放置物櫃"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "Bring the large bag into the exhibition",
+              "zh-Hans": "把行李带进展厅",
+              "zh-Hant": "把行李帶進展場"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "Give the bag to another visitor",
+              "zh-Hans": "把行李交给其他访客",
+              "zh-Hant": "把行李交給其他訪客"
+            }
+          }
+        ],
+        "correct_choice_id_internal": "a",
+        "feedback": {
+          "en": "ロッカー is a locker; this rule is fictional.",
+          "zh-Hans": "ロッカー是储物柜；此处为虚构规定。",
+          "zh-Hant": "ロッカー是置物櫃；此處是虛構規定。"
+        },
+        "followup_action": {
+          "en": "Put the large bag in the locker in this example.",
+          "zh-Hans": "将大件行李放入本例的储物柜。",
+          "zh-Hant": "將大件行李放入本例的置物櫃。"
+        },
+        "id": "timed-entry-tickets.large-luggage",
+        "learner_context": {
+          "en": "You have a large bag and ask about the luggage rules at the fictional venue entrance.",
+          "zh-Hans": "你携带大型行李，在虚构展馆入口询问行李规定。",
+          "zh-Hant": "你攜帶大型行李，在虛構展館入口詢問行李規定。"
+        },
+        "learner_prompt": {
+          "en": "Listen and choose the meaning.",
+          "zh-Hans": "听对方说话，选出意思。",
+          "zh-Hant": "聽對方說話，選出意思。"
+        },
+        "phrasings": [
+          {
+            "audio_id": "timed-entry-tickets.large-luggage.p1.mp3",
+            "audio_status": "未製作",
+            "id": "timed-entry-tickets.large-luggage.p1",
+            "role": "first",
+            "speaker": "入口人員",
+            "speed": "normal",
+            "text": "大きなお荷物はロッカーにお預けください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "timed-entry-tickets.large-luggage.p2.mp3",
+            "audio_status": "未製作",
+            "id": "timed-entry-tickets.large-luggage.p2",
+            "role": "review",
+            "speaker": "入口人員",
+            "speed": "normal",
+            "text": "大きい荷物はロッカーに入れてください。",
+            "voice_locale": "ja-JP"
+          },
+          {
+            "audio_id": "timed-entry-tickets.large-luggage.p3.mp3",
+            "audio_status": "未製作",
+            "id": "timed-entry-tickets.large-luggage.p3",
+            "role": "review",
+            "speaker": "入口人員",
+            "speed": "fast_and_ambience_pending",
+            "text": "大型のお荷物はロッカーをご利用ください。",
+            "voice_locale": "ja-JP"
+          }
+        ],
+        "response": "ロッカーですね。",
+        "response_audio": {
+          "id": "timed-entry-tickets.large-luggage.response.mp3",
+          "status": "未製作"
+        },
+        "response_translations": {
+          "en": "A locker, right?",
+          "zh-Hans": "储物柜，对吧。",
+          "zh-Hant": "置物櫃，對吧。"
+        },
+        "short_id": "large-luggage",
+        "speaker": "入口人員",
+        "ui_state_transition_internal": "正確或錯誤皆顯示正解與說明；按繼續。複習作為新回合，不覆寫首練結果。",
+        "visual_brief": {
+          "brief": "顯示當題前提與說話者；不得在聽音前突出正確答案或顯示內部正確ID。",
+          "pointer_note": null,
+          "required_pointer": false,
+          "status": "待製作或既有素材審核"
+        },
+        "work_time": {
+          "review": "未進行",
+          "rework": "未進行",
+          "writing": "未逐題計時"
+        }
+      },
+      "warning": null,
+      "candidate_reviewed_context": {
+        "after": null,
+        "before": {
+          "en": "You have a large bag and ask about the luggage rules at the fictional venue entrance.",
+          "zh-Hans": "你携带大型行李，在虚构展馆入口询问行李规定。",
+          "zh-Hant": "你攜帶大型行李，在虛構展館入口詢問行李規定。"
+        }
+      }
+    }
+  ],
+  "title_summary_additional_language_hints_2026_12_18": {
+    "source_options_sha256": "f96f6be61109d0dd95bdadecda78ddedc674fe0d883be7075c750a9905ff453e",
+    "source_scene_working_sha256": "dd7c854237524978966e280a3b95c6f45f3382986953a9831469998bd512e053",
+    "prior_sidecar_sha256": "8ae302bf074c10da3e6c4d882e0f28eeebdafa20078e7873a1334ef8615a16f4",
+    "records": [
+      {
+        "question_id": "timed-entry-tickets.time-slot",
+        "language": "zh-Hant",
+        "matched_text": "時段",
+        "accepted_title": "景點售票窗口",
+        "accepted_summary": "在日本以訪客身分，練習理解有關時段、票券與入場的對話與提示。",
+        "correct_choice": "詢問想要哪個入場時段",
+        "distractors": [
+          "詢問要停留幾小時",
+          "詢問幾號出口"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "timed-entry-tickets.time-slot",
+        "language": "zh-Hans",
+        "matched_text": "时段",
+        "accepted_title": "景点售票窗口",
+        "accepted_summary": "在日本以访客身份，练习理解有关时段、票券与入场的对话和提示。",
+        "correct_choice": "询问想要哪个入场时段",
+        "distractors": [
+          "询问要停留几小时",
+          "询问几号出口"
+        ],
+        "recommendation": "此詞指向唯一正選主題，未必揭示完整答案；建議此題答前不展示含線索的標題／摘要。實際顯示時序與盲測待驗，不代表用戶已決 App 時序。"
+      },
+      {
+        "question_id": "timed-entry-tickets.ticket-count",
+        "language": "zh-Hant",
+        "matched_text": "票券",
+        "accepted_title": "景點售票窗口",
+        "accepted_summary": "在日本以訪客身分，練習理解有關時段、票券與入場的對話與提示。",
+        "correct_choice": "詢問票券張數",
+        "distractors": [
+          "詢問入場時段",
+          "詢問付款金額"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      },
+      {
+        "question_id": "timed-entry-tickets.ticket-count",
+        "language": "zh-Hans",
+        "matched_text": "票券",
+        "accepted_title": "景点售票窗口",
+        "accepted_summary": "在日本以访客身份，练习理解有关时段、票券与入场的对话和提示。",
+        "correct_choice": "询问票券张数",
+        "distractors": [
+          "询问入场时段",
+          "询问付款金额"
+        ],
+        "recommendation": "摘要可能提示本題共同主題，不能據此證明唯一正選；保守建議題前顯示限制僅待盲測驗證，非使用者已決 App 時序。",
+        "classification": "可能主題線索；不能證明唯一揭答，需盲測"
+      }
+    ],
+    "scope": "保留已採文案與必要安全／加價告示；僅靜態內容建議，不表示已完成盲測或 App 時序。",
+    "status": "pending_independent_review"
+  }
+}

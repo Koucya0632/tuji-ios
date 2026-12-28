@@ -1,0 +1,197 @@
+{
+  "scope": "isolated question candidates; not runtime",
+  "items": [
+    {
+      "source_scene": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/au-onboarding-paperwork-authoring-work/scene-working.json",
+      "source_scene_sha256": "e6e548701a21be984b8bd2a89cafa58f43c8f4ed93ed7848642fb498371ecf0e",
+      "review_page": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/super-phrasing-review-2026-12-18/index.html",
+      "review_page_sha256": "3eacfb0e711828fbdcada1f46c727a4a315b33c099d1dee1668f9ad565f10445",
+      "decision": "user_in_conversation_accepted_recommendation",
+      "original_p3": {
+        "role": "review",
+        "text": "Do you already have a super account?",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "speed": "fast",
+        "ambience": true,
+        "screen": null,
+        "id": "au-onboarding-paperwork.super.p3",
+        "audio": "au-onboarding-paperwork.super.p3.mp3"
+      },
+      "candidate_question": {
+        "id": "au-onboarding-paperwork.super",
+        "kind": "listening",
+        "goal": {
+          "zh-Hant": "你已準備好個人入職資料。",
+          "zh-Hans": "你已准备好个人入职资料。"
+        },
+        "choices": [
+          {
+            "id": "a",
+            "correct": true,
+            "text": {
+              "zh-Hant": "是否已有退休金基金",
+              "zh-Hans": "是否已有退休金基金"
+            }
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "text": {
+              "zh-Hant": "是否已有銀行貸款",
+              "zh-Hans": "是否已有银行贷款"
+            }
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "text": {
+              "zh-Hant": "是否要加班",
+              "zh-Hans": "是否要加班"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hant": "是否已有退休金基金。",
+          "zh-Hans": "是否已有退休金基金。"
+        },
+        "phrasings": [
+          {
+            "role": "first",
+            "text": "Do you have a super fund?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "speed": "normal",
+            "ambience": false,
+            "screen": null,
+            "id": "au-onboarding-paperwork.super.p1",
+            "audio": "au-onboarding-paperwork.super.p1.mp3"
+          },
+          {
+            "role": "review",
+            "text": "Have you got a superannuation fund?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "speed": "normal",
+            "ambience": false,
+            "screen": null,
+            "id": "au-onboarding-paperwork.super.p2",
+            "audio": "au-onboarding-paperwork.super.p2.mp3"
+          },
+          {
+            "role": "review",
+            "text": "Have you already got a super fund?",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "speed": "fast",
+            "ambience": true,
+            "screen": null,
+            "id": "au-onboarding-paperwork.super.p3"
+          }
+        ],
+        "response": {
+          "text": "Yes, I have a super fund.",
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "audio": "au-onboarding-paperwork.super.response.mp3"
+        }
+      },
+      "candidate_p3_audio_status": "missing_new_audio_and_mix_required",
+      "releaseable": false,
+      "may_render": false
+    },
+    {
+      "source_scene": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/au-gp-reception-authoring-work/scene-working.json",
+      "source_scene_sha256": "934431c2692b504ad1aee3417b6f6e94321236a0e38a209a91afb54918e14d19",
+      "review_page": "/Users/rex/.codex/worktrees/three-audiences-content-20261217/tuji-ios/scenes/drafts/gp-fees-review-2026-12-18/index.html",
+      "review_page_sha256": "86ccd8e9bb46393802b75ed0823c63d136724b2721a2c2abfae6f62060ada225",
+      "decision": "user_in_conversation_accepted_recommendation",
+      "original_p3": {
+        "role": "review",
+        "text": "You’ll pay eighty dollars here, then you can make a claim with your OSHC insurer.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "speed": "fast",
+        "ambience": true,
+        "screen": null,
+        "speaker": "staff",
+        "id": "au-gp-reception.fees.p3",
+        "audio": "au-gp-reception.fees.p3.mp3"
+      },
+      "candidate_question": {
+        "id": "au-gp-reception.fees",
+        "kind": "listening",
+        "goal": {
+          "zh-Hant": "你在虛構診所詢問本次看診的費用與保險安排。",
+          "zh-Hans": "你在虚构诊所询问本次就诊的费用与保险安排。"
+        },
+        "choices": [
+          {
+            "correct": true,
+            "id": "a",
+            "text": {
+              "zh-Hans": "付 80 元后向 OSHC 保险公司申请理赔",
+              "zh-Hant": "付 80 元後向 OSHC 保險公司申請理賠"
+            }
+          },
+          {
+            "correct": false,
+            "id": "claim-school",
+            "text": {
+              "zh-Hans": "付 80 元后向学校申请理赔",
+              "zh-Hant": "付 80 元後向學校申請理賠"
+            }
+          },
+          {
+            "correct": false,
+            "id": "claim-first",
+            "text": {
+              "zh-Hans": "先向保险公司申请理赔，再付款给诊所",
+              "zh-Hant": "先向保險公司申請理賠，再付款給診所"
+            }
+          }
+        ],
+        "explanation": {
+          "zh-Hans": "此例需先付 80 澳元，再向 OSHC 保险公司申请理赔。能否理赔及金额由保单决定，其他诊所也可能直接结算。",
+          "zh-Hant": "此例需先付 80 澳元，再向 OSHC 保險公司申請理賠。可理賠與否及金額由保單決定，其他診所也可能直接結算。"
+        },
+        "phrasings": [
+          {
+            "role": "first",
+            "text": "The consultation is eighty dollars; you pay us first and then claim with your OSHC insurer.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "speed": "normal",
+            "ambience": false,
+            "screen": null,
+            "speaker": "staff",
+            "id": "au-gp-reception.fees.p1",
+            "audio": "au-gp-reception.fees.p1.mp3"
+          },
+          {
+            "role": "review",
+            "text": "The fee is eighty dollars. Pay here first, then claim through your OSHC insurer.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "speed": "normal",
+            "ambience": false,
+            "screen": null,
+            "speaker": "staff",
+            "id": "au-gp-reception.fees.p2",
+            "audio": "au-gp-reception.fees.p2.mp3"
+          },
+          {
+            "role": "review",
+            "text": "The fee is eighty dollars. Pay here first, then claim with your OSHC insurer.",
+            "voice": "en-AU-Chirp3-HD-Aoede",
+            "speed": "fast",
+            "ambience": true,
+            "screen": null,
+            "speaker": "staff",
+            "id": "au-gp-reception.fees.p3"
+          }
+        ],
+        "response": {
+          "text": "Okay, thanks.",
+          "voice": "en-AU-Chirp3-HD-Orus",
+          "audio": "au-gp-reception.fees.response.mp3"
+        }
+      },
+      "candidate_p3_audio_status": "missing_new_audio_and_mix_required",
+      "releaseable": false,
+      "may_render": false
+    }
+  ]
+}

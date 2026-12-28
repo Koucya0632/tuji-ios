@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 3,
+  "id": "au-pub-order",
+  "revision": 1,
+  "destination": "australia",
+  "audience": {
+    "also": [
+      "working-holiday"
+    ],
+    "primary": "travel"
+  },
+  "access": "lifetime",
+  "questions": [
+    {
+      "id": "au-pub-order.surcharge-pending",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你在虛構酒吧，準備決定是否點餐；店員開口。",
+        "zh-Hans": "你在虚构酒吧，准备决定是否点餐；店员开口。"
+      },
+      "choices": [
+        {
+          "id": "accept",
+          "correct": true,
+          "text": {
+            "zh-Hant": "確認你是否接受這筆附加費",
+            "zh-Hans": "确认你是否接受这笔附加费"
+          }
+        },
+        {
+          "id": "calculation",
+          "correct": false,
+          "text": {
+            "zh-Hant": "確認你是否想了解附加費的計算方式",
+            "zh-Hans": "确认你是否想了解附加费的计算方式"
+          }
+        },
+        {
+          "id": "total",
+          "correct": false,
+          "text": {
+            "zh-Hant": "確認你是否想先查看含附加費的總額",
+            "zh-Hans": "确认你是否想先查看含附加费的总额"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "店員說明週末加收 15% 並詢問是否接受；這是虛構店家的費率，與付款方式無關。",
+        "zh-Hans": "店员说明周末加收 15% 并询问是否接受；这是虚构店家的费率，与付款方式无关。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Just so you know, there is a 15 per cent weekend surcharge. Is that okay?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.surcharge-pending.p1",
+          "audio": "au-pub-order.surcharge-pending.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We have a 15 per cent surcharge on weekends. Is that all right?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.surcharge-pending.p2",
+          "audio": "au-pub-order.surcharge-pending.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "There is an extra 15 per cent on weekends. Is that okay?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Yes, that’s fine.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-pub-order.surcharge-pending.response.mp3"
+      }
+    },
+    {
+      "id": "au-pub-order.at-bar",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你剛坐下，想點餐。",
+        "zh-Hans": "你刚坐下，想点餐。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "到吧台點餐",
+            "zh-Hans": "到吧台点餐"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "在座位等待點餐",
+            "zh-Hans": "在座位等待点餐"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "用自助機點餐",
+            "zh-Hans": "用自助机点餐"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "到吧台點餐。",
+        "zh-Hans": "到吧台点餐。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Please order at the bar.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.at-bar.p1",
+          "audio": "au-pub-order.at-bar.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "You can order at the bar.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.at-bar.p2",
+          "audio": "au-pub-order.at-bar.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Orders are taken at the bar.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-pub-order.at-bar.response.mp3"
+      }
+    },
+    {
+      "id": "au-pub-order.table-number",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你坐在 12 號桌；桌號牌可見。",
+        "zh-Hans": "你坐在 12 号桌；桌号牌可见。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問桌號",
+            "zh-Hans": "询问桌号"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問人數",
+            "zh-Hans": "询问人数"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問訂位姓名",
+            "zh-Hans": "询问订位姓名"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問桌號。",
+        "zh-Hans": "询问桌号。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "What table are you at?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.table-number.p1",
+          "audio": "au-pub-order.table-number.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "What’s your table number?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.table-number.p2",
+          "audio": "au-pub-order.table-number.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Which table are you sitting at?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Table twelve.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-pub-order.table-number.response.mp3"
+      }
+    },
+    {
+      "id": "au-pub-order.tab",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你這次想每次點餐時付款。",
+        "zh-Hans": "你这次想每次点餐时付款。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "詢問是否開 tab 累計消費",
+            "zh-Hans": "询问是否开 tab 累计消费"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問是否預約",
+            "zh-Hans": "询问是否预约"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問是否需要菜單",
+            "zh-Hans": "询问是否需要菜单"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "詢問是否開 tab 累計消費。",
+        "zh-Hans": "询问是否开 tab 累计消费。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Would you like to open a tab?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.tab.p1",
+          "audio": "au-pub-order.tab.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Do you want to start a tab?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.tab.p2",
+          "audio": "au-pub-order.tab.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Would you like to start a tab for this?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "I’ll pay now, thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-pub-order.tab.response.mp3"
+      }
+    },
+    {
+      "id": "au-pub-order.id",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你是成年人，身上帶有有效護照。",
+        "zh-Hans": "你是成年人，身上带有有效护照。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "要求出示證件",
+            "zh-Hans": "要求出示证件"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "詢問要幾杯",
+            "zh-Hans": "询问要几杯"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "要求出示訂位紀錄",
+            "zh-Hans": "要求出示订位记录"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "要求出示證件。",
+        "zh-Hans": "要求出示证件。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "Could I see your ID, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.id.p1",
+          "audio": "au-pub-order.id.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "Can I check your ID, please?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.id.p2",
+          "audio": "au-pub-order.id.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "May I see some ID?",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Here it is.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-pub-order.id.response.mp3"
+      }
+    },
+    {
+      "id": "au-pub-order.deliver",
+      "kind": "listening",
+      "goal": {
+        "zh-Hant": "你已提供桌號。",
+        "zh-Hans": "你已提供桌号。"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "correct": true,
+          "text": {
+            "zh-Hant": "餐點會送到桌上",
+            "zh-Hans": "餐点会送到桌上"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "text": {
+            "zh-Hant": "要到吧台自行取餐",
+            "zh-Hans": "要到吧台自行取餐"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "text": {
+            "zh-Hant": "要到門外等候",
+            "zh-Hans": "要到门外等候"
+          }
+        }
+      ],
+      "explanation": {
+        "zh-Hant": "餐點會送到桌上。",
+        "zh-Hans": "餐点会送到桌上。"
+      },
+      "phrasings": [
+        {
+          "role": "first",
+          "text": "We’ll bring it to your table.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.deliver.p1",
+          "audio": "au-pub-order.deliver.p1.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We’ll bring your order over to your table.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "normal",
+          "ambience": false,
+          "screen": null,
+          "speaker": "staff",
+          "id": "au-pub-order.deliver.p2",
+          "audio": "au-pub-order.deliver.p2.mp3"
+        },
+        {
+          "role": "review",
+          "text": "We’ll bring your order to the table.",
+          "voice": "en-AU-Chirp3-HD-Aoede",
+          "speed": "fast",
+          "ambience": true,
+          "screen": null,
+          "speaker": "staff"
+        }
+      ],
+      "response": {
+        "text": "Thanks.",
+        "voice": "en-AU-Chirp3-HD-Aoede",
+        "audio": "au-pub-order.deliver.response.mp3"
+      }
+    }
+  ],
+  "title": {
+    "zh-Hant": "Pub 點餐",
+    "zh-Hans": "Pub 点餐"
+  },
+  "summary": {
+    "zh-Hant": "在雪梨以客人身分，練習理解有關附加費、點餐與證件的對話與提示。",
+    "zh-Hans": "在悉尼以顾客身份，练习理解有关附加费、点餐与证件的对话和提示。"
+  }
+}

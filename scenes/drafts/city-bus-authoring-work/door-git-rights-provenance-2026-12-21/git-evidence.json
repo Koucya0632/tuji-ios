@@ -1,0 +1,45 @@
+{
+  "repository": "/Users/rex/.codex/worktrees/jp-cashier-atlas-research-20261221/tuji-web",
+  "head": "f6e5481673ae6141c6039836d25990d208f7637a",
+  "all_refs_door_mapping_commits": [
+    "eb91fe944b6df681147a7b89f1fbdf872f69d6b1",
+    "e574863aa523b19d00be7ec3c3a58e13a872c845",
+    "96863d8b84f683589ed018aef0c6bb726fbd8246"
+  ],
+  "commits": [
+    {
+      "sha": "eb91fe944b6df681147a7b89f1fbdf872f69d6b1",
+      "metadata": "2026-09-06T22:38:31+09:00\n把簽進版控的資產網址指向 R2 (#81)\n資料庫的 5,857 列已經改寫完畢（words / word_media / word_example_media /\nword_terms / categories / profiles 六個欄位，零殘留）。這個 commit 是讓\n簽進版控的那份跟上。\n\n**沒有這個 commit，下一次部署會把資料庫改回去。** scripts/migrate.ts 的\nsyncSeedWordImages 會在每次正式部署把 lib/image-urls.json 的值推回\nwords.image_url，而它的守衛允許「種子值是一個真的儲存網址」就覆蓋——\nSupabase 網址同樣符合那個條件。先前把守衛改成與主機無關只擋掉了其中一條\n路徑，真正的保護是這份檔案本身要是新的。\n\n改完之後兩邊相同，那條 UPDATE 因為 IS DISTINCT FROM 為假而不再觸發。\n\n還原日誌（1.9 MB，帶時間戳）加進 .gitignore：它是營運產物不是原始碼，\n而且每次改寫都會產生一份新的。\n\nCo-authored-by: Hong Kuok Wai <rex@Hongs-MacBook-Air.local>\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>\n",
+      "door_mapping": "https://img.nexflow.team/word-images/door.webp",
+      "mapping_blob_sha256": "0ea8631b719c50667b8a4fae5ed1ef9fe5c7b14f876189e9752e4950d9bdfb68",
+      "changed_files": [
+        ".gitignore",
+        "lib/categories.ts",
+        "lib/image-urls.json"
+      ]
+    },
+    {
+      "sha": "e574863aa523b19d00be7ec3c3a58e13a872c845",
+      "metadata": "2026-08-23T01:19:24+09:00\nimage-urls.json：478 個詞卡圖改指 WebP\n配合 words.image_url 的翻轉。這個檔案不是紀錄，是來源——\nmigrate.ts 的 syncSeedWordImages 每次 prod deploy 都會拿它覆寫\nDB，所以沒有這個 commit，下一次部署就會把 478 列全部倒回 .png。\n\n實測：573.2MB → 20.6MB（28×），478 張零失敗。\n\n兩列沒有翻：frying-pan 和 living-room-table，兩者都是\narchived + soft-deleted，不會被服務，PNG 留在原處。\n\n舊的 PNG/JPG 全部保留，可以直接回退。\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n",
+      "door_mapping": "https://pobmxnxdftnvdmnbkmvi.supabase.co/storage/v1/object/public/word-images/door.webp",
+      "mapping_blob_sha256": "cc8c7d222acf8274a6d1cc179146f45c4750291ab9afe731bcbd76f48aeb7585",
+      "changed_files": [
+        "lib/image-urls.json"
+      ]
+    },
+    {
+      "sha": "96863d8b84f683589ed018aef0c6bb726fbd8246",
+      "metadata": "2026-06-03T20:48:58+09:00\nimages: migrate local PNGs to Supabase Storage\n- New scripts/upload-local-images.ts backfill tool: uploads each\n  public/word-images/*.png to the word-images bucket and rewrites\n  words.image_url to the Storage public URL (dry-run by default,\n  --apply to commit).\n- Ran the backfill: 245 PNGs now in Supabase, 244 DB rows updated.\n- lib/image-urls.json regenerated to mirror the Supabase URLs so the\n  static seed in lib/words.ts stays in sync with the DB.\n- .gitignore now excludes /public/word-images/ and /reports/ — keeps\n  ~335 MB of generated artifacts out of the repo (served from Supabase\n  in prod, regenerable locally if needed).\n- WORD_IMPORT.md docs updated for the new \"clean educational\n  illustration → Supabase\" workflow.\n\nFront-end already reads image_url from the DB via lib/data.ts → no\nclient-side changes required.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>\n\n",
+      "door_mapping": "https://pobmxnxdftnvdmnbkmvi.supabase.co/storage/v1/object/public/word-images/door.png",
+      "mapping_blob_sha256": "d94cd9db6db341935b9f3ac2da47068c8f74b9e14df741fe8012b8e1fe99a670",
+      "changed_files": [
+        ".gitignore",
+        "WORD_IMPORT.md",
+        "lib/image-urls.json",
+        "scripts/upload-local-images.ts"
+      ]
+    }
+  ],
+  "tracked_matching_image_paths_parent_of_initial_mapping": [],
+  "notes": "Local git metadata and text only; no image/audio/network access."
+}
