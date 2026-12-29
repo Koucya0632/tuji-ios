@@ -93,6 +93,23 @@ struct SceneContentTests {
         }
     }
 
+    /// A 場面 may be published with fields added after an App shipped. That App
+    /// skips them and reads the 場面 as it always has.
+    @Test
+    func fieldsThisAppDoesNotKnowAreSkipped() throws {
+        let url = try #require(Bundle.main.url(forResource: "taxi", withExtension: "json"))
+        let data = try Data(contentsOf: url)
+        let added: [String: Any] = ["addedLater": ["zh-Hant": "x"]]
+        var json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any]).merging(added) { $1 }
+        json["questions"] = try #require(json["questions"] as? [[String: Any]]).map { question in
+            var question = question.merging(added) { $1 }
+            question["phrasings"] = (question["phrasings"] as? [[String: Any]])?.map { $0.merging(added) { $1 } }
+            return question
+        }
+        let newer = try JSONDecoder().decode(PracticeScene.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(try newer == JSONDecoder().decode(PracticeScene.self, from: data))
+    }
+
     @Test
     func aPhrasingWithOnlySomeOfItsSpokenFieldsDoesNotDecode() {
         let json = Data("""

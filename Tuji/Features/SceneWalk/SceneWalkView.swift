@@ -147,7 +147,7 @@ struct SceneWalkView: View {
 
     private var nameTag: String {
         let partner = self.model.state?.partner ?? self.scene.map(SceneWalkOffer.partner(of:)) ?? .clerk
-        return "\(SceneWalkOffer.partnerName(partner, lang: self.settings.uiLang)) · Moira"
+        return "\(SceneWalkOffer.partnerName(partner, in: self.scene, lang: self.settings.uiLang)) · Moira"
     }
 
     /// The photo of the route's first 問句. Before the walk says which route,

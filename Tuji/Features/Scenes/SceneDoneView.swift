@@ -120,11 +120,9 @@ struct SceneDonePaper: View {
                     Text(verbatim: result.line?.text ?? result.question.firstPhrasing?.screen?.heading ?? "")
                         .font(.tujiBodySm(.strong))
                         .foregroundStyle(.tujiInk)
-                    if let meaning = result.question.meaning {
-                        Text(verbatim: meaning.resolved(self.language))
-                            .font(.scene(13, bold: false))
-                            .foregroundStyle(.tujiInk2)
-                    }
+                    Text(verbatim: result.question.caption(for: result.line).resolved(self.language))
+                        .font(.scene(13, bold: false))
+                        .foregroundStyle(.tujiInk2)
                     if isUnder { self.mark(result) }
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -224,8 +222,9 @@ struct SceneDoneWords: View {
 }
 
 extension PracticeScene {
-    /// Who serves the traveller here: the first person to speak.
-    var host: Phrasing.Speaker {
-        self.questions.lazy.flatMap(\.phrasings).map(\.speaker).first { $0 == .clerk || $0 == .staff } ?? .clerk
+    /// Who says goodbye: the last person to speak. At a salon the desk takes
+    /// the name, and the stylist has done the rest.
+    var host: Phrasing? {
+        self.questions.flatMap(\.phrasings).last { $0.speaker == .clerk || $0.speaker == .staff }
     }
 }
