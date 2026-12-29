@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "konbini-checkout",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -407,6 +407,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "画面のタッチをお願いします",
+          "meaning": {
+            "zh-Hant": "請按一下螢幕",
+            "zh-Hans": "请点一下屏幕",
+            "en": "Please tap the screen"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
@@ -435,6 +440,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "年齢確認のため、画面のタッチをお願いします",
+          "meaning": {
+            "zh-Hant": "要確認年齡，請按一下螢幕",
+            "zh-Hans": "要确认年龄，请点一下屏幕",
+            "en": "Please tap the screen to confirm your age"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
@@ -514,6 +524,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払いは画面でお願いします",
+          "meaning": {
+            "zh-Hant": "請在螢幕上付款",
+            "zh-Hans": "请在屏幕上付款",
+            "en": "Please pay on the screen"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -578,6 +593,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払い方法はどうなさいますか？",
+          "meaning": {
+            "zh-Hant": "要怎麼付款",
+            "zh-Hans": "要怎么付款",
+            "en": "How would you like to pay"
+          },
           "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,

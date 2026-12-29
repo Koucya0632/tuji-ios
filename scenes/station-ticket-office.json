@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "station-ticket-office",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -468,6 +468,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらでお間違いないですか？",
+          "meaning": {
+            "zh-Hant": "這樣對嗎",
+            "zh-Hans": "这样对吗",
+            "en": "Is this correct"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
@@ -500,6 +505,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご確認をお願いします。",
+          "meaning": {
+            "zh-Hant": "請確認一下",
+            "zh-Hans": "请确认一下",
+            "en": "Please check it"
+          },
           "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,

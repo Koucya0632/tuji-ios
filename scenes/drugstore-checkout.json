@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "drugstore-checkout",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -470,6 +470,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払いは画面でお選びください",
+          "meaning": {
+            "zh-Hant": "請在螢幕上選付款方式",
+            "zh-Hans": "请在屏幕上选付款方式",
+            "en": "Please choose how to pay on the screen"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -534,6 +539,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払い方法はいかがなさいますか？",
+          "meaning": {
+            "zh-Hant": "要怎麼付款",
+            "zh-Hans": "要怎么付款",
+            "en": "How would you like to pay"
+          },
           "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,

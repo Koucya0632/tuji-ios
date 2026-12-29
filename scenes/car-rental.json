@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "car-rental",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -207,6 +207,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "補償はどうされますか？",
+          "meaning": {
+            "zh-Hant": "補償方案要怎麼選",
+            "zh-Hans": "补偿方案要怎么选",
+            "en": "What would you like to do about coverage"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -235,6 +240,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "免責補償にはご加入されますか？",
+          "meaning": {
+            "zh-Hant": "要加免責補償嗎",
+            "zh-Hans": "要加免责补偿吗",
+            "en": "Would you like the collision damage waiver"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
@@ -425,6 +435,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お車の傷を一緒に確認させてください。",
+          "meaning": {
+            "zh-Hant": "我們一起確認車上的傷",
+            "zh-Hans": "我们一起确认车上的划痕",
+            "en": "Let's check the car for scratches together"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -453,6 +468,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ほかに気になる傷はございますか？",
+          "meaning": {
+            "zh-Hant": "還有別的傷嗎",
+            "zh-Hans": "还有别的划痕吗",
+            "en": "Do you see any other scratches"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
@@ -481,6 +501,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "よろしければ、こちらにサインをお願いします。",
+          "meaning": {
+            "zh-Hant": "沒問題的話，請在這裡簽名",
+            "zh-Hans": "没问题的话，请在这里签名",
+            "en": "If everything looks right, please sign here"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,

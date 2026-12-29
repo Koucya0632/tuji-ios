@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "hotel-check-in",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -397,6 +397,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払いはこちらの機械でお願いします",
+          "meaning": {
+            "zh-Hant": "請用這台機器付款",
+            "zh-Hans": "请用这台机器付款",
+            "en": "Please pay at this machine"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -429,6 +434,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは先にお願いしております",
+          "meaning": {
+            "zh-Hant": "麻煩你先付款",
+            "zh-Hans": "麻烦你先付款",
+            "en": "We ask you to pay first"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
@@ -461,6 +471,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは現金とカード、どちらになさいますか？",
+          "meaning": {
+            "zh-Hant": "要付現還是刷卡",
+            "zh-Hans": "要付现金还是刷卡",
+            "en": "Would you like to pay by cash or card"
+          },
           "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,

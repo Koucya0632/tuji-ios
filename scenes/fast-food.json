@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "fast-food",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -611,6 +611,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "あちらのタッチパネルでご注文ください",
+          "meaning": {
+            "zh-Hant": "請用那邊的觸控螢幕點餐",
+            "zh-Hans": "请用那边的触屏点餐",
+            "en": "Please order on the touch screen over there"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "ramen-shop",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -98,6 +98,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "食券制になっております。先に券売機でお願いします",
+          "meaning": {
+            "zh-Hant": "我們是食券制，請先到食券機買券",
+            "zh-Hans": "我们是餐券制，请先到餐券机买券",
+            "en": "We use meal tickets, so please buy one at the machine first"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,

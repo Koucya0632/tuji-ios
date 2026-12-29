@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "airport-check-in",
-  "revision": 2,
+  "revision": 3,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -33,6 +33,11 @@
           "id": "airport-check-in.passport.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "パスポートをお願いします。",
           "voice": "csagent-8",
           "speed": "normal",
@@ -44,6 +49,11 @@
           "id": "airport-check-in.passport.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "パスポートを拝見してもよろしいですか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -55,6 +65,11 @@
           "id": "airport-check-in.passport.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "パスポートとご予約の控えをお願いします。",
           "voice": "csagent-12",
           "speed": "normal",
@@ -120,6 +135,11 @@
           "id": "airport-check-in.checked-bags.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お預けになるお荷物はございますか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -131,6 +151,11 @@
           "id": "airport-check-in.checked-bags.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お預けのお荷物は何個ですか？",
           "voice": "csagent-7",
           "speed": "fast",
@@ -142,6 +167,11 @@
           "id": "airport-check-in.checked-bags.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お荷物はお預けになりますか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -208,6 +238,11 @@
           "id": "airport-check-in.dangerous-goods.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お荷物の中に、モバイルバッテリーやライターは入っていませんか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -219,6 +254,11 @@
           "id": "airport-check-in.dangerous-goods.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "リチウム電池やスプレー缶などは入っておりませんか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -230,6 +270,11 @@
           "id": "airport-check-in.dangerous-goods.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "預けるお荷物に、モバイルバッテリーは入っていませんか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -294,6 +339,11 @@
           "id": "airport-check-in.fragile.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "壊れ物や貴重品は入っていませんか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -305,6 +355,11 @@
           "id": "airport-check-in.fragile.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "割れ物は入っていますか？",
           "voice": "csagent-7",
           "speed": "fast",
@@ -316,6 +371,11 @@
           "id": "airport-check-in.fragile.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "中に壊れやすい物はございますか？",
           "readAs": {
             "中": "なか"
@@ -381,6 +441,11 @@
           "id": "airport-check-in.seat.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お座席は窓側と通路側、どちらがよろしいですか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -392,6 +457,11 @@
           "id": "airport-check-in.seat.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お席のご希望はございますか？",
           "voice": "csagent-7",
           "speed": "fast",
@@ -403,6 +473,11 @@
           "id": "airport-check-in.seat.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "お座席のご希望、窓側と通路側どちらになさいますか？",
           "voice": "commercial-2",
           "speed": "normal",
@@ -465,7 +540,17 @@
           "id": "airport-check-in.gate.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "12番搭乗口から、10時5分にご搭乗開始です。",
+          "meaning": {
+            "zh-Hant": "12 號登機門，10 點 5 分開始登機",
+            "zh-Hans": "12 号登机口，10 点 5 分开始登机",
+            "en": "Boarding starts at 10:05 at Gate 12"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -497,7 +582,17 @@
           "id": "airport-check-in.gate.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "搭乗口は12番、搭乗開始は10時5分です。",
+          "meaning": {
+            "zh-Hant": "登機門是 12 號，10 點 5 分開始登機",
+            "zh-Hans": "登机口是 12 号，10 点 5 分开始登机",
+            "en": "Your gate is 12, and boarding starts at 10:05"
+          },
           "readAs": {
             "搭乗口": "とうじょうぐち"
           },
@@ -532,7 +627,17 @@
           "id": "airport-check-in.gate.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "地勤",
+            "zh-Hans": "地勤",
+            "en": "Agent"
+          },
           "text": "出発の20分前までに、12番搭乗口へお越しください。",
+          "meaning": {
+            "zh-Hant": "請在起飛 20 分鐘前到 12 號登機門",
+            "zh-Hans": "请在起飞 20 分钟前到 12 号登机口",
+            "en": "Please be at Gate 12 at least 20 minutes before departure"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
