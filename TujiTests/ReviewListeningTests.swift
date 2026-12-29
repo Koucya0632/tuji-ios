@@ -271,6 +271,29 @@ struct ReviewListeningTests {
 
     // MARK: - Which pictures
 
+    @Test
+    func textPromptOnlyCataloguePicturesAreNotUsedAsDistractors() throws {
+        let item = try makeQueue()[0]
+        let candidate = CardWord(
+            id: "w-cup",
+            word: "cup",
+            chinese: "杯子",
+            imageUrl: "https://x/cup.webp",
+            category: "kitchen",
+            pronunciation: "",
+            targetLanguage: .en,
+            textPromptOnly: true
+        )
+        let options = ImageChoicePair.options(
+            for: item,
+            pool: [candidate],
+            session: .en,
+            mentionedWordIds: [],
+            queuedWordIds: []
+        )
+        #expect(options == nil)
+    }
+
     /// The sentence names the cup as well as the fork. Offering both makes the
     /// question unanswerable while looking entirely normal.
     @Test

@@ -264,6 +264,12 @@ struct EndpointPolicyTests {
         }
     }
 
+    @Test("the catalogue asks for its real pictures, not the text cards older versions study with")
+    func wordsAskForCataloguePictures() {
+        let words = Endpoint.words(lang: "zh-Hant", learning: "zh-ja").descriptor
+        #expect(words.queryItems.contains(URLQueryItem(name: "catalogueImages", value: "1")))
+    }
+
     @Test("clearing progress names no direction, because it clears them all")
     func clearingProgressIsDirectionless() {
         #expect(Endpoint.usersProgressClear.descriptor.queryItems.isEmpty)

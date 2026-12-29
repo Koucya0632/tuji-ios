@@ -82,6 +82,7 @@ enum ImageChoicePair {
         /// reasonable time.
         func admits(_ candidate: CardWord) -> Bool {
             guard candidate.id != answer.id else { return false }
+            guard candidate.textPromptOnly != true else { return false }
             guard !candidate.imageUrl.isEmpty else { return false }
             guard !mentionedWordIds.contains(candidate.id) else { return false }
             guard !queuedWordIds.contains(candidate.id) else { return false }

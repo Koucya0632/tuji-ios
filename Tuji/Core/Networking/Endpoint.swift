@@ -599,7 +599,8 @@ enum Endpoint {
                 path: "/api/words",
                 queryItems: [
                     URLQueryItem(name: "lang", value: lang),
-                    URLQueryItem(name: "learning", value: learning)
+                    URLQueryItem(name: "learning", value: learning),
+                    URLQueryItem(name: "catalogueImages", value: "1")
                 ],
                 policy: .publicFresh
             )
