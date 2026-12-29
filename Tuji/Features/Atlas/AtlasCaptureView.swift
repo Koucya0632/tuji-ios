@@ -1,4 +1,5 @@
-// 拍照新增的入口 (presented as a fullScreenCover from the tab bar's camera).
+// 拍照新增的入口 (presented as a fullScreenCover from the tab bar's camera, and
+// from a 景點 page's 去拍照).
 //
 // There is one capture flow — 罐頭點數 (`CreditCaptureView`) — and this decides
 // whether the account gets it. It used to be two screens in one file: the
@@ -29,6 +30,20 @@ enum CaptureEntry: Equatable {
     }
 }
 
+/// The 景點 page 拍照 was opened from. A camera photo carries no location, so
+/// this is what puts its card on that page.
+struct CaptureSpot: Identifiable, Equatable {
+    let spot: TravelSpot
+    /// The destination's: only a card in it may sit there. nil from an older server.
+    let language: String?
+    /// Whether 公開景點圖鑑 starts ticked: opened from 「大家在這裡拍的」.
+    let publish: Bool
+
+    var id: String {
+        self.spot.id
+    }
+}
+
 struct AtlasCaptureView: View {
     /// A capture was handed to 生成佇列; the host shows 我做的, where its tile is.
     var onCardQueued: () -> Void
@@ -36,6 +51,7 @@ struct AtlasCaptureView: View {
     var onManage: (() -> Void)?
     /// Open on this photo's unpicked result instead of the newest one.
     private let resume: String?
+    private let spot: CaptureSpot?
 
     @Environment(\.dismiss) private var dismiss
     private let store: AtlasStore
@@ -45,11 +61,13 @@ struct AtlasCaptureView: View {
     init(
         store: AtlasStore = .shared,
         resume: String? = nil,
+        spot: CaptureSpot? = nil,
         onCardQueued: @escaping () -> Void = {},
         onManage: (() -> Void)? = nil
     ) {
         self.store = store
         self.resume = resume
+        self.spot = spot
         self.onCardQueued = onCardQueued
         self.onManage = onManage
     }
@@ -57,7 +75,12 @@ struct AtlasCaptureView: View {
     var body: some View {
         switch CaptureEntry(self.store.entitlement) {
         case .capture:
-            CreditCaptureView(resume: self.resume, onCardQueued: self.onCardQueued, onManage: self.onManage)
+            CreditCaptureView(
+                resume: self.resume,
+                spot: self.spot,
+                onCardQueued: self.onCardQueued,
+                onManage: self.onManage
+            )
         case .membership:
             PaywallView()
         case .resolving:

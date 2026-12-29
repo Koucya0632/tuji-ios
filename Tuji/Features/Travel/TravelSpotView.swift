@@ -7,7 +7,8 @@
 //
 // A filter switches between those words (「這裡看到」) and the 自製圖鑑 cards
 // taken here: 「你在這裡拍的」 (this account's own tags, private) and
-// 「大家在這裡拍的」 (public cards their owners shared to this spot).
+// 「大家在這裡拍的」 (public cards their owners shared to this spot). Those two
+// open 拍照 for this spot: the tab bar and its camera are hidden on this page.
 
 import SwiftUI
 
@@ -29,6 +30,7 @@ struct TravelSpotView: View {
 
     @State private var shared: [AtlasPublicItem] = []
     @State private var shelf: SpotShelf = .words
+    @State private var capture: CaptureSpot?
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: Space.s2, alignment: .top), count: 3)
 
@@ -54,6 +56,12 @@ struct TravelSpotView: View {
             // Own tags arrive with sync; 圖鑑 is not synced at launch.
             await self.atlas.sync()
             self.shared = await (try? self.loadSharedPhotos(self.spotId)) ?? self.shared
+        }
+        .fullScreenCover(item: self.$capture) { spot in
+            AtlasCaptureView(spot: spot, onCardQueued: {
+                self.navigator.select(.cards)
+                self.navigator.cardsSourceRequest = .mine
+            })
         }
     }
 
@@ -81,8 +89,12 @@ struct TravelSpotView: View {
             .padding(.bottom, Space.s3)
             switch self.shelf {
             case .words: self.wordGrid(state.words)
-            case .own: self.ownSection(spot)
-            case .shared: self.sharedSection
+            case .own:
+                self.captureButton(spot, publish: false)
+                self.ownSection(spot)
+            case .shared:
+                self.captureButton(spot, publish: true)
+                self.sharedSection
             }
         } else if self.store.phase == .failed {
             TujiBlankState(kind: .failed, retry: { await self.store.reload(settings: self.settings) })
@@ -155,6 +167,29 @@ struct TravelSpotView: View {
             }
             .padding(.horizontal, Space.s4)
         }
+    }
+
+    private func captureButton(_ spot: TravelSpot, publish: Bool) -> some View {
+        Button {
+            self.capture = CaptureSpot(
+                spot: spot,
+                language: self.store.destination(ofSpot: spot.id)?.language,
+                publish: publish
+            )
+        } label: {
+            HStack(spacing: Space.s2) {
+                Image(systemName: "camera.fill")
+                Text("去拍照")
+            }
+            .font(.tujiBodySm(.strong))
+            .foregroundStyle(.tujiInk)
+            .frame(maxWidth: .infinity)
+            .frame(height: 48)
+            .background(.tujiPaper2)
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, Space.s4)
+        .padding(.bottom, Space.s3)
     }
 
     private func emptyLine(_ text: LocalizedStringKey) -> some View {

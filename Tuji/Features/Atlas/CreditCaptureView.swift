@@ -27,10 +27,16 @@ struct CreditCaptureView: View {
     @State private var slowRecognition = false
 
     /// `resume`: open on this photo's unpicked result (圖片詳情's 繼續確認).
-    init(resume: String? = nil, onCardQueued: @escaping () -> Void = {}, onManage: (() -> Void)? = nil) {
+    /// `spot`: the 景點 page this was opened from.
+    init(
+        resume: String? = nil,
+        spot: CaptureSpot? = nil,
+        onCardQueued: @escaping () -> Void = {},
+        onManage: (() -> Void)? = nil
+    ) {
         self.onCardQueued = onCardQueued
         self.onManage = onManage
-        self._model = State(initialValue: CreditCaptureModel(resume: resume))
+        self._model = State(initialValue: CreditCaptureModel(resume: resume, spot: spot))
     }
 
     var body: some View {
@@ -357,7 +363,7 @@ struct CreditCaptureView: View {
             case .hidden:
                 EmptyView()
             }
-            if let spot = self.model.detectedSpot {
+            if let spot = self.model.suggestedSpot {
                 self.spotRow(spot)
                 if self.model.offersSpotPublishing {
                     self.publishToSpotRow
@@ -366,7 +372,7 @@ struct CreditCaptureView: View {
         }
     }
 
-    /// The 景點 the photo's own location points at — only when there is one.
+    /// The 景點 this card would go to — only when there is one.
     /// 移除 keeps this card off it; the card page can still give it one later.
     private func spotRow(_ spot: TravelSpot) -> some View {
         TujiField(label: "景點") {

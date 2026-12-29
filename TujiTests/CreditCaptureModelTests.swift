@@ -45,6 +45,7 @@ struct CreditCaptureModelTests {
         language: FakeLanguageContext = FakeLanguageContext(uiLang: "zh-Hant", learningDirection: .zhEn),
         owned: [String] = [],
         resume: String? = nil,
+        spot: CaptureSpot? = nil,
         setAside: InMemorySetAsideJournal = InMemorySetAsideJournal(),
         spotAt: @escaping @MainActor (GeoPoint, String) -> TravelSpot? = { _, _ in nil },
         canPublish: Bool = true
@@ -62,7 +63,7 @@ struct CreditCaptureModelTests {
             enrichmentPoll: .milliseconds(1), enrichmentDeadline: .seconds(60), celebrate: {}
         )
         let model = CreditCaptureModel(
-            resume: resume, api: api, queue: queue, account: { session.user }, pendingJournal: journal,
+            resume: resume, spot: spot, api: api, queue: queue, account: { session.user }, pendingJournal: journal,
             setAside: setAside, language: language,
             ownedLemmas: { owned }, cards: cards, mutations: SpyAtlasMutationRefreshing(),
             sleep: { naps.asked.append($0) }, spotAt: spotAt, canPublish: { canPublish }
@@ -504,6 +505,7 @@ struct CreditCaptureModelTests {
     private func atAsakusa(
         location: GeoPoint? = GeoPoint(lat: 35.7148, lng: 139.7967),
         target: String = "ja",
+        openedFrom spot: CaptureSpot? = nil,
         canPublish: Bool = true
     ) async
         -> (Stand, Asked)
@@ -515,9 +517,9 @@ struct CreditCaptureModelTests {
             candidates: [CreditFixtures.keyboard]
         ))]
         let asked = Asked()
-        let s = self.stand(api: api, spotAt: { point, language in
+        let s = self.stand(api: api, spot: spot, spotAt: { point, language in
             asked.calls.append((point, language))
-            return language == "ja" ? Self.asakusa : nil
+            return language == "ja" && point == GeoPoint(lat: 35.7148, lng: 139.7967) ? Self.asakusa : nil
         }, canPublish: canPublish)
         await s.model.load()
         s.model.setPhoto(Data([0xFF, 0xD8, 0xFF]), location: location)
@@ -534,7 +536,7 @@ struct CreditCaptureModelTests {
     @Test
     func aLibraryPhotoTakenAtASpotSuggestsItAndTheConfirmCarriesOnlyItsId() async {
         let (s, asked) = await self.atAsakusa()
-        #expect(s.model.detectedSpot?.id == "asakusa")
+        #expect(s.model.suggestedSpot?.id == "asakusa")
         // Asked in the language the run was paid for, not the interface's.
         #expect(asked.calls.last?.1 == "ja")
 
@@ -544,7 +546,7 @@ struct CreditCaptureModelTests {
         #expect(s.credits.confirmed.first?.spotId == "asakusa")
         // The sheet is about to close; the place goes with the capture.
         #expect(s.model.photoLocation == nil)
-        #expect(s.model.detectedSpot == nil)
+        #expect(s.model.suggestedSpot == nil)
     }
 
     @Test
@@ -578,7 +580,7 @@ struct CreditCaptureModelTests {
     @Test
     func aNonMemberIsNotOffered公開景點圖鑑() async {
         let (s, _) = await self.atAsakusa(canPublish: false)
-        #expect(s.model.detectedSpot?.id == "asakusa")
+        #expect(s.model.suggestedSpot?.id == "asakusa")
         #expect(!s.model.offersSpotPublishing)
 
         s.model.form.select(CreditFixtures.keyboard)
@@ -603,7 +605,7 @@ struct CreditCaptureModelTests {
     func 移除KeepsTheCardOffTheSpot() async {
         let (s, _) = await self.atAsakusa()
         s.model.removeSpot()
-        #expect(s.model.detectedSpot == nil)
+        #expect(s.model.suggestedSpot == nil)
 
         s.model.form.select(CreditFixtures.keyboard)
         #expect(s.model.confirm())
@@ -614,11 +616,11 @@ struct CreditCaptureModelTests {
     @Test
     func aPhotoWithoutAPlaceOrAnEnglishCardSuggestsNothing() async {
         let (none, askedNone) = await self.atAsakusa(location: nil)
-        #expect(none.model.detectedSpot == nil)
+        #expect(none.model.suggestedSpot == nil)
         #expect(askedNone.calls.isEmpty)
 
         let (english, _) = await self.atAsakusa(target: "en")
-        #expect(english.model.detectedSpot == nil)
+        #expect(english.model.suggestedSpot == nil)
     }
 
     @Test
@@ -628,6 +630,126 @@ struct CreditCaptureModelTests {
         s.model.retake()
         #expect(s.model.photoLocation == nil)
         #expect(!s.model.spotRemoved)
+    }
+
+    // MARK: - 去拍照 from a 景點 page
+
+    /// 秋葉原's page, on 「你在這裡拍的」 or 「大家在這裡拍的」.
+    private static func akihabara(publish: Bool) -> CaptureSpot {
+        CaptureSpot(
+            spot: TravelSpot(
+                id: "akihabara", name: "秋葉原", native: "秋葉原", reading: "あきはばら",
+                at: TravelPoint(x: 0.6, y: 0.4), label: .right, wordIds: ["a"], open: true, free: false,
+                geo: nil
+            ),
+            language: "ja",
+            publish: publish
+        )
+    }
+
+    /// Picks the candidate and presses 確認並生成卡片; what the server was sent.
+    private func confirm(_ s: Stand) async -> CreditConfirmRequest? {
+        s.model.form.select(CreditFixtures.keyboard)
+        #expect(s.model.confirm())
+        await s.queue.settle()
+        return s.credits.confirmed.last
+    }
+
+    @Test
+    func aCameraPhotoFrom你在這裡拍的GoesToThatSpotAndIsNotPublished() async {
+        let (s, _) = await self.atAsakusa(location: nil, openedFrom: Self.akihabara(publish: false))
+        #expect(s.model.offersSpotPublishing)
+        #expect(!s.model.publishToSpot)
+
+        let sent = await self.confirm(s)
+        #expect(sent?.spotId == "akihabara")
+        #expect(sent?.publishToSpot == nil)
+        #expect(s.credits.publishedToSpot.isEmpty)
+    }
+
+    @Test
+    func aCameraPhotoFrom大家在這裡拍的IsPublishedToThatSpot() async {
+        let (s, _) = await self.atAsakusa(location: nil, openedFrom: Self.akihabara(publish: true))
+        #expect(s.model.publishToSpot)
+
+        let sent = await self.confirm(s)
+        #expect(sent?.spotId == "akihabara")
+        #expect(sent?.publishToSpot == true)
+        #expect(s.credits.publishedToSpot.map(\.spotId) == ["akihabara"])
+    }
+
+    @Test
+    func aPhotoThatSaysWhereItWasTakenIsBelievedOverThePage() async {
+        let (elsewhere, _) = await self.atAsakusa(openedFrom: Self.akihabara(publish: true))
+        #expect(await self.confirm(elsewhere)?.spotId == "asakusa")
+
+        let (nowhere, _) = await self.atAsakusa(
+            location: GeoPoint(lat: 25.034, lng: 121.5645), openedFrom: Self.akihabara(publish: true)
+        )
+        let sent = await self.confirm(nowhere)
+        #expect(sent != nil)
+        #expect(sent?.spotId == nil)
+        #expect(nowhere.credits.publishedToSpot.isEmpty)
+    }
+
+    @Test
+    func anEnglishCardIsNotPutOnAJapaneseSpotsPage() async {
+        let (s, _) = await self.atAsakusa(
+            location: nil, target: "en", openedFrom: Self.akihabara(publish: true)
+        )
+        let sent = await self.confirm(s)
+        #expect(sent != nil)
+        #expect(sent?.spotId == nil)
+        #expect(s.credits.publishedToSpot.isEmpty)
+    }
+
+    /// Opened from 秋葉原's page while an older photo's result still waits to be picked from.
+    private func onAnOlderResult() async -> Stand {
+        let api = FakeCreditCaptureAPI()
+        api.operationsValue = [CreditFixtures.operation(
+            id: "older", state: "committed", target: "ja", image: "img-0", candidates: [CreditFixtures.keyboard]
+        )]
+        api.polls = [.success(CreditFixtures.operation(
+            state: "committed", target: "ja", candidates: [CreditFixtures.keyboard]
+        ))]
+        let s = self.stand(api: api, spot: Self.akihabara(publish: true))
+        await s.model.load()
+        #expect(s.model.operation?.id == "older")
+        return s
+    }
+
+    @Test
+    func anOlderResultReopenedThereIsNotPutOnThePage() async {
+        let s = await self.onAnOlderResult()
+
+        let sent = await self.confirm(s)
+        #expect(sent?.operationId == "older")
+        #expect(sent?.spotId == nil)
+        #expect(s.credits.publishedToSpot.isEmpty)
+    }
+
+    @Test
+    func 換一張AfterAnOlderResultPutsTheNewPhotoOnThePage() async {
+        let s = await self.onAnOlderResult()
+        s.model.retake()
+        s.model.setPhoto(Data([0xFF, 0xD8, 0xFF]))
+        await s.model.start(language: .ja)
+        await s.model.poll()
+
+        let sent = await self.confirm(s)
+        #expect(sent?.operationId == "op-1")
+        #expect(sent?.spotId == "akihabara")
+    }
+
+    @Test
+    func 移除KeepsTheCardOffThePageItWasOpenedFrom() async {
+        let (s, _) = await self.atAsakusa(location: nil, openedFrom: Self.akihabara(publish: true))
+        s.model.removeSpot()
+
+        let sent = await self.confirm(s)
+        #expect(sent != nil)
+        #expect(sent?.spotId == nil)
+        #expect(s.credits.publishedToSpot.isEmpty)
     }
 
     // MARK: - The card

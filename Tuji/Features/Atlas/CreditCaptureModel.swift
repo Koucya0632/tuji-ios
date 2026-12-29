@@ -55,12 +55,14 @@ final class CreditCaptureModel {
     private(set) var photoLocation: GeoPoint?
     /// The user took the suggested 景點 off this capture.
     private(set) var spotRemoved = false
-    /// 公開景點圖鑑, under the suggested 景點. On by default.
+    /// 公開景點圖鑑, under the suggested 景點. On by default, except from 「你在這裡拍的」.
     var publishToSpot = true
 
     /// The photo 圖片詳情's 繼續確認 asked for: the sheet opens on that photo's result, not
     /// on whichever unpicked result is newest.
     private let resume: String?
+    /// The 景點 page 拍照 was opened from; nil from everywhere else.
+    private let spot: CaptureSpot?
     private let api: any CreditCaptureAPI
     private let queue: AtlasCaptureQueue
     /// Who is signed in, asked live: an answer that arrives after a sign-out or
@@ -98,6 +100,7 @@ final class CreditCaptureModel {
 
     init(
         resume: String? = nil,
+        spot: CaptureSpot? = nil,
         api: any CreditCaptureAPI = LiveCreditCaptureAPI(),
         queue: AtlasCaptureQueue = .shared,
         account: @escaping @MainActor () -> UUID? = {
@@ -117,6 +120,8 @@ final class CreditCaptureModel {
         canPublish: @escaping @MainActor () -> Bool = { LiveMemberAccess().level(.communityWrite) != .locked }
     ) {
         self.resume = resume
+        self.spot = spot
+        self.publishToSpot = spot?.publish ?? true
         self.api = api
         self.queue = queue
         self.account = account
@@ -303,7 +308,7 @@ final class CreditCaptureModel {
         self.photo = nil
         self.photoLocation = nil
         self.spotRemoved = false
-        self.publishToSpot = true
+        self.publishToSpot = self.spot?.publish ?? true
         self.image = nil
         self.operation = nil
         self.quote = nil
@@ -318,18 +323,22 @@ final class CreditCaptureModel {
         self.photoLocation = location
     }
 
-    /// The 景點 suggested from the photo's own location, for the result on screen.
-    /// Only for a card in the spot's language; nil once the user removed it.
-    var detectedSpot: TravelSpot? {
-        guard !self.spotRemoved, let point = self.photoLocation, let language = self.operation?.targetLanguage
-        else { return nil }
-        return self.spotAt(point, language)
+    /// The 景點 suggested for the result on screen. Only for a card in the spot's
+    /// language; nil once the user removed it.
+    ///
+    /// A photo that says where it was taken is believed over the page 拍照 was
+    /// opened from. A reopened result has no `photo`: it was not taken from that page.
+    var suggestedSpot: TravelSpot? {
+        guard !self.spotRemoved, let language = self.operation?.targetLanguage else { return nil }
+        if let point = self.photoLocation { return self.spotAt(point, language) }
+        guard self.photo != nil, let spot = self.spot, spot.language == language else { return nil }
+        return spot.spot
     }
 
     /// Whether 公開景點圖鑑 is offered: a suggested 景點, and an account 物見
     /// takes writes from (a non-member would only meet a 402 after paying).
     var offersSpotPublishing: Bool {
-        self.detectedSpot != nil && self.canPublish()
+        self.suggestedSpot != nil && self.canPublish()
     }
 
     /// 移除: this card will not carry the suggested 景點. It can still be given
@@ -556,7 +565,7 @@ final class CreditCaptureModel {
               var request = self.form.request(operationId: operation.id, second: self.secondField),
               operation.result?.candidates.contains(where: { $0.id == request.candidateId }) == true
         else { return false }
-        request.spotId = self.detectedSpot?.id
+        request.spotId = self.suggestedSpot?.id
         if self.offersSpotPublishing, self.publishToSpot { request.publishToSpot = true }
         self.queue.enqueue(
             credit: request,

@@ -36,8 +36,9 @@ struct CreditConfirmRequest: Codable, Equatable {
     let displayZhHant: String?
     /// Only for a cross-language capture; nil keeps the candidate's own.
     let displayGloss: String?
-    /// The 景點 matched on the device from the photo's own location. A record
-    /// journalled before this field existed decodes it as nil.
+    /// The 景點 matched on the device from the photo's own location, or the one
+    /// whose page 拍照 was opened from. A record journalled before this field
+    /// existed decodes it as nil.
     var spotId: String? = nil
     /// 公開景點圖鑑: once the card is made, publish it to 物見 and share it at
     /// `spotId`. nil in a record journalled before this field existed.
