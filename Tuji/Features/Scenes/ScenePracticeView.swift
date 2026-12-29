@@ -14,8 +14,6 @@ struct ScenePracticeView: View {
     @State private var showsTranscript = false
     @State private var openWord: CardWord?
     @State private var glossed: GlossToken?
-    /// A staged scene waits for the traveller to walk in before anything plays.
-    @State private var entered = false
     @Environment(SettingsStore.self) private var settings
     @Environment(WordsStore.self) private var words
     @Environment(\.dismiss) private var dismiss
@@ -24,39 +22,32 @@ struct ScenePracticeView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let session {
-                switch session.phase {
-                case let .practising(index, phase):
-                    if let step = session.currentStep, let question = session.currentQuestion {
-                        if let route = session.route, let stageStep = session.scene.stageStep(question.id) {
-                            self.staged(
-                                session,
-                                route: route,
-                                stageStep: stageStep,
-                                step: step,
-                                question: question,
-                                index: index,
-                                phase: phase
+                if self.isPlain, case let .practising(index, phase) = session.phase,
+                   let step = session.currentStep, let question = session.currentQuestion
+                {
+                    self.topBar(session, index: index, revealed: phase.isRevealed)
+                    self.practising(session, step: step, question: question, phase: phase)
+                } else {
+                    StagedPracticeView(
+                        session: session,
+                        openWord: { self.openWord = $0 },
+                        onRetry: { summary in
+                            self.session = ScenePracticeSession(
+                                scene: session.scene,
+                                store: .shared,
+                                route: session.route,
+                                retrying: summary
                             )
-                        } else {
-                            self.topBar(session, index: index, revealed: phase.isRevealed)
-                            self.practising(session, step: step, question: question, phase: phase)
-                        }
-                    }
-                case let .finished(summary):
-                    SceneDoneView(scene: session.scene, summary: summary) {
-                        self.session = ScenePracticeSession(
-                            scene: session.scene,
-                            store: .shared,
-                            route: session.route,
-                            retrying: summary
-                        )
-                    }
+                        },
+                        onClose: { self.dismiss() }
+                    )
                 }
             } else {
                 Spacer()
             }
         }
         .background(.tujiPaper)
+        .inkStatusBar(!self.isPlain)
         .navigationTitle("場面練習")
         .toolbar(.hidden, for: .navigationBar)
         .task {
@@ -100,40 +91,15 @@ struct ScenePracticeView: View {
         self.settings.current.uiLanguage
     }
 
+    /// The 問句 on screen has no staging, so it is asked on paper.
+    private var isPlain: Bool {
+        guard let session else { return true }
+        return session.currentQuestion.map { session.scene.stageStep($0.id) == nil } ?? false
+    }
+
     private func play(_ line: SpokenLine, rate: Float = 1) {
         guard let scene = self.session?.scene else { return }
         SceneAudio.play(line, in: scene, rate: rate)
-    }
-
-    // MARK: - Staged
-
-    private func staged(
-        _ session: ScenePracticeSession,
-        route: StageRoute,
-        stageStep: StageStep,
-        step: PracticeStep,
-        question: SceneQuestion,
-        index: Int,
-        phase: ScenePracticeSession.QuestionPhase
-    )
-        -> some View
-    {
-        VStack(spacing: 0) {
-            self.topBar(session, index: index, revealed: phase.isRevealed)
-                .background(.tujiPaper)
-            StagedQuestionView(
-                session: session,
-                step: step,
-                question: question,
-                stage: stageStep,
-                phase: phase,
-                route: route,
-                entered: self.entered,
-                onEnter: { self.entered = true },
-                openWord: { self.openWord = $0 }
-            )
-            .id(step)
-        }
     }
 
     // MARK: - Top bar
@@ -498,7 +464,7 @@ extension ScenePracticeView {
             )
             if !words.isEmpty {
                 self.rule
-                SceneWordList(words: words, opening: .present { self.openWord = $0 })
+                SceneWordList(words: words) { self.openWord = $0 }
                     .padding(.trailing, 10)
             }
         }

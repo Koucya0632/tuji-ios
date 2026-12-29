@@ -309,6 +309,19 @@ struct SceneContentTests {
 
     // MARK: - Stage
 
+    /// 進店前看一眼 shows each way to answer on its own line.
+    @Test
+    func aResponseSplitsIntoItsWaysWithNothingLost() throws {
+        for (scene, question) in try self.allQuestions() {
+            let ways = scene.ways(of: question.response)
+            #expect(ways.map(\.text).joined(separator: "／") == question.response.text, "\(question.id)")
+            #expect(ways.allSatisfy { !$0.text.isEmpty }, "\(question.id)")
+            for way in ways {
+                if let tokens = way.tokens { #expect(tokens.map(\.t).joined() == way.text, "\(question.id)") }
+            }
+        }
+    }
+
     @Test
     func everySpokenReplyHasItsClip() throws {
         for scene in try self.catalog().scenes {

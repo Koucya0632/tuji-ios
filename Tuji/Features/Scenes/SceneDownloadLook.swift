@@ -1,5 +1,5 @@
-// What a 場面 that is not all on the phone yet says: its page's button, the
-// tag on its list row, and the line under the list.
+// What a 場面 that is not all on the phone yet says: its page's button, and
+// the line under the list.
 
 import SwiftUI
 
@@ -34,23 +34,5 @@ nonisolated enum SceneDownloadLook {
         scenes.filter(canPractise).allSatisfy(\.media.isReady)
             ? "不用網路也能看、能播。"
             : "已下載的場面，不用網路也能看、能播。"
-    }
-}
-
-/// 「還沒下載」 or 「下載中」 beside a list row's count. Nothing for a 場面
-/// that is here, or behind a lock.
-struct SceneDownloadTag: View {
-    let scene: PracticeScene
-
-    var body: some View {
-        if self.scene.canPractise(LiveEffectiveEntitlement.shared.tier),
-           let download = SceneLibrary.shared.download(of: self.scene)
-        {
-            if case .downloading = download {
-                Text("下載中")
-            } else {
-                Text("還沒下載")
-            }
-        }
     }
 }

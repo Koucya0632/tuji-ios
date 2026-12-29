@@ -92,7 +92,7 @@ extension QuestionProgress {
     }
 }
 
-/// How many of a pass's listening 問句 were understood the first time.
+/// How many of a pass's 問句 went right the first time.
 nonisolated struct SceneScore: Hashable, Codable {
     let understood: Int
     let total: Int

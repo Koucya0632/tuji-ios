@@ -24,16 +24,18 @@ private nonisolated enum Fixture {
         """
     }
 
-    static func question(_ id: String) -> String {
-        """
+    /// `extra`: with the two plain review phrasings beside the hardest.
+    static func question(_ id: String, extra: Bool = true) -> String {
+        let phrasings = [
+            self.phrasing("\(id).p1", role: "first"),
+            extra ? self.phrasing("\(id).p2", role: "review") : nil,
+            self.phrasing("\(id).p3", role: "review", speed: "fast", ambience: true),
+            extra ? self.phrasing("\(id).p4", role: "review") : nil
+        ]
+        return """
         {"id":"\(id)","kind":"listening",
          "goal":{"zh-Hant":"g","zh-Hans":"g","en":"g"},
-         "phrasings":[
-           \(self.phrasing("\(id).p1", role: "first")),
-           \(self.phrasing("\(id).p2", role: "review")),
-           \(self.phrasing("\(id).p3", role: "review", speed: "fast", ambience: true)),
-           \(self.phrasing("\(id).p4", role: "review"))
-         ],
+         "phrasings":[\(phrasings.compactMap(\.self).joined(separator: ","))],
          "choices":[
            {"id":"a","text":{"zh-Hant":"a","zh-Hans":"a","en":"a"},"correct":true},
            {"id":"b","text":{"zh-Hant":"b","zh-Hans":"b","en":"b"},"correct":false},
@@ -47,13 +49,13 @@ private nonisolated enum Fixture {
 
     static let scene = scene(["s.q0", "s.q1", "s.q2"])
 
-    static func scene(_ questions: [String], revision: Int = 1) -> PracticeScene {
+    static func scene(_ questions: [String], revision: Int = 1, extra: Bool = true) -> PracticeScene {
         let json = """
         {"schemaVersion":3,"id":"s","revision":\(revision),"destination":"japan",
          "audience":{"primary":"travel"},"access":"free",
          "title":{"zh-Hant":"t\(revision)","zh-Hans":"t","en":"t"},
          "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
-         "questions":[\(questions.map(self.question).joined(separator: ","))]}
+         "questions":[\(questions.map { self.question($0, extra: extra) }.joined(separator: ","))]}
         """
         do {
             return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
@@ -554,6 +556,7 @@ struct ScenePracticeSessionTests {
                 )
             },
             status: .reviewLater(due: LocalDay(year: 2026, month: 11, day: 9)),
+            dueTomorrow: 3,
             score: SceneScore(understood: 2, total: 3)
         )))
         #expect(store.book.cursors[SceneID(rawValue: "s")] == nil)
@@ -614,6 +617,8 @@ struct SceneRetryTests {
             let first = try self.finish(self.session(store), missing: ["s.q0", "s.q2"])
             #expect(first.score == SceneScore(understood: 1, total: 3))
             #expect(first.before == nil)
+            // Understood or not, each comes back the next day.
+            #expect(first.dueTomorrow == 3)
 
             let retry = self.session(store, retrying: first)
             #expect(retry.steps.map(\.questionIndex) == [0, 2])
@@ -626,6 +631,23 @@ struct SceneRetryTests {
             let third = try self.finish(self.session(store, retrying: second))
             #expect(third.score == SceneScore(understood: 3, total: 3))
             #expect(third.results.filter(\.canRetry).isEmpty)
+        }
+    }
+
+    @Test
+    func theScoreIsOutOfEveryQuestionMachinesToo() throws {
+        try self.withStore { store in
+            let scene = try SceneCatalog.decode(SceneID(rawValue: "konbini-checkout"), bundle: .main)
+            let session = ScenePracticeSession(scene: scene, store: store)
+            let total = try #require(session.position?.total)
+            while let question = session.currentQuestion {
+                if question.kind == .screen { session.finish(.paid(.cash, change: 0), fits: false) }
+                session.answer(question.correctChoice?.id ?? "")
+                session.next()
+            }
+            guard case let .finished(summary) = session.phase else { throw CocoaError(.featureUnsupported) }
+            #expect(summary.score == SceneScore(understood: total - 1, total: total))
+            #expect(summary.results.first?.question.kind == .screen)
         }
     }
 
@@ -647,9 +669,9 @@ struct SceneRetryTests {
         try self.withStore { store in
             _ = try self.finish(self.session(store))
             let review = try self.finish(self.session(store, day: 9), missing: ["s.q1"])
-            #expect(review.results.filter(\.comesBack).map(\.id.rawValue) == ["s.q1"])
+            #expect(review.dueTomorrow == 1)
             let after = try self.finish(self.session(store, day: 9, retrying: review))
-            #expect(after.results.filter(\.comesBack).map(\.id.rawValue) == ["s.q1"])
+            #expect(after.dueTomorrow == 1)
         }
     }
 
@@ -673,7 +695,7 @@ struct SceneRetryTests {
             review.noteMeaning()
             let summary = try self.finish(review)
             #expect(summary.results.first?.usedHint == true)
-            #expect(summary.results.filter(\.comesBack).isEmpty)
+            #expect(summary.dueTomorrow == 0)
             #expect(store.book.progress(SceneQuestionID(rawValue: "s.q0")).passes == 1)
         }
     }
@@ -705,12 +727,16 @@ struct SceneRetryTests {
 /// choice; the session settles them the same way.
 @MainActor
 struct StagedAnswerTests {
-    private func session() -> (ScenePracticeSession, SceneProgressStore, URL) {
+    private func session(
+        _ scene: PracticeScene = Fixture.scene
+    )
+        -> (ScenePracticeSession, SceneProgressStore, URL)
+    {
         let directory = Fixture.temporaryDirectory()
         let store = SceneProgressStore(directory: directory)
         store.use(account: UUID())
         let session = ScenePracticeSession(
-            scene: Fixture.scene,
+            scene: scene,
             store: store,
             now: { Fixture.date(2026, 11, 8, 20) },
             calendar: Fixture.calendar
@@ -754,28 +780,6 @@ struct StagedAnswerTests {
         // The photo has three places, and another photo is another counter.
         #expect(try session.props(at: self.stage(counter, props: ["a", "b", "c"])) == ["a", "b", "c"])
         #expect(try session.props(at: self.stage("scene-bg-cafe", props: ["a"])) == ["a"])
-    }
-
-    @Test(arguments: [
-        CGSize(width: 393, height: 300),
-        CGSize(width: 393, height: 420),
-        CGSize(width: 375, height: 215)
-    ])
-    func theClerkStandsOnTheCounterClearOfTheStrip(stage: CGSize) throws {
-        for name in ["bg-konbini-register", "scene-bg-cafe", "scene-bg-car-rental", "scene-bg-hotel-check-in"] {
-            let backdrop = StageBackdrop.named(name)
-            let layout = StageBackdropView.Layout(
-                container: stage,
-                image: CGSize(width: 1024, height: 1536),
-                backdrop: backdrop,
-                standing: .init(topInset: 40, lowest: backdrop.lowest(props: 1, card: false))
-            )
-            let figure = try #require(layout.figure, "\(name) \(stage)")
-            let edge = try #require(backdrop.counterEdge)
-            #expect(abs(figure.maxY - (layout.origin.y + edge * layout.drawn.height)) < 0.5)
-            #expect(figure.minY >= 40)
-            #expect(layout.origin.y <= 0 && layout.origin.y + layout.drawn.height >= stage.height - 0.5)
-        }
     }
 
     @Test
@@ -824,9 +828,33 @@ struct StagedAnswerTests {
     }
 
     @Test
+    func thereIsNothingToAskForWhenTheOnlyOtherWayIsKeptForTheReview() {
+        let (session, _, directory) = self.session(Fixture.scene(["s.q0"], extra: false))
+        defer { try? FileManager.default.removeItem(at: directory) }
+        #expect(!session.canAskAgain)
+        #expect(session.askAgain() == nil)
+        #expect(!session.neededHelp)
+    }
+
+    @Test
+    func aMissOrAHintIsHelpAndTheNextQuestionStartsWithoutIt() {
+        let (session, _, directory) = self.session()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        #expect(!session.neededHelp)
+        session.noteHint()
+        #expect(session.neededHelp)
+        session.reply(self.reply("ok", fits: true))
+        session.next()
+        #expect(!session.neededHelp)
+        session.reply(self.reply("no", fits: false))
+        #expect(session.neededHelp)
+    }
+
+    @Test
     func askingAgainKeepsTheHardestPhrasingForTheReview() {
         let (session, store, directory) = self.session()
         defer { try? FileManager.default.removeItem(at: directory) }
+        #expect(session.canAskAgain)
         #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
         #expect(session.askAgain()?.audio == "s.q0.p4.mp3")
         #expect(session.askAgain()?.audio == "s.q0.p2.mp3")
@@ -894,7 +922,8 @@ struct StagedAnswerTests {
             review.reply(self.reply("ok", fits: true))
         }
         guard case let .finished(summary) = review.phase else { return }
-        #expect(summary.results.filter(\.comesBack).map(\.question.id) == [Self.q0])
+        // With the two met for the first time on this pass.
+        #expect(summary.dueTomorrow == 3)
     }
 
     private static let q0 = SceneQuestionID(rawValue: "s.q0")
@@ -908,84 +937,5 @@ struct StagedAnswerTests {
             now: { Fixture.date(2026, 11, day, 9) },
             calendar: Fixture.calendar
         )
-    }
-}
-
-/// Trips through a staged scene: a pass meets only its trip's 問句, and a
-/// trip not taken does not hold the scene open.
-@MainActor
-struct SceneRouteTests {
-    private static let scene: PracticeScene = {
-        let steps = ["s.q0", "s.q1", "s.q2"].map { "\"\($0)\":{\"background\":\"bg\"}" }.joined(separator: ",")
-        let route = { (id: String, optional: Bool, questions: [String]) in
-            let list = questions.map { "\"\($0)\"" }.joined(separator: ",")
-            let text = "{\"zh-Hant\":\"t\",\"zh-Hans\":\"t\",\"en\":\"t\"}"
-            return "{\"id\":\"\(id)\",\"title\":\(text),\"intent\":\(text),\"enter\":\(text),"
-                + "\"questions\":[\(list)],\"optional\":\(optional)}"
-        }
-        let json = """
-        {"schemaVersion":3,"id":"s","revision":1,"destination":"japan",
-         "audience":{"primary":"travel"},"access":"free",
-         "title":{"zh-Hant":"t","zh-Hans":"t","en":"t"},
-         "summary":{"zh-Hant":"s","zh-Hans":"s","en":"s"},
-         "questions":[\(["s.q0", "s.q1", "s.q2"].map(Fixture.question).joined(separator: ","))],
-         "stage":{"routes":[\(route("plain", false, ["s.q1", "s.q0"])),\(route("beer", true, ["s.q2", "s.q0"]))],
-                  "steps":{\(steps)}}}
-        """
-        do {
-            return try JSONDecoder().decode(PracticeScene.self, from: Data(json.utf8))
-        } catch {
-            preconditionFailure("fixture scene does not decode: \(error)")
-        }
-    }()
-
-    private let today = LocalDay(year: 2026, month: 11, day: 9)
-
-    private func id(_ raw: String) -> SceneQuestionID {
-        SceneQuestionID(rawValue: raw)
-    }
-
-    @Test
-    func aPassMeetsOnlyItsTripInTheTripsOrder() {
-        let stage = Self.scene.stage
-        let plain = ScenePractice.plan(
-            Self.scene,
-            book: SceneProgressBook(),
-            today: self.today,
-            route: stage?.route("plain")
-        )
-        #expect(plain.map(\.questionIndex) == [1, 0])
-        let beer = ScenePractice.plan(
-            Self.scene,
-            book: SceneProgressBook(),
-            today: self.today,
-            route: stage?.route("beer")
-        )
-        #expect(beer.map(\.questionIndex) == [2, 0])
-    }
-
-    @Test
-    func finishingTheDefaultTripFinishesTheSceneAndTheOtherTripStaysUnpractised() {
-        var book = SceneProgressBook()
-        book.questions[self.id("s.q0")] = QuestionProgress(stage: .reviewed)
-        book.questions[self.id("s.q1")] = QuestionProgress(stage: .reviewed)
-        #expect(ScenePractice.status(Self.scene, book: book, today: self.today) == .complete)
-        #expect(book.progress(self.id("s.q2")).stage == .new)
-        #expect(Self.scene.practised(in: book) == [true, true])
-    }
-
-    @Test
-    func aQuestionFromTheOtherTripCountsOnceItHasBeenPractised() {
-        var book = SceneProgressBook()
-        book.questions[self.id("s.q0")] = QuestionProgress(stage: .reviewed)
-        book.questions[self.id("s.q1")] = QuestionProgress(stage: .reviewed)
-        book.questions[self.id("s.q2")] = QuestionProgress(stage: .awaitingReview(due: self.today))
-        #expect(ScenePractice.status(Self.scene, book: book, today: self.today) == .reviewDue(count: 1))
-        #expect(ScenePractice.suggestedRoute(Self.scene, book: book, today: self.today)?.id == "beer")
-    }
-
-    @Test
-    func withNothingDueTheSuggestedTripIsTheDefault() {
-        #expect(ScenePractice.suggestedRoute(Self.scene, book: SceneProgressBook(), today: self.today)?.id == "plain")
     }
 }

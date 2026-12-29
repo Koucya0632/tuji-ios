@@ -23,6 +23,11 @@ nonisolated struct SceneStage: Hashable, Decodable {
     func route(_ id: String?) -> StageRoute? {
         id.flatMap { id in self.routes.first { $0.id == id } }
     }
+
+    /// The photo a visit opens with, by its asset name.
+    var doorPhoto: String? {
+        self.defaultRoute?.questions.first.flatMap { self.steps[$0.rawValue]?.background }
+    }
 }
 
 /// One trip: why the traveller is here, and the 問句 they meet, in order. A

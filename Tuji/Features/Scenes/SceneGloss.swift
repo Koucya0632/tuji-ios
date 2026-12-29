@@ -4,6 +4,17 @@
 
 import SwiftUI
 
+extension PracticeScene {
+    /// The ways to say a 回應, which the file writes as one line split by ／,
+    /// each with its words.
+    func ways(of response: SceneResponse) -> [(text: String, tokens: [GlossToken]?)] {
+        guard let tokens = self.gloss(response.text) else {
+            return response.text.split(separator: "／").map { (String($0), nil) }
+        }
+        return tokens.split { $0.t == "／" }.map { ($0.map(\.t).joined(), Array($0)) }
+    }
+}
+
 /// The line as one wrapping `Text`; each word with a meaning is a link that
 /// sets `picked` instead of opening anything.
 struct GlossedLine: View {

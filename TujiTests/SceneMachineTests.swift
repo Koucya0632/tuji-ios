@@ -104,6 +104,17 @@ struct SceneMachineTests {
     }
 
     @Test
+    func onlyTheOpenCategoryIsLitAndNoKeyGivesTheAnswerAway() {
+        var tablet = SceneMachine(kind: .orderTablet, total: nil, item: nil, menu: nil)
+        tablet.send(.pickCategory(.drinks))
+        #expect(tablet.screen.buttons.filter(\.isSelected).map(\.action) == [.pickCategory(.drinks)])
+        for kind in [MachineKind.payment, .ageConfirm, .foodTicket] {
+            let machine = SceneMachine(kind: kind, total: 598, item: nil, menu: nil)
+            #expect(machine.screen.buttons.allSatisfy { !$0.isSelected }, "\(kind)")
+        }
+    }
+
+    @Test
     func emptyingTheCartGoesBackToTheMenu() {
         var machine = SceneMachine(kind: .orderTablet, total: nil, item: nil)
         machine.send(.addToCart)
