@@ -79,7 +79,8 @@ struct StagePaperRule: View {
 struct StageAnswerPaper: View {
     let scene: PracticeScene
     let question: SceneQuestion
-    let speaker: Phrasing.Speaker
+    /// Who said `line`.
+    let speaker: Text
     /// The line as it was last heard. Nil for a screen with nothing said over it.
     let line: SpokenLine?
     /// What the traveller said. Nil for something done.
@@ -140,7 +141,7 @@ struct StageAnswerPaper: View {
     // MARK: - Rows
 
     private func row(
-        _ name: LocalizedStringKey,
+        _ name: Text,
         isFirst: Bool = false,
         isNamed: Bool = true,
         @ViewBuilder _ content: () -> some View
@@ -150,7 +151,7 @@ struct StageAnswerPaper: View {
         Group {
             if !isFirst { StagePaperRule().gridCellUnsizedAxes(.horizontal) }
             GridRow {
-                Text(name)
+                name
                     .font(.tujiLabel)
                     .foregroundStyle(.tujiInk)
                     .frame(minWidth: 32, minHeight: 22, alignment: .leading)
@@ -165,16 +166,16 @@ struct StageAnswerPaper: View {
     }
 
     private func theirs(_ line: SpokenLine) -> some View {
-        self.row(self.speaker.label, isFirst: true) {
+        self.row(self.speaker, isFirst: true) {
             HStack(alignment: .top, spacing: Space.s2) {
-                self.pair(line.text, meaning: self.question.kind == .listening ? self.question.meaning : nil)
+                self.pair(line.text, meaning: self.question.meaning(of: line))
                 ScenePlayButton(label: "重聽") { SceneAudio.play(line, in: self.scene) }
             }
         }
     }
 
     private func mine(_ reply: StageReply) -> some View {
-        self.row("你", isFirst: self.line == nil) {
+        self.row(Text("你"), isFirst: self.line == nil) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .top, spacing: Space.s1) {
                     self.pair(reply.text, meaning: reply.meaning).padding(.trailing, Space.s1)
@@ -215,7 +216,7 @@ struct StageAnswerPaper: View {
     }
 
     private var explanation: some View {
-        self.row("說明", isFirst: !self.hasLines) {
+        self.row(Text("說明"), isFirst: !self.hasLines) {
             Text(verbatim: self.question.explanation.resolved(self.language))
                 .font(.tujiBodySm)
                 .lineSpacing(4)
@@ -225,7 +226,7 @@ struct StageAnswerPaper: View {
     }
 
     private func word(_ item: SceneWord, isNamed: Bool) -> some View {
-        self.row("詞條", isNamed: isNamed) {
+        self.row(Text("詞條"), isNamed: isNamed) {
             Button { self.openWord(item.word) } label: { SceneWordRow(item: item, opens: true) }
                 .buttonStyle(.plain)
         }

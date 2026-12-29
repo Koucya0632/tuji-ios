@@ -14,11 +14,19 @@ struct SceneWalkOfferTests {
         Entry(offer: TopicChatOffer(minPoints: 1, maxPoints: 5, available: available), current: current)
     }
 
-    private static func scene(_ id: String, access: String = "free", speakers: [String]) -> PracticeScene {
+    private static func scene(
+        _ id: String,
+        access: String = "free",
+        speakers: [String],
+        named name: String? = nil
+    )
+        -> PracticeScene
+    {
+        let name = name.map { #","speakerName":{"zh-Hant":"\#($0)","zh-Hans":"\#($0)","en":"Driver"}"# } ?? ""
         let phrasing = { (n: Int, speaker: String) in
             """
             {"id":"\(id).p\(n)","role":"\(n == 0 ? "first" : "review")","speaker":"\(speaker)","text":"いらっしゃいませ",
-             "voice":"Aoede","speed":"normal","ambience":false,"screen":null,"audio":"\(id).p\(n).mp3"}
+             "voice":"Aoede","speed":"normal","ambience":false,"screen":null,"audio":"\(id).p\(n).mp3"\(name)}
             """
         }
         let question = """
@@ -119,6 +127,21 @@ struct SceneWalkOfferTests {
         #expect(SceneWalkOffer.partner(of: self.konbini) == .clerk)
         let post = Self.scene("post", speakers: ["screen", "register", "staff", "clerk"])
         #expect(SceneWalkOffer.partner(of: post) == .staff)
+    }
+
+    @Test
+    func moiraPlaysWhomTheSceneSaysServesThere() {
+        let taxi = Self.scene("taxi", speakers: ["screen", "clerk"], named: "司機")
+        #expect(SceneWalkOffer.partnerName(.clerk, in: taxi) == "司機")
+        #expect(SceneWalkOffer.partnerName(.clerk, in: taxi, lang: "en") == "Driver")
+        // Somebody else, whom only the server knows about, is not the driver.
+        #expect(SceneWalkOffer.partnerName(.customer, in: taxi) == "客人")
+    }
+
+    @Test
+    func moiraPlaysTheClerkWhereTheSceneHasNoNameForThem() {
+        #expect(SceneWalkOffer.partnerName(.clerk, in: self.konbini) == "店員")
+        #expect(SceneWalkOffer.partnerName(.staff, in: nil) == "職員")
     }
 
     @Test

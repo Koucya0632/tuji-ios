@@ -61,24 +61,41 @@ extension Phrasing.Speaker {
     }
 }
 
+extension Phrasing {
+    /// Who says it.
+    func speakerLabel(_ language: UILanguage) -> Text {
+        self.speakerName.map { Text(verbatim: $0.resolved(language)) } ?? Text(self.speaker.label)
+    }
+
+    /// `speaker.asking`, by the name the 場面 has for them.
+    func asking(_ language: UILanguage) -> Text {
+        guard let name = self.speakerName?.resolved(language) else { return Text(self.speaker.asking) }
+        return Text(verbatim: tujiLocalized("\(name)在問什麼？", lang: language.rawValue))
+    }
+}
+
 extension SceneQuestion {
-    /// Who asks it as 進店前看一眼 shows it: whoever speaks the look line, or
-    /// the screen when nothing is said.
-    var lookSpeaker: Phrasing.Speaker {
+    /// The phrasing 進店前看一眼 shows and plays: the first practice's, or for a
+    /// screen with nothing said over it, the first that does speak.
+    var lookPhrasing: Phrasing? {
         (self.phrasings.filter { $0.role == .first } + self.phrasings.filter { $0.role == .review })
-            .first { $0.spoken != nil }?.speaker ?? .screen
+            .first { $0.spoken != nil }
     }
 
-    /// What the question means, in the user's language.
-    var meaning: LocalizedText? {
-        self.kind == .listening ? self.correctChoice?.text : self.goal
-    }
-
-    /// The line 進店前看一眼 shows and plays: the first practice's, or for a
-    /// screen with nothing said over it, the first phrasing that does speak.
     var lookLine: SpokenLine? {
-        (self.phrasings.filter { $0.role == .first } + self.phrasings.filter { $0.role == .review })
-            .lazy.compactMap(\.spoken).first
+        self.lookPhrasing?.spoken
+    }
+
+    /// What `line` means. Where the 場面 does not write it, a listening 問句
+    /// has it in its right answer; a screen's only says which button to press.
+    func meaning(of line: SpokenLine?) -> LocalizedText? {
+        line?.meaning ?? (self.kind == .listening ? self.correctChoice?.text : nil)
+    }
+
+    /// Under `line` in a list: what it means, or what there is to do where
+    /// nobody has written that.
+    func caption(for line: SpokenLine?) -> LocalizedText {
+        self.meaning(of: line) ?? self.goal
     }
 
     var correctChoice: SceneChoice? {
@@ -188,10 +205,10 @@ struct SceneSegments: View {
 
 /// 店員／收銀機／螢幕 over a line.
 struct SceneSpeakerTag: View {
-    let speaker: Phrasing.Speaker
+    let name: Text
 
     var body: some View {
-        Text(self.speaker.label)
+        self.name
             .font(.tujiLabel)
             .foregroundStyle(.tujiInk2)
             .padding(.horizontal, 6)

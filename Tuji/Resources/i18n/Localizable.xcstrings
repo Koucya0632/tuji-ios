@@ -29149,6 +29149,30 @@
         }
       }
     },
+    "%@在問什麼？" : {
+      "comment" : "場面練習: Practice prompt above the choices, %@ being what the scene calls who is speaking, such as 司機.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is the %@ asking?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@は何と聞いている？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@在问什么？"
+          }
+        }
+      }
+    },
     "店員在問什麼？" : {
       "comment" : "場面練習: Practice prompt above the choices.",
       "extractionState" : "manual",

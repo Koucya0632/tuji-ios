@@ -30,6 +30,7 @@ const DESTINATIONS = {
   australia: { copy: ["zh-Hant", "zh-Hans"] },
 };
 const AUDIENCES = ["student", "working-holiday", "travel"];
+const SPEAKERS = ["clerk", "staff", "register", "screen"];
 const QUESTIONS_PER_SCENE = { min: 5, max: 7 };
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const BLANK = /^[\t\p{Zs}]*$/u;
@@ -81,11 +82,12 @@ function checkScreen(where, screen, question) {
   if (extra.length) problem(where, `screen button ${extra.join(", ")} is not a choice id`);
 }
 
-function checkPhrasing(question, p) {
+function checkPhrasing(question, p, copy) {
   const where = p?.id ?? `${question.id}.phrasings[?]`;
   if (!isString(p?.id)) return problem(where, "phrasing id missing");
   checkEnum(where, "role", p.role, ["first", "review"]);
-  checkEnum(where, "speaker", p.speaker, ["clerk", "staff", "register", "screen"]);
+  checkEnum(where, "speaker", p.speaker, SPEAKERS);
+  if (!isAbsent(p.speakerName)) checkLocalized(where, "speakerName", p.speakerName, copy);
   checkEnum(where, "speed", p.speed, ["normal", "fast"]);
   if (typeof p.ambience !== "boolean") problem(where, "ambience must be true or false");
   const spoken = [p.text, p.voice, p.audio];
@@ -93,6 +95,10 @@ function checkPhrasing(question, p) {
   if (set.some((v) => !isString(v))) problem(where, "text, voice and audio must be strings or null");
   if (set.length !== 0 && set.length !== 3) problem(where, "text, voice and audio must be all set or all null");
   const isSpoken = set.length === 3;
+  if (!isAbsent(p.meaning)) {
+    checkLocalized(where, "meaning", p.meaning, copy);
+    if (!isSpoken) problem(where, "meaning needs a text to translate");
+  }
   if (!isAbsent(p.screen)) checkScreen(where, p.screen, question);
   if (question.kind === "listening") {
     if (!isSpoken) problem(where, "a listening phrasing needs text, voice and audio");
@@ -120,7 +126,7 @@ function checkQuestion(scene, q, ids, copy) {
       if (ids.phrasings.has(p.id)) problem(p.id, "duplicate phrasing id");
       ids.phrasings.add(p.id);
     }
-    checkPhrasing(q, p);
+    checkPhrasing(q, p, copy);
     if (p?.speaker === "register" && isString(p.voice)) {
       if (!ids.registerVoices.has(scene.destination)) ids.registerVoices.set(scene.destination, new Set());
       ids.registerVoices.get(scene.destination).add(p.voice);
@@ -134,6 +140,15 @@ function checkQuestion(scene, q, ids, copy) {
   if (!reviews.some((p) => p.speed === "fast" && p.ambience === true)) {
     problem(where, "needs a review phrasing with speed fast and ambience true");
   }
+  // An app falls back without a word about it, so one left out would go unseen.
+  const spoken = phrasings.filter((p) => isString(p?.text));
+  const bare = spoken.filter((p) => isAbsent(p.meaning));
+  if (bare.length < spoken.length) for (const p of bare) problem(where, `${p.id} has no meaning, but another line does`);
+  for (const speaker of SPEAKERS) {
+    const names = phrasings.filter((p) => p?.speaker === speaker).map((p) => p.speakerName?.["zh-Hant"]);
+    if (new Set(names).size > 1) problem(where, `its ${speaker} lines must all have the same speakerName`);
+  }
+
   const firstVoice = firsts[0]?.voice;
   if (isString(firstVoice)) {
     for (const r of reviews) {

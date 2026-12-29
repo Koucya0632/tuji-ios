@@ -157,6 +157,8 @@ nonisolated struct SpokenLine: Hashable {
     let text: String
     let voice: String
     let audio: String
+    /// What it means, where the 場面 writes it.
+    let meaning: LocalizedText?
 }
 
 nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
@@ -181,6 +183,9 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
     let id: PhrasingID
     let role: Role
     let speaker: Speaker
+    /// What the 場面 calls them, such as 司機 in a taxi, where `speaker` alone
+    /// would say 店員.
+    let speakerName: LocalizedText?
     let speed: Speed
     let ambience: Bool
     /// Nil only for a screen shown with nothing said over it.
@@ -193,7 +198,7 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, role, speaker, text, voice, speed, ambience, screen, audio
+        case id, role, speaker, speakerName, text, meaning, voice, speed, ambience, screen, audio
     }
 
     init(from decoder: any Decoder) throws {
@@ -201,6 +206,7 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         self.id = try c.decode(PhrasingID.self, forKey: .id)
         self.role = try c.decode(Role.self, forKey: .role)
         self.speaker = try c.decode(Speaker.self, forKey: .speaker)
+        self.speakerName = try c.decodeIfPresent(LocalizedText.self, forKey: .speakerName)
         self.speed = try c.decode(Speed.self, forKey: .speed)
         self.ambience = try c.decode(Bool.self, forKey: .ambience)
         self.screen = try c.decodeIfPresent(ScreenMock.self, forKey: .screen)
@@ -209,7 +215,12 @@ nonisolated struct Phrasing: Identifiable, Hashable, Decodable {
         let audio = try c.decodeIfPresent(String.self, forKey: .audio)
         switch (text, voice, audio) {
         case let (text?, voice?, audio?):
-            self.spoken = SpokenLine(text: text, voice: voice, audio: audio)
+            self.spoken = try SpokenLine(
+                text: text,
+                voice: voice,
+                audio: audio,
+                meaning: c.decodeIfPresent(LocalizedText.self, forKey: .meaning)
+            )
         case (nil, nil, nil):
             self.spoken = nil
         default:

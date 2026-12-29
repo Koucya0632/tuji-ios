@@ -154,7 +154,7 @@ struct ScenePracticeView: View {
                         } else if let line = step.phrasing.spoken {
                             self.listenPanel(line, step: step)
                         }
-                        Text(step.phrasing.speaker.asking)
+                        step.phrasing.asking(self.language)
                             .font(.tujiH3)
                             .foregroundStyle(.tujiInk)
                             .padding(.horizontal, Space.s2)
@@ -198,7 +198,7 @@ struct ScenePracticeView: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 Image(systemName: step.phrasing.speaker.symbol).font(.tujiIcon(13, weight: .semibold))
-                Text(step.phrasing.speaker.label).font(.tujiLabel)
+                step.phrasing.speakerLabel(self.language).font(.tujiLabel)
                 Spacer()
                 if review { Text("複習").font(.tujiLabel) }
             }
@@ -347,7 +347,7 @@ extension ScenePracticeView {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(Text("重播店員的話"))
-                        Text(step.phrasing.speaker.label).font(.tujiLabel).foregroundStyle(.tujiInk2)
+                        step.phrasing.speakerLabel(self.language).font(.tujiLabel).foregroundStyle(.tujiInk2)
                         Spacer(minLength: 0)
                         if step.mode != .review, !revealed {
                             self.pill("顯示日文", pressed: self.showsTranscript) {
@@ -402,7 +402,7 @@ extension ScenePracticeView {
             if question.kind == .listening, let line = step.phrasing.spoken {
                 HStack(spacing: 6) {
                     Image(systemName: step.phrasing.speaker.symbol).font(.tujiIcon(13, weight: .semibold))
-                    Text(step.phrasing.speaker.label).font(.tujiLabel)
+                    step.phrasing.speakerLabel(self.language).font(.tujiLabel)
                     if step.phrasing.speaker == .register {
                         Text("· 機器自動播報").font(.scene(13, bold: false)).foregroundStyle(.tujiInk3)
                     }

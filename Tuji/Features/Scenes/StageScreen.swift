@@ -25,7 +25,7 @@ struct StageScreen<Counter: View, Words: View>: View {
     /// What the traveller is here to do. The box keeps room for it.
     let intent: String
     /// Who is speaking, on the tab over the box.
-    let tab: LocalizedStringKey?
+    let tab: Text?
     /// How far along the visit is, for the corner.
     let count: String?
     let closeLabel: LocalizedStringKey
@@ -154,7 +154,7 @@ struct StageScreen<Counter: View, Words: View>: View {
         .background(.tujiInk)
         .overlay(alignment: .topLeading) {
             if let tab {
-                Text(tab)
+                tab
                     .font(.tujiLabel)
                     .foregroundStyle(.tujiInk)
                     .padding(.horizontal, 12)

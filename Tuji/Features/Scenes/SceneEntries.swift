@@ -229,17 +229,17 @@ struct WordSceneSection: View {
             ForEach(open ? mention.questions : []) { question in
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 6) {
-                        SceneSpeakerTag(speaker: question.lookSpeaker)
+                        SceneSpeakerTag(
+                            name: question.lookPhrasing?.speakerLabel(language) ?? Text(Phrasing.Speaker.screen.label)
+                        )
                         if let line = question.lookLine {
                             Text(verbatim: line.text)
                                 .font(.scene(17))
                                 .foregroundStyle(.tujiInk)
                         }
-                        if let meaning = question.meaning {
-                            Text(verbatim: meaning.resolved(language))
-                                .font(.tujiBodySm(.strong))
-                                .foregroundStyle(.tujiInk3)
-                        }
+                        Text(verbatim: question.caption(for: question.lookLine).resolved(language))
+                            .font(.tujiBodySm(.strong))
+                            .foregroundStyle(.tujiInk3)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if let line = question.lookLine, mention.scene.media.isReady {

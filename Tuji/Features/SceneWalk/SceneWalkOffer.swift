@@ -69,9 +69,13 @@ enum SceneWalkOffer {
         tier == .lifetime
     }
 
-    /// 「她演店員」 in the interface language, `partner` being 店員／職員／客人／主管.
-    static func partnerName(_ partner: WalkPartner, lang: String = "zh-Hant") -> String {
-        switch partner {
+    /// 「她演店員」 in the interface language: 店員／職員／客人／主管, or what
+    /// `scene` calls the one who serves there.
+    static func partnerName(_ partner: WalkPartner, in scene: PracticeScene?, lang: String = "zh-Hant") -> String {
+        if let scene, partner == self.partner(of: scene), let name = scene.host?.speakerName {
+            return name.resolved(UILanguage(code: lang))
+        }
+        return switch partner {
         case .clerk: tujiLocalized("店員", lang: lang)
         case .staff: tujiLocalized("職員", lang: lang)
         case .customer: tujiLocalized("客人", lang: lang)
@@ -161,7 +165,7 @@ struct SceneWalkRow: View {
     private var detail: String {
         let lang = self.settings.uiLang
         return SceneWalkOffer.detail(
-            partner: SceneWalkOffer.partnerName(SceneWalkOffer.partner(of: self.scene), lang: lang),
+            partner: SceneWalkOffer.partnerName(SceneWalkOffer.partner(of: self.scene), in: self.scene, lang: lang),
             minPoints: self.offer.minPoints,
             maxPoints: self.offer.maxPoints,
             lang: lang

@@ -246,7 +246,7 @@ struct StagedPracticeView: View {
                 StageAnswerPaper(
                     scene: self.session.scene,
                     question: ask.question,
-                    speaker: ask.step.phrasing.speaker,
+                    speaker: ask.step.phrasing.speakerLabel(self.language),
                     line: self.turn.line ?? ask.step.phrasing.spoken,
                     said: self.turn.chosen.flatMap { $0.isSpoken ? $0 : nil },
                     opensAtOnce: self.session.neededHelp || self.turn.chosen?.isSpoken != true,
@@ -308,11 +308,13 @@ struct StagedPracticeView: View {
 
 extension StagedPracticeView {
     /// Whose words the box shows. None when it only says what happened.
-    private var tab: LocalizedStringKey? {
-        guard let ask else { return self.session.scene.host.label }
-        let speaker = ask.step.phrasing.speaker.label
+    private var tab: Text? {
+        guard let ask else {
+            return self.session.scene.host?.speakerLabel(self.language) ?? Text(Phrasing.Speaker.clerk.label)
+        }
+        let speaker = ask.step.phrasing.speakerLabel(self.language)
         return switch self.moment {
-        case .door: "這次"
+        case .door: Text("這次")
         case .listening, .told: speaker
         case .acting: self.isRunOut(ask) || self.tray(ask) != nil ? nil : speaker
         case .happening, .paper: self.turn.chosen?.answer == nil ? nil : speaker
@@ -419,7 +421,7 @@ extension StagedPracticeView {
         } doing: {
             HStack(spacing: 12) {
                 self.replay
-                Text(verbatim: ask.question.meaning?.resolved(self.language) ?? "")
+                Text(verbatim: ask.question.meaning(of: self.turn.line)?.resolved(self.language) ?? "")
                     .font(.tujiBody(.strong))
                     .foregroundStyle(.tujiPaper)
                     .fixedSize(horizontal: false, vertical: true)

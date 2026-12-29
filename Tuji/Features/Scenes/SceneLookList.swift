@@ -62,11 +62,9 @@ struct SceneLookList: View {
                 )
                 .font(.tujiH3)
                 .foregroundStyle(.tujiInk)
-                if let meaning = question.meaning {
-                    Text(verbatim: meaning.resolved(self.language))
-                        .font(.tujiBodySm)
-                        .foregroundStyle(.tujiInk2)
-                }
+                Text(verbatim: question.caption(for: question.lookLine).resolved(self.language))
+                    .font(.tujiBodySm)
+                    .foregroundStyle(.tujiInk2)
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
