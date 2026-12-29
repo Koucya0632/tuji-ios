@@ -48,6 +48,8 @@ struct CardWord: Codable, Identifiable, Hashable {
     /// no trustworthy split and the reading falls back to a line of its own.
     let readingSegments: [FuriganaSegment]?
     let targetLanguage: TargetLanguage?
+    /// The picture is for browsing; study must use the server's text cue.
+    let textPromptOnly: Bool?
     /// Pre-generated pronunciation clips keyed by locale ("en-US" / "en-GB" /
     /// "ja-JP"). The server only sends the locales relevant to the active
     /// learning direction; nil when no audio has been generated.
@@ -70,6 +72,7 @@ struct CardWord: Codable, Identifiable, Hashable {
         reading: String? = nil,
         readingSegments: [FuriganaSegment]? = nil,
         targetLanguage: TargetLanguage? = nil,
+        textPromptOnly: Bool? = nil,
         audioUrls: [String: String]? = nil,
         detail: Word? = nil,
         authorHandle: String? = nil
@@ -83,6 +86,7 @@ struct CardWord: Codable, Identifiable, Hashable {
         self.reading = reading
         self.readingSegments = readingSegments
         self.targetLanguage = targetLanguage
+        self.textPromptOnly = textPromptOnly
         self.audioUrls = audioUrls
         self.detail = detail
         self.authorHandle = authorHandle
