@@ -16,6 +16,7 @@ struct AnalyticsTests {
             "atlas_publish_submitted", "atlas_publish_withdrawn",
             "atlas_public_item_viewed", "atlas_public_saved",
             "author_profile_viewed",
+            "scene_practice_start", "scene_practice_complete",
             "scene_walk_done_shown", "scene_walk_done_tapped",
             "scene_walk_detail_shown", "scene_walk_detail_tapped"
         ])
