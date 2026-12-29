@@ -103,7 +103,7 @@
         "en": "温める means to heat up. Say お願いします for yes, or そのままで大丈夫です to take it as it is."
       },
       "wordIds": [
-        "microwave-station"
+        "microwave"
       ]
     },
     {
@@ -275,8 +275,8 @@
         "en": "お箸 are chopsticks and スプーン is a spoon. 何膳 asks how many pairs. You can answer 一膳で for one pair."
       },
       "wordIds": [
-        "disposable-chopsticks-dispenser",
-        "plastic-cutlery-dispenser"
+        "disposable-chopsticks",
+        "spoon"
       ]
     },
     {
