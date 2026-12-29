@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "post-office",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "寄国际包裹时窗口会问的六件事",
     "en": "Six things the counter asks when you send a parcel abroad"
   },
+  "clerk": "post office clerk at the counter",
   "questions": [
     {
       "id": "post-office.destination",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "staff",
           "text": "どちらまでお送りしますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "お届け先はどちらですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "国内ですか、海外ですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "台湾です",
         "audio": "post-office.destination.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お届け先」是收件的地方，「国内」是日本國內，「海外」是國外。說國名加「です」就好。",
@@ -120,7 +121,7 @@
           "role": "first",
           "speaker": "staff",
           "text": "EMSと航空便、どちらになさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -131,7 +132,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "発送方法はいかがなさいますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -142,7 +143,10 @@
           "role": "review",
           "speaker": "staff",
           "text": "航空便と船便がございますが、どうなさいますか？",
-          "voice": "Kore",
+          "readAs": {
+            "船便": "ふなびん"
+          },
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -181,7 +185,7 @@
       "response": {
         "text": "EMSで／航空便で",
         "audio": "post-office.method.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「EMS」最快也最貴，「航空便」是空運，「船便」是海運，便宜但慢。能選哪些方式依目的地與時期不同，以現場說明為準。",
@@ -205,7 +209,7 @@
           "role": "first",
           "speaker": "staff",
           "text": "中身は何ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -216,7 +220,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "中身をお伺いしてもよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -227,7 +231,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "内容品は何でしょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -266,7 +270,7 @@
       "response": {
         "text": "服とお菓子です",
         "audio": "post-office.contents.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「中身」「内容品」是包裹裡的東西。寄國外要寫在單子上，簡單說品項就好，例如「服です」「お菓子です」。",
@@ -292,7 +296,7 @@
           "role": "first",
           "speaker": "staff",
           "text": "電池やスプレー缶は入っていませんか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -303,7 +307,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "リチウム電池などは入っていませんよね？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -314,7 +318,10 @@
           "role": "review",
           "speaker": "staff",
           "text": "危険物は入っていませんか？",
-          "voice": "Kore",
+          "readAs": {
+            "危険物": "きけんぶつ"
+          },
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -353,7 +360,7 @@
       "response": {
         "text": "入っていません",
         "audio": "post-office.batteries.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「電池」是電池，「スプレー缶」是噴霧罐，「危険物」是危險物品。這是否定問句，回「はい」是「對，沒有」，很容易答反，所以直接說「入っていません」。有的話說「入っています」，能不能寄依目的地與規定不同，以現場說明為準。",
@@ -379,7 +386,7 @@
           "role": "first",
           "speaker": "staff",
           "text": "こちらのタブレットで、ラベルの作成をお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -390,7 +397,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "お届け先と中身を、こちらの画面に入力してください",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -401,7 +408,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "送り状は、そちらのタブレットでお作りいただけますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -440,7 +447,7 @@
       "response": {
         "text": "はい",
         "audio": "post-office.label.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ラベル」「送り状」是寄件單，「タブレット」是平板，「作成」「入力」是製作、輸入。寄物品到國外，寄件單要在窗口的平板或「国際郵便マイページ」網站上輸入收件人、地址和內容物，手寫的不收。操作方式依郵局不同，以現場說明為準。",
@@ -466,7 +473,7 @@
           "role": "first",
           "speaker": "staff",
           "text": "お支払いは現金でよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -477,7 +484,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "お支払い方法はいかがなさいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -488,7 +495,7 @@
           "role": "review",
           "speaker": "staff",
           "text": "お支払いは現金ですか、カードですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -527,7 +534,7 @@
       "response": {
         "text": "カードで／現金で",
         "audio": "post-office.payment.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お支払い」是付款。刷卡說「カードで」，付現說「現金で」。能用的付款方式依郵局不同。",
@@ -638,6 +645,9 @@
           {
             "id": "sea",
             "text": "船便で",
+            "readAs": {
+              "船便": "ふなびん"
+            },
             "meaning": {
               "zh-Hant": "用海運",
               "zh-Hans": "用海运",
@@ -1154,20 +1164,12 @@
         "t": "は"
       },
       {
-        "t": "何",
-        "r": "なに",
+        "t": "何ですか",
+        "r": "なんですか",
         "m": {
-          "zh-Hant": "什麼",
-          "zh-Hans": "什么",
-          "en": "what"
-        }
-      },
-      {
-        "t": "ですか",
-        "m": {
-          "zh-Hant": "……嗎",
-          "zh-Hans": "……吗",
-          "en": "is it…?"
+          "zh-Hant": "是什麼",
+          "zh-Hans": "是什么",
+          "en": "what is it?"
         }
       },
       {
@@ -1222,20 +1224,12 @@
         "t": "は"
       },
       {
-        "t": "何",
-        "r": "なに",
+        "t": "何でしょうか",
+        "r": "なんでしょうか",
         "m": {
-          "zh-Hant": "什麼",
-          "zh-Hans": "什么",
-          "en": "what"
-        }
-      },
-      {
-        "t": "でしょうか",
-        "m": {
-          "zh-Hant": "……嗎（更客氣）",
-          "zh-Hans": "……吗（更客气）",
-          "en": "is it…? (more polite)"
+          "zh-Hant": "是什麼（敬語）",
+          "zh-Hans": "是什么（敬语）",
+          "en": "what is it? (polite)"
         }
       },
       {

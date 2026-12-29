@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "izakaya",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "从进门到最后点单会被问的七件事",
     "en": "Seven things you are asked from the door to last orders"
   },
+  "clerk": "izakaya server",
   "questions": [
     {
       "id": "izakaya.reservation",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご予約はされていますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご予約のお客様でしょうか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "本日ご予約はございますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "予約していません／予約しています",
         "audio": "izakaya.reservation.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ご予約」是訂位。沒訂說「予約していません」，有訂就說「予約しています」，再報名字。",
@@ -117,7 +118,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "2時間制となっておりますが、よろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -128,7 +129,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お席2時間でお願いしてます",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -139,7 +140,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "20時までのご利用になりますが、大丈夫ですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -178,7 +179,7 @@
       "response": {
         "text": "はい、大丈夫です",
         "audio": "izakaya.time-limit.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「2時間制」是限時兩小時，「〜までのご利用」是可以坐到幾點，不是要等多久。可以就說「はい、大丈夫です」。",
@@ -201,7 +202,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "飲み放題はご利用ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -212,7 +213,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "飲み放題お付けできますが、いかがなさいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -223,7 +224,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "飲み放題、どうされますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -262,7 +263,7 @@
       "response": {
         "text": "なしで／お願いします",
         "audio": "izakaya.all-you-can-drink.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「飲み放題」是喝到飽，通常有時間限制。價錢和規定依店家不同，有的店要同桌的人一起加。不要就說「なしで」。",
@@ -285,7 +286,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "先にお飲み物からお伺いしてもよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -296,7 +297,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "とりあえず、お飲み物どうされますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -307,7 +308,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "まずドリンクからお願いします",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -346,7 +347,7 @@
       "response": {
         "text": "生ビールで／ウーロン茶で",
         "audio": "izakaya.first-drinks.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "居酒屋多半先點飲料，菜等一下再點。「とりあえず」「まず」是先。不喝酒可以說「ウーロン茶で」。",
@@ -373,7 +374,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちら、お通しです",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -384,7 +385,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お通しになります",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -395,7 +396,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お通し代として、お一人様300円いただいております",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -434,7 +435,7 @@
       "response": {
         "text": "ありがとうございます",
         "audio": "izakaya.otoshi.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お通し」是入座後店家自己送上的小菜，多半會算進帳單，不是招待。金額依店家不同。點頭或說「ありがとうございます」就好。",
@@ -513,7 +514,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お酒のご注文はタブレットからお願いします",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -596,7 +597,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ラストオーダーのお時間ですが、ご注文はよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -607,7 +608,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "そろそろラストオーダーになります",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -618,7 +619,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お飲み物、最後のご注文いかがですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -657,7 +658,7 @@
       "response": {
         "text": "大丈夫です／これをお願いします",
         "audio": "izakaya.last-order.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ラストオーダー」是最後點餐，之後就不能再點，但還不用馬上走。不點說「大丈夫です」，要點就指著菜單說「これをお願いします」。",

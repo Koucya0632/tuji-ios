@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "restaurant",
-  "revision": 4,
+  "revision": 5,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "从入座到结账会被问的七件事",
     "en": "Seven things you are asked from your seat to the bill"
   },
+  "clerk": "restaurant server",
   "questions": [
     {
       "id": "restaurant.food-ticket",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "先に食券をお買い求めください",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -61,7 +62,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "食券機でお願いします",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -89,7 +90,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "あちらの券売機で食券をお願いします",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -168,7 +169,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "何名様ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -179,7 +180,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何名様でしょうか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -190,7 +191,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何名様でいらっしゃいますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -229,7 +230,7 @@
       "response": {
         "text": "二人です",
         "audio": "restaurant.party-size.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「何名様」是問幾位。說人數加「です」，例如「二人です」，也可以直接比手指。",
@@ -252,7 +253,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "店内でお召し上がりですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -263,7 +264,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "こちらでお召し上がりですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -274,7 +275,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お持ち帰りですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -313,7 +314,7 @@
       "response": {
         "text": "店内で／持ち帰りで",
         "audio": "restaurant.eat-in.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お召し上がり」是在這裡吃，「お持ち帰り」是外帶。回「店内で」或「持ち帰りで」就好。",
@@ -336,7 +337,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご注文はお決まりですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -347,7 +348,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご注文お伺いしてもよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -358,7 +359,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご注文はお決まりでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -397,7 +398,7 @@
       "response": {
         "text": "まだです／これをお願いします",
         "audio": "restaurant.ready-to-order.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "店員在問可不可以點餐了。還沒決定說「まだです」，決定了就指著菜單說「これをお願いします」。",
@@ -423,7 +424,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お飲み物はいかがですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -434,7 +435,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お飲み物はいかがなさいますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -445,7 +446,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お飲み物はどうされますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -484,7 +485,7 @@
       "response": {
         "text": "大丈夫です／これで",
         "audio": "restaurant.drink.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お飲み物」是飲料。不用就說「大丈夫です」，要的話指著菜單說「これで」。",
@@ -509,7 +510,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご注文はタブレットでお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -537,7 +538,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "タブレットからご注文ください",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -565,7 +566,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご注文はそちらのタブレットからどうぞ",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -646,7 +647,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お会計はご一緒でよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -657,7 +658,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは別々にされますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -668,7 +669,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お会計ご一緒ですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -707,7 +708,7 @@
       "response": {
         "text": "一緒で／別々で",
         "audio": "restaurant.split-bill.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ご一緒」是一起，「別々」是分開。回「一緒で」或「別々で」。",

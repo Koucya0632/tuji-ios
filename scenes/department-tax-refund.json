@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "department-tax-refund",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "退税柜台会被问的七件事",
     "en": "Seven things the tax refund counter asks you"
   },
+  "clerk": "department store tax refund clerk at the counter",
   "questions": [
     {
       "id": "department-tax-refund.queue-ticket",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "番号札をお取りになって、お待ちください",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "こちらで番号札をお取りください",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "番号でお呼びしますので、少々お待ちください",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "わかりました",
         "audio": "department-tax-refund.queue-ticket.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「番号札」是號碼牌，「お呼びします」是會叫你的號碼。取了號碼牌，叫到再過去。",
@@ -121,7 +122,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "パスポートをお願いします",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -132,7 +133,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートを拝見します",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -143,7 +144,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートのご提示をお願いいたします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -182,7 +183,7 @@
       "response": {
         "text": "はい、どうぞ",
         "audio": "department-tax-refund.passport.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「拝見します」「ご提示」都是請你拿給他看。遞出護照說「はい、どうぞ」。要哪些證件依店家／規定不同，以現場說明為準。",
@@ -208,7 +209,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "本日のレシートとお品物をお願いします",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -219,7 +220,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "レシートはすべてお持ちですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -230,7 +231,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お買い上げのレシートを拝見できますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -269,7 +270,7 @@
       "response": {
         "text": "はい、これです",
         "audio": "department-tax-refund.receipts.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「レシート」是收據，「お品物」是買的商品，有時也要一起看。把今天的收據都拿出來說「はい、これです」。要看哪些東西依店家／規定不同，以現場說明為準。",
@@ -295,7 +296,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご出国はいつのご予定ですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -306,7 +307,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "日本を出られるのはいつですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -317,7 +318,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "出国予定日を教えていただけますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -356,7 +357,7 @@
       "response": {
         "text": "十五日です",
         "audio": "department-tax-refund.departure-date.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「出国」是離開日本，「入国」是入境，兩個很像，要聽清楚。回日期就好，例如「十五日です」。會不會問依店家／規定不同，以現場說明為準。",
@@ -380,7 +381,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらの画面でお選びください",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -444,7 +445,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご返金はクレジットカードでよろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -537,7 +538,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "返金手数料がかかりますが、よろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -548,7 +549,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "手数料を差し引いてのご返金になります",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -559,7 +560,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "手数料はご返金額から引かせていただきます",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -598,7 +599,7 @@
       "response": {
         "text": "大丈夫です",
         "audio": "department-tax-refund.fee.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「手数料」是手續費，「差し引いて」「引かせていただきます」是從退款裡扣掉。可以就說「大丈夫です」。有沒有手續費、扣多少，依店家／規定不同，以現場說明為準。",
@@ -622,7 +623,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご出国の際、空港の税関で確認を受けてください",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -633,7 +634,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "出国時に税関でパスポートをお見せください",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -644,7 +645,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "税関の確認後にご返金となります",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -683,7 +684,7 @@
       "response": {
         "text": "わかりました",
         "audio": "department-tax-refund.customs.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「税関」是海關，「出国の際」是出境的時候。新制要等海關確認後才退款，出境時記得去辦。要準備什麼、在哪裡辦，依店家／規定不同，以現場說明為準。",

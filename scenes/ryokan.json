@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "ryokan",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "仲居带你进房时会问的六件事",
     "en": "Six things the attendant asks when showing you to your room"
   },
+  "clerk": "ryokan room attendant",
   "questions": [
     {
       "id": "ryokan.dinner-time",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご夕食は何時になさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お夕食、6時と7時半、どちらがよろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "夕食のお時間はいかがいたしましょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "6時でお願いします",
         "audio": "ryokan.dinner-time.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「夕食」「お夕食」是晚餐。有時會給兩個時段讓你選，說「〇時でお願いします」。能選的時段依旅館不同。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "苦手なものやアレルギーはございますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "召し上がれないものはございませんか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +142,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "食物アレルギーなどはございますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +181,7 @@
       "response": {
         "text": "ありません／エビが食べられません",
         "audio": "ryokan.allergies.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「苦手なもの」是不喜歡或不能吃的東西，「アレルギー」是過敏。「召し上がれないものはございませんか」是否定問句，回「はい」可能被聽成「對，沒有」，所以直接說內容：沒有說「ありません」，有就說「〇〇が食べられません」。嚴重過敏請在訂房時就用文字告知，能不能對應依旅館不同，以現場說明為準。",
@@ -204,7 +205,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご朝食は何時がよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -215,7 +216,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "朝食、7時から8時半の間で、何時になさいますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -226,7 +227,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "朝ごはんは何時にご用意しましょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -274,7 +275,7 @@
       "response": {
         "text": "8時でお願いします",
         "audio": "ryokan.breakfast-time.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「朝食」「朝ごはん」是早餐。說「〇時でお願いします」。早餐可能在房間吃，也可能在餐廳，地點會接著說明。",
@@ -297,7 +298,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "浴衣のサイズはこちらで大丈夫ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -308,7 +309,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "浴衣のサイズ、大丈夫そうですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -319,7 +320,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "浴衣は大きいサイズもございますが、いかがですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -358,7 +359,7 @@
       "response": {
         "text": "大丈夫です／大きいのをお願いします",
         "audio": "ryokan.yukata-size.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「浴衣」是館內穿的棉質和服，「サイズ」是尺寸。合身說「大丈夫です」，太小說「大きいのをお願いします」。天冷時館內也會準備外套「羽織」。",
@@ -384,7 +385,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "貸切風呂はご利用になりますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -395,7 +396,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "貸切風呂、ご予約お取りしましょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -406,7 +407,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "貸切風呂のご予約はいかがなさいますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -445,7 +446,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "ryokan.private-bath.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「貸切風呂」是可以包下來自己用的浴池，通常要預約時段，有的館要另外付費，也有館叫「家族風呂」。大浴場的時間和男女交換會另外說明。",
@@ -471,7 +472,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お食事の間にお布団を敷いてもよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -482,7 +483,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お夕食中に、お布団敷かせていただきますね",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -493,7 +494,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お布団はお食事の間にご用意してよろしいでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -532,7 +533,7 @@
       "response": {
         "text": "お願いします",
         "audio": "ryokan.futon.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お布団を敷く」是鋪床。住和室時，仲居常在你吃晚餐時進房鋪好棉被。可以的話說「お願いします」。",

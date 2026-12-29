@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "electronics-store",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "家电卖场结账会被问的六件事",
     "en": "Six things you are asked at an electronics store checkout"
   },
+  "clerk": "electronics store clerk at the register",
   "questions": [
     {
       "id": "electronics-store.point-card",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ポイントカードはお持ちですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "当店のポイントカードはございますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ポイントカードのご提示はございますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "持っていません",
         "audio": "electronics-store.point-card.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お持ちですか」「ございますか」是問你有沒有。沒有就說「持っていません」。如果問「お作りしましょうか」，是要幫你辦新卡，不用就說「大丈夫です」。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "免税のお手続きはされますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "パスポートはお持ちですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +142,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "海外のお客様でしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +181,7 @@
       "response": {
         "text": "お願いします",
         "audio": "electronics-store.tax-free.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「免税のお手続き」是辦免稅。問「パスポート」或「海外のお客様」，也是在確認你能不能辦。2026 年 11 月起改成先付含稅價，出境時經海關確認後再退稅。細節依店家／規定不同，以現場說明為準。",
@@ -206,7 +207,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちら日本国内専用ですが、よろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -217,7 +218,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "海外でお使いになりますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -228,7 +229,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "海外ですと電圧が違いますが、大丈夫ですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -267,7 +268,7 @@
       "response": {
         "text": "大丈夫です／海外用はありますか？",
         "audio": "electronics-store.overseas-use.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「国内専用」是只在日本用，「電圧」是電壓。日本家用電是 100V，插頭也可能不同。買前看清楚商品標示，不確定就問「海外用はありますか？」。能不能在國外用依商品不同，以現場說明為準。",
@@ -295,7 +296,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "長期保証はお付けしますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -306,7 +307,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "延長保証にご加入されますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -317,7 +318,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "保証を5年に延長できますが、いかがなさいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -356,7 +357,7 @@
       "response": {
         "text": "大丈夫です",
         "audio": "electronics-store.warranty.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「保証」是保固，「長期」「延長」是延長保固，有的要另外付費。不用就說「大丈夫です」。保固在日本以外能不能用，依店家／規定不同，以現場說明為準。",
@@ -380,7 +381,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払い方法をお選びください",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": {
@@ -444,7 +445,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いはどうなさいますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -513,7 +514,7 @@
       "response": {
         "text": "カードで",
         "audio": "electronics-store.payment.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「クレジット」是信用卡，「ポイント利用」「ポイント払い」是用點數折抵，「QRコード決済」「スマホ決済」是手機條碼支付。店員開口問的話，說「カードで」就好。",
@@ -536,7 +537,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "箱はお持ち帰りになりますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -547,7 +548,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "外箱、こちらで処分しましょうか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -558,7 +559,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "箱から出してお渡ししましょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -597,7 +598,7 @@
       "response": {
         "text": "持って帰ります／処分をお願いします",
         "audio": "electronics-store.box.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「箱」「外箱」是商品的外盒，「処分」是幫你丟掉。要帶走說「持って帰ります」，不要了說「処分をお願いします」。",

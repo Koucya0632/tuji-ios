@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "clothing-store",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "从试穿到结账会被问的七件事",
     "en": "Seven things you are asked from fitting room to checkout"
   },
+  "clerk": "clothing store clerk",
   "questions": [
     {
       "id": "clothing-store.looking",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "何かお探しですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何かお探しでしたら、お声がけください",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お探しのものはございますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "見ているだけです",
         "audio": "clothing-store.looking.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お探し」是在找東西，「お声がけください」是需要的話叫他。只是看看就說「見ているだけです」。",
@@ -119,7 +120,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "何点お持ちですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +131,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お品物、何点でしょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +142,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何点ご試着されますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +181,7 @@
       "response": {
         "text": "三点です",
         "audio": "clothing-store.item-count.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "進試衣間前店員會先數件數。「何点」是幾件，「ご試着」是試穿。回「三点です」，或直接比手指。",
@@ -205,7 +206,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "靴を脱いでお上がりください",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -216,7 +217,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "靴はこちらでお脱ぎください",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -227,7 +228,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お履き物はそのままこちらに",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -266,7 +267,7 @@
       "response": {
         "text": "はい",
         "audio": "clothing-store.shoes.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "日本的試衣間多半要脫鞋才能進去。「靴」「お履き物」是鞋子，「脱いで」是脫掉。把鞋留在外面再進去。",
@@ -289,7 +290,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "サイズはいかがですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -300,7 +301,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お客様、いかがでしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -311,7 +312,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "サイズ感、大丈夫そうですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -350,7 +351,7 @@
       "response": {
         "text": "ちょうどいいです／ちょっと小さいです",
         "audio": "clothing-store.fit.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「サイズ」「サイズ感」是問合不合身。剛好說「ちょうどいいです」，太小說「ちょっと小さいです」，太大說「ちょっと大きいです」。",
@@ -375,7 +376,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご自宅用でよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -386,7 +387,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "プレゼント用ですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -397,7 +398,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご贈答用でしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -436,7 +437,7 @@
       "response": {
         "text": "自宅用で／プレゼントで",
         "audio": "clothing-store.gift.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ご自宅用」是自己用，「プレゼント用」「ご贈答用」是送人。送人的話，店員可能會幫你包裝。",
@@ -459,7 +460,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ショップ袋はご利用ですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -470,7 +471,10 @@
           "role": "review",
           "speaker": "clerk",
           "text": "袋、お付けしますか？",
-          "voice": "Charon",
+          "readAs": {
+            "袋": "ふくろ"
+          },
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -481,7 +485,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "袋は有料ですが、いかがなさいますか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -520,7 +524,7 @@
       "response": {
         "text": "大丈夫です／お願いします",
         "audio": "clothing-store.bag.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ショップ袋」是店家的袋子，「有料」是要另外付費。不用說「大丈夫です」，要的話說「お願いします」。",
@@ -543,7 +547,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お支払い回数は一括でよろしいですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -554,7 +558,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "一括払いでよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -565,7 +569,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お支払いは一回でよろしいでしょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -604,7 +608,7 @@
       "response": {
         "text": "はい、一括で",
         "audio": "clothing-store.lump-sum.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "在日本刷信用卡時，店員常問分幾次付。「一括」「一回」是一次付清，跟「一緒」（一起）不一樣。用國外的卡，回「はい、一括で」就好。",

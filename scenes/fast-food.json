@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "fast-food",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "点快餐时会被问的七件事",
     "en": "Seven things you are asked when ordering fast food"
   },
+  "clerk": "fast food restaurant clerk at the counter",
   "questions": [
     {
       "id": "fast-food.eat-in",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらでお召し上がりですか、お持ち帰りですか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "店内ご利用でよろしいですか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "テイクアウトでよろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -94,7 +95,7 @@
       "response": {
         "text": "店内で／持ち帰りで",
         "audio": "fast-food.eat-in.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「こちらで」「店内」是在店裡吃，「お持ち帰り」「テイクアウト」是外帶。回「店内で」或「持ち帰りで」。",
@@ -117,7 +118,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "セットになさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -128,7 +129,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "セットでよろしいですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -139,7 +140,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "プラス300円でセットにできますが、いかがですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -178,7 +179,7 @@
       "response": {
         "text": "セットで／単品で",
         "audio": "fast-food.set-or-single.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「セット」是套餐，會附薯條和飲料；「単品」是只點那一樣。加多少錢依店家不同。",
@@ -201,7 +202,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "セットのお飲み物はどれになさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -212,7 +213,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ドリンクはどうなさいますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -223,7 +224,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ドリンクはこちらからお選びください",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -262,7 +263,7 @@
       "response": {
         "text": "コーラで／これで",
         "audio": "fast-food.set-drink.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お飲み物」「ドリンク」都是飲料。說飲料名加「で」，或指著菜單說「これで」。",
@@ -287,7 +288,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ポテトとドリンクのサイズはいかがなさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -298,7 +299,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "セットはMでよろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -309,7 +310,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "Lサイズに変更もできますが、いかがですか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -347,8 +348,11 @@
       ],
       "response": {
         "text": "Mで",
+        "readAs": {
+          "M": "エム"
+        },
         "audio": "fast-food.size.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「サイズ」是大小，S、M、L 照字母唸。「Lサイズに変更」是問要不要加錢換大的，不用就說「Mのままで」。",
@@ -371,7 +375,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ナゲットのソースはどちらになさいますか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -382,7 +386,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ソース、バーベキューとマスタードどちらにしますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -393,7 +397,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ソースは何になさいますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -432,7 +436,7 @@
       "response": {
         "text": "バーベキューで／これで",
         "audio": "fast-food.nugget-sauce.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「ソース」是沾醬，點雞塊才會問。醬料種類依店家不同，聽不出來就指著菜單說「これで」。",
@@ -457,7 +461,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "番号でお呼びしますので、横でお待ちください",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -468,7 +472,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お呼びしますので、横でお待ちください",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -479,7 +483,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "レシートの番号でお呼びしますので、少々お待ちください",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -518,7 +522,7 @@
       "response": {
         "text": "はい",
         "audio": "fast-food.wait-for-number.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「番号でお呼びします」是會叫收據上的號碼，「横で」是在旁邊。收好收據，聽到號碼再去拿。",
@@ -607,7 +611,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "あちらのタッチパネルでご注文ください",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -889,6 +893,9 @@
           {
             "id": "m",
             "text": "Mで",
+            "readAs": {
+              "M": "エム"
+            },
             "meaning": {
               "zh-Hant": "M 尺寸",
               "zh-Hans": "M 号",
@@ -909,6 +916,9 @@
           {
             "id": "m",
             "text": "Mで",
+            "readAs": {
+              "M": "エム"
+            },
             "meaning": {
               "zh-Hant": "M 尺寸",
               "zh-Hans": "M 号",
@@ -924,6 +934,9 @@
           {
             "id": "l",
             "text": "Lで",
+            "readAs": {
+              "L": "エル"
+            },
             "meaning": {
               "zh-Hant": "L 尺寸",
               "zh-Hans": "L 号",

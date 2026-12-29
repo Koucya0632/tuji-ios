@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "hotel-check-out",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "退房时前台会问的五件事",
     "en": "Five things the front desk asks at check-out"
   },
+  "clerk": "hotel front desk clerk",
   "questions": [
     {
       "id": "hotel-check-out.room-number",
@@ -33,7 +34,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お部屋番号をお願いします",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -44,7 +45,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "何号室でしょうか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -55,7 +56,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お部屋番号、伺ってもよろしいですか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -93,8 +94,11 @@
       ],
       "response": {
         "text": "805です",
+        "readAs": {
+          "805": "はっぴゃくご"
+        },
         "audio": "hotel-check-out.room-number.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お部屋番号」「何号室」都是問房號。說號碼加「です」，例如「805です」，或直接把鑰匙交給櫃台。",
@@ -119,7 +123,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "冷蔵庫のご利用はございましたか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -130,7 +134,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "冷蔵庫の中のもの、ご利用ありましたか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -141,7 +145,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ミニバーはご利用になりましたか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -180,7 +184,7 @@
       "response": {
         "text": "使っていません",
         "audio": "hotel-check-out.fridge.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「冷蔵庫」是冰箱，「ミニバー」是房間裡要付費的飲料。沒拿就說「使っていません」，拿了就說拿了什麼。",
@@ -205,7 +209,10 @@
           "role": "first",
           "speaker": "clerk",
           "text": "領収書はご入用ですか？",
-          "voice": "Aoede",
+          "readAs": {
+            "入用": "いりよう"
+          },
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -216,7 +223,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "領収書、お出ししますか？",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -227,7 +234,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "領収書はご必要でしょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -266,7 +273,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "hotel-check-out.receipt.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「領収書」是正式收據，跟收銀機印的「レシート」不同，要報帳通常拿領収書。「ご入用」「ご必要」都是需不需要。",
@@ -291,7 +298,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "領収書の宛名はいかがいたしましょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -302,7 +309,10 @@
           "role": "review",
           "speaker": "clerk",
           "text": "宛名はどうされますか？",
-          "voice": "Puck",
+          "readAs": {
+            "宛名": "あてな"
+          },
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -313,7 +323,10 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お宛名、上様でよろしいですか？",
-          "voice": "Charon",
+          "readAs": {
+            "宛名": "あてな"
+          },
+          "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -352,7 +365,7 @@
       "response": {
         "text": "上様で大丈夫です",
         "audio": "hotel-check-out.receipt-name.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「宛名」是收據上的抬頭。不需要寫名字就說「上様で大丈夫です」，「上様」是不寫名字時的通用抬頭。要寫公司名的話，把名稱寫給櫃台看最清楚。",
@@ -377,7 +390,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お荷物はお預かりしましょうか？",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -388,7 +401,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お荷物、お預かりもできますが",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -399,7 +412,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お出かけの間、お荷物をお預かりしましょうか？",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -438,7 +451,7 @@
       "response": {
         "text": "お願いします／大丈夫です",
         "audio": "hotel-check-out.luggage.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「お預かり」是幫你保管。退房後還想出去逛，可以把行李寄放在櫃台，通常會拿到一張號碼牌，回來時出示。",
@@ -485,6 +498,9 @@
           {
             "id": "805",
             "text": "805です",
+            "readAs": {
+              "805": "はっぴゃくご"
+            },
             "meaning": {
               "zh-Hant": "805 號房",
               "zh-Hans": "805 号房",
@@ -565,6 +581,9 @@
           {
             "id": "805",
             "text": "805です",
+            "readAs": {
+              "805": "はっぴゃくご"
+            },
             "meaning": {
               "zh-Hant": "805 號房",
               "zh-Hans": "805 号房",

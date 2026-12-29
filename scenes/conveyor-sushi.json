@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "conveyor-sushi",
-  "revision": 1,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
@@ -18,6 +18,7 @@
     "zh-Hans": "从取号到结账会遇到的六件事",
     "en": "Six things you meet from the ticket machine to the bill"
   },
+  "clerk": "conveyor belt sushi restaurant server",
   "questions": [
     {
       "id": "conveyor-sushi.reception",
@@ -97,7 +98,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "受付機で発券をお願いします",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -192,7 +193,7 @@
           "role": "first",
           "speaker": "register",
           "text": "受付番号25番でお待ちのお客様、5番テーブルへどうぞ",
-          "voice": "Leda",
+          "voice": "advisor-5",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -203,7 +204,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "25番のお客様、いらっしゃいますか？",
-          "voice": "Puck",
+          "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -214,7 +215,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "25番でお待ちのお客様、ご案内いたします",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -253,7 +254,7 @@
       "response": {
         "text": "はい",
         "audio": "conveyor-sushi.number-called.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「〜番でお待ちのお客様」是在叫號碼，對一下號碼紙。「番」是號碼，「分」才是分鐘。叫到就舉手說「はい」。",
@@ -278,7 +279,7 @@
           "role": "first",
           "speaker": "clerk",
           "text": "お茶はセルフサービスになっております",
-          "voice": "Aoede",
+          "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -289,7 +290,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お茶はセルフでお願いします",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -300,7 +301,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "粉茶とお湯はお席にございますので、ご自由にどうぞ",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -339,7 +340,7 @@
       "response": {
         "text": "はい",
         "audio": "conveyor-sushi.self-serve-tea.response.mp3",
-        "voice": "Orus"
+        "voice": "advisor-10"
       },
       "explanation": {
         "zh-Hant": "「セルフ」是自己來。桌上通常有粉茶和熱水出水口，杯子放好再按，小心燙。做法依店家不同。",
@@ -428,7 +429,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご注文はタッチパネルからどうぞ",
-          "voice": "Charon",
+          "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
           "screen": {
@@ -523,7 +524,7 @@
           "role": "first",
           "speaker": "register",
           "text": "ご注文の商品が到着します",
-          "voice": "Leda",
+          "voice": "advisor-5",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -534,7 +535,7 @@
           "role": "review",
           "speaker": "register",
           "text": "まもなく到着します。お皿をお取りください",
-          "voice": "Leda",
+          "voice": "advisor-5",
           "speed": "fast",
           "ambience": true,
           "screen": null,
@@ -545,7 +546,7 @@
           "role": "review",
           "speaker": "register",
           "text": "ご注文の商品が届きました。お取りください",
-          "voice": "Leda",
+          "voice": "advisor-5",
           "speed": "normal",
           "ambience": false,
           "screen": null,
@@ -665,7 +666,7 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お会計の際は、タッチパネルのボタンを押してください",
-          "voice": "Kore",
+          "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,
           "screen": {
