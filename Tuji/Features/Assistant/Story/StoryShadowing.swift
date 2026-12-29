@@ -14,6 +14,7 @@ struct ShadowingButton: View {
     let target: String
     let language: TargetLanguage
     var size: CGFloat = 28
+    var fill: Color = .tujiPaper
     var speech: SpeechService = .shared
 
     private var active: Bool {
@@ -31,7 +32,7 @@ struct ShadowingButton: View {
             }
         } label: {
             ZStack {
-                Rectangle().fill(self.active ? .tujiCurrent : .tujiPaper)
+                Rectangle().fill(self.active ? .tujiCurrent : self.fill)
                 Image(systemName: self.active ? "stop.fill" : "mic.fill")
                     .font(.tujiIcon(self.size * 0.38, weight: .semibold))
                     .foregroundStyle(.tujiInk)

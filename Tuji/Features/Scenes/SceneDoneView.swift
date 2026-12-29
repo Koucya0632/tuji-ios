@@ -1,211 +1,230 @@
-// 練完: how many 問句 were understood the first time, each one to hear again,
-// a way to go over only the missed ones, when the review is, and for a non-member the 永久會員 offer with only what it
-// already gives
-// (場面練習方案 §3: no scene that is not out yet).
+// 完成頁: how the visit went, on paper laid on the same counter, with Moira
+// saying goodbye behind it. The ones missed come first; the rest are folded
+// away. Under them, where to go next: 走一遍, and for a non-member the 永久會員
+// offer with only what it already gives (場面練習方案 §3: no scene that is not
+// out yet).
 
 import SwiftUI
 
-struct SceneDoneView: View {
+/// The paper on the counter.
+struct SceneDonePaper: View {
     let scene: PracticeScene
     let summary: ScenePracticeSession.Summary
-    /// Go over the missed 問句 now.
-    let onRetry: () -> Void
 
     @Environment(SettingsStore.self) private var settings
-    @Environment(TabNavigator.self) private var navigator
     @Environment(\.presentPaywall) private var presentPaywall
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var showsAll = false
+
+    private typealias Result = ScenePracticeSession.QuestionResult
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("場面練習")
-                            .font(.tujiLabel)
-                            .tracking(1)
-                            .foregroundStyle(.tujiInk2)
-                        Text("\(self.scene.title.resolved(self.language))練完了")
-                            .font(.tujiH2)
-                            .foregroundStyle(.tujiInk)
-                    }
-                    .padding(.top, Space.s4)
-                    if let score = self.summary.score {
-                        self.scoreLine(score).padding(.top, Space.s3)
-                    } else {
-                        let flags = self.scene.practised(in: SceneProgressStore.shared.book)
-                        HStack(spacing: Space.s3) {
-                            SceneSegments(practised: flags)
-                            Text(verbatim: "\(flags.count(where: \.self)) / \(flags.count)")
-                                .font(.tujiBodySm(.strong))
-                                .foregroundStyle(.tujiAccumulation)
-                        }
-                        .padding(.top, Space.s3)
-                    }
-                    self.results.padding(.top, Space.s3)
-                    if LiveEffectiveEntitlement.shared.tier == .free {
-                        self.memberOffer.padding(.top, 12)
-                    }
-                    SceneWalkSlot(scene: self.scene, page: .done).padding(.top, Space.s3)
+        let results = self.summary.results
+        let again = results.filter(\.needsAnotherLook)
+        // Nothing to fold with only one, or when all of them need another look.
+        let folds = results.count > 1 && again.count < results.count
+        StagePaper {
+            VStack(alignment: .leading, spacing: 0) {
+                self.heading
+                ForEach(folds && !self.showsAll ? again : results) { result in
+                    StagePaperRule()
+                    self.row(result)
                 }
-                .padding(.horizontal, Space.s4)
-                .padding(.bottom, Space.s4)
-            }
-            VStack(spacing: Space.s1) {
-                let missed = self.summary.results.count(where: \.canRetry)
-                if missed > 0 {
-                    self.mainButton("只練沒聽懂的 \(missed) 句", action: self.onRetry)
-                    HStack(spacing: 0) {
-                        self.textButton("進店前看一眼") { self.dismiss() }
-                        self.textButton("完成") { self.navigator.popToRoot() }
-                    }
-                } else {
-                    self.textButton("進店前看一眼") { self.dismiss() }
-                    self.mainButton("完成") { self.navigator.popToRoot() }
+                if folds {
+                    StagePaperFold(title: "看全部 \(results.count) 句", isOpen: self.showsAll, toggle: self.toggleAll)
                 }
+                SceneWalkSlot(scene: self.scene, page: .done)
+                    // The band runs to the paper's edges.
+                    .padding(.horizontal, 1.5 - Space.s3)
+                if LiveEffectiveEntitlement.shared.tier == .free { self.memberOffer }
             }
-            .padding(.horizontal, Space.s4)
-            .padding(.bottom, Space.s3)
         }
-        .background(.tujiPaper)
     }
 
     private var language: UILanguage {
         self.settings.current.uiLanguage
     }
 
-    private func mainButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
+    private func toggleAll() {
+        withAnimation(Motion.ease(Motion.d2, reduceMotion: self.reduceMotion)) { self.showsAll.toggle() }
+    }
+
+    // MARK: - How it went
+
+    private var heading: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            self.score
                 .font(.tujiH3)
                 .foregroundStyle(.tujiInk)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Space.s3)
-                .background(.tujiCurrent)
-                .contentShape(.rect)
+                .accessibilityAddTraits(.isHeader)
+            if let standing = self.standing {
+                standing
+                    .font(.tujiBodySm)
+                    .foregroundStyle(.tujiInk2)
+            }
         }
-        .buttonStyle(.plain)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.bottom, 10)
     }
 
-    private func textButton(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.tujiLabel)
-                .underline()
-                .foregroundStyle(.tujiInk2)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .contentShape(.rect)
+    private var score: Text {
+        guard let score = self.summary.score else {
+            return Text("\(self.scene.title.resolved(self.language))練完了")
         }
-        .buttonStyle(.plain)
+        let isAll = score.understood == score.total
+        if self.isOne {
+            return Text(!isAll ? "這一句再練一次" : self.summary.isRetry ? "這一句現在對了" : "這一句第一次就對了")
+        }
+        return switch (self.summary.isRetry, isAll) {
+        case (false, true): Text("\(score.total) 句第一次就全對")
+        case (false, false): Text("\(score.total) 句裡有 \(score.understood) 句第一次就對")
+        case (true, true): Text("\(score.total) 句現在全對了")
+        case (true, false): Text("\(score.total) 句裡有 \(score.understood) 句現在對了")
+        }
     }
 
-    private func scoreLine(_ score: SceneScore) -> some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
-            HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
-                Text(verbatim: "\(score.understood)")
-                    .font(.scene(56))
-                    .foregroundStyle(.tujiAccumulation)
-                Text(self.summary.isRetry ? "句，現在聽懂了" : "句，第一次就聽懂")
-                    .font(.tujiH3)
-                    .foregroundStyle(.tujiInk)
+    /// When they come back, and how it went last time.
+    private var standing: Text? {
+        // One line has no tally to set beside the last one.
+        let last = self.isOne ? nil : self.summary.before.map { Text("上次對了 \($0) 句") }
+        guard let next = self.next else { return last }
+        return last.map { next + Text(verbatim: " · ") + $0 } ?? next
+    }
+
+    private var isOne: Bool {
+        self.summary.results.count == 1
+    }
+
+    private var next: Text? {
+        if self.summary.dueTomorrow > 0 {
+            return self.isOne ? Text("明天複習") : Text("\(self.summary.dueTomorrow) 句明天再複習")
+        }
+        return switch self.summary.status {
+        case let .reviewLater(due): Text(due.reviewLabel())
+        case .complete: Text("複習完了")
+        case .notStarted, .inProgress, .reviewDue: nil
+        }
+    }
+
+    // MARK: - One 問句
+
+    /// What was said, what it asks, how it went, and the line to hear again.
+    private func row(_ result: Result) -> some View {
+        // In very large type it would leave the line no room beside it.
+        let isUnder = self.typeSize.isAccessibilitySize
+        return HStack(spacing: Space.s2) {
+            HStack(spacing: Space.s2) {
+                VStack(alignment: .leading, spacing: 0) {
+                    // A screen with nothing said over it goes by what is on it.
+                    Text(verbatim: result.line?.text ?? result.question.firstPhrasing?.screen?.heading ?? "")
+                        .font(.tujiBodySm(.strong))
+                        .foregroundStyle(.tujiInk)
+                    Text(verbatim: result.question.caption(for: result.line).resolved(self.language))
+                        .font(.scene(13, bold: false))
+                        .foregroundStyle(.tujiInk2)
+                    if isUnder { self.mark(result) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if !isUnder { self.mark(result) }
             }
             .accessibilityElement(children: .combine)
-            SceneSegments(practised: (0..<score.total).map { $0 < score.understood }, height: 8)
-            Group {
-                if let before = self.summary.before {
-                    Text("共 \(score.total) 句，上次聽懂 \(before) 句")
-                } else {
-                    Text("共 \(score.total) 句")
-                }
+            if let line = result.line {
+                ScenePlayButton(label: "播放") { SceneAudio.play(line, in: self.scene) }
+            } else {
+                Color.clear.frame(width: 44, height: 44)
             }
-            .font(.tujiBodySm)
-            .foregroundStyle(.tujiInk2)
         }
+        .padding(.vertical, Space.s1)
     }
 
-    /// One 問句 to hear again: what was said, what it asks, how it went.
-    private func row(_ result: ScenePracticeSession.QuestionResult) -> some View {
-        Button {
-            if let line = result.line { SceneAudio.play(line, in: self.scene) }
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: result.line == nil ? "rectangle.portrait" : "speaker.wave.2.fill")
-                    .font(.tujiIcon(17, weight: .semibold))
-                    .foregroundStyle(.tujiInk)
-                    .frame(width: 44, height: 44)
-                    .background(result.needsAnotherLook ? .tujiCurrent : .tujiAccumulationSoft)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    if let line = result.line {
-                        Text(verbatim: line.text).font(.tujiBody(.strong)).foregroundStyle(.tujiInk)
-                    }
-                    if let meaning = result.question.meaning {
-                        Text(verbatim: meaning.resolved(self.language)).font(.tujiBodySm).foregroundStyle(.tujiInk2)
-                    }
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: Space.s2)
-                Text(self.standing(result))
-                    .font(.tujiLabel)
-                    .foregroundStyle(
-                        result.wrongTries > 0 ? .tujiAlert : result.usedHint ? .tujiInk2 : .tujiAccumulation
-                    )
-                    .fixedSize()
-            }
-            .padding(.vertical, Space.s2)
-            .frame(minHeight: 60)
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .disabled(result.line == nil)
+    private func mark(_ result: Result) -> some View {
+        Text(self.standing(result))
+            .font(.tujiLabel)
+            .foregroundStyle(
+                result.wrongTries > 0 ? .tujiAlertDeep : result.usedHint ? .tujiInk2 : .tujiAccumulationDeep
+            )
+            .fixedSize()
     }
 
-    private func standing(_ result: ScenePracticeSession.QuestionResult) -> LocalizedStringKey {
+    private func standing(_ result: Result) -> LocalizedStringKey {
         let listening = result.question.kind == .listening
         if result.wrongTries > 0 { return listening ? "沒聽懂" : "答錯 \(result.wrongTries) 次" }
         if result.usedHint { return "用了提示" }
         return listening ? "聽懂了" : "做對了"
     }
 
-    private var results: some View {
+    // MARK: - 永久會員
+
+    private var memberOffer: some View {
         VStack(spacing: 0) {
-            Rectangle().fill(.tujiRule).frame(height: 1)
-            ForEach(self.summary.results) { result in
-                self.row(result)
-                Rectangle().fill(.tujiRule).frame(height: 1)
-            }
-            let back = self.summary.results.count(where: \.comesBack)
-            if back > 0 {
-                Text("\(back) 句明天再複習")
-                    .font(.tujiLabel)
-                    .foregroundStyle(.tujiInk2)
+            StagePaperRule()
+            Button { self.presentPaywall() } label: {
+                HStack(spacing: Space.s2) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("看永久會員方案")
+                            .font(.tujiBodySm(.strong))
+                            .foregroundStyle(.tujiInk)
+                        Text("全部官方主題都能學，例如旅遊組合裡的餐廳、溫泉旅館、交通工具。另外有自製圖鑑和點數。")
+                            .font(.scene(13, bold: false))
+                            .foregroundStyle(.tujiInk2)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, Space.s2)
+                    Image(systemName: "chevron.right")
+                        .font(.tujiIcon(13, weight: .bold))
+                        .foregroundStyle(.tujiInk)
+                }
+                .padding(.vertical, 10)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+}
+
+/// The box under it: the goodbye, and what to do now.
+struct SceneDoneWords: View {
+    let scene: PracticeScene
+    let summary: ScenePracticeSession.Summary
+    /// Go over the missed 問句 now.
+    let onRetry: () -> Void
+    let onDone: () -> Void
+
+    var body: some View {
+        let missed = self.summary.results.count(where: \.canRetry)
+        let meaning = tujiLocalized("謝謝您。")
+        StageRows {
+            StageSaid(text: self.goodbye, meaning: meaning == self.goodbye ? nil : meaning)
+        } doing: {
+            EmptyView()
+        } why: {
+            Spacer(minLength: 0)
+            if missed > 0 {
+                HStack(spacing: Space.s2) {
+                    StageAside(title: Text("完成"), action: self.onDone)
+                    StageGo(title: Text("只練沒聽懂的 \(missed) 句"), action: self.onRetry)
+                }
+            } else {
+                StageGo(title: Text("完成"), action: self.onDone)
             }
         }
     }
 
-    private var memberOffer: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("永久會員")
-                .font(.tujiLabel)
-                .tracking(1)
-                .foregroundStyle(.tujiInk2)
-            Text("全部官方主題都能學，例如旅遊組合裡的餐廳、溫泉旅館、交通工具。另外有自製圖鑑和點數。")
-                .font(.tujiBodySm)
-                .foregroundStyle(.tujiInk)
-                .fixedSize(horizontal: false, vertical: true)
-            Button { self.presentPaywall() } label: {
-                Text("看永久會員方案")
-                    .font(.tujiBody(.strong))
-                    .foregroundStyle(.tujiPaper)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(.tujiInk)
-                    .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
+    private var goodbye: String {
+        switch self.scene.destination {
+        case .japan: "ありがとうございました。"
+        case .australia: "Thank you."
         }
-        .padding(Space.s3)
-        .overlay(Rectangle().strokeBorder(.tujiRule, lineWidth: 1))
+    }
+}
+
+extension PracticeScene {
+    /// Who says goodbye: the last person to speak. At a salon the desk takes
+    /// the name, and the stylist has done the rest.
+    var host: Phrasing? {
+        self.questions.flatMap(\.phrasings).last { $0.speaker == .clerk || $0.speaker == .staff }
     }
 }

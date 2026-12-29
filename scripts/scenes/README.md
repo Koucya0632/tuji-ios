@@ -105,3 +105,14 @@ A new scene is `<id>.json` in `scenes/` plus its id in `index.json`. Schema 3 na
 ```
 
 `detail` is optional.
+
+A 問法 may also say what its line means and who is speaking, in the scene's copy languages:
+
+```json
+"speakerName": { "zh-Hant": "司機", "zh-Hans": "司机", "en": "Driver" },
+"meaning": { "zh-Hant": "請在後面的螢幕上付款", "zh-Hans": "请在后面的屏幕上付款", "en": "Please pay on the screen in the back" }
+```
+
+`meaning` translates `text`. Write one for every line said over a screen: without it the app has only `goal` to show, which is what to do, not what was said. A listening 問句 can do without, because its right answer says what the line means. Write it for all the spoken lines of a 問句 or for none.
+
+`speakerName` is for a `clerk` or `staff` who is not called 店員 or 職員, and every line they have in a 問句 carries the same one. Do not add a new `speaker` instead: an app that shipped before it could not open the scene. An app that shipped before these two fields skips them and shows the scene as it always has.

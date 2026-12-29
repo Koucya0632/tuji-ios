@@ -29,8 +29,6 @@ final class ScenePracticeSession {
         /// What was said, to hear again from the summary.
         var line: SpokenLine?
         var usedHint = false
-        /// A review not understood: it comes back tomorrow.
-        var comesBack = false
 
         /// Worth another look on the summary: missed, or got with help.
         var needsAnotherLook: Bool {
@@ -52,9 +50,11 @@ final class ScenePracticeSession {
         /// The questions of this pass: those missed or helped first, then the
         /// rest, each group in the order they were asked.
         let results: [QuestionResult]
-        /// The scene's standing after this pass, for the 明天複習 line.
+        /// The scene's standing after this pass.
         let status: SceneStatus
-        /// Nil when the pass had no listening 問句.
+        /// How many of `results` are owed a review tomorrow.
+        var dueTomorrow = 0
+        /// Nil when there was nothing to practise.
         var score: SceneScore?
         /// What was understood before this: on the last pass of the same
         /// length, or before going over the missed ones.
@@ -133,6 +133,12 @@ final class ScenePracticeSession {
         self.currentStep.map { self.scene.questions[$0.questionIndex] }
     }
 
+    /// The 問句 on screen was missed, or got with help.
+    var neededHelp: Bool {
+        guard case let .practising(index, _) = self.phase else { return false }
+        return self.wrongTries[index, default: 0] > 0 || self.hinted.contains(index)
+    }
+
     /// 1-based position for the progress line.
     var position: (current: Int, total: Int)? {
         guard case let .practising(index, _) = self.phase else { return nil }
@@ -193,26 +199,35 @@ final class ScenePracticeSession {
     }
 
     /// 「請再說一次」: another phrasing of the 問句 on screen, said the way
-    /// staff would repeat it. A new one is marked heard. While a review is
-    /// still ahead, the last unheard phrasing (the hardest, when it is unheard)
-    /// is kept for it, and asking further repeats one already heard. Nil when
-    /// there is nothing else to say.
+    /// staff would repeat it. A new one is marked heard. Nil when there is
+    /// nothing else to say.
     func askAgain() -> SpokenLine? {
+        guard let question = self.currentQuestion, let phrasing = self.rephrasing else { return nil }
+        // Asking again is what one does in the shop: a hint, not a miss.
+        self.note()
+        self.store.update { book in
+            book.questions[question.id, default: QuestionProgress()].usedPhrasingIds.insert(phrasing.id)
+        }
+        return phrasing.spoken
+    }
+
+    /// Whether asking would get an answer. A 問句 with one spoken phrasing
+    /// besides the review's has none to give.
+    var canAskAgain: Bool {
+        self.rephrasing != nil
+    }
+
+    /// While a review is still ahead, the last unheard phrasing (the hardest,
+    /// when it is unheard) is kept for it, and asking further repeats one
+    /// already heard.
+    private var rephrasing: Phrasing? {
         guard let step = self.currentStep, let question = self.currentQuestion else { return nil }
         let heard = self.store.book.progress(question.id).usedPhrasingIds.union([step.phrasing.id])
         let others = question.phrasings.filter { $0.spoken != nil && $0.id != step.phrasing.id }
         let ordered = others.filter { !$0.isHardest } + others.filter(\.isHardest)
         let unheard = ordered.filter { !heard.contains($0.id) }
         let spendable = self.reviewAhead(step, question: question) ? Array(unheard.dropLast()) : unheard
-        guard let phrasing = spendable.first ?? ordered.first(where: { heard.contains($0.id) }),
-              let line = phrasing.spoken
-        else { return nil }
-        // Asking again is what one does in the shop: a hint, not a miss.
-        self.note()
-        self.store.update { book in
-            book.questions[question.id, default: QuestionProgress()].usedPhrasingIds.insert(phrasing.id)
-        }
-        return line
+        return spendable.first ?? ordered.first { heard.contains($0.id) }
     }
 
     /// A harder review of `question` comes after this step: it is neither the
@@ -265,31 +280,23 @@ final class ScenePracticeSession {
                 question: self.scene.questions[self.steps[index].questionIndex],
                 wrongTries: self.wrongTries[index] ?? 0,
                 line: self.steps[index].phrasing.spoken,
-                usedHint: self.hinted.contains(index),
-                comesBack: self.steps[index].mode == .review && !self.understood(index)
+                usedHint: self.hinted.contains(index)
             )
         }
-        // Going over them now does not put off tomorrow's review.
-        let all = self.retrying?.results.map { old in
-            guard var new = pass.first(where: { $0.id == old.id }) else { return old }
-            new.comesBack = new.comesBack || old.comesBack
-            return new
-        } ?? pass
-        let listening = all.filter { $0.question.kind == .listening }
-        let score = listening.isEmpty ? nil : SceneScore(
-            understood: listening.count { !$0.needsAnotherLook },
-            total: listening.count
-        )
+        let all = self.retrying?.results.map { old in pass.first { $0.id == old.id } ?? old } ?? pass
+        let score = SceneScore(understood: all.count { !$0.needsAnotherLook }, total: all.count)
         var before = self.retrying?.score?.understood
-        if self.retrying == nil, let score {
+        if self.retrying == nil {
             let last = self.store.book.lastScores[self.scene.id]
             before = last?.total == score.total ? last?.understood : nil
             self.store.update { $0.lastScores[self.scene.id] = score }
         }
         let today = LocalDay(self.now(), calendar: self.calendar)
+        let tomorrow = QuestionStage.awaitingReview(due: today.adding(days: 1, calendar: self.calendar))
         return Summary(
             results: all.filter(\.needsAnotherLook) + all.filter { !$0.needsAnotherLook },
             status: ScenePractice.status(self.scene, book: self.store.book, today: today),
+            dueTomorrow: all.count { self.store.book.progress($0.id).stage == tomorrow },
             score: score,
             before: before,
             isRetry: self.retrying != nil

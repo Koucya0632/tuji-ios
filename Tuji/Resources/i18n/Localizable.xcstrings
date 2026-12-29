@@ -17760,6 +17760,30 @@
         }
       }
     },
+    "謝謝您。" : {
+      "comment" : "場面練習: What the clerk's ありがとうございました。 means, at the end of a visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ありがとうございました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "谢谢您。"
+          }
+        }
+      }
+    },
     "看見自己變強" : {
       "localizations" : {
         "en" : {
@@ -28069,6 +28093,222 @@
         }
       }
     },
+    "看全部 %lld 句" : {
+      "comment" : "場面練習: Finished screen: shows every line of the visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all %lld lines"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全%lld問を見る"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看全部 %lld 句"
+          }
+        }
+      }
+    },
+    "%lld 句第一次就全對" : {
+      "comment" : "場面練習: Finished screen heading, nothing missed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All %lld right the first time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld問すべて一度で正解"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 句第一次就全对"
+          }
+        }
+      }
+    },
+    "這一句第一次就對了" : {
+      "comment" : "場面練習完成頁，這一趟只有一句，第一次就答對",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right the first time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一度で正解"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这一句第一次就对了"
+          }
+        }
+      }
+    },
+    "%lld 句裡有 %lld 句第一次就對" : {
+      "comment" : "場面練習: Finished screen heading: of how many, how many right the first time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld of %1$lld right the first time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld問中%2$lld問、一度で正解"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 句里有 %2$lld 句第一次就对"
+          }
+        }
+      }
+    },
+    "這一句再練一次" : {
+      "comment" : "場面練習完成頁，這一趟只有一句，沒有第一次就答對",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This one needs another go"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この1問はもう一度"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这一句再练一次"
+          }
+        }
+      }
+    },
+    "%lld 句現在全對了" : {
+      "comment" : "場面練習: Finished screen heading, after going over the missed ones.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now all %lld right"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld問すべて正解になりました"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 句现在全对了"
+          }
+        }
+      }
+    },
+    "這一句現在對了" : {
+      "comment" : "場面練習完成頁，只有一句，再練一次之後答對",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You've got it now"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正解になりました"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这一句现在对了"
+          }
+        }
+      }
+    },
+    "%lld 句裡有 %lld 句現在對了" : {
+      "comment" : "場面練習: Finished screen heading, after going over the missed ones.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now %2$lld of %1$lld right"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld問中%2$lld問が正解になりました"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 句里有 %2$lld 句现在对了"
+          }
+        }
+      }
+    },
+    "上次對了 %lld 句" : {
+      "comment" : "場面練習: Finished screen: how many were right on the last visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld right last time"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回は%lld問正解"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次对了 %lld 句"
+          }
+        }
+      }
+    },
     "明天複習" : {
       "comment" : "Scene status: all practised, review is due tomorrow.",
       "extractionState" : "manual",
@@ -28281,6 +28521,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "回应"
+          }
+        }
+      }
+    },
+    "詞條" : {
+      "comment" : "場面練習: Label before a word a scene question mentions, on a scene page and once answered.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Word"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "単語"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "词条"
           }
         }
       }
@@ -28525,30 +28789,6 @@
         }
       }
     },
-    "練完了" : {
-      "comment" : "Title of the end-of-scene screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "練習終了"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "练完了"
-          }
-        }
-      }
-    },
     "這次練了 %lld 句，第一次就答對 %lld 句。" : {
       "comment" : "End of scene summary.",
       "extractionState" : "manual",
@@ -28765,6 +29005,78 @@
         }
       }
     },
+    "說明" : {
+      "comment" : "場面練習: Label before the explanation of a question.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解説"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "说明"
+          }
+        }
+      }
+    },
+    "說明和相關詞條" : {
+      "comment" : "場面練習: Opens the explanation and the related words under an answered question.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes and related words"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解説と関連する単語"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "说明和相关词条"
+          }
+        }
+      }
+    },
+    "收起來" : {
+      "comment" : "場面練習: Folds the explanation, or the full list of lines, away again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fold away"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "たたむ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收起来"
+          }
+        }
+      }
+    },
     "學習這個主題需要永久會員" : {
       "comment" : "Accessibility label for the lock beside a word whose topic needs Lifetime Membership to study.",
       "extractionState" : "manual",
@@ -28833,6 +29145,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "屏幕"
+          }
+        }
+      }
+    },
+    "%@在問什麼？" : {
+      "comment" : "場面練習: Practice prompt above the choices, %@ being what the scene calls who is speaking, such as 司機.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is the %@ asking?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@は何と聞いている？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@在问什么？"
           }
         }
       }
@@ -29317,6 +29653,54 @@
         }
       }
     },
+    "約 %lld 分鐘" : {
+      "comment" : "場面練習: Scene page: how long the first practice takes, on the start button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %lld min"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "約 %lld 分"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约 %lld 分钟"
+          }
+        }
+      }
+    },
+    "第 %lld 句" : {
+      "comment" : "場面練習: Scene page: the question practice resumes at, on the button that continues it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 問目"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 句"
+          }
+        }
+      }
+    },
     "結帳、點餐時，店員會問你的話。" : {
       "comment" : "場面練習: Scene list subtitle.",
       "extractionState" : "manual",
@@ -29409,6 +29793,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "答错"
+          }
+        }
+      }
+    },
+    "不對" : {
+      "comment" : "場面練習: On a reply already tried and wrong, after a cross.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不正解"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不对"
           }
         }
       }
@@ -29605,6 +30013,30 @@
         }
       }
     },
+    "付好了，找零和收據從機器出來。" : {
+      "comment" : "場面練習: After paying a machine in cash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid. Your change and the receipt come out of the machine."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支払いが済み、機械からおつりとレシートが出てきました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "付好了，找零和收据从机器出来。"
+          }
+        }
+      }
+    },
     "取收據" : {
       "comment" : "場面練習: Hardware button: take the receipt.",
       "extractionState" : "manual",
@@ -29625,6 +30057,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取收据"
+          }
+        }
+      }
+    },
+    "付好了，收據從機器出來。" : {
+      "comment" : "場面練習: After paying at a machine, before taking the receipt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid. The receipt comes out of the machine."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支払いが済み、機械からレシートが出てきました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "付好了，收据从机器出来。"
           }
         }
       }
@@ -29653,6 +30109,30 @@
         }
       }
     },
+    "付好了，食券和找零從機器出來。" : {
+      "comment" : "場面練習: After paying a meal-ticket machine.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid. Your meal ticket and change come out of the machine."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支払いが済み、機械から食券とおつりが出てきました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "付好了，餐券和找零从机器出来。"
+          }
+        }
+      }
+    },
     "投入 %@" : {
       "comment" : "場面練習: Hardware button: insert cash; the argument is an amount such as ¥500.",
       "extractionState" : "manual",
@@ -29677,30 +30157,6 @@
         }
       }
     },
-    "這一次" : {
-      "comment" : "場面練習: Overline above the trip's intent before a staged scene starts.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This time"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今回は"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这一次"
-          }
-        }
-      }
-    },
     "你要怎麼回？" : {
       "comment" : "場面練習: Above the replies on a staged listening question.",
       "extractionState" : "manual",
@@ -29721,30 +30177,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你要怎么回？"
-          }
-        }
-      }
-    },
-    "你說的" : {
-      "comment" : "場面練習: Over the reply the traveller picked, to say aloud.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You said"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あなたの返事"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你说的"
           }
         }
       }
@@ -30133,50 +30565,50 @@
         }
       }
     },
-    "先聽" : {
-      "comment" : "場面練習: While the line plays, before the replies show.",
+    "另一趟" : {
+      "comment" : "場面練習: Scene page: start the scene's optional trip.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listen first"
+            "value" : "Another trip"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まず聞く"
+            "value" : "別のパターン"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "先听"
+            "value" : "另一趟"
           }
         }
       }
     },
-    "說完才會出現選項" : {
-      "comment" : "場面練習: Under 先聽.",
+    "已展開" : {
+      "comment" : "場面練習: Accessibility value: this line is open and shows what to say back.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The replies show when the line ends"
+            "value" : "Expanded"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "聞き終わると選択肢が出ます"
+            "value" : "展開中"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "说完才会出现选项"
+            "value" : "已展开"
           }
         }
       }
@@ -30205,26 +30637,50 @@
         }
       }
     },
-    "再選一次" : {
-      "comment" : "場面練習: Over the replies after a first miss.",
+    "先聽。說完換你回。" : {
+      "comment" : "場面練習: While the clerk's line plays, before the replies show.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose again"
+            "value" : "Listen first. Then you answer."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "もう一度選ぶ"
+            "value" : "まず聞きましょう。次はあなたの番です。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "再选一次"
+            "value" : "先听。说完换你回。"
+          }
+        }
+      }
+    },
+    "先聽。說完換你按螢幕。" : {
+      "comment" : "場面練習: While the clerk's line plays, before a machine's screen shows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen first. Then you tap the screen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まず聞きましょう。次は画面をタップします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先听。说完换你按屏幕。"
           }
         }
       }
@@ -30277,26 +30733,26 @@
         }
       }
     },
-    "店員在說話" : {
-      "comment" : "場面練習: VoiceOver, while the clerk's line plays",
+    "現在" : {
+      "comment" : "場面練習: Before what is different at this question, over 這次.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The clerk is speaking"
+            "value" : "Now"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "店員が話しています"
+            "value" : "いま"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "店员在说话"
+            "value" : "现在"
           }
         }
       }
@@ -30393,102 +30849,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "屏幕在问：%@"
-          }
-        }
-      }
-    },
-    "句，第一次就聽懂" : {
-      "comment" : "場面練習: After a large number on the finished screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "understood the first time"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "問、一度で聞き取れた"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "句，第一次就听懂"
-          }
-        }
-      }
-    },
-    "句，現在聽懂了" : {
-      "comment" : "場面練習: After a large number, once the missed ones were gone over.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "understood now"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "問、聞き取れた"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "句，现在听懂了"
-          }
-        }
-      }
-    },
-    "共 %lld 句" : {
-      "comment" : "場面練習: Finished screen: how many listening questions.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Of %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "全 %lld 問"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共 %lld 句"
-          }
-        }
-      }
-    },
-    "共 %lld 句，上次聽懂 %lld 句" : {
-      "comment" : "場面練習: Finished screen: how many, and how many last time.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Of %1$lld. Last time: %2$lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "全 %1$lld 問、前回は %2$lld 問"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "共 %1$lld 句，上次听懂 %2$lld 句"
           }
         }
       }
@@ -30609,30 +30969,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用了提示"
-          }
-        }
-      }
-    },
-    "你要怎麼做？" : {
-      "comment" : "場面練習: Above the choices when every choice is an action, not something to say.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What do you do?"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "どうする？"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你要怎么做？"
           }
         }
       }

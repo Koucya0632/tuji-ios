@@ -11,8 +11,6 @@ nonisolated struct StageBackdrop: Hashable {
     let spots: [UnitPoint]
     /// A prop's width as a fraction of the photo's width.
     let propWidth: CGFloat
-    /// Where a paper slip (`StageCard`) sits.
-    var cardSpot = UnitPoint(x: 0.5, y: 0.72)
 
     /// The line, as a fraction of the photo's height, where the counter's
     /// back edge meets what is behind it. Someone standing behind the counter
@@ -25,27 +23,11 @@ nonisolated struct StageBackdrop: Hashable {
     /// scanner), drawn over them. Empty: nothing does.
     var front: [UnitPoint] = []
 
-    /// The lowest point of what stands on the counter.
-    func lowest(props: Int, card: Bool) -> CGFloat {
-        let places = self.spots.prefix(props).map { $0.y + self.propWidth * 0.27 }
-        return max(
-            (self.counterEdge ?? 0) + 0.1,
-            places.max() ?? 0,
-            card ? self.slipSpot.y + 0.1 : 0
-        )
-    }
-
-    /// Where the slip lies with someone behind the counter: on it, not over them.
-    var slipSpot: UnitPoint {
-        UnitPoint(x: self.cardSpot.x, y: max(self.cardSpot.y, (self.counterEdge ?? 0) + 0.11))
-    }
-
     static func named(_ name: String) -> StageBackdrop {
         self.table[name] ?? StageBackdrop(focus: .center, spots: [UnitPoint(x: 0.5, y: 0.8)], propWidth: 0.25)
     }
 
-    /// Wave 2 photos: the focus is the counter or machine the scene happens
-    /// at, and the card sits where the materials table puts it.
+    /// Wave 2 photos: the focus is the counter or machine the scene is about.
     private static func counter(
         _ x: CGFloat,
         _ y: CGFloat,
@@ -58,7 +40,6 @@ nonisolated struct StageBackdrop: Hashable {
             focus: UnitPoint(x: x, y: y - 0.06),
             spots: [UnitPoint(x: x, y: y)],
             propWidth: 0.24,
-            cardSpot: UnitPoint(x: x, y: y),
             counterEdge: edge,
             clerkX: clerk
         )
@@ -74,8 +55,8 @@ nonisolated struct StageBackdrop: Hashable {
     private static let table: [String: StageBackdrop] = [
         "bg-konbini-register": StageBackdrop(
             focus: UnitPoint(x: 0.5, y: 0.66),
-            spots: [UnitPoint(x: 0.43, y: 0.7), UnitPoint(x: 0.8, y: 0.67), UnitPoint(x: 0.17, y: 0.7)],
-            propWidth: 0.28,
+            spots: [UnitPoint(x: 0.475, y: 0.66), UnitPoint(x: 0.8, y: 0.645), UnitPoint(x: 0.17, y: 0.66)],
+            propWidth: 0.26,
             counterEdge: 0.558,
             front: konbiniFront
         ),
@@ -117,7 +98,7 @@ nonisolated struct StageBackdrop: Hashable {
 /// As `scenes/images/index.json` writes it: every point is `[x, y]`.
 extension StageBackdrop: Decodable {
     private nonisolated enum CodingKeys: String, CodingKey {
-        case focus, spots, propWidth, cardSpot, counterEdge, clerkX, front
+        case focus, spots, propWidth, counterEdge, clerkX, front
     }
 
     nonisolated init(from decoder: any Decoder) throws {
@@ -131,9 +112,6 @@ extension StageBackdrop: Decodable {
         self.focus = try point(c.decode([CGFloat].self, forKey: .focus), .focus)
         self.spots = try c.decode([[CGFloat]].self, forKey: .spots).map { try point($0, .spots) }
         self.propWidth = try c.decode(CGFloat.self, forKey: .propWidth)
-        if let card = try c.decodeIfPresent([CGFloat].self, forKey: .cardSpot) {
-            self.cardSpot = try point(card, .cardSpot)
-        }
         self.counterEdge = try c.decodeIfPresent(CGFloat.self, forKey: .counterEdge)
         self.clerkX = try c.decodeIfPresent(CGFloat.self, forKey: .clerkX) ?? 0.4
         self.front = try c.decodeIfPresent([[CGFloat]].self, forKey: .front)?.map { try point($0, .front) } ?? []

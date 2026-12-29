@@ -141,6 +141,7 @@ struct MainTabsView: View {
             HStack(spacing: 0) {
                 ForEach(MainTab.allCases, id: \.self) { tab in
                     self.page(for: tab)
+                        .environment(\.tabIsOnShow, self.navigator.selected == tab)
                         .padding(.bottom, keyboard)
                         .frame(width: size.width, height: size.height)
                         .id(tab)
