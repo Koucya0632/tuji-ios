@@ -299,6 +299,7 @@ struct TravelTests {
         #expect(repository.asked.count == 1)
         #expect(store.spot("akihabara")?.name == "秋葉原")
         #expect(store.city("tokyo", in: "japan")?.spots.count == 2)
+        #expect(store.destination(ofSpot: "asakusa")?.id == "japan")
 
         // 英文: the server answers nothing, which is an answer — the entry goes.
         await store.loadIfNeeded(settings: Languages(learningDirection: .zhEn))

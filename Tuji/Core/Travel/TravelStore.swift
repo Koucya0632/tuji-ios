@@ -77,6 +77,10 @@ final class TravelStore {
         self.destination(destinationId)?.city(id)
     }
 
+    func destination(ofSpot id: String) -> TravelDestination? {
+        self.destinations.first { $0.cities.contains { $0.spots.contains { $0.id == id } } }
+    }
+
     func spot(_ id: String) -> TravelSpot? {
         self.destinations.lazy.flatMap(\.cities).flatMap(\.spots).first { $0.id == id }
     }
