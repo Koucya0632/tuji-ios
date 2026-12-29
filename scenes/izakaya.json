@@ -514,6 +514,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お酒のご注文はタブレットからお願いします",
+          "meaning": {
+            "zh-Hant": "點酒請用平板",
+            "zh-Hans": "点酒请用平板",
+            "en": "Please order alcohol on the tablet"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,

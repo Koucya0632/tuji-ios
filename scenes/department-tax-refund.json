@@ -381,6 +381,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "こちらの画面でお選びください",
+          "meaning": {
+            "zh-Hant": "請在這個螢幕上選",
+            "zh-Hans": "请在这个屏幕上选",
+            "en": "Please choose on this screen"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
@@ -445,6 +450,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご返金はクレジットカードでよろしいですか？",
+          "meaning": {
+            "zh-Hant": "退到信用卡可以嗎",
+            "zh-Hans": "退到信用卡可以吗",
+            "en": "Is a refund to your credit card all right"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,

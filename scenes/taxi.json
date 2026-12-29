@@ -33,6 +33,11 @@
           "id": "taxi.luggage.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "お荷物はトランクにお入れしますか？",
           "voice": "csagent-7",
           "speed": "normal",
@@ -44,6 +49,11 @@
           "id": "taxi.luggage.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "トランク開けますね、お荷物入れましょうか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -55,6 +65,11 @@
           "id": "taxi.luggage.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "スーツケースは後ろに積みましょうか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -119,6 +134,11 @@
           "id": "taxi.destination.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "どちらまでですか？",
           "voice": "csagent-7",
           "speed": "normal",
@@ -130,6 +150,11 @@
           "id": "taxi.destination.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "どちらまで行かれますか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -141,6 +166,11 @@
           "id": "taxi.destination.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "行き先はどちらでしょうか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -220,6 +250,11 @@
           "id": "taxi.seatbelt.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "ベルトお願いしますね。",
           "voice": "commercial-2",
           "speed": "fast",
@@ -231,6 +266,11 @@
           "id": "taxi.seatbelt.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "後ろの席もシートベルトの着用をお願いいたします。",
           "voice": "csagent-7",
           "speed": "normal",
@@ -293,6 +333,11 @@
           "id": "taxi.highway.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "高速を使ってもよろしいですか？",
           "voice": "csagent-7",
           "speed": "normal",
@@ -304,6 +349,11 @@
           "id": "taxi.highway.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "高速乗りますか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -315,6 +365,11 @@
           "id": "taxi.highway.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "高速道路を使うと早いですが、どうされますか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -380,6 +435,11 @@
           "id": "taxi.stop-here.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "このあたりでよろしいですか？",
           "voice": "csagent-7",
           "speed": "normal",
@@ -391,6 +451,11 @@
           "id": "taxi.stop-here.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "こちらで大丈夫ですか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -402,6 +467,11 @@
           "id": "taxi.stop-here.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "ここで停めてもよろしいでしょうか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -464,7 +534,17 @@
           "id": "taxi.payment.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "お支払いは後ろの画面でお願いします。",
+          "meaning": {
+            "zh-Hant": "請在後面的螢幕上付款",
+            "zh-Hans": "请在后面的屏幕上付款",
+            "en": "Please pay on the screen in the back"
+          },
           "voice": "csagent-7",
           "speed": "normal",
           "ambience": false,
@@ -496,7 +576,17 @@
           "id": "taxi.payment.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "お支払いは現金ですか、カードですか？",
+          "meaning": {
+            "zh-Hant": "付現還是刷卡",
+            "zh-Hans": "付现金还是刷卡",
+            "en": "Cash or card"
+          },
           "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
@@ -622,6 +712,11 @@
           "id": "taxi.receipt.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "領収書はご入用ですか？",
           "readAs": {
             "入用": "いりよう"
@@ -636,6 +731,11 @@
           "id": "taxi.receipt.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "レシートお出ししますか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -647,6 +747,11 @@
           "id": "taxi.receipt.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "司機",
+            "zh-Hans": "司机",
+            "en": "Driver"
+          },
           "text": "領収書、要りますか？",
           "voice": "csagent-12",
           "speed": "normal",

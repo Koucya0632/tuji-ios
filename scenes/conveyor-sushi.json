@@ -98,6 +98,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "受付機で発券をお願いします",
+          "meaning": {
+            "zh-Hant": "請在取號機取號",
+            "zh-Hans": "请在取号机取号",
+            "en": "Please take a number at the machine"
+          },
           "voice": "commercial-2",
           "speed": "fast",
           "ambience": true,
@@ -429,6 +434,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご注文はタッチパネルからどうぞ",
+          "meaning": {
+            "zh-Hant": "請用觸控螢幕點餐",
+            "zh-Hans": "请用触屏点餐",
+            "en": "Please order on the touch screen"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
@@ -666,6 +676,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "お会計の際は、タッチパネルのボタンを押してください",
+          "meaning": {
+            "zh-Hant": "結帳時，請按觸控螢幕上的按鈕",
+            "zh-Hans": "结账时，请按触屏上的按钮",
+            "en": "To pay, press the button on the touch screen"
+          },
           "voice": "csagent-12",
           "speed": "fast",
           "ambience": true,

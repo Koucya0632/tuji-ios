@@ -33,6 +33,11 @@
           "id": "ryokan.dinner-time.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "ご夕食は何時になさいますか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -44,6 +49,11 @@
           "id": "ryokan.dinner-time.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "お夕食、6時と7時半、どちらがよろしいですか？",
           "voice": "csagent-12",
           "speed": "fast",
@@ -55,6 +65,11 @@
           "id": "ryokan.dinner-time.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "夕食のお時間はいかがいたしましょうか？",
           "voice": "csagent-7",
           "speed": "normal",
@@ -119,6 +134,11 @@
           "id": "ryokan.allergies.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "苦手なものやアレルギーはございますか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -130,6 +150,11 @@
           "id": "ryokan.allergies.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "召し上がれないものはございませんか？",
           "voice": "commercial-2",
           "speed": "fast",
@@ -141,6 +166,11 @@
           "id": "ryokan.allergies.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "食物アレルギーなどはございますか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -204,6 +234,11 @@
           "id": "ryokan.breakfast-time.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "ご朝食は何時がよろしいですか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -215,6 +250,11 @@
           "id": "ryokan.breakfast-time.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "朝食、7時から8時半の間で、何時になさいますか？",
           "voice": "csagent-7",
           "speed": "fast",
@@ -226,6 +266,11 @@
           "id": "ryokan.breakfast-time.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "朝ごはんは何時にご用意しましょうか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -297,6 +342,11 @@
           "id": "ryokan.yukata-size.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "浴衣のサイズはこちらで大丈夫ですか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -308,6 +358,11 @@
           "id": "ryokan.yukata-size.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "浴衣のサイズ、大丈夫そうですか？",
           "voice": "csagent-7",
           "speed": "fast",
@@ -319,6 +374,11 @@
           "id": "ryokan.yukata-size.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "浴衣は大きいサイズもございますが、いかがですか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -384,6 +444,11 @@
           "id": "ryokan.private-bath.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "貸切風呂はご利用になりますか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -395,6 +460,11 @@
           "id": "ryokan.private-bath.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "貸切風呂、ご予約お取りしましょうか？",
           "voice": "csagent-7",
           "speed": "fast",
@@ -406,6 +476,11 @@
           "id": "ryokan.private-bath.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "貸切風呂のご予約はいかがなさいますか？",
           "voice": "csagent-12",
           "speed": "normal",
@@ -471,6 +546,11 @@
           "id": "ryokan.futon.p1",
           "role": "first",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "お食事の間にお布団を敷いてもよろしいですか？",
           "voice": "csagent-8",
           "speed": "normal",
@@ -482,6 +562,11 @@
           "id": "ryokan.futon.p2",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "お夕食中に、お布団敷かせていただきますね",
           "voice": "commercial-2",
           "speed": "fast",
@@ -493,6 +578,11 @@
           "id": "ryokan.futon.p3",
           "role": "review",
           "speaker": "clerk",
+          "speakerName": {
+            "zh-Hant": "仲居",
+            "zh-Hans": "仲居",
+            "en": "Attendant"
+          },
           "text": "お布団はお食事の間にご用意してよろしいでしょうか？",
           "voice": "csagent-12",
           "speed": "normal",

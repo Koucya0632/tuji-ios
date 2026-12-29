@@ -34,6 +34,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "先に食券をお買い求めください",
+          "meaning": {
+            "zh-Hant": "請先買食券",
+            "zh-Hans": "请先买餐券",
+            "en": "Please buy a meal ticket first"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -62,6 +67,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "食券機でお願いします",
+          "meaning": {
+            "zh-Hant": "請用食券機",
+            "zh-Hans": "请用餐券机",
+            "en": "Please use the ticket machine"
+          },
           "voice": "csagent-12",
           "speed": "normal",
           "ambience": false,
@@ -90,6 +100,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "あちらの券売機で食券をお願いします",
+          "meaning": {
+            "zh-Hant": "請用那邊的食券機買券",
+            "zh-Hans": "请用那边的餐券机买券",
+            "en": "Please buy a meal ticket at the machine over there"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
@@ -510,6 +525,11 @@
           "role": "first",
           "speaker": "clerk",
           "text": "ご注文はタブレットでお願いします",
+          "meaning": {
+            "zh-Hant": "點餐請用平板",
+            "zh-Hans": "点餐请用平板",
+            "en": "Please use the tablet to order"
+          },
           "voice": "csagent-8",
           "speed": "normal",
           "ambience": false,
@@ -538,6 +558,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "タブレットからご注文ください",
+          "meaning": {
+            "zh-Hant": "請用平板點餐",
+            "zh-Hans": "请用平板点餐",
+            "en": "Please order on the tablet"
+          },
           "voice": "commercial-2",
           "speed": "normal",
           "ambience": false,
@@ -566,6 +591,11 @@
           "role": "review",
           "speaker": "clerk",
           "text": "ご注文はそちらのタブレットからどうぞ",
+          "meaning": {
+            "zh-Hant": "點餐請用那邊的平板",
+            "zh-Hans": "点餐请用那边的平板",
+            "en": "Please order on the tablet there"
+          },
           "voice": "csagent-7",
           "speed": "fast",
           "ambience": true,
