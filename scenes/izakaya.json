@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "izakaya",
-  "revision": 3,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",

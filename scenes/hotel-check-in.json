@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "id": "hotel-check-in",
-  "revision": 3,
+  "revision": 2,
   "destination": "japan",
   "audience": {
     "primary": "travel",
