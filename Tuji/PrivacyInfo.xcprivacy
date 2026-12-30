@@ -24,7 +24,7 @@
             <key>NSPrivacyCollectedDataTypePurposes</key>
             <array>
                 <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
-                <string>NSPrivacyCollectedDataTypePurposeAuthentication</string>
+                <string>NSPrivacyCollectedDataTypePurposeOther</string>
             </array>
         </dict>
 
