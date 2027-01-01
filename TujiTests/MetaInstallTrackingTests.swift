@@ -4,7 +4,8 @@ import Testing
 
 @MainActor
 struct MetaInstallTrackingTests {
-    @Test func deniedDoesNotStartSDK() async {
+    @Test
+    func deniedDoesNotStartSDK() async {
         var starts = 0
         var requests = 0
         let tracker = MetaInstallTracking(isActive: { true }, status: { .denied }, request: {
@@ -16,7 +17,8 @@ struct MetaInstallTrackingTests {
         #expect(requests == 0)
     }
 
-    @Test func permissionRefusedDoesNotStartSDK() async {
+    @Test
+    func permissionRefusedDoesNotStartSDK() async {
         var starts = 0
         let tracker = MetaInstallTracking(isActive: { true }, status: { .notDetermined }, request: {
             .denied
@@ -25,7 +27,8 @@ struct MetaInstallTrackingTests {
         #expect(starts == 0)
     }
 
-    @Test func permissionGrantedStartsOnce() async {
+    @Test
+    func permissionGrantedStartsOnce() async {
         var starts = 0
         var requests = 0
         let tracker = MetaInstallTracking(isActive: { true }, status: { .notDetermined }, request: {
@@ -38,7 +41,8 @@ struct MetaInstallTrackingTests {
         #expect(requests == 1)
     }
 
-    @Test func inactiveDoesNotPromptOrStart() async {
+    @Test
+    func inactiveDoesNotPromptOrStart() async {
         var starts = 0
         var requests = 0
         let tracker = MetaInstallTracking(isActive: { false }, status: { .notDetermined }, request: {
@@ -50,7 +54,8 @@ struct MetaInstallTrackingTests {
         #expect(requests == 0)
     }
 
-    @Test func revokedPermissionDisablesAdvertiserIDCollection() async {
+    @Test
+    func revokedPermissionDisablesAdvertiserIDCollection() async {
         var authorization: ATTrackingManager.AuthorizationStatus = .authorized
         var starts = 0
         var stops = 0
