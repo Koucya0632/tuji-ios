@@ -93,13 +93,17 @@ struct TujiApp: App {
                 // the learning direction reads it from here rather than deriving
                 // it again from the store — see TargetLanguageScope.swift.
                 .environment(\.targetLanguage, settings.current.learningDirection.targetLanguage)
-                .task { await push.refreshAuthorization() }
+                .task {
+                    await push.refreshAuthorization()
+                    await MetaInstallTracking.shared.startIfAllowed()
+                }
                 // Re-send SRS answers that failed offline (see
                 // StudyAnswerOutbox). LaunchCoordinator replays only after a
                 // signed-in session resolves, without blocking navigation; the
                 // foreground trigger covers "came back online mid-day".
                 .onChange(of: scenePhase) { _, phase in
                     guard phase == .active else { return }
+                    Task { await MetaInstallTracking.shared.startIfAllowed() }
                     // A still-open app must recheck catalogue releases when it
                     // returns. A failed same-context refresh keeps the last
                     // good snapshot; an active app is not a live subscription.
