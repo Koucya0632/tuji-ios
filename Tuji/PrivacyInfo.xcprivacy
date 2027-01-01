@@ -2,16 +2,23 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- We do not track users across apps or websites owned by other -->
-    <!-- companies. Google Sign-in is used solely for authentication.   -->
+    <!-- Meta install attribution is enabled only with ATT authorization. -->
     <key>NSPrivacyTracking</key>
-    <false/>
+    <true/>
     <key>NSPrivacyTrackingDomains</key>
-    <array/>
+    <array><string>ep1.facebook.com</string></array>
 
     <!-- Data the app collects (and the reasons / linkage). -->
     <key>NSPrivacyCollectedDataTypes</key>
     <array>
+        <!-- Meta SDK attribution, only when the user permits tracking. -->
+        <dict>
+            <key>NSPrivacyCollectedDataType</key><string>NSPrivacyCollectedDataTypeDeviceID</string>
+            <key>NSPrivacyCollectedDataTypeLinked</key><true/>
+            <key>NSPrivacyCollectedDataTypeTracking</key><true/>
+            <key>NSPrivacyCollectedDataTypePurposes</key>
+            <array><string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string><string>NSPrivacyCollectedDataTypePurposeAnalytics</string></array>
+        </dict>
         <!-- Email address: needed to sign in + send account email. -->
         <!-- Linked to the user. Not used for tracking. -->
         <dict>

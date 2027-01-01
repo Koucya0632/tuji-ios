@@ -51,6 +51,22 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FacebookAppID</key>
+	<string>1517755533612366</string>
+	<key>FacebookClientToken</key>
+	<string>f302adddd20f0a81e5e505c96faac16a</string>
+	<key>FacebookDisplayName</key>
+	<string>Tuji</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>FBSDKAutoLogMetaDataEnabled</key>
+	<false/>
+	<key>FBSDKAutoLogProductImprovementEnabled</key>
+	<false/>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Allow Tuji to measure whether its ads lead to app installs.</string>
 	<key>GIDClientID</key>
 	<string>$(TUJI_GOOGLE_CLIENT_ID)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

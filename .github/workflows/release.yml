@@ -28,8 +28,8 @@ permissions:
 jobs:
   testflight:
     name: TestFlight
-    # Match the validated PR environment while arm64 hosts are capacity-limited.
-    runs-on: macos-15-intel
+    # Match the PR build environment for Meta SDK Swift interfaces.
+    runs-on: macos-26
     timeout-minutes: 45
 
     env:

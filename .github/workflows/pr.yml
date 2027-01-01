@@ -59,7 +59,7 @@ jobs:
 
   release-build:
     name: Release build
-    runs-on: macos-15-intel
+    runs-on: macos-26
     timeout-minutes: 25
     # 自己一個 job，不是塞進 Build & Test：那個 job 本來就貼著 timeout 在跑，
     # 第一次嘗試把這一步加進去，整條在 21 分 25 秒被 20 分鐘的 timeout 砍掉。
@@ -118,7 +118,7 @@ jobs:
 
   build-test:
     name: Build & Test
-    runs-on: macos-15-intel
+    runs-on: macos-26
     # 這個預算是照「cache 沒命中也要跑得完」抓的。
     #
     # 一趟冷的 Intel run（run 42156112040，2026-11-06）：setup 0.6 分 +
